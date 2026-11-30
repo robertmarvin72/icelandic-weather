@@ -47,3 +47,7 @@ T1–T6 hegðun samþykkt með mörkum: Tab áfram leyst í Chromium; Shift+Tab 
 Skýrsluviðbót afmarkar fjórar samsetningar á einni vél og vöntun geymdrar T5-mælingar. N2-evidence-skriptan framkvæmir sjálfvirka mutation þrátt fyrir bann í approved-v1; þetta er ferlisfrávik, ekki rétt að kalla allt framkvæmdarsamræmi fullkomið. Endurheimt er skráð og núverandi eigind/próf staðfest, sjálfstæð native sönnun Jonesy stendur. Ekki endurkeyra mutation-skriptuna við þetta lokamat og ekki stofna nýjan review-hring vegna hennar.
 
 CURRENT CLOSED fyrir Tab-undirlotu, #492 í heild áfram opið. Engar frekari app-breytingar nauðsynlegar fyrir samþykkta Tab-afhendingu. Næst eigandamat/commit; lokun #492 er sérákvörðun með skráðum mörkum. Enginn commit/push/deploy/GitHub-skrif.
+
+## Eigandaprófun — þysjun vefsíðu, 2026-11-30
+
+Eftir leiðbeiningar um að þysja alla vefsíðuna í vafranum (200%, ekki aðdrátt korts) staðfesti eigandi: „Það virkar að þysja inn, ekkert vandamál“. Skráð sem eigandamat: engin vandamál tilkynnt við prófaða þysjun. Nákvæmt þysjunarhlutfall, vafri, skjástærð og tungumál voru ekki tilgreind í svarinu; ekki fullyrt tæknilegt 200%-PASS yfir allar samsetningar. Þessi staðfesting snertir ekki óprófaðan skjálesara, aðra vafra eða raunsnertingu. Engin app-breyting eða GitHub-lokun.
