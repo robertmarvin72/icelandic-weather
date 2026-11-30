@@ -1,0 +1,587 @@
+{
+  "chromiumVersion": "147.0.7727.15",
+  "negativeControlPreFix": {
+    "atFrom": {
+      "tag": "INPUT",
+      "id": "winter-route-from-input",
+      "role": "combobox",
+      "name": null,
+      "type": "text"
+    },
+    "afterFromTab": {
+      "tag": "BODY",
+      "id": null,
+      "role": null,
+      "name": "Veður á vetrarvegumFrá⇄TilSýna leiðVeldu",
+      "type": null
+    },
+    "afterToTab": {
+      "tag": "BODY",
+      "id": null,
+      "role": null,
+      "name": "Veður á vetrarvegumFrá⇄TilSýna leiðVeldu",
+      "type": null
+    },
+    "bothBodyStopsReproduced": true,
+    "note": "Expected BOTH BODY on the PRE-FIX code mutated back in for this one control -- proves the detector below is not a no-op."
+  },
+  "w1280_is": {
+    "forwardTabSequence": [
+      {
+        "tag": "A",
+        "id": null,
+        "role": null,
+        "name": null,
+        "type": null
+      },
+      {
+        "tag": "INPUT",
+        "id": "winter-route-from-input",
+        "role": "combobox",
+        "name": null,
+        "type": "text"
+      },
+      {
+        "tag": "BUTTON",
+        "id": null,
+        "role": null,
+        "name": "Víxla upphafsstað og áfangastað",
+        "type": "button"
+      },
+      {
+        "tag": "INPUT",
+        "id": "winter-route-to-input",
+        "role": "combobox",
+        "name": null,
+        "type": "text"
+      },
+      {
+        "tag": "BUTTON",
+        "id": null,
+        "role": null,
+        "name": "Sýna leið",
+        "type": "submit"
+      },
+      {
+        "tag": "A",
+        "id": null,
+        "role": null,
+        "name": "Um",
+        "type": null
+      }
+    ],
+    "fromListboxOverflow": {
+      "scrollHeight": 476,
+      "clientHeight": 238,
+      "overflowing": true
+    },
+    "toListboxOverflow": {
+      "scrollHeight": 476,
+      "clientHeight": 238,
+      "overflowing": true
+    },
+    "noBodyStopForward": true,
+    "backwardShiftTabSequence": [
+      {
+        "tag": "A",
+        "id": null,
+        "role": null,
+        "name": "Um",
+        "type": null
+      },
+      {
+        "tag": "BUTTON",
+        "id": null,
+        "role": null,
+        "name": "Sýna leið",
+        "type": "submit"
+      },
+      {
+        "tag": "INPUT",
+        "id": "winter-route-to-input",
+        "role": "combobox",
+        "name": null,
+        "type": "text"
+      },
+      {
+        "tag": "BUTTON",
+        "id": null,
+        "role": null,
+        "name": "Víxla upphafsstað og áfangastað",
+        "type": "button"
+      },
+      {
+        "tag": "INPUT",
+        "id": "winter-route-from-input",
+        "role": "combobox",
+        "name": null,
+        "type": "text"
+      }
+    ],
+    "noBodyStopBackward": true,
+    "clickEntry": {
+      "tag": "INPUT",
+      "id": "winter-route-from-input",
+      "role": "combobox",
+      "name": null,
+      "type": "text"
+    },
+    "regressionHalfTypedActiveMatch": {
+      "shortListOverflow": {
+        "scrollHeight": 44,
+        "clientHeight": 44,
+        "overflowing": false
+      },
+      "afterTab": {
+        "tag": "BUTTON",
+        "id": null,
+        "role": null,
+        "name": "Víxla upphafsstað og áfangastað",
+        "type": "button"
+      },
+      "confirmedIdUnchanged": "reykjavik-raudavatn",
+      "queryRevertedToConfirmedName": "Reykjavík (Rauðavatn)",
+      "submitFired": false,
+      "requestCountDelta": 0
+    },
+    "regressionNoMatch": {
+      "noMatchOverflow": {
+        "scrollHeight": 44,
+        "clientHeight": 44,
+        "overflowing": false
+      },
+      "afterTab": {
+        "tag": "BUTTON",
+        "id": null,
+        "role": null,
+        "name": "Víxla upphafsstað og áfangastað",
+        "type": "button"
+      },
+      "confirmedIdUnchanged": "reykjavik-raudavatn",
+      "queryRevertedToConfirmedName": "Reykjavík (Rauðavatn)",
+      "submitFired": false,
+      "requestCountDelta": 0
+    }
+  },
+  "w1280_en": {
+    "forwardTabSequence": [
+      {
+        "tag": "A",
+        "id": null,
+        "role": null,
+        "name": null,
+        "type": null
+      },
+      {
+        "tag": "INPUT",
+        "id": "winter-route-from-input",
+        "role": "combobox",
+        "name": null,
+        "type": "text"
+      },
+      {
+        "tag": "BUTTON",
+        "id": null,
+        "role": null,
+        "name": "Swap origin and destination",
+        "type": "button"
+      },
+      {
+        "tag": "INPUT",
+        "id": "winter-route-to-input",
+        "role": "combobox",
+        "name": null,
+        "type": "text"
+      },
+      {
+        "tag": "BUTTON",
+        "id": null,
+        "role": null,
+        "name": "Show route",
+        "type": "submit"
+      },
+      {
+        "tag": "A",
+        "id": null,
+        "role": null,
+        "name": "About",
+        "type": null
+      }
+    ],
+    "fromListboxOverflow": {
+      "scrollHeight": 476,
+      "clientHeight": 238,
+      "overflowing": true
+    },
+    "toListboxOverflow": {
+      "scrollHeight": 476,
+      "clientHeight": 238,
+      "overflowing": true
+    },
+    "noBodyStopForward": true,
+    "backwardShiftTabSequence": [
+      {
+        "tag": "A",
+        "id": null,
+        "role": null,
+        "name": "About",
+        "type": null
+      },
+      {
+        "tag": "BUTTON",
+        "id": null,
+        "role": null,
+        "name": "Show route",
+        "type": "submit"
+      },
+      {
+        "tag": "INPUT",
+        "id": "winter-route-to-input",
+        "role": "combobox",
+        "name": null,
+        "type": "text"
+      },
+      {
+        "tag": "BUTTON",
+        "id": null,
+        "role": null,
+        "name": "Swap origin and destination",
+        "type": "button"
+      },
+      {
+        "tag": "INPUT",
+        "id": "winter-route-from-input",
+        "role": "combobox",
+        "name": null,
+        "type": "text"
+      }
+    ],
+    "noBodyStopBackward": true,
+    "clickEntry": {
+      "tag": "INPUT",
+      "id": "winter-route-from-input",
+      "role": "combobox",
+      "name": null,
+      "type": "text"
+    },
+    "regressionHalfTypedActiveMatch": {
+      "shortListOverflow": {
+        "scrollHeight": 44,
+        "clientHeight": 44,
+        "overflowing": false
+      },
+      "afterTab": {
+        "tag": "BUTTON",
+        "id": null,
+        "role": null,
+        "name": "Swap origin and destination",
+        "type": "button"
+      },
+      "confirmedIdUnchanged": "reykjavik-raudavatn",
+      "queryRevertedToConfirmedName": "Reykjavík (Rauðavatn)",
+      "submitFired": false,
+      "requestCountDelta": 0
+    },
+    "regressionNoMatch": {
+      "noMatchOverflow": {
+        "scrollHeight": 44,
+        "clientHeight": 44,
+        "overflowing": false
+      },
+      "afterTab": {
+        "tag": "BUTTON",
+        "id": null,
+        "role": null,
+        "name": "Swap origin and destination",
+        "type": "button"
+      },
+      "confirmedIdUnchanged": "reykjavik-raudavatn",
+      "queryRevertedToConfirmedName": "Reykjavík (Rauðavatn)",
+      "submitFired": false,
+      "requestCountDelta": 0
+    }
+  },
+  "w360_is": {
+    "forwardTabSequence": [
+      {
+        "tag": "A",
+        "id": null,
+        "role": null,
+        "name": null,
+        "type": null
+      },
+      {
+        "tag": "INPUT",
+        "id": "winter-route-from-input",
+        "role": "combobox",
+        "name": null,
+        "type": "text"
+      },
+      {
+        "tag": "BUTTON",
+        "id": null,
+        "role": null,
+        "name": "Víxla upphafsstað og áfangastað",
+        "type": "button"
+      },
+      {
+        "tag": "INPUT",
+        "id": "winter-route-to-input",
+        "role": "combobox",
+        "name": null,
+        "type": "text"
+      },
+      {
+        "tag": "BUTTON",
+        "id": null,
+        "role": null,
+        "name": "Sýna leið",
+        "type": "submit"
+      },
+      {
+        "tag": "A",
+        "id": null,
+        "role": null,
+        "name": "Um",
+        "type": null
+      }
+    ],
+    "fromListboxOverflow": {
+      "scrollHeight": 476,
+      "clientHeight": 238,
+      "overflowing": true
+    },
+    "toListboxOverflow": {
+      "scrollHeight": 476,
+      "clientHeight": 238,
+      "overflowing": true
+    },
+    "noBodyStopForward": true,
+    "backwardShiftTabSequence": [
+      {
+        "tag": "A",
+        "id": null,
+        "role": null,
+        "name": "Um",
+        "type": null
+      },
+      {
+        "tag": "BUTTON",
+        "id": null,
+        "role": null,
+        "name": "Sýna leið",
+        "type": "submit"
+      },
+      {
+        "tag": "INPUT",
+        "id": "winter-route-to-input",
+        "role": "combobox",
+        "name": null,
+        "type": "text"
+      },
+      {
+        "tag": "BUTTON",
+        "id": null,
+        "role": null,
+        "name": "Víxla upphafsstað og áfangastað",
+        "type": "button"
+      },
+      {
+        "tag": "INPUT",
+        "id": "winter-route-from-input",
+        "role": "combobox",
+        "name": null,
+        "type": "text"
+      }
+    ],
+    "noBodyStopBackward": true,
+    "clickEntry": {
+      "tag": "INPUT",
+      "id": "winter-route-from-input",
+      "role": "combobox",
+      "name": null,
+      "type": "text"
+    },
+    "regressionHalfTypedActiveMatch": {
+      "shortListOverflow": {
+        "scrollHeight": 44,
+        "clientHeight": 44,
+        "overflowing": false
+      },
+      "afterTab": {
+        "tag": "BUTTON",
+        "id": null,
+        "role": null,
+        "name": "Víxla upphafsstað og áfangastað",
+        "type": "button"
+      },
+      "confirmedIdUnchanged": "reykjavik-raudavatn",
+      "queryRevertedToConfirmedName": "Reykjavík (Rauðavatn)",
+      "submitFired": false,
+      "requestCountDelta": 0
+    },
+    "regressionNoMatch": {
+      "noMatchOverflow": {
+        "scrollHeight": 44,
+        "clientHeight": 44,
+        "overflowing": false
+      },
+      "afterTab": {
+        "tag": "BUTTON",
+        "id": null,
+        "role": null,
+        "name": "Víxla upphafsstað og áfangastað",
+        "type": "button"
+      },
+      "confirmedIdUnchanged": "reykjavik-raudavatn",
+      "queryRevertedToConfirmedName": "Reykjavík (Rauðavatn)",
+      "submitFired": false,
+      "requestCountDelta": 0
+    }
+  },
+  "w360_en": {
+    "forwardTabSequence": [
+      {
+        "tag": "A",
+        "id": null,
+        "role": null,
+        "name": null,
+        "type": null
+      },
+      {
+        "tag": "INPUT",
+        "id": "winter-route-from-input",
+        "role": "combobox",
+        "name": null,
+        "type": "text"
+      },
+      {
+        "tag": "BUTTON",
+        "id": null,
+        "role": null,
+        "name": "Swap origin and destination",
+        "type": "button"
+      },
+      {
+        "tag": "INPUT",
+        "id": "winter-route-to-input",
+        "role": "combobox",
+        "name": null,
+        "type": "text"
+      },
+      {
+        "tag": "BUTTON",
+        "id": null,
+        "role": null,
+        "name": "Show route",
+        "type": "submit"
+      },
+      {
+        "tag": "A",
+        "id": null,
+        "role": null,
+        "name": "About",
+        "type": null
+      }
+    ],
+    "fromListboxOverflow": {
+      "scrollHeight": 476,
+      "clientHeight": 238,
+      "overflowing": true
+    },
+    "toListboxOverflow": {
+      "scrollHeight": 476,
+      "clientHeight": 238,
+      "overflowing": true
+    },
+    "noBodyStopForward": true,
+    "backwardShiftTabSequence": [
+      {
+        "tag": "A",
+        "id": null,
+        "role": null,
+        "name": "About",
+        "type": null
+      },
+      {
+        "tag": "BUTTON",
+        "id": null,
+        "role": null,
+        "name": "Show route",
+        "type": "submit"
+      },
+      {
+        "tag": "INPUT",
+        "id": "winter-route-to-input",
+        "role": "combobox",
+        "name": null,
+        "type": "text"
+      },
+      {
+        "tag": "BUTTON",
+        "id": null,
+        "role": null,
+        "name": "Swap origin and destination",
+        "type": "button"
+      },
+      {
+        "tag": "INPUT",
+        "id": "winter-route-from-input",
+        "role": "combobox",
+        "name": null,
+        "type": "text"
+      }
+    ],
+    "noBodyStopBackward": true,
+    "clickEntry": {
+      "tag": "INPUT",
+      "id": "winter-route-from-input",
+      "role": "combobox",
+      "name": null,
+      "type": "text"
+    },
+    "regressionHalfTypedActiveMatch": {
+      "shortListOverflow": {
+        "scrollHeight": 44,
+        "clientHeight": 44,
+        "overflowing": false
+      },
+      "afterTab": {
+        "tag": "BUTTON",
+        "id": null,
+        "role": null,
+        "name": "Swap origin and destination",
+        "type": "button"
+      },
+      "confirmedIdUnchanged": "reykjavik-raudavatn",
+      "queryRevertedToConfirmedName": "Reykjavík (Rauðavatn)",
+      "submitFired": false,
+      "requestCountDelta": 0
+    },
+    "regressionNoMatch": {
+      "noMatchOverflow": {
+        "scrollHeight": 44,
+        "clientHeight": 44,
+        "overflowing": false
+      },
+      "afterTab": {
+        "tag": "BUTTON",
+        "id": null,
+        "role": null,
+        "name": "Swap origin and destination",
+        "type": "button"
+      },
+      "confirmedIdUnchanged": "reykjavik-raudavatn",
+      "queryRevertedToConfirmedName": "Reykjavík (Rauðavatn)",
+      "submitFired": false,
+      "requestCountDelta": 0
+    }
+  },
+  "NOT_TESTED": {
+    "touch": "Not exercised (no real touch/pointer-event emulation) -- owner step: sama aðgerð á raunverulegu snertiskjáborði.",
+    "screenReader": "Not exercised (no real AT) -- owner step: keyra VoiceOver/NVDA yfir Frá/Til/swap/Sýna leið og staðfesta kynnt heiti/stöðu.",
+    "firefoxSafari": "Only Chromium exercised this round (same engine as final-controls) -- owner step: endurtaka sömu Tab-röð í Firefox og Safari.",
+    "virtualKeyboard": "Not exercised -- owner step: prófa 'Next'/'Done' á sýndarlyklaborði á raunsíma.",
+    "real200PctZoom": "Out of scope for this round (final-controls already covers the 200%-proxy distinction)."
+  }
+}

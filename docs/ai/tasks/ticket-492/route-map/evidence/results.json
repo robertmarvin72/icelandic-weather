@@ -1,0 +1,90 @@
+{
+  "negativeControl": {
+    "tileRequestsDetected": 20
+  },
+  "holmavik_isafjordur_1280_is": {
+    "hasContainer": true,
+    "containerRect": {
+      "width": 814,
+      "height": 360
+    },
+    "hasPolylinePath": true,
+    "markerCount": 7,
+    "bodyScrollable": true,
+    "liveTileCallCount": 20,
+    "popupTextSlot0": "Hólmavík\nwinterRouteValidFor\nwinterRouteTemperature\n-2,0 °C\nwinterRouteWind\n3,0 m/s\nwinterRouteGust\n6,0 m/s\nwinterRoutePrecip\n0,4 mm",
+    "popupTextSlot1": "Hólmavík\nwinterRouteValidFor\nwinterRouteTemperature\n-2,2 °C\nwinterRouteWind\n3,3 m/s\nwinterRouteGust\n6,4 m/s\nwinterRoutePrecip\n0,0 mm",
+    "slotTextDiffers": true,
+    "popupGoneAfterEscape": false,
+    "popupGoneAfterCloseButton": true,
+    "pageScrollNotLocked": true
+  },
+  "holmavik_isafjordur_1280_en": {
+    "hasContainer": true,
+    "containerRect": {
+      "width": 814,
+      "height": 360
+    },
+    "hasPolylinePath": true,
+    "markerCount": 7,
+    "bodyScrollable": true,
+    "liveTileCallCount": 20,
+    "popupTextSlot0": "Hólmavík\nwinterRouteValidFor\nwinterRouteTemperature\n-2.0 °C\nwinterRouteWind\n3.0 m/s\nwinterRouteGust\n6.0 m/s\nwinterRoutePrecip\n0.4 mm",
+    "popupTextSlot1": "Hólmavík\nwinterRouteValidFor\nwinterRouteTemperature\n-2.2 °C\nwinterRouteWind\n3.3 m/s\nwinterRouteGust\n6.4 m/s\nwinterRoutePrecip\n0.0 mm",
+    "slotTextDiffers": true,
+    "popupGoneAfterEscape": false,
+    "popupGoneAfterCloseButton": true,
+    "pageScrollNotLocked": true
+  },
+  "holmavik_isafjordur_360_is": {
+    "hasContainer": true,
+    "containerRect": {
+      "width": 302,
+      "height": 360
+    },
+    "hasPolylinePath": true,
+    "markerCount": 7,
+    "bodyScrollable": true,
+    "liveTileCallCount": 6,
+    "popupTextSlot0": "Hólmavík\nwinterRouteValidFor\nwinterRouteTemperature\n-2,0 °C\nwinterRouteWind\n3,0 m/s\nwinterRouteGust\n6,0 m/s\nwinterRoutePrecip\n0,4 mm",
+    "popupTextSlot1": "Hólmavík\nwinterRouteValidFor\nwinterRouteTemperature\n-2,2 °C\nwinterRouteWind\n3,3 m/s\nwinterRouteGust\n6,4 m/s\nwinterRoutePrecip\n0,0 mm",
+    "slotTextDiffers": true,
+    "popupGoneAfterEscape": false,
+    "popupGoneAfterCloseButton": true,
+    "pageScrollNotLocked": true
+  },
+  "holmavik_isafjordur_360_en": {
+    "hasContainer": true,
+    "containerRect": {
+      "width": 302,
+      "height": 360
+    },
+    "hasPolylinePath": true,
+    "markerCount": 7,
+    "bodyScrollable": true,
+    "liveTileCallCount": 6,
+    "popupTextSlot0": "Hólmavík\nwinterRouteValidFor\nwinterRouteTemperature\n-2.0 °C\nwinterRouteWind\n3.0 m/s\nwinterRouteGust\n6.0 m/s\nwinterRoutePrecip\n0.4 mm",
+    "popupTextSlot1": "Hólmavík\nwinterRouteValidFor\nwinterRouteTemperature\n-2.2 °C\nwinterRouteWind\n3.3 m/s\nwinterRouteGust\n6.4 m/s\nwinterRoutePrecip\n0.0 mm",
+    "slotTextDiffers": true,
+    "popupGoneAfterEscape": false,
+    "popupGoneAfterCloseButton": true,
+    "pageScrollNotLocked": true
+  },
+  "rvkSelfossOptionSwitch": {
+    "southMarkers": 5,
+    "northMarkers": 20,
+    "markerCountDiffers": true,
+    "linePathDiffers": true
+  },
+  "vikFixed": {
+    "hasPolylinePath": false,
+    "markerCount": 7
+  },
+  "borgarnesFixed": {
+    "markerCount": 4
+  },
+  "egilsstadirSeydisfjordur": {
+    "hasPolylinePath": true,
+    "markerCount": 5
+  }
+}

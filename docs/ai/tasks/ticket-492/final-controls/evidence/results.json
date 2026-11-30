@@ -1,0 +1,298 @@
+{
+  "negativeControlPreFix": {
+    "submitFired": true,
+    "requestCount": 1,
+    "note": "Expected true/1 on the PRE-FIX code mutated back in for this one check -- proves the real-browser detector below is not a no-op."
+  },
+  "w1280_is": {
+    "enterXyzzy": {
+      "submitFired": false,
+      "requestCount": 0
+    },
+    "enterPartialMatch": {
+      "committedId": "holmavik",
+      "expanded": "false"
+    },
+    "enterClosedConfirmed": {
+      "submitFired": true,
+      "requestCountDelta": 1
+    },
+    "enterFocusOnlyUntouched": {
+      "submitFired": true,
+      "requestCountDelta": 1
+    },
+    "scrollJumpCheck": {
+      "scrollYBefore": 0,
+      "scrollYAfter": 0,
+      "pageJumped": false,
+      "activeOptionVisibleInListbox": true
+    },
+    "f4": {
+      "domOrder": [
+        "from-or-to-input",
+        "swap",
+        "from-or-to-input",
+        "submit"
+      ],
+      "fromBox": {
+        "x": 216,
+        "y": 273,
+        "width": 320,
+        "height": 42
+      },
+      "toBox": {
+        "x": 672,
+        "y": 273,
+        "width": 320,
+        "height": 42
+      },
+      "swapBox": {
+        "x": 620,
+        "y": 279,
+        "width": 40,
+        "height": 40
+      },
+      "submitBox": {
+        "x": 216,
+        "y": 331,
+        "width": 848,
+        "height": 36
+      },
+      "swapBetweenFieldsHorizontally": true,
+      "stackedOnMobile": null,
+      "swapTouchTargetAtLeast40px": true,
+      "fontSizePxAtLeast16": true
+    },
+    "tabSequence": [
+      "text",
+      "Víxla upphafsstað og áfangastað",
+      "combobox",
+      "BODY"
+    ]
+  },
+  "w1280_en": {
+    "enterXyzzy": {
+      "submitFired": false,
+      "requestCount": 0
+    },
+    "enterPartialMatch": {
+      "committedId": "holmavik",
+      "expanded": "false"
+    },
+    "enterClosedConfirmed": {
+      "submitFired": true,
+      "requestCountDelta": 1
+    },
+    "enterFocusOnlyUntouched": {
+      "submitFired": true,
+      "requestCountDelta": 1
+    },
+    "scrollJumpCheck": {
+      "scrollYBefore": 0,
+      "scrollYAfter": 0,
+      "pageJumped": false,
+      "activeOptionVisibleInListbox": true
+    },
+    "f4": {
+      "domOrder": [
+        "from-or-to-input",
+        "swap",
+        "from-or-to-input",
+        "submit"
+      ],
+      "fromBox": {
+        "x": 216,
+        "y": 273,
+        "width": 320,
+        "height": 42
+      },
+      "toBox": {
+        "x": 672,
+        "y": 273,
+        "width": 320,
+        "height": 42
+      },
+      "swapBox": {
+        "x": 620,
+        "y": 279,
+        "width": 40,
+        "height": 40
+      },
+      "submitBox": {
+        "x": 216,
+        "y": 331,
+        "width": 848,
+        "height": 36
+      },
+      "swapBetweenFieldsHorizontally": true,
+      "stackedOnMobile": null,
+      "swapTouchTargetAtLeast40px": true,
+      "fontSizePxAtLeast16": true
+    },
+    "tabSequence": [
+      "text",
+      "Swap origin and destination",
+      "combobox",
+      "BODY"
+    ]
+  },
+  "w360_is": {
+    "enterXyzzy": {
+      "submitFired": false,
+      "requestCount": 0
+    },
+    "enterPartialMatch": {
+      "committedId": "holmavik",
+      "expanded": "false"
+    },
+    "enterClosedConfirmed": {
+      "submitFired": true,
+      "requestCountDelta": 1
+    },
+    "enterFocusOnlyUntouched": {
+      "submitFired": true,
+      "requestCountDelta": 1
+    },
+    "scrollJumpCheck": {
+      "scrollYBefore": 90,
+      "scrollYAfter": 90,
+      "pageJumped": false,
+      "activeOptionVisibleInListbox": true
+    },
+    "f4": {
+      "domOrder": [
+        "from-or-to-input",
+        "swap",
+        "from-or-to-input",
+        "submit"
+      ],
+      "fromBox": {
+        "x": 16,
+        "y": 253,
+        "width": 320,
+        "height": 42
+      },
+      "toBox": {
+        "x": 16,
+        "y": 391,
+        "width": 320,
+        "height": 42
+      },
+      "swapBox": {
+        "x": 16,
+        "y": 311,
+        "width": 40,
+        "height": 40
+      },
+      "submitBox": {
+        "x": 16,
+        "y": 449,
+        "width": 328,
+        "height": 36
+      },
+      "swapBetweenFieldsHorizontally": null,
+      "stackedOnMobile": true,
+      "swapTouchTargetAtLeast40px": true,
+      "fontSizePxAtLeast16": true
+    },
+    "tabSequence": [
+      "text",
+      "Víxla upphafsstað og áfangastað",
+      "combobox",
+      "BODY"
+    ]
+  },
+  "w360_en": {
+    "enterXyzzy": {
+      "submitFired": false,
+      "requestCount": 0
+    },
+    "enterPartialMatch": {
+      "committedId": "holmavik",
+      "expanded": "false"
+    },
+    "enterClosedConfirmed": {
+      "submitFired": true,
+      "requestCountDelta": 1
+    },
+    "enterFocusOnlyUntouched": {
+      "submitFired": true,
+      "requestCountDelta": 1
+    },
+    "scrollJumpCheck": {
+      "scrollYBefore": 106,
+      "scrollYAfter": 106,
+      "pageJumped": false,
+      "activeOptionVisibleInListbox": true
+    },
+    "f4": {
+      "domOrder": [
+        "from-or-to-input",
+        "swap",
+        "from-or-to-input",
+        "submit"
+      ],
+      "fromBox": {
+        "x": 16,
+        "y": 253,
+        "width": 320,
+        "height": 42
+      },
+      "toBox": {
+        "x": 16,
+        "y": 391,
+        "width": 320,
+        "height": 42
+      },
+      "swapBox": {
+        "x": 16,
+        "y": 311,
+        "width": 40,
+        "height": 40
+      },
+      "submitBox": {
+        "x": 16,
+        "y": 449,
+        "width": 328,
+        "height": 36
+      },
+      "swapBetweenFieldsHorizontally": null,
+      "stackedOnMobile": true,
+      "swapTouchTargetAtLeast40px": true,
+      "fontSizePxAtLeast16": true
+    },
+    "tabSequence": [
+      "text",
+      "Swap origin and destination",
+      "combobox",
+      "BODY"
+    ]
+  },
+  "zoomProxy200pct": {
+    "label": "PROXY ONLY -- 640x450 CSS px at deviceScaleFactor 2, not a real browser pinch/Ctrl-+ zoom",
+    "fromBox": {
+      "x": 24,
+      "y": 221,
+      "width": 264,
+      "height": 42
+    },
+    "toBox": {
+      "x": 352,
+      "y": 221,
+      "width": 264,
+      "height": 42
+    },
+    "swapBox": {
+      "x": 300,
+      "y": 227,
+      "width": 40,
+      "height": 40
+    },
+    "noHorizontalOverflow": true
+  },
+  "NOT_TESTED": {
+    "realBrowserPinchOrCtrlZoom": "Not exercised by this script (Playwright has no real OS/browser zoom gesture) -- owner step: Ctrl/Cmd + upp í 200% á /winter-route; opna Frá-listann, velja stað, lesa veðurgildin.",
+    "touch": "Not exercised (no real touch/pointer-event emulation beyond click/tap simulation) -- owner step: sömu aðgerð á raunverulegu snertiskjáborði.",
+    "screenReader": "Not exercised (no real AT) -- owner step: keyra VoiceOver/NVDA yfir Frá/Til/swap/Sýna leið og staðfesta kynnt heiti/stöðu."
+  }
+}

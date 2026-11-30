@@ -270,6 +270,48 @@ describe("GET /api/winter-route", () => {
     expect(res.body.segments[3].category).toBe("closed");
     expect(res.body.segments.filter((s) => s.category === "closed")).toHaveLength(1);
   });
+
+  // Ticket #492, route-map round 2, R4/V5(c) (result-review.md) -- the
+  // Q1 lat/lon addition had unit coverage on fetchRoadPoints/
+  // buildNoticePayload directly, but no test proved it actually reaches
+  // the real HANDLER's own JSON response. One real-handler, stubbed-
+  // upstream contract test: a point with valid Breidd/Lengd gets a
+  // numeric lat/lon on its notice in segments[].notices[], and a point
+  // with an out-of-frame Breidd/Lengd gets null (never a guessed value).
+  it("Round 2, V5(c): segments[].notices[] carries real lat/lon from the point feed's Breidd/Lengd (valid and null)", async () => {
+    const idA = WINTER_ROUTE_IDBUTUR_LIST[0];
+    const idB = WINTER_ROUTE_IDBUTUR_LIST[1];
+    global.fetch = vi.fn().mockImplementation((url) => {
+      if (String(url).includes("faerdpunktar")) {
+        return Promise.resolve(
+          okJsonResponse([
+            {
+              IdButur: idA, IdPunktur: 1, Astand: "VEGAVINNA",
+              DagsSkrad: "2026-11-03T17:00:00Z", GildirTil: "2099-01-01T00:00:00Z",
+              DagsKeyrtUt: "2026-11-03T17:05:00Z", Breidd: 65.5, Lengd: -20.5,
+            },
+            {
+              IdButur: idB, IdPunktur: 2, Astand: "VEGAVINNA",
+              DagsSkrad: "2026-11-03T17:00:00Z", GildirTil: "2099-01-01T00:00:00Z",
+              DagsKeyrtUt: "2026-11-03T17:05:00Z", Breidd: 10, Lengd: 10, // outside the Iceland frame
+            },
+          ])
+        );
+      }
+      return Promise.resolve(okJsonResponse(WINTER_ROUTE_IDBUTUR_LIST.map(validSegmentRow)));
+    });
+    delete process.env.OPEN_METEO_API_KEY;
+
+    const res = makeRes();
+    await handler(makeReq(), res);
+
+    const segA = res.body.segments.find((s) => s.idButur === idA);
+    const segB = res.body.segments.find((s) => s.idButur === idB);
+    expect(segA.notices[0].lat).toBe(65.5);
+    expect(segA.notices[0].lon).toBe(-20.5);
+    expect(segB.notices[0].lat).toBeNull();
+    expect(segB.notices[0].lon).toBeNull();
+  });
 });
 
 describe("Ticket #491, B2 — routeId validation", () => {

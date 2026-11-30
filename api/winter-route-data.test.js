@@ -255,6 +255,28 @@ describe("GET /api/winter-route-data", () => {
     expect(section.notices[0].status).toBe("expired");
   });
 
+  // Ticket #492, route-map round 2, R4/V5(c) (result-review.md) -- same
+  // gap as winter-route.test.js: the Q1 lat/lon addition had unit
+  // coverage on fetchRoadPoints/buildNoticePayload directly, but no test
+  // proved it reaches THIS handler's own JSON response.
+  it("Round 2, V5(c): roadSections[].notices[] carries real lat/lon from the point feed's Breidd/Lengd (valid and null)", async () => {
+    const points = [
+      validPointRow(905070037, { Breidd: 65.6, Lengd: -21.1 }),
+      validPointRow(905080037, { IdPunktur: 2, Breidd: 10, Lengd: 10 }), // outside the Iceland frame
+    ];
+    const stub = fullStubFetch({ pointRows: points });
+    global.fetch = stub.fn;
+    const res = makeRes();
+    await handler(makeReq("GET", { from: "budardalur", to: "holmavik", geometryId: FORWARD_GEOMETRY_ID }), res);
+
+    const sectionA = res.body.roadSections.find((s) => s.idButur === 905070037);
+    const sectionB = res.body.roadSections.find((s) => s.idButur === 905080037);
+    expect(sectionA.notices[0].lat).toBe(65.6);
+    expect(sectionA.notices[0].lon).toBe(-21.1);
+    expect(sectionB.notices[0].lat).toBeNull();
+    expect(sectionB.notices[0].lon).toBeNull();
+  });
+
   it("missing row (segment feed has no row for an IdButur) classifies as segmentDataAvailable:false, never a fabricated 'passable'", async () => {
     const rows = EXPECTED_IDBUTUR.filter((id) => id !== 805030037).map((id) => validSegmentRow(id));
     const stub = fullStubFetch({ segmentRows: rows });

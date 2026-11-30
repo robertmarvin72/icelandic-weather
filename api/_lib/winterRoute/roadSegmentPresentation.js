@@ -23,6 +23,11 @@ export function computePointsFeedUnavailableOrStale(pointsResult, now) {
   return exportFreshness(pointsResult.feedDagsKeyrtUt ?? null, now).isStale;
 }
 
+// Ticket #492, route-map, Q1 -- additive only: `lat`/`lon` pass through
+// whatever `fetchRoadPoints` already decided (finite, within the
+// registered Iceland frame, or null) -- this function does no validation
+// of its own, never derives a coordinate from anything else. Every other
+// field/behavior here is unchanged.
 export function buildNoticePayload(notice) {
   return {
     idPunktur: notice.idPunktur,
@@ -33,6 +38,8 @@ export function buildNoticePayload(notice) {
     dagsSkrad: notice.dagsSkrad,
     gildirTil: notice.gildirTil,
     status: notice.status,
+    lat: notice.lat ?? null,
+    lon: notice.lon ?? null,
   };
 }
 

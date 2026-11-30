@@ -47,6 +47,28 @@ function normalizeConditionFields(row) {
   };
 }
 
+// Ticket #492, route-map, Q1 -- a deliberately generous Iceland bounding
+// frame, used only to sanity-check the upstream feed's own raw WGS84
+// Breidd/Lengd fields before trusting them (never to "correct" a bad
+// value, only to decide whether to pass it through at all). Same numeric
+// frame as the frontend's own independent copy in
+// src/lib/winterRouteProjection.js (that file validates a DIFFERENT
+// thing -- its own EPSG:3057 reverse-projection output -- so the two
+// copies are not shared code across the api/<->src boundary, just
+// deliberately the same real-world frame).
+const ICELAND_LAT_MIN = 62;
+const ICELAND_LAT_MAX = 68;
+const ICELAND_LON_MIN = -26;
+const ICELAND_LON_MAX = -11;
+
+function finiteIcelandLatLon(lat, lon) {
+  if (typeof lat !== "number" || !Number.isFinite(lat)) return null;
+  if (typeof lon !== "number" || !Number.isFinite(lon)) return null;
+  if (lat < ICELAND_LAT_MIN || lat > ICELAND_LAT_MAX) return null;
+  if (lon < ICELAND_LON_MIN || lon > ICELAND_LON_MAX) return null;
+  return { lat, lon };
+}
+
 function rowIsClosed(fields) {
   return (
     categorizeAstandYfirbord(fields.astandYfirbord) === SEGMENT_CATEGORY.CLOSED ||
@@ -124,6 +146,13 @@ export async function fetchRoadPoints(idButurList = WINTER_ROUTE_IDBUTUR_LIST, f
   for (const row of result.data) {
     const idButur = normalizeIdButur(row?.IdButur);
     if (idButur == null || !idSet.has(idButur)) continue;
+    // Ticket #492, route-map, Q1 -- additive only: the raw feed's own WGS84
+    // Breidd/Lengd, passed through as lat/lon ONLY when both are finite
+    // numbers within the registered Iceland frame (never geocoded/derived
+    // from anything else, never "corrected"); otherwise null, same as a
+    // field genuinely absent from the feed. This adds two fields to the
+    // existing point shape and changes nothing else here.
+    const latLon = finiteIcelandLatLon(row?.Breidd, row?.Lengd);
     points.push({
       idButur,
       idPunktur: normalizeIdButur(row?.IdPunktur),
@@ -132,6 +161,8 @@ export async function fetchRoadPoints(idButurList = WINTER_ROUTE_IDBUTUR_LIST, f
       lysingEn: truncatedText(row.LysingEn),
       dagsSkrad: typeof row.DagsSkrad === "string" ? row.DagsSkrad : null,
       gildirTil: typeof row.GildirTil === "string" ? row.GildirTil : null,
+      lat: latLon ? latLon.lat : null,
+      lon: latLon ? latLon.lon : null,
     });
   }
 

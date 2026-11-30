@@ -22,7 +22,24 @@ describe("buildNoticePayload", () => {
     expect(buildNoticePayload(notice)).toEqual({
       idPunktur: 1, astand: "VEGAVINNA", category: expect.any(String),
       lysing: "is", lysingEn: "en", dagsSkrad: "d", gildirTil: "g", status: "active",
+      lat: null, lon: null,
     });
+  });
+
+  // Ticket #492, route-map, Q1 -- additive: lat/lon pass through
+  // whatever the caller already decided, with no validation of its own.
+  it("passes through a valid lat/lon unchanged", () => {
+    const notice = { idPunktur: 1, astand: "VEGAVINNA", status: "active", lat: 65.035293, lon: -13.872839 };
+    const result = buildNoticePayload(notice);
+    expect(result.lat).toBe(65.035293);
+    expect(result.lon).toBe(-13.872839);
+  });
+
+  it("a notice with no lat/lon at all gets null, not undefined", () => {
+    const notice = { idPunktur: 1, astand: "VEGAVINNA", status: "active" };
+    const result = buildNoticePayload(notice);
+    expect(result.lat).toBeNull();
+    expect(result.lon).toBeNull();
   });
 });
 

@@ -25,6 +25,31 @@ vi.mock("react-helmet-async", () => ({
   Helmet: ({ children }) => <>{children}</>,
 }));
 
+// Ticket #492, route-map -- Leaflet/react-leaflet are mocked in every
+// jsdom component test (same established convention as src/MapView.test.jsx's
+// own local mock): real Leaflet does not render reliably in jsdom (no
+// real layout/canvas/ResizeObserver), so real-map rendering is verified
+// ONLY by the route-map round's own Playwright evidence, never here.
+// This mock renders inspectable plain DOM instead of a real map.
+vi.mock("leaflet", () => ({
+  default: {
+    divIcon: (opts) => opts,
+    latLngBounds: (pts) => ({
+      isValid: () => pts.length > 0,
+      getCenter: () => ({ lat: 65, lng: -19 }),
+    }),
+  },
+}));
+vi.mock("react-leaflet", () => ({
+  MapContainer: ({ children }) => <div>{children}</div>, // the real component wraps itself in the testid div
+  TileLayer: ({ url, attribution }) => <div data-testid="map-tile-layer" data-url={url} data-attribution={attribution} />,
+  Polyline: ({ positions }) => <div data-testid="map-polyline" data-points={JSON.stringify(positions)} />,
+  Marker: ({ children, position }) => <div data-testid="map-marker" data-position={JSON.stringify(position)}>{children}</div>,
+  Popup: ({ children }) => <div data-testid="map-popup">{children}</div>,
+  ZoomControl: () => <div data-testid="map-zoom-control" />,
+  useMap: () => ({ fitBounds: vi.fn(), invalidateSize: vi.fn() }),
+}));
+
 // localStorage persists across tests within this file (jsdom does not
 // reset it automatically); an EN test's own `localStorage.setItem("lang",
 // ...)` would otherwise leak into every later test, which defaults to IS.

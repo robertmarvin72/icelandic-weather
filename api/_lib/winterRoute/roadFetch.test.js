@@ -198,3 +198,50 @@ describe("fetchRoadPoints — filters to our 13 IDBUTUR, never carries Aths/Aths
     expect(result.points[0].idPunktur).toBe(67861);
   });
 });
+
+// Ticket #492, route-map, Q1 -- additive lat/lon, passed through from the
+// feed's own Breidd/Lengd ONLY when finite and within the registered
+// Iceland frame; every other point field/behavior is unchanged.
+describe("fetchRoadPoints — Q1 additive lat/lon", () => {
+  it("a valid, in-frame Breidd/Lengd is passed through as lat/lon unchanged", async () => {
+    global.fetch.mockResolvedValue(
+      jsonResponse([{ IdButur: WINTER_ROUTE_IDBUTUR_LIST[0], IdPunktur: 1, Astand: "VEGAVINNA", Breidd: 65.035293, Lengd: -13.872839 }])
+    );
+    const result = await fetchRoadPoints();
+    expect(result.points[0].lat).toBe(65.035293);
+    expect(result.points[0].lon).toBe(-13.872839);
+  });
+
+  it("a row with no Breidd/Lengd at all gets lat:null, lon:null", async () => {
+    global.fetch.mockResolvedValue(jsonResponse([{ IdButur: WINTER_ROUTE_IDBUTUR_LIST[0], IdPunktur: 1, Astand: "VEGAVINNA" }]));
+    const result = await fetchRoadPoints();
+    expect(result.points[0].lat).toBeNull();
+    expect(result.points[0].lon).toBeNull();
+  });
+
+  it.each([
+    ["NaN Breidd", NaN, -13.872839],
+    ["non-numeric Breidd (string)", "65.0", -13.872839],
+    ["null Lengd", 65.035293, null],
+    ["Breidd outside the Iceland frame (way south)", 10, -13.872839],
+    ["Lengd outside the Iceland frame (way east)", 65.035293, 50],
+    ["+Infinity Breidd", Infinity, -13.872839],
+  ])("%s -> lat:null, lon:null (never a partial/'corrected' coordinate)", async (_label, Breidd, Lengd) => {
+    global.fetch.mockResolvedValue(jsonResponse([{ IdButur: WINTER_ROUTE_IDBUTUR_LIST[0], IdPunktur: 1, Astand: "VEGAVINNA", Breidd, Lengd }]));
+    const result = await fetchRoadPoints();
+    expect(result.points[0].lat).toBeNull();
+    expect(result.points[0].lon).toBeNull();
+  });
+
+  it("existing fields (idButur/idPunktur/astand/lysing/dagsSkrad/gildirTil) are unaffected by the new lat/lon fields", async () => {
+    global.fetch.mockResolvedValue(
+      jsonResponse([{ IdButur: WINTER_ROUTE_IDBUTUR_LIST[0], IdPunktur: 1, Astand: "VEGAVINNA", Lysing: "is", LysingEn: "en", DagsSkrad: "d", GildirTil: "g", Breidd: 65.035293, Lengd: -13.872839 }])
+    );
+    const result = await fetchRoadPoints();
+    expect(result.points[0]).toEqual({
+      idButur: WINTER_ROUTE_IDBUTUR_LIST[0], idPunktur: 1, astand: "VEGAVINNA",
+      lysing: "is", lysingEn: "en", dagsSkrad: "d", gildirTil: "g",
+      lat: 65.035293, lon: -13.872839,
+    });
+  });
+});

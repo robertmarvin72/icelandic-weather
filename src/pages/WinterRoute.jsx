@@ -42,8 +42,11 @@ import {
   formatWinterRouteHourFull,
   formatWinterRouteHourValueText,
   winterRouteTimeSliderMarks,
+  winterRouteNoticeStatusPresentation,
+  winterRouteNoticeDisplayText,
 } from "../lib/winterRoutePresentation";
 import { winterRouteSurfaceDisplayCategory, winterRouteUnknownAdditionCode } from "../lib/winterRouteRoadConditionCodes";
+import WinterRouteMap from "./WinterRouteMap";
 import {
   WINTER_ROUTE_OPTIONS,
   DEFAULT_WINTER_ROUTE_ID,
@@ -199,8 +202,7 @@ function SegmentRow({ segment, t, lang, edgeSegmentNote = null, compact = false,
             // pill/treatment; this notice individually is still expired and
             // keeps saying so, just without the extra emphasis, since the
             // segment-level closure is what should read as current).
-            const isProminentExpiredClosure =
-              notice.astand === "ALLUR_AKSTUR_BANN" && notice.status === "expired" && segment.category !== "closed";
+            const { isProminentExpiredClosure, statusKey, showStatusSuffix } = winterRouteNoticeStatusPresentation(notice, segment.category);
 
             if (isProminentExpiredClosure) {
               return (
@@ -216,13 +218,7 @@ function SegmentRow({ segment, t, lang, edgeSegmentNote = null, compact = false,
             // R4(3)/V4(3) -- an unclassified (or any) notice without its
             // own lysing/lysingEn text falls back to its raw `astand`
             // code as plain text, rather than rendering blank.
-            const noticeText = (lang === "en" ? notice.lysingEn || notice.lysing : notice.lysing) || notice.astand;
-            const statusKey =
-              notice.status === "active"
-                ? "winterRouteNoticeActive"
-                : notice.status === "expired"
-                  ? "winterRouteNoticeExpired"
-                  : "winterRouteNoticeUnknownValidity";
+            const noticeText = winterRouteNoticeDisplayText(notice, lang);
             // source.md "Sýna tilkynningar beint" / carried P5 -- an
             // active notice's own "— Tilkynning í gildi" suffix is
             // dropped: the notice is already shown by default (it would
@@ -233,7 +229,7 @@ function SegmentRow({ segment, t, lang, edgeSegmentNote = null, compact = false,
             return (
               <li key={notice.idPunktur ?? `${segment.idButur}-${notice.astand}`} className="text-xs text-slate-600 dark:text-slate-300">
                 <span className="font-medium">{noticeText}</span>
-                {notice.status !== "active" ? <> — {t(statusKey)}</> : null}
+                {showStatusSuffix ? <> — {t(statusKey)}</> : null}
               </li>
             );
           })}
@@ -301,6 +297,20 @@ function PlaceField({ idPrefix, label, searchLabel, noResultsText, value, onChan
   const flat = [...ringPlaces, ...westfjordsPlaces, ...otherPlaces];
   const activeOption = activeIndex >= 0 ? flat[activeIndex] : null;
 
+  // Ticket #492, final-controls, F2 -- move the highlighted option into
+  // view on every activeOption change, but only via a real DOM node AFTER
+  // render (never inside handleKeyDown itself, where the list for the
+  // very first ArrowDown doesn't exist yet). Guarded with `?.()` because
+  // jsdom has no `Element.prototype.scrollIntoView` at all -- an unguarded
+  // call throws and fails unrelated tests the moment typing sets
+  // activeIndex to 0. Deliberately skipped while closed, on swap, and on
+  // a confirmed-value change -- those never move a highlighted option.
+  useEffect(() => {
+    if (!open || !activeOption) return;
+    const el = document.getElementById(`${idPrefix}-option-${activeOption.id}`);
+    el?.scrollIntoView?.({ block: "nearest" });
+  }, [open, activeOption, idPrefix]);
+
   function commit(place) {
     onChange(place.id);
     setQuery(lang === "en" ? place.nameEn : place.nameIs);
@@ -334,6 +344,18 @@ function PlaceField({ idPrefix, label, searchLabel, noResultsText, value, onChan
       if (open && activeOption) {
         e.preventDefault();
         commit(activeOption);
+      } else if (open && !activeOption && (filtering || query !== winterRoutePlaceName(value, lang))) {
+        // Ticket #492, final-controls, F1 -- the user has typed something
+        // that matches no option (no activeOption to commit), so Enter
+        // must not fall through to a native submit carrying the OLD
+        // confirmed id while stale/non-matching text sits in the field.
+        // Deliberately narrower than "while the list is open": `onFocus`
+        // always opens the list (activeIndex -1, filtering false, query =
+        // confirmed name), so a field that was only ever focused and never
+        // typed in must still submit normally on Enter -- `filtering` (or
+        // a query that no longer matches the confirmed name) is what
+        // actually distinguishes "typed, no match" from "merely focused".
+        e.preventDefault();
       }
     } else if (e.key === "Escape") {
       if (open) {
@@ -405,6 +427,16 @@ function PlaceField({ idPrefix, label, searchLabel, noResultsText, value, onChan
             id={listboxId}
             role="listbox"
             aria-label={label}
+            // Ticket #492, tab-focus, T1 -- this div has no focusable
+            // descendants (options carry no tabindex) but IS a scrollable
+            // overflow-auto container once its content overflows
+            // max-h-60; Chromium makes such a scroller a real Tab stop in
+            // its own right. Tabbing into it then landing on <body> once
+            // onBlur's revert() removes it is the measured root cause of
+            // the Tab->BODY jump -- tabIndex={-1} removes it from the
+            // sequential focus order entirely (mouse/click selection is
+            // unaffected; only keyboard Tab stops are in scope here).
+            tabIndex={-1}
             className="absolute z-10 mt-1 max-h-60 w-full max-w-xs overflow-auto rounded-lg border border-slate-300 bg-white py-1 shadow-lg dark:border-slate-700 dark:bg-slate-900"
           >
             {hasNoRealMatches ? (
@@ -1034,7 +1066,16 @@ function WinterRouteTimeSlider({ availableHours, selectedHour, effectiveHour, ha
 // DOM order: RoadOverviewSection now comes BEFORE the time control, which
 // sits directly above `role="table"` with nothing else between them (the
 // weather heading/notes/stale-line all moved to above the control).
-function WinterRouteDataView({ data, t, lang, sectionCoverageNote = false }) {
+function WinterRouteDataView({
+  data,
+  t,
+  lang,
+  sectionCoverageNote = false,
+  isFixedRoute = false,
+  routeCoordinates = null,
+  estimatedConnectorLengthM = 0,
+  mapRouteKey = null,
+}) {
   const now = useNowTicking();
   const availableHours = useMemo(() => {
     const hours = data.forecast.available ? data.forecast.window.expectedHours : [];
@@ -1115,6 +1156,18 @@ function WinterRouteDataView({ data, t, lang, sectionCoverageNote = false }) {
       <div className="mt-6">
         <RoadOverviewSection data={data} roadExportedAtText={roadExportedAtText} t={t} lang={lang} sectionCoverageNote={sectionCoverageNote} />
       </div>
+
+      <WinterRouteMap
+        coordinates={routeCoordinates}
+        isFixedRoute={isFixedRoute}
+        forecastPoints={data.forecast.available ? data.forecast.points : []}
+        roadSections={data.roadSections}
+        effectiveHour={effectiveHour}
+        estimatedConnectorLengthM={estimatedConnectorLengthM}
+        lang={lang}
+        t={t}
+        routeKey={mapRouteKey}
+      />
 
       <section className="mt-6">
         <h3 id="winter-route-data-weather-heading" className="text-sm font-semibold text-slate-700 dark:text-slate-200">
@@ -1394,6 +1447,13 @@ function WinterRouteGeometrySection({ t, lang, onAppliedChange }) {
   const dataGeometryId = isDataEligible && !isFixedRoute ? view.payload.geometryId : null;
   const dataOption = isDataEligible && !isFixedRoute && isRingPair ? ringSelectedOption : null;
   const currentDataKey = isDataEligible && !isFixedRoute && dataGeometryId ? `${applied.from}|${applied.to}|${dataOption ?? ""}|${dataGeometryId}` : null;
+  // Ticket #492, route-map -- a stable identity string for the map's own
+  // fitBounds re-trigger (never the hour/popup state): fixed routes have
+  // no geometryId at all, so they get their own routeId-based key instead
+  // of `currentDataKey` (which is `null` for them).
+  const mapRouteKey = isDataEligible
+    ? (isFixedRoute ? `fixed|${applied.from}|${applied.to}|${view.payload.routeId}` : currentDataKey)
+    : null;
   const isDataLoading = !isFixedRoute && dataRequestState.loading && dataRequestState.key === currentDataKey;
   const dataView = isFixedRoute
     ? { ok: true, payload: view.payload }
@@ -1455,7 +1515,7 @@ function WinterRouteGeometrySection({ t, lang, onAppliedChange }) {
 
   return (
     <div ref={sectionRef} className="mt-6">
-      <form onSubmit={handleSubmit} className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+      <form onSubmit={handleSubmit} className="grid grid-cols-1 gap-3 sm:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]">
         <PlaceField
           idPrefix="winter-route-from"
           label={t("winterRouteFromLabel")}
@@ -1466,6 +1526,24 @@ function WinterRouteGeometrySection({ t, lang, onAppliedChange }) {
           lang={lang}
           t={t}
         />
+        {/* Ticket #492, final-controls, F4 -- ONE swap control, placed in
+            the grid BETWEEN the two PlaceFields so DOM/Tab order is always
+            From -> swap -> To -> Show route, on both desktop (3-column
+            grid, button in the middle column) and mobile (single column,
+            where this placement is already the natural stacked order --
+            no second, responsive-duplicate button). "⇄" reads as a
+            horizontal swap on desktop; rotated 90deg on the stacked mobile
+            layout so the glyph still visually points between the two
+            fields it swaps. */}
+        <button
+          type="button"
+          onClick={handleSwap}
+          aria-label={t("winterRouteSwapLabel")}
+          title={t("winterRouteSwapLabel")}
+          className="flex h-10 w-10 items-center justify-center self-start justify-self-start rotate-90 rounded-lg border border-slate-300 bg-white text-base text-slate-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 sm:self-end sm:rotate-0"
+        >
+          ⇄
+        </button>
         <PlaceField
           idPrefix="winter-route-to"
           label={t("winterRouteToLabel")}
@@ -1476,24 +1554,14 @@ function WinterRouteGeometrySection({ t, lang, onAppliedChange }) {
           lang={lang}
           t={t}
         />
-        <div className="flex items-center gap-3 sm:col-span-2">
-          <button
-            type="button"
-            onClick={handleSwap}
-            aria-label={t("winterRouteSwapLabel")}
-            className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
-          >
-            ⇄
-          </button>
-          <button
-            ref={submitRef}
-            type="submit"
-            disabled={submitDisabled}
-            className="rounded-lg bg-sky-600 px-4 py-2 text-sm font-medium text-white disabled:opacity-60"
-          >
-            {t("winterRouteShowRouteButton")}
-          </button>
-        </div>
+        <button
+          ref={submitRef}
+          type="submit"
+          disabled={submitDisabled}
+          className="rounded-lg bg-sky-600 px-4 py-2 text-sm font-medium text-white disabled:opacity-60 sm:col-span-3"
+        >
+          {t("winterRouteShowRouteButton")}
+        </button>
       </form>
 
       <div role="status" aria-live="polite" className="mt-4 rounded-xl border border-slate-200/70 bg-white/70 px-4 py-3 dark:border-slate-800/70 dark:bg-slate-900/70">
@@ -1563,6 +1631,10 @@ function WinterRouteGeometrySection({ t, lang, onAppliedChange }) {
               t={t}
               lang={lang}
               sectionCoverageNote={isFixedRoute && view.payload.routeId === "raudavatn-borgarnes"}
+              isFixedRoute={isFixedRoute}
+              routeCoordinates={isFixedRoute ? null : view.payload.coordinates}
+              estimatedConnectorLengthM={isFixedRoute ? 0 : (view.payload.estimatedConnectorLengthM ?? 0)}
+              mapRouteKey={mapRouteKey}
             />
           ) : null}
         </div>

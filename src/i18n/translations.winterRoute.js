@@ -11,6 +11,37 @@ export const winterRouteTranslations = {
     winterRouteSectionCoverageNote:
       "Road-condition data for some sections may cover a longer stretch of road than the part this route actually uses.",
 
+    // Ticket #492, route-map.
+    winterRouteMapHeading: "Map",
+    winterRouteMapOpenAction: "See route on map",
+    winterRouteMapCloseAction: "Hide map",
+    winterRouteMapLoading: "Loading map…",
+    winterRouteMapRouteEnd: "Route end",
+    // Ticket #492, route-map round 2, R3/V2 -- a dedicated start-side key:
+    // the two end-of-line markers must not share one ambiguous label.
+    winterRouteMapRouteStart: "Route start",
+    winterRouteMapNoLineFixed: "A route line is not available for this route.",
+    winterRouteMapUnavailable: "Map not available for this route.",
+    winterRouteMapEstimatedConnectorNote: "A short section of this route is an estimated connector, not a mapped road line.",
+    winterRouteMapPlanarLengthCaveat: "Length and positions are planar map measurements, not a confirmed driving route.",
+    winterRouteMapNoticeSectionOnly: "Shown by its road section — not confirmed to sit on the drawn line.",
+    // Ticket #492, route-map round 2, R1/V3 -- replaces the non-existent
+    // winterRouteValidFor/winterRouteTemperature/winterRouteWind/
+    // winterRouteGust/winterRoutePrecip keys the popup used to call (dead
+    // legacy names removed in an earlier round, never noticed here until
+    // Jonesy's result-review): the popup now reuses the SAME
+    // winterRouteTableColumn*/winterRouteUnknownWeatherSymbol keys the
+    // weather table itself uses, plus this one new "valid for" line.
+    winterRouteMapForecastValidFor: "Forecast for: {time}",
+    // Ticket #492, route-map round 2, R3/V2 -- an i18n'd marker title for
+    // the notice marker (accessible name via react-leaflet's own `title`
+    // prop); "{section}" is the road section's own display name.
+    winterRouteMapNoticeMarkerTitle: "Notice: {section}",
+    // Ticket #492, route-map round 2, V7(a) -- custom ZoomControl titles,
+    // replacing Leaflet's own hardcoded English "Zoom in"/"Zoom out".
+    winterRouteMapZoomInTitle: "Zoom in",
+    winterRouteMapZoomOutTitle: "Zoom out",
+
     winterRouteCategoryPassable: "Passable",
     winterRouteCategoryHazardNotice: "Caution — notice",
     winterRouteCategoryOutOfService: "Out of service",
@@ -76,7 +107,10 @@ export const winterRouteTranslations = {
     // Westfjords groups above.
     winterRouteGroupOtherLabel: "Other supported places",
     winterRouteNoSearchResults: "No place matches this search.",
-    winterRouteSwapLabel: "Swap From and To",
+    // Ticket #492, final-controls, F5 -- accessible name for the single
+    // swap control between the From/To fields; kept under the SAME key
+    // (only the value changed) so no caller/test needs a key rename.
+    winterRouteSwapLabel: "Swap origin and destination",
     winterRouteShowRouteButton: "Show route",
     winterRouteRetryButton: "Try again",
     winterRouteSelectionChangedNotice: "Your selection has changed — press “Show route” to see the new result.",
@@ -168,6 +202,23 @@ export const winterRouteTranslations = {
     winterRouteSectionCoverageNote:
       "Færðargögn fyrir suma kafla geta náð yfir lengri vegkafla en þann hluta sem þessi leið notar.",
 
+    // Ticket #492, route-map.
+    winterRouteMapHeading: "Kort",
+    winterRouteMapOpenAction: "Sjá leið á korti",
+    winterRouteMapCloseAction: "Fela kort",
+    winterRouteMapLoading: "Hleð korti…",
+    winterRouteMapRouteEnd: "Endi leiðar",
+    winterRouteMapRouteStart: "Upphaf leiðar",
+    winterRouteMapNoLineFixed: "Línuteikning er ekki til fyrir þessa leið.",
+    winterRouteMapUnavailable: "Kort ekki tiltækt fyrir þessa leið.",
+    winterRouteMapEstimatedConnectorNote: "Stuttur hluti þessarar leiðar er áætlaður tengikafli, ekki kortlögð veglína.",
+    winterRouteMapPlanarLengthCaveat: "Lengd og staðsetningar eru planmælingar á korti, ekki staðfest ökuleið.",
+    winterRouteMapNoticeSectionOnly: "Sýnt eftir vegkafla — ekki staðfest að liggja á teiknuðu línunni.",
+    winterRouteMapForecastValidFor: "Spá fyrir: {time}",
+    winterRouteMapNoticeMarkerTitle: "Tilkynning: {section}",
+    winterRouteMapZoomInTitle: "Auka aðdrátt",
+    winterRouteMapZoomOutTitle: "Minnka aðdrátt",
+
     winterRouteCategoryPassable: "Greiðfært",
     winterRouteCategoryHazardNotice: "Aðgát – tilkynning",
     winterRouteCategoryOutOfService: "Ekki í þjónustu",
@@ -218,7 +269,7 @@ export const winterRouteTranslations = {
     winterRouteGroupWestfjordsLabel: "Vestfirðir",
     winterRouteGroupOtherLabel: "Aðrir studdir staðir",
     winterRouteNoSearchResults: "Enginn staður fannst með þessari leit.",
-    winterRouteSwapLabel: "Víxla Frá og Til",
+    winterRouteSwapLabel: "Víxla upphafsstað og áfangastað",
     winterRouteShowRouteButton: "Sýna leið",
     winterRouteRetryButton: "Reyna aftur",
     winterRouteSelectionChangedNotice: "Valið hefur breyst — smelltu á „Sýna leið“ til að sjá nýja niðurstöðu.",

@@ -1,6 +1,6 @@
 // src/pages/WinterRoute.test.jsx — Ticket #486
 import React from "react";
-import { describe, it, expect, vi, beforeEach } from "vitest";
+import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { render, screen, waitFor, within, act, fireEvent } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import WinterRoute from "./WinterRoute";
@@ -9,6 +9,31 @@ import { WINTER_ROUTE_OPTIONS } from "../lib/winterRouteRoutes";
 
 vi.mock("react-helmet-async", () => ({
   Helmet: ({ children }) => <>{children}</>,
+}));
+
+// Ticket #492, route-map -- Leaflet/react-leaflet are mocked in every
+// jsdom component test (same established convention as src/MapView.test.jsx's
+// own local mock): real Leaflet does not render reliably in jsdom (no
+// real layout/canvas/ResizeObserver), so real-map rendering is verified
+// ONLY by the route-map round's own Playwright evidence, never here.
+// This mock renders inspectable plain DOM instead of a real map.
+vi.mock("leaflet", () => ({
+  default: {
+    divIcon: (opts) => opts,
+    latLngBounds: (pts) => ({
+      isValid: () => pts.length > 0,
+      getCenter: () => ({ lat: 65, lng: -19 }),
+    }),
+  },
+}));
+vi.mock("react-leaflet", () => ({
+  MapContainer: ({ children }) => <div>{children}</div>, // the real component wraps itself in the testid div
+  TileLayer: ({ url, attribution }) => <div data-testid="map-tile-layer" data-url={url} data-attribution={attribution} />,
+  Polyline: ({ positions }) => <div data-testid="map-polyline" data-points={JSON.stringify(positions)} />,
+  Marker: ({ children, position }) => <div data-testid="map-marker" data-position={JSON.stringify(position)}>{children}</div>,
+  Popup: ({ children }) => <div data-testid="map-popup">{children}</div>,
+  ZoomControl: () => <div data-testid="map-zoom-control" />,
+  useMap: () => ({ fitBounds: vi.fn(), invalidateSize: vi.fn() }),
 }));
 
 // Ticket #492, round 3 (UX priority), P1(e)/P2 -- the Frá/Til fields are
@@ -386,6 +411,28 @@ describe("WinterRoute page", () => {
       expect(fromInput).toHaveAttribute("aria-activedescendant", firstOptionId);
     });
 
+    // Ticket #492, tab-focus, T1/T4 -- the fix itself: the open listbox
+    // (an overflow-auto scroll container with no focusable descendants)
+    // must carry tabIndex={-1} so a real browser's Tab key never stops on
+    // it -- jsdom can't prove the native Tab-order consequence (T3's own
+    // real-Chromium evidence does that), but it DOES prove the one
+    // attribute this fix actually depends on, in both fields.
+    it("T1/T4: the open listbox has tabindex=-1 in both From and To fields", async () => {
+      vi.stubGlobal("fetch", vi.fn());
+      render(<MemoryRouter initialEntries={["/winter-route"]}><WinterRoute /></MemoryRouter>);
+
+      const fromInput = await screen.findByLabelText(translations.is.winterRouteFromLabel);
+      const toInput = screen.getByLabelText(translations.is.winterRouteToLabel);
+
+      fireEvent.focus(fromInput);
+      const fromListbox = document.getElementById(fromInput.getAttribute("aria-controls"));
+      expect(fromListbox).toHaveAttribute("tabindex", "-1");
+
+      fireEvent.focus(toInput);
+      const toListbox = document.getElementById(toInput.getAttribute("aria-controls"));
+      expect(toListbox).toHaveAttribute("tabindex", "-1");
+    });
+
     it("P2: Enter on a highlighted option commits the selection and never submits the surrounding form", async () => {
       const fetchMock = vi.fn();
       vi.stubGlobal("fetch", fetchMock);
@@ -418,6 +465,173 @@ describe("WinterRoute page", () => {
       expect(fromInput.dataset.selectedPlaceId).toBe(RVK);
       expect(fromInput.value).toBe("Reykjavík (Rauðavatn)");
       expect(fromInput).toHaveAttribute("aria-expanded", "false");
+    });
+
+    // Ticket #492, final-controls, F1/F6 -- the "Enter-fylki" required by
+    // the approved prompt. jsdom has no native "implicit form submission"
+    // on a text input's Enter keydown (that behavior lives in the real
+    // browser, not in dispatching a keydown event) -- `fireEvent.keyDown`
+    // only proves `event.preventDefault()` was or wasn't called (its own
+    // return value is the DOM-native `dispatchEvent` result: false once
+    // any handler calls preventDefault). Real native submission is proven
+    // separately in the Playwright evidence under final-controls/evidence/.
+    describe("Ticket #492, final-controls, F1/F6 -- Enter-fylki", () => {
+      it("(1) 'xyzzy' + Enter: prevented, 0 fetch, confirmed id unchanged, 'no results' visible", async () => {
+        const fetchMock = vi.fn();
+        vi.stubGlobal("fetch", fetchMock);
+        render(<MemoryRouter initialEntries={["/winter-route"]}><WinterRoute /></MemoryRouter>);
+
+        const fromInput = await screen.findByLabelText(translations.is.winterRouteFromLabel);
+        fireEvent.focus(fromInput);
+        fireEvent.change(fromInput, { target: { value: "xyzzy" } });
+        // "No results" renders twice while open (the aria-live status line
+        // AND the listbox's own empty-state row) -- assert there's at
+        // least one rather than picking a single element.
+        expect(screen.getAllByText(translations.is.winterRouteNoSearchResults).length).toBeGreaterThan(0);
+
+        const notPrevented = fireEvent.keyDown(fromInput, { key: "Enter" });
+        expect(notPrevented).toBe(false); // dispatchEvent returns false once cancelled
+        expect(fromInput.dataset.selectedPlaceId).toBe(RVK);
+        expect(fetchMock).not.toHaveBeenCalled();
+
+        // Repeat with the (still empty) list open via ArrowDown too --
+        // no match exists, so there is still no activeOption to commit.
+        fireEvent.keyDown(fromInput, { key: "ArrowDown" });
+        const notPrevented2 = fireEvent.keyDown(fromInput, { key: "Enter" });
+        expect(notPrevented2).toBe(false);
+        expect(fetchMock).not.toHaveBeenCalled();
+      });
+
+      it("(2) a partial match highlighted by typing commits the auto-highlighted result on Enter, prevented, id changed", async () => {
+        const fetchMock = vi.fn();
+        vi.stubGlobal("fetch", fetchMock);
+        render(<MemoryRouter initialEntries={["/winter-route"]}><WinterRoute /></MemoryRouter>);
+
+        const fromInput = await screen.findByLabelText(translations.is.winterRouteFromLabel);
+        fireEvent.focus(fromInput);
+        // Partial text (not the full confirmed name) -- the component's
+        // own setActiveIndex(0) on input highlights the first visible
+        // match without any further ArrowDown.
+        fireEvent.change(fromInput, { target: { value: "hólma" } });
+        const notPrevented = fireEvent.keyDown(fromInput, { key: "Enter" });
+        expect(notPrevented).toBe(false);
+        expect(fromInput.dataset.selectedPlaceId).toBe("holmavik");
+        expect(fetchMock).not.toHaveBeenCalled();
+      });
+
+      it("(3) closed list with a confirmed value: Enter is NOT prevented (native submit is a real-browser concern, verified separately)", async () => {
+        vi.stubGlobal("fetch", vi.fn());
+        render(<MemoryRouter initialEntries={["/winter-route"]}><WinterRoute /></MemoryRouter>);
+
+        const fromInput = await screen.findByLabelText(translations.is.winterRouteFromLabel);
+        fireEvent.focus(fromInput);
+        fireEvent.keyDown(fromInput, { key: "Escape" }); // close the list, query stays the confirmed name
+        expect(fromInput).toHaveAttribute("aria-expanded", "false");
+
+        const notPrevented = fireEvent.keyDown(fromInput, { key: "Enter" });
+        expect(notPrevented).toBe(true);
+      });
+
+      it("(4) F1: a field only focused (never typed in) still allows Enter to submit -- not prevented", async () => {
+        vi.stubGlobal("fetch", vi.fn());
+        render(<MemoryRouter initialEntries={["/winter-route"]}><WinterRoute /></MemoryRouter>);
+
+        const fromInput = await screen.findByLabelText(translations.is.winterRouteFromLabel);
+        fireEvent.focus(fromInput); // onFocus always opens the list -- no typing happened
+        expect(fromInput).toHaveAttribute("aria-expanded", "true");
+
+        const notPrevented = fireEvent.keyDown(fromInput, { key: "Enter" });
+        expect(notPrevented).toBe(true);
+      });
+
+      it("(5) Escape/blur restore the confirmed place unchanged (regression carried from the existing Escape test above)", async () => {
+        vi.stubGlobal("fetch", vi.fn());
+        render(<MemoryRouter initialEntries={["/winter-route"]}><WinterRoute /></MemoryRouter>);
+
+        const fromInput = await screen.findByLabelText(translations.is.winterRouteFromLabel);
+        fireEvent.focus(fromInput);
+        fireEvent.change(fromInput, { target: { value: "xyzzy" } });
+        fireEvent.blur(fromInput);
+
+        expect(fromInput.dataset.selectedPlaceId).toBe(RVK);
+        expect(fromInput.value).toBe("Reykjavík (Rauðavatn)");
+      });
+    });
+
+    // Ticket #492, final-controls, F2/F6 -- "Skrun-próf". jsdom has no
+    // `Element.prototype.scrollIntoView` at all, so it can't be spied on
+    // with `vi.spyOn` (there is nothing to wrap) -- a plain `vi.fn()` is
+    // assigned directly and removed again in `afterEach` so no other test
+    // file (jsdom shares the global DOM prototype chain per test file)
+    // is left with a stubbed method it never asked for.
+    describe("Ticket #492, final-controls, F2/F6 -- scrollIntoView", () => {
+      afterEach(() => {
+        delete Element.prototype.scrollIntoView;
+      });
+
+      it("ArrowDown/ArrowUp scrolls the newly-active option into view with { block: 'nearest' }, and 0 calls while closed, on swap, or on a confirmed-value change", async () => {
+        const scrollSpy = vi.fn();
+        Element.prototype.scrollIntoView = scrollSpy;
+        vi.stubGlobal("fetch", vi.fn());
+        render(<MemoryRouter initialEntries={["/winter-route"]}><WinterRoute /></MemoryRouter>);
+
+        const fromInput = await screen.findByLabelText(translations.is.winterRouteFromLabel);
+        const toInput = screen.getByLabelText(translations.is.winterRouteToLabel);
+
+        // Closed field: focusing without ArrowDown opens the list but sets
+        // no activeOption (activeIndex stays -1) -- no scroll yet.
+        fireEvent.focus(fromInput);
+        expect(scrollSpy).not.toHaveBeenCalled();
+
+        fireEvent.keyDown(fromInput, { key: "ArrowDown" });
+        expect(scrollSpy).toHaveBeenCalledTimes(1);
+        expect(scrollSpy).toHaveBeenLastCalledWith({ block: "nearest" });
+        const listbox = document.getElementById(fromInput.getAttribute("aria-controls"));
+        const firstOptionId = within(listbox).getAllByRole("option")[0].id;
+        expect(scrollSpy.mock.instances[0].id).toBe(firstOptionId);
+
+        fireEvent.keyDown(fromInput, { key: "ArrowDown" });
+        expect(scrollSpy).toHaveBeenCalledTimes(2);
+        fireEvent.keyDown(fromInput, { key: "ArrowUp" });
+        expect(scrollSpy).toHaveBeenCalledTimes(3);
+
+        // Closing the list (Escape) never triggers another scroll.
+        fireEvent.keyDown(fromInput, { key: "Escape" });
+        expect(scrollSpy).toHaveBeenCalledTimes(3);
+
+        // Swap resets both fields to a confirmed value with the list
+        // closed -- no scroll call either.
+        fireEvent.click(screen.getByRole("button", { name: translations.is.winterRouteSwapLabel }));
+        expect(scrollSpy).toHaveBeenCalledTimes(3);
+
+        // Focusing/opening the other field without ever moving the
+        // highlight does not scroll it.
+        fireEvent.focus(toInput);
+        expect(scrollSpy).toHaveBeenCalledTimes(3);
+      });
+    });
+
+    // Ticket #492, final-controls, F4/F6 -- "Swap-próf" DOM order.
+    it("F4: the swap button sits in real DOM order between From and To, before Show route, with the correct IS/EN accessible name", async () => {
+      vi.stubGlobal("fetch", vi.fn());
+      const { unmount } = render(<MemoryRouter initialEntries={["/winter-route"]}><WinterRoute /></MemoryRouter>);
+
+      const fromInput = await screen.findByLabelText(translations.is.winterRouteFromLabel);
+      const toInput = screen.getByLabelText(translations.is.winterRouteToLabel);
+      const swapButton = screen.getByRole("button", { name: translations.is.winterRouteSwapLabel });
+      const submitButton = screen.getByRole("button", { name: translations.is.winterRouteShowRouteButton });
+
+      // Node.DOCUMENT_POSITION_FOLLOWING (4) means "comes after" --
+      // From < swap < To < Show route in real document order.
+      expect(fromInput.compareDocumentPosition(swapButton) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+      expect(swapButton.compareDocumentPosition(toInput) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+      expect(toInput.compareDocumentPosition(submitButton) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+      unmount();
+
+      localStorage.setItem("lang", JSON.stringify("en"));
+      render(<MemoryRouter initialEntries={["/winter-route"]}><WinterRoute /></MemoryRouter>);
+      await screen.findByLabelText(translations.en.winterRouteFromLabel);
+      expect(screen.getByRole("button", { name: translations.en.winterRouteSwapLabel })).toBeInTheDocument();
     });
 
     it("P4(a)/(b): submitting fires /api/winter-route-geometry with from/to via URLSearchParams, and changing the draft afterwards hides the old result behind the 'selection changed' notice", async () => {

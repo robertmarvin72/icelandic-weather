@@ -1,0 +1,427 @@
+{
+  "frozenNowIso": "2026-11-30T09:15:00.000Z",
+  "holmavikIsafjordurInputVertexCount": 955,
+  "vikNoticeGeographicBoundsFromFixture": {
+    "south": 63.6,
+    "north": 63.75,
+    "west": -19.8,
+    "east": -19.2,
+    "source": "fixture notice lat/lon (input), not the live Leaflet map's own internal bounds"
+  },
+  "vik_1280_is": {
+    "hasContainer": true,
+    "containerPixelSize": {
+      "width": 814,
+      "height": 360
+    },
+    "hasPolylinePath": false,
+    "markerCount": 10,
+    "markerTitles": [
+      "Rauðavatn–Sandskeið–vestari Hellisheiði",
+      "Eystri Hellisheiði–Hveragerði–Selfoss",
+      "Selfoss–Þjórsá–Hella",
+      "Hella–Hvolsvöllur",
+      "Hvolsvöllur–Skógar",
+      "Skógar–Vík",
+      "Tilkynning: Rauðavatn – Nesjavallaleið",
+      "Tilkynning: Nesjavallaleið – Geirland — Útrunnin tilkynning – staðfestu hjá Vegagerðinni",
+      "Tilkynning: Fossvellir – Þrengslavegur — Óþekktur gildistími",
+      "Tilkynning: Selfoss – Hveragerði — Útrunnin tilkynning – staðfestu hjá Vegagerðinni"
+    ],
+    "fontsStatus": "loaded",
+    "devicePixelRatio": 1,
+    "markerGeometry": [
+      {
+        "title": "Rauðavatn–Sandskeið–vestari Hellisheiði",
+        "pixelX": 428,
+        "pixelY": 371
+      },
+      {
+        "title": "Eystri Hellisheiði–Hveragerði–Selfoss",
+        "pixelX": 452,
+        "pixelY": 392
+      },
+      {
+        "title": "Selfoss–Þjórsá–Hella",
+        "pixelX": 549,
+        "pixelY": 415
+      },
+      {
+        "title": "Hella–Hvolsvöllur",
+        "pixelX": 590,
+        "pixelY": 449
+      },
+      {
+        "title": "Hvolsvöllur–Skógar",
+        "pixelX": 699,
+        "pixelY": 562
+      },
+      {
+        "title": "Skógar–Vík",
+        "pixelX": 837,
+        "pixelY": 615
+      },
+      {
+        "title": "Tilkynning: Rauðavatn – Nesjavallaleið",
+        "pixelX": 801,
+        "pixelY": 540
+      },
+      {
+        "title": "Tilkynning: Nesjavallaleið – Geirland — Útrunnin tilkynning – staðfestu hjá Vegagerðinni",
+        "pixelX": 764,
+        "pixelY": 519
+      },
+      {
+        "title": "Tilkynning: Fossvellir – Þrengslavegur — Óþekktur gildistími",
+        "pixelX": 728,
+        "pixelY": 499
+      },
+      {
+        "title": "Tilkynning: Selfoss – Hveragerði — Útrunnin tilkynning – staðfestu hjá Vegagerðinni",
+        "pixelX": 692,
+        "pixelY": 478
+      }
+    ],
+    "lang": "is",
+    "widthPx": 1280,
+    "stubbedTileRequests": 20,
+    "realUpstreamNetworkCalls": [],
+    "activeNoticePopupText": "Rauðavatn – Nesjavallaleið\nVirk vegavinna\nSýnt eftir vegkafla — ekki staðfest að liggja á teiknuðu línunni.",
+    "expiredNoticePopupText": "Nesjavallaleið – Geirland\nÚtrunnin vegavinna\nÚtrunnin tilkynning – staðfestu hjá Vegagerðinni\nSýnt eftir vegkafla — ekki staðfest að liggja á teiknuðu línunni.",
+    "unknownValidityNoticePopupText": "Fossvellir – Þrengslavegur\nÓljós gildistími, staðsett\nÓþekktur gildistími\nSýnt eftir vegkafla — ekki staðfest að liggja á teiknuðu línunni.",
+    "prominentExpiredClosurePopupText": "Selfoss – Hveragerði\nÚtrunnin lokunartilkynning — staðfestu hjá Vegagerðinni\nSýnt eftir vegkafla — ekki staðfest að liggja á teiknuðu línunni.",
+    "closeButtonHitTestBox": {
+      "x": 881,
+      "y": 364,
+      "width": 24,
+      "height": 24
+    },
+    "popupGoneAfterCloseButton": true
+  },
+  "vik_360_is": {
+    "hasContainer": true,
+    "containerPixelSize": {
+      "width": 302,
+      "height": 360
+    },
+    "hasPolylinePath": false,
+    "markerCount": 10,
+    "markerTitles": [
+      "Rauðavatn–Sandskeið–vestari Hellisheiði",
+      "Eystri Hellisheiði–Hveragerði–Selfoss",
+      "Selfoss–Þjórsá–Hella",
+      "Hella–Hvolsvöllur",
+      "Hvolsvöllur–Skógar",
+      "Skógar–Vík",
+      "Tilkynning: Rauðavatn – Nesjavallaleið",
+      "Tilkynning: Nesjavallaleið – Geirland — Útrunnin tilkynning – staðfestu hjá Vegagerðinni",
+      "Tilkynning: Fossvellir – Þrengslavegur — Óþekktur gildistími",
+      "Tilkynning: Selfoss – Hveragerði — Útrunnin tilkynning – staðfestu hjá Vegagerðinni"
+    ],
+    "fontsStatus": "loaded",
+    "devicePixelRatio": 1,
+    "markerGeometry": [
+      {
+        "title": "Rauðavatn–Sandskeið–vestari Hellisheiði",
+        "pixelX": 71,
+        "pixelY": 619
+      },
+      {
+        "title": "Eystri Hellisheiði–Hveragerði–Selfoss",
+        "pixelX": 83,
+        "pixelY": 629
+      },
+      {
+        "title": "Selfoss–Þjórsá–Hella",
+        "pixelX": 131,
+        "pixelY": 641
+      },
+      {
+        "title": "Hella–Hvolsvöllur",
+        "pixelX": 152,
+        "pixelY": 658
+      },
+      {
+        "title": "Hvolsvöllur–Skógar",
+        "pixelX": 206,
+        "pixelY": 714
+      },
+      {
+        "title": "Skógar–Vík",
+        "pixelX": 275,
+        "pixelY": 740
+      },
+      {
+        "title": "Tilkynning: Rauðavatn – Nesjavallaleið",
+        "pixelX": 256,
+        "pixelY": 702
+      },
+      {
+        "title": "Tilkynning: Nesjavallaleið – Geirland — Útrunnin tilkynning – staðfestu hjá Vegagerðinni",
+        "pixelX": 238,
+        "pixelY": 692
+      },
+      {
+        "title": "Tilkynning: Fossvellir – Þrengslavegur — Óþekktur gildistími",
+        "pixelX": 220,
+        "pixelY": 682
+      },
+      {
+        "title": "Tilkynning: Selfoss – Hveragerði — Útrunnin tilkynning – staðfestu hjá Vegagerðinni",
+        "pixelX": 202,
+        "pixelY": 672
+      }
+    ],
+    "lang": "is",
+    "widthPx": 360,
+    "stubbedTileRequests": 6,
+    "realUpstreamNetworkCalls": [],
+    "activeNoticePopupText": "Rauðavatn – Nesjavallaleið\nVirk vegavinna\nSýnt eftir vegkafla — ekki staðfest að liggja á teiknuðu línunni.",
+    "expiredNoticePopupText": "Nesjavallaleið – Geirland\nÚtrunnin vegavinna\nÚtrunnin tilkynning – staðfestu hjá Vegagerðinni\nSýnt eftir vegkafla — ekki staðfest að liggja á teiknuðu línunni.",
+    "unknownValidityNoticePopupText": "Fossvellir – Þrengslavegur\nÓljós gildistími, staðsett\nÓþekktur gildistími\nSýnt eftir vegkafla — ekki staðfest að liggja á teiknuðu línunni.",
+    "prominentExpiredClosurePopupText": "Selfoss – Hveragerði\nÚtrunnin lokunartilkynning — staðfestu hjá Vegagerðinni\nSýnt eftir vegkafla — ekki staðfest að liggja á teiknuðu línunni.",
+    "closeButtonHitTestBox": {
+      "x": 355,
+      "y": 537,
+      "width": 24,
+      "height": 24
+    },
+    "popupGoneAfterCloseButton": true
+  },
+  "vik_1280_en": {
+    "hasContainer": true,
+    "containerPixelSize": {
+      "width": 814,
+      "height": 360
+    },
+    "hasPolylinePath": false,
+    "markerCount": 10,
+    "markerTitles": [
+      "Rauðavatn–Sandskeið–western Hellisheiði",
+      "Eastern Hellisheiði–Hveragerði–Selfoss",
+      "Selfoss–Þjórsá–Hella",
+      "Hella–Hvolsvöllur",
+      "Hvolsvöllur–Skógar",
+      "Skógar–Vík",
+      "Notice: Rauðavatn – Nesjavallaleið",
+      "Notice: Nesjavallaleið – Geirland — Expired notice — confirm with Vegagerðin (the Icelandic Road Administration)",
+      "Notice: Fossvellir – Þrengslavegur — Unknown validity period",
+      "Notice: Selfoss – Hveragerði — Expired notice — confirm with Vegagerðin (the Icelandic Road Administration)"
+    ],
+    "fontsStatus": "loaded",
+    "devicePixelRatio": 1,
+    "markerGeometry": [
+      {
+        "title": "Rauðavatn–Sandskeið–western Hellisheiði",
+        "pixelX": 428,
+        "pixelY": 371
+      },
+      {
+        "title": "Eastern Hellisheiði–Hveragerði–Selfoss",
+        "pixelX": 452,
+        "pixelY": 392
+      },
+      {
+        "title": "Selfoss–Þjórsá–Hella",
+        "pixelX": 549,
+        "pixelY": 415
+      },
+      {
+        "title": "Hella–Hvolsvöllur",
+        "pixelX": 590,
+        "pixelY": 449
+      },
+      {
+        "title": "Hvolsvöllur–Skógar",
+        "pixelX": 699,
+        "pixelY": 562
+      },
+      {
+        "title": "Skógar–Vík",
+        "pixelX": 837,
+        "pixelY": 615
+      },
+      {
+        "title": "Notice: Rauðavatn – Nesjavallaleið",
+        "pixelX": 801,
+        "pixelY": 540
+      },
+      {
+        "title": "Notice: Nesjavallaleið – Geirland — Expired notice — confirm with Vegagerðin (the Icelandic Road Administration)",
+        "pixelX": 764,
+        "pixelY": 519
+      },
+      {
+        "title": "Notice: Fossvellir – Þrengslavegur — Unknown validity period",
+        "pixelX": 728,
+        "pixelY": 499
+      },
+      {
+        "title": "Notice: Selfoss – Hveragerði — Expired notice — confirm with Vegagerðin (the Icelandic Road Administration)",
+        "pixelX": 692,
+        "pixelY": 478
+      }
+    ],
+    "lang": "en",
+    "widthPx": 1280,
+    "stubbedTileRequests": 20,
+    "realUpstreamNetworkCalls": [],
+    "activeNoticePopupText": "Rauðavatn – Nesjavallaleið\nActive roadworks\nShown by its road section — not confirmed to sit on the drawn line.",
+    "expiredNoticePopupText": "Nesjavallaleið – Geirland\nExpired roadworks\nExpired notice — confirm with Vegagerðin (the Icelandic Road Administration)\nShown by its road section — not confirmed to sit on the drawn line.",
+    "unknownValidityNoticePopupText": "Fossvellir – Þrengslavegur\nUnclear validity, located\nUnknown validity period\nShown by its road section — not confirmed to sit on the drawn line.",
+    "prominentExpiredClosurePopupText": "Selfoss – Hveragerði\nExpired closure notice — confirm with Vegagerðin\nShown by its road section — not confirmed to sit on the drawn line.",
+    "closeButtonHitTestBox": {
+      "x": 881,
+      "y": 348,
+      "width": 24,
+      "height": 24
+    },
+    "popupGoneAfterCloseButton": true
+  },
+  "vik_360_en": {
+    "hasContainer": true,
+    "containerPixelSize": {
+      "width": 302,
+      "height": 360
+    },
+    "hasPolylinePath": false,
+    "markerCount": 10,
+    "markerTitles": [
+      "Rauðavatn–Sandskeið–western Hellisheiði",
+      "Eastern Hellisheiði–Hveragerði–Selfoss",
+      "Selfoss–Þjórsá–Hella",
+      "Hella–Hvolsvöllur",
+      "Hvolsvöllur–Skógar",
+      "Skógar–Vík",
+      "Notice: Rauðavatn – Nesjavallaleið",
+      "Notice: Nesjavallaleið – Geirland — Expired notice — confirm with Vegagerðin (the Icelandic Road Administration)",
+      "Notice: Fossvellir – Þrengslavegur — Unknown validity period",
+      "Notice: Selfoss – Hveragerði — Expired notice — confirm with Vegagerðin (the Icelandic Road Administration)"
+    ],
+    "fontsStatus": "loaded",
+    "devicePixelRatio": 1,
+    "markerGeometry": [
+      {
+        "title": "Rauðavatn–Sandskeið–western Hellisheiði",
+        "pixelX": 71,
+        "pixelY": 619
+      },
+      {
+        "title": "Eastern Hellisheiði–Hveragerði–Selfoss",
+        "pixelX": 83,
+        "pixelY": 629
+      },
+      {
+        "title": "Selfoss–Þjórsá–Hella",
+        "pixelX": 131,
+        "pixelY": 641
+      },
+      {
+        "title": "Hella–Hvolsvöllur",
+        "pixelX": 152,
+        "pixelY": 658
+      },
+      {
+        "title": "Hvolsvöllur–Skógar",
+        "pixelX": 206,
+        "pixelY": 714
+      },
+      {
+        "title": "Skógar–Vík",
+        "pixelX": 275,
+        "pixelY": 740
+      },
+      {
+        "title": "Notice: Rauðavatn – Nesjavallaleið",
+        "pixelX": 256,
+        "pixelY": 702
+      },
+      {
+        "title": "Notice: Nesjavallaleið – Geirland — Expired notice — confirm with Vegagerðin (the Icelandic Road Administration)",
+        "pixelX": 238,
+        "pixelY": 692
+      },
+      {
+        "title": "Notice: Fossvellir – Þrengslavegur — Unknown validity period",
+        "pixelX": 220,
+        "pixelY": 682
+      },
+      {
+        "title": "Notice: Selfoss – Hveragerði — Expired notice — confirm with Vegagerðin (the Icelandic Road Administration)",
+        "pixelX": 202,
+        "pixelY": 672
+      }
+    ],
+    "lang": "en",
+    "widthPx": 360,
+    "stubbedTileRequests": 6,
+    "realUpstreamNetworkCalls": [],
+    "activeNoticePopupText": "Rauðavatn – Nesjavallaleið\nActive roadworks\nShown by its road section — not confirmed to sit on the drawn line.",
+    "expiredNoticePopupText": "Nesjavallaleið – Geirland\nExpired roadworks\nExpired notice — confirm with Vegagerðin (the Icelandic Road Administration)\nShown by its road section — not confirmed to sit on the drawn line.",
+    "unknownValidityNoticePopupText": "Fossvellir – Þrengslavegur\nUnclear validity, located\nUnknown validity period\nShown by its road section — not confirmed to sit on the drawn line.",
+    "prominentExpiredClosurePopupText": "Selfoss – Hveragerði\nExpired closure notice — confirm with Vegagerðin\nShown by its road section — not confirmed to sit on the drawn line.",
+    "closeButtonHitTestBox": {
+      "x": 355,
+      "y": 521,
+      "width": 24,
+      "height": 24
+    },
+    "popupGoneAfterCloseButton": true
+  },
+  "holmavik_isafjordur_1280": {
+    "hasContainer": true,
+    "containerPixelSize": {
+      "width": 814,
+      "height": 360
+    },
+    "hasPolylinePath": true,
+    "markerCount": 7,
+    "markerTitles": [
+      "Upphaf leiðar",
+      "Endi leiðar",
+      "Hólmavík",
+      "Nærri Steingrímsfjarðarheiði",
+      "Nærri Vatnsfjarðarhálsi",
+      "Nærri Súðavík",
+      "Ísafjörður — leiðarpunktur"
+    ],
+    "fontsStatus": "loaded",
+    "devicePixelRatio": 1,
+    "widthPx": 1280,
+    "stubbedTileRequests": 20,
+    "realUpstreamNetworkCalls": [],
+    "weatherPopupText": "Hólmavík\nSpá fyrir: fimmtudagur, 26. nóvember kl. 10:00 UTC\nVeður\nLítil snjókoma\nHiti\n-2,0 °C\nVindur\n3,0 m/s\nHviður\n6,0 m/s\nÚrkoma\n0,4 mm",
+    "sliderStepAddedNoNewTileRequests": true,
+    "sliderStepZeroRealNetworkCalls": true,
+    "inputVertexCount": 955,
+    "vertexCountSource": "fixture geometry.coordinates.length (input), never the rendered SVG path"
+  },
+  "holmavik_isafjordur_360": {
+    "hasContainer": true,
+    "containerPixelSize": {
+      "width": 302,
+      "height": 360
+    },
+    "hasPolylinePath": true,
+    "markerCount": 7,
+    "markerTitles": [
+      "Upphaf leiðar",
+      "Endi leiðar",
+      "Hólmavík",
+      "Nærri Steingrímsfjarðarheiði",
+      "Nærri Vatnsfjarðarhálsi",
+      "Nærri Súðavík",
+      "Ísafjörður — leiðarpunktur"
+    ],
+    "fontsStatus": "loaded",
+    "devicePixelRatio": 1,
+    "widthPx": 360,
+    "stubbedTileRequests": 6,
+    "realUpstreamNetworkCalls": [],
+    "weatherPopupText": "Hólmavík\nSpá fyrir: fimmtudagur, 26. nóvember kl. 10:00 UTC\nVeður\nLítil snjókoma\nHiti\n-2,0 °C\nVindur\n3,0 m/s\nHviður\n6,0 m/s\nÚrkoma\n0,4 mm",
+    "sliderStepAddedNoNewTileRequests": true,
+    "sliderStepZeroRealNetworkCalls": true,
+    "inputVertexCount": 955,
+    "vertexCountSource": "fixture geometry.coordinates.length (input), never the rendered SVG path"
+  }
+}

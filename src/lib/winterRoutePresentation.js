@@ -13,6 +13,28 @@ export const SEGMENT_CATEGORY_LABEL_KEY = {
   unknown_unclassified: "winterRouteCategoryUnknownUnclassified",
 };
 
+// Ticket #492, route-map, R2/V4 (result-review.md) -- single source of
+// truth for a notice's status presentation, shared by the road-section
+// list (SegmentRow, WinterRoute.jsx) and the map's notice popup
+// (WinterRouteMapInner.jsx) so the two surfaces can never drift out of
+// sync for the same notice. Extracted verbatim from SegmentRow's own
+// pre-existing inline logic (round 3, R5-1) -- not a behavior change.
+export function winterRouteNoticeStatusPresentation(notice, segmentCategory) {
+  const isProminentExpiredClosure =
+    notice.astand === "ALLUR_AKSTUR_BANN" && notice.status === "expired" && segmentCategory !== "closed";
+  const statusKey =
+    notice.status === "active"
+      ? "winterRouteNoticeActive"
+      : notice.status === "expired"
+        ? "winterRouteNoticeExpired"
+        : "winterRouteNoticeUnknownValidity";
+  return { isProminentExpiredClosure, statusKey, showStatusSuffix: notice.status !== "active" };
+}
+
+export function winterRouteNoticeDisplayText(notice, lang) {
+  return (lang === "en" ? notice.lysingEn || notice.lysing : notice.lysing) || notice.astand;
+}
+
 // Icelandic decimal comma vs. English decimal point — same number either
 // way, just the separator (CLAUDE.md: "íslenskar kommur").
 export function formatDecimal(value, lang, digits = 1) {
