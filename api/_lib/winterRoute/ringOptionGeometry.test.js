@@ -34,10 +34,18 @@ describe("composeSouthOption/composeNorthOption extraction (P5b) — the real ha
   for (const [a, b] of PAIRS) {
     for (const option of ["south", "north"]) {
       for (const [from, to] of [[a, b], [b, a]]) {
-        it(`${from}->${to} option=${option}: real handler response is byte-identical to the pre-extraction snapshot`, async () => {
+        it(`${from}->${to} option=${option}: real handler response is byte-identical to the pre-extraction snapshot (aside from the #493 additive per-slice "tier" field, stripped below -- the historical snapshot itself is never rewritten)`, async () => {
           const res = makeRes();
           await geometryHandler(makeReq(from, to, option), res);
-          expect(res.body).toEqual(before[`${from}|${to}|${option}`]);
+          // Ticket #493 bridge-implementation added a `tier` field to every
+          // slice (buildResponseSlices in api/winter-route-geometry.js) --
+          // the one intentional, additive change since this snapshot was
+          // captured. Stripped here so this test keeps proving everything
+          // ELSE about the P5(b) extraction is still byte-identical,
+          // without touching the historical evidence file itself.
+          const { slices, ...restOfBody } = res.body;
+          const strippedSlices = Array.isArray(slices) ? slices.map(({ tier: _tier, ...s }) => s) : slices;
+          expect({ ...restOfBody, slices: strippedSlices }).toEqual(before[`${from}|${to}|${option}`]);
         });
       }
     }

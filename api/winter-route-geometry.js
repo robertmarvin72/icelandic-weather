@@ -37,6 +37,11 @@ import { loadWestfjordsThroskuldarHolmavikRegionDataset } from "./_lib/winterRou
 import { loadWestfjordsFlokalundurPatreksfjordurRegionDataset } from "./_lib/winterRoute/westfjordsFlokalundurPatreksfjordurRegionDataset.js";
 import { loadWestfjordsPatreksfjordurTalknafjordurRegionDataset } from "./_lib/winterRoute/westfjordsPatreksfjordurTalknafjordurRegionDataset.js";
 import { loadWestfjordsCombinedRegionDataset } from "./_lib/winterRoute/westfjordsCombinedRegionDataset.js";
+// Ticket #493 bridge-implementation -- the shared resolver used by BOTH
+// this endpoint and api/winter-route-data.js (approved-prompt-v1.md,
+// Framkvæmd item 2), so geometryId/lengths/slices can never drift
+// between the two responses for this one pair.
+import { isBridgePair, resolveBridgeGeometry } from "./_lib/winterRoute/bridgeRoute.js";
 
 const SCHEMA_VERSION = 1;
 
@@ -243,6 +248,12 @@ function buildResponseSlices(slices, linesById) {
     return {
       sourceId: s.sourceId,
       idbutur: s.idbutur,
+      // Ticket #493 bridge-implementation -- additive field, always the
+      // real line's own tier (2 or 0 for every existing single-tier
+      // pair, unchanged value just now also surfaced); only the new
+      // bridge pair's response actually spans two different values
+      // across its own slices.
+      tier: line?.tier ?? null,
       veghluti: line?.veghluti ?? null,
       name: line?.name ?? null,
       direction: s.direction,
@@ -1125,6 +1136,43 @@ export default async function handler(req, res) {
         },
         coordinates,
         slices: buildResponseSlices(result.slices, combinedLinesById),
+      });
+    }
+
+    // Ticket #493 bridge-implementation -- the one new cross-tier pair.
+    // Checked before the general known-place-id gate, same convention as
+    // every Westfjords branch above (both ids ARE already in
+    // KNOWN_PLACE_IDS, so this is purely about running this pair's own
+    // logic first, not about admitting a previously-unknown id). `tier`
+    // is `null` at the envelope level (I1's own bound decision) -- the
+    // real per-half tier/length/provenance lives on `components[]`
+    // instead, never a false single-tier claim.
+    if (isBridgePair(from, to)) {
+      const geo = resolveBridgeGeometry(from, to);
+      const bridgeEnvelope = {
+        schemaVersion: SCHEMA_VERSION,
+        compositionVersion: GEOMETRY_COMPOSITION_VERSION,
+        from,
+        to,
+        crs: "EPSG:3057",
+        tier: null,
+        drivingAccess: "UNVERIFIED",
+      };
+      if (!geo.ok) {
+        return res.status(200).json({ ...bridgeEnvelope, status: "unsupported", reason: geo.reason });
+      }
+      return res.status(200).json({
+        ...bridgeEnvelope,
+        status: "geometry_only",
+        datasetVersion: geo.datasetVersion,
+        regionVersion: geo.regionVersion,
+        bridgeVersion: geo.bridgeVersion,
+        geometryId: geo.geometryId,
+        lengthM: geo.lengthM,
+        lengthNote: geo.lengthNote,
+        components: geo.components,
+        coordinates: geo.coordinates,
+        slices: buildResponseSlices(geo.allSlices, geo.combinedLinesById),
       });
     }
 

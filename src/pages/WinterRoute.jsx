@@ -74,6 +74,7 @@ import {
   isWinterRouteDataPair,
   isRingOptionPair,
   isRingCompletionPair,
+  isBridgePair,
   identityKindFor,
 } from "./winterRoutePairClassification";
 
@@ -580,6 +581,13 @@ function hasValidIdentityShape(data, from, to) {
   const nonEmpty = (value) => typeof value === "string" && value.trim().length > 0;
   const noRegion = data.regionVersion === undefined;
   const noOption = data.selectedOption === undefined && data.policyVersion === undefined;
+  // Ticket #493 bridge-implementation -- the one deliberate exception:
+  // BOTH regionVersion and datasetVersion together, plus bridgeVersion,
+  // never selectedOption/policyVersion. Checked before "region" so a
+  // malformed response carrying only region/dataset (missing
+  // bridgeVersion) is correctly rejected rather than accepted as if it
+  // were a plain Westfjords response.
+  if (kind === "bridge") return nonEmpty(data.regionVersion) && nonEmpty(data.datasetVersion) && nonEmpty(data.bridgeVersion) && noOption;
   if (kind === "region") return nonEmpty(data.regionVersion) && noOption && data.datasetVersion === undefined;
   if (kind === "option") return noRegion && nonEmpty(data.datasetVersion) && nonEmpty(data.policyVersion) && (data.selectedOption === "south" || data.selectedOption === "north");
   if (kind === "generic") return nonEmpty(data.datasetVersion) && noRegion && noOption;
@@ -1443,6 +1451,7 @@ function WinterRouteGeometrySection({ t, lang, onAppliedChange }) {
       (view?.outcome === WINTER_ROUTE_OUTCOME.GEOMETRY_ONLY &&
         (isWinterRouteDataPair(applied.from, applied.to) ||
           isRingCompletionPair(applied.from, applied.to) ||
+          isBridgePair(applied.from, applied.to) ||
           (isRingPair && (ringSelectedOption === "south" || ringSelectedOption === "north")))));
   const dataGeometryId = isDataEligible && !isFixedRoute ? view.payload.geometryId : null;
   const dataOption = isDataEligible && !isFixedRoute && isRingPair ? ringSelectedOption : null;

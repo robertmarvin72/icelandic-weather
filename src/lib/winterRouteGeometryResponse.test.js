@@ -55,7 +55,11 @@ const TALKNAFJORDUR_SAME_PLACE = {
   accessApproach: { talknafjordur: { ownerCoordinateOffsetM: 995.4294251543986, routeEndsShortOfOwnerCoordinate: true } },
 };
 
-const UNSUPPORTED = { schemaVersion: 1, tier: 2, status: "unsupported", from: "reykjavik-raudavatn", to: "budardalur", reason: "endpoint_mapping_unavailable" };
+// Ticket #493 bridge-implementation -- reykjavik-raudavatn<->budardalur
+// is no longer unsupported (it's the one new bridge pair now), so this
+// generic "any unsupported reason" fixture moved to a still-genuinely-
+// unsupported mixed pair instead (selfoss<->budardalur).
+const UNSUPPORTED = { schemaVersion: 1, tier: 2, status: "unsupported", from: "selfoss", to: "budardalur", reason: "endpoint_mapping_unavailable" };
 
 describe("classifyWinterRouteGeometryResponse (P4c/P4d)", () => {
   it("200 geometry_only with matching from/to -> GEOMETRY_ONLY", () => {
@@ -69,13 +73,46 @@ describe("classifyWinterRouteGeometryResponse (P4c/P4d)", () => {
   });
 
   it("200 unsupported (any reason) -> NO_ROUTE, reason never inspected", () => {
-    const result = classifyWinterRouteGeometryResponse({ httpStatus: 200, payload: UNSUPPORTED, applied: { from: "reykjavik-raudavatn", to: "budardalur", option: null } });
+    const result = classifyWinterRouteGeometryResponse({ httpStatus: 200, payload: UNSUPPORTED, applied: { from: "selfoss", to: "budardalur", option: null } });
     expect(result.outcome).toBe(WINTER_ROUTE_OUTCOME.NO_ROUTE);
   });
 
   it("400 unknown_place_id (flokalundur<->ring, a legal UI pair) -> NO_ROUTE, not ERROR", () => {
     const result = classifyWinterRouteGeometryResponse({ httpStatus: 400, payload: { error: "unknown_place_id", field: "from" }, applied: { from: "flokalundur", to: "selfoss", option: null } });
     expect(result.outcome).toBe(WINTER_ROUTE_OUTCOME.NO_ROUTE);
+  });
+
+  // Ticket #493 bridge-implementation, I1 -- the one bridge pair's own
+  // envelope shape (tier:null + 2 components), never confused with a
+  // malformed/missing-components response.
+  it("bridge pair: tier:null + 2 components -> GEOMETRY_ONLY", () => {
+    const payload = { schemaVersion: 1, tier: null, status: "geometry_only", from: "reykjavik-raudavatn", to: "budardalur", components: [{ order: 0 }, { order: 1 }] };
+    const result = classifyWinterRouteGeometryResponse({ httpStatus: 200, payload, applied: { from: "reykjavik-raudavatn", to: "budardalur", option: null } });
+    expect(result.outcome).toBe(WINTER_ROUTE_OUTCOME.GEOMETRY_ONLY);
+  });
+
+  it("bridge pair: unsupported (tier:null, no components at all) -> NO_ROUTE, never ERROR", () => {
+    const payload = { schemaVersion: 1, tier: null, status: "unsupported", from: "reykjavik-raudavatn", to: "budardalur", reason: "geometry_unavailable" };
+    const result = classifyWinterRouteGeometryResponse({ httpStatus: 200, payload, applied: { from: "reykjavik-raudavatn", to: "budardalur", option: null } });
+    expect(result.outcome).toBe(WINTER_ROUTE_OUTCOME.NO_ROUTE);
+  });
+
+  it("bridge pair: a numeric tier (the OLD, pre-bridge shape) is now rejected as malformed -> ERROR", () => {
+    const payload = { schemaVersion: 1, tier: 2, status: "geometry_only", from: "reykjavik-raudavatn", to: "budardalur", components: [{}, {}] };
+    const result = classifyWinterRouteGeometryResponse({ httpStatus: 200, payload, applied: { from: "reykjavik-raudavatn", to: "budardalur", option: null } });
+    expect(result.outcome).toBe(WINTER_ROUTE_OUTCOME.ERROR);
+  });
+
+  it("bridge pair: geometry_only with the wrong component count (not 2) -> ERROR, never silently accepted", () => {
+    const payload = { schemaVersion: 1, tier: null, status: "geometry_only", from: "reykjavik-raudavatn", to: "budardalur", components: [{ order: 0 }] };
+    const result = classifyWinterRouteGeometryResponse({ httpStatus: 200, payload, applied: { from: "reykjavik-raudavatn", to: "budardalur", option: null } });
+    expect(result.outcome).toBe(WINTER_ROUTE_OUTCOME.ERROR);
+  });
+
+  it("a non-bridge pair with tier:null (never legitimate) -> ERROR, the relaxation never applies outside the one bridge pair", () => {
+    const payload = { schemaVersion: 1, tier: null, status: "geometry_only", from: "selfoss", to: "hella" };
+    const result = classifyWinterRouteGeometryResponse({ httpStatus: 200, payload, applied: { from: "selfoss", to: "hella", option: null } });
+    expect(result.outcome).toBe(WINTER_ROUTE_OUTCOME.ERROR);
   });
 
   it("400 invalid_option -> ERROR, never confused with unknown_place_id's NO_ROUTE", () => {
@@ -172,13 +209,18 @@ describe("display helpers (P5/P6)", () => {
 // classified into one of the four UI statuses. This table is pasted
 // verbatim from fixtures-gen.mjs's own real-handler run (never hand-typed
 // support-table copying) -- [from, to, httpStatus, status-or-error].
+//
+// Ticket #493 bridge-implementation, 2026-12-01 -- the two
+// reykjavik-raudavatn<->budardalur rows are updated from "unsupported" to
+// "geometry_only" (real handler re-run), the one deliberate behavior
+// change of this round; every other one of the 121 rows is unchanged.
 const CONTRACT_121 = [
   ["reykjavik-raudavatn","reykjavik-raudavatn",200,"same_place"],
   ["reykjavik-raudavatn","selfoss",200,"geometry_only"],
   ["reykjavik-raudavatn","hella",200,"geometry_only"],
   ["reykjavik-raudavatn","egilsstadir",200,"geometry_only"],
   ["reykjavik-raudavatn","seydisfjordur",200,"geometry_only"],
-  ["reykjavik-raudavatn","budardalur",200,"unsupported"],
+  ["reykjavik-raudavatn","budardalur",200,"geometry_only"],
   ["reykjavik-raudavatn","flokalundur",400,"unknown_place_id"],
   ["reykjavik-raudavatn","isafjordur",200,"unsupported"],
   ["reykjavik-raudavatn","holmavik",200,"unsupported"],
@@ -228,7 +270,7 @@ const CONTRACT_121 = [
   ["seydisfjordur","holmavik",200,"unsupported"],
   ["seydisfjordur","patreksfjordur",200,"unsupported"],
   ["seydisfjordur","talknafjordur",200,"unsupported"],
-  ["budardalur","reykjavik-raudavatn",200,"unsupported"],
+  ["budardalur","reykjavik-raudavatn",200,"geometry_only"],
   ["budardalur","selfoss",200,"unsupported"],
   ["budardalur","hella",200,"unsupported"],
   ["budardalur","egilsstadir",200,"unsupported"],
@@ -296,17 +338,27 @@ const CONTRACT_121 = [
   ["talknafjordur","talknafjordur",200,"same_place"],
 ];
 
+// Ticket #493 bridge-implementation -- the bridge pair's real envelope
+// shape differs (tier:null + components[], never a numeric tier), so
+// this generic fixture builder special-cases it rather than assuming
+// every pair shares one shape.
+const BRIDGE_PAIR_KEY_SET = new Set(["reykjavik-raudavatn|budardalur", "budardalur|reykjavik-raudavatn"]);
 function fixturePayloadFor(from, to, httpStatus, marker) {
   if (httpStatus === 400) return { error: marker, field: "from" };
+  if (BRIDGE_PAIR_KEY_SET.has(`${from}|${to}`)) {
+    return { schemaVersion: 1, tier: null, status: marker, from, to, ...(marker === "geometry_only" ? { components: [{}, {}] } : {}) };
+  }
   return { schemaVersion: 1, tier: 0, status: marker, from, to };
 }
 
 describe("P7(c) — all 121 ordered pairs classify to exactly one of the four UI statuses", () => {
-  it("counts match the approved contract exactly: 50 geometry_only, 11 same_place, 50 unsupported(200), 10 unknown_place_id(400)", () => {
+  it("counts match the approved contract exactly: 52 geometry_only, 11 same_place, 48 unsupported(200), 10 unknown_place_id(400)", () => {
     expect(CONTRACT_121).toHaveLength(121);
     const counts = { geometry_only: 0, same_place: 0, unsupported: 0, unknown_place_id: 0 };
     for (const [, , , marker] of CONTRACT_121) counts[marker] += 1;
-    expect(counts).toEqual({ geometry_only: 50, same_place: 11, unsupported: 50, unknown_place_id: 10 });
+    // Ticket #493 bridge-implementation -- 50->52 geometry_only,
+    // 50->48 unsupported (the two reykjavik-raudavatn<->budardalur rows).
+    expect(counts).toEqual({ geometry_only: 52, same_place: 11, unsupported: 48, unknown_place_id: 10 });
   });
 
   it("every pair classifies to exactly one of GEOMETRY_ONLY/SAME_PLACE/NO_ROUTE, never ERROR, for a well-formed response", () => {

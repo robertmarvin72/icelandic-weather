@@ -66,12 +66,27 @@ export function isRingCompletionPair(from, to) {
   return from !== to && RING_COMPLETION_PAIR_KEYS.has(`${from}|${to}`);
 }
 
-// P3 -- which of the three mutually-exclusive response identity shapes a
+// Ticket #493 bridge-implementation (api/_lib/winterRoute/bridgeRoute.js)
+// -- the one new cross-tier pair, exactly reykjavik-raudavatn<->budardalur.
+// A SEPARATE, 4th pair set from every one above: `budardalur` is never
+// added to any of them, so every OTHER pair involving it (and every
+// other not-yet-approved mixed ring<->Westfjords pair) keeps exactly its
+// current classification/response, unchanged by this round.
+const BRIDGE_PAIR_KEYS = new Set(["reykjavik-raudavatn|budardalur", "budardalur|reykjavik-raudavatn"]);
+export function isBridgePair(from, to) {
+  return BRIDGE_PAIR_KEYS.has(`${from}|${to}`);
+}
+
+// P3 -- which of the FOUR mutually-exclusive response identity shapes a
 // pair is allowed to carry: Westfjords `regionVersion`; the two option
 // pairs `selectedOption`+`policyVersion`(+`datasetVersion`); the eight
-// generic ring-completion pairs `datasetVersion` only. Used so the UI can
-// reject a malformed/blended response, not just a missing one.
+// generic ring-completion pairs `datasetVersion` only; the one bridge
+// pair `regionVersion`+`datasetVersion`+`bridgeVersion` together (I1/I3
+// -- checked FIRST, never folded into `isWinterRouteDataPair`, which
+// does not and must not recognize this pair). Used so the UI can reject
+// a malformed/blended response, not just a missing one.
 export function identityKindFor(from, to) {
+  if (isBridgePair(from, to)) return "bridge";
   if (isWinterRouteDataPair(from, to)) return "region";
   if (isRingOptionPair(from, to)) return "option";
   if (isRingCompletionPair(from, to)) return "generic";

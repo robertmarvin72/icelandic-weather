@@ -29,12 +29,17 @@
 import { describe, it, expect } from "vitest";
 import { WINTER_ROUTE_PLACES, WINTER_ROUTE_GROUP_OTHER } from "../lib/winterRoutePlaces";
 import { WINTER_ROUTE_DIRECT_PAIRS, resolveDirectPairRouteId } from "../lib/winterRouteRoutes";
-import { isWinterRouteDataPair, isRingOptionPair as frontendIsRingOptionPair, isRingCompletionPair as frontendIsRingCompletionPair } from "./winterRoutePairClassification.js";
+import { isWinterRouteDataPair, isRingOptionPair as frontendIsRingOptionPair, isRingCompletionPair as frontendIsRingCompletionPair, isBridgePair as frontendIsBridgePair } from "./winterRoutePairClassification.js";
 import { BUDARDALUR_HOLMAVIK_PLACE_IDS } from "../../api/_lib/winterRoute/budardalurHolmavikRoute.js";
 import { isWestfjordsBatchPair } from "../../api/_lib/winterRoute/westfjordsBatchRoute.js";
 import { isWestfjordsCompletionPair } from "../../api/_lib/winterRoute/westfjordsCompletionRoute.js";
 import { isRingOptionPair as backendIsRingOptionPair } from "../../api/_lib/winterRoute/ringOptionsRoute.js";
 import { isRingCompletionPair as backendIsRingCompletionPair } from "../../api/_lib/winterRoute/ringCompletionRoute.js";
+// Ticket #493 bridge-implementation -- the one new cross-tier pair, a
+// SEPARATE 4th layer from every one above (same convention as the
+// existing direct-flow fixed-pair layer below): tested on its own, never
+// blended into the OLD 11-place classification counts.
+import { isBridgePair as backendIsBridgePair } from "../../api/_lib/winterRoute/bridgeRoute.js";
 
 // All 13 UI places (same list winterRoutePlaces.js offers).
 const ALL_PLACES = WINTER_ROUTE_PLACES.map((place) => place.id);
@@ -60,13 +65,16 @@ function frontendEligible(from, to) {
   return isWinterRouteDataPair(from, to) || frontendIsRingOptionPair(from, to) || frontendIsRingCompletionPair(from, to);
 }
 
-// Ticket #492, direct-flow -- supported under EITHER layer: the old
-// geometry/data classification, or the new fixed-route-adapter pair map.
-// This is the function a combined "is this direction supported at all"
-// check would use; the two layers never both claim the same pair (tested
-// below).
+// Ticket #492/#493 -- supported under ANY layer: the old geometry/data
+// classification, the fixed-route-adapter pair map, or (#493) the one
+// bridge pair. This is the function a combined "is this direction
+// supported at all" check would use; no two layers ever both claim the
+// same pair (tested below / already disjoint by construction -- the
+// bridge pair's own two places are NOT in WINTER_ROUTE_DIRECT_PAIRS and
+// `frontendEligible` itself never recognized this exact pair before
+// #493).
 function supportedAnyLayer(from, to) {
-  return frontendEligible(from, to) || resolveDirectPairRouteId(from, to) != null;
+  return frontendEligible(from, to) || resolveDirectPairRouteId(from, to) != null || frontendIsBridgePair(from, to);
 }
 
 describe("WinterRoute.jsx pair list vs. backend resolvers' own pair lists (P7 parity) -- OLD 11-place classification layer, unchanged by #492", () => {
@@ -115,14 +123,18 @@ describe("WinterRoute.jsx pair list vs. backend resolvers' own pair lists (P7 pa
     }
   });
 
-  it("a representative mixed Ring<->Westfjords pair is unsupported on both sides (e.g. selfoss<->isafjordur, reykjavik-raudavatn<->budardalur)", () => {
-    for (const [a, b] of [["selfoss", "isafjordur"], ["reykjavik-raudavatn", "budardalur"], ["egilsstadir", "holmavik"]]) {
+  it("a representative mixed Ring<->Westfjords pair is unsupported on both sides (e.g. selfoss<->isafjordur, egilsstadir<->holmavik)", () => {
+    // Ticket #493 bridge-implementation -- reykjavik-raudavatn<->budardalur
+    // moved OUT of this "still unsupported" example list (it is now the
+    // one new bridge pair) into its own dedicated describe block below;
+    // every other mixed pair here is unaffected by that round.
+    for (const [a, b] of [["selfoss", "isafjordur"], ["egilsstadir", "holmavik"], ["selfoss", "budardalur"]]) {
       expect(frontendEligible(a, b)).toBe(false);
       expect(backendEligible(a, b)).toBe(false);
     }
   });
 
-  it("exactly one of the four backend resolver branches ever claims a given connected pair -- never two at once", () => {
+  it("exactly one of the five backend resolver branches (four old + the new bridge) ever claims a given connected pair -- never two at once", () => {
     for (const from of OLD_PLACES) {
       for (const to of OLD_PLACES) {
         if (from === to) continue;
@@ -132,8 +144,37 @@ describe("WinterRoute.jsx pair list vs. backend resolvers' own pair lists (P7 pa
           isWestfjordsCompletionPair(from, to),
           backendIsRingOptionPair(from, to),
           backendIsRingCompletionPair(from, to),
+          backendIsBridgePair(from, to),
         ].filter(Boolean).length;
         expect(claims).toBeLessThanOrEqual(1);
+      }
+    }
+  });
+});
+
+// Ticket #493 bridge-implementation -- the one new cross-tier pair, a
+// separate layer, tested entirely separately from the old classification
+// layer above (same convention as the direct-flow fixed-pair layer
+// below).
+describe("Ticket #493, bridge-implementation -- the one new cross-tier bridge pair, a separate layer", () => {
+  it("frontend and backend agree: supported, both directions, identity kind is 'bridge'", () => {
+    expect(frontendIsBridgePair("reykjavik-raudavatn", "budardalur")).toBe(true);
+    expect(frontendIsBridgePair("budardalur", "reykjavik-raudavatn")).toBe(true);
+    expect(backendIsBridgePair("reykjavik-raudavatn", "budardalur")).toBe(true);
+    expect(backendIsBridgePair("budardalur", "reykjavik-raudavatn")).toBe(true);
+  });
+
+  it("is NOT also claimed by the old classification layer (no double-layer overlap) -- it was unsupported there before #493, now supported only via the new bridge layer", () => {
+    expect(frontendEligible("reykjavik-raudavatn", "budardalur")).toBe(false);
+    expect(backendEligible("reykjavik-raudavatn", "budardalur")).toBe(false);
+  });
+
+  it("no other place/pair is accidentally claimed by the bridge layer", () => {
+    for (const from of OLD_PLACES) {
+      for (const to of OLD_PLACES) {
+        if ((from === "reykjavik-raudavatn" && to === "budardalur") || (from === "budardalur" && to === "reykjavik-raudavatn")) continue;
+        expect(frontendIsBridgePair(from, to)).toBe(false);
+        expect(backendIsBridgePair(from, to)).toBe(false);
       }
     }
   });
@@ -189,7 +230,10 @@ describe("Ticket #492, direct-flow -- combined total across all 13 places (deriv
     expect(ALL_PLACES).toHaveLength(13);
   });
 
-  it("156 directional pairs total, exactly 52 supported (the old 50 + the 2 new fixed directions), 104 unsupported", () => {
+  it("156 directional pairs total, exactly 54 supported (the old 50 + the 2 fixed directions + the 2 new bridge directions), 102 unsupported", () => {
+    // Ticket #493 bridge-implementation -- 52->54 supported, 104->102
+    // unsupported (the one new unordered bridge pair, both directions);
+    // the place list itself is unchanged (still 13 places, 156 total).
     let total = 0;
     let supported = 0;
     for (const from of ALL_PLACES) {
@@ -200,7 +244,7 @@ describe("Ticket #492, direct-flow -- combined total across all 13 places (deriv
       }
     }
     expect(total).toBe(156);
-    expect(supported).toBe(52);
-    expect(total - supported).toBe(104);
+    expect(supported).toBe(54);
+    expect(total - supported).toBe(102);
   });
 });

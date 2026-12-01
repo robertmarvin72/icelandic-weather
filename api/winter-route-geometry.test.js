@@ -1768,3 +1768,86 @@ describe("GET /api/winter-route-geometry -- dataset load failure", () => {
     expect(res.body.error).toBe("geometry_dataset_error");
   });
 });
+
+// Ticket #493 bridge-implementation, I1/I3 -- the one new cross-tier pair.
+describe("GET /api/winter-route-geometry -- reykjavik-raudavatn<->budardalur (bridge)", () => {
+  it("both directions: tier:null, 2 real-tier components, real combined length, no connector", async () => {
+    for (const [from, to] of [["reykjavik-raudavatn", "budardalur"], ["budardalur", "reykjavik-raudavatn"]]) {
+      const res = makeRes();
+      await handler(makeReq("GET", { from, to }), res);
+      expect(res.statusCode).toBe(200);
+      expect(res.body.status).toBe("geometry_only");
+      expect(res.body.tier).toBeNull();
+      expect(res.body.from).toBe(from);
+      expect(res.body.to).toBe(to);
+      expect(res.body.drivingAccess).toBe("UNVERIFIED");
+      expect(typeof res.body.datasetVersion).toBe("string");
+      expect(typeof res.body.regionVersion).toBe("string");
+      expect(typeof res.body.bridgeVersion).toBe("string");
+      expect(res.body.components).toHaveLength(2);
+      expect(res.body.components.map((c) => c.tier).sort()).toEqual([0, 2]);
+      expect(res.body.lengthM).toBeCloseTo(143042.968, 2);
+      expect(res.body.slices.every((s) => s.sourceId > 0)).toBe(true); // no estimated connector
+      expect(res.body.lengthNote).toMatch(/Blended-resolution/);
+    }
+  });
+
+  it("every slice carries a real tier (2 or 0), matching which half of the bridge it belongs to", async () => {
+    const res = makeRes();
+    await handler(makeReq("GET", { from: "reykjavik-raudavatn", to: "budardalur" }), res);
+    const tiers = new Set(res.body.slices.map((s) => s.tier));
+    expect(tiers).toEqual(new Set([2, 0]));
+    // Ring-half slices come first (forward direction), every one tier 2;
+    // the real bridge idbuturs (904070037/905030037/805030037) are tier 0.
+    const bridgeIdButurs = new Set([904070037, 905030037, 805030037]);
+    for (const slice of res.body.slices) {
+      if (bridgeIdButurs.has(slice.idbutur)) expect(slice.tier).toBe(0);
+      else expect(slice.tier).toBe(2);
+    }
+  });
+
+  it("both real Baulan vertices appear in `coordinates`, exactly 2.545mm apart, never merged", async () => {
+    const res = makeRes();
+    await handler(makeReq("GET", { from: "reykjavik-raudavatn", to: "budardalur" }), res);
+    let gapCount = 0;
+    const coords = res.body.coordinates;
+    for (let i = 0; i < coords.length - 1; i++) {
+      const d = Math.hypot(coords[i].x - coords[i + 1].x, coords[i].y - coords[i + 1].y) * 1000;
+      if (d > 0 && d < 10) { gapCount++; expect(d).toBeCloseTo(2.545, 2); }
+    }
+    expect(gapCount).toBe(1);
+  });
+
+  it("geometryId differs between the two directions, and between this pair and any other response", async () => {
+    const resF = makeRes();
+    await handler(makeReq("GET", { from: "reykjavik-raudavatn", to: "budardalur" }), resF);
+    const resR = makeRes();
+    await handler(makeReq("GET", { from: "budardalur", to: "reykjavik-raudavatn" }), resR);
+    expect(resF.body.geometryId).not.toBe(resR.body.geometryId);
+  });
+
+  it("regression: the existing junction-1-60-baulan<->budardalur branch is completely untouched (own tier:0, own regionVersion, no bridgeVersion)", async () => {
+    const res = makeRes();
+    await handler(makeReq("GET", { from: "junction-1-60-baulan", to: "budardalur" }), res);
+    expect(res.statusCode).toBe(200);
+    expect(res.body.status).toBe("geometry_only");
+    expect(res.body.tier).toBe(0);
+    expect(typeof res.body.regionVersion).toBe("string");
+    expect(res.body.bridgeVersion).toBeUndefined();
+    expect(res.body.components).toBeUndefined();
+  });
+
+  it("regression: not-yet-approved mixed pairs get the exact same unsupported response as before this round", async () => {
+    for (const [from, to] of [
+      ["selfoss", "budardalur"], ["egilsstadir", "budardalur"],
+      ["reykjavik-raudavatn", "isafjordur"], ["reykjavik-raudavatn", "holmavik"],
+    ]) {
+      const res = makeRes();
+      await handler(makeReq("GET", { from, to }), res);
+      expect(res.statusCode).toBe(200);
+      expect(res.body.status).toBe("unsupported");
+      expect(res.body.reason).toBe("endpoint_mapping_unavailable");
+      expect(res.body.tier).toBe(2); // the general tier-2 pilot branch, unaffected by the bridge branch
+    }
+  });
+});

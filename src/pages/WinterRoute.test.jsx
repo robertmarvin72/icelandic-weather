@@ -242,7 +242,10 @@ describe("WinterRoute page", () => {
       estimatedConnectorLengthM: 0, via: [],
       accessApproach: { talknafjordur: { ownerCoordinateOffsetM: 995.4, routeEndsShortOfOwnerCoordinate: true } },
     };
-    const UNSUPPORTED_FIXTURE = { schemaVersion: 1, tier: 2, status: "unsupported", from: RVK, to: "budardalur", reason: "endpoint_mapping_unavailable" };
+    // Ticket #493 bridge-implementation -- moved from "budardalur" (now
+    // the one new, real bridge pair, tested separately) to "isafjordur",
+    // a still-genuinely-unsupported mixed Ring<->Westfjords place.
+    const UNSUPPORTED_FIXTURE = { schemaVersion: 1, tier: 2, status: "unsupported", from: RVK, to: "isafjordur", reason: "endpoint_mapping_unavailable" };
 
     it("P1(a): defaults to 'Velja staði' and fires no request at all on mount (no fetch to either endpoint)", async () => {
       const fetchMock = vi.fn();
@@ -654,12 +657,12 @@ describe("WinterRoute page", () => {
     });
 
     it("P4(d): a 200 unsupported response shows the generic 'no route yet' text, never the raw reason", async () => {
-      vi.stubGlobal("fetch", geometryAwareFetch({ [`${RVK}|budardalur|`]: UNSUPPORTED_FIXTURE }));
+      vi.stubGlobal("fetch", geometryAwareFetch({ [`${RVK}|isafjordur|`]: UNSUPPORTED_FIXTURE }));
       render(<MemoryRouter initialEntries={["/winter-route"]}><WinterRoute /></MemoryRouter>);
 
       const toSelect = await screen.findByLabelText(translations.is.winterRouteToLabel);
       const { fireEvent } = await import("@testing-library/react");
-      selectWinterRoutePlace(toSelect, "budardalur");
+      selectWinterRoutePlace(toSelect, "isafjordur");
       fireEvent.click(screen.getByRole("button", { name: translations.is.winterRouteShowRouteButton }));
 
       await waitFor(() => expect(screen.getByText(translations.is.winterRouteNoRouteYet)).toBeInTheDocument());
@@ -1406,6 +1409,153 @@ describe("WinterRoute page", () => {
       ).toBeInTheDocument();
       expect(data.getByText("Nærri Steingrímsfjarðarheiði")).toBeInTheDocument();
       expect(data.getByText("Hólmavík")).toBeInTheDocument();
+    });
+  });
+
+  // Ticket #493 bridge-implementation -- the one new cross-tier pair,
+  // reykjavik-raudavatn<->budardalur, both directions. Same dual-endpoint
+  // flow as the B<->H describe block above, with the bridge's own
+  // tier:null/components geometry shape and regionVersion+datasetVersion+
+  // bridgeVersion data identity.
+  describe("Ticket #493 bridge-implementation — reykjavik-raudavatn<->budardalur weather/road data", () => {
+    const RVK = "reykjavik-raudavatn";
+    const FORWARD_GEOMETRY_ID = "bridge-forward-geometry-id";
+    const REVERSE_GEOMETRY_ID = "bridge-reverse-geometry-id";
+    const DATA_HOURS = [futureHourString(2), futureHourString(3)];
+
+    function bridgeGeometryFixture(from, to, geometryId) {
+      return {
+        schemaVersion: 1, compositionVersion: 1, from, to, crs: "EPSG:3057", tier: null,
+        drivingAccess: "UNVERIFIED", status: "geometry_only",
+        datasetVersion: "ds1", regionVersion: "r1", bridgeVersion: "bv1", geometryId,
+        lengthM: 143042.968,
+        lengthNote: "Blended-resolution planar geometry length (EPSG:3057) ... 2.545 mm ...",
+        components: [
+          { order: 0, tier: 2, crs: "EPSG:3057", lengthM: 100887.765 },
+          { order: 1, tier: 0, crs: "EPSG:3057", lengthM: 42155.203 },
+        ],
+        coordinates: [{ x: 1, y: 2, z: 3 }],
+        slices: [{ sourceId: 1, idbutur: 1410010037, tier: 2 }],
+      };
+    }
+
+    function bridgeForecastPointFixture(id, labelIs, labelEn, approxDistanceFromStartKm) {
+      return {
+        id, labelIs, labelEn, available: true,
+        returnedLatitude: 65, returnedLongitude: -21, elevation: 10,
+        approxDistanceFromStartKm, hours: DATA_HOURS,
+        series: { temperature_2m: [-1, -2], wind_speed_10m: [1, 1], wind_gusts_10m: [1, 1], precipitation: [0, 0], weather_code: [3, 3] },
+      };
+    }
+
+    function bridgeDataFixture(from, to, geometryId) {
+      const forwardDefs = [
+        ["raudavatn-route", "Rauðavatn", "Rauðavatn", 0],
+        ["grundartangi-route", "Leiðarpunktur nærri Grundartanga", "Route point near Grundartangi", 36.51],
+        ["nordura-route", "Leiðarpunktur nærri Norðurá", "Route point near Norðurá", 100.888],
+        ["brottubrekka-route", "Nærri Bröttubrekku", "Near Bröttubrekka", 109.372],
+        ["budardalur-route", "Búðardalur", "Búðardalur", 143.043],
+      ];
+      // Real resolver behavior: reverse direction recomputes each point's
+      // own chainage from the NEW start (total - forward distance), not
+      // merely a reversed array with stale forward distances.
+      const points = from === RVK
+        ? forwardDefs.map(([id, is, en, km]) => bridgeForecastPointFixture(id, is, en, km))
+        : [...forwardDefs].reverse().map(([id, is, en, km]) => bridgeForecastPointFixture(id, is, en, 143.043 - km));
+      return {
+        from, to, geometryId, datasetVersion: "ds1", regionVersion: "r1", bridgeVersion: "bv1",
+        routeLengthM: 143042.968, unmappedLengthM: 0,
+        generatedAt: "2026-12-01T12:00:00.000Z",
+        roadSections: [
+          { idButur: 1410010037, nameIs: "Rauðavatn - Nesjavallaleið", nameEn: "Rauðavatn–Nesjavallaleið", routeLengthM: 1000, routeLengthFraction: 0.007, isEdgeSegment: false, segmentDataAvailable: true, category: "passable", positiveStyleEligible: true, astandYfirbord: "GREIDFAERT", astandLysing: "Greiðfært", astandLysingEn: "Easily passable", export: { isStale: false }, registration: { isOld: false }, notices: [] },
+          { idButur: 904070037, nameIs: "Brattabrekka", nameEn: "Brattabrekka", routeLengthM: 16790, routeLengthFraction: 0.117, isEdgeSegment: false, segmentDataAvailable: true, category: "passable", positiveStyleEligible: true, astandYfirbord: "GREIDFAERT", astandLysing: "Greiðfært", astandLysingEn: "Easily passable", export: { isStale: false }, registration: { isOld: false }, notices: [] },
+          { idButur: 805030037, nameIs: "Skógstagl-Búðardalur", nameEn: "Skógstagl–Búðardalur", routeLengthM: 10387, routeLengthFraction: 0.0726, isEdgeSegment: false, segmentDataAvailable: true, category: "passable", positiveStyleEligible: true, astandYfirbord: "GREIDFAERT", astandLysing: "Greiðfært", astandLysingEn: "Easily passable", export: { isStale: false }, registration: { isOld: false }, notices: [] },
+        ],
+        roadMeta: { available: true, stale: false, cacheAgeMs: 0, segmentsAvailable: true, pointsAvailable: true, pointsFeedUnavailableOrStale: false },
+        forecast: {
+          available: true,
+          window: { startHour: DATA_HOURS[0], endHour: DATA_HOURS[1], expectedHours: DATA_HOURS },
+          points,
+          stale: false, cacheAgeMs: 0,
+        },
+      };
+    }
+
+    function bridgeAwareFetch({ onDataRequest } = {}) {
+      return vi.fn().mockImplementation((url) => {
+        const u = String(url);
+        if (u.includes("/api/winter-route-data")) {
+          onDataRequest?.(u);
+          const params = new URL(u, "http://localhost").searchParams;
+          return Promise.resolve({ status: 200, json: async () => bridgeDataFixture(params.get("from"), params.get("to"), params.get("geometryId")) });
+        }
+        const q = new URL(u, "http://localhost").searchParams;
+        const from = q.get("from"), to = q.get("to");
+        if (from === RVK && to === "budardalur") return Promise.resolve({ status: 200, json: async () => bridgeGeometryFixture(from, to, FORWARD_GEOMETRY_ID) });
+        if (from === "budardalur" && to === RVK) return Promise.resolve({ status: 200, json: async () => bridgeGeometryFixture(from, to, REVERSE_GEOMETRY_ID) });
+        return Promise.reject(new Error(`no fixture for ${from}|${to}`));
+      });
+    }
+
+    async function chooseAndSubmitBridge(from, to) {
+      const fromSelect = await screen.findByLabelText(translations.is.winterRouteFromLabel);
+      const toSelect = screen.getByLabelText(translations.is.winterRouteToLabel);
+      const { fireEvent } = await import("@testing-library/react");
+      selectWinterRoutePlace(fromSelect, from);
+      selectWinterRoutePlace(toSelect, to);
+      fireEvent.click(screen.getByRole("button", { name: translations.is.winterRouteShowRouteButton }));
+    }
+
+    it("fires /api/winter-route-data exactly once, only after the bridge geometry_only (tier:null+components) result is confirmed, with the real geometryId", async () => {
+      let dataCalls = 0;
+      const fetchMock = bridgeAwareFetch({ onDataRequest: () => { dataCalls += 1; } });
+      vi.stubGlobal("fetch", fetchMock);
+      render(<MemoryRouter initialEntries={["/winter-route"]}><WinterRoute /></MemoryRouter>);
+
+      await chooseAndSubmitBridge(RVK, "budardalur");
+      await waitFor(() => expect(dataCalls).toBe(1));
+      const dataCall = fetchMock.mock.calls.find((c) => String(c[0]).includes("/api/winter-route-data"));
+      expect(dataCall[0]).toContain(`geometryId=${FORWARD_GEOMETRY_ID}`);
+    });
+
+    it("renders the real road-section names (Brattabrekka/Skógstagl-Búðardalur), the new Bröttubrekka forecast point, and the REAL largest gap (64.4km, Grundartangi->Norðurá, never the Bröttubrekka-adjacent 8.5/33.7km gaps)", async () => {
+      vi.stubGlobal("fetch", bridgeAwareFetch());
+      render(<MemoryRouter initialEntries={["/winter-route"]}><WinterRoute /></MemoryRouter>);
+      await chooseAndSubmitBridge(RVK, "budardalur");
+
+      await waitFor(() => expect(screen.getByText(translations.is.winterRouteDataConnectedDisclaimer)).toBeInTheDocument());
+      const data = within(screen.getByTestId("winter-route-data"));
+      // All 3 fixture road sections are "passable" with no notices, so
+      // none are flagged -- the default narrow list is empty and the
+      // real names only appear behind "Sjá alla vegkafla" (same
+      // established toggle convention as every other pair).
+      const { fireEvent } = await import("@testing-library/react");
+      fireEvent.click(data.getByRole("button", { name: translations.is.winterRouteViewAllSectionsAction }));
+      expect(data.getByText("Brattabrekka")).toBeInTheDocument();
+      expect(data.getByText("Skógstagl-Búðardalur")).toBeInTheDocument();
+      expect(data.getByRole("heading", { name: translations.is.winterRouteDataForecastHeading.replace("{count}", "5") })).toBeInTheDocument();
+      expect(data.getByText("Nærri Bröttubrekku")).toBeInTheDocument();
+      // shortenWinterRoutePointLabel strips the repeated "Leiðarpunktur
+      // nærri " prefix down to "Nærri " for display (same convention as
+      // every other ring-point label elsewhere in this UI).
+      expect(
+        data.getByText(
+          translations.is.winterRouteLargestGapNote.replace("{km}", "64,4").replace("{pointA}", "Nærri Grundartanga").replace("{pointB}", "Nærri Norðurá")
+        )
+      ).toBeInTheDocument();
+    });
+
+    it("reverse direction (budardalur->reykjavik-raudavatn) also fetches data with its own geometryId and shows the same real names", async () => {
+      vi.stubGlobal("fetch", bridgeAwareFetch());
+      render(<MemoryRouter initialEntries={["/winter-route"]}><WinterRoute /></MemoryRouter>);
+      await chooseAndSubmitBridge("budardalur", RVK);
+
+      await waitFor(() => expect(screen.getByText(translations.is.winterRouteDataConnectedDisclaimer)).toBeInTheDocument());
+      const data = within(screen.getByTestId("winter-route-data"));
+      const { fireEvent } = await import("@testing-library/react");
+      fireEvent.click(data.getByRole("button", { name: translations.is.winterRouteViewAllSectionsAction }));
+      expect(data.getByText("Brattabrekka")).toBeInTheDocument();
+      expect(data.getByText("Rauðavatn - Nesjavallaleið")).toBeInTheDocument();
     });
   });
 

@@ -1,5 +1,15 @@
 // src/lib/winterRouteGeometryResponse.js
 //
+// Ticket #493 bridge-implementation -- `isBridgePair` is a tiny, pure,
+// dependency-free pair check (no React, no further imports); reused here
+// rather than re-declared a third time (it already exists once in
+// src/pages/winterRoutePairClassification.js and once in
+// api/_lib/winterRoute/bridgeRoute.js). This is the only src/lib module
+// importing from src/pages/ -- not a server/bundler boundary (both are
+// plain frontend modules bundled together), just avoiding a second
+// frontend copy of the same literal pair-key set.
+import { isBridgePair } from "../pages/winterRoutePairClassification";
+//
 // Ticket #502 — pure helpers interpreting a real /api/winter-route-geometry
 // response (ticket #501) for the new "Velja staði" Frá/Til UI. No React, no
 // fetch — the component owns the request lifecycle (abort/generation
@@ -48,7 +58,25 @@ export function classifyWinterRouteGeometryResponse({ httpStatus, payload, appli
   if (payload.from !== applied.from || payload.to !== applied.to) {
     return { outcome: WINTER_ROUTE_OUTCOME.ERROR };
   }
-  if (typeof payload.schemaVersion !== "number" || typeof payload.tier !== "number") {
+  if (typeof payload.schemaVersion !== "number") {
+    return { outcome: WINTER_ROUTE_OUTCOME.ERROR };
+  }
+  // I1 -- the one bridge pair's envelope deliberately carries `tier:
+  // null` on EVERY status (its real per-half tier/length/provenance
+  // lives on `components[]` instead, since no single number could
+  // honestly describe a two-tier response); `components` itself is only
+  // ever present on a `geometry_only` result (same as `coordinates`/
+  // `slices` for every other pair -- an `unsupported` bridge response
+  // carries no components either). Every other pair still requires a
+  // numeric `tier` on every status, unchanged -- this is never a
+  // general relaxation of the rule.
+  const isBridgeApplied = isBridgePair(applied.from, applied.to);
+  if (isBridgeApplied) {
+    if (payload.tier !== null) return { outcome: WINTER_ROUTE_OUTCOME.ERROR };
+    if (payload.status === "geometry_only" && (!Array.isArray(payload.components) || payload.components.length !== 2)) {
+      return { outcome: WINTER_ROUTE_OUTCOME.ERROR };
+    }
+  } else if (typeof payload.tier !== "number") {
     return { outcome: WINTER_ROUTE_OUTCOME.ERROR };
   }
   if (!KNOWN_PAYLOAD_STATUSES.has(payload.status)) {

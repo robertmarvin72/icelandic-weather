@@ -79,6 +79,17 @@ import {
   ringCompletionCacheKey,
   ringCompletionForecastPoints,
 } from "./_lib/winterRoute/ringCompletionRoute.js";
+// Ticket #493 bridge-implementation — the one new cross-tier pair
+// (reykjavik-raudavatn<->budardalur), own separate resolver shared with
+// api/winter-route-geometry.js (same module, I4) so the geometryId this
+// handler independently recomputes below can never drift from what the
+// geometry endpoint already returned to the client.
+import {
+  isBridgePair,
+  resolveBridgeGeometry,
+  bridgeCacheKey,
+  bridgeForecastPoints,
+} from "./_lib/winterRoute/bridgeRoute.js";
 
 const UPSTREAM_FETCH_OPTIONS = { timeoutMs: 15000, maxBytes: 2 * 1024 * 1024 };
 
@@ -288,6 +299,21 @@ export default async function handler(req, res) {
         canonicalPoints = ringCompletionForecastPoints(geo.pointIds);
         displayPoints = canonicalPoints;
       }
+    } else if (isBridgePair(from, to)) {
+      // I4 -- direction-independent cache bucket (both directions share
+      // ONE upstream fetch), same canonical-reorder technique as the
+      // Westfjords modules above: the canonical direction is the
+      // alphabetically-sorted pair, never the requested direction, so a
+      // cold forward request and a concurrent cold reverse request for
+      // the same underlying data share one single-flight fetch.
+      geo = resolveBridgeGeometry(from, to);
+      if (geo.ok) {
+        cacheKey = bridgeCacheKey(geo.datasetVersion, geo.regionVersion, geo.bridgeVersion);
+        const [canonicalFrom, canonicalTo] = [from, to].sort();
+        const canonicalGeo = from === canonicalFrom ? geo : resolveBridgeGeometry(canonicalFrom, canonicalTo);
+        canonicalPoints = bridgeForecastPoints(canonicalGeo.pointIds);
+        displayPoints = bridgeForecastPoints(geo.pointIds);
+      }
     } else {
       return res.status(400).json({ error: "unsupported", reason: "unsupported_pair" });
     }
@@ -323,15 +349,23 @@ export default async function handler(req, res) {
       from,
       to,
       geometryId: geo.geometryId,
-      // P5(d): exactly one of regionVersion (Westfjords) or
-      // selectedOption+datasetVersion+policyVersion (ring) is ever
-      // present — the other resolver's own result never sets the other
-      // shape's fields, and JSON.stringify omits undefined keys, so no
-      // conditional branching is needed here.
+      // P5(d): exactly one of regionVersion (Westfjords), selectedOption+
+      // datasetVersion+policyVersion (ring), or datasetVersion alone
+      // (ring-completion) is ever present for every PRE-EXISTING pair —
+      // the other resolvers' own results never set the other shapes'
+      // fields, and JSON.stringify omits undefined keys, so no
+      // conditional branching was ever needed here.
+      // Ticket #493 bridge-implementation -- the one deliberate
+      // exception: the bridge pair's `geo` carries BOTH regionVersion
+      // AND datasetVersion together, plus bridgeVersion, by design (the
+      // new 4th identity kind, I1/I3) -- this is the only resolver that
+      // ever sets `bridgeVersion`, so it stays `undefined` (omitted) for
+      // every other pair exactly as before.
       regionVersion: geo.regionVersion,
       selectedOption: geo.selectedOption,
       datasetVersion: geo.datasetVersion,
       policyVersion: geo.policyVersion,
+      bridgeVersion: geo.bridgeVersion,
       routeLengthM: geo.lengthM,
       unmappedLengthM: geo.unmappedLengthM ?? 0,
       generatedAt: now.toISOString(),

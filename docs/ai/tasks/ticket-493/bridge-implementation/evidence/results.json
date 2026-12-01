@@ -1,0 +1,33 @@
+{
+  "w360_is": {
+    "headingText": "Reykjavík (Rauðavatn) → Búðardalur",
+    "brottubrekkaVisible": true,
+    "pointAreaTextSample": [
+      "Færð og lokanir",
+      "Allir vegkaflar, í akstursröð",
+      "Kort",
+      "Veður á 5 punktum"
+    ],
+    "requestCountBeforeStep": 2,
+    "requestCountAfterStep": 2,
+    "sliderStepFiredNoNewRequest": true
+  },
+  "w1280_en": {
+    "headingText": "Reykjavík (Rauðavatn) → Búðardalur",
+    "brottubrekkaVisible": true,
+    "pointAreaTextSample": [
+      "Road conditions and closures",
+      "All road sections, in driving order",
+      "Map",
+      "Weather at 5 points"
+    ],
+    "requestCountBeforeStep": 2,
+    "requestCountAfterStep": 2,
+    "sliderStepFiredNoNewRequest": true
+  },
+  "NOT_TESTED": {
+    "realTouch": "Not exercised (click/tap simulation only).",
+    "screenReader": "Not exercised (no real AT).",
+    "real200PctZoom": "Out of scope for this one small check -- final-controls already covers the 200%-proxy distinction generally."
+  }
+}

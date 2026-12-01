@@ -1,0 +1,188 @@
+{
+  "sha256": {
+    "server_data/winter-route-geometry-pilot.json": "e2abdc59b9b372b2a634b8459fc870360cce3b2d07c4ec4a7c1a02d6b6a38274",
+    "server_data/westfjords-region-1-60-budardalur.json": "a6f40d35305111e1f45909b5743e0c947ec270c7ecd1e84a54d34ded79734480",
+    "server_data/westfjords-region-combined.json": "e077fb362eaa61f05ddfac344594a58f1ffbbaf8e916d21d212abd9ccece535b"
+  },
+  "b1_junctionGap": {
+    "tier2_node_from_2753_end": {
+      "x": 382885.8765,
+      "y": 480099.5847,
+      "z": 60.7962
+    },
+    "tier2_node_from_3103_start": {
+      "x": 382885.8765,
+      "y": 480099.5847,
+      "z": 60.7962
+    },
+    "tier2_nodes_literally_equal": true,
+    "tier0_junction_node": {
+      "x": 382885.8765386444,
+      "y": 480099.5872448641
+    },
+    "gapMm": 2.545157476624512,
+    "dxMm": 0.03864441532641649,
+    "dyMm": 2.5448640808463097,
+    "tier0_has_hringvegur_idbutur_904050037": false,
+    "tier2_has_brottubrekka_idbuturs": false
+  },
+  "b1_crossTierEndpointProbe": {
+    "status": "unsupported",
+    "reason": "endpoint_not_in_graph"
+  },
+  "b2_ring_raudavatn_to_baulan": {
+    "status": "geometry_only",
+    "lengthM": 100887.76500453467,
+    "sliceCount": 46,
+    "idButurSequence": [
+      1410010037,
+      914020037,
+      903020037,
+      903030037,
+      904690037,
+      904000037,
+      904010037,
+      804020037,
+      904040037,
+      904050037
+    ]
+  },
+  "b2_b3_bridge_baulan_to_budardalur": {
+    "status": "geometry_only",
+    "lengthM": 42155.20284701861,
+    "sliceCount": 7,
+    "idButurSequence": [
+      904070037,
+      905030037,
+      805030037
+    ],
+    "slices": [
+      {
+        "sourceId": 3544,
+        "idbutur": 904070037,
+        "direction": "forward",
+        "fromIndex": 0,
+        "toIndex": 62,
+        "lengthM": 8483.82496585643
+      },
+      {
+        "sourceId": 3590,
+        "idbutur": 904070037,
+        "direction": "forward",
+        "fromIndex": 0,
+        "toIndex": 42,
+        "lengthM": 8306.195657010916
+      },
+      {
+        "sourceId": 2649,
+        "idbutur": 905030037,
+        "direction": "forward",
+        "fromIndex": 0,
+        "toIndex": 9,
+        "lengthM": 3014.3716183435286
+      },
+      {
+        "sourceId": 3753,
+        "idbutur": 905030037,
+        "direction": "forward",
+        "fromIndex": 0,
+        "toIndex": 30,
+        "lengthM": 11963.642227761366
+      },
+      {
+        "sourceId": 2648,
+        "idbutur": 805030037,
+        "direction": "forward",
+        "fromIndex": 0,
+        "toIndex": 23,
+        "lengthM": 7958.7313322337195
+      },
+      {
+        "sourceId": 2647,
+        "idbutur": 805030037,
+        "direction": "forward",
+        "fromIndex": 0,
+        "toIndex": 5,
+        "lengthM": 2012.0915832711112
+      },
+      {
+        "sourceId": 2769,
+        "idbutur": 805030037,
+        "direction": "forward",
+        "fromIndex": 0,
+        "toIndex": 3,
+        "lengthM": 416.34546254153923
+      }
+    ]
+  },
+  "b3_highestPoint": {
+    "sourceId": 3544,
+    "idbutur": 904070037,
+    "vertexIndex": 62,
+    "z": 402.6972,
+    "distanceFromJunctionM": 8483.82496585643,
+    "distanceFromBudardalurM": 33671.37788116218,
+    "nearestExistingWeatherPoint": "nordura-route (sourceId 2753 vertexIndex 2 -- literally the SAME node as the tier-2 junction, i.e. the near end of this bridge)"
+  },
+  "b3_bridgeLineSourceIds": [
+    3544,
+    3590,
+    2649,
+    3753,
+    2648,
+    2647
+  ],
+  "b3_budardalurNodeOffsetM": 160.1476178502974,
+  "continuation_budardalur_to_isafjordur": {
+    "status": "geometry_only",
+    "lengthM": 260092.77114015716,
+    "idButurSequence": [
+      805030037,
+      905070037,
+      905080037,
+      805090037,
+      905110037,
+      905130037,
+      560250037,
+      null,
+      560260037,
+      805140037,
+      905150037,
+      905160037,
+      905170037,
+      660350037,
+      905310037,
+      906010037,
+      906720037,
+      806030037,
+      906040037,
+      906070037,
+      906080037,
+      664020037,
+      906700037,
+      806110037,
+      906120037
+    ],
+    "usesOwnConnectorsOnly": true
+  },
+  "proposedConnectorNotCreated": {
+    "sourceId": -6,
+    "idbutur": null,
+    "tier": 0,
+    "vertices": [
+      {
+        "x": 382885.8765386444,
+        "y": 480099.5872448641,
+        "z": null
+      },
+      {
+        "x": 382885.8765,
+        "y": 480099.5847,
+        "z": null
+      }
+    ],
+    "evidenceRef": "pilot-connector:estimated-ring-westfjords-junction-1-60-baulan",
+    "estimated": true,
+    "note": "PROPOSAL ONLY -- not written to any server_data file, not used by any composeGeometryPath call in this probe. Mirrors the existing -4 (~5mm) and -5 (~4.39m) connector shape in westfjords-region-combined.json. Requires explicit owner approval (B1(3)) before any implementation round creates it."
+  }
+}

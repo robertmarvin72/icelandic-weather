@@ -9,6 +9,7 @@ import { resolveWestfjordsBatchGeometry } from "./_lib/winterRoute/westfjordsBat
 import { resolveWestfjordsCompletionGeometry } from "./_lib/winterRoute/westfjordsCompletionRoute.js";
 import { resolveRingOptionGeometry } from "./_lib/winterRoute/ringOptionsRoute.js";
 import { resolveRingCompletionGeometry } from "./_lib/winterRoute/ringCompletionRoute.js";
+import { resolveBridgeGeometry } from "./_lib/winterRoute/bridgeRoute.js";
 
 const EXPECTED_IDBUTUR = [805030037, 905070037, 905080037, 805090037, 907000037, 707040037, 907040037];
 const FORWARD_GEOMETRY_ID = resolveBudardalurHolmavikGeometry("budardalur", "holmavik").geometryId;
@@ -1176,5 +1177,155 @@ describe("GET /api/winter-route-data — ring-completion pairs (no option, datas
     expect(res.body.forecast.reason).toBe("key_missing");
     expect(stub.calls.forecast).toBe(0);
     process.env.OPEN_METEO_API_KEY = "test-key";
+  });
+});
+
+// Ticket #493 bridge-implementation -- the one new cross-tier pair.
+describe("GET /api/winter-route-data — reykjavik-raudavatn<->budardalur (bridge)", () => {
+  const BRIDGE_FWD = resolveBridgeGeometry("reykjavik-raudavatn", "budardalur").geometryId;
+  const BRIDGE_REV = resolveBridgeGeometry("budardalur", "reykjavik-raudavatn").geometryId;
+  const BRIDGE_IDBUTUR = resolveBridgeGeometry("reykjavik-raudavatn", "budardalur").idButurList;
+
+  function bridgeForecastApiResponse(pointCount, window) {
+    return Array.from({ length: pointCount }, (_, i) => ({
+      latitude: window.coordinates?.[i]?.lat ?? 65, longitude: window.coordinates?.[i]?.lon ?? -21, elevation: 10 + i, utc_offset_seconds: 0,
+      hourly_units: { temperature_2m: "°C", wind_speed_10m: "m/s", wind_gusts_10m: "m/s", precipitation: "mm", weather_code: "wmo code" },
+      hourly: {
+        time: window.expectedHours,
+        temperature_2m: window.expectedHours.map(() => i),
+        wind_speed_10m: window.expectedHours.map(() => 1),
+        wind_gusts_10m: window.expectedHours.map(() => 1),
+        precipitation: window.expectedHours.map(() => 0),
+        weather_code: window.expectedHours.map(() => 0),
+      },
+    }));
+  }
+  function bridgeStubFetch({ segmentIds, forecastPointCount = 5 } = {}) {
+    const calls = { segments: 0, points: 0, forecast: 0 };
+    return {
+      calls,
+      fn: vi.fn().mockImplementation((url) => {
+        const u = String(url);
+        if (u.includes("faerdpunktar")) { calls.points += 1; return Promise.resolve(okJsonResponse([])); }
+        if (u.includes("faerd2017_1")) { calls.segments += 1; return Promise.resolve(okJsonResponse((segmentIds ?? []).map((id) => validSegmentRow(id)))); }
+        calls.forecast += 1;
+        return Promise.resolve(okJsonResponse(bridgeForecastApiResponse(forecastPointCount, { ...computeForecastWindow(), coordinates: new URL(u).searchParams.get("latitude").split(",").map((lat, i) => ({ lat: Number(lat), lon: Number(new URL(u).searchParams.get("longitude").split(",")[i]) })) })));
+      }),
+    };
+  }
+
+  it("both directions: identity carries regionVersion AND datasetVersion AND bridgeVersion together (the one deliberate exception to P5d), never selectedOption/policyVersion", async () => {
+    for (const [from, to, geometryId] of [
+      ["reykjavik-raudavatn", "budardalur", BRIDGE_FWD],
+      ["budardalur", "reykjavik-raudavatn", BRIDGE_REV],
+    ]) {
+      const stub = bridgeStubFetch({ segmentIds: BRIDGE_IDBUTUR });
+      global.fetch = stub.fn;
+      const res = makeRes();
+      await handler(makeReq("GET", { from, to, geometryId }), res);
+      expect(res.statusCode).toBe(200);
+      expect(typeof res.body.regionVersion).toBe("string");
+      expect(typeof res.body.datasetVersion).toBe("string");
+      expect(typeof res.body.bridgeVersion).toBe("string");
+      expect(res.body.selectedOption).toBeUndefined();
+      expect(res.body.policyVersion).toBeUndefined();
+      expect(res.body.routeLengthM).toBeCloseTo(143042.968, 2);
+      expect(res.body.unmappedLengthM).toBe(0);
+      expect(res.body.roadSections).toHaveLength(13);
+    }
+  });
+
+  it("a client-supplied geometryId that doesn't match what this handler independently recomputes is rejected (400 geometry_mismatch), never silently accepted", async () => {
+    const stub = bridgeStubFetch({ segmentIds: BRIDGE_IDBUTUR });
+    global.fetch = stub.fn;
+    const res = makeRes();
+    await handler(makeReq("GET", { from: "reykjavik-raudavatn", to: "budardalur", geometryId: "stale-or-wrong-id" }), res);
+    expect(res.statusCode).toBe(400);
+    expect(res.body.error).toBe("geometry_mismatch");
+    expect(stub.calls.segments).toBe(0); // rejected before any upstream call
+  });
+
+  it("I4: cold forward + concurrent cold reverse of the SAME underlying pair share exactly 3 upstream calls (one canonical bucket, not 6)", async () => {
+    const stub = bridgeStubFetch({ segmentIds: BRIDGE_IDBUTUR });
+    global.fetch = stub.fn;
+    const [resF, resR] = await Promise.all([
+      handler(makeReq("GET", { from: "reykjavik-raudavatn", to: "budardalur", geometryId: BRIDGE_FWD }), makeRes()),
+      handler(makeReq("GET", { from: "budardalur", to: "reykjavik-raudavatn", geometryId: BRIDGE_REV }), makeRes()),
+    ]);
+    void resF; void resR;
+    expect(stub.calls.segments).toBe(1);
+    expect(stub.calls.points).toBe(1);
+    expect(stub.calls.forecast).toBe(1);
+  });
+
+  it("a repeated request within TTL makes zero new upstream calls", async () => {
+    const stub = bridgeStubFetch({ segmentIds: BRIDGE_IDBUTUR });
+    global.fetch = stub.fn;
+    await handler(makeReq("GET", { from: "reykjavik-raudavatn", to: "budardalur", geometryId: BRIDGE_FWD }), makeRes());
+    const callsAfterFirst = { ...stub.calls };
+    await handler(makeReq("GET", { from: "reykjavik-raudavatn", to: "budardalur", geometryId: BRIDGE_FWD }), makeRes());
+    expect(stub.calls).toEqual(callsAfterFirst);
+  });
+
+  it("forecast points are correctly mapped in real travel order for both directions, including the new brottubrekka-route point", async () => {
+    const stub = bridgeStubFetch({ segmentIds: BRIDGE_IDBUTUR, forecastPointCount: 5 });
+    global.fetch = stub.fn;
+    const res = makeRes();
+    await handler(makeReq("GET", { from: "reykjavik-raudavatn", to: "budardalur", geometryId: BRIDGE_FWD }), res);
+    const ids = res.body.forecast.points.map((p) => p.id);
+    expect(ids).toEqual(["raudavatn-route", "grundartangi-route", "nordura-route", "brottubrekka-route", "budardalur-route"]);
+    expect(res.body.forecast.points.every((p) => p.available)).toBe(true);
+    const brotta = res.body.forecast.points.find((p) => p.id === "brottubrekka-route");
+    expect(brotta.labelIs).toBe("Nærri Bröttubrekku");
+    expect(brotta.labelEn).toBe("Near Bröttubrekka");
+    expect(brotta.routeZ).toBeCloseTo(402.6972, 3);
+
+    const resR = makeRes();
+    const stub2 = bridgeStubFetch({ segmentIds: BRIDGE_IDBUTUR, forecastPointCount: 5 });
+    global.fetch = stub2.fn;
+    __resetWinterRouteCacheForTests();
+    await handler(makeReq("GET", { from: "budardalur", to: "reykjavik-raudavatn", geometryId: BRIDGE_REV }), resR);
+    expect(resR.body.forecast.points.map((p) => p.id)).toEqual(["budardalur-route", "brottubrekka-route", "nordura-route", "grundartangi-route", "raudavatn-route"]);
+  });
+
+  it("a closure on a bridge-half (tier-0) section never implies the ring-half sections are closed, and vice versa", async () => {
+    const rows = BRIDGE_IDBUTUR.map((id) => (id === 904070037 ? validSegmentRow(id, { AstandYfirbord: "LOKAD" }) : validSegmentRow(id)));
+    const stub = bridgeStubFetch({ segmentIds: rows.map((r) => r.IdButur) });
+    // override: use the closure-flagged rows directly, not re-derived ids
+    stub.fn.mockImplementation((url) => {
+      const u = String(url);
+      if (u.includes("faerdpunktar")) return Promise.resolve(okJsonResponse([]));
+      if (u.includes("faerd2017_1")) return Promise.resolve(okJsonResponse(rows));
+      return Promise.resolve(okJsonResponse(bridgeForecastApiResponse(5, { ...computeForecastWindow(), coordinates: new URL(u).searchParams.get("latitude").split(",").map((lat, i) => ({ lat: Number(lat), lon: Number(new URL(u).searchParams.get("longitude").split(",")[i]) })) })));
+    });
+    global.fetch = stub.fn;
+    const res = makeRes();
+    await handler(makeReq("GET", { from: "reykjavik-raudavatn", to: "budardalur", geometryId: BRIDGE_FWD }), res);
+
+    const byId = new Map(res.body.roadSections.map((s) => [s.idButur, s]));
+    expect(byId.get(904070037).category).toBe("closed");
+    for (const id of BRIDGE_IDBUTUR.filter((x) => x !== 904070037)) {
+      expect(byId.get(id).category).toBe("passable");
+    }
+  });
+
+  it("key_missing: zero forecast calls, road data unaffected", async () => {
+    delete process.env.OPEN_METEO_API_KEY;
+    const stub = bridgeStubFetch({ segmentIds: BRIDGE_IDBUTUR });
+    global.fetch = stub.fn;
+    const res = makeRes();
+    await handler(makeReq("GET", { from: "reykjavik-raudavatn", to: "budardalur", geometryId: BRIDGE_FWD }), res);
+    expect(res.body.forecast.available).toBe(false);
+    expect(res.body.forecast.reason).toBe("key_missing");
+    expect(stub.calls.forecast).toBe(0);
+    process.env.OPEN_METEO_API_KEY = "test-key";
+  });
+
+  it("regression: an unsupported/not-yet-approved pair still gets the same 400 unsupported_pair as before", async () => {
+    const res = makeRes();
+    await handler(makeReq("GET", { from: "selfoss", to: "budardalur", geometryId: "whatever" }), res);
+    expect(res.statusCode).toBe(400);
+    expect(res.body.error).toBe("unsupported");
+    expect(res.body.reason).toBe("unsupported_pair");
   });
 });
