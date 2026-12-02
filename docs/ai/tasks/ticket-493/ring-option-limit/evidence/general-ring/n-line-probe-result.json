@@ -1,0 +1,1177 @@
+{
+  "generatedBy": "docs/ai/tasks/ticket-493/ring-option-limit/evidence/general-ring/n-line-probe.mjs",
+  "nLine": {
+    "name": "Holtavörðuheiði",
+    "sourceIds": [
+      3406,
+      3407
+    ],
+    "nA": {
+      "x": 391969.0047,
+      "y": 484472.8737
+    },
+    "nB": {
+      "x": 402380.2564,
+      "y": 498529.46
+    },
+    "basis": "HOLTAVORDUHEIDI_N_CUT_V1"
+  },
+  "policyVersion": "ring-n-cut-v1-9227b219c3dfa03a",
+  "datasetTier": 2,
+  "rows": [
+    {
+      "from": "reykjavik-raudavatn",
+      "to": "selfoss",
+      "southStatus": "geometry_only",
+      "southLen": 44984.77037809235,
+      "northStatus": "geometry_only",
+      "northReason": null,
+      "northLen": 1236038.3222104262,
+      "northOrientation": "A_to_B",
+      "diffM": 1191053.551832334,
+      "totalSouthSlices": 11,
+      "totalNorthSlices": 206,
+      "identicalSliceSequence": false,
+      "sharedSourceIdCount": 1,
+      "sharedDetail": [
+        {
+          "sourceId": 1436,
+          "southRanges": [
+            [
+              3,
+              0
+            ]
+          ],
+          "northRanges": [
+            [
+              3,
+              2
+            ]
+          ],
+          "southSharedLengthM": 2525.590015371734,
+          "northSharedLengthM": 1.3157090293864075
+        }
+      ]
+    },
+    {
+      "from": "reykjavik-raudavatn",
+      "to": "hella",
+      "southStatus": "geometry_only",
+      "southLen": 80681.31193354058,
+      "northStatus": "geometry_only",
+      "northReason": null,
+      "northLen": 1200394.650766346,
+      "northOrientation": "A_to_B",
+      "diffM": 1119713.3388328054,
+      "totalSouthSlices": 21,
+      "totalNorthSlices": 197,
+      "identicalSliceSequence": false,
+      "sharedSourceIdCount": 2,
+      "sharedDetail": [
+        {
+          "sourceId": 1436,
+          "southRanges": [
+            [
+              3,
+              0
+            ]
+          ],
+          "northRanges": [
+            [
+              3,
+              2
+            ]
+          ],
+          "southSharedLengthM": 2525.590015371734,
+          "northSharedLengthM": 1.3157090293864075
+        },
+        {
+          "sourceId": 3591,
+          "southRanges": [
+            [
+              3,
+              0
+            ]
+          ],
+          "northRanges": [
+            [
+              1,
+              0
+            ]
+          ],
+          "southSharedLengthM": 813.2703231222372,
+          "northSharedLengthM": 1.253002705508261
+        }
+      ]
+    },
+    {
+      "from": "reykjavik-raudavatn",
+      "to": "egilsstadir",
+      "southStatus": "geometry_only",
+      "southLen": 665663.6664574125,
+      "northStatus": "geometry_only",
+      "northReason": null,
+      "northLen": 615370.8445819074,
+      "northOrientation": "A_to_B",
+      "diffM": 50292.82187550515,
+      "totalSouthSlices": 98,
+      "totalNorthSlices": 119,
+      "identicalSliceSequence": false,
+      "sharedSourceIdCount": 1,
+      "sharedDetail": [
+        {
+          "sourceId": 1436,
+          "southRanges": [
+            [
+              3,
+              0
+            ]
+          ],
+          "northRanges": [
+            [
+              3,
+              2
+            ]
+          ],
+          "southSharedLengthM": 2525.590015371734,
+          "northSharedLengthM": 1.3157090293864075
+        }
+      ]
+    },
+    {
+      "from": "reykjavik-raudavatn",
+      "to": "seydisfjordur",
+      "southStatus": "geometry_only",
+      "southLen": 689812.5273383547,
+      "northStatus": "geometry_only",
+      "northReason": null,
+      "northLen": 639519.7054628495,
+      "northOrientation": "A_to_B",
+      "diffM": 50292.821875505266,
+      "totalSouthSlices": 102,
+      "totalNorthSlices": 123,
+      "identicalSliceSequence": false,
+      "sharedSourceIdCount": 5,
+      "sharedDetail": [
+        {
+          "sourceId": 1436,
+          "southRanges": [
+            [
+              3,
+              0
+            ]
+          ],
+          "northRanges": [
+            [
+              3,
+              2
+            ]
+          ],
+          "southSharedLengthM": 2525.590015371734,
+          "northSharedLengthM": 1.3157090293864075
+        },
+        {
+          "sourceId": 2344,
+          "southRanges": [
+            [
+              0,
+              1
+            ]
+          ],
+          "northRanges": [
+            [
+              0,
+              1
+            ]
+          ],
+          "southSharedLengthM": 1604.9172969975014,
+          "northSharedLengthM": 1604.9172969975014
+        },
+        {
+          "sourceId": 3410,
+          "southRanges": [
+            [
+              0,
+              5
+            ]
+          ],
+          "northRanges": [
+            [
+              0,
+              5
+            ]
+          ],
+          "southSharedLengthM": 9039.208629155677,
+          "northSharedLengthM": 9039.208629155677
+        },
+        {
+          "sourceId": 3409,
+          "southRanges": [
+            [
+              0,
+              8
+            ]
+          ],
+          "northRanges": [
+            [
+              0,
+              8
+            ]
+          ],
+          "southSharedLengthM": 12864.012735982498,
+          "northSharedLengthM": 12864.012735982498
+        },
+        {
+          "sourceId": 2894,
+          "southRanges": [
+            [
+              0,
+              1
+            ]
+          ],
+          "northRanges": [
+            [
+              0,
+              1
+            ]
+          ],
+          "southSharedLengthM": 640.7222188064692,
+          "northSharedLengthM": 640.7222188064692
+        }
+      ]
+    },
+    {
+      "from": "selfoss",
+      "to": "reykjavik-raudavatn",
+      "southStatus": "geometry_only",
+      "southLen": 45101.80950260295,
+      "northStatus": "geometry_only",
+      "northReason": null,
+      "northLen": 1236223.9920674516,
+      "northOrientation": "B_to_A",
+      "diffM": 1191122.1825648486,
+      "totalSouthSlices": 9,
+      "totalNorthSlices": 208,
+      "identicalSliceSequence": false,
+      "sharedSourceIdCount": 1,
+      "sharedDetail": [
+        {
+          "sourceId": 1436,
+          "southRanges": [
+            [
+              0,
+              3
+            ]
+          ],
+          "northRanges": [
+            [
+              2,
+              3
+            ]
+          ],
+          "southSharedLengthM": 2525.590015371734,
+          "northSharedLengthM": 1.3157090293864075
+        }
+      ]
+    },
+    {
+      "from": "selfoss",
+      "to": "hella",
+      "southStatus": "geometry_only",
+      "southLen": 35696.54155544823,
+      "northStatus": "geometry_only",
+      "northReason": null,
+      "northLen": 1245493.82885089,
+      "northOrientation": "A_to_B",
+      "diffM": 1209797.2872954418,
+      "totalSouthSlices": 10,
+      "totalNorthSlices": 205,
+      "identicalSliceSequence": false,
+      "sharedSourceIdCount": 1,
+      "sharedDetail": [
+        {
+          "sourceId": 3591,
+          "southRanges": [
+            [
+              3,
+              0
+            ]
+          ],
+          "northRanges": [
+            [
+              1,
+              0
+            ]
+          ],
+          "southSharedLengthM": 813.2703231222372,
+          "northSharedLengthM": 1.253002705508261
+        }
+      ]
+    },
+    {
+      "from": "selfoss",
+      "to": "egilsstadir",
+      "southStatus": "geometry_only",
+      "southLen": 620678.8960793203,
+      "northStatus": "geometry_only",
+      "northReason": null,
+      "northLen": 660470.0226664515,
+      "northOrientation": "A_to_B",
+      "diffM": 39791.12658713118,
+      "totalSouthSlices": 87,
+      "totalNorthSlices": 127,
+      "identicalSliceSequence": false,
+      "sharedSourceIdCount": 0,
+      "sharedDetail": []
+    },
+    {
+      "from": "selfoss",
+      "to": "seydisfjordur",
+      "southStatus": "geometry_only",
+      "southLen": 644827.7569602625,
+      "northStatus": "geometry_only",
+      "northReason": null,
+      "northLen": 684618.8835473937,
+      "northOrientation": "A_to_B",
+      "diffM": 39791.12658713118,
+      "totalSouthSlices": 91,
+      "totalNorthSlices": 131,
+      "identicalSliceSequence": false,
+      "sharedSourceIdCount": 4,
+      "sharedDetail": [
+        {
+          "sourceId": 2344,
+          "southRanges": [
+            [
+              0,
+              1
+            ]
+          ],
+          "northRanges": [
+            [
+              0,
+              1
+            ]
+          ],
+          "southSharedLengthM": 1604.9172969975014,
+          "northSharedLengthM": 1604.9172969975014
+        },
+        {
+          "sourceId": 3410,
+          "southRanges": [
+            [
+              0,
+              5
+            ]
+          ],
+          "northRanges": [
+            [
+              0,
+              5
+            ]
+          ],
+          "southSharedLengthM": 9039.208629155677,
+          "northSharedLengthM": 9039.208629155677
+        },
+        {
+          "sourceId": 3409,
+          "southRanges": [
+            [
+              0,
+              8
+            ]
+          ],
+          "northRanges": [
+            [
+              0,
+              8
+            ]
+          ],
+          "southSharedLengthM": 12864.012735982498,
+          "northSharedLengthM": 12864.012735982498
+        },
+        {
+          "sourceId": 2894,
+          "southRanges": [
+            [
+              0,
+              1
+            ]
+          ],
+          "northRanges": [
+            [
+              0,
+              1
+            ]
+          ],
+          "southSharedLengthM": 640.7222188064692,
+          "northSharedLengthM": 640.7222188064692
+        }
+      ]
+    },
+    {
+      "from": "hella",
+      "to": "reykjavik-raudavatn",
+      "southStatus": "geometry_only",
+      "southLen": 80747.98695209449,
+      "northStatus": "geometry_only",
+      "northReason": null,
+      "northLen": 1200533.8282369296,
+      "northOrientation": "B_to_A",
+      "diffM": 1119785.841284835,
+      "totalSouthSlices": 19,
+      "totalNorthSlices": 199,
+      "identicalSliceSequence": false,
+      "sharedSourceIdCount": 2,
+      "sharedDetail": [
+        {
+          "sourceId": 3591,
+          "southRanges": [
+            [
+              0,
+              3
+            ]
+          ],
+          "northRanges": [
+            [
+              0,
+              2
+            ]
+          ],
+          "southSharedLengthM": 813.2703231222372,
+          "northSharedLengthM": 3.1888624628387046
+        },
+        {
+          "sourceId": 1436,
+          "southRanges": [
+            [
+              0,
+              3
+            ]
+          ],
+          "northRanges": [
+            [
+              2,
+              3
+            ]
+          ],
+          "southSharedLengthM": 2525.590015371734,
+          "northSharedLengthM": 1.3157090293864075
+        }
+      ]
+    },
+    {
+      "from": "hella",
+      "to": "selfoss",
+      "southStatus": "geometry_only",
+      "southLen": 35646.17744949154,
+      "northStatus": "geometry_only",
+      "northReason": null,
+      "northLen": 1245515.9671969633,
+      "northOrientation": "B_to_A",
+      "diffM": 1209869.7897474717,
+      "totalSouthSlices": 10,
+      "totalNorthSlices": 209,
+      "identicalSliceSequence": false,
+      "sharedSourceIdCount": 1,
+      "sharedDetail": [
+        {
+          "sourceId": 3591,
+          "southRanges": [
+            [
+              0,
+              3
+            ]
+          ],
+          "northRanges": [
+            [
+              0,
+              2
+            ]
+          ],
+          "southSharedLengthM": 813.2703231222372,
+          "northSharedLengthM": 3.1888624628387046
+        }
+      ]
+    },
+    {
+      "from": "hella",
+      "to": "egilsstadir",
+      "southStatus": "geometry_only",
+      "southLen": 584988.7322487978,
+      "northStatus": "geometry_only",
+      "northReason": null,
+      "northLen": 696116.200115943,
+      "northOrientation": "A_to_B",
+      "diffM": 111127.4678671452,
+      "totalSouthSlices": 78,
+      "totalNorthSlices": 137,
+      "identicalSliceSequence": false,
+      "sharedSourceIdCount": 1,
+      "sharedDetail": [
+        {
+          "sourceId": 3591,
+          "southRanges": [
+            [
+              0,
+              2
+            ]
+          ],
+          "northRanges": [
+            [
+              0,
+              3
+            ]
+          ],
+          "southSharedLengthM": 3.1888624628387046,
+          "northSharedLengthM": 813.2703231222372
+        }
+      ]
+    },
+    {
+      "from": "hella",
+      "to": "seydisfjordur",
+      "southStatus": "geometry_only",
+      "southLen": 609137.59312974,
+      "northStatus": "geometry_only",
+      "northReason": null,
+      "northLen": 720265.0609968852,
+      "northOrientation": "A_to_B",
+      "diffM": 111127.4678671452,
+      "totalSouthSlices": 82,
+      "totalNorthSlices": 141,
+      "identicalSliceSequence": false,
+      "sharedSourceIdCount": 5,
+      "sharedDetail": [
+        {
+          "sourceId": 3591,
+          "southRanges": [
+            [
+              0,
+              2
+            ]
+          ],
+          "northRanges": [
+            [
+              0,
+              3
+            ]
+          ],
+          "southSharedLengthM": 3.1888624628387046,
+          "northSharedLengthM": 813.2703231222372
+        },
+        {
+          "sourceId": 2344,
+          "southRanges": [
+            [
+              0,
+              1
+            ]
+          ],
+          "northRanges": [
+            [
+              0,
+              1
+            ]
+          ],
+          "southSharedLengthM": 1604.9172969975014,
+          "northSharedLengthM": 1604.9172969975014
+        },
+        {
+          "sourceId": 3410,
+          "southRanges": [
+            [
+              0,
+              5
+            ]
+          ],
+          "northRanges": [
+            [
+              0,
+              5
+            ]
+          ],
+          "southSharedLengthM": 9039.208629155677,
+          "northSharedLengthM": 9039.208629155677
+        },
+        {
+          "sourceId": 3409,
+          "southRanges": [
+            [
+              0,
+              8
+            ]
+          ],
+          "northRanges": [
+            [
+              0,
+              8
+            ]
+          ],
+          "southSharedLengthM": 12864.012735982498,
+          "northSharedLengthM": 12864.012735982498
+        },
+        {
+          "sourceId": 2894,
+          "southRanges": [
+            [
+              0,
+              1
+            ]
+          ],
+          "northRanges": [
+            [
+              0,
+              1
+            ]
+          ],
+          "southSharedLengthM": 640.7222188064692,
+          "northSharedLengthM": 640.7222188064692
+        }
+      ]
+    },
+    {
+      "from": "egilsstadir",
+      "to": "reykjavik-raudavatn",
+      "southStatus": "geometry_only",
+      "southLen": 665769.287131122,
+      "northStatus": "geometry_only",
+      "northReason": null,
+      "northLen": 615545.0959881315,
+      "northOrientation": "B_to_A",
+      "diffM": 50224.19114299049,
+      "totalSouthSlices": 96,
+      "totalNorthSlices": 121,
+      "identicalSliceSequence": false,
+      "sharedSourceIdCount": 1,
+      "sharedDetail": [
+        {
+          "sourceId": 1436,
+          "southRanges": [
+            [
+              0,
+              3
+            ]
+          ],
+          "northRanges": [
+            [
+              2,
+              3
+            ]
+          ],
+          "southSharedLengthM": 2525.590015371734,
+          "northSharedLengthM": 1.3157090293864075
+        }
+      ]
+    },
+    {
+      "from": "egilsstadir",
+      "to": "selfoss",
+      "southStatus": "geometry_only",
+      "southLen": 620667.4776285192,
+      "northStatus": "geometry_only",
+      "northReason": null,
+      "northLen": 660527.234948165,
+      "northOrientation": "B_to_A",
+      "diffM": 39859.75731964584,
+      "totalSouthSlices": 87,
+      "totalNorthSlices": 131,
+      "identicalSliceSequence": false,
+      "sharedSourceIdCount": 0,
+      "sharedDetail": []
+    },
+    {
+      "from": "egilsstadir",
+      "to": "hella",
+      "southStatus": "geometry_only",
+      "southLen": 585023.8061844386,
+      "northStatus": "geometry_only",
+      "northReason": null,
+      "northLen": 696223.7765036132,
+      "northOrientation": "B_to_A",
+      "diffM": 111199.97031917458,
+      "totalSouthSlices": 78,
+      "totalNorthSlices": 141,
+      "identicalSliceSequence": false,
+      "sharedSourceIdCount": 1,
+      "sharedDetail": [
+        {
+          "sourceId": 3591,
+          "southRanges": [
+            [
+              1,
+              0
+            ]
+          ],
+          "northRanges": [
+            [
+              3,
+              0
+            ]
+          ],
+          "southSharedLengthM": 1.253002705508261,
+          "northSharedLengthM": 813.2703231222372
+        }
+      ]
+    },
+    {
+      "from": "egilsstadir",
+      "to": "seydisfjordur",
+      "southStatus": "geometry_only",
+      "southLen": 24148.860880942146,
+      "northStatus": "geometry_only",
+      "northReason": null,
+      "northLen": 1305286.361175913,
+      "northOrientation": "A_to_B",
+      "diffM": 1281137.5002949708,
+      "totalSouthSlices": 4,
+      "totalNorthSlices": 218,
+      "identicalSliceSequence": false,
+      "sharedSourceIdCount": 4,
+      "sharedDetail": [
+        {
+          "sourceId": 2344,
+          "southRanges": [
+            [
+              0,
+              1
+            ]
+          ],
+          "northRanges": [
+            [
+              0,
+              1
+            ]
+          ],
+          "southSharedLengthM": 1604.9172969975014,
+          "northSharedLengthM": 1604.9172969975014
+        },
+        {
+          "sourceId": 3410,
+          "southRanges": [
+            [
+              0,
+              5
+            ]
+          ],
+          "northRanges": [
+            [
+              0,
+              5
+            ]
+          ],
+          "southSharedLengthM": 9039.208629155677,
+          "northSharedLengthM": 9039.208629155677
+        },
+        {
+          "sourceId": 3409,
+          "southRanges": [
+            [
+              0,
+              8
+            ]
+          ],
+          "northRanges": [
+            [
+              0,
+              8
+            ]
+          ],
+          "southSharedLengthM": 12864.012735982498,
+          "northSharedLengthM": 12864.012735982498
+        },
+        {
+          "sourceId": 2894,
+          "southRanges": [
+            [
+              0,
+              1
+            ]
+          ],
+          "northRanges": [
+            [
+              0,
+              1
+            ]
+          ],
+          "southSharedLengthM": 640.7222188064692,
+          "northSharedLengthM": 640.7222188064692
+        }
+      ]
+    },
+    {
+      "from": "seydisfjordur",
+      "to": "reykjavik-raudavatn",
+      "southStatus": "geometry_only",
+      "southLen": 689918.148012064,
+      "northStatus": "geometry_only",
+      "northReason": null,
+      "northLen": 639693.9568690738,
+      "northOrientation": "B_to_A",
+      "diffM": 50224.191142990254,
+      "totalSouthSlices": 100,
+      "totalNorthSlices": 125,
+      "identicalSliceSequence": false,
+      "sharedSourceIdCount": 5,
+      "sharedDetail": [
+        {
+          "sourceId": 2894,
+          "southRanges": [
+            [
+              1,
+              0
+            ]
+          ],
+          "northRanges": [
+            [
+              1,
+              0
+            ]
+          ],
+          "southSharedLengthM": 640.7222188064692,
+          "northSharedLengthM": 640.7222188064692
+        },
+        {
+          "sourceId": 3409,
+          "southRanges": [
+            [
+              8,
+              0
+            ]
+          ],
+          "northRanges": [
+            [
+              8,
+              0
+            ]
+          ],
+          "southSharedLengthM": 12864.012735982498,
+          "northSharedLengthM": 12864.012735982498
+        },
+        {
+          "sourceId": 3410,
+          "southRanges": [
+            [
+              5,
+              0
+            ]
+          ],
+          "northRanges": [
+            [
+              5,
+              0
+            ]
+          ],
+          "southSharedLengthM": 9039.208629155677,
+          "northSharedLengthM": 9039.208629155677
+        },
+        {
+          "sourceId": 2344,
+          "southRanges": [
+            [
+              1,
+              0
+            ]
+          ],
+          "northRanges": [
+            [
+              1,
+              0
+            ]
+          ],
+          "southSharedLengthM": 1604.9172969975014,
+          "northSharedLengthM": 1604.9172969975014
+        },
+        {
+          "sourceId": 1436,
+          "southRanges": [
+            [
+              0,
+              3
+            ]
+          ],
+          "northRanges": [
+            [
+              2,
+              3
+            ]
+          ],
+          "southSharedLengthM": 2525.590015371734,
+          "northSharedLengthM": 1.3157090293864075
+        }
+      ]
+    },
+    {
+      "from": "seydisfjordur",
+      "to": "selfoss",
+      "southStatus": "geometry_only",
+      "southLen": 644816.3385094613,
+      "northStatus": "geometry_only",
+      "northReason": null,
+      "northLen": 684676.0958291073,
+      "northOrientation": "B_to_A",
+      "diffM": 39859.75731964607,
+      "totalSouthSlices": 91,
+      "totalNorthSlices": 135,
+      "identicalSliceSequence": false,
+      "sharedSourceIdCount": 4,
+      "sharedDetail": [
+        {
+          "sourceId": 2894,
+          "southRanges": [
+            [
+              1,
+              0
+            ]
+          ],
+          "northRanges": [
+            [
+              1,
+              0
+            ]
+          ],
+          "southSharedLengthM": 640.7222188064692,
+          "northSharedLengthM": 640.7222188064692
+        },
+        {
+          "sourceId": 3409,
+          "southRanges": [
+            [
+              8,
+              0
+            ]
+          ],
+          "northRanges": [
+            [
+              8,
+              0
+            ]
+          ],
+          "southSharedLengthM": 12864.012735982498,
+          "northSharedLengthM": 12864.012735982498
+        },
+        {
+          "sourceId": 3410,
+          "southRanges": [
+            [
+              5,
+              0
+            ]
+          ],
+          "northRanges": [
+            [
+              5,
+              0
+            ]
+          ],
+          "southSharedLengthM": 9039.208629155677,
+          "northSharedLengthM": 9039.208629155677
+        },
+        {
+          "sourceId": 2344,
+          "southRanges": [
+            [
+              1,
+              0
+            ]
+          ],
+          "northRanges": [
+            [
+              1,
+              0
+            ]
+          ],
+          "southSharedLengthM": 1604.9172969975014,
+          "northSharedLengthM": 1604.9172969975014
+        }
+      ]
+    },
+    {
+      "from": "seydisfjordur",
+      "to": "hella",
+      "southStatus": "geometry_only",
+      "southLen": 609172.6670653807,
+      "northStatus": "geometry_only",
+      "northReason": null,
+      "northLen": 720372.6373845555,
+      "northOrientation": "B_to_A",
+      "diffM": 111199.97031917481,
+      "totalSouthSlices": 82,
+      "totalNorthSlices": 145,
+      "identicalSliceSequence": false,
+      "sharedSourceIdCount": 5,
+      "sharedDetail": [
+        {
+          "sourceId": 2894,
+          "southRanges": [
+            [
+              1,
+              0
+            ]
+          ],
+          "northRanges": [
+            [
+              1,
+              0
+            ]
+          ],
+          "southSharedLengthM": 640.7222188064692,
+          "northSharedLengthM": 640.7222188064692
+        },
+        {
+          "sourceId": 3409,
+          "southRanges": [
+            [
+              8,
+              0
+            ]
+          ],
+          "northRanges": [
+            [
+              8,
+              0
+            ]
+          ],
+          "southSharedLengthM": 12864.012735982498,
+          "northSharedLengthM": 12864.012735982498
+        },
+        {
+          "sourceId": 3410,
+          "southRanges": [
+            [
+              5,
+              0
+            ]
+          ],
+          "northRanges": [
+            [
+              5,
+              0
+            ]
+          ],
+          "southSharedLengthM": 9039.208629155677,
+          "northSharedLengthM": 9039.208629155677
+        },
+        {
+          "sourceId": 2344,
+          "southRanges": [
+            [
+              1,
+              0
+            ]
+          ],
+          "northRanges": [
+            [
+              1,
+              0
+            ]
+          ],
+          "southSharedLengthM": 1604.9172969975014,
+          "northSharedLengthM": 1604.9172969975014
+        },
+        {
+          "sourceId": 3591,
+          "southRanges": [
+            [
+              1,
+              0
+            ]
+          ],
+          "northRanges": [
+            [
+              3,
+              0
+            ]
+          ],
+          "southSharedLengthM": 1.253002705508261,
+          "northSharedLengthM": 813.2703231222372
+        }
+      ]
+    },
+    {
+      "from": "seydisfjordur",
+      "to": "egilsstadir",
+      "southStatus": "geometry_only",
+      "southLen": 24148.860880942146,
+      "northStatus": "geometry_only",
+      "northReason": null,
+      "northLen": 1305286.361175913,
+      "northOrientation": "A_to_B",
+      "diffM": 1281137.5002949708,
+      "totalSouthSlices": 4,
+      "totalNorthSlices": 218,
+      "identicalSliceSequence": false,
+      "sharedSourceIdCount": 4,
+      "sharedDetail": [
+        {
+          "sourceId": 2894,
+          "southRanges": [
+            [
+              1,
+              0
+            ]
+          ],
+          "northRanges": [
+            [
+              1,
+              0
+            ]
+          ],
+          "southSharedLengthM": 640.7222188064692,
+          "northSharedLengthM": 640.7222188064692
+        },
+        {
+          "sourceId": 3409,
+          "southRanges": [
+            [
+              8,
+              0
+            ]
+          ],
+          "northRanges": [
+            [
+              8,
+              0
+            ]
+          ],
+          "southSharedLengthM": 12864.012735982498,
+          "northSharedLengthM": 12864.012735982498
+        },
+        {
+          "sourceId": 3410,
+          "southRanges": [
+            [
+              5,
+              0
+            ]
+          ],
+          "northRanges": [
+            [
+              5,
+              0
+            ]
+          ],
+          "southSharedLengthM": 9039.208629155677,
+          "northSharedLengthM": 9039.208629155677
+        },
+        {
+          "sourceId": 2344,
+          "southRanges": [
+            [
+              1,
+              0
+            ]
+          ],
+          "northRanges": [
+            [
+              1,
+              0
+            ]
+          ],
+          "southSharedLengthM": 1604.9172969975014,
+          "northSharedLengthM": 1604.9172969975014
+        }
+      ]
+    }
+  ]
+}

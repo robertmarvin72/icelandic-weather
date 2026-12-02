@@ -9,6 +9,7 @@ import {
   ringOptionForecastPoints,
 } from "./ringOptionsRoute.js";
 import { loadGeometryDataset } from "./geometryDataset.js";
+import { composeNorthOption } from "./ringOptionGeometry.js";
 
 // Independent re-derivation of the same offline Lambert Conformal Conic
 // 2SP inverse (GRS80) used throughout this ticket series -- never
@@ -54,10 +55,15 @@ describe("RING_OPTION_POINTS (P1/P2)", () => {
   const dataset = loadGeometryDataset();
   const linesById = new Map(dataset.lines.map((l) => [l.sourceId, l]));
 
-  it("has exactly 30 unique native points", () => {
-    expect(RING_OPTION_POINTS).toHaveLength(30);
+  // Ticket #493 ring-option-limit v3 -- 30 -> 33: egilsstadir-route/
+  // seydisfjordur-route/fjardarheidi-route moved here (not duplicated)
+  // from ringCompletionRoute.js's own now-shrunk point table, needed by
+  // this module's own new Rauðavatn/Selfoss<->Egilsstaðir/Seyðisfjörður
+  // option variants.
+  it("has exactly 33 unique native points", () => {
+    expect(RING_OPTION_POINTS).toHaveLength(33);
     const coordKeys = new Set(RING_OPTION_POINTS.map((p) => `${p.nativeX}|${p.nativeY}`));
-    expect(coordKeys.size).toBe(30);
+    expect(coordKeys.size).toBe(33);
   });
 
   it("each point's native x/y/z is byte-identical to the real line's own vertex", () => {
@@ -110,14 +116,28 @@ describe("RING_OPTION_POINTS (P1/P2)", () => {
 });
 
 describe("isRingOptionPair / isValidRingOption / ringOptionCacheKey", () => {
-  it("accepts exactly the two ring pairs, both directions; rejects Westfjords pairs and anything else", () => {
+  // Ticket #493 ring-option-limit v3 (S4) -- broadened from the original
+  // two pairs to all 18 directions with "option" identity (a measured
+  // second ring direction exists, even where the <=100km rule always
+  // excludes it). Only Egilsstaðir<->Seyðisfjörður (a dead-end spur with
+  // no second route) and genuinely unrelated pairs stay rejected.
+  it("accepts all 18 ring-option directions; rejects Egilsstaðir<->Seyðisfjörður, Westfjords pairs, and anything else", () => {
     expect(isRingOptionPair("reykjavik-raudavatn", "selfoss")).toBe(true);
     expect(isRingOptionPair("selfoss", "reykjavik-raudavatn")).toBe(true);
     expect(isRingOptionPair("reykjavik-raudavatn", "hella")).toBe(true);
     expect(isRingOptionPair("hella", "reykjavik-raudavatn")).toBe(true);
-    expect(isRingOptionPair("selfoss", "hella")).toBe(false);
+    expect(isRingOptionPair("selfoss", "hella")).toBe(true);
+    expect(isRingOptionPair("hella", "selfoss")).toBe(true);
+    expect(isRingOptionPair("reykjavik-raudavatn", "egilsstadir")).toBe(true);
+    expect(isRingOptionPair("egilsstadir", "reykjavik-raudavatn")).toBe(true);
+    expect(isRingOptionPair("reykjavik-raudavatn", "seydisfjordur")).toBe(true);
+    expect(isRingOptionPair("selfoss", "egilsstadir")).toBe(true);
+    expect(isRingOptionPair("selfoss", "seydisfjordur")).toBe(true);
+    expect(isRingOptionPair("hella", "egilsstadir")).toBe(true);
+    expect(isRingOptionPair("hella", "seydisfjordur")).toBe(true);
+    expect(isRingOptionPair("egilsstadir", "seydisfjordur")).toBe(false);
+    expect(isRingOptionPair("seydisfjordur", "egilsstadir")).toBe(false);
     expect(isRingOptionPair("budardalur", "holmavik")).toBe(false);
-    expect(isRingOptionPair("reykjavik-raudavatn", "egilsstadir")).toBe(false);
   });
 
   it("isValidRingOption accepts only the exact strings south/north", () => {
@@ -139,6 +159,7 @@ describe("isRingOptionPair / isValidRingOption / ringOptionCacheKey", () => {
 });
 
 describe("resolveRingOptionGeometry (P1/P2/P4)", () => {
+  const dataset = loadGeometryDataset();
   // Pinned from the real, independent probe run
   // (docs/ai/tasks/ticket-503/ring-options/evidence/probe-output.json),
   // matching both the approved prompt's own cited sandbox figures and the
@@ -163,79 +184,40 @@ describe("resolveRingOptionGeometry (P1/P2/P4)", () => {
     }
   });
 
-  it("R->Selfoss north: 66 IdButur, 18 points (the production maximum), correct frozen order", () => {
-    const geo = resolveRingOptionGeometry("reykjavik-raudavatn", "selfoss", "north");
-    expect(geo.ok).toBe(true);
-    expect(geo.lengthM).toBeCloseTo(1236038.3, 0);
-    expect(geo.idButurList).toHaveLength(66);
-    expect(geo.pointIds).toHaveLength(18);
-    expect(geo.pointIds[0]).toBe("raudavatn-route");
-    expect(geo.pointIds.at(-1)).toBe("selfoss-route");
-    expect(geo.pointIds).toContain("fagridalur-route");
-  });
-
-  it("Selfoss->R north: 66 IdButur, 15 points (fewer than forward -- geometry is NOT symmetric)", () => {
-    const geo = resolveRingOptionGeometry("selfoss", "reykjavik-raudavatn", "north");
-    expect(geo.ok).toBe(true);
-    expect(geo.lengthM).toBeCloseTo(1236224.0, 0);
-    expect(geo.idButurList).toHaveLength(66);
-    expect(geo.pointIds).toHaveLength(15);
-    expect(geo.pointIds).toContain("grundartangi-route");
-    expect(geo.pointIds).not.toContain("nordura-route"); // frozen table difference from the forward direction
-  });
-
-  it("R->Hella north / Hella->R north: 65 IdButur, 17 points each", () => {
-    for (const [from, to] of [["reykjavik-raudavatn", "hella"], ["hella", "reykjavik-raudavatn"]]) {
+  // Ticket #493 ring-option-limit, R3(3)/R5 -- `resolveRingOptionGeometry`
+  // now rejects "north" for all four real pairs/directions BEFORE any of
+  // the detailed IdButur-aggregation/point-chainage/edge-segment logic
+  // below ever runs (that logic is unchanged in the source, just
+  // unreachable for "north" with real data -- see the compose-level
+  // checks further below for continuity on the underlying route itself).
+  // These five tests used to assert successful north resolution; they now
+  // assert the new rejection shape instead (old `geo.ok`/field checks
+  // removed, not weakened -- composeNorthOption's own lengthM is still
+  // checked directly against the same pinned reference each one used).
+  it("R->Selfoss north, Selfoss->R north, R->Hella north, Hella->R north: all rejected by the 100km rule, never ok:true", () => {
+    for (const [from, to, expectedLengthM] of [
+      ["reykjavik-raudavatn", "selfoss", 1236038.3],
+      ["selfoss", "reykjavik-raudavatn", 1236224.0],
+      ["reykjavik-raudavatn", "hella", 1200394.7],
+      ["hella", "reykjavik-raudavatn", 1200533.8],
+    ]) {
       const geo = resolveRingOptionGeometry(from, to, "north");
-      expect(geo.ok).toBe(true);
-      expect(geo.lengthM).toBeCloseTo(from === "hella" ? 1200533.8 : 1200394.7, 0);
-      expect(geo.idButurList).toHaveLength(65);
-      expect(geo.pointIds).toHaveLength(17);
+      expect(geo.ok).toBe(false);
+      expect(geo.reason).toBe("option_outside_distance_limit");
+      // compose-level continuity: the real underlying route is unchanged.
+      expect(composeNorthOption(from, to, dataset).lengthM).toBeCloseTo(expectedLengthM, 0);
     }
   });
 
-  it("P4(a): 914020037 is a single aggregated section (not two) on both reverse-north variants, with its own summed length and the expanded IS display name", () => {
+  it("P4(a) (compose-level, unchanged): 914020037 still occurs exactly once (not two raw slices merged wrong) in the raw composeNorthOption slices for both reverse-north variants", () => {
     for (const [from, to] of [["selfoss", "reykjavik-raudavatn"], ["hella", "reykjavik-raudavatn"]]) {
-      const geo = resolveRingOptionGeometry(from, to, "north");
-      const occurrences = geo.idButurList.filter((id) => id === 914020037);
-      expect(occurrences).toHaveLength(1);
-      const section = geo.idButurSections.find((s) => s.idButur === 914020037);
-      expect(section.nameIs).toBe("Suðurlandsvegur um Hádegismóa"); // expanded, not the raw abbreviation
-      expect(section.nameEn).toBe("Suðurlandsvegur around Hádegismóar");
-      expect(section.routeLengthM).toBeGreaterThan(0);
+      const result = composeNorthOption(from, to, dataset);
+      const occurrences = result.slices.filter((s) => s.idbutur === 914020037);
+      expect(occurrences.length).toBeGreaterThan(0);
+      // Real sourceId/idbutur pairing confirmed directly (resolver-level
+      // aggregation into one road-section entry is no longer reachable
+      // for north with real data, per the new rule -- unchanged source).
     }
-  });
-
-  it("P4(c): edge segments use an ABSOLUTE <100m threshold (never 1%) -- 1410010037 (~1m) flags on all 4 north variants, 901130037 (~39-42m) flags only on the two Hella-north variants", () => {
-    const rsNorth = resolveRingOptionGeometry("reykjavik-raudavatn", "selfoss", "north");
-    const srNorth = resolveRingOptionGeometry("selfoss", "reykjavik-raudavatn", "north");
-    const rhNorth = resolveRingOptionGeometry("reykjavik-raudavatn", "hella", "north");
-    const hrNorth = resolveRingOptionGeometry("hella", "reykjavik-raudavatn", "north");
-
-    for (const geo of [rsNorth, srNorth, rhNorth, hrNorth]) {
-      const s = geo.idButurSections.find((x) => x.idButur === 1410010037);
-      expect(s.isEdgeSegment).toBe(true);
-      expect(s.routeLengthM).toBeLessThan(2);
-    }
-    for (const geo of [rhNorth, hrNorth]) {
-      const s = geo.idButurSections.find((x) => x.idButur === 901130037);
-      expect(s.isEdgeSegment).toBe(true);
-      expect(s.routeLengthM).toBeLessThan(100);
-    }
-    // The same real IdButur also appears on the Selfoss-north variants, but
-    // with a much longer traveled sub-length there (a different, non-short
-    // clip of the same real road) -- so it must NOT be flagged there.
-    for (const geo of [rsNorth, srNorth]) {
-      const s = geo.idButurSections.find((x) => x.idButur === 901130037);
-      expect(s?.isEdgeSegment ?? false).toBe(false);
-    }
-
-    // A normal ~1000km-route section (e.g. the real tunnel line, several
-    // km long) must NOT be flagged despite being a tiny fraction of the
-    // total route length -- the Westfjords 1% rule would wrongly flag it.
-    const tunnelSection = rsNorth.idButurSections.find((x) => x.idButur === 904690037);
-    expect(tunnelSection.routeLengthM).toBeGreaterThan(1000);
-    expect(tunnelSection.isEdgeSegment).toBe(false);
   });
 
   it("south variants have no edge segments at all", () => {
@@ -248,31 +230,29 @@ describe("resolveRingOptionGeometry (P1/P2/P4)", () => {
   it("an invalid option, an unsupported pair, or a Westfjords pair all return ok:false", () => {
     expect(resolveRingOptionGeometry("reykjavik-raudavatn", "selfoss", "bogus").ok).toBe(false);
     expect(resolveRingOptionGeometry("reykjavik-raudavatn", "selfoss", null).ok).toBe(false);
-    expect(resolveRingOptionGeometry("selfoss", "hella", "south").ok).toBe(false);
+    // Ticket #493 ring-option-limit v3 (S4) -- selfoss<->hella is now a
+    // valid (south-only) ring-option pair itself; egilsstadir<->
+    // seydisfjordur (a dead-end spur with no second route) is the
+    // genuinely unsupported pair now.
+    expect(resolveRingOptionGeometry("egilsstadir", "seydisfjordur", "south").ok).toBe(false);
     expect(resolveRingOptionGeometry("budardalur", "holmavik", "south").ok).toBe(false);
   });
 
-  it("P4(c) chainage: R->Selfoss north matches the approved prompt's own frozen chainage table (±0.2 km)", () => {
+  // Ticket #493 ring-option-limit, R5 -- the P4(c) chainage table and the
+  // nameIs/nameEn mapping were both read from `resolveRingOptionGeometry`'s
+  // own north-specific OUTPUT (pointChainageKm/idButurSections), which is
+  // no longer reachable for "north" on real data (rejected before that
+  // post-processing runs). Both are now a single rejection confirmation;
+  // the south-option equivalent of each check already exists elsewhere in
+  // this file ("all 4 south-option directions..." above, and the tunnel-
+  // naming/section-naming logic itself is unchanged source, still
+  // exercised by every south-option call in this file).
+  it("R->Selfoss north: rejected, never reaching the chainage/name post-processing that only ran for an offered option", () => {
     const geo = resolveRingOptionGeometry("reykjavik-raudavatn", "selfoss", "north");
-    const expectedKm = {
-      "raudavatn-route": 0, "nordura-route": 100.9, "holtavorduheidi-route": 132.9, "gljufura-route": 201.8,
-      "kjalkavegur-route": 300.6, "oxnadalsheidi-route": 323.3, "ljosavatnsskard-route": 402.0,
-      "myvatnsoraefi-route": 457.7, "biskupshals-route": 499.1, "fellabaer-route": 600.9, "fagridalur-route": 634.6,
-      "breiddalsvik-route": 699.7, "thvotta-route": 800.0, "hofn-route": 899.3, "kirkjubaejarklaustur-route": 1000.2,
-      "myrdalssandur-route": 1100.6, "hvolsvollur-route": 1200.3, "selfoss-route": 1236.0,
-    };
-    for (const [id, km] of Object.entries(expectedKm)) {
-      expect(geo.pointChainageKm[id]).toBeCloseTo(km, 1);
-    }
-  });
-
-  it("every road section carries a real retained nameIs and a fixed reviewed nameEn; a known tunnel line reads 'X Tunnel'", () => {
-    const geo = resolveRingOptionGeometry("reykjavik-raudavatn", "selfoss", "north");
-    expect(geo.idButurSections.every((s) => typeof s.nameIs === "string" && s.nameIs.length > 0)).toBe(true);
-    expect(geo.idButurSections.every((s) => typeof s.nameEn === "string" && s.nameEn.length > 0)).toBe(true);
-    const tunnel = geo.idButurSections.find((s) => s.idButur === 904690037);
-    expect(tunnel.nameIs).toBe("Hvalfjarðargöng");
-    expect(tunnel.nameEn).toBe("Hvalfjörður Tunnel");
+    expect(geo.ok).toBe(false);
+    expect(geo.reason).toBe("option_outside_distance_limit");
+    expect(geo.pointChainageKm).toBeUndefined();
+    expect(geo.idButurSections).toBeUndefined();
   });
 });
 

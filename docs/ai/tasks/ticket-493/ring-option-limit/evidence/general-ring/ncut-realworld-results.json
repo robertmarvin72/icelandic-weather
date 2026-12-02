@@ -1,0 +1,37 @@
+{
+  "w360_is": {
+    "bothOffered": {
+      "radiogroupPresent": true,
+      "southRadioPresent": true,
+      "northRadioPresent": true,
+      "dataRequestCountAfterDefaultLoad": 1,
+      "northClickFiredNewDataRequest": true,
+      "dataRequestCountAfterNorthClick": 2,
+      "southClickAfterNorthFiredNewDataRequest": true,
+      "dataRequestCountAfterSouthClickBack": 3
+    },
+    "southOnlyRejection": {
+      "radiogroupPresentForSouthOnlyPair": false
+    }
+  },
+  "w1280_en": {
+    "bothOffered": {
+      "radiogroupPresent": true,
+      "southRadioPresent": true,
+      "northRadioPresent": true,
+      "dataRequestCountAfterDefaultLoad": 1,
+      "northClickFiredNewDataRequest": true,
+      "dataRequestCountAfterNorthClick": 2,
+      "southClickAfterNorthFiredNewDataRequest": true,
+      "dataRequestCountAfterSouthClickBack": 3
+    },
+    "southOnlyRejection": {
+      "radiogroupPresentForSouthOnlyPair": false
+    }
+  },
+  "NOT_TESTED": {
+    "realTouch": "Not exercised (click/tap simulation only).",
+    "screenReader": "Not exercised (no real AT).",
+    "real200PctZoom": "Out of scope for this one small check."
+  }
+}

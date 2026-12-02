@@ -38,28 +38,34 @@ export function isWinterRouteDataPair(from, to) {
   return isBudardalurHolmavikPair(from, to) || isWestfjordsBatchPair(from, to) || isWestfjordsCompletionPair(from, to);
 }
 
-// Ticket #503 ring-options (api/_lib/winterRoute/ringOptionsRoute.js).
-// Unlike the Westfjords pairs, these two ALSO require a valid `option`
-// (south|north) taken from the geometry response's own `selectedOption`
-// -- never hardcoded, never re-derived client-side (P8a).
+// Ticket #503 ring-options (api/_lib/winterRoute/ringOptionsRoute.js),
+// broadened by Ticket #493 ring-option-limit v3 (S4) from the original
+// two pairs to all 18 directions that have a measured second ring
+// direction (even where the <=100km rule always excludes it in current
+// data). These ALSO require a valid `option` (south|north) taken from
+// the geometry response's own `selectedOption` -- never hardcoded,
+// never re-derived client-side (P8a).
 const RING_OPTION_PAIR_KEYS = new Set([
   "reykjavik-raudavatn|selfoss", "selfoss|reykjavik-raudavatn",
   "reykjavik-raudavatn|hella", "hella|reykjavik-raudavatn",
+  "reykjavik-raudavatn|egilsstadir", "egilsstadir|reykjavik-raudavatn",
+  "reykjavik-raudavatn|seydisfjordur", "seydisfjordur|reykjavik-raudavatn",
+  "selfoss|egilsstadir", "egilsstadir|selfoss",
+  "selfoss|seydisfjordur", "seydisfjordur|selfoss",
+  "hella|egilsstadir", "egilsstadir|hella",
+  "hella|seydisfjordur", "seydisfjordur|hella",
+  "selfoss|hella", "hella|selfoss",
 ]);
 export function isRingOptionPair(from, to) {
   return from !== to && RING_OPTION_PAIR_KEYS.has(`${from}|${to}`);
 }
 
 // Ticket #503 ring-completion (api/_lib/winterRoute/ringCompletionRoute.js).
-// No option at all for these eight pairs.
+// Ticket #493 ring-option-limit v3 (S4) moved 14 of these 16 directions
+// to "option" identity above (a real second ring direction exists for
+// them too). Only Egilsstaðir<->Seyðisfjörður remains here: a dead-end
+// spur with no second ring direction at all.
 const RING_COMPLETION_PAIR_KEYS = new Set([
-  "reykjavik-raudavatn|egilsstadir", "egilsstadir|reykjavik-raudavatn",
-  "reykjavik-raudavatn|seydisfjordur", "seydisfjordur|reykjavik-raudavatn",
-  "selfoss|hella", "hella|selfoss",
-  "selfoss|egilsstadir", "egilsstadir|selfoss",
-  "selfoss|seydisfjordur", "seydisfjordur|selfoss",
-  "hella|egilsstadir", "egilsstadir|hella",
-  "hella|seydisfjordur", "seydisfjordur|hella",
   "egilsstadir|seydisfjordur", "seydisfjordur|egilsstadir",
 ]);
 export function isRingCompletionPair(from, to) {

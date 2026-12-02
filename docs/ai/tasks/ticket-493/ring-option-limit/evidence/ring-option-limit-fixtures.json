@@ -1,0 +1,2511 @@
+{
+  "forward": {
+    "geometry": {
+      "schemaVersion": 1,
+      "datasetVersion": "f64c379cd8d029922c705bb14a9fa61b0f340358aa29235a7bf4cd639858f92a",
+      "compositionVersion": 1,
+      "from": "reykjavik-raudavatn",
+      "to": "selfoss",
+      "crs": "EPSG:3057",
+      "tier": 2,
+      "drivingAccess": "UNVERIFIED",
+      "status": "geometry_only",
+      "mode": "directed",
+      "policyVersion": "raudavatn-selfoss-mvp-v1-a73f8191242a0938",
+      "selectedOption": "south",
+      "options": [
+        {
+          "id": "south",
+          "label": "Short route via Hellisheiði",
+          "lengthM": 44984.77037809235,
+          "via": [],
+          "routeId": "raudavatn-selfoss-south-215a1805457eb42ad937c6d8217f10aa"
+        }
+      ],
+      "geometryId": "215a1805457eb42ad937c6d8217f10aa",
+      "lengthM": 44984.77037809235,
+      "lengthNote": "Tier-2 planar geometry length (EPSG:3057) -- not a driving-distance contract.",
+      "estimatedConnectorLengthM": 0,
+      "coordinates": [
+        {
+          "x": 365522.0175,
+          "y": 402772.762,
+          "z": 0
+        },
+        {
+          "x": 365520.995,
+          "y": 402771.934,
+          "z": 0
+        },
+        {
+          "x": 366447.32,
+          "y": 402143.36,
+          "z": 0
+        },
+        {
+          "x": 367768.94,
+          "y": 401667.09,
+          "z": 0
+        },
+        {
+          "x": 368572.82,
+          "y": 401177.17,
+          "z": 0
+        },
+        {
+          "x": 369350.3714,
+          "y": 400623.7933,
+          "z": 0
+        },
+        {
+          "x": 370364.27,
+          "y": 399954.74,
+          "z": 0
+        },
+        {
+          "x": 371428.07,
+          "y": 399325.19,
+          "z": 0
+        },
+        {
+          "x": 376301.2834,
+          "y": 397586.9871,
+          "z": 0
+        },
+        {
+          "x": 377729.94,
+          "y": 397405.9,
+          "z": 0
+        },
+        {
+          "x": 379779.72,
+          "y": 395593.1,
+          "z": 0
+        },
+        {
+          "x": 380053.5716,
+          "y": 395170.5039,
+          "z": 0
+        },
+        {
+          "x": 380267.23,
+          "y": 394868.7,
+          "z": 0
+        },
+        {
+          "x": 381958.6313,
+          "y": 393346.9,
+          "z": 0
+        },
+        {
+          "x": 382176.612,
+          "y": 393033.0415,
+          "z": 0
+        },
+        {
+          "x": 382531.6008,
+          "y": 392842.3212,
+          "z": 0
+        },
+        {
+          "x": 387447.6056,
+          "y": 393025.2882,
+          "z": 0
+        },
+        {
+          "x": 390307.9359,
+          "y": 391613.855,
+          "z": 0
+        },
+        {
+          "x": 390988.1042,
+          "y": 392241.2508,
+          "z": 0
+        },
+        {
+          "x": 391546.798,
+          "y": 391210.0615,
+          "z": 0
+        },
+        {
+          "x": 391132.7008,
+          "y": 390557.2181,
+          "z": 0
+        },
+        {
+          "x": 392674.357,
+          "y": 389846.132,
+          "z": 0
+        },
+        {
+          "x": 392682.8404,
+          "y": 389832.0355,
+          "z": 34.295
+        },
+        {
+          "x": 392710.637,
+          "y": 389838.42,
+          "z": 34.102
+        },
+        {
+          "x": 394158.2789,
+          "y": 388806.6334,
+          "z": 20.175
+        },
+        {
+          "x": 396253.532,
+          "y": 385903.218,
+          "z": 20.897
+        },
+        {
+          "x": 397164.1405,
+          "y": 385567.8564,
+          "z": 34.8407
+        },
+        {
+          "x": 400942.966,
+          "y": 384776.724,
+          "z": 46.635
+        },
+        {
+          "x": 400953.345,
+          "y": 384737.99,
+          "z": 46.626
+        },
+        {
+          "x": 400939.726,
+          "y": 384588.448,
+          "z": 42.634
+        },
+        {
+          "x": 401284.826,
+          "y": 384294.187,
+          "z": 35.403
+        },
+        {
+          "x": 401280.596,
+          "y": 384274.29,
+          "z": 35.244
+        },
+        {
+          "x": 401301.36,
+          "y": 384268.726,
+          "z": 0
+        },
+        {
+          "x": 401739.85,
+          "y": 383119.047,
+          "z": 16.877
+        }
+      ],
+      "slices": [
+        {
+          "sourceId": 1436,
+          "idbutur": 1410010037,
+          "tier": 2,
+          "veghluti": 1,
+          "name": "Rauðavatn - Nesjavallaleið",
+          "direction": "reverse",
+          "fromIndex": 3,
+          "toIndex": 0,
+          "lengthM": 2525.590015371734,
+          "evidenceRef": "wfs-vegnr1-all.json#IDFERILL=1436&OBJECTID=153&tier=2",
+          "appliedRule": "both",
+          "directionBasis": "OWNER_APPROVED_MVP_ASSUMPTION"
+        },
+        {
+          "sourceId": 1735,
+          "idbutur": 903010037,
+          "tier": 2,
+          "veghluti": 1,
+          "name": "Nesjavallaleið - Geirland",
+          "direction": "reverse",
+          "fromIndex": 3,
+          "toIndex": 1,
+          "lengthM": 1895.7703683123711,
+          "evidenceRef": "wfs-vegnr1-all.json#IDFERILL=1735&OBJECTID=129&tier=2",
+          "appliedRule": "both",
+          "directionBasis": "OWNER_APPROVED_MVP_ASSUMPTION"
+        },
+        {
+          "sourceId": 2071,
+          "idbutur": 253020037,
+          "tier": 2,
+          "veghluti": 7,
+          "name": "Fossvellir-Þrengslavegur",
+          "direction": "forward",
+          "fromIndex": 0,
+          "toIndex": 3,
+          "lengthM": 7624.8071847681995,
+          "evidenceRef": "wfs-vegnr1-all.json#IDFERILL=2071&OBJECTID=188&tier=2",
+          "appliedRule": "forward",
+          "directionBasis": "OWNER_APPROVED_MVP_ASSUMPTION"
+        },
+        {
+          "sourceId": 2024,
+          "idbutur": 253020037,
+          "tier": 2,
+          "veghluti": 7,
+          "name": "Fossvellir-Þrengslavegur",
+          "direction": "forward",
+          "fromIndex": 0,
+          "toIndex": 3,
+          "lengthM": 4680.049124861883,
+          "evidenceRef": "wfs-vegnr1-all.json#IDFERILL=2024&OBJECTID=61&tier=2",
+          "appliedRule": "forward",
+          "directionBasis": "OWNER_APPROVED_MVP_ASSUMPTION"
+        },
+        {
+          "sourceId": 2117,
+          "idbutur": 252090037,
+          "tier": 2,
+          "veghluti": 7,
+          "name": "Hellisheiði til austurs",
+          "direction": "forward",
+          "fromIndex": 0,
+          "toIndex": 10,
+          "lengthM": 16108.145041243544,
+          "evidenceRef": "wfs-vegnr1-all.json#IDFERILL=2117&OBJECTID=97&tier=2",
+          "appliedRule": "forward",
+          "directionBasis": "OWNER_APPROVED_MVP_ASSUMPTION"
+        },
+        {
+          "sourceId": 36807,
+          "idbutur": 902030037,
+          "tier": 2,
+          "veghluti": 5,
+          "name": "Selfoss-Hveragerði",
+          "direction": "forward",
+          "fromIndex": 2,
+          "toIndex": 4,
+          "lengthM": 44.97272976070039,
+          "evidenceRef": "wfs-vegnr1-all.json#IDFERILL=36807&OBJECTID=1463&tier=2",
+          "appliedRule": "forward",
+          "directionBasis": "OWNER_APPROVED_MVP_ASSUMPTION"
+        },
+        {
+          "sourceId": 2135,
+          "idbutur": 902030037,
+          "tier": 2,
+          "veghluti": 1,
+          "name": "Selfoss-Hveragerði",
+          "direction": "reverse",
+          "fromIndex": 5,
+          "toIndex": 1,
+          "lengthM": 10189.351477696506,
+          "evidenceRef": "wfs-vegnr1-all.json#IDFERILL=2135&OBJECTID=112&tier=2",
+          "appliedRule": "both",
+          "directionBasis": "OWNER_APPROVED_MVP_ASSUMPTION"
+        },
+        {
+          "sourceId": 52492,
+          "idbutur": 902030037,
+          "tier": 2,
+          "veghluti": 5,
+          "name": "Selfoss-Hveragerði",
+          "direction": "forward",
+          "fromIndex": 1,
+          "toIndex": 2,
+          "lengthM": 40.10045382534789,
+          "evidenceRef": "wfs-vegnr1-all.json#IDFERILL=52492&OBJECTID=1385&tier=2",
+          "appliedRule": "forward",
+          "directionBasis": "OWNER_APPROVED_MVP_ASSUMPTION"
+        },
+        {
+          "sourceId": 2138,
+          "idbutur": 902030037,
+          "tier": 2,
+          "veghluti": 1,
+          "name": "Selfoss-Hveragerði",
+          "direction": "reverse",
+          "fromIndex": 5,
+          "toIndex": 3,
+          "lengthM": 603.6843492813387,
+          "evidenceRef": "wfs-vegnr1-all.json#IDFERILL=2138&OBJECTID=86&tier=2",
+          "appliedRule": "both",
+          "directionBasis": "OWNER_APPROVED_MVP_ASSUMPTION"
+        },
+        {
+          "sourceId": 52491,
+          "idbutur": 902030037,
+          "tier": 2,
+          "veghluti": 5,
+          "name": "Selfoss-Hveragerði",
+          "direction": "forward",
+          "fromIndex": 2,
+          "toIndex": 4,
+          "lengthM": 41.838222303576224,
+          "evidenceRef": "wfs-vegnr1-all.json#IDFERILL=52491&OBJECTID=1384&tier=2",
+          "appliedRule": "forward",
+          "directionBasis": "OWNER_APPROVED_MVP_ASSUMPTION"
+        },
+        {
+          "sourceId": 2138,
+          "idbutur": 902030037,
+          "tier": 2,
+          "veghluti": 1,
+          "name": "Selfoss-Hveragerði",
+          "direction": "reverse",
+          "fromIndex": 1,
+          "toIndex": 0,
+          "lengthM": 1230.4614106671531,
+          "evidenceRef": "wfs-vegnr1-all.json#IDFERILL=2138&OBJECTID=86&tier=2",
+          "appliedRule": "both",
+          "directionBasis": "OWNER_APPROVED_MVP_ASSUMPTION"
+        }
+      ]
+    },
+    "data": {
+      "from": "reykjavik-raudavatn",
+      "to": "selfoss",
+      "geometryId": "215a1805457eb42ad937c6d8217f10aa",
+      "selectedOption": "south",
+      "datasetVersion": "f64c379cd8d029922c705bb14a9fa61b0f340358aa29235a7bf4cd639858f92a",
+      "policyVersion": "raudavatn-selfoss-mvp-v1-a73f8191242a0938",
+      "routeLengthM": 44984.77037809235,
+      "unmappedLengthM": 0,
+      "generatedAt": "2026-12-01T09:00:00.000Z",
+      "roadSections": [
+        {
+          "idButur": 1410010037,
+          "nameIs": "Rauðavatn - Nesjavallaleið",
+          "nameEn": "Rauðavatn–Nesjavallaleið",
+          "routeLengthM": 2525.590015371734,
+          "routeLengthFraction": 0.056143223454169285,
+          "isEdgeSegment": false,
+          "segmentDataAvailable": true,
+          "ambiguous": false,
+          "category": "passable",
+          "positiveStyleEligible": false,
+          "astandYfirbord": "GREIDFAERT",
+          "astandVidbotaruppl": null,
+          "astandLysing": "Greiðfært",
+          "astandLysingEn": "Easily passable",
+          "export": {
+            "dagsKeyrtUt": "2026-12-01T08:50:00.000Z",
+            "ageMinutes": 10,
+            "isStale": false
+          },
+          "registration": {
+            "dagsSkrad": "2026-12-01T08:50:00.000Z",
+            "ageHours": 0.16666666666666666,
+            "isOld": false
+          },
+          "notices": []
+        },
+        {
+          "idButur": 903010037,
+          "nameIs": "Nesjavallaleið - Geirland",
+          "nameEn": "Nesjavallaleið–Geirland",
+          "routeLengthM": 1895.7703683123711,
+          "routeLengthFraction": 0.04214249294547059,
+          "isEdgeSegment": false,
+          "segmentDataAvailable": true,
+          "ambiguous": false,
+          "category": "passable",
+          "positiveStyleEligible": false,
+          "astandYfirbord": "GREIDFAERT",
+          "astandVidbotaruppl": null,
+          "astandLysing": "Greiðfært",
+          "astandLysingEn": "Easily passable",
+          "export": {
+            "dagsKeyrtUt": "2026-12-01T08:50:00.000Z",
+            "ageMinutes": 10,
+            "isStale": false
+          },
+          "registration": {
+            "dagsSkrad": "2026-12-01T08:50:00.000Z",
+            "ageHours": 0.16666666666666666,
+            "isOld": false
+          },
+          "notices": []
+        },
+        {
+          "idButur": 253020037,
+          "nameIs": "Fossvellir-Þrengslavegur",
+          "nameEn": "Fossvellir–Þrengslavegur",
+          "routeLengthM": 12304.856309630082,
+          "routeLengthFraction": 0.27353382503031665,
+          "isEdgeSegment": false,
+          "segmentDataAvailable": true,
+          "ambiguous": false,
+          "category": "passable",
+          "positiveStyleEligible": false,
+          "astandYfirbord": "GREIDFAERT",
+          "astandVidbotaruppl": null,
+          "astandLysing": "Greiðfært",
+          "astandLysingEn": "Easily passable",
+          "export": {
+            "dagsKeyrtUt": "2026-12-01T08:50:00.000Z",
+            "ageMinutes": 10,
+            "isStale": false
+          },
+          "registration": {
+            "dagsSkrad": "2026-12-01T08:50:00.000Z",
+            "ageHours": 0.16666666666666666,
+            "isOld": false
+          },
+          "notices": []
+        },
+        {
+          "idButur": 252090037,
+          "nameIs": "Hellisheiði til austurs",
+          "nameEn": "Hellisheiði eastbound",
+          "routeLengthM": 16108.145041243544,
+          "routeLengthFraction": 0.35807996586080687,
+          "isEdgeSegment": false,
+          "segmentDataAvailable": true,
+          "ambiguous": false,
+          "category": "passable",
+          "positiveStyleEligible": false,
+          "astandYfirbord": "GREIDFAERT",
+          "astandVidbotaruppl": null,
+          "astandLysing": "Greiðfært",
+          "astandLysingEn": "Easily passable",
+          "export": {
+            "dagsKeyrtUt": "2026-12-01T08:50:00.000Z",
+            "ageMinutes": 10,
+            "isStale": false
+          },
+          "registration": {
+            "dagsSkrad": "2026-12-01T08:50:00.000Z",
+            "ageHours": 0.16666666666666666,
+            "isOld": false
+          },
+          "notices": []
+        },
+        {
+          "idButur": 902030037,
+          "nameIs": "Selfoss-Hveragerði",
+          "nameEn": "Selfoss–Hveragerði",
+          "routeLengthM": 12150.408643534622,
+          "routeLengthFraction": 0.27010049270923675,
+          "isEdgeSegment": false,
+          "segmentDataAvailable": true,
+          "ambiguous": false,
+          "category": "passable",
+          "positiveStyleEligible": false,
+          "astandYfirbord": "GREIDFAERT",
+          "astandVidbotaruppl": null,
+          "astandLysing": "Greiðfært",
+          "astandLysingEn": "Easily passable",
+          "export": {
+            "dagsKeyrtUt": "2026-12-01T08:50:00.000Z",
+            "ageMinutes": 10,
+            "isStale": false
+          },
+          "registration": {
+            "dagsSkrad": "2026-12-01T08:50:00.000Z",
+            "ageHours": 0.16666666666666666,
+            "isOld": false
+          },
+          "notices": []
+        }
+      ],
+      "roadMeta": {
+        "available": true,
+        "stale": false,
+        "cacheAgeMs": 0,
+        "segmentsAvailable": true,
+        "pointsAvailable": true,
+        "pointsFeedUnavailableOrStale": true
+      },
+      "forecast": {
+        "available": true,
+        "window": {
+          "startHour": "2026-12-01T10:00",
+          "endHour": "2026-12-02T09:00",
+          "expectedHours": [
+            "2026-12-01T10:00",
+            "2026-12-01T11:00",
+            "2026-12-01T12:00",
+            "2026-12-01T13:00",
+            "2026-12-01T14:00",
+            "2026-12-01T15:00",
+            "2026-12-01T16:00",
+            "2026-12-01T17:00",
+            "2026-12-01T18:00",
+            "2026-12-01T19:00",
+            "2026-12-01T20:00",
+            "2026-12-01T21:00",
+            "2026-12-01T22:00",
+            "2026-12-01T23:00",
+            "2026-12-02T00:00",
+            "2026-12-02T01:00",
+            "2026-12-02T02:00",
+            "2026-12-02T03:00",
+            "2026-12-02T04:00",
+            "2026-12-02T05:00",
+            "2026-12-02T06:00",
+            "2026-12-02T07:00",
+            "2026-12-02T08:00",
+            "2026-12-02T09:00"
+          ]
+        },
+        "points": [
+          {
+            "id": "raudavatn-route",
+            "labelIs": "Rauðavatn",
+            "labelEn": "Rauðavatn",
+            "available": true,
+            "requestedLat": 64.10152892,
+            "requestedLon": -21.75906405,
+            "returnedLatitude": 64.10152892,
+            "returnedLongitude": -21.75906405,
+            "elevation": 10,
+            "routeZ": 0,
+            "approxDistanceFromStartKm": 0,
+            "hours": [
+              "2026-12-01T10:00",
+              "2026-12-01T11:00",
+              "2026-12-01T12:00",
+              "2026-12-01T13:00",
+              "2026-12-01T14:00",
+              "2026-12-01T15:00",
+              "2026-12-01T16:00",
+              "2026-12-01T17:00",
+              "2026-12-01T18:00",
+              "2026-12-01T19:00",
+              "2026-12-01T20:00",
+              "2026-12-01T21:00",
+              "2026-12-01T22:00",
+              "2026-12-01T23:00",
+              "2026-12-02T00:00",
+              "2026-12-02T01:00",
+              "2026-12-02T02:00",
+              "2026-12-02T03:00",
+              "2026-12-02T04:00",
+              "2026-12-02T05:00",
+              "2026-12-02T06:00",
+              "2026-12-02T07:00",
+              "2026-12-02T08:00",
+              "2026-12-02T09:00"
+            ],
+            "series": {
+              "temperature_2m": [
+                -2,
+                -2.1,
+                -2.2,
+                -2.3,
+                -2.4,
+                -2.5,
+                -2.6,
+                -2.7,
+                -2.8,
+                -2.9,
+                -3,
+                -3.1,
+                -3.2,
+                -3.3,
+                -3.4000000000000004,
+                -3.5,
+                -3.6,
+                -3.7,
+                -3.8,
+                -3.9000000000000004,
+                -4,
+                -4.1,
+                -4.2,
+                -4.300000000000001
+              ],
+              "wind_speed_10m": [
+                3,
+                3.1,
+                3.2,
+                3.3,
+                3.4,
+                3.5,
+                3.6,
+                3.7,
+                3.8,
+                3.9,
+                4,
+                4.1,
+                4.2,
+                4.3,
+                4.4,
+                4.5,
+                4.6,
+                4.7,
+                4.8,
+                4.9,
+                5,
+                5.1,
+                5.2,
+                5.300000000000001
+              ],
+              "wind_gusts_10m": [
+                6,
+                6.2,
+                6.4,
+                6.6,
+                6.8,
+                7,
+                7.2,
+                7.4,
+                7.6,
+                7.8,
+                8,
+                8.2,
+                8.4,
+                8.6,
+                8.8,
+                9,
+                9.2,
+                9.4,
+                9.6,
+                9.8,
+                10,
+                10.2,
+                10.4,
+                10.600000000000001
+              ],
+              "precipitation": [
+                0.2,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0.2,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0.2,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0.2,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "weather_code": [
+                71,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                71,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                71,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3
+              ]
+            }
+          },
+          {
+            "id": "hellisheidi-east-route",
+            "labelIs": "Hellisheiði — austanverð leið",
+            "labelEn": "Hellisheiði — east side",
+            "available": true,
+            "requestedLat": 64.0220354,
+            "requestedLon": -21.30237752,
+            "returnedLatitude": 64.0220354,
+            "returnedLongitude": -21.30237752,
+            "elevation": 11,
+            "routeZ": 0,
+            "approxDistanceFromStartKm": 25.075749328941885,
+            "hours": [
+              "2026-12-01T10:00",
+              "2026-12-01T11:00",
+              "2026-12-01T12:00",
+              "2026-12-01T13:00",
+              "2026-12-01T14:00",
+              "2026-12-01T15:00",
+              "2026-12-01T16:00",
+              "2026-12-01T17:00",
+              "2026-12-01T18:00",
+              "2026-12-01T19:00",
+              "2026-12-01T20:00",
+              "2026-12-01T21:00",
+              "2026-12-01T22:00",
+              "2026-12-01T23:00",
+              "2026-12-02T00:00",
+              "2026-12-02T01:00",
+              "2026-12-02T02:00",
+              "2026-12-02T03:00",
+              "2026-12-02T04:00",
+              "2026-12-02T05:00",
+              "2026-12-02T06:00",
+              "2026-12-02T07:00",
+              "2026-12-02T08:00",
+              "2026-12-02T09:00"
+            ],
+            "series": {
+              "temperature_2m": [
+                -2,
+                -2.1,
+                -2.2,
+                -2.3,
+                -2.4,
+                -2.5,
+                -2.6,
+                -2.7,
+                -2.8,
+                -2.9,
+                -3,
+                -3.1,
+                -3.2,
+                -3.3,
+                -3.4000000000000004,
+                -3.5,
+                -3.6,
+                -3.7,
+                -3.8,
+                -3.9000000000000004,
+                -4,
+                -4.1,
+                -4.2,
+                -4.300000000000001
+              ],
+              "wind_speed_10m": [
+                3,
+                3.1,
+                3.2,
+                3.3,
+                3.4,
+                3.5,
+                3.6,
+                3.7,
+                3.8,
+                3.9,
+                4,
+                4.1,
+                4.2,
+                4.3,
+                4.4,
+                4.5,
+                4.6,
+                4.7,
+                4.8,
+                4.9,
+                5,
+                5.1,
+                5.2,
+                5.300000000000001
+              ],
+              "wind_gusts_10m": [
+                6,
+                6.2,
+                6.4,
+                6.6,
+                6.8,
+                7,
+                7.2,
+                7.4,
+                7.6,
+                7.8,
+                8,
+                8.2,
+                8.4,
+                8.6,
+                8.8,
+                9,
+                9.2,
+                9.4,
+                9.6,
+                9.8,
+                10,
+                10.2,
+                10.4,
+                10.600000000000001
+              ],
+              "precipitation": [
+                0.2,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0.2,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0.2,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0.2,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "weather_code": [
+                71,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                71,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                71,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3
+              ]
+            }
+          },
+          {
+            "id": "selfoss-route",
+            "labelIs": "Selfoss",
+            "labelEn": "Selfoss",
+            "available": true,
+            "requestedLat": 63.93759501,
+            "requestedLon": -21.00380428,
+            "returnedLatitude": 63.93759501,
+            "returnedLongitude": -21.00380428,
+            "elevation": 12,
+            "routeZ": 16.877,
+            "approxDistanceFromStartKm": 44.98477037809235,
+            "hours": [
+              "2026-12-01T10:00",
+              "2026-12-01T11:00",
+              "2026-12-01T12:00",
+              "2026-12-01T13:00",
+              "2026-12-01T14:00",
+              "2026-12-01T15:00",
+              "2026-12-01T16:00",
+              "2026-12-01T17:00",
+              "2026-12-01T18:00",
+              "2026-12-01T19:00",
+              "2026-12-01T20:00",
+              "2026-12-01T21:00",
+              "2026-12-01T22:00",
+              "2026-12-01T23:00",
+              "2026-12-02T00:00",
+              "2026-12-02T01:00",
+              "2026-12-02T02:00",
+              "2026-12-02T03:00",
+              "2026-12-02T04:00",
+              "2026-12-02T05:00",
+              "2026-12-02T06:00",
+              "2026-12-02T07:00",
+              "2026-12-02T08:00",
+              "2026-12-02T09:00"
+            ],
+            "series": {
+              "temperature_2m": [
+                -2,
+                -2.1,
+                -2.2,
+                -2.3,
+                -2.4,
+                -2.5,
+                -2.6,
+                -2.7,
+                -2.8,
+                -2.9,
+                -3,
+                -3.1,
+                -3.2,
+                -3.3,
+                -3.4000000000000004,
+                -3.5,
+                -3.6,
+                -3.7,
+                -3.8,
+                -3.9000000000000004,
+                -4,
+                -4.1,
+                -4.2,
+                -4.300000000000001
+              ],
+              "wind_speed_10m": [
+                3,
+                3.1,
+                3.2,
+                3.3,
+                3.4,
+                3.5,
+                3.6,
+                3.7,
+                3.8,
+                3.9,
+                4,
+                4.1,
+                4.2,
+                4.3,
+                4.4,
+                4.5,
+                4.6,
+                4.7,
+                4.8,
+                4.9,
+                5,
+                5.1,
+                5.2,
+                5.300000000000001
+              ],
+              "wind_gusts_10m": [
+                6,
+                6.2,
+                6.4,
+                6.6,
+                6.8,
+                7,
+                7.2,
+                7.4,
+                7.6,
+                7.8,
+                8,
+                8.2,
+                8.4,
+                8.6,
+                8.8,
+                9,
+                9.2,
+                9.4,
+                9.6,
+                9.8,
+                10,
+                10.2,
+                10.4,
+                10.600000000000001
+              ],
+              "precipitation": [
+                0.2,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0.2,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0.2,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0.2,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "weather_code": [
+                71,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                71,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                71,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3
+              ]
+            }
+          }
+        ],
+        "stale": false,
+        "cacheAgeMs": 0
+      }
+    }
+  },
+  "reverse": {
+    "geometry": {
+      "schemaVersion": 1,
+      "datasetVersion": "f64c379cd8d029922c705bb14a9fa61b0f340358aa29235a7bf4cd639858f92a",
+      "compositionVersion": 1,
+      "from": "selfoss",
+      "to": "reykjavik-raudavatn",
+      "crs": "EPSG:3057",
+      "tier": 2,
+      "drivingAccess": "UNVERIFIED",
+      "status": "geometry_only",
+      "mode": "directed",
+      "policyVersion": "raudavatn-selfoss-mvp-v1-a73f8191242a0938",
+      "selectedOption": "south",
+      "options": [
+        {
+          "id": "south",
+          "label": "Short route via Hellisheiði",
+          "lengthM": 45101.80950260295,
+          "via": [],
+          "routeId": "raudavatn-selfoss-south-d657c07e56020a367aa54f240ae42ad7"
+        }
+      ],
+      "geometryId": "d657c07e56020a367aa54f240ae42ad7",
+      "lengthM": 45101.80950260295,
+      "lengthNote": "Tier-2 planar geometry length (EPSG:3057) -- not a driving-distance contract.",
+      "estimatedConnectorLengthM": 44.214687625802,
+      "coordinates": [
+        {
+          "x": 401739.85,
+          "y": 383119.047,
+          "z": 16.877
+        },
+        {
+          "x": 401301.36,
+          "y": 384268.726,
+          "z": 35.084
+        },
+        {
+          "x": 401306.924,
+          "y": 384289.49,
+          "z": 35.138
+        },
+        {
+          "x": 401284.826,
+          "y": 384294.187,
+          "z": 35.403
+        },
+        {
+          "x": 400939.726,
+          "y": 384588.448,
+          "z": 42.634
+        },
+        {
+          "x": 400953.345,
+          "y": 384737.99,
+          "z": 46.626
+        },
+        {
+          "x": 400974.332,
+          "y": 384785.129,
+          "z": 46.983
+        },
+        {
+          "x": 400942.966,
+          "y": 384776.724,
+          "z": 46.635
+        },
+        {
+          "x": 397164.1405,
+          "y": 385567.8564,
+          "z": 34.8407
+        },
+        {
+          "x": 396253.532,
+          "y": 385903.218,
+          "z": 20.897
+        },
+        {
+          "x": 394158.2789,
+          "y": 388806.6334,
+          "z": 20.175
+        },
+        {
+          "x": 392710.637,
+          "y": 389838.42,
+          "z": 34.102
+        },
+        {
+          "x": 392703.5,
+          "y": 389865.057,
+          "z": 34.298
+        },
+        {
+          "x": 392687.724,
+          "y": 389866.716,
+          "z": 34.459
+        },
+        {
+          "x": 391139,
+          "y": 390566.98,
+          "z": 0
+        },
+        {
+          "x": 391479.41,
+          "y": 391028.44,
+          "z": 0
+        },
+        {
+          "x": 391555.77,
+          "y": 391226.02,
+          "z": 0
+        },
+        {
+          "x": 390996.35,
+          "y": 392250.16,
+          "z": 0
+        },
+        {
+          "x": 390303.28,
+          "y": 391624.64,
+          "z": 0
+        },
+        {
+          "x": 387460.85,
+          "y": 393031.72,
+          "z": 0
+        },
+        {
+          "x": 382516.82,
+          "y": 392854.47,
+          "z": 0
+        },
+        {
+          "x": 380059.7979,
+          "y": 395174.0714,
+          "z": 0
+        },
+        {
+          "x": 380022.42,
+          "y": 395232.48,
+          "z": 0
+        },
+        {
+          "x": 379917.99,
+          "y": 395395.81,
+          "z": 0
+        },
+        {
+          "x": 379811.82,
+          "y": 395559.5,
+          "z": 0
+        },
+        {
+          "x": 379703.8,
+          "y": 395700.71,
+          "z": 0
+        },
+        {
+          "x": 377786.2457,
+          "y": 397383.2177,
+          "z": 0
+        },
+        {
+          "x": 377613.9466,
+          "y": 397468.7775,
+          "z": 0
+        },
+        {
+          "x": 377425.58,
+          "y": 397517.47,
+          "z": 0
+        },
+        {
+          "x": 376305.1701,
+          "y": 397610.752,
+          "z": 0
+        },
+        {
+          "x": 371447.1,
+          "y": 399339.328,
+          "z": 0
+        },
+        {
+          "x": 369314.313,
+          "y": 400649.381,
+          "z": 0
+        },
+        {
+          "x": 369350.3714,
+          "y": 400623.7933,
+          "z": null
+        },
+        {
+          "x": 368572.82,
+          "y": 401177.17,
+          "z": 0
+        },
+        {
+          "x": 367768.94,
+          "y": 401667.09,
+          "z": 0
+        },
+        {
+          "x": 366447.32,
+          "y": 402143.36,
+          "z": 0
+        },
+        {
+          "x": 365520.995,
+          "y": 402771.934,
+          "z": 0
+        },
+        {
+          "x": 365522.0175,
+          "y": 402772.762,
+          "z": 0
+        }
+      ],
+      "slices": [
+        {
+          "sourceId": 2138,
+          "idbutur": 902030037,
+          "tier": 2,
+          "veghluti": 1,
+          "name": "Selfoss-Hveragerði",
+          "direction": "forward",
+          "fromIndex": 0,
+          "toIndex": 6,
+          "lengthM": 1929.833781126711,
+          "evidenceRef": "wfs-vegnr1-all.json#IDFERILL=2138&OBJECTID=86&tier=2",
+          "appliedRule": "both",
+          "directionBasis": "OWNER_APPROVED_MVP_ASSUMPTION"
+        },
+        {
+          "sourceId": 2135,
+          "idbutur": 902030037,
+          "tier": 2,
+          "veghluti": 1,
+          "name": "Selfoss-Hveragerði",
+          "direction": "forward",
+          "fromIndex": 0,
+          "toIndex": 6,
+          "lengthM": 10249.400639003605,
+          "evidenceRef": "wfs-vegnr1-all.json#IDFERILL=2135&OBJECTID=112&tier=2",
+          "appliedRule": "both",
+          "directionBasis": "OWNER_APPROVED_MVP_ASSUMPTION"
+        },
+        {
+          "sourceId": 36807,
+          "idbutur": 902030037,
+          "tier": 2,
+          "veghluti": 5,
+          "name": "Selfoss-Hveragerði",
+          "direction": "forward",
+          "fromIndex": 0,
+          "toIndex": 1,
+          "lengthM": 15.8629901658086,
+          "evidenceRef": "wfs-vegnr1-all.json#IDFERILL=36807&OBJECTID=1463&tier=2",
+          "appliedRule": "forward",
+          "directionBasis": "OWNER_APPROVED_MVP_ASSUMPTION"
+        },
+        {
+          "sourceId": 2134,
+          "idbutur": 902020037,
+          "tier": 2,
+          "veghluti": 6,
+          "name": "Hellisheiði til vesturs",
+          "direction": "forward",
+          "fromIndex": 0,
+          "toIndex": 8,
+          "lengthM": 16083.33353138102,
+          "evidenceRef": "wfs-vegnr1-all.json#IDFERILL=2134&OBJECTID=111&tier=2",
+          "appliedRule": "forward",
+          "directionBasis": "OWNER_APPROVED_MVP_ASSUMPTION"
+        },
+        {
+          "sourceId": 2116,
+          "idbutur": 902010037,
+          "tier": 2,
+          "veghluti": 6,
+          "name": "Þrengslavegur-Fossvellir",
+          "direction": "forward",
+          "fromIndex": 0,
+          "toIndex": 8,
+          "lengthM": 4698.366618995301,
+          "evidenceRef": "wfs-vegnr1-all.json#IDFERILL=2116&OBJECTID=96&tier=2",
+          "appliedRule": "forward",
+          "directionBasis": "OWNER_APPROVED_MVP_ASSUMPTION"
+        },
+        {
+          "sourceId": 2021,
+          "idbutur": 902010037,
+          "tier": 2,
+          "veghluti": 6,
+          "name": "Þrengslavegur-Fossvellir",
+          "direction": "forward",
+          "fromIndex": 0,
+          "toIndex": 2,
+          "lengthM": 7659.4368706206,
+          "evidenceRef": "wfs-vegnr1-all.json#IDFERILL=2021&OBJECTID=55&tier=2",
+          "appliedRule": "forward",
+          "directionBasis": "OWNER_APPROVED_MVP_ASSUMPTION"
+        },
+        {
+          "sourceId": -1,
+          "idbutur": null,
+          "tier": 2,
+          "veghluti": null,
+          "name": null,
+          "direction": "forward",
+          "fromIndex": 0,
+          "toIndex": 1,
+          "lengthM": 44.214687625802,
+          "evidenceRef": "pilot-connector:estimated",
+          "appliedRule": "forward",
+          "directionBasis": "OWNER_APPROVED_MVP_ASSUMPTION",
+          "estimated": true
+        },
+        {
+          "sourceId": 1735,
+          "idbutur": 903010037,
+          "tier": 2,
+          "veghluti": 1,
+          "name": "Nesjavallaleið - Geirland",
+          "direction": "forward",
+          "fromIndex": 1,
+          "toIndex": 3,
+          "lengthM": 1895.7703683123711,
+          "evidenceRef": "wfs-vegnr1-all.json#IDFERILL=1735&OBJECTID=129&tier=2",
+          "appliedRule": "both",
+          "directionBasis": "OWNER_APPROVED_MVP_ASSUMPTION"
+        },
+        {
+          "sourceId": 1436,
+          "idbutur": 1410010037,
+          "tier": 2,
+          "veghluti": 1,
+          "name": "Rauðavatn - Nesjavallaleið",
+          "direction": "forward",
+          "fromIndex": 0,
+          "toIndex": 3,
+          "lengthM": 2525.590015371734,
+          "evidenceRef": "wfs-vegnr1-all.json#IDFERILL=1436&OBJECTID=153&tier=2",
+          "appliedRule": "both",
+          "directionBasis": "OWNER_APPROVED_MVP_ASSUMPTION"
+        }
+      ]
+    },
+    "data": {
+      "from": "selfoss",
+      "to": "reykjavik-raudavatn",
+      "geometryId": "d657c07e56020a367aa54f240ae42ad7",
+      "selectedOption": "south",
+      "datasetVersion": "f64c379cd8d029922c705bb14a9fa61b0f340358aa29235a7bf4cd639858f92a",
+      "policyVersion": "raudavatn-selfoss-mvp-v1-a73f8191242a0938",
+      "routeLengthM": 45101.80950260295,
+      "unmappedLengthM": 44.214687625802,
+      "generatedAt": "2026-12-01T09:00:00.000Z",
+      "roadSections": [
+        {
+          "idButur": 902030037,
+          "nameIs": "Selfoss-Hveragerði",
+          "nameEn": "Selfoss–Hveragerði",
+          "routeLengthM": 12195.097410296125,
+          "routeLengthFraction": 0.27039042434854665,
+          "isEdgeSegment": false,
+          "segmentDataAvailable": true,
+          "ambiguous": false,
+          "category": "passable",
+          "positiveStyleEligible": false,
+          "astandYfirbord": "GREIDFAERT",
+          "astandVidbotaruppl": null,
+          "astandLysing": "Greiðfært",
+          "astandLysingEn": "Easily passable",
+          "export": {
+            "dagsKeyrtUt": "2026-12-01T08:50:00.000Z",
+            "ageMinutes": 10,
+            "isStale": false
+          },
+          "registration": {
+            "dagsSkrad": "2026-12-01T08:50:00.000Z",
+            "ageHours": 0.16666666666666666,
+            "isOld": false
+          },
+          "notices": []
+        },
+        {
+          "idButur": 902020037,
+          "nameIs": "Hellisheiði til vesturs",
+          "nameEn": "Hellisheiði westbound",
+          "routeLengthM": 16083.33353138102,
+          "routeLengthFraction": 0.3566006266434345,
+          "isEdgeSegment": false,
+          "segmentDataAvailable": true,
+          "ambiguous": false,
+          "category": "passable",
+          "positiveStyleEligible": false,
+          "astandYfirbord": "GREIDFAERT",
+          "astandVidbotaruppl": null,
+          "astandLysing": "Greiðfært",
+          "astandLysingEn": "Easily passable",
+          "export": {
+            "dagsKeyrtUt": "2026-12-01T08:50:00.000Z",
+            "ageMinutes": 10,
+            "isStale": false
+          },
+          "registration": {
+            "dagsSkrad": "2026-12-01T08:50:00.000Z",
+            "ageHours": 0.16666666666666666,
+            "isOld": false
+          },
+          "notices": []
+        },
+        {
+          "idButur": 902010037,
+          "nameIs": "Þrengslavegur-Fossvellir",
+          "nameEn": "Þrengslavegur–Fossvellir",
+          "routeLengthM": 12357.8034896159,
+          "routeLengthFraction": 0.2739979532063497,
+          "isEdgeSegment": false,
+          "segmentDataAvailable": true,
+          "ambiguous": false,
+          "category": "passable",
+          "positiveStyleEligible": false,
+          "astandYfirbord": "GREIDFAERT",
+          "astandVidbotaruppl": null,
+          "astandLysing": "Greiðfært",
+          "astandLysingEn": "Easily passable",
+          "export": {
+            "dagsKeyrtUt": "2026-12-01T08:50:00.000Z",
+            "ageMinutes": 10,
+            "isStale": false
+          },
+          "registration": {
+            "dagsSkrad": "2026-12-01T08:50:00.000Z",
+            "ageHours": 0.16666666666666666,
+            "isOld": false
+          },
+          "notices": []
+        },
+        {
+          "idButur": 903010037,
+          "nameIs": "Nesjavallaleið - Geirland",
+          "nameEn": "Nesjavallaleið–Geirland",
+          "routeLengthM": 1895.7703683123711,
+          "routeLengthFraction": 0.04203313324275739,
+          "isEdgeSegment": false,
+          "segmentDataAvailable": true,
+          "ambiguous": false,
+          "category": "passable",
+          "positiveStyleEligible": false,
+          "astandYfirbord": "GREIDFAERT",
+          "astandVidbotaruppl": null,
+          "astandLysing": "Greiðfært",
+          "astandLysingEn": "Easily passable",
+          "export": {
+            "dagsKeyrtUt": "2026-12-01T08:50:00.000Z",
+            "ageMinutes": 10,
+            "isStale": false
+          },
+          "registration": {
+            "dagsSkrad": "2026-12-01T08:50:00.000Z",
+            "ageHours": 0.16666666666666666,
+            "isOld": false
+          },
+          "notices": []
+        },
+        {
+          "idButur": 1410010037,
+          "nameIs": "Rauðavatn - Nesjavallaleið",
+          "nameEn": "Rauðavatn–Nesjavallaleið",
+          "routeLengthM": 2525.590015371734,
+          "routeLengthFraction": 0.055997531877872334,
+          "isEdgeSegment": false,
+          "segmentDataAvailable": true,
+          "ambiguous": false,
+          "category": "passable",
+          "positiveStyleEligible": false,
+          "astandYfirbord": "GREIDFAERT",
+          "astandVidbotaruppl": null,
+          "astandLysing": "Greiðfært",
+          "astandLysingEn": "Easily passable",
+          "export": {
+            "dagsKeyrtUt": "2026-12-01T08:50:00.000Z",
+            "ageMinutes": 10,
+            "isStale": false
+          },
+          "registration": {
+            "dagsSkrad": "2026-12-01T08:50:00.000Z",
+            "ageHours": 0.16666666666666666,
+            "isOld": false
+          },
+          "notices": []
+        }
+      ],
+      "roadMeta": {
+        "available": true,
+        "stale": false,
+        "cacheAgeMs": 0,
+        "segmentsAvailable": true,
+        "pointsAvailable": true,
+        "pointsFeedUnavailableOrStale": true
+      },
+      "forecast": {
+        "available": true,
+        "window": {
+          "startHour": "2026-12-01T10:00",
+          "endHour": "2026-12-02T09:00",
+          "expectedHours": [
+            "2026-12-01T10:00",
+            "2026-12-01T11:00",
+            "2026-12-01T12:00",
+            "2026-12-01T13:00",
+            "2026-12-01T14:00",
+            "2026-12-01T15:00",
+            "2026-12-01T16:00",
+            "2026-12-01T17:00",
+            "2026-12-01T18:00",
+            "2026-12-01T19:00",
+            "2026-12-01T20:00",
+            "2026-12-01T21:00",
+            "2026-12-01T22:00",
+            "2026-12-01T23:00",
+            "2026-12-02T00:00",
+            "2026-12-02T01:00",
+            "2026-12-02T02:00",
+            "2026-12-02T03:00",
+            "2026-12-02T04:00",
+            "2026-12-02T05:00",
+            "2026-12-02T06:00",
+            "2026-12-02T07:00",
+            "2026-12-02T08:00",
+            "2026-12-02T09:00"
+          ]
+        },
+        "points": [
+          {
+            "id": "selfoss-route",
+            "labelIs": "Selfoss",
+            "labelEn": "Selfoss",
+            "available": true,
+            "requestedLat": 63.93759501,
+            "requestedLon": -21.00380428,
+            "returnedLatitude": 63.93759501,
+            "returnedLongitude": -21.00380428,
+            "elevation": 10,
+            "routeZ": 16.877,
+            "approxDistanceFromStartKm": 0,
+            "hours": [
+              "2026-12-01T10:00",
+              "2026-12-01T11:00",
+              "2026-12-01T12:00",
+              "2026-12-01T13:00",
+              "2026-12-01T14:00",
+              "2026-12-01T15:00",
+              "2026-12-01T16:00",
+              "2026-12-01T17:00",
+              "2026-12-01T18:00",
+              "2026-12-01T19:00",
+              "2026-12-01T20:00",
+              "2026-12-01T21:00",
+              "2026-12-01T22:00",
+              "2026-12-01T23:00",
+              "2026-12-02T00:00",
+              "2026-12-02T01:00",
+              "2026-12-02T02:00",
+              "2026-12-02T03:00",
+              "2026-12-02T04:00",
+              "2026-12-02T05:00",
+              "2026-12-02T06:00",
+              "2026-12-02T07:00",
+              "2026-12-02T08:00",
+              "2026-12-02T09:00"
+            ],
+            "series": {
+              "temperature_2m": [
+                -2,
+                -2.1,
+                -2.2,
+                -2.3,
+                -2.4,
+                -2.5,
+                -2.6,
+                -2.7,
+                -2.8,
+                -2.9,
+                -3,
+                -3.1,
+                -3.2,
+                -3.3,
+                -3.4000000000000004,
+                -3.5,
+                -3.6,
+                -3.7,
+                -3.8,
+                -3.9000000000000004,
+                -4,
+                -4.1,
+                -4.2,
+                -4.300000000000001
+              ],
+              "wind_speed_10m": [
+                3,
+                3.1,
+                3.2,
+                3.3,
+                3.4,
+                3.5,
+                3.6,
+                3.7,
+                3.8,
+                3.9,
+                4,
+                4.1,
+                4.2,
+                4.3,
+                4.4,
+                4.5,
+                4.6,
+                4.7,
+                4.8,
+                4.9,
+                5,
+                5.1,
+                5.2,
+                5.300000000000001
+              ],
+              "wind_gusts_10m": [
+                6,
+                6.2,
+                6.4,
+                6.6,
+                6.8,
+                7,
+                7.2,
+                7.4,
+                7.6,
+                7.8,
+                8,
+                8.2,
+                8.4,
+                8.6,
+                8.8,
+                9,
+                9.2,
+                9.4,
+                9.6,
+                9.8,
+                10,
+                10.2,
+                10.4,
+                10.600000000000001
+              ],
+              "precipitation": [
+                0.2,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0.2,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0.2,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0.2,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "weather_code": [
+                71,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                71,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                71,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3
+              ]
+            }
+          },
+          {
+            "id": "hellisheidi-west-route",
+            "labelIs": "Hellisheiði — vestanverð leið",
+            "labelEn": "Hellisheiði — west side",
+            "available": true,
+            "requestedLat": 64.02209738,
+            "requestedLon": -21.30211162,
+            "returnedLatitude": 64.02209738,
+            "returnedLongitude": -21.30211162,
+            "elevation": 11,
+            "routeZ": 0,
+            "approxDistanceFromStartKm": 19.952244281519373,
+            "hours": [
+              "2026-12-01T10:00",
+              "2026-12-01T11:00",
+              "2026-12-01T12:00",
+              "2026-12-01T13:00",
+              "2026-12-01T14:00",
+              "2026-12-01T15:00",
+              "2026-12-01T16:00",
+              "2026-12-01T17:00",
+              "2026-12-01T18:00",
+              "2026-12-01T19:00",
+              "2026-12-01T20:00",
+              "2026-12-01T21:00",
+              "2026-12-01T22:00",
+              "2026-12-01T23:00",
+              "2026-12-02T00:00",
+              "2026-12-02T01:00",
+              "2026-12-02T02:00",
+              "2026-12-02T03:00",
+              "2026-12-02T04:00",
+              "2026-12-02T05:00",
+              "2026-12-02T06:00",
+              "2026-12-02T07:00",
+              "2026-12-02T08:00",
+              "2026-12-02T09:00"
+            ],
+            "series": {
+              "temperature_2m": [
+                -2,
+                -2.1,
+                -2.2,
+                -2.3,
+                -2.4,
+                -2.5,
+                -2.6,
+                -2.7,
+                -2.8,
+                -2.9,
+                -3,
+                -3.1,
+                -3.2,
+                -3.3,
+                -3.4000000000000004,
+                -3.5,
+                -3.6,
+                -3.7,
+                -3.8,
+                -3.9000000000000004,
+                -4,
+                -4.1,
+                -4.2,
+                -4.300000000000001
+              ],
+              "wind_speed_10m": [
+                3,
+                3.1,
+                3.2,
+                3.3,
+                3.4,
+                3.5,
+                3.6,
+                3.7,
+                3.8,
+                3.9,
+                4,
+                4.1,
+                4.2,
+                4.3,
+                4.4,
+                4.5,
+                4.6,
+                4.7,
+                4.8,
+                4.9,
+                5,
+                5.1,
+                5.2,
+                5.300000000000001
+              ],
+              "wind_gusts_10m": [
+                6,
+                6.2,
+                6.4,
+                6.6,
+                6.8,
+                7,
+                7.2,
+                7.4,
+                7.6,
+                7.8,
+                8,
+                8.2,
+                8.4,
+                8.6,
+                8.8,
+                9,
+                9.2,
+                9.4,
+                9.6,
+                9.8,
+                10,
+                10.2,
+                10.4,
+                10.600000000000001
+              ],
+              "precipitation": [
+                0.2,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0.2,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0.2,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0.2,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "weather_code": [
+                71,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                71,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                71,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3
+              ]
+            }
+          },
+          {
+            "id": "raudavatn-route",
+            "labelIs": "Rauðavatn",
+            "labelEn": "Rauðavatn",
+            "available": true,
+            "requestedLat": 64.10152892,
+            "requestedLon": -21.75906405,
+            "returnedLatitude": 64.10152892,
+            "returnedLongitude": -21.75906405,
+            "elevation": 12,
+            "routeZ": 0,
+            "approxDistanceFromStartKm": 45.101809502602954,
+            "hours": [
+              "2026-12-01T10:00",
+              "2026-12-01T11:00",
+              "2026-12-01T12:00",
+              "2026-12-01T13:00",
+              "2026-12-01T14:00",
+              "2026-12-01T15:00",
+              "2026-12-01T16:00",
+              "2026-12-01T17:00",
+              "2026-12-01T18:00",
+              "2026-12-01T19:00",
+              "2026-12-01T20:00",
+              "2026-12-01T21:00",
+              "2026-12-01T22:00",
+              "2026-12-01T23:00",
+              "2026-12-02T00:00",
+              "2026-12-02T01:00",
+              "2026-12-02T02:00",
+              "2026-12-02T03:00",
+              "2026-12-02T04:00",
+              "2026-12-02T05:00",
+              "2026-12-02T06:00",
+              "2026-12-02T07:00",
+              "2026-12-02T08:00",
+              "2026-12-02T09:00"
+            ],
+            "series": {
+              "temperature_2m": [
+                -2,
+                -2.1,
+                -2.2,
+                -2.3,
+                -2.4,
+                -2.5,
+                -2.6,
+                -2.7,
+                -2.8,
+                -2.9,
+                -3,
+                -3.1,
+                -3.2,
+                -3.3,
+                -3.4000000000000004,
+                -3.5,
+                -3.6,
+                -3.7,
+                -3.8,
+                -3.9000000000000004,
+                -4,
+                -4.1,
+                -4.2,
+                -4.300000000000001
+              ],
+              "wind_speed_10m": [
+                3,
+                3.1,
+                3.2,
+                3.3,
+                3.4,
+                3.5,
+                3.6,
+                3.7,
+                3.8,
+                3.9,
+                4,
+                4.1,
+                4.2,
+                4.3,
+                4.4,
+                4.5,
+                4.6,
+                4.7,
+                4.8,
+                4.9,
+                5,
+                5.1,
+                5.2,
+                5.300000000000001
+              ],
+              "wind_gusts_10m": [
+                6,
+                6.2,
+                6.4,
+                6.6,
+                6.8,
+                7,
+                7.2,
+                7.4,
+                7.6,
+                7.8,
+                8,
+                8.2,
+                8.4,
+                8.6,
+                8.8,
+                9,
+                9.2,
+                9.4,
+                9.6,
+                9.8,
+                10,
+                10.2,
+                10.4,
+                10.600000000000001
+              ],
+              "precipitation": [
+                0.2,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0.2,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0.2,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0.2,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "weather_code": [
+                71,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                71,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                71,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3
+              ]
+            }
+          }
+        ],
+        "stale": false,
+        "cacheAgeMs": 0
+      }
+    }
+  },
+  "rejectedNorth": {
+    "schemaVersion": 1,
+    "datasetVersion": "f64c379cd8d029922c705bb14a9fa61b0f340358aa29235a7bf4cd639858f92a",
+    "compositionVersion": 1,
+    "from": "reykjavik-raudavatn",
+    "to": "selfoss",
+    "crs": "EPSG:3057",
+    "tier": 2,
+    "drivingAccess": "UNVERIFIED",
+    "status": "unsupported",
+    "reason": "option_outside_distance_limit",
+    "requestedOption": "north",
+    "options": [
+      {
+        "id": "south",
+        "label": "Short route via Hellisheiði",
+        "lengthM": 44984.77037809235,
+        "via": [],
+        "routeId": "raudavatn-selfoss-south-215a1805457eb42ad937c6d8217f10aa"
+      }
+    ],
+    "defaultOption": "south"
+  },
+  "syntheticBothOfferedGeometry": {
+    "schemaVersion": 1,
+    "datasetVersion": "f64c379cd8d029922c705bb14a9fa61b0f340358aa29235a7bf4cd639858f92a",
+    "compositionVersion": 1,
+    "from": "reykjavik-raudavatn",
+    "to": "selfoss",
+    "crs": "EPSG:3057",
+    "tier": 2,
+    "drivingAccess": "UNVERIFIED",
+    "status": "geometry_only",
+    "mode": "directed",
+    "policyVersion": "raudavatn-selfoss-mvp-v1-a73f8191242a0938",
+    "selectedOption": "south",
+    "options": [
+      {
+        "id": "south",
+        "label": "Short route via Hellisheiði",
+        "lengthM": 44984.77037809235,
+        "via": [],
+        "routeId": "raudavatn-selfoss-south-215a1805457eb42ad937c6d8217f10aa"
+      },
+      {
+        "id": "north",
+        "label": "Long route via the Route 1 ring (Vesturland/Norðurland/Austurland)",
+        "lengthM": 1236038.3,
+        "via": [
+          "Borgarnes",
+          "Akureyri",
+          "Egilsstaðir",
+          "Vík"
+        ],
+        "routeId": "raudavatn-selfoss-north-synthetic"
+      }
+    ],
+    "geometryId": "215a1805457eb42ad937c6d8217f10aa",
+    "lengthM": 44984.77037809235,
+    "lengthNote": "Tier-2 planar geometry length (EPSG:3057) -- not a driving-distance contract.",
+    "estimatedConnectorLengthM": 0,
+    "coordinates": [
+      {
+        "x": 365522.0175,
+        "y": 402772.762,
+        "z": 0
+      },
+      {
+        "x": 365520.995,
+        "y": 402771.934,
+        "z": 0
+      },
+      {
+        "x": 366447.32,
+        "y": 402143.36,
+        "z": 0
+      },
+      {
+        "x": 367768.94,
+        "y": 401667.09,
+        "z": 0
+      },
+      {
+        "x": 368572.82,
+        "y": 401177.17,
+        "z": 0
+      },
+      {
+        "x": 369350.3714,
+        "y": 400623.7933,
+        "z": 0
+      },
+      {
+        "x": 370364.27,
+        "y": 399954.74,
+        "z": 0
+      },
+      {
+        "x": 371428.07,
+        "y": 399325.19,
+        "z": 0
+      },
+      {
+        "x": 376301.2834,
+        "y": 397586.9871,
+        "z": 0
+      },
+      {
+        "x": 377729.94,
+        "y": 397405.9,
+        "z": 0
+      },
+      {
+        "x": 379779.72,
+        "y": 395593.1,
+        "z": 0
+      },
+      {
+        "x": 380053.5716,
+        "y": 395170.5039,
+        "z": 0
+      },
+      {
+        "x": 380267.23,
+        "y": 394868.7,
+        "z": 0
+      },
+      {
+        "x": 381958.6313,
+        "y": 393346.9,
+        "z": 0
+      },
+      {
+        "x": 382176.612,
+        "y": 393033.0415,
+        "z": 0
+      },
+      {
+        "x": 382531.6008,
+        "y": 392842.3212,
+        "z": 0
+      },
+      {
+        "x": 387447.6056,
+        "y": 393025.2882,
+        "z": 0
+      },
+      {
+        "x": 390307.9359,
+        "y": 391613.855,
+        "z": 0
+      },
+      {
+        "x": 390988.1042,
+        "y": 392241.2508,
+        "z": 0
+      },
+      {
+        "x": 391546.798,
+        "y": 391210.0615,
+        "z": 0
+      },
+      {
+        "x": 391132.7008,
+        "y": 390557.2181,
+        "z": 0
+      },
+      {
+        "x": 392674.357,
+        "y": 389846.132,
+        "z": 0
+      },
+      {
+        "x": 392682.8404,
+        "y": 389832.0355,
+        "z": 34.295
+      },
+      {
+        "x": 392710.637,
+        "y": 389838.42,
+        "z": 34.102
+      },
+      {
+        "x": 394158.2789,
+        "y": 388806.6334,
+        "z": 20.175
+      },
+      {
+        "x": 396253.532,
+        "y": 385903.218,
+        "z": 20.897
+      },
+      {
+        "x": 397164.1405,
+        "y": 385567.8564,
+        "z": 34.8407
+      },
+      {
+        "x": 400942.966,
+        "y": 384776.724,
+        "z": 46.635
+      },
+      {
+        "x": 400953.345,
+        "y": 384737.99,
+        "z": 46.626
+      },
+      {
+        "x": 400939.726,
+        "y": 384588.448,
+        "z": 42.634
+      },
+      {
+        "x": 401284.826,
+        "y": 384294.187,
+        "z": 35.403
+      },
+      {
+        "x": 401280.596,
+        "y": 384274.29,
+        "z": 35.244
+      },
+      {
+        "x": 401301.36,
+        "y": 384268.726,
+        "z": 0
+      },
+      {
+        "x": 401739.85,
+        "y": 383119.047,
+        "z": 16.877
+      }
+    ],
+    "slices": [
+      {
+        "sourceId": 1436,
+        "idbutur": 1410010037,
+        "tier": 2,
+        "veghluti": 1,
+        "name": "Rauðavatn - Nesjavallaleið",
+        "direction": "reverse",
+        "fromIndex": 3,
+        "toIndex": 0,
+        "lengthM": 2525.590015371734,
+        "evidenceRef": "wfs-vegnr1-all.json#IDFERILL=1436&OBJECTID=153&tier=2",
+        "appliedRule": "both",
+        "directionBasis": "OWNER_APPROVED_MVP_ASSUMPTION"
+      },
+      {
+        "sourceId": 1735,
+        "idbutur": 903010037,
+        "tier": 2,
+        "veghluti": 1,
+        "name": "Nesjavallaleið - Geirland",
+        "direction": "reverse",
+        "fromIndex": 3,
+        "toIndex": 1,
+        "lengthM": 1895.7703683123711,
+        "evidenceRef": "wfs-vegnr1-all.json#IDFERILL=1735&OBJECTID=129&tier=2",
+        "appliedRule": "both",
+        "directionBasis": "OWNER_APPROVED_MVP_ASSUMPTION"
+      },
+      {
+        "sourceId": 2071,
+        "idbutur": 253020037,
+        "tier": 2,
+        "veghluti": 7,
+        "name": "Fossvellir-Þrengslavegur",
+        "direction": "forward",
+        "fromIndex": 0,
+        "toIndex": 3,
+        "lengthM": 7624.8071847681995,
+        "evidenceRef": "wfs-vegnr1-all.json#IDFERILL=2071&OBJECTID=188&tier=2",
+        "appliedRule": "forward",
+        "directionBasis": "OWNER_APPROVED_MVP_ASSUMPTION"
+      },
+      {
+        "sourceId": 2024,
+        "idbutur": 253020037,
+        "tier": 2,
+        "veghluti": 7,
+        "name": "Fossvellir-Þrengslavegur",
+        "direction": "forward",
+        "fromIndex": 0,
+        "toIndex": 3,
+        "lengthM": 4680.049124861883,
+        "evidenceRef": "wfs-vegnr1-all.json#IDFERILL=2024&OBJECTID=61&tier=2",
+        "appliedRule": "forward",
+        "directionBasis": "OWNER_APPROVED_MVP_ASSUMPTION"
+      },
+      {
+        "sourceId": 2117,
+        "idbutur": 252090037,
+        "tier": 2,
+        "veghluti": 7,
+        "name": "Hellisheiði til austurs",
+        "direction": "forward",
+        "fromIndex": 0,
+        "toIndex": 10,
+        "lengthM": 16108.145041243544,
+        "evidenceRef": "wfs-vegnr1-all.json#IDFERILL=2117&OBJECTID=97&tier=2",
+        "appliedRule": "forward",
+        "directionBasis": "OWNER_APPROVED_MVP_ASSUMPTION"
+      },
+      {
+        "sourceId": 36807,
+        "idbutur": 902030037,
+        "tier": 2,
+        "veghluti": 5,
+        "name": "Selfoss-Hveragerði",
+        "direction": "forward",
+        "fromIndex": 2,
+        "toIndex": 4,
+        "lengthM": 44.97272976070039,
+        "evidenceRef": "wfs-vegnr1-all.json#IDFERILL=36807&OBJECTID=1463&tier=2",
+        "appliedRule": "forward",
+        "directionBasis": "OWNER_APPROVED_MVP_ASSUMPTION"
+      },
+      {
+        "sourceId": 2135,
+        "idbutur": 902030037,
+        "tier": 2,
+        "veghluti": 1,
+        "name": "Selfoss-Hveragerði",
+        "direction": "reverse",
+        "fromIndex": 5,
+        "toIndex": 1,
+        "lengthM": 10189.351477696506,
+        "evidenceRef": "wfs-vegnr1-all.json#IDFERILL=2135&OBJECTID=112&tier=2",
+        "appliedRule": "both",
+        "directionBasis": "OWNER_APPROVED_MVP_ASSUMPTION"
+      },
+      {
+        "sourceId": 52492,
+        "idbutur": 902030037,
+        "tier": 2,
+        "veghluti": 5,
+        "name": "Selfoss-Hveragerði",
+        "direction": "forward",
+        "fromIndex": 1,
+        "toIndex": 2,
+        "lengthM": 40.10045382534789,
+        "evidenceRef": "wfs-vegnr1-all.json#IDFERILL=52492&OBJECTID=1385&tier=2",
+        "appliedRule": "forward",
+        "directionBasis": "OWNER_APPROVED_MVP_ASSUMPTION"
+      },
+      {
+        "sourceId": 2138,
+        "idbutur": 902030037,
+        "tier": 2,
+        "veghluti": 1,
+        "name": "Selfoss-Hveragerði",
+        "direction": "reverse",
+        "fromIndex": 5,
+        "toIndex": 3,
+        "lengthM": 603.6843492813387,
+        "evidenceRef": "wfs-vegnr1-all.json#IDFERILL=2138&OBJECTID=86&tier=2",
+        "appliedRule": "both",
+        "directionBasis": "OWNER_APPROVED_MVP_ASSUMPTION"
+      },
+      {
+        "sourceId": 52491,
+        "idbutur": 902030037,
+        "tier": 2,
+        "veghluti": 5,
+        "name": "Selfoss-Hveragerði",
+        "direction": "forward",
+        "fromIndex": 2,
+        "toIndex": 4,
+        "lengthM": 41.838222303576224,
+        "evidenceRef": "wfs-vegnr1-all.json#IDFERILL=52491&OBJECTID=1384&tier=2",
+        "appliedRule": "forward",
+        "directionBasis": "OWNER_APPROVED_MVP_ASSUMPTION"
+      },
+      {
+        "sourceId": 2138,
+        "idbutur": 902030037,
+        "tier": 2,
+        "veghluti": 1,
+        "name": "Selfoss-Hveragerði",
+        "direction": "reverse",
+        "fromIndex": 1,
+        "toIndex": 0,
+        "lengthM": 1230.4614106671531,
+        "evidenceRef": "wfs-vegnr1-all.json#IDFERILL=2138&OBJECTID=86&tier=2",
+        "appliedRule": "both",
+        "directionBasis": "OWNER_APPROVED_MVP_ASSUMPTION"
+      }
+    ]
+  }
+}

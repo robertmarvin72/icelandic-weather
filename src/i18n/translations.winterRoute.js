@@ -118,6 +118,14 @@ export const winterRouteTranslations = {
     winterRouteGeometryLoading: "Finding a route…",
     winterRouteNoRouteYet: "There is no route in the route base for these two places yet.",
     winterRouteGenericError: "Something went wrong.",
+    // Ticket #493 ring-option-limit -- shown only when a previously
+    // selected (now stale/old-link) long Ring Road option is excluded by
+    // the owner-approved 100km rule. v4 (C2, F1/N3): the UI never switches
+    // automatically -- this notice is shown on a rejection screen that is
+    // itself waiting for the user to press "Show shorter route" below, so
+    // it must not claim the switch has already happened.
+    winterRouteOptionOutsideLimitNotice: "The longer route is more than 100 km longer than the shorter route and isn’t offered for these places. Choose the shorter route below.",
+    winterRouteShowShorterRouteButton: "Show shorter route",
     winterRouteSamePlaceMessage: "The same place is selected — there is no route to show.",
     winterRouteBaseDisclaimer: "Route base only; weather and road conditions for this route are not yet connected.",
     winterRouteAccessPointDisclaimer: "Chosen points near each place; the route may not run between town centres. Driving access is unconfirmed.",
@@ -125,8 +133,18 @@ export const winterRouteTranslations = {
     winterRouteApproachShortNote: "The route ends near the place itself, not inside the town.",
     winterRouteViaLabel: "Via: {via}",
     winterRouteOptionsLabel: "Route option",
-    winterRouteOptionSouth: "Short route",
-    winterRouteOptionNorth: "Long route via the Ring Road",
+    // Ticket #493 ring-option-limit v4 (C1, F1) -- neutral identifiers,
+    // never a named heath/pass and never "short"/"long": v3's own
+    // "Route via Hellisheiði" wording is itself wrong for Selfoss<->
+    // Egilsstaðir/Seyðisfjörður (that pair's south route runs
+    // Selfoss-Hella-Vík, never Hellisheiði), and the N-cut generalization
+    // separately found real pairs where "north" is the SHORTER option
+    // (e.g. Rauðavatn<->Egilsstaðir), so any fixed heiði/length label
+    // would misdescribe some pair. The real `via` (computed separately
+    // from the selected route's own composed slices) still names the
+    // actual places traversed.
+    winterRouteOptionSouth: "Southern route",
+    winterRouteOptionNorth: "Northern route",
     winterRouteOptionGeneric: "Option",
 
     // Ticket #503 — the first B<->H (Búðardalur<->Hólmavík) weather/road
@@ -277,6 +295,8 @@ export const winterRouteTranslations = {
     winterRouteGeometryLoading: "Leitar að leið…",
     winterRouteNoRouteYet: "Engin leið er í leiðargrunninum fyrir þessa tvo staði ennþá.",
     winterRouteGenericError: "Eitthvað fór úrskeiðis.",
+    winterRouteOptionOutsideLimitNotice: "Lengri leiðin er meira en 100 km lengri en styttri leiðin og er því ekki í boði fyrir þessa tvo staði. Veldu styttri leiðina hér að neðan.",
+    winterRouteShowShorterRouteButton: "Sýna styttri leið",
     winterRouteSamePlaceMessage: "Sami staður valinn — engin leið til að sýna.",
     winterRouteBaseDisclaimer: "Leiðargrunnur; veður og færð fyrir þessa leið eru ekki enn tengd.",
     winterRouteAccessPointDisclaimer: "Valdir punktar við staðina; leiðin nær ekki endilega milli miðbæja. Akstursaðgengi er óstaðfest.",
@@ -284,8 +304,9 @@ export const winterRouteTranslations = {
     winterRouteApproachShortNote: "Leiðin endar nálægt staðnum, ekki í bænum sjálfum.",
     winterRouteViaLabel: "Um: {via}",
     winterRouteOptionsLabel: "Leiðarval",
-    winterRouteOptionSouth: "Stutta leiðin",
-    winterRouteOptionNorth: "Langa leiðin um Hringveginn",
+    // Ticket #493 ring-option-limit v4 (C1, F1) -- sjá EN athugasemd að ofan.
+    winterRouteOptionSouth: "Suðurleið",
+    winterRouteOptionNorth: "Norðurleið",
     winterRouteOptionGeneric: "Valkostur",
 
     // Ticket #503 — sjá samsvarandi EN athugasemd að ofan.

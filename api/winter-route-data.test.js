@@ -8,6 +8,8 @@ import { resolveBudardalurHolmavikGeometry, BUDARDALUR_HOLMAVIK_FORECAST_POINTS 
 import { resolveWestfjordsBatchGeometry } from "./_lib/winterRoute/westfjordsBatchRoute.js";
 import { resolveWestfjordsCompletionGeometry } from "./_lib/winterRoute/westfjordsCompletionRoute.js";
 import { resolveRingOptionGeometry } from "./_lib/winterRoute/ringOptionsRoute.js";
+import { composeNorthOption } from "./_lib/winterRoute/ringOptionGeometry.js";
+import { loadGeometryDataset } from "./_lib/winterRoute/geometryDataset.js";
 import { resolveRingCompletionGeometry } from "./_lib/winterRoute/ringCompletionRoute.js";
 import { resolveBridgeGeometry } from "./_lib/winterRoute/bridgeRoute.js";
 
@@ -779,9 +781,15 @@ describe("GET /api/winter-route-data — westfjords-completion pairs (isafjordur
 describe("GET /api/winter-route-data — ring-options pairs (reykjavik-raudavatn<->selfoss/hella, option=south|north)", () => {
   const RS_SOUTH_FWD = resolveRingOptionGeometry("reykjavik-raudavatn", "selfoss", "south").geometryId;
   const RS_SOUTH_REV = resolveRingOptionGeometry("selfoss", "reykjavik-raudavatn", "south").geometryId;
-  const RS_NORTH_FWD = resolveRingOptionGeometry("reykjavik-raudavatn", "selfoss", "north").geometryId;
-  const RS_NORTH_REV = resolveRingOptionGeometry("selfoss", "reykjavik-raudavatn", "north").geometryId;
-  const RH_NORTH_FWD = resolveRingOptionGeometry("reykjavik-raudavatn", "hella", "north").geometryId;
+  const RH_SOUTH_FWD = resolveRingOptionGeometry("reykjavik-raudavatn", "hella", "south").geometryId;
+  // Ticket #493 ring-option-limit -- resolveRingOptionGeometry now returns
+  // {ok:false} for "north" on every real pair (rejected by the 100km
+  // rule), so it no longer has a `.geometryId` for north at all. The real
+  // underlying compose-level geometryId (unchanged by this round) still
+  // comes from composeNorthOption directly -- used below ONLY to prove
+  // that supplying it alongside option=north is STILL rejected (R3(3)),
+  // never to fetch real data for it.
+  const RS_NORTH_FWD = composeNorthOption("reykjavik-raudavatn", "selfoss", loadGeometryDataset()).geometryId;
 
   function ringForecastApiResponse(pointCount, window) {
     return Array.from({ length: pointCount }, (_, i) => ({
@@ -857,26 +865,31 @@ describe("GET /api/winter-route-data — ring-options pairs (reykjavik-raudavatn
     expect(res.body.forecast.points.map((p) => p.id)).toEqual(["raudavatn-route", "hellisheidi-east-route", "selfoss-route"]);
   });
 
-  it("north: R->Selfoss 66 road sections, 18 forecast points in real travel order", async () => {
-    const geo = resolveRingOptionGeometry("reykjavik-raudavatn", "selfoss", "north");
-    const stub = ringStubFetch({ segmentIds: geo.idButurList, forecastPointCount: 18 });
-    global.fetch = stub.fn;
-    const res = makeRes();
-    await handler(makeReq("GET", { from: "reykjavik-raudavatn", to: "selfoss", option: "north", geometryId: RS_NORTH_FWD }), res);
-
-    expect(res.statusCode).toBe(200);
-    expect(res.body.roadSections).toHaveLength(66);
-    expect(res.body.forecast.points).toHaveLength(18);
-    expect(res.body.forecast.points[0].id).toBe("raudavatn-route");
-    expect(res.body.forecast.points.at(-1).id).toBe("selfoss-route");
+  // Ticket #493 ring-option-limit, R3(3) -- "north" is now rejected by the
+  // 100km rule BEFORE any upstream fetch, for every real pair/direction.
+  // This replaces the old "north succeeds with 66 road sections" test.
+  it("option=north is rejected by the 100km rule with 0 upstream calls, for all 4 real pairs/directions, even with its own real (now-irrelevant) geometryId supplied", async () => {
+    for (const [from, to] of [
+      ["reykjavik-raudavatn", "selfoss"], ["selfoss", "reykjavik-raudavatn"],
+      ["reykjavik-raudavatn", "hella"], ["hella", "reykjavik-raudavatn"],
+    ]) {
+      __resetWinterRouteCacheForTests();
+      const stub = ringStubFetch({});
+      global.fetch = stub.fn;
+      const realNorthGeometryId = composeNorthOption(from, to, loadGeometryDataset()).geometryId;
+      const res = makeRes();
+      await handler(makeReq("GET", { from, to, option: "north", geometryId: realNorthGeometryId }), res);
+      expect(res.statusCode).toBe(400);
+      expect(res.body.error).toBe("unsupported");
+      expect(res.body.reason).toBe("option_outside_distance_limit");
+      expect(stub.calls).toEqual({ segments: 0, points: 0, forecast: 0 });
+    }
   });
 
-  it("maps distinct validated forecasts to the correct point for all 8 variants (auðkennd spá, P6b)", async () => {
+  it("maps distinct validated forecasts to the correct point for all 4 offered (south) variants (auðkennd spá, P6b)", async () => {
     const variants = [
       ["reykjavik-raudavatn", "selfoss", "south"], ["selfoss", "reykjavik-raudavatn", "south"],
-      ["reykjavik-raudavatn", "selfoss", "north"], ["selfoss", "reykjavik-raudavatn", "north"],
       ["reykjavik-raudavatn", "hella", "south"], ["hella", "reykjavik-raudavatn", "south"],
-      ["reykjavik-raudavatn", "hella", "north"], ["hella", "reykjavik-raudavatn", "north"],
     ];
     for (const [from, to, option] of variants) {
       __resetWinterRouteCacheForTests();
@@ -904,11 +917,19 @@ describe("GET /api/winter-route-data — ring-options pairs (reykjavik-raudavatn
     expect(res.body.error).toBe("geometry_mismatch");
   });
 
-  it("the SAME geometryId requested with the WRONG option is still geometry_mismatch (never silently serving the other option)", async () => {
+  // Ticket #493 ring-option-limit, R3(3) -- this is EXACTLY the scenario
+  // the binding calls out: option=north with a VALID (real, matching)
+  // north geometryId must still be rejected by the distance rule, never
+  // geometry_mismatch and never real data. (It used to supply south's own
+  // geometryId to deliberately trigger geometry_mismatch; north's own
+  // compose-level id is used now, since that is the scenario the rule
+  // must specifically guard.)
+  it("the SAME real north geometryId, requested with option=north, is rejected by the distance rule -- never geometry_mismatch, never real data", async () => {
     const res = makeRes();
-    await handler(makeReq("GET", { from: "reykjavik-raudavatn", to: "selfoss", option: "north", geometryId: RS_SOUTH_FWD }), res);
+    await handler(makeReq("GET", { from: "reykjavik-raudavatn", to: "selfoss", option: "north", geometryId: RS_NORTH_FWD }), res);
     expect(res.statusCode).toBe(400);
-    expect(res.body.error).toBe("geometry_mismatch");
+    expect(res.body.error).toBe("unsupported");
+    expect(res.body.reason).toBe("option_outside_distance_limit");
   });
 
   it("P6(a)/P5(c): concurrent forward+reverse of the SAME option share NO bucket -- each makes its own 3 upstream calls (no Westfjords-style reverse single-flight)", async () => {
@@ -923,15 +944,26 @@ describe("GET /api/winter-route-data — ring-options pairs (reykjavik-raudavatn
     expect(stub.calls.forecast).toBe(2);
   });
 
-  it("cache isolation: south and north of the SAME direction never share a bucket", async () => {
+  // Ticket #493 ring-option-limit -- "north" is rejected before any cache
+  // lookup/upstream fetch at all now, so there is no bucket for it to
+  // share or not share any more. Rewritten to confirm that: a north
+  // request makes 0 calls and the already-warm south bucket is left
+  // completely untouched by it (still returns the SAME stale/cached data
+  // on a follow-up south request, never invalidated by the north attempt).
+  it("a rejected north request makes 0 calls and never disturbs the south direction's own warm cache bucket", async () => {
     const stubSouth = ringStubFetch({ segmentIds: resolveRingOptionGeometry("reykjavik-raudavatn", "selfoss", "south").idButurList, forecastPointCount: 3 });
     global.fetch = stubSouth.fn;
     await handler(makeReq("GET", { from: "reykjavik-raudavatn", to: "selfoss", option: "south", geometryId: RS_SOUTH_FWD }), makeRes());
+    const southCallsAfterFirst = { ...stubSouth.calls };
 
-    const stubNorth = ringStubFetch({ segmentIds: resolveRingOptionGeometry("reykjavik-raudavatn", "selfoss", "north").idButurList, forecastPointCount: 18 });
+    const stubNorth = ringStubFetch({});
     global.fetch = stubNorth.fn;
     await handler(makeReq("GET", { from: "reykjavik-raudavatn", to: "selfoss", option: "north", geometryId: RS_NORTH_FWD }), makeRes());
-    expect(stubNorth.calls.segments).toBe(1); // a genuinely fresh fetch, not reused from the south bucket
+    expect(stubNorth.calls).toEqual({ segments: 0, points: 0, forecast: 0 });
+
+    global.fetch = stubSouth.fn;
+    await handler(makeReq("GET", { from: "reykjavik-raudavatn", to: "selfoss", option: "south", geometryId: RS_SOUTH_FWD }), makeRes());
+    expect(stubSouth.calls).toEqual(southCallsAfterFirst); // still warm, untouched by the north attempt
   });
 
   it("cache isolation: ring buckets never share with a Westfjords pair's own bucket", async () => {
@@ -945,34 +977,32 @@ describe("GET /api/winter-route-data — ring-options pairs (reykjavik-raudavatn
     expect(stubRing.calls.segments).toBe(1); // fresh fetch, not reused from B<->H's own bucket
   });
 
-  it("warm cache: a second identical request makes zero new upstream calls", async () => {
-    const stub = ringStubFetch({ segmentIds: resolveRingOptionGeometry("reykjavik-raudavatn", "hella", "north").idButurList, forecastPointCount: 17 });
+  it("warm cache: a second identical (south) request makes zero new upstream calls", async () => {
+    const stub = ringStubFetch({ segmentIds: resolveRingOptionGeometry("reykjavik-raudavatn", "hella", "south").idButurList, forecastPointCount: 3 });
     global.fetch = stub.fn;
-    await handler(makeReq("GET", { from: "reykjavik-raudavatn", to: "hella", option: "north", geometryId: RH_NORTH_FWD }), makeRes());
+    await handler(makeReq("GET", { from: "reykjavik-raudavatn", to: "hella", option: "south", geometryId: RH_SOUTH_FWD }), makeRes());
     const callsAfterFirst = stub.fn.mock.calls.length;
-    await handler(makeReq("GET", { from: "reykjavik-raudavatn", to: "hella", option: "north", geometryId: RH_NORTH_FWD }), makeRes());
+    await handler(makeReq("GET", { from: "reykjavik-raudavatn", to: "hella", option: "south", geometryId: RH_SOUTH_FWD }), makeRes());
     expect(stub.fn.mock.calls.length).toBe(callsAfterFirst); // nothing new within TTL
   });
 
-  it("P4(a): 914020037 appears as exactly one road section (not two) in the response for a reverse-north variant", async () => {
-    const geo = resolveRingOptionGeometry("selfoss", "reykjavik-raudavatn", "north");
-    const stub = ringStubFetch({ segmentIds: geo.idButurList, forecastPointCount: 15 });
-    global.fetch = stub.fn;
-    const res = makeRes();
-    await handler(makeReq("GET", { from: "selfoss", to: "reykjavik-raudavatn", option: "north", geometryId: RS_NORTH_REV }), res);
-    const matches = res.body.roadSections.filter((s) => s.idButur === 914020037);
-    expect(matches).toHaveLength(1);
-  });
-
-  it("P4(c): edge segments are flagged with an absolute threshold -- 1410010037 and 901130037 on a Hella-north variant", async () => {
-    const geo = resolveRingOptionGeometry("reykjavik-raudavatn", "hella", "north");
-    const stub = ringStubFetch({ segmentIds: geo.idButurList, forecastPointCount: 17 });
-    global.fetch = stub.fn;
-    const res = makeRes();
-    await handler(makeReq("GET", { from: "reykjavik-raudavatn", to: "hella", option: "north", geometryId: RH_NORTH_FWD }), res);
-    const byId = new Map(res.body.roadSections.map((s) => [s.idButur, s]));
-    expect(byId.get(1410010037).isEdgeSegment).toBe(true);
-    expect(byId.get(901130037).isEdgeSegment).toBe(true);
+  // Ticket #493 ring-option-limit, R5 -- P4(a)/P4(c) road-section-level
+  // detail (IdButur aggregation, absolute edge-segment threshold) for
+  // "north" is no longer reachable via the data handler at all (rejected
+  // before any of that post-processing runs); the underlying aggregation/
+  // threshold LOGIC itself is unchanged source, still exercised by every
+  // south-option request in this file (e.g. the south-variant test above).
+  it("P4(a)/P4(c) (now unreachable for north): a reverse-north and a Hella-north request are both rejected before any road-section post-processing runs", async () => {
+    for (const [from, to] of [["selfoss", "reykjavik-raudavatn"], ["reykjavik-raudavatn", "hella"]]) {
+      const stub = ringStubFetch({});
+      global.fetch = stub.fn;
+      const res = makeRes();
+      const northGeometryId = composeNorthOption(from, to, loadGeometryDataset()).geometryId;
+      await handler(makeReq("GET", { from, to, option: "north", geometryId: northGeometryId }), res);
+      expect(res.statusCode).toBe(400);
+      expect(res.body.roadSections).toBeUndefined();
+      expect(stub.calls.segments).toBe(0);
+    }
   });
 
   it("key_missing: zero forecast calls, road data unaffected, for a ring pair too", async () => {
@@ -990,11 +1020,19 @@ describe("GET /api/winter-route-data — ring-options pairs (reykjavik-raudavatn
   });
 });
 
-describe("GET /api/winter-route-data — ring-completion pairs (no option, datasetVersion-only identity)", () => {
-  const RE_FWD = resolveRingCompletionGeometry("reykjavik-raudavatn", "egilsstadir").geometryId;
-  const RE_REV = resolveRingCompletionGeometry("egilsstadir", "reykjavik-raudavatn").geometryId;
+// Ticket #493 ring-option-limit v3 (S4) -- 14 of the original 16
+// ring-completion directions moved to "option" identity (a real second
+// ring direction exists for them too, even where the <=100km rule always
+// excludes it): Rauðavatn/Selfoss/Hella<->Egilsstaðir/Seyðisfjörður and
+// Selfoss<->Hella now go through resolveRingOptionGeometry (option
+// required) exactly like the original four pairs. Only Egilsstaðir<->
+// Seyðisfjörður (a dead-end spur with no second route) remains here.
+describe("GET /api/winter-route-data — ring-completion pair (Egilsstaðir<->Seyðisfjörður, no option, datasetVersion-only identity) and the 14 directions moved to ring-option identity", () => {
+  const RE_SOUTH_FWD = resolveRingOptionGeometry("reykjavik-raudavatn", "egilsstadir", "south").geometryId;
+  const RE_NORTH_FWD = resolveRingOptionGeometry("reykjavik-raudavatn", "egilsstadir", "north").geometryId;
+  const RE_SOUTH_REV = resolveRingOptionGeometry("egilsstadir", "reykjavik-raudavatn", "south").geometryId;
   const ES_FWD = resolveRingCompletionGeometry("egilsstadir", "seydisfjordur").geometryId;
-  const SH_FWD = resolveRingCompletionGeometry("selfoss", "hella").geometryId;
+  const SH_SOUTH_FWD = resolveRingOptionGeometry("selfoss", "hella", "south").geometryId;
 
   function completionForecastApiResponse(pointCount, window) {
     return Array.from({ length: pointCount }, (_, i) => ({
@@ -1040,30 +1078,31 @@ describe("GET /api/winter-route-data — ring-completion pairs (no option, datas
     expect(res.body.forecast.points.map((p) => p.id)).toEqual(["egilsstadir-route", "fjardarheidi-route", "seydisfjordur-route"]);
   });
 
-  it("a stray option=north is ignored: same 200 response, same geometryId, as without it", async () => {
-    const geo = resolveRingCompletionGeometry("reykjavik-raudavatn", "egilsstadir");
-    const stub = completionStubFetch({ segmentIds: geo.idButurList, forecastPointCount: 14 });
+  it("S4: Rauðavatn<->Egilsstaðir option=north now succeeds (a real second ring direction, the N-cut generalization) -- before this round, this pair was ring-completion identity and `option` was ignored entirely", async () => {
+    const geo = resolveRingOptionGeometry("reykjavik-raudavatn", "egilsstadir", "north");
+    const stub = completionStubFetch({ segmentIds: geo.idButurList, forecastPointCount: geo.pointIds.length });
     global.fetch = stub.fn;
-    const resWith = makeRes();
-    await handler(makeReq("GET", { from: "reykjavik-raudavatn", to: "egilsstadir", option: "north", geometryId: RE_FWD }), resWith);
-    expect(resWith.statusCode).toBe(200);
-    expect(resWith.body.geometryId).toBe(RE_FWD);
-    expect(resWith.body.selectedOption).toBeUndefined();
+    const res = makeRes();
+    await handler(makeReq("GET", { from: "reykjavik-raudavatn", to: "egilsstadir", option: "north", geometryId: RE_NORTH_FWD }), res);
+    expect(res.statusCode).toBe(200);
+    expect(res.body.geometryId).toBe(RE_NORTH_FWD);
+    expect(res.body.selectedOption).toBe("north");
   });
 
-  it("selfoss<->hella (shortest new pair): 2 road sections, 2 points", async () => {
-    const geo = resolveRingCompletionGeometry("selfoss", "hella");
+  it("selfoss<->hella (shortest new pair, S4 option identity, south): 2 road sections, 2 points", async () => {
+    const geo = resolveRingOptionGeometry("selfoss", "hella", "south");
     const stub = completionStubFetch({ segmentIds: geo.idButurList, forecastPointCount: 2 });
     global.fetch = stub.fn;
     const res = makeRes();
-    await handler(makeReq("GET", { from: "selfoss", to: "hella", geometryId: SH_FWD }), res);
+    await handler(makeReq("GET", { from: "selfoss", to: "hella", option: "south", geometryId: SH_SOUTH_FWD }), res);
     expect(res.statusCode).toBe(200);
+    expect(res.body.selectedOption).toBe("south");
     expect(res.body.roadSections).toHaveLength(2);
     expect(res.body.forecast.points.map((p) => p.id)).toEqual(["selfoss-route", "hella-route"]);
   });
 
-  it("maps distinct validated forecasts to the correct point for all 16 directions (auðkennd spá)", async () => {
-    const variants = [
+  it("maps distinct validated forecasts to the correct point for all 16 directions (auðkennd spá) -- 14 via the south ring-option, 2 via the one remaining ring-completion pair", async () => {
+    const optionVariants = [
       ["reykjavik-raudavatn", "egilsstadir"], ["egilsstadir", "reykjavik-raudavatn"],
       ["reykjavik-raudavatn", "seydisfjordur"], ["seydisfjordur", "reykjavik-raudavatn"],
       ["selfoss", "hella"], ["hella", "selfoss"],
@@ -1071,9 +1110,27 @@ describe("GET /api/winter-route-data — ring-completion pairs (no option, datas
       ["selfoss", "seydisfjordur"], ["seydisfjordur", "selfoss"],
       ["hella", "egilsstadir"], ["egilsstadir", "hella"],
       ["hella", "seydisfjordur"], ["seydisfjordur", "hella"],
-      ["egilsstadir", "seydisfjordur"], ["seydisfjordur", "egilsstadir"],
     ];
-    for (const [from, to] of variants) {
+    for (const [from, to] of optionVariants) {
+      __resetWinterRouteCacheForTests();
+      const geo = resolveRingOptionGeometry(from, to, "south");
+      const stub = completionStubFetch({ segmentIds: geo.idButurList, forecastPointCount: geo.pointIds.length });
+      global.fetch = stub.fn;
+      const res = makeRes();
+      await handler(makeReq("GET", { from, to, option: "south", geometryId: geo.geometryId }), res);
+      expect(res.statusCode).toBe(200);
+      const points = res.body.forecast.points;
+      expect(points).toHaveLength(geo.pointIds.length);
+      points.forEach((point, i) => {
+        expect(point.available).toBe(true);
+        expect(point.id).toBe(geo.pointIds[i]);
+        expect(point.series.temperature_2m[0]).toBe(i);
+      });
+      expect(stub.calls).toEqual({ segments: 1, points: 1, forecast: 1 });
+    }
+
+    const completionVariants = [["egilsstadir", "seydisfjordur"], ["seydisfjordur", "egilsstadir"]];
+    for (const [from, to] of completionVariants) {
       __resetWinterRouteCacheForTests();
       const geo = resolveRingCompletionGeometry(from, to);
       const stub = completionStubFetch({ segmentIds: geo.idButurList, forecastPointCount: geo.pointIds.length });
@@ -1094,7 +1151,7 @@ describe("GET /api/winter-route-data — ring-completion pairs (no option, datas
 
   it("geometry_mismatch when the client geometryId doesn't match the real recomputed one", async () => {
     const res = makeRes();
-    await handler(makeReq("GET", { from: "reykjavik-raudavatn", to: "egilsstadir", geometryId: "not-real" }), res);
+    await handler(makeReq("GET", { from: "reykjavik-raudavatn", to: "egilsstadir", option: "south", geometryId: "not-real" }), res);
     expect(res.statusCode).toBe(400);
     expect(res.body.error).toBe("geometry_mismatch");
   });
@@ -1114,18 +1171,18 @@ describe("GET /api/winter-route-data — ring-completion pairs (no option, datas
   });
 
   it("P4: concurrent forward+reverse share NO bucket (direction-specific) -- 6 upstream calls", async () => {
-    const stub = completionStubFetch({ segmentIds: resolveRingCompletionGeometry("reykjavik-raudavatn", "egilsstadir").idButurList, forecastPointCount: 14 });
+    const stub = completionStubFetch({ segmentIds: resolveRingOptionGeometry("reykjavik-raudavatn", "egilsstadir", "south").idButurList, forecastPointCount: 16 });
     global.fetch = stub.fn;
     await Promise.all([
-      handler(makeReq("GET", { from: "reykjavik-raudavatn", to: "egilsstadir", geometryId: RE_FWD }), makeRes()),
-      handler(makeReq("GET", { from: "egilsstadir", to: "reykjavik-raudavatn", geometryId: RE_REV }), makeRes()),
+      handler(makeReq("GET", { from: "reykjavik-raudavatn", to: "egilsstadir", option: "south", geometryId: RE_SOUTH_FWD }), makeRes()),
+      handler(makeReq("GET", { from: "egilsstadir", to: "reykjavik-raudavatn", option: "south", geometryId: RE_SOUTH_REV }), makeRes()),
     ]);
     expect(stub.calls.segments).toBe(2);
     expect(stub.calls.points).toBe(2);
     expect(stub.calls.forecast).toBe(2);
   });
 
-  it("cache isolation: a ring-completion bucket never shares with a ring-option pair's own bucket or a Westfjords pair's own bucket", async () => {
+  it("cache isolation: the original ring-option bucket (Rauðavatn<->Selfoss), the moved-to-option Rauðavatn<->Egilsstaðir bucket, and a Westfjords pair's own bucket never share", async () => {
     const stubOption = vi.fn().mockImplementation((url) => {
       const u = String(url);
       if (u.includes("faerdpunktar")) return Promise.resolve(okJsonResponse([]));
@@ -1135,10 +1192,10 @@ describe("GET /api/winter-route-data — ring-completion pairs (no option, datas
     global.fetch = stubOption;
     await handler(makeReq("GET", { from: "reykjavik-raudavatn", to: "selfoss", option: "south", geometryId: resolveRingOptionGeometry("reykjavik-raudavatn", "selfoss", "south").geometryId }), makeRes());
 
-    const stubCompletion = completionStubFetch({ segmentIds: resolveRingCompletionGeometry("reykjavik-raudavatn", "egilsstadir").idButurList, forecastPointCount: 14 });
-    global.fetch = stubCompletion.fn;
-    await handler(makeReq("GET", { from: "reykjavik-raudavatn", to: "egilsstadir", geometryId: RE_FWD }), makeRes());
-    expect(stubCompletion.calls.segments).toBe(1); // fresh fetch, not reused from the option pair's own bucket
+    const stubEgilsstadir = completionStubFetch({ segmentIds: resolveRingOptionGeometry("reykjavik-raudavatn", "egilsstadir", "south").idButurList, forecastPointCount: 16 });
+    global.fetch = stubEgilsstadir.fn;
+    await handler(makeReq("GET", { from: "reykjavik-raudavatn", to: "egilsstadir", option: "south", geometryId: RE_SOUTH_FWD }), makeRes());
+    expect(stubEgilsstadir.calls.segments).toBe(1); // fresh fetch, not reused from the Selfoss pair's own bucket
 
     const stubBH = fullStubFetch({});
     global.fetch = stubBH.fn;
@@ -1147,31 +1204,37 @@ describe("GET /api/winter-route-data — ring-completion pairs (no option, datas
   });
 
   it("warm cache: a second identical request makes zero new upstream calls", async () => {
-    const stub = completionStubFetch({ segmentIds: resolveRingCompletionGeometry("selfoss", "hella").idButurList, forecastPointCount: 2 });
+    const stub = completionStubFetch({ segmentIds: resolveRingOptionGeometry("selfoss", "hella", "south").idButurList, forecastPointCount: 2 });
     global.fetch = stub.fn;
-    await handler(makeReq("GET", { from: "selfoss", to: "hella", geometryId: SH_FWD }), makeRes());
+    await handler(makeReq("GET", { from: "selfoss", to: "hella", option: "south", geometryId: SH_SOUTH_FWD }), makeRes());
     const callsAfterFirst = stub.fn.mock.calls.length;
-    await handler(makeReq("GET", { from: "selfoss", to: "hella", geometryId: SH_FWD }), makeRes());
+    await handler(makeReq("GET", { from: "selfoss", to: "hella", option: "south", geometryId: SH_SOUTH_FWD }), makeRes());
     expect(stub.fn.mock.calls.length).toBe(callsAfterFirst); // nothing new within TTL
   });
 
-  it("edge segments are flagged with the absolute threshold: 1410010037 on R<->Egilsstaðir", async () => {
-    const geo = resolveRingCompletionGeometry("reykjavik-raudavatn", "egilsstadir");
-    const stub = completionStubFetch({ segmentIds: geo.idButurList, forecastPointCount: 14 });
+  // 1410010037 is flagged as an edge segment specifically on the "north"
+  // option -- the physical route this exact fact was originally
+  // established against (S4: for Rauðavatn pairs, the OLD single generic
+  // completion route was the short/north-arc way via Holtavörðuheiði, not
+  // the long south-coast way; "south" here contains the same IdButur but
+  // at a different (non-edge) length, since it is a different real route).
+  it("edge segments are flagged with the absolute threshold: 1410010037 on R<->Egilsstaðir (north)", async () => {
+    const geo = resolveRingOptionGeometry("reykjavik-raudavatn", "egilsstadir", "north");
+    const stub = completionStubFetch({ segmentIds: geo.idButurList, forecastPointCount: geo.pointIds.length });
     global.fetch = stub.fn;
     const res = makeRes();
-    await handler(makeReq("GET", { from: "reykjavik-raudavatn", to: "egilsstadir", geometryId: RE_FWD }), res);
+    await handler(makeReq("GET", { from: "reykjavik-raudavatn", to: "egilsstadir", option: "north", geometryId: RE_NORTH_FWD }), res);
     const byId = new Map(res.body.roadSections.map((s) => [s.idButur, s]));
     expect(byId.get(1410010037).isEdgeSegment).toBe(true);
   });
 
-  it("key_missing: zero forecast calls, road data unaffected, for a ring-completion pair too", async () => {
+  it("key_missing: zero forecast calls, road data unaffected, for a (now ring-option) pair too", async () => {
     delete process.env.OPEN_METEO_API_KEY;
-    const geo = resolveRingCompletionGeometry("selfoss", "hella");
+    const geo = resolveRingOptionGeometry("selfoss", "hella", "south");
     const stub = completionStubFetch({ segmentIds: geo.idButurList, forecastPointCount: 2 });
     global.fetch = stub.fn;
     const res = makeRes();
-    await handler(makeReq("GET", { from: "selfoss", to: "hella", geometryId: SH_FWD }), res);
+    await handler(makeReq("GET", { from: "selfoss", to: "hella", option: "south", geometryId: SH_SOUTH_FWD }), res);
 
     expect(res.body.forecast.available).toBe(false);
     expect(res.body.forecast.reason).toBe("key_missing");

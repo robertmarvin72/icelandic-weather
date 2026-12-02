@@ -12,6 +12,7 @@ vi.mock("./_lib/winterRoute/geometryDataset.js", async () => {
 
 import handler from "./winter-route-geometry.js";
 import { loadGeometryDataset } from "./_lib/winterRoute/geometryDataset.js";
+import { composeNorthOption } from "./_lib/winterRoute/ringOptionGeometry.js";
 
 function makeReq(method, query) {
   const req = { method, url: "/api/winter-route-geometry" };
@@ -211,12 +212,15 @@ describe("GET /api/winter-route-geometry -- real end-to-end integration (real ha
     expect(forward.body.lengthM).toBeCloseTo(body.lengthM, 9);
   });
 
-  it("R1->E1: the real long cross-corridor pair (~615 km, ~120 slices) -- P1: all 5 endpoints share one connected component, so this is geometry_only, not disconnected_graph", async () => {
+  it("R1->E1: the real long cross-corridor pair (~615 km, ~120 slices) -- P1: all 5 endpoints share one connected component, so this is geometry_only, not disconnected_graph. Ticket #493 ring-option-limit v3 (S4): Rauðavatn<->Egilsstaðir is now a ring-option pair -- default is the SHORTER 'north' N-cut option, not the old plain undirected path (which no longer applies to this pair)", async () => {
     const res = makeRes();
     await handler(makeReq("GET", { from: "reykjavik-raudavatn", to: "egilsstadir" }), res);
     expect(res.statusCode).toBe(200);
     expect(res.body.status).toBe("geometry_only");
-    expect(res.body.lengthM).toBeCloseTo(615333.3403813917, 3);
+    expect(res.body.mode).toBe("directed");
+    expect(res.body.selectedOption).toBe("north");
+    expect(res.body.options).toHaveLength(2);
+    expect(res.body.lengthM).toBeCloseTo(615370.8445819074, 3);
     expect(res.body.slices.length).toBeGreaterThan(100);
     expect(sumCoordinates(res.body.coordinates)).toBeCloseTo(res.body.lengthM, 3);
     // P2: veghluti/name pass-through present on every slice, never used for routing.
@@ -236,23 +240,30 @@ describe("GET /api/winter-route-geometry -- real end-to-end integration (real ha
     expect(res.body.coordinates).toEqual([{ x: 401739.85, y: 383119.047, z: null }]);
   });
 
+  // Ticket #493 ring-option-limit v3 (S4) -- these three structural tests
+  // used Selfoss<->Hella as their "plain undirected, no option" fixture.
+  // That pair is now itself a ring-option pair (directed N-cut south),
+  // so Egilsstaðir<->Seyðisfjörður (the one pair that stays outside
+  // ring-option identity, see "P5" above) is used instead -- the
+  // property under test (equal-length mirror / stable id / line-order
+  // independence) is unrelated to which plain pair exercises it.
   it("reverse query (to/from swapped) is an equal-length, independently-recomputed mirror path", async () => {
     const forwardRes = makeRes();
-    await handler(makeReq("GET", { from: "selfoss", to: "hella" }), forwardRes);
+    await handler(makeReq("GET", { from: "egilsstadir", to: "seydisfjordur" }), forwardRes);
     const reverseRes = makeRes();
-    await handler(makeReq("GET", { from: "hella", to: "selfoss" }), reverseRes);
+    await handler(makeReq("GET", { from: "seydisfjordur", to: "egilsstadir" }), reverseRes);
     expect(reverseRes.body.status).toBe("geometry_only");
     expect(reverseRes.body.lengthM).toBeCloseTo(forwardRes.body.lengthM, 9);
-    expect(reverseRes.body.from).toBe("hella");
-    expect(reverseRes.body.to).toBe("selfoss");
+    expect(reverseRes.body.from).toBe("seydisfjordur");
+    expect(reverseRes.body.to).toBe("egilsstadir");
     expect(reverseRes.body.coordinates[0]).toEqual(forwardRes.body.coordinates[forwardRes.body.coordinates.length - 1]);
   });
 
   it("running the identical query twice returns the identical geometryId (stable identity, not a per-call random/timestamp id)", async () => {
     const res1 = makeRes();
-    await handler(makeReq("GET", { from: "selfoss", to: "hella" }), res1);
+    await handler(makeReq("GET", { from: "egilsstadir", to: "seydisfjordur" }), res1);
     const res2 = makeRes();
-    await handler(makeReq("GET", { from: "selfoss", to: "hella" }), res2);
+    await handler(makeReq("GET", { from: "egilsstadir", to: "seydisfjordur" }), res2);
     expect(res2.body.geometryId).toBe(res1.body.geometryId);
     expect(res2.body.datasetVersion).toBe(res1.body.datasetVersion);
   });
@@ -262,11 +273,11 @@ describe("GET /api/winter-route-geometry -- real end-to-end integration (real ha
     const shuffled = { ...real, lines: [...real.lines].reverse() };
 
     const res1 = makeRes();
-    await handler(makeReq("GET", { from: "selfoss", to: "hella" }), res1);
+    await handler(makeReq("GET", { from: "egilsstadir", to: "seydisfjordur" }), res1);
 
     loadGeometryDataset.mockImplementationOnce(() => shuffled);
     const res2 = makeRes();
-    await handler(makeReq("GET", { from: "selfoss", to: "hella" }), res2);
+    await handler(makeReq("GET", { from: "egilsstadir", to: "seydisfjordur" }), res2);
 
     expect(res2.body.geometryId).toBe(res1.body.geometryId);
     expect(res2.body.lengthM).toBeCloseTo(res1.body.lengthM, 9);
@@ -356,18 +367,18 @@ describe("GET /api/winter-route-geometry -- Rauðavatn<->Selfoss/Hella MVP pilot
     expect(slice3591).toMatchObject({ fromIndex: 3, toIndex: 0, direction: "reverse" });
   });
 
-  it("P1/P4: an unrelated pair (Selfoss<->Hella) stays on the plain OLD undirected contract -- no mode/policyVersion/estimatedConnectorLengthM, unchanged length/geometryId, NOT the 35,696.542 m the same MVP policy would give it if wrongly included", async () => {
+  it("Ticket #493 ring-option-limit v3 (S4) reclassification: Selfoss<->Hella is now a ring-option pair (single south option, north excluded by the 100km rule) -- previously (before this round) it stayed on the plain OLD undirected contract", async () => {
     const res = makeRes();
     await handler(makeReq("GET", { from: "selfoss", to: "hella" }), res);
     expect(res.statusCode).toBe(200);
     const body = res.body;
     expect(body.status).toBe("geometry_only");
-    expect(body).not.toHaveProperty("mode");
-    expect(body).not.toHaveProperty("policyVersion");
-    expect(body).not.toHaveProperty("estimatedConnectorLengthM");
-    expect(body.slices.every((s) => !("estimated" in s))).toBe(true);
-    expect(body.lengthM).toBeCloseTo(35646.17744949154, 6);
-    expect(body.geometryId).toBe("1e5ec24e068b90156c1c9b0ec1c00d39");
+    expect(body.mode).toBe("directed");
+    expect(body.selectedOption).toBe("south");
+    expect(body.options).toHaveLength(1);
+    expect(body.options[0].id).toBe("south");
+    expect(body.lengthM).toBeCloseTo(35696.54155544823, 6);
+    expect(body.geometryId).toBe("5fd65b701658e00f2b74d8ca537254e4");
   });
 
   it("P5: a genuinely unrelated pair (egilsstadir<->seydisfjordur) is untouched by this MVP policy existing", async () => {
@@ -401,52 +412,57 @@ describe("GET /api/winter-route-geometry -- Rauðavatn<->Selfoss north/south rin
     expect(body.lengthM).toBeCloseTo(44984.77037809235, 6);
   });
 
-  it("option=north, R1->Selfoss: the real long ring route, matches the independently re-run reference total exactly, with the expected via markers", async () => {
-    const res = makeRes();
-    await handler(makeReq("GET", { from: "reykjavik-raudavatn", to: "selfoss", option: "north" }), res);
-    const body = res.body;
-    expect(res.statusCode).toBe(200);
-    expect(body.status).toBe("geometry_only");
-    expect(body.selectedOption).toBe("north");
-    expect(body.mode).toBe("directed");
-    expect(body.lengthM).toBeCloseTo(1236038.3222104264, 3);
-    expect(body.estimatedConnectorLengthM).toBe(0); // forward direction never needs the Hádegismóar connectors
-    const northOption = body.options.find((o) => o.id === "north");
-    expect(northOption.via).toEqual(["Borgarnes", "Akureyri", "Egilsstaðir", "Vík"]);
-    expect(body.coordinates[0]).toMatchObject({ x: 365522.0175, y: 402772.762 });
-    expect(body.coordinates[body.coordinates.length - 1]).toMatchObject({ x: 401739.85, y: 383119.047 });
-    let total = 0;
-    for (let i = 1; i < body.coordinates.length; i++) total += Math.hypot(body.coordinates[i].x - body.coordinates[i - 1].x, body.coordinates[i].y - body.coordinates[i - 1].y);
-    expect(total).toBeCloseTo(body.lengthM, 3);
+  // Ticket #493 ring-option-limit, R5.1 -- these two tests used to assert
+  // that `option=north` SUCCEEDED over the HTTP handler. The owner-
+  // approved 100km rule (2026-12-01) now rejects it on every real pair/
+  // direction (north is ~1,119.7-1,191.1 km longer than south -- nowhere
+  // near the 100km limit). Moved to (a) the unchanged compose-level
+  // reference (composeNorthOption called directly, never through the
+  // handler) and (b) a new rejection test against the real handler.
+  it("composeNorthOption, R1->Selfoss (compose-level, unchanged by this round): still the real long ring route, matching the independently re-run reference exactly", () => {
+    const result = composeNorthOption("reykjavik-raudavatn", "selfoss", actualLoadRealDataset());
+    expect(result.status).toBe("geometry_only");
+    expect(result.lengthM).toBeCloseTo(1236038.3222104264, 3);
+    expect(result.slices.filter((s) => s.sourceId < 0)).toHaveLength(0); // forward direction never needs the Hádegismóar connectors
   });
 
-  it("option=north, Selfoss->R1: uses the two Hádegismóar connectors exactly once each, matches the independently re-run reference total exactly", async () => {
-    const res = makeRes();
-    await handler(makeReq("GET", { from: "selfoss", to: "reykjavik-raudavatn", option: "north" }), res);
-    const body = res.body;
-    expect(body.status).toBe("geometry_only");
-    expect(body.selectedOption).toBe("north");
-    expect(body.lengthM).toBeCloseTo(1236223.9920674523, 3);
-    expect(body.estimatedConnectorLengthM).toBeCloseTo(13.369177697886641, 6);
-    const estimatedSlices = body.slices.filter((s) => s.estimated);
+  it("composeNorthOption, Selfoss->R1 (compose-level, unchanged by this round): uses the two Hádegismóar connectors exactly once each, matching the independently re-run reference exactly", () => {
+    const result = composeNorthOption("selfoss", "reykjavik-raudavatn", actualLoadRealDataset());
+    expect(result.status).toBe("geometry_only");
+    expect(result.lengthM).toBeCloseTo(1236223.9920674523, 3);
+    const estimatedSlices = result.slices.filter((s) => s.sourceId < 0);
     expect(estimatedSlices).toHaveLength(2);
   });
 
-  it("both options are described with real measured lengths, routeIds distinct per option AND per direction, and stable across repeated calls", async () => {
+  it("option=north, R1<->Selfoss, both directions: rejected by the 100km rule (option_outside_distance_limit), never selectedOption on the rejected option, options[] lists only south", async () => {
+    for (const [from, to] of [["reykjavik-raudavatn", "selfoss"], ["selfoss", "reykjavik-raudavatn"]]) {
+      const res = makeRes();
+      await handler(makeReq("GET", { from, to, option: "north" }), res);
+      expect(res.statusCode).toBe(200);
+      expect(res.body.status).toBe("unsupported");
+      expect(res.body.reason).toBe("option_outside_distance_limit");
+      expect(res.body.requestedOption).toBe("north");
+      expect(res.body.defaultOption).toBe("south");
+      expect(res.body.selectedOption).toBeUndefined();
+      expect(res.body.options).toHaveLength(1);
+      expect(res.body.options[0].id).toBe("south");
+    }
+  });
+
+  it("both directions: options[] lists ONLY the offered south option (real measured length), routeIds distinct per direction, stable across repeated calls", async () => {
     const res1 = makeRes();
     await handler(makeReq("GET", { from: "reykjavik-raudavatn", to: "selfoss" }), res1);
     const res2 = makeRes();
     await handler(makeReq("GET", { from: "reykjavik-raudavatn", to: "selfoss" }), res2);
     expect(res2.body.options).toEqual(res1.body.options);
+    expect(res1.body.options).toHaveLength(1);
 
     const res3 = makeRes();
     await handler(makeReq("GET", { from: "selfoss", to: "reykjavik-raudavatn" }), res3);
-    const [south1, north1] = res1.body.options;
-    const [south3, north3] = res3.body.options;
+    const [south1] = res1.body.options;
+    const [south3] = res3.body.options;
     expect(south1.routeId).not.toBe(south3.routeId); // different direction -> different routeId
-    expect(north1.routeId).not.toBe(north3.routeId);
-    expect(south1.routeId).not.toBe(north1.routeId); // different option -> different routeId
-    expect(south1.lengthM).toBeLessThan(north1.lengthM);
+    expect(south1.id).toBe("south");
   });
 
   it("unknown/repeated option value -> 400, never echoing the raw value", async () => {
@@ -461,32 +477,35 @@ describe("GET /api/winter-route-geometry -- Rauðavatn<->Selfoss north/south rin
     expect(res2.statusCode).toBe(400);
   });
 
-  it("option is ignored (old plain contract, no 400, even for an invalid value) for Selfoss<->Hella -- a pair that shares a place with the pilot but is itself outside the four-pair pilot", async () => {
+  it("Ticket #493 ring-option-limit v3 (S4) reclassification: option=north for Selfoss<->Hella is now explicitly rejected (option_outside_distance_limit), and an invalid option value is now a real 400 -- previously both were silently ignored since this pair sat outside the four-pair pilot", async () => {
     const res = makeRes();
     await handler(makeReq("GET", { from: "selfoss", to: "hella", option: "north" }), res);
     expect(res.statusCode).toBe(200);
-    expect(res.body).not.toHaveProperty("mode");
-    expect(res.body).not.toHaveProperty("selectedOption");
-    expect(res.body).not.toHaveProperty("options");
-    expect(res.body.lengthM).toBeCloseTo(35646.17744949154, 6);
+    expect(res.body.status).toBe("unsupported");
+    expect(res.body.reason).toBe("option_outside_distance_limit");
+    expect(res.body.requestedOption).toBe("north");
+    expect(res.body.defaultOption).toBe("south");
+    expect(res.body.selectedOption).toBeUndefined();
+
+    const resInvalid = makeRes();
+    await handler(makeReq("GET", { from: "selfoss", to: "hella", option: "bogus" }), resInvalid);
+    expect(resInvalid.statusCode).toBe(400);
+    expect(resInvalid.body.error).toBe("invalid_option");
   });
 
-  it("P1/P5 regression (moved from the earlier 'Hella is unaffected' test, since Hella is now itself a ring-options pair): Selfoss<->Hella and Egilsstaðir<->Seyðisfjörður stay completely unaffected, including an invalid option value, which is still ignored (200, never 400) for them", async () => {
-    for (const option of [undefined, "north", "bogus"]) {
-      const query = { from: "selfoss", to: "hella", ...(option !== undefined ? { option } : {}) };
-      const res = makeRes();
-      await handler(makeReq("GET", query), res);
-      expect(res.statusCode).toBe(200);
-      expect(res.body).not.toHaveProperty("selectedOption");
-      expect(res.body.lengthM).toBeCloseTo(35646.17744949154, 6);
-      expect(res.body.geometryId).toBe("1e5ec24e068b90156c1c9b0ec1c00d39");
+  it("S4 regression: Selfoss<->Hella (now a ring-option pair) consistently resolves 'south' as the only offered/selected option in both directions; Egilsstaðir<->Seyðisfjörður remains the one truly unaffected pair in this five-endpoint set", async () => {
+    const res = makeRes();
+    await handler(makeReq("GET", { from: "selfoss", to: "hella" }), res);
+    expect(res.statusCode).toBe(200);
+    expect(res.body.selectedOption).toBe("south");
+    expect(res.body.lengthM).toBeCloseTo(35696.54155544823, 6);
+    expect(res.body.geometryId).toBe("5fd65b701658e00f2b74d8ca537254e4");
 
-      const res2 = makeRes();
-      await handler(makeReq("GET", { from: "hella", to: "selfoss", ...(option !== undefined ? { option } : {}) }), res2);
-      expect(res2.statusCode).toBe(200);
-      expect(res2.body).not.toHaveProperty("selectedOption");
-      expect(res2.body.geometryId).toBe("6c8979a3345eb95c1a582277835834c1");
-    }
+    const res2 = makeRes();
+    await handler(makeReq("GET", { from: "hella", to: "selfoss" }), res2);
+    expect(res2.statusCode).toBe(200);
+    expect(res2.body.selectedOption).toBe("south");
+    expect(res2.body.geometryId).toBe("0416255bc956b7ce620f0cace2407c15");
 
     const resRoad93 = makeRes();
     await handler(makeReq("GET", { from: "egilsstadir", to: "seydisfjordur" }), resRoad93);
@@ -522,42 +541,49 @@ describe("GET /api/winter-route-geometry -- Rauðavatn<->Hella north/south ring 
     expect(res2.body.selectedOption).toBe("south");
   });
 
-  it("option=north, R1->Hella: the real long ring route all the way to Hella (not a south-then-back-via-Selfoss detour), matching the independently re-run reference exactly", async () => {
-    const res = makeRes();
-    await handler(makeReq("GET", { from: "reykjavik-raudavatn", to: "hella", option: "north" }), res);
-    const body = res.body;
-    expect(body.status).toBe("geometry_only");
-    expect(body.selectedOption).toBe("north");
-    expect(body.lengthM).toBeCloseTo(1200394.6507663461, 3);
-    expect(body.slices).toHaveLength(197);
-    expect(body.estimatedConnectorLengthM).toBe(0);
-    const northOption = body.options.find((o) => o.id === "north");
-    expect(northOption.via).toEqual(["Borgarnes", "Akureyri", "Egilsstaðir", "Vík"]);
-    expect(body.coordinates[0]).toMatchObject({ x: 365522.0175, y: 402772.762 });
-    expect(body.coordinates[body.coordinates.length - 1]).toMatchObject({ x: 430972.1263, y: 370845.6043 });
-    let total = 0;
-    for (let i = 1; i < body.coordinates.length; i++) total += Math.hypot(body.coordinates[i].x - body.coordinates[i - 1].x, body.coordinates[i].y - body.coordinates[i - 1].y);
-    expect(total).toBeCloseTo(body.lengthM, 3);
+  // Ticket #493 ring-option-limit, R5.1 -- same move as the Selfoss block
+  // above: "option=north" success-over-HTTP tests become compose-level
+  // reference tests (composeNorthOption, unchanged by this round) plus a
+  // new rejection test against the real handler.
+  it("composeNorthOption, R1->Hella (compose-level, unchanged by this round): the real long ring route all the way to Hella (not a south-then-back-via-Selfoss detour), matching the independently re-run reference exactly", () => {
+    const result = composeNorthOption("reykjavik-raudavatn", "hella", actualLoadRealDataset());
+    expect(result.status).toBe("geometry_only");
+    expect(result.lengthM).toBeCloseTo(1200394.6507663461, 3);
+    expect(result.slices).toHaveLength(197);
+    expect(result.slices.filter((s) => s.sourceId < 0)).toHaveLength(0);
     // P5: no south-pilot-only sourceId, and the Akureyri reverse quirk does NOT occur on this direction.
-    expect(body.slices.some((s) => [2138, 2135, 36807].includes(s.sourceId))).toBe(false);
+    expect(result.slices.some((s) => [2138, 2135, 36807].includes(s.sourceId))).toBe(false);
   });
 
-  it("option=north, Hella->R1: uses the two Hádegismóar connectors exactly once each, matching the independently re-run reference exactly", async () => {
+  it("composeNorthOption, Hella->R1 (compose-level, unchanged by this round): uses the two Hádegismóar connectors exactly once each, matching the independently re-run reference exactly", () => {
+    const result = composeNorthOption("hella", "reykjavik-raudavatn", actualLoadRealDataset());
+    expect(result.status).toBe("geometry_only");
+    expect(result.lengthM).toBeCloseTo(1200533.8282369296, 3);
+    expect(result.slices).toHaveLength(199);
+    expect(result.slices.filter((s) => s.sourceId < 0)).toHaveLength(2);
+  });
+
+  it("option=north, R1<->Hella, both directions: rejected by the 100km rule (option_outside_distance_limit), options[] lists only south", async () => {
+    for (const [from, to] of [["reykjavik-raudavatn", "hella"], ["hella", "reykjavik-raudavatn"]]) {
+      const res = makeRes();
+      await handler(makeReq("GET", { from, to, option: "north" }), res);
+      expect(res.statusCode).toBe(200);
+      expect(res.body.status).toBe("unsupported");
+      expect(res.body.reason).toBe("option_outside_distance_limit");
+      expect(res.body.requestedOption).toBe("north");
+      expect(res.body.defaultOption).toBe("south");
+      expect(res.body.selectedOption).toBeUndefined();
+      expect(res.body.options).toHaveLength(1);
+      expect(res.body.options[0].id).toBe("south");
+    }
+  });
+
+  it("P5 (compose-level, unchanged): the Hella-endpoint-stub reverse edge (~3.19 m) occurs ONLY on south R1->Hella (still reachable via the handler), never on either north case; the Akureyri 32964 reverse edge occurs ONLY on north Hella->R1, never on north R1->Hella", async () => {
     const res = makeRes();
-    await handler(makeReq("GET", { from: "hella", to: "reykjavik-raudavatn", option: "north" }), res);
-    const body = res.body;
-    expect(body.status).toBe("geometry_only");
-    expect(body.selectedOption).toBe("north");
-    expect(body.lengthM).toBeCloseTo(1200533.8282369296, 3);
-    expect(body.slices).toHaveLength(199);
-    expect(body.estimatedConnectorLengthM).toBeCloseTo(13.369177697886641, 6);
-    expect(body.slices.filter((s) => s.estimated)).toHaveLength(2);
-  });
-
-  it("P5: the Hella-endpoint-stub reverse edge (~3.19 m) occurs ONLY on south R1->Hella, never on either north case; the Akureyri 32964 reverse edge occurs ONLY on north Hella->R1, never on north R1->Hella", async () => {
-    const southR1Hella = await (async () => { const res = makeRes(); await handler(makeReq("GET", { from: "reykjavik-raudavatn", to: "hella", option: "south" }), res); return res.body; })();
-    const northR1Hella = await (async () => { const res = makeRes(); await handler(makeReq("GET", { from: "reykjavik-raudavatn", to: "hella", option: "north" }), res); return res.body; })();
-    const northHellaR1 = await (async () => { const res = makeRes(); await handler(makeReq("GET", { from: "hella", to: "reykjavik-raudavatn", option: "north" }), res); return res.body; })();
+    await handler(makeReq("GET", { from: "reykjavik-raudavatn", to: "hella", option: "south" }), res);
+    const southR1Hella = res.body;
+    const northR1Hella = composeNorthOption("reykjavik-raudavatn", "hella", actualLoadRealDataset());
+    const northHellaR1 = composeNorthOption("hella", "reykjavik-raudavatn", actualLoadRealDataset());
 
     const slice3591South = southR1Hella.slices.find((s) => s.sourceId === 3591);
     expect(slice3591South).toMatchObject({ fromIndex: 3, toIndex: 0, direction: "reverse" });
@@ -575,44 +601,60 @@ describe("GET /api/winter-route-geometry -- Rauðavatn<->Hella north/south ring 
     expect(slice32964NorthHellaR1).toMatchObject({ fromIndex: 3, toIndex: 0, direction: "reverse" });
   });
 
-  it("P4: exact full routeId values for all eight pair/option/direction combinations -- Selfoss's own values preserved verbatim, Hella gets its own distinct prefix, all stable/unique", async () => {
+  it("P4: exact routeId values for the four now-OFFERED south combinations -- Selfoss's own values preserved verbatim, Hella gets its own distinct prefix, all stable/unique; north's own compose-level geometryId also stays pinned (not reachable via the handler any more)", async () => {
     async function getOptions(from, to) {
       const res = makeRes();
       await handler(makeReq("GET", { from, to }), res);
       return res.body.options;
     }
-    const [selfossEastSouth, selfossEastNorth] = await getOptions("reykjavik-raudavatn", "selfoss");
-    const [selfossWestSouth, selfossWestNorth] = await getOptions("selfoss", "reykjavik-raudavatn");
-    const [hellaEastSouth, hellaEastNorth] = await getOptions("reykjavik-raudavatn", "hella");
-    const [hellaWestSouth, hellaWestNorth] = await getOptions("hella", "reykjavik-raudavatn");
+    const [selfossEastSouth] = await getOptions("reykjavik-raudavatn", "selfoss");
+    const [selfossWestSouth] = await getOptions("selfoss", "reykjavik-raudavatn");
+    const [hellaEastSouth] = await getOptions("reykjavik-raudavatn", "hella");
+    const [hellaWestSouth] = await getOptions("hella", "reykjavik-raudavatn");
 
     expect(selfossEastSouth.routeId).toBe("raudavatn-selfoss-south-215a1805457eb42ad937c6d8217f10aa");
-    expect(selfossEastNorth.routeId).toBe("raudavatn-selfoss-north-d0e0996e7500b868364007e1cad20046");
     expect(selfossWestSouth.routeId).toBe("raudavatn-selfoss-south-d657c07e56020a367aa54f240ae42ad7");
-    expect(selfossWestNorth.routeId).toBe("raudavatn-selfoss-north-323c5b6f4a97b6a7ecc468964142e10c");
     expect(hellaEastSouth.routeId).toBe("raudavatn-hella-south-a7137730003351c3d1b81cd43755b632");
-    expect(hellaEastNorth.routeId).toBe("raudavatn-hella-north-a8704618cc1a4325e9933b9079c841d9");
     expect(hellaWestSouth.routeId).toBe("raudavatn-hella-south-e77ac0a9b47bd56d804a038da72878e3");
-    expect(hellaWestNorth.routeId).toBe("raudavatn-hella-north-fc32a8502ed9efb56bbed33cd07da20c");
 
-    const allIds = [selfossEastSouth, selfossEastNorth, selfossWestSouth, selfossWestNorth, hellaEastSouth, hellaEastNorth, hellaWestSouth, hellaWestNorth].map((o) => o.routeId);
-    expect(new Set(allIds).size).toBe(allIds.length); // all eight unique
+    const allIds = [selfossEastSouth, selfossWestSouth, hellaEastSouth, hellaWestSouth].map((o) => o.routeId);
+    expect(new Set(allIds).size).toBe(allIds.length); // all four unique
 
     // Stable across repeated calls.
     const [hellaEastSouth2] = await getOptions("reykjavik-raudavatn", "hella");
     expect(hellaEastSouth2.routeId).toBe(hellaEastSouth.routeId);
 
-    // via fixed per P4: south always [], north always the same four names, on BOTH pairs.
+    // via fixed per P4: south always [], on BOTH pairs.
     expect(selfossEastSouth.via).toEqual([]);
     expect(hellaEastSouth.via).toEqual([]);
-    expect(selfossEastNorth.via).toEqual(["Borgarnes", "Akureyri", "Egilsstaðir", "Vík"]);
-    expect(hellaEastNorth.via).toEqual(["Borgarnes", "Akureyri", "Egilsstaðir", "Vík"]);
+
+    // North's own compose-level geometryId is unchanged by this round
+    // (R5.1) -- still pinned, just never offered over HTTP any more.
+    expect(composeNorthOption("reykjavik-raudavatn", "selfoss", actualLoadRealDataset()).geometryId).toBe("d0e0996e7500b868364007e1cad20046");
+    expect(composeNorthOption("selfoss", "reykjavik-raudavatn", actualLoadRealDataset()).geometryId).toBe("323c5b6f4a97b6a7ecc468964142e10c");
+    expect(composeNorthOption("reykjavik-raudavatn", "hella", actualLoadRealDataset()).geometryId).toBe("a8704618cc1a4325e9933b9079c841d9");
+    expect(composeNorthOption("hella", "reykjavik-raudavatn", actualLoadRealDataset()).geometryId).toBe("fc32a8502ed9efb56bbed33cd07da20c");
+    const realDataset = actualLoadRealDataset();
+    const linesById = new Map(realDataset.lines.map((l) => [l.sourceId, l]));
+    const northVia = (from, to) => {
+      const r = composeNorthOption(from, to, realDataset);
+      const names = new Set(r.slices.map((s) => linesById.get(s.sourceId)?.name).filter(Boolean));
+      return ["Borgarnes", "Akureyri", "Egilsstaðir", "Vík"].filter((v) => [...names].some((n) => n.includes(v)));
+    };
+    expect(northVia("reykjavik-raudavatn", "selfoss")).toEqual(["Borgarnes", "Akureyri", "Egilsstaðir", "Vík"]);
+    expect(northVia("reykjavik-raudavatn", "hella")).toEqual(["Borgarnes", "Akureyri", "Egilsstaðir", "Vík"]);
   });
 
-  it("option=south/north explicit selection works for Hella exactly like Selfoss; unknown/empty/array/repeated option -> 400, never echoed", async () => {
+  it("option=south works for Hella exactly like Selfoss; option=north is rejected (never selectedOption); unknown/empty/array/repeated option -> 400, never echoed", async () => {
     const res = makeRes();
     await handler(makeReq("GET", { from: "reykjavik-raudavatn", to: "hella", option: "north" }), res);
-    expect(res.body.selectedOption).toBe("north");
+    expect(res.body.status).toBe("unsupported");
+    expect(res.body.reason).toBe("option_outside_distance_limit");
+    expect(res.body.selectedOption).toBeUndefined();
+
+    const resSouth = makeRes();
+    await handler(makeReq("GET", { from: "reykjavik-raudavatn", to: "hella", option: "south" }), resSouth);
+    expect(resSouth.body.selectedOption).toBe("south");
 
     for (const badOption of ["east", "", "SOUTH", ["north", "south"]]) {
       const resBad = makeRes();
@@ -1739,21 +1781,27 @@ describe("GET /api/winter-route-geometry -- disconnected graph (synthetic inject
         { sourceId: 1, idbutur: 100, tier: 2, veghluti: 1, name: "a", vertices: [{ x: 0, y: 0 }, { x: 10, y: 0 }], evidenceRef: "synthetic#1" },
         { sourceId: 2, idbutur: 200, tier: 2, veghluti: 1, name: "b", vertices: [{ x: 500, y: 500 }, { x: 510, y: 500 }], evidenceRef: "synthetic#2" },
       ],
+      // Ticket #493 ring-option-limit v3 (S4) -- selfoss/hella are now a
+      // ring-option pair (routed through resolveRingOptions, which needs
+      // real north-policy connectors/endpoints this tiny synthetic
+      // fixture doesn't have); egilsstadir/seydisfjordur is the one pair
+      // still on the plain generic composeGeometryPath branch this test
+      // targets.
       endpoints: {
-        selfoss: { x: 0, y: 0, sourceId: 1 },
-        hella: { x: 510, y: 500, sourceId: 2 },
+        egilsstadir: { x: 0, y: 0, sourceId: 1 },
+        seydisfjordur: { x: 510, y: 500, sourceId: 2 },
       },
     };
     loadGeometryDataset.mockImplementationOnce(() => synthetic);
 
     const res = makeRes();
-    await handler(makeReq("GET", { from: "selfoss", to: "hella" }), res);
+    await handler(makeReq("GET", { from: "egilsstadir", to: "seydisfjordur" }), res);
     expect(res.statusCode).toBe(200);
     expect(res.body.status).toBe("unsupported");
     expect(res.body.reason).toBe("disconnected_graph");
     expect(res.body.drivingAccess).toBe("UNVERIFIED");
-    expect(res.body.from).toBe("selfoss");
-    expect(res.body.to).toBe("hella");
+    expect(res.body.from).toBe("egilsstadir");
+    expect(res.body.to).toBe("seydisfjordur");
   });
 });
 

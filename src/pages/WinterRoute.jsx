@@ -1605,6 +1605,24 @@ function WinterRouteGeometrySection({ t, lang, onAppliedChange }) {
               {t("winterRouteRetryButton")}
             </button>
           </div>
+        ) : view?.outcome === WINTER_ROUTE_OUTCOME.OPTION_OUTSIDE_LIMIT ? (
+          // Ticket #493 ring-option-limit, R4 -- a stale/old applied
+          // request (or a direct API link) for a ring option the 100km
+          // rule now excludes. One action, the existing runRequest/
+          // applied/draft/abort machinery -- never an automatic switch,
+          // never stale weather/road data shown under the new selection
+          // (data only ever fetches again once THIS request settles as
+          // GEOMETRY_ONLY, same as any other option change).
+          <div>
+            <p className="text-sm text-slate-600 dark:text-slate-300">{t("winterRouteOptionOutsideLimitNotice")}</p>
+            <button
+              type="button"
+              onClick={() => runRequest(applied.from, applied.to, null, "retry")}
+              className="mt-2 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm text-slate-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+            >
+              {t("winterRouteShowShorterRouteButton")}
+            </button>
+          </div>
         ) : view?.outcome === WINTER_ROUTE_OUTCOME.NO_ROUTE ? (
           <p className="text-sm text-slate-600 dark:text-slate-300">{t("winterRouteNoRouteYet")}</p>
         ) : view?.outcome === WINTER_ROUTE_OUTCOME.SAME_PLACE || view?.outcome === WINTER_ROUTE_OUTCOME.GEOMETRY_ONLY || view?.outcome === WINTER_ROUTE_OUTCOME.FIXED_ROUTE ? (

@@ -22,12 +22,16 @@ import path from "path";
 import crypto from "crypto";
 import { loadGeometryDataset } from "./_lib/winterRoute/geometryDataset.js";
 import { composeGeometryPath, GEOMETRY_COMPOSITION_VERSION } from "./_lib/winterRoute/geometryComposition.js";
-import { isRaudavatnSelfossPair } from "./_lib/winterRoute/raudavatnSelfossMvpPolicy.js";
 // Ticket #503 ring-options, P5(b) -- composeSouthOption/composeNorthOption
 // extracted verbatim into their own module (no behavior change) so
 // api/winter-route-data.js's own ring-pair branch can reuse the exact
 // same production geometry-composition logic.
-import { composeSouthOption, composeNorthOption } from "./_lib/winterRoute/ringOptionGeometry.js";
+import { resolveRingOptions } from "./_lib/winterRoute/ringOptionGeometry.js";
+// Ticket #493 ring-option-limit v3 -- the shared 18-direction pair check
+// (S4), the SAME predicate api/winter-route-data.js already uses via
+// ringOptionsRoute.js, so this handler and the data endpoint can never
+// disagree about which pairs get south/north option behavior.
+import { isRingOptionPair } from "./_lib/winterRoute/ringOptionsRoute.js";
 import { loadWestfjordsRegionDataset } from "./_lib/winterRoute/westfjordsRegionDataset.js";
 import { loadWestfjordsFlokalundurRegionDataset } from "./_lib/winterRoute/westfjordsFlokalundurRegionDataset.js";
 import { loadWestfjordsFlokalundurIsafjordurRegionDataset } from "./_lib/winterRoute/westfjordsFlokalundurIsafjordurRegionDataset.js";
@@ -49,17 +53,12 @@ const PLACES_PATH = path.join(process.cwd(), "server_data/winter-route-places.js
 const KNOWN_PLACE_IDS = new Set(JSON.parse(fs.readFileSync(PLACES_PATH, "utf8")).places.map((p) => p.id));
 
 // Ticket #501 ring-options-mvp + hella-ring-options-mvp: `option=south|north`
-// is read for exactly these FOUR ordered pairs -- never a 3-place set,
-// which would also (wrongly) catch Selfoss<->Hella. Hella-ring-options-mvp
-// is a deliberate contract change: Rauðavatn<->Hella previously ignored
-// `option` entirely (raudavatn-hella-mvp round); it now reads/validates it
-// exactly like Rauðavatn<->Selfoss.
-const RING_OPTIONS_PAIRS = new Set([
-  "reykjavik-raudavatn|selfoss",
-  "selfoss|reykjavik-raudavatn",
-  "reykjavik-raudavatn|hella",
-  "hella|reykjavik-raudavatn",
-]);
+// was originally read for exactly four ordered pairs (Rauðavatn<->Selfoss/
+// Hella). Ticket #493 ring-option-limit v3 (S4) broadens this to all 18
+// ordered directions that have a measured second ring direction --
+// `isRingOptionPair` (ringOptionsRoute.js) is the single shared predicate,
+// also used by api/winter-route-data.js, so the two endpoints can never
+// disagree about which pairs get option behavior.
 
 // Ticket #501 westfjords-entry-mvp: the real Hringvegur(1)/vegur 60
 // junction near Baulan/Norðurá -- a literal geometry node (3544's own
@@ -1206,24 +1205,20 @@ export default async function handler(req, res) {
       return res.status(200).json({ ...envelope, status: "unsupported", reason: "endpoint_mapping_unavailable" });
     }
 
-    // Ticket #501 Rauðavatn<->Selfoss/Hella MVP pilot (owner-approved): all
-    // four ordered pairs run through the directed south core. Ticket #501
-    // ring-options-mvp + hella-ring-options-mvp add `option=south|north`
-    // for all four of them -- a deliberate contract change for
-    // Rauðavatn<->Hella, which previously ignored `option` entirely
-    // (raudavatn-hella-mvp round) and now validates/reads it exactly like
-    // Rauðavatn<->Selfoss. Every pair outside the four-pair pilot keeps
-    // calling the plain undirected core exactly as before -- unchanged
-    // request, same old response shape, and any `option` query value is
-    // simply ignored for them (same as any other unlisted query parameter
-    // already is here, never a new 400 case).
-    const isMvpPair = isRaudavatnSelfossPair(from, to);
-    const isRingOptionsPair = RING_OPTIONS_PAIRS.has(`${from}|${to}`);
+    // Ticket #501 Rauðavatn<->Selfoss/Hella MVP pilot (owner-approved), now
+    // broadened by Ticket #493 ring-option-limit v3 (S4) to all 18 ordered
+    // directions `isRingOptionPair` recognizes: `option=south|north` is
+    // read for each of them. Every pair outside that set keeps calling the
+    // plain undirected core exactly as before -- unchanged request, same
+    // old response shape, and any `option` query value is simply ignored
+    // for them (same as any other unlisted query parameter already is
+    // here, never a new 400 case).
+    const isRingOptionsPair = isRingOptionPair(from, to);
 
     let result;
     let linesById;
 
-    if (isMvpPair && isRingOptionsPair) {
+    if (isRingOptionsPair) {
       const optionQuery = req.query && typeof req.query === "object" && Object.prototype.hasOwnProperty.call(req.query, "option") ? req.query.option : undefined;
       let requestedOption = null;
       if (optionQuery !== undefined) {
@@ -1233,30 +1228,83 @@ export default async function handler(req, res) {
         requestedOption = optionQuery;
       }
 
-      const south = composeSouthOption(from, to, dataset);
-      const north = composeNorthOption(from, to, dataset);
-      const routeIdPrefix = (from === "hella" || to === "hella") ? "raudavatn-hella" : "raudavatn-selfoss";
-      const options = [
-        describeOption("south", "Short route via Hellisheiði", south, routeIdPrefix),
-        describeOption("north", "Long route via the Route 1 ring (Vesturland/Norðurland/Austurland)", north, routeIdPrefix),
-      ];
+      // Ticket #493 ring-option-limit, R2 -- the ONE shared rule (both
+      // compose calls happen here, pure/local, no network): `options[]`
+      // below lists ONLY the offered option(s), never an excluded-by-
+      // distance option shown as if it were a real alternative.
+      const ringOptions = resolveRingOptions(from, to, dataset);
+      // Ticket #493 ring-option-limit v3 -- generalized beyond the
+      // original raudavatn-selfoss/raudavatn-hella two-pair naming
+      // (byte-for-byte preserved for those four ordered pairs below) to
+      // the 14 newly-activated directions, which don't all involve
+      // Rauðavatn. Direction-independent (unordered), same as the
+      // original two prefixes.
+      const mappedPlaceId = (id) => (id === "reykjavik-raudavatn" ? "raudavatn" : id);
+      const fromMappedId = mappedPlaceId(from);
+      const toMappedId = mappedPlaceId(to);
+      const routeIdPrefix =
+        fromMappedId === "raudavatn" ? `raudavatn-${toMappedId}`
+        : toMappedId === "raudavatn" ? `raudavatn-${fromMappedId}`
+        : [fromMappedId, toMappedId].sort().join("-");
+      // S3/U1(C1) -- neutral identifiers, never a named heath/pass and
+      // never "short"/"long": Ticket #493 ring-option-limit v4 found that
+      // the prior "Route via Hellisheiði" wording (chosen in v3) is itself
+      // wrong for Selfoss<->Egilsstaðir/Seyðisfjörður (south there runs
+      // Selfoss-Hella-Vík, never Hellisheiði) and the N-cut generalization
+      // (T1) also found real pairs where "north" is the SHORTER option
+      // (e.g. Rauðavatn<->Egilsstaðir), so a fixed short/long label would
+      // misdescribe them too. `south`/`north` are route-shape identifiers
+      // only -- the real lengthM on each option (and the `options[]`
+      // ordering/default from decideRingOptionOffer) is what tells the UI
+      // which is shorter; `via` (computed above from the real composed
+      // slices) is what tells the UI which named places the selected
+      // route actually passes through.
+      const OPTION_LABEL = {
+        south: "Southern route",
+        north: "Northern route",
+      };
+      const options = ringOptions.offered.map((id) => describeOption(id, OPTION_LABEL[id], ringOptions.results[id], routeIdPrefix));
 
-      let selectedOption = requestedOption;
-      if (!selectedOption) {
-        // Default: the shorter REAL measured supported option (P5) -- not
-        // a hardcoded preference, even though south is always shorter in
-        // practice for this pair.
-        const southOk = south.status === "geometry_only";
-        const northOk = north.status === "geometry_only";
-        selectedOption = southOk && northOk ? (south.lengthM <= north.lengthM ? "south" : "north") : southOk ? "south" : "north";
+      // R3(1) -- an EXPLICIT request for an option excluded purely by the
+      // distance rule gets its own clear, stable rejection, checked
+      // before any selectedOption/default logic below; never
+      // `selectedOption` on the rejected option, never a different
+      // geometry returned silently under the same identity.
+      if (requestedOption && ringOptions.byOption[requestedOption]?.excludedReason) {
+        return res.status(200).json({
+          ...envelope,
+          status: "unsupported",
+          reason: ringOptions.byOption[requestedOption].excludedReason,
+          requestedOption,
+          options,
+          defaultOption: ringOptions.default,
+        });
       }
 
-      result = selectedOption === "south" ? south : north;
+      const selectedOption = requestedOption ?? ringOptions.default;
+
+      // Pre-existing, unrelated-to-this-rule shape: neither option is
+      // comparable at all, or the specifically requested option's OWN
+      // composition failed/had an invalid length (R2) -- never silently
+      // promoted to "offered" by this rule. `ringOptions.offered` already
+      // encodes the length-validity check, so gating on it here (rather
+      // than only on `result.status`) also correctly rejects a
+      // synthetic "geometry_only but invalid length" case.
+      if (!selectedOption || !ringOptions.offered.includes(selectedOption)) {
+        const fallback = selectedOption
+          ? ringOptions.results[selectedOption]
+          : (ringOptions.results.south.status !== "geometry_only" ? ringOptions.results.south : ringOptions.results.north);
+        return res.status(200).json({
+          ...envelope,
+          status: "unsupported",
+          reason: fallback?.reason ?? "geometry_unavailable",
+          selectedOption: selectedOption ?? undefined,
+          options,
+        });
+      }
+
+      result = ringOptions.results[selectedOption];
       linesById = result.linesById;
-
-      if (result.status === "unsupported") {
-        return res.status(200).json({ ...envelope, status: "unsupported", reason: result.reason, selectedOption, options });
-      }
 
       const coordinates = buildCoordinates(result.slices, linesById);
       const estimatedConnectorLengthM = result.slices.filter((s) => s.sourceId < 0).reduce((sum, s) => sum + s.lengthM, 0);
@@ -1277,9 +1325,7 @@ export default async function handler(req, res) {
       });
     }
 
-    // isRaudavatnSelfossPair's own four ordered pairs and RING_OPTIONS_PAIRS
-    // are now (hella-ring-options-mvp) exactly the same four pairs, so the
-    // branch above always runs whenever `isMvpPair` is true -- no separate
+    // Every ring-option pair is handled by the branch above -- no separate
     // "MVP pair without options" case remains to handle here.
 
     result = composeGeometryPath({

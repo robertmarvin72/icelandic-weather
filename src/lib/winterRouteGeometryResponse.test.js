@@ -97,6 +97,48 @@ describe("classifyWinterRouteGeometryResponse (P4c/P4d)", () => {
     expect(result.outcome).toBe(WINTER_ROUTE_OUTCOME.NO_ROUTE);
   });
 
+  // Ticket #493 ring-option-limit, R3(2) -- the new outcome for an
+  // explicit option rejected by the 100km rule.
+  const OPTION_OUTSIDE_LIMIT_PAYLOAD = {
+    schemaVersion: 1, tier: 2, status: "unsupported", from: "reykjavik-raudavatn", to: "selfoss",
+    reason: "option_outside_distance_limit", requestedOption: "north", defaultOption: "south",
+    options: [{ id: "south", label: "x", lengthM: 1, via: [], routeId: "r" }],
+  };
+  it("option=north rejected by the 100km rule, well-formed payload -> OPTION_OUTSIDE_LIMIT, never ERROR/NO_ROUTE", () => {
+    const result = classifyWinterRouteGeometryResponse({
+      httpStatus: 200, payload: OPTION_OUTSIDE_LIMIT_PAYLOAD,
+      applied: { from: "reykjavik-raudavatn", to: "selfoss", option: "north" },
+    });
+    expect(result.outcome).toBe(WINTER_ROUTE_OUTCOME.OPTION_OUTSIDE_LIMIT);
+    expect(result.payload).toBe(OPTION_OUTSIDE_LIMIT_PAYLOAD);
+  });
+
+  it("option_outside_distance_limit is checked BEFORE the echo guard -- a well-formed rejection (no selectedOption at all) is never ERROR even though applied.option != null and selectedOption doesn't echo it", () => {
+    const result = classifyWinterRouteGeometryResponse({
+      httpStatus: 200, payload: OPTION_OUTSIDE_LIMIT_PAYLOAD,
+      applied: { from: "reykjavik-raudavatn", to: "selfoss", option: "north" },
+    });
+    expect(result.outcome).not.toBe(WINTER_ROUTE_OUTCOME.ERROR);
+  });
+
+  it("malformed option_outside_distance_limit payloads are rejected as ERROR, never accepted on the reason string alone", () => {
+    const applied = { from: "reykjavik-raudavatn", to: "selfoss", option: "north" };
+    // requestedOption doesn't match applied.option
+    expect(classifyWinterRouteGeometryResponse({ httpStatus: 200, payload: { ...OPTION_OUTSIDE_LIMIT_PAYLOAD, requestedOption: "south" }, applied }).outcome).toBe(WINTER_ROUTE_OUTCOME.ERROR);
+    // options is missing/not an array
+    expect(classifyWinterRouteGeometryResponse({ httpStatus: 200, payload: { ...OPTION_OUTSIDE_LIMIT_PAYLOAD, options: undefined }, applied }).outcome).toBe(WINTER_ROUTE_OUTCOME.ERROR);
+    // selectedOption present on the rejected option -- never allowed
+    expect(classifyWinterRouteGeometryResponse({ httpStatus: 200, payload: { ...OPTION_OUTSIDE_LIMIT_PAYLOAD, selectedOption: "north" }, applied }).outcome).toBe(WINTER_ROUTE_OUTCOME.ERROR);
+    // applied.option is null -- this outcome can only ever apply to an EXPLICIT request
+    expect(classifyWinterRouteGeometryResponse({ httpStatus: 200, payload: OPTION_OUTSIDE_LIMIT_PAYLOAD, applied: { from: "reykjavik-raudavatn", to: "selfoss", option: null } }).outcome).toBe(WINTER_ROUTE_OUTCOME.ERROR);
+  });
+
+  it("an ordinary unsupported response (not the distance-limit reason) for an option pair is still the generic NO_ROUTE path, unaffected", () => {
+    const payload = { schemaVersion: 1, tier: 2, status: "unsupported", from: "reykjavik-raudavatn", to: "selfoss", reason: "no_directed_path", selectedOption: "south", options: [] };
+    const result = classifyWinterRouteGeometryResponse({ httpStatus: 200, payload, applied: { from: "reykjavik-raudavatn", to: "selfoss", option: "south" } });
+    expect(result.outcome).toBe(WINTER_ROUTE_OUTCOME.NO_ROUTE);
+  });
+
   it("bridge pair: a numeric tier (the OLD, pre-bridge shape) is now rejected as malformed -> ERROR", () => {
     const payload = { schemaVersion: 1, tier: 2, status: "geometry_only", from: "reykjavik-raudavatn", to: "budardalur", components: [{}, {}] };
     const result = classifyWinterRouteGeometryResponse({ httpStatus: 200, payload, applied: { from: "reykjavik-raudavatn", to: "budardalur", option: null } });

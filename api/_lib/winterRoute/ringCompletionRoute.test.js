@@ -1,5 +1,11 @@
 // api/_lib/winterRoute/ringCompletionRoute.test.js — Ticket #503
-// ring-completion, P1/P2/P5
+// ring-completion, P1/P2/P5. Updated for Ticket #493 ring-option-limit v3
+// (approved-prompt-v3.md, S4): 14 of the original 16 directions moved to
+// "option" identity in ringOptionsRoute.js (a real measured second ring
+// direction exists for all of them, even where only one is offered by the
+// <=100km rule) -- their own coverage now lives in ringOptionsRoute.test.js.
+// Only Egilsstaðir<->Seyðisfjörður (a dead-end spur with no second route at
+// all) remains here, "generic", completely unchanged.
 import { describe, it, expect } from "vitest";
 import {
   RING_COMPLETION_NEW_POINTS,
@@ -46,7 +52,7 @@ describe("RING_COMPLETION_NEW_POINTS (P1)", () => {
   const dataset = loadGeometryDataset();
   const linesById = new Map(dataset.lines.map((l) => [l.sourceId, l]));
 
-  it("has exactly 3 new points", () => {
+  it("has exactly 3 points, now re-exported from ringOptionsRoute.js's own RING_OPTION_POINTS (#493 v3) rather than defined locally", () => {
     expect(RING_COMPLETION_NEW_POINTS).toHaveLength(3);
   });
 
@@ -95,24 +101,24 @@ describe("RING_COMPLETION_NEW_POINTS (P1)", () => {
     }
   });
 
-  it("the 30 pre-existing ring-option points are completely unchanged (golden)", () => {
-    expect(RING_OPTION_POINTS).toHaveLength(30);
+  it("RING_OPTION_POINTS now has 33 points (30 original + the 3 above, moved here #493 v3, not duplicated)", () => {
+    expect(RING_OPTION_POINTS).toHaveLength(33);
     const raudavatn = RING_OPTION_POINTS.find((p) => p.id === "raudavatn-route");
     expect(raudavatn.lat).toBe(64.10152892);
   });
 });
 
 describe("isRingCompletionPair / ringCompletionCacheKey", () => {
-  const PAIRS = [
-    ["reykjavik-raudavatn", "egilsstadir"], ["reykjavik-raudavatn", "seydisfjordur"],
-    ["selfoss", "hella"], ["selfoss", "egilsstadir"], ["selfoss", "seydisfjordur"],
-    ["hella", "egilsstadir"], ["hella", "seydisfjordur"], ["egilsstadir", "seydisfjordur"],
-  ];
-
-  it("accepts exactly the eight new pairs, both directions; rejects ring-option pairs, Westfjords pairs, and same-place", () => {
-    for (const [a, b] of PAIRS) {
-      expect(isRingCompletionPair(a, b)).toBe(true);
-      expect(isRingCompletionPair(b, a)).toBe(true);
+  it("accepts exactly Egilsstaðir<->Seyðisfjörður, both directions; rejects every other pair (14 of the original 16 moved to 'option' identity, #493 v3 S4)", () => {
+    expect(isRingCompletionPair("egilsstadir", "seydisfjordur")).toBe(true);
+    expect(isRingCompletionPair("seydisfjordur", "egilsstadir")).toBe(true);
+    for (const [a, b] of [
+      ["reykjavik-raudavatn", "egilsstadir"], ["reykjavik-raudavatn", "seydisfjordur"],
+      ["selfoss", "hella"], ["selfoss", "egilsstadir"], ["selfoss", "seydisfjordur"],
+      ["hella", "egilsstadir"], ["hella", "seydisfjordur"],
+    ]) {
+      expect(isRingCompletionPair(a, b)).toBe(false);
+      expect(isRingCompletionPair(b, a)).toBe(false);
     }
     expect(isRingCompletionPair("reykjavik-raudavatn", "selfoss")).toBe(false); // ring-option pair
     expect(isRingCompletionPair("budardalur", "holmavik")).toBe(false);
@@ -121,8 +127,8 @@ describe("isRingCompletionPair / ringCompletionCacheKey", () => {
   });
 
   it("the cache key is direction-specific (no reverse sharing) and uses a distinct prefix from ring-options/Westfjords", () => {
-    const fwd = ringCompletionCacheKey("reykjavik-raudavatn", "egilsstadir", "geo-a", "ds-1");
-    const rev = ringCompletionCacheKey("egilsstadir", "reykjavik-raudavatn", "geo-b", "ds-1");
+    const fwd = ringCompletionCacheKey("egilsstadir", "seydisfjordur", "geo-a", "ds-1");
+    const rev = ringCompletionCacheKey("seydisfjordur", "egilsstadir", "geo-b", "ds-1");
     expect(fwd).not.toBe(rev);
     expect(fwd).toContain("ring-completion");
     expect(fwd).not.toContain("winter-route-data:ring:"); // ring-options' own prefix
@@ -130,44 +136,14 @@ describe("isRingCompletionPair / ringCompletionCacheKey", () => {
 });
 
 describe("resolveRingCompletionGeometry (P1/P2/P5)", () => {
-  // Pinned from the real, independent probe run
-  // (docs/ai/tasks/ticket-503/ring-completion/evidence/probe-output.json),
-  // matching both Jonesy's own re-verified sandbox figures and the
-  // pre-existing offline-matrix.json exactly. Exact-reverse assertions are
-  // explicitly allowed here (confirmed symmetric by Jonesy's own sandbox).
-  const EXPECTED = {
-    "reykjavik-raudavatn|egilsstadir": { lengthM: 615333.3, idButurCount: 37, points: 14 },
-    "reykjavik-raudavatn|seydisfjordur": { lengthM: 639482.2, idButurCount: 38, points: 16 },
-    "selfoss|hella": { lengthM: 35646.2, idButurCount: 2, points: 2 },
-    "selfoss|egilsstadir": { lengthM: 620628.5, idButurCount: 29, points: 14 },
-    "selfoss|seydisfjordur": { lengthM: 644777.4, idButurCount: 31, points: 15 },
-    "hella|egilsstadir": { lengthM: 584988.7, idButurCount: 28, points: 13 },
-    "hella|seydisfjordur": { lengthM: 609137.6, idButurCount: 30, points: 14 },
-    "egilsstadir|seydisfjordur": { lengthM: 24148.9, idButurCount: 2, points: 3 },
-  };
-
-  it("all 16 directions resolve geometry_only with the exact pinned length/IdButur-count/point-count, unmappedLengthM 0 in all", () => {
-    for (const [key, expected] of Object.entries(EXPECTED)) {
-      const [a, b] = key.split("|");
-      for (const [from, to] of [[a, b], [b, a]]) {
-        const geo = resolveRingCompletionGeometry(from, to);
-        expect(geo.ok).toBe(true);
-        expect(geo.lengthM).toBeCloseTo(expected.lengthM, 0);
-        expect(geo.idButurList).toHaveLength(expected.idButurCount);
-        expect(geo.pointIds).toHaveLength(expected.points);
-        expect(geo.unmappedLengthM).toBe(0);
-      }
-    }
-  });
-
-  it("every direction's point order is the EXACT reverse of its own opposite direction (matrix proves real symmetry here)", () => {
-    for (const key of Object.keys(EXPECTED)) {
-      const [a, b] = key.split("|");
-      const fwd = resolveRingCompletionGeometry(a, b);
-      const rev = resolveRingCompletionGeometry(b, a);
-      expect(rev.pointIds).toEqual([...fwd.pointIds].reverse());
-      expect(fwd.geometryId).not.toBe(rev.geometryId);
-      expect(fwd.lengthM).toBeCloseTo(rev.lengthM, 2);
+  it("egilsstadir<->seydisfjordur resolves geometry_only with the exact pinned length/IdButur-count/point-count, unmappedLengthM 0, in both directions", () => {
+    for (const [from, to] of [["egilsstadir", "seydisfjordur"], ["seydisfjordur", "egilsstadir"]]) {
+      const geo = resolveRingCompletionGeometry(from, to);
+      expect(geo.ok).toBe(true);
+      expect(geo.lengthM).toBeCloseTo(24148.9, 0);
+      expect(geo.idButurList).toHaveLength(2);
+      expect(geo.pointIds).toHaveLength(3);
+      expect(geo.unmappedLengthM).toBe(0);
     }
   });
 
@@ -176,39 +152,24 @@ describe("resolveRingCompletionGeometry (P1/P2/P5)", () => {
     expect(fwd.pointIds).toEqual(["egilsstadir-route", "fjardarheidi-route", "seydisfjordur-route"]);
     const rev = resolveRingCompletionGeometry("seydisfjordur", "egilsstadir");
     expect(rev.pointIds).toEqual(["seydisfjordur-route", "fjardarheidi-route", "egilsstadir-route"]);
+    expect(rev.geometryId).not.toBe(fwd.geometryId);
+    expect(fwd.lengthM).toBeCloseTo(rev.lengthM, 2);
   });
 
-  it("P5: edge segments (<100m absolute) are exactly 1410010037 (R-E/R-Sey) and 901130037 (Hella-E/Hella-Sey), nothing else", () => {
-    const re = resolveRingCompletionGeometry("reykjavik-raudavatn", "egilsstadir");
-    expect(re.idButurSections.find((s) => s.idButur === 1410010037).isEdgeSegment).toBe(true);
-    const rsey = resolveRingCompletionGeometry("reykjavik-raudavatn", "seydisfjordur");
-    expect(rsey.idButurSections.find((s) => s.idButur === 1410010037).isEdgeSegment).toBe(true);
-    const he = resolveRingCompletionGeometry("hella", "egilsstadir");
-    expect(he.idButurSections.find((s) => s.idButur === 901130037).isEdgeSegment).toBe(true);
-    const hsey = resolveRingCompletionGeometry("hella", "seydisfjordur");
-    expect(hsey.idButurSections.find((s) => s.idButur === 901130037).isEdgeSegment).toBe(true);
-    // Selfoss<->Egilsstaðir/Seyðisfjörður and Egilsstaðir<->Seyðisfjörður have none.
-    const se = resolveRingCompletionGeometry("selfoss", "egilsstadir");
-    expect(se.idButurSections.some((s) => s.isEdgeSegment)).toBe(false);
-    const es = resolveRingCompletionGeometry("egilsstadir", "seydisfjordur");
-    expect(es.idButurSections.some((s) => s.isEdgeSegment)).toBe(false);
-  });
-
-  it("P5: every road section carries a real retained nameIs and a fixed reviewed nameEn; the one genuinely new name (911170037 'Fjarðarheiði') has an EN entry too", () => {
-    const geo = resolveRingCompletionGeometry("reykjavik-raudavatn", "seydisfjordur");
+  it("every road section carries a real retained nameIs and a fixed reviewed nameEn", () => {
+    const geo = resolveRingCompletionGeometry("egilsstadir", "seydisfjordur");
     expect(geo.idButurSections.every((s) => typeof s.nameIs === "string" && s.nameIs.length > 0)).toBe(true);
     expect(geo.idButurSections.every((s) => typeof s.nameEn === "string" && s.nameEn.length > 0)).toBe(true);
-    const fjardarheidiSection = geo.idButurSections.find((s) => s.idButur === 911170037);
-    expect(fjardarheidiSection.nameIs).toBe("Fjarðarheiði");
-    expect(fjardarheidiSection.nameEn).toBe("Fjarðarheiði");
   });
 
-  it("P5: global first-come IdButur aggregation -- real matrix has 0 unmapped / no non-adjacent repeat in all 16 directions (the synthetic-data proof of this exact aggregation pattern already exists in ringOptionsRoute.test.js's own P4(a) test against real non-adjacent data, 914020037; not duplicated here per P5's own instruction not to build new test infrastructure just for count)", () => {
-    for (const [from, to] of [["reykjavik-raudavatn", "egilsstadir"], ["selfoss", "seydisfjordur"], ["hella", "egilsstadir"]]) {
-      const geo = resolveRingCompletionGeometry(from, to);
-      expect(geo.unmappedLengthM).toBe(0);
-      const ids = geo.idButurList;
-      expect(new Set(ids).size).toBe(ids.length); // no accidental duplicate entry
+  it("the 14 directions moved to 'option' identity (#493 v3 S4) are no longer resolvable here -- ok:false, unsupported_pair", () => {
+    for (const [a, b] of [
+      ["reykjavik-raudavatn", "egilsstadir"], ["reykjavik-raudavatn", "seydisfjordur"],
+      ["selfoss", "hella"], ["selfoss", "egilsstadir"], ["selfoss", "seydisfjordur"],
+      ["hella", "egilsstadir"], ["hella", "seydisfjordur"],
+    ]) {
+      expect(resolveRingCompletionGeometry(a, b).ok).toBe(false);
+      expect(resolveRingCompletionGeometry(a, b).reason).toBe("unsupported_pair");
     }
   });
 
@@ -223,6 +184,20 @@ describe("resolveRingCompletionGeometry (P1/P2/P5)", () => {
     const geo = resolveRingOptionGeometry("reykjavik-raudavatn", "selfoss", "south");
     expect(geo.ok).toBe(true);
     expect(geo.lengthM).toBeCloseTo(44984.8, 0);
+  });
+
+  it("the 14 moved directions resolve correctly through resolveRingOptionGeometry instead, at their measured south/north option (#493 v3 cross-check; full coverage lives in ringOptionsRoute.test.js)", () => {
+    const expected = [
+      ["reykjavik-raudavatn", "egilsstadir", "north", 615370.8],
+      ["selfoss", "egilsstadir", "south", 620678.9],
+      ["hella", "egilsstadir", "south", 584988.7],
+      ["selfoss", "hella", "south", 35696.5],
+    ];
+    for (const [from, to, option, lengthM] of expected) {
+      const geo = resolveRingOptionGeometry(from, to, option);
+      expect(geo.ok).toBe(true);
+      expect(geo.lengthM).toBeCloseTo(lengthM, 0);
+    }
   });
 });
 

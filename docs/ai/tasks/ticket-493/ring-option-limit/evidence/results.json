@@ -1,0 +1,52 @@
+{
+  "w360_is": {
+    "realWorld": {
+      "noRadiogroupPresent": true,
+      "viaTextPresent": true,
+      "reverseWorks": true,
+      "sliderStep": {
+        "clicked": true,
+        "requestCountBefore": 2,
+        "requestCountAfter": 2,
+        "noNewRequest": true
+      },
+      "mapPanelExpanded": true
+    },
+    "recovery": {
+      "radiogroupPresentForSyntheticSetup": true,
+      "northClicked": true,
+      "noticeShownAfterRejection": true,
+      "dataRequestsDuringRejection": 0,
+      "recoveryButtonClicked": true,
+      "recoveredDataVisible": true
+    }
+  },
+  "w1280_en": {
+    "realWorld": {
+      "noRadiogroupPresent": true,
+      "viaTextPresent": true,
+      "reverseWorks": true,
+      "sliderStep": {
+        "clicked": true,
+        "requestCountBefore": 2,
+        "requestCountAfter": 2,
+        "noNewRequest": true
+      },
+      "mapPanelExpanded": true
+    },
+    "recovery": {
+      "radiogroupPresentForSyntheticSetup": true,
+      "northClicked": true,
+      "noticeShownAfterRejection": true,
+      "dataRequestsDuringRejection": 0,
+      "recoveryButtonClicked": true,
+      "recoveredDataVisible": true
+    }
+  },
+  "NOT_TESTED": {
+    "realTouch": "Not exercised (click/tap simulation only).",
+    "screenReader": "Not exercised (no real AT).",
+    "real200PctZoom": "Out of scope for this one small check -- final-controls already covers the 200%-proxy distinction generally.",
+    "note": "The R4 'old north link' scenario has NO real reachable entry point in the actual deployed app today (no radiogroup renders with real data per R1, no URL/localStorage option persistence exists per R4's own audit) -- the `recovery` block above uses ONE deliberately synthetic precondition (clearly labeled `syntheticBothOfferedGeometry`, same technique as the jsdom test) to make the real click/real rejection/real recovery observable in a real browser at all; this is not a claim that a real user can reach this today without a direct API call."
+  }
+}

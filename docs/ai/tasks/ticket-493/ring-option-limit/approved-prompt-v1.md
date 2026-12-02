@@ -1,0 +1,81 @@
+# #493 — 100 km regla: approved prompt v1
+
+Samþykkt 2026-12-01 eftir Jonesy-review umferð 1 með R1–R5. Framkvæma aðeins þegar CURRENT vísar hingað með READY_FOR_CC og eigandi segir „Prompt approved“. R1–R5 og samræming Ripley ganga framar grunntexta við mótsögn. Ekki framkvæma prompt-review.md. Umfang: síun núverandi option-pöra, engin ný leiðaþekja.
+
+## Samþykkt regla og markmið
+
+Eigandi samþykkti og heimilaði skráningu í #493 hinn1.des: bjóða lengri Hringvegsleið aðeins ef hún er að hámarki100km lengri en sú styttri. Styttri er sjálfgefin, nákvæmlega100km innan marka. Reykjavík→Selfoss á ekki að bjóða langa hringinn um landið. Regla: lengthLongM - lengthShortM <= 100000, nota óafrúnnuð gild samanburðarhæf núverandi lengthM, ekki display-km, loftlínu, ETA, öryggis-/veðurskor. Valbreyting við lokun er aldrei sjálfvirk hjáleið.
+
+Heimild eigandakröfu: https://github.com/robertmarvin72/icelandic-weather/issues/493, kafli „Eigandaákvörðun 1. desember 2026: Raunhæfir valkostir um Hringveginn“. Full reglan er endursögð hér svo engin ný netrannsókn sé nauðsynleg.
+
+## Read-only fyrst og mörk
+
+Lestu AGENTS.md, docs/ai/README.md og CURRENT, síðan núverandi geometry/data/route-option samning. Staðfestu diff og varðveittu eigandabreytingar. Byrja í api/winter-route-geometry.js, api/_lib/winterRoute/{ringOptionGeometry.js,ringOptionsRoute.js}, api/winter-route-data.js, src/pages/WinterRoute.jsx og src/lib/winterRouteGeometryResponse.js. Finndu alla valkostanotendur og caching/identity áður en skrifað er.
+
+Kóðalestur Ripley: aðeins Rauðavatn↔Selfoss og Rauðavatn↔Hella hafa south/north option-samning; Egilsstaðir/Seyðisfjörður eru nú generic einleiðarpör. Þessi lota **síar þegar studda hringvalkosti**, býr ekki til nýja hringvalkosti, nýja leið eða aukna þekju. Mögulegt +~50km á Egilsstaðaáætlun Jonesy úr fyrri lotu er UNKNOWN, ekki heimild til nýs valkosts. Snæfellsnes/Ísafjörður/önnur pör standa í #493 en eru ekki innleidd hér.
+
+## Minnsta heila framkvæmd
+
+1. Endurnýtanleg lítil hrein valkostaregla á núverandi composed niðurstöðum: aðeins studdir valkostir með gildri finite nonnegative heildarlengd eru samanburðarhæfir. Styttri sjálfgefin; við jafna lengd halda stöðugri núverandi tie-reglu. Báðir í boði ef mismunur <=100000m, annars aðeins sá styttri. Ekki breyta compose/slices/punktum/vegkafla-geómetríu eða eyða undirliggjandi skilgreiningum. Ein regla notuð af geometry og data, ekki tvö ósamræmanleg afrit. Enginn almennur policy/config-rammi.
+2. Geometry-svar sýnir aðeins boðna valkosti. Ef einn er í boði þarf ekki radio/flipa fyrir val milli hringátta; valinn auðkenni/identity haldast rétt svo data fái raunverulegan valkost. Ekki fela valkost í UI en leyfa eldri beiðni að velja hann í hljóði. Sjálfgefin beiðni án option velur styttri; explicit option sem er yfir100km-mörkum er hafnað með skýrum stöðugum reason (t.d. option_outside_distance_limit), ekki hljóðlega skipt í styttri. Ógilt option helst viðeigandi validation-villa. Óþekkt/ógild lengd gerir ekki langan kost sjálfgefið gjaldgengan: skrá gagnagat og skila skýrri höfnun ef ekki er hægt að staðfesta styttra valið; ekki búa til lengdir. Ef aðeins einn composition-kostur er studdur, má bjóða hann sem eina studda leið, án loforðs um samanburð við óstudda kostinn.
+3. Data-handler samþykkir sömu valkosti samkvæmt sömu reglu **fyrir upstream-sókn**, þar með talin bein option=north slóð. Höfnun á útilokuðum kosti veldur0 upstream-köllum. Núverandi geometryId/selectedOption/datasetVersion/policyVersion samræmi, cache/single-flight/race halda. Ef option-policy version þarf breytingu, endurnýta núverandi version-mynstur og prófa að eldri cache blandist ekki nýrri reglu; ekki endursmíða caching.
+4. UI/eldri tenglar: sýna skýr IS/EN-skilaboð um að áður valinn kostur sé utan100km-markanna, með núverandi leið til að sýna sjálfgefna styttri leið (eða einni einfaldri aðgerð ef engin er til). Ekki sýna gömul veður/færð sem nýju leiðina; ekki auto-switch vegna lokana eða gagnabilunar. Eftir skipti á staðapari eða invalid option þarf viðeigandi applied/draft/retry að vera rétt. Halda millistaðaheitum þegar tveir gjaldgengir kostir eru í boði. Öll ný copy í i18n, IS/EN; engin sértæk Reykjavík/Selfoss-harðkóðun á mörkum.
+
+## Focused próf
+
+- Hrein regla: munur99999m og100000m => báðir;100001m => aðeins styttri. Öfug röð inntaks, jafnar lengdir, ógild/vantar lengd og einn unsupported kostur. Jákvætt innan-marka tilvik má vera lítill synthetic prófafixture; ekki fullyrða að það sé raunvalkostur á generic-pari.
+- Raungeometry bæði Rauðavatn↔Selfoss og Rauðavatn↔Hella, báðar áttir: endurmæla núverandi south/north-lengdir, skila aðeins gjaldgengum kosti, sjálfgefið styttri. Explicit útilokað option skilar skýrri höfnun, ekki annarri geometry undir sama identity. Báðir innan marka með rauncomposed fixture eða hreinregluprófi; ekki nýtt runtime-par fyrir prófið.
+- Data-contract með stub upstream: sömu mörk/höfnun,0köll þegar option hafnað, rétt selectedOption/geometryId fyrir leyfðan kost; sama spátímaval, föst forecast-input/færðarregla óbreytt. Component-próf á einum/tveimur boðnum kostum og á gömlum útilokuðum valkosti með skýrri endurheimt; race eða gömul gögn ekki falin.
+- Núverandi pair-/identity-parity fyrir option/generic/region/bridge og stöðutölur óbreyttar (ekki telja falda option sem nýja óstudda staðaparsátt). Regression á nýju bridge-pari og a.m.k. núverandi generic/region-pari. Uppfæra eldri langhring-væntingar aðeins vegna heimilaðrar reglubreytingar, ekki veikja ótengd próf.
+- Ein lítil raunvafra-STUB athugun með fixtures úr raungeometry/data-handlerum, engin lifandi veður/Vegagerð/tiles:360IS og1280EN. Reykjavík→Selfoss: einn kostur, styttri gögn rétt; gömul explicit north-beiðni fær skýr skilaboð og löglega endurheimt; bakátt virkar. Tímasleði/kort haldast í núverandi flæði. Vista lítil script/JSON og fá screenshots í ring-option-limit/evidence, skrá raunverulega assertion/gagnasókn; engar sjálfvirkar mutations vinnuskráa. Ekki nýtt myndafylki á landinu.
+- Ný rule/geometry/data/framenda-próf og viðeigandi ring-option/parity/bridge-regression; lint snertar skrár og build einu sinni. Ekki fullsuite/mutation-herferð/óumbeðna CI-viðgerð. NOT_TESTED raun200%/touch/SR ef óprófað.
+
+## Afhending og STOP
+
+cc-report.md skráir nákvæm boðin/heft option og lengdir fyrir núverandi pör/áttir, hvaða protocol/identity-reitir breyttust og hvers vegna, próf/vafrasönnun/köll. Skýrt: reglan virk á núverandi supported options; engin ný Egilsstaðir/Seyðisfjörður hringvalkostasmíð og engin Snæfellsnes- eða Ísafjarðarstækkun í þessari lotu.
+
+Ef read-only audit sýnir að lágmarksreglan þarf ný route-gögn/leiðaþjónustu eða almenna samningsendursmíði, ljúka óháðum gagnlegum athugunum og STOP með nákvæmri hindrun/minnstu lausn áður en umfang vex. Nýjar dependencies/gagnaveitur/netrannsókn/ETA/gating/scoring óheimil. Engin breyting á veðurútreikningi/shared forecast-inputum, #492 útliti eða landsmarkmiði56staða. Optional polish ekki blocker.
+
+CURRENT READY_FOR_CC -> CC_IN_PROGRESS -> CC_COMPLETE með cc-report og stoppa fyrir Jonesy/Ripley. Enginn commit/push/deploy/GitHub-write/issue-close. #493 áfram opinn; þriðja review-umferð sama deliverable þarf eigandaval samkvæmt README.
+
+
+## Bindandi samræming Ripley
+
+R1–R5 hér að neðan eru samþykktar. Allir núverandi north-kostir fara yfir mörkin; áfram tveir leyfðir kostir er synthetic prófun, ekki nýtt raunpar.
+
+- Geometry án option velur sjálfgefið; data heldur áfram að krefjast gilds option úr geometry-svari eins og R3 kveður á um. Ekki færa data í nýtt auto-default samningssnið.
+- R2 hjálpari endurnýtir composed niðurstöður þannig að sama geometry sé ekki óþarflega samsett aftur í hverri grein. Hrein comparison-regla má vera lítið hjálparfall fyrir synthetic mörk með skýrri föstum100000m, ekki ný almenn þjónusta.
+- Ógild finite/nonnegative lengd er ekki gjaldgeng samkvæmt R2. Ef annar kostur er einn gildur, bjóða hann sem eina studda leið; ekki fullyrða að hann sé styttri en ómælanlegur kostur. Engin sjálfvirk hjáleið vegna live-færðar eða lokana.
+- R3 nýr outcome verður einnig að sannreyna from/to/requestedOption og viðeigandi svarshape áður en hann fer fram hjá echo-gæslu. Ekki samþykkja hvaða malformed payload sem ber reason-streng. Geometry höfnun er unsupported200, data400 skýrt reason áður en geometryId/cache er notað. Aldrei selectedOption á hafnaða kostinum.
+- R4 leið til að prófa eldri applied north-stöðu í vafra er stýrð fixture/stub-atburðarás á raunverulegu option/retry-flæði, ekki ný URL/localStorage-framleiðsluvirkni eða varanlegur test-hook. Ef vafrasviðsmynd er ekki framkvæmanleg með núverandi inngangi, skrá takmörkun og sanna outcome/endurheimt með component-prófi; ekki fullyrða vafra-PASS á atburði sem ekki var keyrður.
+- R5 uppfærðar væntingar skráðar samantekið per próf/tilvik (gamalt->nýtt og ástæða), ekki skýrslugerð fyrir hverja samskonar textalínu. Snapshot-frumskrá óbreytt; composeNorthOption áfram sannreynanlegt en ekki boðið í API yfir mörkum. Aðrar additive breytingar ósamþykktar.
+- Vafra-results geymir raunverulega assertions, raun-smell sleða og leið/val/gagnasókn fyrir/eftir. Kort fullyrt aðeins ef opnað. Engin mutation vinnuskráa, engin live API-köll. NOT_TESTED aðgreint frá bilun.
+
+### R1 — Á raungögnum er norðurvalkosturinn **alltaf** utan marka (mælt); „báðir í boði“ er aðeins synthetic
+| Par/átt | south (m) | north (m) | munur |
+|---|---|---|---|
+| Rauðavatn→Selfoss | 44 984,770 | 1 236 038,322 | 1 191,05 km |
+| Selfoss→Rauðavatn | 45 101,810 | 1 236 223,992 | 1 191,12 km |
+| Rauðavatn→Hella | 80 681,312 | 1 200 394,651 | 1 119,71 km |
+| Hella→Rauðavatn | 80 747,987 | 1 200 533,828 | 1 119,79 km |
+
+Allir fjórir hafa `geometry_only` á báðum kostum og munurinn er ~11–12× mörkin, svo engin jaðaráhætta. Afleiðing: reglan **fjarlægir norðurkostinn af öllum núverandi option-pörum** og tveggja-kosta greinin (radio, `via` per kost, valskipti) er aðeins keyranleg með synthetic prófafixture — eins og promptið segir. Binda: (a) `cc-report` skráir þessar lengdir (CC mælir sjálfur) og **segir berum orðum** að „báðir í boði“ var aðeins prófað synthetic; (b) lengdir eru bornar saman **per umbeðna átt** (south er stefnubundið: 44 984,77 vs 45 101,81 m), óafrúnnaðar, ekki canonical; (c) reglan er **eitt nefnt fasti** (t.d. `RING_OPTION_MAX_EXTRA_LENGTH_M = 100000`) á einum stað í bakenda; framendinn endurreiknar hana aldrei, heldur les `options` úr svarinu; (d) skýrslan kallar ekki 100 km regluna „innleidda“ fyrir Egilsstaði/Seyðisfjörð (þar er enginn valkostur til að sía; +~50 km er enn UNKNOWN).
+
+### R2 — Ein sameiginleg regla krefst þess að **data-resolverinn samsetji báða kosti** (í dag gerir hann það ekki)
+`resolveRingOptionGeometry(from, to, option)` velur `composeSouthOption` eða `composeNorthOption` eftir beiðni og samsetur **aðeins þann kost** (mælt: `option = null` gefur `invalid_option`). Geometry-handlerinn samsetur báða og velur sjálfgefið með innbyggðri rökfræði (`southOk && northOk ? … : …`). Reglan „munur ≤ 100 000 m“ þarf báðar lengdir á báðum stöðum. Binda: **ein hrein hjálparfall í `ringOptionGeometry.js`** (þar sem `compose*Option` búa nú þegar og báðir notendur flytja inn) sem tekur `(from, to, dataset)` og skilar `{ offered: [...], default, byOption: { south:{status,lengthM,excludedReason?}, north:{…} } }`; geometry-handler (bæði `options[]` og sjálfgefið val) og data-resolver nota **bara þetta** — innbyggða sjálfgefna valið í geometry-handlernum er fjarlægt, ekki afritað. Reglutafla (prófuð): báðir `geometry_only` með endanlega ≥0 lengd → bera saman (jafnt → núverandi tie-regla `south ≤ north ? south`; munur ≤ 100 000 → báðir; annars aðeins styttri); aðeins annar studdur → hann einn; engin lengd/NaN/Infinity/neikvæð → kosturinn **ekki gjaldgengur** (aldrei „langur sjálfgefinn“); enginn gjaldgengur → núverandi `unsupported`-hegðun. Mörk prófuð á 99 999 / 100 000 / 100 001 með raunverulegum föllum og öfugri röð inntaks.
+
+### R3 — Höfnun á útilokuðum kosti: nákvæm svarlögun og **frumflokkunin þarf að breytast**
+Í `classifyWinterRouteGeometryResponse` kemur skilyrðið `applied.option != null && payload.selectedOption !== applied.option → ERROR` **á undan** `unsupported → NO_ROUTE`. Höfnunarsvar með `status: "unsupported"` og án `selectedOption`-echo (rökrétt, því enginn kostur er valinn) yrði því flokkað sem **almenn villa**, og jafnvel með echo sem almennt „engin leið“ — hvorugt er sértæku skilaboðin/endurheimtin úr lið 4. Binda:
+1. Geometry: `200 { status:"unsupported", reason:"option_outside_distance_limit", requestedOption, options: <boðnir>, defaultOption }` (nöfn mega vera önnur, en **ekki** `selectedOption` = útilokaði kosturinn og ekki önnur geometry undir sama identity). Ógilt `option` (hvorki south né north) er áfram `400 invalid_option`; `north` er gilt gildi sem er **hafnað vegna reglu**, ekki sem ógilt.
+2. Frontend: nýr afmarkaður outcome (eða `reason`-grein) sem er athugaður **á undan** echo-gæslunni og á undan almennu NO_ROUTE, aðeins fyrir þetta `reason` á option-pari; allar aðrar `unsupported`-leiðir og echo-gæsla óbreyttar (prófa að eldri villutilvik skili sama og áður).
+3. Data: sama regla **áður en geometryId er borið saman og áður en cache/upstream** — beiðni með `option=north` og **gildu north-`geometryId`** úr gömlu geometry-svari skal fá regluhöfnun (`400` með `reason`, núverandi `unsupported`-form) en hvorki `geometry_mismatch` né gögn. 0 upstream-köll sönnuð með teljara á stubbuðum `fetch`. Data heldur áfram að krefjast `option` fyrir ring-option-pör (óbreytt `400 invalid_option` ef vantar); UI sendir áfram `selectedOption` úr geometry-svari.
+
+### R4 — UI og „gamlir tenglar“: raunveruleg uppspretta er afmörkuð; endurheimt = ein aðgerð
+Í `WinterRoute.jsx` kemur `option` aðeins úr `handleSelectOption` (radio) og endursendingu á `applied.option`; ég fann **enga** URL-/localStorage-varðveislu á `option`. Útilokaður `north` getur því aðeins borist frá (i) opinni flipa/applied-stöðu yfir deploy (retry sendir `north`) eða (ii) beinum API-notendum. Binda: skilaboðin (IS/EN í i18n) sýnd aðeins fyrir R3-outcome, með **einni aðgerð** „Sýna styttri leið“ sem keyrir `runRequest(from, to, null)` (sjálfgefna styttri leið) og skiptir applied/draft rétt; engin sjálfvirk skipti, engin gömul veður/færð undir nýju vali (núverandi generation/key-gæsla og að data sé aðeins sótt eftir `geometry_only` haldast). Radiogroup er þegar falinn þegar `options.length ≤ 1` (`winterRouteHasSelectableOptions`), svo UI-breyting fyrir einn kost er óþörf; staðfesta að `selectedOption` sé enn echo-að og `via` birtist úr eina kostinum. Engin ný ónotuð rökfræði.
+
+### R5 — Núverandi próf og snapshot, `policyVersion`, vafrasönnun
+1. `north` kemur fyrir í 41/24/25/7 línum í `winter-route-geometry.test.js`/`winter-route-data.test.js`/`WinterRoute.test.jsx`/`winterRouteGeometryResponse.test.js`, og 503 P5(b) snapshot-prófið ber saman **báða** kosti í `options[]` og `option=north`-svör. Binda: **sögulega snapshot-skráin er ekki endurskrifuð**; `south`-afbrigði eru borin saman með skjalfestri projection á `options` (aðeins south-færsla), `north`-afbrigði eru færð yfir í (a) óbreytt compose-stigs viðmið (`composeNorthOption`: `geometryId d0e0996e7500b868364007e1cad20046`, ≈1 236 038,3 m) og (b) ný höfnunarpróf. `cc-report` telur **hverja** breytta væntingu upp (próf, gamalt, nýtt, ástæða „heimiluð reglubreyting“) og staðfestir að ótengd próf voru ekki veikt.
+2. `policyVersion`: ég sé ekki þörf á hækkun (south-`geometryId` og data-svar breytast ekki; norður-cache verður óaðgengilegt því höfnun kemur **á undan** cache; data-svar ber ekki `options`). Þetta er lestur, ekki mutation-prófað — CC ákveður og skráir; hækki hann, prófa að eldri cache blandist ekki.
+3. Vafra-STUB: vista **raunverulegar assertion í `results.json`** (ekki aðeins fyrirsagnir): enginn radiogroup, `via` til staðar, gömul `north`-endursending sýnir sértæku skilaboðin, endurheimtarsmellur skilar south-gögnum með réttu `selectedOption`, bakátt, **smellur á tímasleða skráður (`clicked: true`) með óbreyttum beiðnafjölda**, og kort opnað ef „kort“ er fullyrt. Skjáskot ná heildarsíðu á báðum stærðum. (Lærdómur úr bridge-lotunni: `results.json` sannaði þá aðeins fyrirsagnir.)
+
+

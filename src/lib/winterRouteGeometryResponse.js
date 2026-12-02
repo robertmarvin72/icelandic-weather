@@ -30,6 +30,11 @@ export const WINTER_ROUTE_OUTCOME = {
   // caller. Listed here only because it's a sibling UI-facing outcome
   // value checked the same way (`view.outcome === ...`) as the others.
   FIXED_ROUTE: "fixed_route",
+  // Ticket #493 ring-option-limit, R3(2) -- an EXPLICITLY requested ring
+  // option rejected by the owner-approved 100km rule (not a general "no
+  // route", not an error): the UI shows a specific message and a one-
+  // action recovery to the default shorter option, never a silent switch.
+  OPTION_OUTSIDE_LIMIT: "option_outside_distance_limit",
 };
 
 const KNOWN_PAYLOAD_STATUSES = new Set(["geometry_only", "same_place", "unsupported"]);
@@ -82,6 +87,28 @@ export function classifyWinterRouteGeometryResponse({ httpStatus, payload, appli
   if (!KNOWN_PAYLOAD_STATUSES.has(payload.status)) {
     return { outcome: WINTER_ROUTE_OUTCOME.ERROR };
   }
+  // Ticket #493 ring-option-limit, R3(2) -- checked BEFORE the general
+  // selectedOption echo guard just below (a rejected option never echoes
+  // selectedOption at all, which that guard would otherwise reject as
+  // ERROR) and before the generic unsupported->NO_ROUTE path further
+  // down. Validated strictly, not just "has this reason string": from/to
+  // already matched above; here `requestedOption` must echo
+  // `applied.option`, `options` must be a real array, and `selectedOption`
+  // must be ABSENT (never set on the rejected option, per the backend's
+  // own binding) -- a malformed payload that merely carries the right
+  // reason string without the right shape is still ERROR.
+  if (payload.status === "unsupported" && payload.reason === WINTER_ROUTE_OUTCOME.OPTION_OUTSIDE_LIMIT) {
+    if (
+      applied.option == null ||
+      payload.requestedOption !== applied.option ||
+      !Array.isArray(payload.options) ||
+      payload.selectedOption !== undefined
+    ) {
+      return { outcome: WINTER_ROUTE_OUTCOME.ERROR };
+    }
+    return { outcome: WINTER_ROUTE_OUTCOME.OPTION_OUTSIDE_LIMIT, payload };
+  }
+
   // The API silently ignores `option` on a pair without options -- if the
   // UI sent one, the response's own selectedOption must echo it back, or
   // this is treated as an invalid response (never "that option got picked").

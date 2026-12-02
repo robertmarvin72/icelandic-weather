@@ -25,42 +25,31 @@ import {
   RING_EDGE_SEGMENT_LENGTH_THRESHOLD_M,
 } from "./ringOptionsRoute.js";
 
-// P1 -- the three new points (frozen table, approved-prompt-v1.md). Native
-// x/y/z + independently-verified WGS84 (own offline Lambert/GRS80
-// inverse, ≤1e-6° of Jonesy's own cited reference). Egilsstaðir/
-// Seyðisfjörður are the real dataset.endpoints (the same Egilsstaðir
-// point ring-options' own north-option composition already uses as its
-// E1 junction) -- never a free-standing town-centre guess.
-export const RING_COMPLETION_NEW_POINTS = [
-  { id: "egilsstadir-route", labelIs: "Egilsstaðir", labelEn: "Egilsstaðir", lat: 65.25861762, lon: -14.39028964, sourceId: 2344, vertexIndex: 0, nativeX: 715153.74, nativeY: 536679.93, nativeZ: 56.3606 },
-  { id: "seydisfjordur-route", labelIs: "Seyðisfjörður", labelEn: "Seyðisfjörður", lat: 65.26021786, lon: -14.00953135, sourceId: 2894, vertexIndex: 1, nativeX: 732875.674, nativeY: 538207.0762, nativeZ: 3.0279 },
-  { id: "fjardarheidi-route", labelIs: "Nærri Fjarðarheiði", labelEn: "Near Fjarðarheiði", lat: 65.25950964, lon: -14.2254024, sourceId: 3409, vertexIndex: 0, nativeX: 722827.8006, nativeY: 537350.2933, nativeZ: 615.7701 },
-];
+// Ticket #493 ring-option-limit v3 -- the three points this module used to
+// define locally (egilsstadir-route/seydisfjordur-route/fjardarheidi-route)
+// now live in ringOptionsRoute.js's own RING_OPTION_POINTS (needed there too
+// for the new Rauðavatn/Selfoss<->Egilsstaðir/Seyðisfjörður option
+// variants) -- re-exported here unchanged so nothing downstream of this
+// module's own prior `RING_COMPLETION_NEW_POINTS` export breaks.
+export const RING_COMPLETION_NEW_POINTS = RING_OPTION_POINTS.filter((p) =>
+  p.id === "egilsstadir-route" || p.id === "seydisfjordur-route" || p.id === "fjardarheidi-route"
+);
 
-// Reused verbatim from ringOptionsRoute.js's own 30-point registry
-// (dedup by id, though none of the three new ids collide with it).
-const RING_COMPLETION_POINTS = [...RING_OPTION_POINTS, ...RING_COMPLETION_NEW_POINTS];
+// RING_OPTION_POINTS already contains every point this module needs
+// (including the three above) -- no second concat needed.
+const RING_COMPLETION_POINTS = RING_OPTION_POINTS;
 const RING_COMPLETION_POINTS_BY_ID = new Map(RING_COMPLETION_POINTS.map((p) => [p.id, p]));
 
-// P1 -- 16 FROZEN, explicit, ordered point-id sequences (one per
-// direction), read directly by the resolver -- never coordinate
-// membership, which (per the Westfjords modules' own earlier
-// experience) would attach ghost points from unrelated directions.
+// Ticket #493 ring-option-limit v3 -- the other 14 directions this table
+// used to hold (Rauðavatn/Selfoss/Hella <-> Egilsstaðir/Seyðisfjörður,
+// Selfoss<->Hella) moved to ringOptionsRoute.js's own VARIANT_POINT_IDS
+// under their measured south/north option key (S4: a real second ring
+// direction exists for all of them, so they get "option" identity now, not
+// "generic" -- see that module's own comment for the exact mapping). Only
+// Egilsstaðir<->Seyðisfjörður remains here: a dead-end spur with no second
+// ring direction at all (T3: the only other "route" is the 1,305 km full-
+// ring loop, never offered).
 const VARIANT_POINT_IDS = {
-  "reykjavik-raudavatn|egilsstadir": ["raudavatn-route", "grundartangi-route", "nordura-route", "holtavorduheidi-route", "gljufura-route", "langidalur-route", "kjalkavegur-route", "oxnadalsheidi-route", "ljosavatnsskard-route", "myvatnsheidi-route", "myvatnsoraefi-route", "biskupshals-route", "haereksstadir-route", "egilsstadir-route"],
-  "egilsstadir|reykjavik-raudavatn": ["egilsstadir-route", "haereksstadir-route", "biskupshals-route", "myvatnsoraefi-route", "myvatnsheidi-route", "ljosavatnsskard-route", "oxnadalsheidi-route", "kjalkavegur-route", "langidalur-route", "gljufura-route", "holtavorduheidi-route", "nordura-route", "grundartangi-route", "raudavatn-route"],
-  "reykjavik-raudavatn|seydisfjordur": ["raudavatn-route", "grundartangi-route", "nordura-route", "holtavorduheidi-route", "gljufura-route", "langidalur-route", "kjalkavegur-route", "oxnadalsheidi-route", "ljosavatnsskard-route", "myvatnsheidi-route", "myvatnsoraefi-route", "biskupshals-route", "haereksstadir-route", "fellabaer-route", "fjardarheidi-route", "seydisfjordur-route"],
-  "seydisfjordur|reykjavik-raudavatn": ["seydisfjordur-route", "fjardarheidi-route", "fellabaer-route", "haereksstadir-route", "biskupshals-route", "myvatnsoraefi-route", "myvatnsheidi-route", "ljosavatnsskard-route", "oxnadalsheidi-route", "kjalkavegur-route", "langidalur-route", "gljufura-route", "holtavorduheidi-route", "nordura-route", "grundartangi-route", "raudavatn-route"],
-  "selfoss|hella": ["selfoss-route", "hella-route"],
-  "hella|selfoss": ["hella-route", "selfoss-route"],
-  "selfoss|egilsstadir": ["selfoss-route", "hvolsvollur-route", "steinar-route", "myrdalssandur-route", "nupsstadur-route", "kirkjubaejarklaustur-route", "fagurholsmyri-route", "hofn-route", "hvalnes-route", "thvotta-route", "djupivogur-route", "breiddalsvik-route", "fagridalur-route", "egilsstadir-route"],
-  "egilsstadir|selfoss": ["egilsstadir-route", "fagridalur-route", "breiddalsvik-route", "djupivogur-route", "thvotta-route", "hvalnes-route", "hofn-route", "fagurholsmyri-route", "kirkjubaejarklaustur-route", "nupsstadur-route", "myrdalssandur-route", "steinar-route", "hvolsvollur-route", "selfoss-route"],
-  "selfoss|seydisfjordur": ["selfoss-route", "hvolsvollur-route", "steinar-route", "myrdalssandur-route", "nupsstadur-route", "kirkjubaejarklaustur-route", "fagurholsmyri-route", "hofn-route", "hvalnes-route", "thvotta-route", "djupivogur-route", "breiddalsvik-route", "fagridalur-route", "fjardarheidi-route", "seydisfjordur-route"],
-  "seydisfjordur|selfoss": ["seydisfjordur-route", "fjardarheidi-route", "fagridalur-route", "breiddalsvik-route", "djupivogur-route", "thvotta-route", "hvalnes-route", "hofn-route", "fagurholsmyri-route", "kirkjubaejarklaustur-route", "nupsstadur-route", "myrdalssandur-route", "steinar-route", "hvolsvollur-route", "selfoss-route"],
-  "hella|egilsstadir": ["hella-route", "steinar-route", "myrdalssandur-route", "nupsstadur-route", "kirkjubaejarklaustur-route", "fagurholsmyri-route", "hofn-route", "hvalnes-route", "thvotta-route", "djupivogur-route", "breiddalsvik-route", "fagridalur-route", "egilsstadir-route"],
-  "egilsstadir|hella": ["egilsstadir-route", "fagridalur-route", "breiddalsvik-route", "djupivogur-route", "thvotta-route", "hvalnes-route", "hofn-route", "fagurholsmyri-route", "kirkjubaejarklaustur-route", "nupsstadur-route", "myrdalssandur-route", "steinar-route", "hella-route"],
-  "hella|seydisfjordur": ["hella-route", "steinar-route", "myrdalssandur-route", "nupsstadur-route", "kirkjubaejarklaustur-route", "fagurholsmyri-route", "hofn-route", "hvalnes-route", "thvotta-route", "djupivogur-route", "breiddalsvik-route", "fagridalur-route", "fjardarheidi-route", "seydisfjordur-route"],
-  "seydisfjordur|hella": ["seydisfjordur-route", "fjardarheidi-route", "fagridalur-route", "breiddalsvik-route", "djupivogur-route", "thvotta-route", "hvalnes-route", "hofn-route", "fagurholsmyri-route", "kirkjubaejarklaustur-route", "nupsstadur-route", "myrdalssandur-route", "steinar-route", "hella-route"],
   "egilsstadir|seydisfjordur": ["egilsstadir-route", "fjardarheidi-route", "seydisfjordur-route"],
   "seydisfjordur|egilsstadir": ["seydisfjordur-route", "fjardarheidi-route", "egilsstadir-route"],
 };

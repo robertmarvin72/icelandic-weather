@@ -803,6 +803,50 @@ describe("WinterRoute page", () => {
       expect(fetchMock.mock.calls.at(-1)[0]).toMatch(/option=north/);
     });
 
+    // Ticket #493 ring-option-limit v4 (U1(b), F1) -- literal text, not a
+    // comparison against the SAME i18n key (that would pass even if both
+    // the production copy and this test drifted together): checks the
+    // actual rendered Icelandic/English strings on a Rauðavatn direction
+    // and a Selfoss direction (the pair whose south route does NOT go via
+    // Hellisheiði, where v3's own wording was wrong), and that neither
+    // "Hellisheiði" nor "Hringveginn"/"Ring Road" ever appears on the
+    // option controls.
+    const SELFOSS_EGILSSTADIR_OPTIONS_FIXTURE = {
+      schemaVersion: 1, tier: 2, status: "geometry_only", from: "selfoss", to: "egilsstadir",
+      selectedOption: "south", estimatedConnectorLengthM: 0,
+      options: [
+        { id: "south", label: "Southern route", lengthM: 1, via: [], routeId: "a" },
+        { id: "north", label: "Northern route", lengthM: 2, via: ["Borgarnes", "Akureyri"], routeId: "b" },
+      ],
+    };
+    it("U1(b): radio buttons show the literal IS text on a Rauðavatn direction and the literal EN text on a Selfoss direction, never Hellisheiði/Hringveginn/Ring Road wording", async () => {
+      vi.stubGlobal("fetch", geometryAwareFetch({ [`${RVK}|selfoss|`]: RVK_SELFOSS_OPTIONS_FIXTURE }));
+      const { unmount } = render(<MemoryRouter initialEntries={["/winter-route"]}><WinterRoute /></MemoryRouter>);
+      await screen.findByLabelText(translations.is.winterRouteFromLabel);
+      // Default draft is already reykjavik-raudavatn->selfoss (DEFAULT_GEOMETRY_FROM/TO).
+      fireEvent.click(screen.getByRole("button", { name: translations.is.winterRouteShowRouteButton }));
+
+      expect(await screen.findByRole("radio", { name: "Suðurleið" })).toBeInTheDocument();
+      expect(screen.getByRole("radio", { name: "Norðurleið" })).toBeInTheDocument();
+      expect(screen.queryByText(/Hellisheiði/)).toBeNull();
+      expect(screen.queryByText(/Hringveginn/)).toBeNull();
+      unmount();
+
+      localStorage.setItem("lang", JSON.stringify("en"));
+      vi.stubGlobal("fetch", geometryAwareFetch({ "selfoss|egilsstadir|": SELFOSS_EGILSSTADIR_OPTIONS_FIXTURE }));
+      render(<MemoryRouter initialEntries={["/winter-route"]}><WinterRoute /></MemoryRouter>);
+      const fromSelect = await screen.findByLabelText(translations.en.winterRouteFromLabel);
+      const toSelect = screen.getByLabelText(translations.en.winterRouteToLabel);
+      selectWinterRoutePlace(fromSelect, "selfoss");
+      selectWinterRoutePlace(toSelect, "egilsstadir");
+      fireEvent.click(screen.getByRole("button", { name: translations.en.winterRouteShowRouteButton }));
+
+      expect(await screen.findByRole("radio", { name: "Southern route" })).toBeInTheDocument();
+      expect(screen.getByRole("radio", { name: "Northern route" })).toBeInTheDocument();
+      expect(screen.queryByText(/Hellisheiði/)).toBeNull();
+      expect(screen.queryByText(/Ring Road/)).toBeNull();
+    });
+
     it("P6(a): a pair without real options (e.g. Hella<->Selfoss shape) never renders an option control", async () => {
       vi.stubGlobal("fetch", geometryAwareFetch({ "budardalur|holmavik|": BUDARDALUR_HOLMAVIK_FIXTURE }));
       render(<MemoryRouter initialEntries={["/winter-route"]}><WinterRoute /></MemoryRouter>);
@@ -1674,6 +1718,148 @@ describe("WinterRoute page", () => {
       expect(screen.getByText(translations.is.winterRouteLongRouteComparisonNote)).toBeInTheDocument();
     });
 
+    // Ticket #493 ring-option-limit, R4 -- the one real-world way a user
+    // can still end up requesting the now-excluded "north" option: an
+    // already-open tab/stale applied state from before this round's rule
+    // took effect. Simulated here as a radio click whose own geometry
+    // response comes back as the new rejection shape (the radiogroup
+    // itself rendering at all uses the same synthetic "both offered"
+    // fixture every other test in this describe block already uses to
+    // test option-switching in isolation -- never claimed as today's
+    // real backend behavior for this pair, per the approved prompt's own
+    // allowance for a small synthetic fixture here).
+    it("R4: an applied north selection rejected by the 100km rule shows the specific notice (never NO_ROUTE/ERROR), never auto-switches, and 'Sýna styttri leið' recovers the real default (south) result without fetching stale data under the rejected option", async () => {
+      let dataFetchCount = 0;
+      const fetchMock = vi.fn().mockImplementation((url) => {
+        const u = String(url);
+        if (u.includes("/api/winter-route-data")) {
+          dataFetchCount += 1;
+          const params = new URL(u, "http://localhost").searchParams;
+          return Promise.resolve({ status: 200, json: async () => ringDataFixture({ to: "selfoss", option: "south", geometryId: params.get("geometryId"), routeLengthM: 44984.8, points: SOUTH_POINTS }) });
+        }
+        const key = new URL(u, "http://localhost").searchParams;
+        const option = key.get("option");
+        if (option === "north") {
+          return Promise.resolve({
+            status: 200,
+            json: async () => ({
+              schemaVersion: 1, tier: 2, status: "unsupported", from: RVK, to: "selfoss",
+              reason: "option_outside_distance_limit", requestedOption: "north", defaultOption: "south",
+              options: [{ id: "south", label: "Short route via Hellisheiði", lengthM: 1, via: [], routeId: "a" }],
+            }),
+          });
+        }
+        return Promise.resolve({ status: 200, json: async () => ({ ...ringGeometryFixture("selfoss", "south"), geometryId: SOUTH_GEOMETRY_ID }) });
+      });
+      vi.stubGlobal("fetch", fetchMock);
+      render(<MemoryRouter initialEntries={["/winter-route"]}><WinterRoute /></MemoryRouter>);
+      await submitRvkSelfoss();
+      await waitFor(() => expect(screen.getByText(translations.is.winterRouteDataConnectedDisclaimer)).toBeInTheDocument());
+      expect(dataFetchCount).toBe(1);
+
+      const { fireEvent } = await import("@testing-library/react");
+      fireEvent.click(screen.getByRole("radio", { name: translations.is.winterRouteOptionNorth }));
+
+      await waitFor(() => expect(screen.getByText(translations.is.winterRouteOptionOutsideLimitNotice)).toBeInTheDocument());
+      // Never shown as a generic/technical outcome, and never an extra
+      // data fetch while the rejected option is applied.
+      expect(screen.queryByText(translations.is.winterRouteNoRouteYet)).toBeNull();
+      expect(screen.queryByText(translations.is.winterRouteGenericError)).toBeNull();
+      expect(screen.queryByTestId("winter-route-data")).toBeNull();
+      expect(dataFetchCount).toBe(1); // still just the original south fetch
+
+      fireEvent.click(screen.getByRole("button", { name: translations.is.winterRouteShowShorterRouteButton }));
+      await waitFor(() => expect(screen.getByText(translations.is.winterRouteDataConnectedDisclaimer)).toBeInTheDocument());
+      expect(global.fetch.mock.calls.some((c) => String(c[0]).includes("/api/winter-route-geometry") && !String(c[0]).includes("option="))).toBe(true);
+      const dataRegion = screen.getByTestId("winter-route-data");
+      expect(within(dataRegion).getByRole("heading", { name: translations.is.winterRouteDataForecastHeading.replace("{count}", "3") })).toBeInTheDocument();
+    });
+
+    // Ticket #493 ring-option-limit v4 (U3, C2) -- same rejection/recovery
+    // fixtures/flow as the R4 test above, but reading the literal rendered
+    // IS/EN copy (not the i18n key) so a drift between the production
+    // string and this test's own expectation would actually be caught.
+    // Also re-confirms, literally, that no data fetch and no route switch
+    // happen before the recovery button is clicked, and that clicking it
+    // fetches the real default (south) route.
+    function rejectionFetchMock() {
+      let dataFetchCount = 0;
+      return {
+        dataFetchCount: () => dataFetchCount,
+        fetchMock: vi.fn().mockImplementation((url) => {
+          const u = String(url);
+          if (u.includes("/api/winter-route-data")) {
+            dataFetchCount += 1;
+            const params = new URL(u, "http://localhost").searchParams;
+            return Promise.resolve({ status: 200, json: async () => ringDataFixture({ to: "selfoss", option: "south", geometryId: params.get("geometryId"), routeLengthM: 44984.8, points: SOUTH_POINTS }) });
+          }
+          const option = new URL(u, "http://localhost").searchParams.get("option");
+          if (option === "north") {
+            return Promise.resolve({
+              status: 200,
+              json: async () => ({
+                schemaVersion: 1, tier: 2, status: "unsupported", from: RVK, to: "selfoss",
+                reason: "option_outside_distance_limit", requestedOption: "north", defaultOption: "south",
+                options: [{ id: "south", label: "Southern route", lengthM: 1, via: [], routeId: "a" }],
+              }),
+            });
+          }
+          return Promise.resolve({ status: 200, json: async () => ({ ...ringGeometryFixture("selfoss", "south"), geometryId: SOUTH_GEOMETRY_ID }) });
+        }),
+      };
+    }
+
+    it("U3(C2): literal IS notice/button text, no data-sókn or route switch before click, default route fetched after click", async () => {
+      const { fetchMock, dataFetchCount } = rejectionFetchMock();
+      vi.stubGlobal("fetch", fetchMock);
+      render(<MemoryRouter initialEntries={["/winter-route"]}><WinterRoute /></MemoryRouter>);
+      await submitRvkSelfoss();
+      await waitFor(() => expect(screen.getByText(translations.is.winterRouteDataConnectedDisclaimer)).toBeInTheDocument());
+      expect(dataFetchCount()).toBe(1);
+
+      fireEvent.click(screen.getByRole("radio", { name: "Norðurleið" }));
+      await waitFor(() =>
+        expect(
+          screen.getByText("Lengri leiðin er meira en 100 km lengri en styttri leiðin og er því ekki í boði fyrir þessa tvo staði. Veldu styttri leiðina hér að neðan.")
+        ).toBeInTheDocument()
+      );
+      expect(screen.getByRole("button", { name: "Sýna styttri leið" })).toBeInTheDocument();
+      expect(screen.queryByTestId("winter-route-data")).toBeNull();
+      expect(dataFetchCount()).toBe(1); // no new data fetch, no route switch, before the click
+
+      fireEvent.click(screen.getByRole("button", { name: "Sýna styttri leið" }));
+      await waitFor(() => expect(screen.getByText(translations.is.winterRouteDataConnectedDisclaimer)).toBeInTheDocument());
+      expect(dataFetchCount()).toBe(2); // the recovery click fetches the real default (south) route
+    });
+
+    it("U3(C2) EN: literal English notice/button text, no data-sókn or route switch before click, default route fetched after click", async () => {
+      localStorage.setItem("lang", JSON.stringify("en"));
+      const { fetchMock, dataFetchCount } = rejectionFetchMock();
+      vi.stubGlobal("fetch", fetchMock);
+      render(<MemoryRouter initialEntries={["/winter-route"]}><WinterRoute /></MemoryRouter>);
+      const fromSelect = await screen.findByLabelText(translations.en.winterRouteFromLabel);
+      const toSelect = screen.getByLabelText(translations.en.winterRouteToLabel);
+      selectWinterRoutePlace(fromSelect, RVK);
+      selectWinterRoutePlace(toSelect, "selfoss");
+      fireEvent.click(screen.getByRole("button", { name: translations.en.winterRouteShowRouteButton }));
+      await waitFor(() => expect(screen.getByText(translations.en.winterRouteDataConnectedDisclaimer)).toBeInTheDocument());
+      expect(dataFetchCount()).toBe(1);
+
+      fireEvent.click(screen.getByRole("radio", { name: "Northern route" }));
+      await waitFor(() =>
+        expect(
+          screen.getByText("The longer route is more than 100 km longer than the shorter route and isn’t offered for these places. Choose the shorter route below.")
+        ).toBeInTheDocument()
+      );
+      expect(screen.getByRole("button", { name: "Show shorter route" })).toBeInTheDocument();
+      expect(screen.queryByTestId("winter-route-data")).toBeNull();
+      expect(dataFetchCount()).toBe(1);
+
+      fireEvent.click(screen.getByRole("button", { name: "Show shorter route" }));
+      await waitFor(() => expect(screen.getByText(translations.en.winterRouteDataConnectedDisclaimer)).toBeInTheDocument());
+      expect(dataFetchCount()).toBe(2);
+    });
+
     it("P8(b) race: switching north -> south before the delayed north data resolves never shows the 18-point data under the south header", async () => {
       let resolveNorthData;
       const fetchMock = vi.fn().mockImplementation((url) => {
@@ -1821,14 +2007,14 @@ describe("WinterRoute page", () => {
       expect(screen.queryByText(translations.is.winterRouteLongRouteComparisonNote)).toBeNull();
     });
 
-    it("reykjavik-raudavatn<->egilsstadir (615km): shows the ≥400km long-route comparison note", async () => {
-      vi.stubGlobal("fetch", completionFetch());
-      render(<MemoryRouter initialEntries={["/winter-route"]}><WinterRoute /></MemoryRouter>);
-      await chooseAndSubmit(RVK, "egilsstadir");
-
-      await waitFor(() => expect(screen.getByText(translations.is.winterRouteDataConnectedDisclaimer)).toBeInTheDocument());
-      expect(screen.getByText(translations.is.winterRouteLongRouteComparisonNote)).toBeInTheDocument();
-    });
+    // Ticket #493 ring-option-limit v3 (S4) -- reykjavik-raudavatn<->
+    // egilsstadir moved to ring-option identity (a real second ring
+    // direction exists for it too); the ">=400km long-route note" is
+    // identity-agnostic (WinterRoute.jsx's own isLongRoute check is just
+    // `routeLengthM >= 400000`) and is already covered for ring-option
+    // identity by the north-option test above (routeLengthM 1236038.3).
+    // The "P8 race" test below now uses egilsstadir<->seydisfjordur (the
+    // one pair that stays generic) as its still-generic fixture.
 
     it("P8 race: a ring-option pair's own selectedOption never leaks into a subsequent generic ring-completion pair's data fetch/identity", async () => {
       const geometryFetch = vi.fn().mockImplementation((url) => {
@@ -1839,12 +2025,12 @@ describe("WinterRoute page", () => {
           if (from === RVK && to === "selfoss") {
             return Promise.resolve({ status: 200, json: async () => ({ from, to, geometryId, selectedOption: "south", datasetVersion: "ds1", policyVersion: "south-policy", unmappedLengthM: 0, routeLengthM: 44984.8, generatedAt: "2026-11-24T09:00:00.000Z", roadSections: [], roadMeta: { available: true, stale: false, cacheAgeMs: 0, segmentsAvailable: true, pointsAvailable: true, pointsFeedUnavailableOrStale: false }, forecast: { available: true, window: { startHour: DATA_HOURS[0], endHour: DATA_HOURS[1], expectedHours: DATA_HOURS }, points: [], stale: false, cacheAgeMs: 0 } }) });
           }
-          return Promise.resolve({ status: 200, json: async () => completionDataFixture({ from, to, geometryId, routeLengthM: 615333.3, points: ES_POINTS }) });
+          return Promise.resolve({ status: 200, json: async () => completionDataFixture({ from, to, geometryId, routeLengthM: 24148.9, points: ES_POINTS }) });
         }
         const params = new URL(u, "http://localhost").searchParams;
         const from = params.get("from"), to = params.get("to");
         if (from === RVK && to === "selfoss") return Promise.resolve({ status: 200, json: async () => ({ schemaVersion: 1, tier: 2, status: "geometry_only", from, to, selectedOption: "south", geometryId: `${from}-${to}-south`, options: [{ id: "south", label: "x", lengthM: 1, via: [], routeId: "a" }, { id: "north", label: "y", lengthM: 2, via: [], routeId: "b" }] }) });
-        if (from === RVK && to === "egilsstadir") return Promise.resolve({ status: 200, json: async () => completionGeometryFixture(from, to) });
+        if (from === "egilsstadir" && to === "seydisfjordur") return Promise.resolve({ status: 200, json: async () => completionGeometryFixture(from, to) });
         return Promise.reject(new Error(`no fixture for ${u}`));
       });
       vi.stubGlobal("fetch", geometryFetch);
@@ -1853,7 +2039,7 @@ describe("WinterRoute page", () => {
       await chooseAndSubmit(RVK, "selfoss");
       await waitFor(() => expect(screen.getByRole("radio", { name: translations.is.winterRouteOptionSouth })).toBeInTheDocument());
 
-      await chooseAndSubmit(RVK, "egilsstadir");
+      await chooseAndSubmit("egilsstadir", "seydisfjordur");
       await waitFor(() => expect(screen.getByText(translations.is.winterRouteDataConnectedDisclaimer)).toBeInTheDocument());
       // The generic pair's own data request must never have carried the
       // prior pair's own "south" option.
