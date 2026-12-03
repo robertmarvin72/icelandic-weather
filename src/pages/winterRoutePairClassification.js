@@ -83,16 +83,37 @@ export function isBridgePair(from, to) {
   return BRIDGE_PAIR_KEYS.has(`${from}|${to}`);
 }
 
-// P3 -- which of the FOUR mutually-exclusive response identity shapes a
+// Ticket #493 network-connection (api/_lib/winterRoute/mixedRingWestfjordsRoute.js)
+// -- the 29 ring<->Westfjords pairs (30 unordered pairs minus the one
+// reserved bridge pair above). A SEPARATE, 5th pair set: `option` is
+// required (via-baulan|via-hrutafjordur), never south/north, never
+// hardcoded/re-derived client-side (same P8a discipline as the ring
+// option pairs below).
+export const MIXED_RING_PLACE_IDS = new Set(["reykjavik-raudavatn", "selfoss", "hella", "egilsstadir", "seydisfjordur"]);
+export const MIXED_WESTFJORDS_PLACE_IDS = new Set(["budardalur", "flokalundur", "isafjordur", "holmavik", "patreksfjordur", "talknafjordur"]);
+export function isMixedRingWestfjordsPair(from, to) {
+  if (isBridgePair(from, to)) return false;
+  return (MIXED_RING_PLACE_IDS.has(from) && MIXED_WESTFJORDS_PLACE_IDS.has(to)) || (MIXED_RING_PLACE_IDS.has(to) && MIXED_WESTFJORDS_PLACE_IDS.has(from));
+}
+export function isValidMixedOption(option) {
+  return option === "via-baulan" || option === "via-hrutafjordur";
+}
+
+// P3 -- which of the FIVE mutually-exclusive response identity shapes a
 // pair is allowed to carry: Westfjords `regionVersion`; the two option
 // pairs `selectedOption`+`policyVersion`(+`datasetVersion`); the eight
 // generic ring-completion pairs `datasetVersion` only; the one bridge
 // pair `regionVersion`+`datasetVersion`+`bridgeVersion` together (I1/I3
 // -- checked FIRST, never folded into `isWinterRouteDataPair`, which
-// does not and must not recognize this pair). Used so the UI can reject
-// a malformed/blended response, not just a missing one.
+// does not and must not recognize this pair); the 29 mixed ring<->
+// Westfjords pairs `datasetVersion`+`regionVersion`+`policyVersion`+
+// `selectedOption`+`junctionVersion` together (checked right after the
+// bridge pair, for the same reason -- a separate, cross-tier shape, never
+// folded into `isWinterRouteDataPair`). Used so the UI can reject a
+// malformed/blended response, not just a missing one.
 export function identityKindFor(from, to) {
   if (isBridgePair(from, to)) return "bridge";
+  if (isMixedRingWestfjordsPair(from, to)) return "mixed";
   if (isWinterRouteDataPair(from, to)) return "region";
   if (isRingOptionPair(from, to)) return "option";
   if (isRingCompletionPair(from, to)) return "generic";

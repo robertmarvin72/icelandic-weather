@@ -48,6 +48,7 @@
 // in this dataset) is used; if both somehow succeeded the shorter is kept.
 
 import crypto from "node:crypto";
+import { buildMvpDirectedInput } from "./raudavatnSelfossMvpPolicy.js";
 import { buildNorthDirectedInput } from "./raudavatnSelfossNorthOption.js";
 import { composeGeometryPath } from "./geometryComposition.js";
 
@@ -142,4 +143,57 @@ export function composeNorthViaNCut(from, to, dataset) {
   }
   const chosen = !validB ? validA : !validA ? validB : (validA.lengthM <= validB.lengthM ? validA : validB);
   return { ...chosen, linesById };
+}
+
+// Ticket #493 network-connection (approved-prompt-v1.md, "Heimil lítil
+// viðbót í ringNCutOption.js: hrá-punkts hjálparfall/yfirhleðsla fyrir
+// {x,y}") -- a raw-point overload, needed because composeSouthOption/
+// composeNorthOption/composeSouthViaNCut/composeNorthViaNCut above only
+// ever read dataset.endpoints[placeId], but the new ring<->Westfjords
+// junctions (Baulan/Hrútafjörður) are ordinary mid-line ring vertices,
+// never one of the five named place endpoints. `placeOrPoint` accepts
+// either a known place id string (looked up in dataset.endpoints, same
+// as every other function here) or a raw { x, y, placeId? } object (the
+// junction's own literal vertex) -- never a new dataset.endpoints entry,
+// never mutating dataset.endpoints itself.
+//
+// This deliberately does NOT reuse the N-cut subtraction (composeSouthViaNCut/
+// composeNorthViaNCut) -- that technique exists only to avoid/force travel
+// through N when composing BETWEEN two ring PLACES. Reaching a raw
+// junction point needs no such forcing: south-policy and north-policy
+// (buildMvpDirectedInput/buildNorthDirectedInput, the same two policies
+// composeSouthOption/composeNorthOption already use) are each tried
+// directly, and whichever succeeds -- or is shorter, if both do -- is
+// used. Each direction (place->junction, junction->place) is composed
+// independently, never a mechanical reverse (see this module's own
+// network-connection header note): the two policies' own one-way
+// synthetic connectors (south's -1 near Rauðavatn, north's -2/-3 near
+// Hádegismóar) make forward and reverse genuinely asymmetric for most
+// ring places -- confirmed in the offline survey referenced in
+// docs/ai/tasks/ticket-493/network-connection/cc-report.md.
+function resolveRingPoint(dataset, placeOrPoint) {
+  if (typeof placeOrPoint === "string") {
+    const e = dataset.endpoints[placeOrPoint];
+    return { placeId: placeOrPoint, x: e.x, y: e.y };
+  }
+  return { placeId: placeOrPoint.placeId ?? null, x: placeOrPoint.x, y: placeOrPoint.y };
+}
+
+export function composeRingLegToPoint(fromPlaceOrPoint, toPlaceOrPoint, dataset) {
+  const fromPoint = resolveRingPoint(dataset, fromPlaceOrPoint);
+  const toPoint = resolveRingPoint(dataset, toPlaceOrPoint);
+  const south = buildMvpDirectedInput({ lines: dataset.lines, tier: dataset.tier });
+  const north = buildNorthDirectedInput({ lines: dataset.lines, tier: dataset.tier });
+  const southResult = composeGeometryPath({ crs: dataset.crs, tier: dataset.tier, mode: "directed", policy: south.policy, lines: south.lines, from: fromPoint, to: toPoint });
+  const northResult = composeGeometryPath({ crs: dataset.crs, tier: dataset.tier, mode: "directed", policy: north.policy, lines: north.lines, from: fromPoint, to: toPoint });
+  const southOk = southResult.status === "geometry_only";
+  const northOk = northResult.status === "geometry_only";
+  const linesById = new Map([...south.lines, ...north.lines].map((l) => [l.sourceId, l]));
+  if (!southOk && !northOk) {
+    return { status: "unsupported", reason: `south:${southResult.reason ?? southResult.status} | north:${northResult.reason ?? northResult.status}`, linesById };
+  }
+  if (southOk && (!northOk || southResult.lengthM <= northResult.lengthM)) {
+    return { ...southResult, policyVersion: south.policy.policyVersion, policyUsed: "south", linesById };
+  }
+  return { ...northResult, policyVersion: north.policy.policyVersion, policyUsed: "north", linesById };
 }

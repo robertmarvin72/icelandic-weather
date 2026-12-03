@@ -17,10 +17,11 @@
 //     resolveDirectPairRouteId) -- exactly the 2 new directions, which
 //     are NOT known to the old classifiers at all (by design: the
 //     geometry/data endpoints have no data for these two routes).
-// The combined total (156 directional pairs among all 13 places, 52
-// supported = 50 + 2, 104 unsupported) is computed FROM WINTER_ROUTE_PLACES
-// itself, not hardcoded, so it stays correct if the place list ever
-// changes again.
+// The combined total (156 directional pairs among all 13 places, now 112
+// supported = 50 + 2 fixed + 2 bridge + 58 mixed ring<->Westfjords,
+// ticket #493 network-connection; 44 unsupported) is computed FROM
+// WINTER_ROUTE_PLACES itself, not hardcoded, so it stays correct if the
+// place list ever changes again.
 //
 // Pure function imports only (no render) -- this file never mounts
 // WinterRoute, so it can run in the default (node) vitest environment
@@ -40,6 +41,12 @@ import { isRingCompletionPair as backendIsRingCompletionPair } from "../../api/_
 // existing direct-flow fixed-pair layer below): tested on its own, never
 // blended into the OLD 11-place classification counts.
 import { isBridgePair as backendIsBridgePair } from "../../api/_lib/winterRoute/bridgeRoute.js";
+// Ticket #493 network-connection -- the 28 ring<->Westfjords pairs, a
+// SEPARATE 5th layer, tested on its own (same convention as the bridge
+// layer above), never blended into the OLD 11-place classification
+// counts.
+import { isMixedRingWestfjordsPair as frontendIsMixedRingWestfjordsPair } from "./winterRoutePairClassification.js";
+import { isMixedRingWestfjordsPair as backendIsMixedRingWestfjordsPair } from "../../api/_lib/winterRoute/mixedRingWestfjordsRoute.js";
 
 // All 13 UI places (same list winterRoutePlaces.js offers).
 const ALL_PLACES = WINTER_ROUTE_PLACES.map((place) => place.id);
@@ -74,7 +81,12 @@ function frontendEligible(from, to) {
 // `frontendEligible` itself never recognized this exact pair before
 // #493).
 function supportedAnyLayer(from, to) {
-  return frontendEligible(from, to) || resolveDirectPairRouteId(from, to) != null || frontendIsBridgePair(from, to);
+  return (
+    frontendEligible(from, to) ||
+    resolveDirectPairRouteId(from, to) != null ||
+    frontendIsBridgePair(from, to) ||
+    frontendIsMixedRingWestfjordsPair(from, to)
+  );
 }
 
 describe("WinterRoute.jsx pair list vs. backend resolvers' own pair lists (P7 parity) -- OLD 11-place classification layer, unchanged by #492", () => {
@@ -123,18 +135,23 @@ describe("WinterRoute.jsx pair list vs. backend resolvers' own pair lists (P7 pa
     }
   });
 
-  it("a representative mixed Ring<->Westfjords pair is unsupported on both sides (e.g. selfoss<->isafjordur, egilsstadir<->holmavik)", () => {
+  it("a representative Ring<->Westfjords pair is unsupported on BOTH the old classification layer and the old 'eligible' helpers -- it is now claimed only by the separate mixed-pair layer (ticket #493 network-connection), tested in its own describe block below", () => {
     // Ticket #493 bridge-implementation -- reykjavik-raudavatn<->budardalur
-    // moved OUT of this "still unsupported" example list (it is now the
-    // one new bridge pair) into its own dedicated describe block below;
-    // every other mixed pair here is unaffected by that round.
+    // moved OUT of this "still unsupported [by the OLD layer]" example list
+    // (it is now the one new bridge pair) into its own dedicated describe
+    // block; ticket #493 network-connection similarly moved every OTHER
+    // ring<->Westfjords pair here out of "unsupported entirely" (they are
+    // now all real, connected pairs) into the new mixed-pair layer below --
+    // but they must still never be claimed by the OLD layer itself.
     for (const [a, b] of [["selfoss", "isafjordur"], ["egilsstadir", "holmavik"], ["selfoss", "budardalur"]]) {
       expect(frontendEligible(a, b)).toBe(false);
       expect(backendEligible(a, b)).toBe(false);
+      expect(frontendIsMixedRingWestfjordsPair(a, b)).toBe(true);
+      expect(backendIsMixedRingWestfjordsPair(a, b)).toBe(true);
     }
   });
 
-  it("exactly one of the five backend resolver branches (four old + the new bridge) ever claims a given connected pair -- never two at once", () => {
+  it("exactly one of the six backend resolver branches (four old + bridge + the new mixed-pair layer) ever claims a given connected pair -- never two at once", () => {
     for (const from of OLD_PLACES) {
       for (const to of OLD_PLACES) {
         if (from === to) continue;
@@ -145,6 +162,7 @@ describe("WinterRoute.jsx pair list vs. backend resolvers' own pair lists (P7 pa
           backendIsRingOptionPair(from, to),
           backendIsRingCompletionPair(from, to),
           backendIsBridgePair(from, to),
+          backendIsMixedRingWestfjordsPair(from, to),
         ].filter(Boolean).length;
         expect(claims).toBeLessThanOrEqual(1);
       }
@@ -175,6 +193,69 @@ describe("Ticket #493, bridge-implementation -- the one new cross-tier bridge pa
         if ((from === "reykjavik-raudavatn" && to === "budardalur") || (from === "budardalur" && to === "reykjavik-raudavatn")) continue;
         expect(frontendIsBridgePair(from, to)).toBe(false);
         expect(backendIsBridgePair(from, to)).toBe(false);
+      }
+    }
+  });
+});
+
+// Ticket #493 network-connection -- the 29 ring<->Westfjords pairs (the
+// 30 unordered ring*Westfjords pairs, 5 ring places x 6 Westfjords
+// places, minus the 1 reserved reykjavik-raudavatn<->budardalur bridge
+// pair), a separate layer, tested entirely separately from the old
+// classification layer and the bridge layer above (same convention both
+// already use).
+describe("Ticket #493, network-connection -- the 29 mixed ring<->Westfjords pairs, a separate layer", () => {
+  const RING_PLACES = ["reykjavik-raudavatn", "selfoss", "hella", "egilsstadir", "seydisfjordur"];
+  const WESTFJORDS_PLACES = ["budardalur", "flokalundur", "isafjordur", "holmavik", "patreksfjordur", "talknafjordur"];
+
+  it("frontend and backend agree on all 29 unordered pairs (58 ordered directions) among the five ring places and six Westfjords places -- reykjavik-raudavatn<->budardalur excluded (its own bridge layer)", () => {
+    expect(OLD_PLACES).toContain("reykjavik-raudavatn");
+    const mismatches = [];
+    let connected = 0;
+    for (const r of RING_PLACES) {
+      for (const w of WESTFJORDS_PLACES) {
+        for (const [from, to] of [[r, w], [w, r]]) {
+          const fe = frontendIsMixedRingWestfjordsPair(from, to);
+          const be = backendIsMixedRingWestfjordsPair(from, to);
+          if (fe !== be) mismatches.push(`${from}->${to}: frontend=${fe} backend=${be}`);
+          if (fe && be) connected += 1;
+        }
+      }
+    }
+    expect(mismatches).toEqual([]);
+    expect(connected).toBe(58); // 60 ordered ring*Westfjords directions minus the 2 reserved bridge directions
+  });
+
+  it("reykjavik-raudavatn<->budardalur is the one ring*Westfjords combination excluded from this layer (it is the bridge pair instead)", () => {
+    expect(frontendIsMixedRingWestfjordsPair("reykjavik-raudavatn", "budardalur")).toBe(false);
+    expect(backendIsMixedRingWestfjordsPair("reykjavik-raudavatn", "budardalur")).toBe(false);
+    expect(frontendIsMixedRingWestfjordsPair("budardalur", "reykjavik-raudavatn")).toBe(false);
+    expect(backendIsMixedRingWestfjordsPair("budardalur", "reykjavik-raudavatn")).toBe(false);
+  });
+
+  it("is NOT also claimed by the old classification layer or the bridge layer (no double-layer overlap)", () => {
+    for (const r of RING_PLACES) {
+      for (const w of WESTFJORDS_PLACES) {
+        for (const [from, to] of [[r, w], [w, r]]) {
+          if (!frontendIsMixedRingWestfjordsPair(from, to)) continue; // the one excluded bridge pair
+          expect(frontendEligible(from, to)).toBe(false);
+          expect(backendEligible(from, to)).toBe(false);
+          expect(frontendIsBridgePair(from, to)).toBe(false);
+          expect(backendIsBridgePair(from, to)).toBe(false);
+        }
+      }
+    }
+  });
+
+  it("no ring<->ring, Westfjords<->Westfjords, or same-place pair is accidentally claimed by the mixed-pair layer", () => {
+    for (const from of OLD_PLACES) {
+      for (const to of OLD_PLACES) {
+        const bothRing = RING_PLACES.includes(from) && RING_PLACES.includes(to);
+        const bothWestfjords = WESTFJORDS_PLACES.includes(from) && WESTFJORDS_PLACES.includes(to);
+        if (from === to || bothRing || bothWestfjords) {
+          expect(frontendIsMixedRingWestfjordsPair(from, to)).toBe(false);
+          expect(backendIsMixedRingWestfjordsPair(from, to)).toBe(false);
+        }
       }
     }
   });
@@ -230,10 +311,11 @@ describe("Ticket #492, direct-flow -- combined total across all 13 places (deriv
     expect(ALL_PLACES).toHaveLength(13);
   });
 
-  it("156 directional pairs total, exactly 54 supported (the old 50 + the 2 fixed directions + the 2 new bridge directions), 102 unsupported", () => {
-    // Ticket #493 bridge-implementation -- 52->54 supported, 104->102
-    // unsupported (the one new unordered bridge pair, both directions);
-    // the place list itself is unchanged (still 13 places, 156 total).
+  it("156 directional pairs total, exactly 112 supported (the old 50 + the 2 fixed directions + the 2 bridge directions + the 58 mixed ring<->Westfjords directions), 44 unsupported", () => {
+    // Ticket #493 network-connection -- 54->112 supported, 102->44
+    // unsupported (the 29 new unordered mixed ring<->Westfjords pairs,
+    // both directions); the place list itself is unchanged (still 13
+    // places, 156 total).
     let total = 0;
     let supported = 0;
     for (const from of ALL_PLACES) {
@@ -244,7 +326,7 @@ describe("Ticket #492, direct-flow -- combined total across all 13 places (deriv
       }
     }
     expect(total).toBe(156);
-    expect(supported).toBe(54);
-    expect(total - supported).toBe(102);
+    expect(supported).toBe(112);
+    expect(total - supported).toBe(44);
   });
 });

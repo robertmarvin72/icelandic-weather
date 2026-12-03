@@ -46,6 +46,10 @@ import { loadWestfjordsCombinedRegionDataset } from "./_lib/winterRoute/westfjor
 // Framkvæmd item 2), so geometryId/lengths/slices can never drift
 // between the two responses for this one pair.
 import { isBridgePair, resolveBridgeGeometry } from "./_lib/winterRoute/bridgeRoute.js";
+// Ticket #493 network-connection -- shared resolver for the 29 ring<->
+// Westfjords pairs (reused by api/winter-route-data.js too, same I4
+// convention as the bridge resolver above).
+import { isMixedRingWestfjordsPair, resolveMixedRingWestfjordsOptions } from "./_lib/winterRoute/mixedRingWestfjordsRoute.js";
 
 const SCHEMA_VERSION = 1;
 
@@ -1172,6 +1176,89 @@ export default async function handler(req, res) {
         components: geo.components,
         coordinates: geo.coordinates,
         slices: buildResponseSlices(geo.allSlices, geo.combinedLinesById),
+      });
+    }
+
+    // Ticket #493 network-connection -- the 29 ring<->Westfjords pairs
+    // (30 unordered pairs minus the one reserved bridge pair above).
+    // Same options[]/selectedOption/mode shape as the ring-options branch
+    // below, plus the bridge branch's own cross-tier components/
+    // coordinates shape (this pair spans both tiers too).
+    if (isMixedRingWestfjordsPair(from, to)) {
+      const optionQuery = req.query && typeof req.query === "object" && Object.prototype.hasOwnProperty.call(req.query, "option") ? req.query.option : undefined;
+      let requestedOption = null;
+      if (optionQuery !== undefined) {
+        if (typeof optionQuery !== "string" || (optionQuery !== "via-baulan" && optionQuery !== "via-hrutafjordur")) {
+          return res.status(400).json({ error: "invalid_option", field: "option" });
+        }
+        requestedOption = optionQuery;
+      }
+
+      const mixedOptions = resolveMixedRingWestfjordsOptions(from, to);
+      const MIXED_OPTION_LABEL = { "via-baulan": "Via Bröttubrekka", "via-hrutafjordur": "Via Hrútafjörður" };
+      const options = mixedOptions.offered.map((id) => {
+        const r = mixedOptions.results[id];
+        if (!r.ok) return { id, label: MIXED_OPTION_LABEL[id], unsupported: true, reason: r.reason ?? "unknown" };
+        return {
+          id, label: MIXED_OPTION_LABEL[id],
+          lengthM: r.lengthM,
+          via: computeVia(r.allSlices, r.combinedLinesById),
+          routeId: `${from}-${to}-${id}-${r.geometryId}`,
+        };
+      });
+
+      const mixedEnvelope = {
+        schemaVersion: SCHEMA_VERSION,
+        compositionVersion: GEOMETRY_COMPOSITION_VERSION,
+        from, to,
+        crs: "EPSG:3057",
+        tier: null,
+        drivingAccess: "UNVERIFIED",
+      };
+
+      if (requestedOption && mixedOptions.byOption[requestedOption]?.excludedReason) {
+        return res.status(200).json({
+          ...mixedEnvelope,
+          status: "unsupported",
+          reason: mixedOptions.byOption[requestedOption].excludedReason,
+          requestedOption,
+          options,
+          defaultOption: mixedOptions.default,
+        });
+      }
+
+      const selectedOption = requestedOption ?? mixedOptions.default;
+      if (!selectedOption || !mixedOptions.offered.includes(selectedOption)) {
+        const fallback = selectedOption ? mixedOptions.results[selectedOption] : null;
+        return res.status(200).json({
+          ...mixedEnvelope,
+          status: "unsupported",
+          reason: fallback?.reason ?? "geometry_unavailable",
+          selectedOption: selectedOption ?? undefined,
+          options,
+        });
+      }
+
+      const chosen = mixedOptions.results[selectedOption];
+      const estimatedConnectorLengthM = chosen.allSlices.filter((s) => s.sourceId < 0).reduce((sum, s) => sum + s.lengthM, 0);
+
+      return res.status(200).json({
+        ...mixedEnvelope,
+        status: "geometry_only",
+        mode: "directed",
+        datasetVersion: mixedOptions.datasetVersion,
+        regionVersion: mixedOptions.regionVersion,
+        junctionVersion: chosen.junctionVersion,
+        policyVersion: chosen.policyVersion,
+        selectedOption,
+        options,
+        geometryId: chosen.geometryId,
+        lengthM: chosen.lengthM,
+        lengthNote: "Blended-resolution planar geometry length (EPSG:3057): tier 2 (Ring Road) + tier 0 (Westfjords), composed as two separate legs joined at the real Baulan/Hrútafjörður road junction -- not a driving-distance contract.",
+        estimatedConnectorLengthM,
+        components: chosen.components,
+        coordinates: chosen.coordinates,
+        slices: buildResponseSlices(chosen.allSlices, chosen.combinedLinesById),
       });
     }
 

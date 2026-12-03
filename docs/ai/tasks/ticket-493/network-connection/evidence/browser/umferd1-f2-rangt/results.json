@@ -1,0 +1,50 @@
+[
+  {
+    "scenario": "rvk-isafjordur-360-is",
+    "check": "both option radio(s) rendered",
+    "pass": true,
+    "detail": "count=2"
+  },
+  {
+    "scenario": "rvk-isafjordur-360-is",
+    "check": "the SHORTER option is pre-selected by default",
+    "pass": true,
+    "detail": "default=via-baulan checkedLabel=\"Um Bröttubrekku\""
+  },
+  {
+    "scenario": "rvk-isafjordur-360-is",
+    "check": "after switching option, the page shows a largest-gap figure near the real computed 154.8km",
+    "pass": true,
+    "detail": "found=\"154,8 km\" realMaxGapKm=154.8 otherOption=via-hrutafjordur otherLen=483572.1"
+  },
+  {
+    "scenario": "rvk-isafjordur-360-is",
+    "check": "time slider rendered",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "scenario": "egilsstadir-isafjordur-1280-en",
+    "check": "both option radio(s) rendered",
+    "pass": true,
+    "detail": "count=2"
+  },
+  {
+    "scenario": "egilsstadir-isafjordur-1280-en",
+    "check": "the SHORTER option is pre-selected by default",
+    "pass": true,
+    "detail": "default=via-hrutafjordur checkedLabel=\"Via Hrútafjörður\""
+  },
+  {
+    "scenario": "egilsstadir-isafjordur-1280-en",
+    "check": "after switching option, the page shows a largest-gap figure near the real computed 78.6km",
+    "pass": true,
+    "detail": "found=\"78.6 km\" realMaxGapKm=78.6 otherOption=via-baulan otherLen=816693.5"
+  },
+  {
+    "scenario": "egilsstadir-isafjordur-1280-en",
+    "check": "time slider rendered",
+    "pass": true,
+    "detail": ""
+  }
+]

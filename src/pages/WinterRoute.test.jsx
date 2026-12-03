@@ -245,7 +245,10 @@ describe("WinterRoute page", () => {
     // Ticket #493 bridge-implementation -- moved from "budardalur" (now
     // the one new, real bridge pair, tested separately) to "isafjordur",
     // a still-genuinely-unsupported mixed Ring<->Westfjords place.
-    const UNSUPPORTED_FIXTURE = { schemaVersion: 1, tier: 2, status: "unsupported", from: RVK, to: "isafjordur", reason: "endpoint_mapping_unavailable" };
+    // reykjavik-raudavatn<->isafjordur is now a real mixed ring<->Westfjords
+    // pair (ticket #493 network-connection) -- cross-tier shape (tier:null),
+    // same convention as the bridge pair's own "unsupported" responses.
+    const UNSUPPORTED_FIXTURE = { schemaVersion: 1, tier: null, status: "unsupported", from: RVK, to: "isafjordur", reason: "endpoint_mapping_unavailable" };
 
     it("P1(a): defaults to 'Velja staði' and fires no request at all on mount (no fetch to either endpoint)", async () => {
       const fetchMock = vi.fn();
@@ -683,21 +686,25 @@ describe("WinterRoute page", () => {
     });
 
     it("P4(d): a network failure shows the generic error with a retry button, and retry re-sends the same request", async () => {
-      // Deliberately NOT budardalur<->holmavik (or any of the 15 Westfjords
-      // pairs ticket #503 now connects -- B<->H/westfjords-batch/westfjords-
-      // completion) here: any of those would also fire its own separate
-      // /api/winter-route-data request once the geometry result succeeds,
-      // which this generic path-unaware mock can't distinguish --
-      // budardalur<->selfoss is a real geometry_only pair with no options,
-      // outside all three #503 modules, keeping this test's own scope
-      // (geometry retry) focused.
+      // budardalur<->selfoss is now a real mixed ring<->Westfjords pair
+      // (ticket #493 network-connection): the response envelope is the
+      // same tier:null + 2-components cross-tier shape as the bridge pair
+      // (never a numeric tier). Deliberately NO selectedOption on this
+      // fixture, so the pair stays data-INeligible (no separate
+      // /api/winter-route-data request fires), keeping this test's own
+      // scope (geometry retry) focused -- same discipline that made
+      // budardalur<->holmavik/the 15 Westfjords pairs deliberately wrong
+      // picks here too.
       let callCount = 0;
       vi.stubGlobal(
         "fetch",
         vi.fn().mockImplementation(() => {
           callCount += 1;
           if (callCount === 1) return Promise.reject(new Error("network down"));
-          return Promise.resolve({ ok: true, status: 200, json: async () => ({ ...BUDARDALUR_HOLMAVIK_FIXTURE, from: "budardalur", to: "selfoss" }) });
+          return Promise.resolve({
+            ok: true, status: 200,
+            json: async () => ({ schemaVersion: 1, tier: null, status: "geometry_only", from: "budardalur", to: "selfoss", components: [{ order: 0 }, { order: 1 }] }),
+          });
         })
       );
       render(<MemoryRouter initialEntries={["/winter-route"]}><WinterRoute /></MemoryRouter>);
@@ -845,6 +852,50 @@ describe("WinterRoute page", () => {
       expect(screen.getByRole("radio", { name: "Northern route" })).toBeInTheDocument();
       expect(screen.queryByText(/Hellisheiði/)).toBeNull();
       expect(screen.queryByText(/Ring Road/)).toBeNull();
+    });
+
+    // Ticket #493 network-connection -- same literal-text discipline as
+    // U1(b) above: the two mixed ring<->Westfjords junction options
+    // (via-baulan/via-hrutafjordur) must render their own real IS/EN
+    // strings, never south/north wording and never a raw "Baulan"/
+    // "Hrútafjörður junction" internal codename.
+    const RVK_FLOKALUNDUR_MIXED_FIXTURE = {
+      schemaVersion: 1, tier: null, status: "geometry_only", from: RVK, to: "flokalundur",
+      selectedOption: "via-baulan", components: [{ order: 0 }, { order: 1 }],
+      options: [
+        { id: "via-baulan", label: "Via Bröttubrekka", lengthM: 1, via: [], routeId: "a" },
+        { id: "via-hrutafjordur", label: "Via Hrútafjörður", lengthM: 2, via: [], routeId: "b" },
+      ],
+    };
+    it("Ticket #493 network-connection: radio buttons show the literal IS text on a Rauðavatn<->Flókalundur direction and the literal EN text on the same pair, never south/north wording", async () => {
+      vi.stubGlobal("fetch", geometryAwareFetch({ [`${RVK}|flokalundur|`]: RVK_FLOKALUNDUR_MIXED_FIXTURE }));
+      render(<MemoryRouter initialEntries={["/winter-route"]}><WinterRoute /></MemoryRouter>);
+      const fromSelect = await screen.findByLabelText(translations.is.winterRouteFromLabel);
+      const toSelect = screen.getByLabelText(translations.is.winterRouteToLabel);
+      selectWinterRoutePlace(fromSelect, RVK);
+      selectWinterRoutePlace(toSelect, "flokalundur");
+      fireEvent.click(screen.getByRole("button", { name: translations.is.winterRouteShowRouteButton }));
+
+      expect(await screen.findByRole("radio", { name: "Um Bröttubrekku" })).toBeInTheDocument();
+      expect(screen.getByRole("radio", { name: "Um Hrútafjörð" })).toBeInTheDocument();
+      expect(screen.queryByText("Suðurleið")).toBeNull();
+      expect(screen.queryByText("Norðurleið")).toBeNull();
+    });
+
+    it("Ticket #493 network-connection: same pair renders the literal EN text", async () => {
+      localStorage.setItem("lang", JSON.stringify("en"));
+      vi.stubGlobal("fetch", geometryAwareFetch({ [`${RVK}|flokalundur|`]: RVK_FLOKALUNDUR_MIXED_FIXTURE }));
+      render(<MemoryRouter initialEntries={["/winter-route"]}><WinterRoute /></MemoryRouter>);
+      const fromSelect = await screen.findByLabelText(translations.en.winterRouteFromLabel);
+      const toSelect = screen.getByLabelText(translations.en.winterRouteToLabel);
+      selectWinterRoutePlace(fromSelect, RVK);
+      selectWinterRoutePlace(toSelect, "flokalundur");
+      fireEvent.click(screen.getByRole("button", { name: translations.en.winterRouteShowRouteButton }));
+
+      expect(await screen.findByRole("radio", { name: "Via Bröttubrekka" })).toBeInTheDocument();
+      expect(screen.getByRole("radio", { name: "Via Hrútafjörður" })).toBeInTheDocument();
+      expect(screen.queryByText("Southern route")).toBeNull();
+      expect(screen.queryByText("Northern route")).toBeNull();
     });
 
     it("P6(a): a pair without real options (e.g. Hella<->Selfoss shape) never renders an option control", async () => {
@@ -1247,7 +1298,17 @@ describe("WinterRoute page", () => {
         if (u.includes("/api/winter-route-data")) return new Promise((resolve) => { resolveData = resolve; });
         const key = geometryUrlToKey(u);
         if (key === "budardalur|holmavik|") return Promise.resolve({ status: 200, json: async () => geometryFixture("budardalur", "holmavik", FORWARD_GEOMETRY_ID) });
-        if (key === "budardalur|selfoss|") return Promise.resolve({ status: 200, json: async () => ({ schemaVersion: 1, tier: 0, status: "geometry_only", from: "budardalur", to: "selfoss", geometryId: "other-id" }) });
+        // budardalur<->selfoss is now a real mixed ring<->Westfjords pair
+        // (ticket #493 network-connection) -- same tier:null + 2-component
+        // cross-tier envelope as the bridge pair, deliberately NO
+        // selectedOption so it stays data-INeligible, same as this test
+        // originally relied on.
+        if (key === "budardalur|selfoss|") {
+          return Promise.resolve({
+            status: 200,
+            json: async () => ({ schemaVersion: 1, tier: null, status: "geometry_only", from: "budardalur", to: "selfoss", components: [{ order: 0 }, { order: 1 }], geometryId: "other-id" }),
+          });
+        }
         return Promise.reject(new Error(`no fixture for ${key}`));
       });
       vi.stubGlobal("fetch", fetchMock);
@@ -1364,7 +1425,17 @@ describe("WinterRoute page", () => {
         if (key === "budardalur|holmavik|") return Promise.resolve({ status: 200, json: async () => geometryFixture("budardalur", "holmavik", FORWARD_GEOMETRY_ID) });
         if (key === "budardalur|flokalundur|") return Promise.resolve({ status: 200, json: async () => geometryFixture("budardalur", "flokalundur", FLOKALUNDUR_GEOMETRY_ID) });
         if (key === "isafjordur|holmavik|") return Promise.resolve({ status: 200, json: async () => geometryFixture("isafjordur", "holmavik", ISAFJORDUR_HOLMAVIK_GEOMETRY_ID) });
-        if (key === "budardalur|selfoss|") return Promise.resolve({ status: 200, json: async () => ({ schemaVersion: 1, tier: 2, status: "geometry_only", from: "budardalur", to: "selfoss", geometryId: "unconnected-id" }) });
+        // budardalur<->selfoss is now a real mixed ring<->Westfjords pair
+        // (ticket #493 network-connection) -- same tier:null + 2-component
+        // cross-tier envelope as the bridge pair, deliberately NO
+        // selectedOption so it stays the "unconnected" (data-ineligible)
+        // pair this test relies on.
+        if (key === "budardalur|selfoss|") {
+          return Promise.resolve({
+            status: 200,
+            json: async () => ({ schemaVersion: 1, tier: null, status: "geometry_only", from: "budardalur", to: "selfoss", components: [{ order: 0 }, { order: 1 }], geometryId: "unconnected-id" }),
+          });
+        }
         return Promise.reject(new Error(`no fixture for ${key}`));
       });
     }
@@ -1415,8 +1486,12 @@ describe("WinterRoute page", () => {
       // they're also real <option> text in both Frá/Til selects -- so every
       // check below is scoped to the data region itself (same discipline as
       // the "never raw technical fields" test above). "selfoss" is used as
-      // the unconnected pair here (not "isafjordur", which the ticket-503
-      // westfjords-completion round connects to budardalur).
+      // the unconnected (data-ineligible) pair here (not "isafjordur",
+      // which the ticket-503 westfjords-completion round connects to
+      // budardalur) -- ticket #493 network-connection made budardalur<->
+      // selfoss a real geometry_only pair too, but batchAwareFetch's own
+      // fixture for it deliberately omits selectedOption, so it stays
+      // data-ineligible exactly as this test originally relied on.
       vi.stubGlobal("fetch", batchAwareFetch());
       render(<MemoryRouter initialEntries={["/winter-route"]}><WinterRoute /></MemoryRouter>);
 

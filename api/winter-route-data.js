@@ -90,6 +90,18 @@ import {
   bridgeCacheKey,
   bridgeForecastPoints,
 } from "./_lib/winterRoute/bridgeRoute.js";
+// Ticket #493 network-connection -- the 29 ring<->Westfjords pairs (30
+// unordered pairs minus the one reserved reykjavik-raudavatn<->budardalur
+// bridge pair above), option=via-baulan|via-hrutafjordur. Own separate
+// resolver/cache-key (mixedCacheKey, canonical real-point-set based, NOT
+// geometryId-based -- see that module's own header).
+import {
+  isMixedRingWestfjordsPair,
+  isValidMixedOption,
+  resolveMixedRingWestfjordsGeometry,
+  mixedCacheKey,
+  mixedForecastPoints,
+} from "./_lib/winterRoute/mixedRingWestfjordsRoute.js";
 
 const UPSTREAM_FETCH_OPTIONS = { timeoutMs: 15000, maxBytes: 2 * 1024 * 1024 };
 
@@ -244,6 +256,12 @@ export default async function handler(req, res) {
     if (isRingOptionPair(from, to) && rawOption !== "south" && rawOption !== "north") {
       return res.status(400).json({ error: "invalid_option", field: "option" });
     }
+    // Ticket #493 network-connection -- mixed ring<->Westfjords pairs
+    // require a valid via-baulan|via-hrutafjordur option, same convention
+    // as the ring-options check above (checked before any network call).
+    if (isMixedRingWestfjordsPair(from, to) && !isValidMixedOption(rawOption)) {
+      return res.status(400).json({ error: "invalid_option", field: "option" });
+    }
 
     // Dispatch: B<->H keeps its own original, untouched resolver/cache
     // key; the six new westfjords-batch pairs use their own separate
@@ -314,6 +332,25 @@ export default async function handler(req, res) {
         canonicalPoints = bridgeForecastPoints(canonicalGeo.pointIds);
         displayPoints = bridgeForecastPoints(geo.pointIds);
       }
+    } else if (isMixedRingWestfjordsPair(from, to)) {
+      geo = resolveMixedRingWestfjordsGeometry(from, to, rawOption);
+      if (geo.ok) {
+        cacheKey = mixedCacheKey(rawOption, geo.pointIds, geo.idButurList, geo.datasetVersion, geo.regionVersion, geo.junctionVersion);
+        // F1 fix (result-review.md umferð 1) -- canonicalPoints must be a
+        // FIXED, direction-independent order (same convention every
+        // sibling module's own [from,to].sort()-style canonical reorder
+        // uses), never the requested direction's own travel order:
+        // mixedCacheKey shares one bucket between both directions when
+        // their real point SETS match, so the upstream forecast fetch
+        // that actually ran may have been for the OTHER direction's own
+        // travel order. buildForecastPayload already looks up by id
+        // (canonicalIndexById), so sorting canonicalPoints here (and
+        // only here) makes that id-based lookup correct regardless of
+        // which direction's request originally populated the shared
+        // bucket. displayPoints keeps the real requested travel order.
+        canonicalPoints = mixedForecastPoints([...geo.pointIds].sort());
+        displayPoints = mixedForecastPoints(geo.pointIds);
+      }
     } else {
       return res.status(400).json({ error: "unsupported", reason: "unsupported_pair" });
     }
@@ -361,11 +398,17 @@ export default async function handler(req, res) {
       // new 4th identity kind, I1/I3) -- this is the only resolver that
       // ever sets `bridgeVersion`, so it stays `undefined` (omitted) for
       // every other pair exactly as before.
+      // Ticket #493 network-connection -- the mixed ring<->Westfjords
+      // pairs are a 5th identity shape: datasetVersion+regionVersion+
+      // policyVersion+selectedOption together, plus a new junctionVersion
+      // (which junction -- Baulan/Hrútafjörður -- the chosen option used).
+      // Only this resolver's own result ever sets `junctionVersion`.
       regionVersion: geo.regionVersion,
       selectedOption: geo.selectedOption,
       datasetVersion: geo.datasetVersion,
       policyVersion: geo.policyVersion,
       bridgeVersion: geo.bridgeVersion,
+      junctionVersion: geo.junctionVersion,
       routeLengthM: geo.lengthM,
       unmappedLengthM: geo.unmappedLengthM ?? 0,
       generatedAt: now.toISOString(),

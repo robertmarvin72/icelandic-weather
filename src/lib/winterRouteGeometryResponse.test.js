@@ -15,6 +15,7 @@ import {
   winterRouteAccessPointShortFlag,
   winterRouteOptionLabelKey,
 } from "./winterRouteGeometryResponse";
+import { isBridgePair, isMixedRingWestfjordsPair } from "../pages/winterRoutePairClassification";
 
 const BUDARDALUR_PATREKSFJORDUR = {
   schemaVersion: 1, tier: 0, status: "geometry_only", from: "budardalur", to: "patreksfjordur",
@@ -55,11 +56,12 @@ const TALKNAFJORDUR_SAME_PLACE = {
   accessApproach: { talknafjordur: { ownerCoordinateOffsetM: 995.4294251543986, routeEndsShortOfOwnerCoordinate: true } },
 };
 
-// Ticket #493 bridge-implementation -- reykjavik-raudavatn<->budardalur
-// is no longer unsupported (it's the one new bridge pair now), so this
-// generic "any unsupported reason" fixture moved to a still-genuinely-
-// unsupported mixed pair instead (selfoss<->budardalur).
-const UNSUPPORTED = { schemaVersion: 1, tier: 2, status: "unsupported", from: "selfoss", to: "budardalur", reason: "endpoint_mapping_unavailable" };
+// Ticket #493 bridge-implementation/network-connection -- neither
+// reykjavik-raudavatn<->budardalur (the bridge pair) nor selfoss<->
+// budardalur (now a real mixed ring<->Westfjords pair) is unsupported
+// any more, so this generic "any unsupported reason" fixture uses a
+// place with no geometry mapping at all instead (selfoss<->keflavik).
+const UNSUPPORTED = { schemaVersion: 1, tier: 2, status: "unsupported", from: "selfoss", to: "keflavik", reason: "endpoint_mapping_unavailable" };
 
 describe("classifyWinterRouteGeometryResponse (P4c/P4d)", () => {
   it("200 geometry_only with matching from/to -> GEOMETRY_ONLY", () => {
@@ -73,12 +75,12 @@ describe("classifyWinterRouteGeometryResponse (P4c/P4d)", () => {
   });
 
   it("200 unsupported (any reason) -> NO_ROUTE, reason never inspected", () => {
-    const result = classifyWinterRouteGeometryResponse({ httpStatus: 200, payload: UNSUPPORTED, applied: { from: "selfoss", to: "budardalur", option: null } });
+    const result = classifyWinterRouteGeometryResponse({ httpStatus: 200, payload: UNSUPPORTED, applied: { from: "selfoss", to: "keflavik", option: null } });
     expect(result.outcome).toBe(WINTER_ROUTE_OUTCOME.NO_ROUTE);
   });
 
-  it("400 unknown_place_id (flokalundur<->ring, a legal UI pair) -> NO_ROUTE, not ERROR", () => {
-    const result = classifyWinterRouteGeometryResponse({ httpStatus: 400, payload: { error: "unknown_place_id", field: "from" }, applied: { from: "flokalundur", to: "selfoss", option: null } });
+  it("400 unknown_place_id (flokalundur<->junction-*, still outside every allowlist) -> NO_ROUTE, not ERROR", () => {
+    const result = classifyWinterRouteGeometryResponse({ httpStatus: 400, payload: { error: "unknown_place_id", field: "from" }, applied: { from: "flokalundur", to: "junction-1-60-baulan", option: null } });
     expect(result.outcome).toBe(WINTER_ROUTE_OUTCOME.NO_ROUTE);
   });
 
@@ -243,19 +245,24 @@ describe("display helpers (P5/P6)", () => {
   it("winterRouteOptionLabelKey maps known ids and falls back to a generic key for anything else", () => {
     expect(winterRouteOptionLabelKey("south")).toBe("winterRouteOptionSouth");
     expect(winterRouteOptionLabelKey("north")).toBe("winterRouteOptionNorth");
+    expect(winterRouteOptionLabelKey("via-baulan")).toBe("winterRouteOptionViaBaulan");
+    expect(winterRouteOptionLabelKey("via-hrutafjordur")).toBe("winterRouteOptionViaHrutafjordur");
     expect(winterRouteOptionLabelKey("something-else")).toBe("winterRouteOptionGeneric");
   });
 });
 
 // P7(c): every one of the 121 ordered pairs of the UI's own 11-id list is
 // classified into one of the four UI statuses. This table is pasted
-// verbatim from fixtures-gen.mjs's own real-handler run (never hand-typed
-// support-table copying) -- [from, to, httpStatus, status-or-error].
+// verbatim from a real run of the real, unmocked api/winter-route-
+// geometry.js handler (never hand-typed support-table copying) --
+// [from, to, httpStatus, status-or-error].
 //
-// Ticket #493 bridge-implementation, 2026-12-01 -- the two
-// reykjavik-raudavatn<->budardalur rows are updated from "unsupported" to
-// "geometry_only" (real handler re-run), the one deliberate behavior
-// change of this round; every other one of the 121 rows is unchanged.
+// Ticket #493 network-connection, 2026-12-03 -- re-run against the real
+// handler after this round's own 28 ring<->Westfjords pairs (56 of the
+// remaining 58 "unsupported"/"unknown_place_id" rows) became
+// "geometry_only". Every ring<->ring, Westfjords<->Westfjords, and
+// same-place row is unchanged; only the ring<->Westfjords rows differ
+// from the prior round's own table.
 const CONTRACT_121 = [
   ["reykjavik-raudavatn","reykjavik-raudavatn",200,"same_place"],
   ["reykjavik-raudavatn","selfoss",200,"geometry_only"],
@@ -263,115 +270,115 @@ const CONTRACT_121 = [
   ["reykjavik-raudavatn","egilsstadir",200,"geometry_only"],
   ["reykjavik-raudavatn","seydisfjordur",200,"geometry_only"],
   ["reykjavik-raudavatn","budardalur",200,"geometry_only"],
-  ["reykjavik-raudavatn","flokalundur",400,"unknown_place_id"],
-  ["reykjavik-raudavatn","isafjordur",200,"unsupported"],
-  ["reykjavik-raudavatn","holmavik",200,"unsupported"],
-  ["reykjavik-raudavatn","patreksfjordur",200,"unsupported"],
-  ["reykjavik-raudavatn","talknafjordur",200,"unsupported"],
+  ["reykjavik-raudavatn","flokalundur",200,"geometry_only"],
+  ["reykjavik-raudavatn","isafjordur",200,"geometry_only"],
+  ["reykjavik-raudavatn","holmavik",200,"geometry_only"],
+  ["reykjavik-raudavatn","patreksfjordur",200,"geometry_only"],
+  ["reykjavik-raudavatn","talknafjordur",200,"geometry_only"],
   ["selfoss","reykjavik-raudavatn",200,"geometry_only"],
   ["selfoss","selfoss",200,"same_place"],
   ["selfoss","hella",200,"geometry_only"],
   ["selfoss","egilsstadir",200,"geometry_only"],
   ["selfoss","seydisfjordur",200,"geometry_only"],
-  ["selfoss","budardalur",200,"unsupported"],
-  ["selfoss","flokalundur",400,"unknown_place_id"],
-  ["selfoss","isafjordur",200,"unsupported"],
-  ["selfoss","holmavik",200,"unsupported"],
-  ["selfoss","patreksfjordur",200,"unsupported"],
-  ["selfoss","talknafjordur",200,"unsupported"],
+  ["selfoss","budardalur",200,"geometry_only"],
+  ["selfoss","flokalundur",200,"geometry_only"],
+  ["selfoss","isafjordur",200,"geometry_only"],
+  ["selfoss","holmavik",200,"geometry_only"],
+  ["selfoss","patreksfjordur",200,"geometry_only"],
+  ["selfoss","talknafjordur",200,"geometry_only"],
   ["hella","reykjavik-raudavatn",200,"geometry_only"],
   ["hella","selfoss",200,"geometry_only"],
   ["hella","hella",200,"same_place"],
   ["hella","egilsstadir",200,"geometry_only"],
   ["hella","seydisfjordur",200,"geometry_only"],
-  ["hella","budardalur",200,"unsupported"],
-  ["hella","flokalundur",400,"unknown_place_id"],
-  ["hella","isafjordur",200,"unsupported"],
-  ["hella","holmavik",200,"unsupported"],
-  ["hella","patreksfjordur",200,"unsupported"],
-  ["hella","talknafjordur",200,"unsupported"],
+  ["hella","budardalur",200,"geometry_only"],
+  ["hella","flokalundur",200,"geometry_only"],
+  ["hella","isafjordur",200,"geometry_only"],
+  ["hella","holmavik",200,"geometry_only"],
+  ["hella","patreksfjordur",200,"geometry_only"],
+  ["hella","talknafjordur",200,"geometry_only"],
   ["egilsstadir","reykjavik-raudavatn",200,"geometry_only"],
   ["egilsstadir","selfoss",200,"geometry_only"],
   ["egilsstadir","hella",200,"geometry_only"],
   ["egilsstadir","egilsstadir",200,"same_place"],
   ["egilsstadir","seydisfjordur",200,"geometry_only"],
-  ["egilsstadir","budardalur",200,"unsupported"],
-  ["egilsstadir","flokalundur",400,"unknown_place_id"],
-  ["egilsstadir","isafjordur",200,"unsupported"],
-  ["egilsstadir","holmavik",200,"unsupported"],
-  ["egilsstadir","patreksfjordur",200,"unsupported"],
-  ["egilsstadir","talknafjordur",200,"unsupported"],
+  ["egilsstadir","budardalur",200,"geometry_only"],
+  ["egilsstadir","flokalundur",200,"geometry_only"],
+  ["egilsstadir","isafjordur",200,"geometry_only"],
+  ["egilsstadir","holmavik",200,"geometry_only"],
+  ["egilsstadir","patreksfjordur",200,"geometry_only"],
+  ["egilsstadir","talknafjordur",200,"geometry_only"],
   ["seydisfjordur","reykjavik-raudavatn",200,"geometry_only"],
   ["seydisfjordur","selfoss",200,"geometry_only"],
   ["seydisfjordur","hella",200,"geometry_only"],
   ["seydisfjordur","egilsstadir",200,"geometry_only"],
   ["seydisfjordur","seydisfjordur",200,"same_place"],
-  ["seydisfjordur","budardalur",200,"unsupported"],
-  ["seydisfjordur","flokalundur",400,"unknown_place_id"],
-  ["seydisfjordur","isafjordur",200,"unsupported"],
-  ["seydisfjordur","holmavik",200,"unsupported"],
-  ["seydisfjordur","patreksfjordur",200,"unsupported"],
-  ["seydisfjordur","talknafjordur",200,"unsupported"],
+  ["seydisfjordur","budardalur",200,"geometry_only"],
+  ["seydisfjordur","flokalundur",200,"geometry_only"],
+  ["seydisfjordur","isafjordur",200,"geometry_only"],
+  ["seydisfjordur","holmavik",200,"geometry_only"],
+  ["seydisfjordur","patreksfjordur",200,"geometry_only"],
+  ["seydisfjordur","talknafjordur",200,"geometry_only"],
   ["budardalur","reykjavik-raudavatn",200,"geometry_only"],
-  ["budardalur","selfoss",200,"unsupported"],
-  ["budardalur","hella",200,"unsupported"],
-  ["budardalur","egilsstadir",200,"unsupported"],
-  ["budardalur","seydisfjordur",200,"unsupported"],
+  ["budardalur","selfoss",200,"geometry_only"],
+  ["budardalur","hella",200,"geometry_only"],
+  ["budardalur","egilsstadir",200,"geometry_only"],
+  ["budardalur","seydisfjordur",200,"geometry_only"],
   ["budardalur","budardalur",200,"same_place"],
   ["budardalur","flokalundur",200,"geometry_only"],
   ["budardalur","isafjordur",200,"geometry_only"],
   ["budardalur","holmavik",200,"geometry_only"],
   ["budardalur","patreksfjordur",200,"geometry_only"],
   ["budardalur","talknafjordur",200,"geometry_only"],
-  ["flokalundur","reykjavik-raudavatn",400,"unknown_place_id"],
-  ["flokalundur","selfoss",400,"unknown_place_id"],
-  ["flokalundur","hella",400,"unknown_place_id"],
-  ["flokalundur","egilsstadir",400,"unknown_place_id"],
-  ["flokalundur","seydisfjordur",400,"unknown_place_id"],
+  ["flokalundur","reykjavik-raudavatn",200,"geometry_only"],
+  ["flokalundur","selfoss",200,"geometry_only"],
+  ["flokalundur","hella",200,"geometry_only"],
+  ["flokalundur","egilsstadir",200,"geometry_only"],
+  ["flokalundur","seydisfjordur",200,"geometry_only"],
   ["flokalundur","budardalur",200,"geometry_only"],
   ["flokalundur","flokalundur",200,"same_place"],
   ["flokalundur","isafjordur",200,"geometry_only"],
   ["flokalundur","holmavik",200,"geometry_only"],
   ["flokalundur","patreksfjordur",200,"geometry_only"],
   ["flokalundur","talknafjordur",200,"geometry_only"],
-  ["isafjordur","reykjavik-raudavatn",200,"unsupported"],
-  ["isafjordur","selfoss",200,"unsupported"],
-  ["isafjordur","hella",200,"unsupported"],
-  ["isafjordur","egilsstadir",200,"unsupported"],
-  ["isafjordur","seydisfjordur",200,"unsupported"],
+  ["isafjordur","reykjavik-raudavatn",200,"geometry_only"],
+  ["isafjordur","selfoss",200,"geometry_only"],
+  ["isafjordur","hella",200,"geometry_only"],
+  ["isafjordur","egilsstadir",200,"geometry_only"],
+  ["isafjordur","seydisfjordur",200,"geometry_only"],
   ["isafjordur","budardalur",200,"geometry_only"],
   ["isafjordur","flokalundur",200,"geometry_only"],
   ["isafjordur","isafjordur",200,"same_place"],
   ["isafjordur","holmavik",200,"geometry_only"],
   ["isafjordur","patreksfjordur",200,"geometry_only"],
   ["isafjordur","talknafjordur",200,"geometry_only"],
-  ["holmavik","reykjavik-raudavatn",200,"unsupported"],
-  ["holmavik","selfoss",200,"unsupported"],
-  ["holmavik","hella",200,"unsupported"],
-  ["holmavik","egilsstadir",200,"unsupported"],
-  ["holmavik","seydisfjordur",200,"unsupported"],
+  ["holmavik","reykjavik-raudavatn",200,"geometry_only"],
+  ["holmavik","selfoss",200,"geometry_only"],
+  ["holmavik","hella",200,"geometry_only"],
+  ["holmavik","egilsstadir",200,"geometry_only"],
+  ["holmavik","seydisfjordur",200,"geometry_only"],
   ["holmavik","budardalur",200,"geometry_only"],
   ["holmavik","flokalundur",200,"geometry_only"],
   ["holmavik","isafjordur",200,"geometry_only"],
   ["holmavik","holmavik",200,"same_place"],
   ["holmavik","patreksfjordur",200,"geometry_only"],
   ["holmavik","talknafjordur",200,"geometry_only"],
-  ["patreksfjordur","reykjavik-raudavatn",200,"unsupported"],
-  ["patreksfjordur","selfoss",200,"unsupported"],
-  ["patreksfjordur","hella",200,"unsupported"],
-  ["patreksfjordur","egilsstadir",200,"unsupported"],
-  ["patreksfjordur","seydisfjordur",200,"unsupported"],
+  ["patreksfjordur","reykjavik-raudavatn",200,"geometry_only"],
+  ["patreksfjordur","selfoss",200,"geometry_only"],
+  ["patreksfjordur","hella",200,"geometry_only"],
+  ["patreksfjordur","egilsstadir",200,"geometry_only"],
+  ["patreksfjordur","seydisfjordur",200,"geometry_only"],
   ["patreksfjordur","budardalur",200,"geometry_only"],
   ["patreksfjordur","flokalundur",200,"geometry_only"],
   ["patreksfjordur","isafjordur",200,"geometry_only"],
   ["patreksfjordur","holmavik",200,"geometry_only"],
   ["patreksfjordur","patreksfjordur",200,"same_place"],
   ["patreksfjordur","talknafjordur",200,"geometry_only"],
-  ["talknafjordur","reykjavik-raudavatn",200,"unsupported"],
-  ["talknafjordur","selfoss",200,"unsupported"],
-  ["talknafjordur","hella",200,"unsupported"],
-  ["talknafjordur","egilsstadir",200,"unsupported"],
-  ["talknafjordur","seydisfjordur",200,"unsupported"],
+  ["talknafjordur","reykjavik-raudavatn",200,"geometry_only"],
+  ["talknafjordur","selfoss",200,"geometry_only"],
+  ["talknafjordur","hella",200,"geometry_only"],
+  ["talknafjordur","egilsstadir",200,"geometry_only"],
+  ["talknafjordur","seydisfjordur",200,"geometry_only"],
   ["talknafjordur","budardalur",200,"geometry_only"],
   ["talknafjordur","flokalundur",200,"geometry_only"],
   ["talknafjordur","isafjordur",200,"geometry_only"],
@@ -380,27 +387,25 @@ const CONTRACT_121 = [
   ["talknafjordur","talknafjordur",200,"same_place"],
 ];
 
-// Ticket #493 bridge-implementation -- the bridge pair's real envelope
+// Ticket #493 bridge-implementation/network-connection -- both the one
+// bridge pair AND the 28 mixed ring<->Westfjords pairs' real envelope
 // shape differs (tier:null + components[], never a numeric tier), so
-// this generic fixture builder special-cases it rather than assuming
+// this generic fixture builder special-cases them rather than assuming
 // every pair shares one shape.
-const BRIDGE_PAIR_KEY_SET = new Set(["reykjavik-raudavatn|budardalur", "budardalur|reykjavik-raudavatn"]);
 function fixturePayloadFor(from, to, httpStatus, marker) {
   if (httpStatus === 400) return { error: marker, field: "from" };
-  if (BRIDGE_PAIR_KEY_SET.has(`${from}|${to}`)) {
+  if (isBridgePair(from, to) || isMixedRingWestfjordsPair(from, to)) {
     return { schemaVersion: 1, tier: null, status: marker, from, to, ...(marker === "geometry_only" ? { components: [{}, {}] } : {}) };
   }
   return { schemaVersion: 1, tier: 0, status: marker, from, to };
 }
 
 describe("P7(c) — all 121 ordered pairs classify to exactly one of the four UI statuses", () => {
-  it("counts match the approved contract exactly: 52 geometry_only, 11 same_place, 48 unsupported(200), 10 unknown_place_id(400)", () => {
+  it("counts match the approved contract exactly: 110 geometry_only, 11 same_place (ticket #493 network-connection: every one of the 121 ordered pairs among these 11 places is now connected)", () => {
     expect(CONTRACT_121).toHaveLength(121);
     const counts = { geometry_only: 0, same_place: 0, unsupported: 0, unknown_place_id: 0 };
     for (const [, , , marker] of CONTRACT_121) counts[marker] += 1;
-    // Ticket #493 bridge-implementation -- 50->52 geometry_only,
-    // 50->48 unsupported (the two reykjavik-raudavatn<->budardalur rows).
-    expect(counts).toEqual({ geometry_only: 52, same_place: 11, unsupported: 48, unknown_place_id: 10 });
+    expect(counts).toEqual({ geometry_only: 110, same_place: 11, unsupported: 0, unknown_place_id: 0 });
   });
 
   it("every pair classifies to exactly one of GEOMETRY_ONLY/SAME_PLACE/NO_ROUTE, never ERROR, for a well-formed response", () => {

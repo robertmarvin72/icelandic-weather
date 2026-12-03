@@ -12,6 +12,7 @@ import { composeNorthOption } from "./_lib/winterRoute/ringOptionGeometry.js";
 import { loadGeometryDataset } from "./_lib/winterRoute/geometryDataset.js";
 import { resolveRingCompletionGeometry } from "./_lib/winterRoute/ringCompletionRoute.js";
 import { resolveBridgeGeometry } from "./_lib/winterRoute/bridgeRoute.js";
+import { resolveMixedRingWestfjordsGeometry } from "./_lib/winterRoute/mixedRingWestfjordsRoute.js";
 
 const EXPECTED_IDBUTUR = [805030037, 905070037, 905080037, 805090037, 907000037, 707040037, 907040037];
 const FORWARD_GEOMETRY_ID = resolveBudardalurHolmavikGeometry("budardalur", "holmavik").geometryId;
@@ -104,7 +105,10 @@ describe("GET /api/winter-route-data", () => {
 
   it("400 unsupported for any pair other than B<->H, never fabricated data", async () => {
     const res = makeRes();
-    await handler(makeReq("GET", { from: "budardalur", to: "selfoss", geometryId: "x" }), res);
+    // Ticket #493 network-connection -- budardalur<->selfoss is now a real
+    // (single-option) mixed ring<->Westfjords pair, so this generic
+    // negative probe uses a place with no geometry mapping at all instead.
+    await handler(makeReq("GET", { from: "budardalur", to: "keflavik", geometryId: "x" }), res);
     expect(res.statusCode).toBe(400);
     expect(res.body.error).toBe("unsupported");
   });
@@ -450,7 +454,9 @@ describe("GET /api/winter-route-data — westfjords-batch pairs", () => {
 
   it("400 unsupported for a pair outside the allowlist (e.g. svinadalur-only ids aren't place ids, or ring-pilot ids)", async () => {
     const res = makeRes();
-    await handler(makeReq("GET", { from: "budardalur", to: "selfoss", geometryId: "x" }), res);
+    // Ticket #493 network-connection -- budardalur<->selfoss is now a real
+    // mixed ring<->Westfjords pair; probe with a genuinely unmapped place.
+    await handler(makeReq("GET", { from: "budardalur", to: "keflavik", geometryId: "x" }), res);
     expect(res.statusCode).toBe(400);
     expect(res.body.error).toBe("unsupported");
   });
@@ -678,7 +684,9 @@ describe("GET /api/winter-route-data — westfjords-completion pairs (isafjordur
     expect(res1.body.error).toBe("unsupported");
 
     const res2 = makeRes();
-    await handler(makeReq("GET", { from: "isafjordur", to: "egilsstadir", geometryId: "x" }), res2);
+    // Ticket #493 network-connection -- isafjordur<->egilsstadir is now a
+    // real mixed ring<->Westfjords pair; probe with an unmapped place.
+    await handler(makeReq("GET", { from: "isafjordur", to: "keflavik", geometryId: "x" }), res2);
     expect(res2.statusCode).toBe(400);
     expect(res2.body.error).toBe("unsupported");
   });
@@ -1156,13 +1164,14 @@ describe("GET /api/winter-route-data — ring-completion pair (Egilsstaðir<->Se
     expect(res.body.error).toBe("geometry_mismatch");
   });
 
-  it("400 unsupported for a mixed Ring<->Westfjords pair and for same-place, zero network calls", async () => {
+  it("Ticket #493 network-connection: selfoss<->isafjordur is now a real mixed Ring<->Westfjords pair -- 400 invalid_option without an option, zero network calls; same-place stays 400 unsupported", async () => {
     const fetchMock = vi.fn();
     global.fetch = fetchMock;
     const res1 = makeRes();
     await handler(makeReq("GET", { from: "selfoss", to: "isafjordur", geometryId: "x" }), res1);
     expect(res1.statusCode).toBe(400);
-    expect(res1.body.error).toBe("unsupported");
+    expect(res1.body.error).toBe("invalid_option");
+    expect(fetchMock).not.toHaveBeenCalled();
 
     const res2 = makeRes();
     await handler(makeReq("GET", { from: "egilsstadir", to: "egilsstadir", geometryId: "x" }), res2);
@@ -1384,11 +1393,243 @@ describe("GET /api/winter-route-data — reykjavik-raudavatn<->budardalur (bridg
     process.env.OPEN_METEO_API_KEY = "test-key";
   });
 
-  it("regression: an unsupported/not-yet-approved pair still gets the same 400 unsupported_pair as before", async () => {
+  it("regression: a genuinely unsupported pair still gets 400 unsupported_pair as before -- selfoss<->budardalur is now a real (single-option) mixed pair (ticket #493 network-connection), so this probe uses an unmapped place instead", async () => {
     const res = makeRes();
-    await handler(makeReq("GET", { from: "selfoss", to: "budardalur", geometryId: "whatever" }), res);
+    await handler(makeReq("GET", { from: "selfoss", to: "keflavik", geometryId: "whatever" }), res);
     expect(res.statusCode).toBe(400);
     expect(res.body.error).toBe("unsupported");
     expect(res.body.reason).toBe("unsupported_pair");
+  });
+});
+
+// Ticket #493 network-connection -- the 29 ring<->Westfjords pairs,
+// option=via-baulan|via-hrutafjordur. Same stub/identity-assertion
+// conventions as the bridge describe block above (this is the module's
+// own 5th identity shape -- see mixedRingWestfjordsRoute.js's header).
+describe("GET /api/winter-route-data — mixed ring<->Westfjords pairs (option=via-baulan|via-hrutafjordur)", () => {
+  function mixedForecastApiResponse(pointCount, window) {
+    return Array.from({ length: pointCount }, (_, i) => ({
+      latitude: window.coordinates?.[i]?.lat ?? 65, longitude: window.coordinates?.[i]?.lon ?? -21, elevation: 10 + i, utc_offset_seconds: 0,
+      hourly_units: { temperature_2m: "°C", wind_speed_10m: "m/s", wind_gusts_10m: "m/s", precipitation: "mm", weather_code: "wmo code" },
+      hourly: {
+        time: window.expectedHours,
+        temperature_2m: window.expectedHours.map(() => i),
+        wind_speed_10m: window.expectedHours.map(() => 1),
+        wind_gusts_10m: window.expectedHours.map(() => 1),
+        precipitation: window.expectedHours.map(() => 0),
+        weather_code: window.expectedHours.map(() => 0),
+      },
+    }));
+  }
+  function mixedStubFetch({ segmentIds, forecastPointCount = 5 } = {}) {
+    const calls = { segments: 0, points: 0, forecast: 0 };
+    return {
+      calls,
+      fn: vi.fn().mockImplementation((url) => {
+        const u = String(url);
+        if (u.includes("faerdpunktar")) { calls.points += 1; return Promise.resolve(okJsonResponse([])); }
+        if (u.includes("faerd2017_1")) { calls.segments += 1; return Promise.resolve(okJsonResponse((segmentIds ?? []).map((id) => validSegmentRow(id)))); }
+        calls.forecast += 1;
+        return Promise.resolve(okJsonResponse(mixedForecastApiResponse(forecastPointCount, { ...computeForecastWindow(), coordinates: new URL(u).searchParams.get("latitude").split(",").map((lat, i) => ({ lat: Number(lat), lon: Number(new URL(u).searchParams.get("longitude").split(",")[i]) })) })));
+      }),
+    };
+  }
+
+  it("option=south|north (never via-baulan/via-hrutafjordur's own real 400 shape) is rejected before any network call", async () => {
+    for (const option of ["south", "north", undefined]) {
+      const res = makeRes();
+      await handler(makeReq("GET", { from: "selfoss", to: "budardalur", geometryId: "x", ...(option ? { option } : {}) }), res);
+      expect(res.statusCode).toBe(400);
+      expect(res.body.error).toBe("invalid_option");
+    }
+  });
+
+  it("an explicitly requested, distance-excluded option is rejected (400 unsupported, option_outside_distance_limit), zero network calls -- selfoss<->budardalur, via-hrutafjordur", async () => {
+    const fetchMock = vi.fn();
+    global.fetch = fetchMock;
+    const res = makeRes();
+    await handler(makeReq("GET", { from: "selfoss", to: "budardalur", option: "via-hrutafjordur", geometryId: "x" }), res);
+    expect(res.statusCode).toBe(400);
+    expect(res.body.error).toBe("unsupported");
+    expect(res.body.reason).toBe("option_outside_distance_limit");
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it("both directions, both offered options: identity carries regionVersion AND datasetVersion AND policyVersion AND junctionVersion together, never bridgeVersion -- reykjavik-raudavatn<->flokalundur", async () => {
+    for (const option of ["via-baulan", "via-hrutafjordur"]) {
+      for (const [from, to] of [["reykjavik-raudavatn", "flokalundur"], ["flokalundur", "reykjavik-raudavatn"]]) {
+        __resetWinterRouteCacheForTests();
+        const geo = resolveMixedRingWestfjordsGeometry(from, to, option);
+        const stub = mixedStubFetch({ segmentIds: geo.idButurList, forecastPointCount: geo.pointIds.length });
+        global.fetch = stub.fn;
+        const res = makeRes();
+        await handler(makeReq("GET", { from, to, option, geometryId: geo.geometryId }), res);
+        expect(res.statusCode).toBe(200);
+        expect(typeof res.body.regionVersion).toBe("string");
+        expect(typeof res.body.datasetVersion).toBe("string");
+        expect(typeof res.body.policyVersion).toBe("string");
+        expect(typeof res.body.junctionVersion).toBe("string");
+        expect(res.body.selectedOption).toBe(option);
+        expect(res.body.bridgeVersion).toBeUndefined();
+        expect(res.body.routeLengthM).toBeCloseTo(geo.lengthM, 2);
+      }
+    }
+  });
+
+  it("a client-supplied geometryId that doesn't match what this handler independently recomputes is rejected (400 geometry_mismatch), zero network calls", async () => {
+    const geo = resolveMixedRingWestfjordsGeometry("selfoss", "budardalur", "via-baulan");
+    const stub = mixedStubFetch({ segmentIds: geo.idButurList });
+    global.fetch = stub.fn;
+    const res = makeRes();
+    await handler(makeReq("GET", { from: "selfoss", to: "budardalur", option: "via-baulan", geometryId: "stale-or-wrong-id" }), res);
+    expect(res.statusCode).toBe(400);
+    expect(res.body.error).toBe("geometry_mismatch");
+    expect(stub.calls.segments).toBe(0);
+  });
+
+  it("cache sharing is canonical-point-set based, not direction-based: egilsstadir<->isafjordur (via-hrutafjordur) shares one bucket across both directions (3 upstream calls, not 6)", async () => {
+    const geoF = resolveMixedRingWestfjordsGeometry("egilsstadir", "isafjordur", "via-hrutafjordur");
+    const geoR = resolveMixedRingWestfjordsGeometry("isafjordur", "egilsstadir", "via-hrutafjordur");
+    const stub = mixedStubFetch({ segmentIds: geoF.idButurList, forecastPointCount: geoF.pointIds.length });
+    global.fetch = stub.fn;
+    await Promise.all([
+      handler(makeReq("GET", { from: "egilsstadir", to: "isafjordur", option: "via-hrutafjordur", geometryId: geoF.geometryId }), makeRes()),
+      handler(makeReq("GET", { from: "isafjordur", to: "egilsstadir", option: "via-hrutafjordur", geometryId: geoR.geometryId }), makeRes()),
+    ]);
+    expect(stub.calls.segments).toBe(1);
+    expect(stub.calls.points).toBe(1);
+    expect(stub.calls.forecast).toBe(1);
+  });
+
+  // F1 regression (result-review.md umferð 1, P1/P2) -- the real bug
+  // Jonesy found: canonicalPoints used to be the REQUESTING direction's
+  // own travel order, but mixedCacheKey shares one bucket across BOTH
+  // directions when their real point sets match, so a cache-hit from the
+  // OTHER direction's own differently-ordered fetch produced weather for
+  // the WRONG point (position-based index drift under an id-based
+  // lookup). Fixed by sorting canonicalPoints (direction-independent),
+  // leaving displayPoints in the real travel order. This test uses a
+  // MARKED fetch stub (mixedForecastApiResponse already echoes each
+  // request's own requested latitude/longitude back as returnedLatitude/
+  // returnedLongitude) and checks every point's own returnedLatitude/
+  // returnedLongitude/elevation against its own requestedLat/requestedLon
+  // -- on BOTH directions, in BOTH request orders, for all three pairs
+  // P1 specifies (two via-hrutafjordur, one via-baulan).
+  const F1_PAIRS = [
+    ["egilsstadir", "isafjordur", "via-hrutafjordur"],
+    ["reykjavik-raudavatn", "isafjordur", "via-baulan"],
+    ["seydisfjordur", "holmavik", "via-hrutafjordur"],
+  ];
+  function assertEveryPointMatchesItsOwnCoordinates(points, canonicalSortedIds) {
+    for (const p of points) {
+      expect(p.available).toBe(true);
+      expect(p.returnedLatitude).toBeCloseTo(p.requestedLat, 6);
+      expect(p.returnedLongitude).toBeCloseTo(p.requestedLon, 6);
+      // elevation/series are built from the point's own position in the
+      // single real upstream request (the sorted canonical order) -- a
+      // position-based index drift (the real F1 bug) would show up here
+      // as a mismatch too, independently of the lat/lon echo above.
+      const canonicalIndex = canonicalSortedIds.indexOf(p.id);
+      expect(p.elevation).toBe(10 + canonicalIndex);
+      expect(p.series.temperature_2m[0]).toBe(canonicalIndex);
+    }
+  }
+  for (const [from, to, option] of F1_PAIRS) {
+    for (const firstDirection of ["forward", "reverse"]) {
+      it(`${from}<->${to} (${option}): shared-bucket cache-hit gives every point ITS OWN real weather, both directions, request order ${firstDirection} first (1 forecast call, 3 upstream calls total)`, async () => {
+        const geoF = resolveMixedRingWestfjordsGeometry(from, to, option);
+        const geoR = resolveMixedRingWestfjordsGeometry(to, from, option);
+        expect(geoF.pointIds.slice().sort()).toEqual(geoR.pointIds.slice().sort()); // same real set -> same bucket
+        const stub = mixedStubFetch({ segmentIds: geoF.idButurList, forecastPointCount: geoF.pointIds.length });
+        global.fetch = stub.fn;
+        const fwdCall = () => handler(makeReq("GET", { from, to, option, geometryId: geoF.geometryId }), makeRes());
+        const revCall = () => handler(makeReq("GET", { from: to, to: from, option, geometryId: geoR.geometryId }), makeRes());
+        const [resA, resB] =
+          firstDirection === "forward" ? await Promise.all([fwdCall(), revCall()]) : await Promise.all([revCall(), fwdCall()]);
+        const resFwd = firstDirection === "forward" ? resA : resB;
+        const resRev = firstDirection === "forward" ? resB : resA;
+
+        expect(stub.calls.segments).toBe(1);
+        expect(stub.calls.points).toBe(1);
+        expect(stub.calls.forecast).toBe(1); // single-flight: one shared bucket, not two
+
+        const canonicalSortedIds = [...geoF.pointIds].sort();
+        expect(resFwd.body.forecast.points.map((p) => p.id)).toEqual(geoF.pointIds);
+        expect(resRev.body.forecast.points.map((p) => p.id)).toEqual(geoR.pointIds);
+        assertEveryPointMatchesItsOwnCoordinates(resFwd.body.forecast.points, canonicalSortedIds);
+        assertEveryPointMatchesItsOwnCoordinates(resRev.body.forecast.points, canonicalSortedIds);
+      });
+    }
+  }
+
+  it("cache sharing does NOT force two genuinely different real point sets together: selfoss<->budardalur (via-baulan) does NOT share a bucket across directions (hellisheidi-east vs hellisheidi-west)", async () => {
+    const geoF = resolveMixedRingWestfjordsGeometry("selfoss", "budardalur", "via-baulan");
+    const geoR = resolveMixedRingWestfjordsGeometry("budardalur", "selfoss", "via-baulan");
+    expect(geoF.pointIds).not.toEqual(geoR.pointIds);
+    const stub = mixedStubFetch({ segmentIds: geoF.idButurList, forecastPointCount: Math.max(geoF.pointIds.length, geoR.pointIds.length) });
+    global.fetch = stub.fn;
+    await Promise.all([
+      handler(makeReq("GET", { from: "selfoss", to: "budardalur", option: "via-baulan", geometryId: geoF.geometryId }), makeRes()),
+      handler(makeReq("GET", { from: "budardalur", to: "selfoss", option: "via-baulan", geometryId: geoR.geometryId }), makeRes()),
+    ]);
+    expect(stub.calls.segments).toBe(2);
+    expect(stub.calls.points).toBe(2);
+    expect(stub.calls.forecast).toBe(2);
+  });
+
+  it("the two options for the same pair never share a cache bucket -- reykjavik-raudavatn<->flokalundur, via-baulan vs via-hrutafjordur", async () => {
+    const geoBaulan = resolveMixedRingWestfjordsGeometry("reykjavik-raudavatn", "flokalundur", "via-baulan");
+    const geoHruta = resolveMixedRingWestfjordsGeometry("reykjavik-raudavatn", "flokalundur", "via-hrutafjordur");
+    const stub = mixedStubFetch({ segmentIds: geoBaulan.idButurList, forecastPointCount: Math.max(geoBaulan.pointIds.length, geoHruta.pointIds.length) });
+    global.fetch = stub.fn;
+    await Promise.all([
+      handler(makeReq("GET", { from: "reykjavik-raudavatn", to: "flokalundur", option: "via-baulan", geometryId: geoBaulan.geometryId }), makeRes()),
+      handler(makeReq("GET", { from: "reykjavik-raudavatn", to: "flokalundur", option: "via-hrutafjordur", geometryId: geoHruta.geometryId }), makeRes()),
+    ]);
+    expect(stub.calls.segments).toBe(2);
+    expect(stub.calls.points).toBe(2);
+    expect(stub.calls.forecast).toBe(2);
+  });
+
+  it("a repeated request within TTL makes zero new upstream calls", async () => {
+    const geo = resolveMixedRingWestfjordsGeometry("selfoss", "budardalur", "via-baulan");
+    const stub = mixedStubFetch({ segmentIds: geo.idButurList, forecastPointCount: geo.pointIds.length });
+    global.fetch = stub.fn;
+    await handler(makeReq("GET", { from: "selfoss", to: "budardalur", option: "via-baulan", geometryId: geo.geometryId }), makeRes());
+    const callsAfterFirst = { ...stub.calls };
+    await handler(makeReq("GET", { from: "selfoss", to: "budardalur", option: "via-baulan", geometryId: geo.geometryId }), makeRes());
+    expect(stub.calls).toEqual(callsAfterFirst);
+  });
+
+  it("forecast points are correctly mapped in real travel order, including the new Bröttubrekka point", async () => {
+    const geo = resolveMixedRingWestfjordsGeometry("selfoss", "budardalur", "via-baulan");
+    const stub = mixedStubFetch({ segmentIds: geo.idButurList, forecastPointCount: geo.pointIds.length });
+    global.fetch = stub.fn;
+    const res = makeRes();
+    await handler(makeReq("GET", { from: "selfoss", to: "budardalur", option: "via-baulan", geometryId: geo.geometryId }), res);
+    expect(res.body.forecast.points.map((p) => p.id)).toEqual(geo.pointIds);
+    expect(res.body.forecast.points.every((p) => p.available)).toBe(true);
+  });
+
+  it("a closure on the Westfjords-half never implies the ring-half sections are closed, and vice versa", async () => {
+    const geo = resolveMixedRingWestfjordsGeometry("selfoss", "budardalur", "via-baulan");
+    const closedId = geo.idButurList[geo.idButurList.length - 1];
+    const rows = geo.idButurList.map((id) => (id === closedId ? validSegmentRow(id, { AstandYfirbord: "LOKAD" }) : validSegmentRow(id)));
+    const stub = mixedStubFetch({ segmentIds: geo.idButurList, forecastPointCount: geo.pointIds.length });
+    stub.fn.mockImplementation((url) => {
+      const u = String(url);
+      if (u.includes("faerdpunktar")) return Promise.resolve(okJsonResponse([]));
+      if (u.includes("faerd2017_1")) return Promise.resolve(okJsonResponse(rows));
+      return Promise.resolve(okJsonResponse(mixedForecastApiResponse(geo.pointIds.length, { ...computeForecastWindow(), coordinates: new URL(u).searchParams.get("latitude").split(",").map((lat, i) => ({ lat: Number(lat), lon: Number(new URL(u).searchParams.get("longitude").split(",")[i]) })) })));
+    });
+    global.fetch = stub.fn;
+    const res = makeRes();
+    await handler(makeReq("GET", { from: "selfoss", to: "budardalur", option: "via-baulan", geometryId: geo.geometryId }), res);
+
+    const byId = new Map(res.body.roadSections.map((s) => [s.idButur, s]));
+    expect(byId.get(closedId).category).toBe("closed");
+    for (const id of geo.idButurList.filter((x) => x !== closedId)) {
+      expect(byId.get(id).category).toBe("passable");
+    }
   });
 });

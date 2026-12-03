@@ -1,0 +1,62 @@
+[
+  {
+    "scenario": "rvk-isafjordur-360-is",
+    "check": "both option radio(s) rendered",
+    "pass": true,
+    "detail": "count=2"
+  },
+  {
+    "scenario": "rvk-isafjordur-360-is",
+    "check": "the SHORTER option is pre-selected by default",
+    "pass": true,
+    "detail": "default=via-baulan checkedLabel=\"Um Bröttubrekku\""
+  },
+  {
+    "scenario": "rvk-isafjordur-360-is",
+    "check": "default option: page shows a largest-gap figure near the real computed 83.6km",
+    "pass": true,
+    "detail": "found=\"83,6 km\" realMaxGapKm=83.6 option=via-baulan lengthM=403173.2"
+  },
+  {
+    "scenario": "rvk-isafjordur-360-is",
+    "check": "other option: page shows a largest-gap figure near the real computed 154.8km",
+    "pass": true,
+    "detail": "found=\"154,8 km\" realMaxGapKm=154.8 option=via-hrutafjordur lengthM=483572.1"
+  },
+  {
+    "scenario": "rvk-isafjordur-360-is",
+    "check": "time slider rendered",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "scenario": "egilsstadir-isafjordur-1280-en",
+    "check": "both option radio(s) rendered",
+    "pass": true,
+    "detail": "count=2"
+  },
+  {
+    "scenario": "egilsstadir-isafjordur-1280-en",
+    "check": "the SHORTER option is pre-selected by default",
+    "pass": true,
+    "detail": "default=via-hrutafjordur checkedLabel=\"Via Hrútafjörður\""
+  },
+  {
+    "scenario": "egilsstadir-isafjordur-1280-en",
+    "check": "default option: page shows a largest-gap figure near the real computed 186.7km",
+    "pass": true,
+    "detail": "found=\"186.7 km\" realMaxGapKm=186.7 option=via-hrutafjordur lengthM=796151.0"
+  },
+  {
+    "scenario": "egilsstadir-isafjordur-1280-en",
+    "check": "other option: page shows a largest-gap figure near the real computed 83.6km",
+    "pass": true,
+    "detail": "found=\"83.6 km\" realMaxGapKm=83.6 option=via-baulan lengthM=816693.5"
+  },
+  {
+    "scenario": "egilsstadir-isafjordur-1280-en",
+    "check": "time slider rendered",
+    "pass": true,
+    "detail": ""
+  }
+]

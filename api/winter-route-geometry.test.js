@@ -774,11 +774,11 @@ describe("GET /api/winter-route-geometry -- Westfjords Bﾃｺﾃｰardalur<->Flﾃｳkalund
     expect(body.geometryId).not.toBe(forwardRes.body.geometryId);
   });
 
-  it("flokalundur is recognized ONLY paired with budardalur -- any other combination still gets the plain 400 unknown_place_id, never a 200 -- EXCEPT flokalundur<->flokalundur, which became same_place in the closure-implementation round (ticket #501 step 2, B1)", async () => {
+  it("flokalundur is recognized ONLY paired with budardalur -- any other combination still gets the plain 400 unknown_place_id, never a 200 -- EXCEPT flokalundur<->flokalundur (same_place, closure-implementation round, ticket #501 step 2, B1) and flokalundur<->hella (now a real mixed ring<->Westfjords pair, ticket #493 network-connection)", async () => {
     const res = makeRes();
     await handler(makeReq("GET", { from: "flokalundur", to: "hella" }), res);
-    expect(res.statusCode).toBe(400);
-    expect(res.body.error).toBe("unknown_place_id");
+    expect(res.statusCode).toBe(200);
+    expect(res.body.status).toBe("geometry_only");
 
     const res2 = makeRes();
     await handler(makeReq("GET", { from: "flokalundur", to: "flokalundur" }), res2);
@@ -862,18 +862,18 @@ describe("GET /api/winter-route-geometry -- Westfjords Flﾃｳkalundur<->ﾃ行afjﾃｶrﾃ
     expect(body.geometryId).not.toBe(forwardRes.body.geometryId);
   });
 
-  it("flokalundur<->isafjordur is the only new pair recognized -- flokalundur with anything else (including hella) still gets 400 unknown_place_id", async () => {
+  it("flokalundur<->isafjordur is the only new (Westfjords-only) pair recognized in this round -- flokalundur<->hella is now a real mixed ring<->Westfjords pair (ticket #493 network-connection), handled by its own separate branch", async () => {
     const res = makeRes();
     await handler(makeReq("GET", { from: "flokalundur", to: "hella" }), res);
-    expect(res.statusCode).toBe(400);
-    expect(res.body.error).toBe("unknown_place_id");
+    expect(res.statusCode).toBe(200);
+    expect(res.body.status).toBe("geometry_only");
 
     const res2 = makeRes();
     await handler(makeReq("GET", { from: "flokalundur", to: "junction-1-60-baulan" }), res2);
     expect(res2.statusCode).toBe(400);
   });
 
-  it("isafjordur keeps its existing contract with every pair outside the closure-implementation round's own six supported ids -- 200 unsupported endpoint_mapping_unavailable, never a 400; isafjordur<->budardalur and isafjordur<->isafjordur became geometry_only/same_place in that later round (ticket #501 step 2, B1/B2)", async () => {
+  it("isafjordur keeps its existing contract with every pair outside the closure-implementation round's own six supported ids -- 200 unsupported endpoint_mapping_unavailable, never a 400; isafjordur<->budardalur and isafjordur<->isafjordur became geometry_only/same_place in that later round (ticket #501 step 2, B1/B2); isafjordur<->hella and reykjavik-raudavatn<->isafjordur are now real mixed ring<->Westfjords pairs (ticket #493 network-connection), handled by their own separate branch", async () => {
     const res = makeRes();
     await handler(makeReq("GET", { from: "isafjordur", to: "budardalur" }), res);
     expect(res.statusCode).toBe(200);
@@ -882,12 +882,12 @@ describe("GET /api/winter-route-geometry -- Westfjords Flﾃｳkalundur<->ﾃ行afjﾃｶrﾃ
     const res2 = makeRes();
     await handler(makeReq("GET", { from: "isafjordur", to: "hella" }), res2);
     expect(res2.statusCode).toBe(200);
-    expect(res2.body.reason).toBe("endpoint_mapping_unavailable");
+    expect(res2.body.status).toBe("geometry_only");
 
     const res3 = makeRes();
     await handler(makeReq("GET", { from: "reykjavik-raudavatn", to: "isafjordur" }), res3);
     expect(res3.statusCode).toBe(200);
-    expect(res3.body.reason).toBe("endpoint_mapping_unavailable");
+    expect(res3.body.status).toBe("geometry_only");
 
     const res4 = makeRes();
     await handler(makeReq("GET", { from: "isafjordur", to: "isafjordur" }), res4);
@@ -984,7 +984,7 @@ describe("GET /api/winter-route-geometry -- Westfjords ﾃ行afjﾃｶrﾃｰur<->Hﾃｳlmavﾃｭ
     expect(res2.statusCode).toBe(400);
   });
 
-  it("holmavik and isafjordur keep their existing contract with every pair outside the closure-implementation round's own six supported ids -- 200 unsupported endpoint_mapping_unavailable, never a 400; holmavik<->budardalur and holmavik<->holmavik became geometry_only/same_place in that later round (ticket #501 step 2, B1/B2)", async () => {
+  it("holmavik and isafjordur keep their existing contract with every pair outside the closure-implementation round's own six supported ids -- 200 unsupported endpoint_mapping_unavailable, never a 400; holmavik<->budardalur and holmavik<->holmavik became geometry_only/same_place in that later round (ticket #501 step 2, B1/B2); isafjordur<->hella and reykjavik-raudavatn<->holmavik are now real mixed ring<->Westfjords pairs (ticket #493 network-connection), handled by their own separate branch", async () => {
     const res = makeRes();
     await handler(makeReq("GET", { from: "holmavik", to: "budardalur" }), res);
     expect(res.statusCode).toBe(200);
@@ -993,7 +993,7 @@ describe("GET /api/winter-route-geometry -- Westfjords ﾃ行afjﾃｶrﾃｰur<->Hﾃｳlmavﾃｭ
     const res2 = makeRes();
     await handler(makeReq("GET", { from: "isafjordur", to: "hella" }), res2);
     expect(res2.statusCode).toBe(200);
-    expect(res2.body.reason).toBe("endpoint_mapping_unavailable");
+    expect(res2.body.status).toBe("geometry_only");
 
     const res3 = makeRes();
     await handler(makeReq("GET", { from: "holmavik", to: "holmavik" }), res3);
@@ -1003,7 +1003,7 @@ describe("GET /api/winter-route-geometry -- Westfjords ﾃ行afjﾃｶrﾃｰur<->Hﾃｳlmavﾃｭ
     const res4 = makeRes();
     await handler(makeReq("GET", { from: "reykjavik-raudavatn", to: "holmavik" }), res4);
     expect(res4.statusCode).toBe(200);
-    expect(res4.body.reason).toBe("endpoint_mapping_unavailable");
+    expect(res4.body.status).toBe("geometry_only");
   });
 
   it("P8: the existing flokalundur<->isafjordur, flokalundur<->budardalur, and junction-1-60-baulan<->budardalur pairs' own responses are byte-identical/unchanged by this fourth region existing", async () => {
@@ -1321,13 +1321,18 @@ describe("GET /api/winter-route-geometry -- Westfjords Flﾃｳkalundur<->Patreksfjﾃ
     expect(body.geometryId).not.toBe(forwardRes.body.geometryId);
   });
 
-  it("flokalundur<->patreksfjordur is additive only -- flokalundur with anything other than budardalur/isafjordur/patreksfjordur/holmavik/talknafjordur still gets 400 unknown_place_id (flokalundur<->holmavik became geometry_only in the later closure-implementation round, ticket #501 step 2, B2)", async () => {
-    for (const to of ["hella", "junction-1-60-baulan", "junction-60-61-throskuldar"]) {
+  it("flokalundur<->patreksfjordur is additive only -- flokalundur with anything other than budardalur/isafjordur/patreksfjordur/holmavik/talknafjordur still gets 400 unknown_place_id (flokalundur<->holmavik became geometry_only in the later closure-implementation round, ticket #501 step 2, B2); flokalundur<->hella is now a real mixed ring<->Westfjords pair (ticket #493 network-connection), handled by its own separate branch", async () => {
+    for (const to of ["junction-1-60-baulan", "junction-60-61-throskuldar"]) {
       const res = makeRes();
       await handler(makeReq("GET", { from: "flokalundur", to }), res);
       expect(res.statusCode).toBe(400);
       expect(res.body.error).toBe("unknown_place_id");
     }
+
+    const hellaRes = makeRes();
+    await handler(makeReq("GET", { from: "flokalundur", to: "hella" }), hellaRes);
+    expect(hellaRes.statusCode).toBe(200);
+    expect(hellaRes.body.status).toBe("geometry_only");
   });
 
   it("patreksfjordur<->budardalur and patreksfjordur<->patreksfjordur became geometry_only/same_place in the later closure-implementation round (ticket #501 step 2, B1/B2) -- this round's own pair is additive only and unaffected", async () => {
@@ -1447,13 +1452,18 @@ describe("GET /api/winter-route-geometry -- Westfjords Patreksfjﾃｶrﾃｰur<->Tﾃ｡lkn
   });
 
   it("talknafjordur/patreksfjordur keep the existing gate with every pair outside the closure-implementation round's own six supported ids -- 200 unsupported for genuinely unmapped ids, 400 for junction-* with talknafjordur; isafjordur/budardalur/holmavik/flokalundur/talknafjordur-itself and patreksfjordur-itself all became geometry_only/same_place in that later round (ticket #501 step 2, B1/B2), so this round's own pair remains additive only and unaffected", async () => {
-    for (const to of ["bildudalur", "hella"]) {
-      const res = makeRes();
-      await handler(makeReq("GET", { from: "talknafjordur", to }), res);
-      expect(res.statusCode).toBe(200);
-      expect(res.body.status).toBe("unsupported");
-      expect(res.body.reason).toBe("endpoint_mapping_unavailable");
-    }
+    const resBildudalur = makeRes();
+    await handler(makeReq("GET", { from: "talknafjordur", to: "bildudalur" }), resBildudalur);
+    expect(resBildudalur.statusCode).toBe(200);
+    expect(resBildudalur.body.status).toBe("unsupported");
+    expect(resBildudalur.body.reason).toBe("endpoint_mapping_unavailable");
+
+    // talknafjordur<->hella is now a real mixed ring<->Westfjords pair
+    // (ticket #493 network-connection), handled by its own separate branch.
+    const resHella = makeRes();
+    await handler(makeReq("GET", { from: "talknafjordur", to: "hella" }), resHella);
+    expect(resHella.statusCode).toBe(200);
+    expect(resHella.body.status).toBe("geometry_only");
 
     for (const to of ["isafjordur", "budardalur", "holmavik"]) {
       const res = makeRes();
@@ -1885,7 +1895,7 @@ describe("GET /api/winter-route-geometry -- reykjavik-raudavatn<->budardalur (br
     expect(res.body.components).toBeUndefined();
   });
 
-  it("regression: not-yet-approved mixed pairs get the exact same unsupported response as before this round", async () => {
+  it("Ticket #493 network-connection: these mixed ring<->Westfjords pairs are now approved and geometry_only (previously the general tier-2 pilot branch's own endpoint_mapping_unavailable) -- reykjavik-raudavatn<->budardalur itself is untouched (own bridge branch, checked separately elsewhere)", async () => {
     for (const [from, to] of [
       ["selfoss", "budardalur"], ["egilsstadir", "budardalur"],
       ["reykjavik-raudavatn", "isafjordur"], ["reykjavik-raudavatn", "holmavik"],
@@ -1893,9 +1903,10 @@ describe("GET /api/winter-route-geometry -- reykjavik-raudavatn<->budardalur (br
       const res = makeRes();
       await handler(makeReq("GET", { from, to }), res);
       expect(res.statusCode).toBe(200);
-      expect(res.body.status).toBe("unsupported");
-      expect(res.body.reason).toBe("endpoint_mapping_unavailable");
-      expect(res.body.tier).toBe(2); // the general tier-2 pilot branch, unaffected by the bridge branch
+      expect(res.body.status).toBe("geometry_only");
+      expect(res.body.tier).toBeNull(); // cross-tier (blended ring + Westfjords), same convention as the bridge branch
+      expect(Array.isArray(res.body.options)).toBe(true);
+      expect(res.body.options.length).toBeGreaterThan(0);
     }
   });
 });

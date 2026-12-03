@@ -75,6 +75,7 @@ import {
   isRingOptionPair,
   isRingCompletionPair,
   isBridgePair,
+  isMixedRingWestfjordsPair,
   identityKindFor,
 } from "./winterRoutePairClassification";
 
@@ -588,6 +589,19 @@ function hasValidIdentityShape(data, from, to) {
   // bridgeVersion) is correctly rejected rather than accepted as if it
   // were a plain Westfjords response.
   if (kind === "bridge") return nonEmpty(data.regionVersion) && nonEmpty(data.datasetVersion) && nonEmpty(data.bridgeVersion) && noOption;
+  // Ticket #493 network-connection -- the 5th shape: datasetVersion,
+  // regionVersion, policyVersion, selectedOption (via-baulan|via-
+  // hrutafjordur) AND junctionVersion all together, never bridgeVersion.
+  if (kind === "mixed") {
+    return (
+      nonEmpty(data.regionVersion) &&
+      nonEmpty(data.datasetVersion) &&
+      nonEmpty(data.policyVersion) &&
+      nonEmpty(data.junctionVersion) &&
+      data.bridgeVersion === undefined &&
+      (data.selectedOption === "via-baulan" || data.selectedOption === "via-hrutafjordur")
+    );
+  }
   if (kind === "region") return nonEmpty(data.regionVersion) && noOption && data.datasetVersion === undefined;
   if (kind === "option") return noRegion && nonEmpty(data.datasetVersion) && nonEmpty(data.policyVersion) && (data.selectedOption === "south" || data.selectedOption === "north");
   if (kind === "generic") return nonEmpty(data.datasetVersion) && noRegion && noOption;
@@ -1438,6 +1452,12 @@ function WinterRouteGeometrySection({ t, lang, onAppliedChange }) {
   // (never re-derived client-side) is what the data request sends back.
   const isRingPair = Boolean(applied) && isRingOptionPair(applied.from, applied.to);
   const ringSelectedOption = isRingPair ? view?.payload?.selectedOption : null;
+  // Ticket #493 network-connection -- same P8a discipline as the ring
+  // pairs above: a mixed ring<->Westfjords pair is only data-eligible
+  // once the geometry response itself carries a resolved selectedOption
+  // (via-baulan|via-hrutafjordur), never hardcoded/re-derived client-side.
+  const isMixedPair = Boolean(applied) && isMixedRingWestfjordsPair(applied.from, applied.to);
+  const mixedSelectedOption = isMixedPair ? view?.payload?.selectedOption : null;
   // Ticket #492, direct-flow, C2 -- a fixed-route result IS the final
   // data already (one single fetch, no separate geometry+data two-step
   // at all) -- data-eligible the moment the request settles, with no
@@ -1452,9 +1472,10 @@ function WinterRouteGeometrySection({ t, lang, onAppliedChange }) {
         (isWinterRouteDataPair(applied.from, applied.to) ||
           isRingCompletionPair(applied.from, applied.to) ||
           isBridgePair(applied.from, applied.to) ||
-          (isRingPair && (ringSelectedOption === "south" || ringSelectedOption === "north")))));
+          (isRingPair && (ringSelectedOption === "south" || ringSelectedOption === "north")) ||
+          (isMixedPair && (mixedSelectedOption === "via-baulan" || mixedSelectedOption === "via-hrutafjordur")))));
   const dataGeometryId = isDataEligible && !isFixedRoute ? view.payload.geometryId : null;
-  const dataOption = isDataEligible && !isFixedRoute && isRingPair ? ringSelectedOption : null;
+  const dataOption = isDataEligible && !isFixedRoute ? (isRingPair ? ringSelectedOption : isMixedPair ? mixedSelectedOption : null) : null;
   const currentDataKey = isDataEligible && !isFixedRoute && dataGeometryId ? `${applied.from}|${applied.to}|${dataOption ?? ""}|${dataGeometryId}` : null;
   // Ticket #492, route-map -- a stable identity string for the map's own
   // fitBounds re-trigger (never the hour/popup state): fixed routes have

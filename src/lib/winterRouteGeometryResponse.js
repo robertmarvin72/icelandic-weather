@@ -8,7 +8,7 @@
 // importing from src/pages/ -- not a server/bundler boundary (both are
 // plain frontend modules bundled together), just avoiding a second
 // frontend copy of the same literal pair-key set.
-import { isBridgePair } from "../pages/winterRoutePairClassification";
+import { isBridgePair, isMixedRingWestfjordsPair } from "../pages/winterRoutePairClassification";
 //
 // Ticket #502 — pure helpers interpreting a real /api/winter-route-geometry
 // response (ticket #501) for the new "Velja staði" Frá/Til UI. No React, no
@@ -75,8 +75,12 @@ export function classifyWinterRouteGeometryResponse({ httpStatus, payload, appli
   // carries no components either). Every other pair still requires a
   // numeric `tier` on every status, unchanged -- this is never a
   // general relaxation of the rule.
-  const isBridgeApplied = isBridgePair(applied.from, applied.to);
-  if (isBridgeApplied) {
+  // Ticket #493 network-connection -- the mixed ring<->Westfjords pairs
+  // are a second cross-tier shape, same `tier: null` + 2-component
+  // envelope convention as the bridge pair (no single number could
+  // honestly describe this blended ring+Westfjords response either).
+  const isCrossTierApplied = isBridgePair(applied.from, applied.to) || isMixedRingWestfjordsPair(applied.from, applied.to);
+  if (isCrossTierApplied) {
     if (payload.tier !== null) return { outcome: WINTER_ROUTE_OUTCOME.ERROR };
     if (payload.status === "geometry_only" && (!Array.isArray(payload.components) || payload.components.length !== 2)) {
       return { outcome: WINTER_ROUTE_OUTCOME.ERROR };
@@ -156,9 +160,14 @@ export function winterRouteAccessPointShortFlag(payload, placeId) {
 }
 
 // P6(b): i18n key for an option's label, read by option.id, never the raw
-// English options[].label from the API.
+// English options[].label from the API. Ticket #493 network-connection --
+// via-baulan/via-hrutafjordur are the two mixed ring<->Westfjords junction
+// options, never south/north (that pair always keeps its own ring-
+// direction meaning).
 export function winterRouteOptionLabelKey(optionId) {
   if (optionId === "south") return "winterRouteOptionSouth";
   if (optionId === "north") return "winterRouteOptionNorth";
+  if (optionId === "via-baulan") return "winterRouteOptionViaBaulan";
+  if (optionId === "via-hrutafjordur") return "winterRouteOptionViaHrutafjordur";
   return "winterRouteOptionGeneric";
 }

@@ -145,6 +145,12 @@ export const winterRouteTranslations = {
     // actual places traversed.
     winterRouteOptionSouth: "Southern route",
     winterRouteOptionNorth: "Northern route",
+    // Ticket #493 network-connection -- the two mixed ring<->Westfjords
+    // junction options, named after the real place each junction sits at
+    // (Bröttubrekka/Hrútafjörður), never "Baulan"/"Hrútafjörður junction"
+    // internal codenames.
+    winterRouteOptionViaBaulan: "Via Bröttubrekka",
+    winterRouteOptionViaHrutafjordur: "Via Hrútafjörður",
     winterRouteOptionGeneric: "Option",
 
     // Ticket #503 — the first B<->H (Búðardalur<->Hólmavík) weather/road
@@ -307,6 +313,9 @@ export const winterRouteTranslations = {
     // Ticket #493 ring-option-limit v4 (C1, F1) -- sjá EN athugasemd að ofan.
     winterRouteOptionSouth: "Suðurleið",
     winterRouteOptionNorth: "Norðurleið",
+    // Ticket #493 network-connection -- sjá samsvarandi EN athugasemd að ofan.
+    winterRouteOptionViaBaulan: "Um Bröttubrekku",
+    winterRouteOptionViaHrutafjordur: "Um Hrútafjörð",
     winterRouteOptionGeneric: "Valkostur",
 
     // Ticket #503 — sjá samsvarandi EN athugasemd að ofan.
