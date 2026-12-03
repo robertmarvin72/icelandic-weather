@@ -252,6 +252,26 @@ export function resolveMixedRingWestfjordsOptions(from, to) {
 }
 
 // ---------------------------------------------------------------------
+// Ticket #493 road68-weather-point (approved-prompt-v1.md) -- one new
+// fixed point on the already-retained Road 68 line, to reduce the
+// Hrútafjörður-side largest point gap. Native EPSG:3057 x/y/z and
+// source/vertex read from the real retained dataset (independently
+// re-verified in mixedRingWestfjordsRoute.test.js); WGS84 computed
+// offline with the same EPSG:3057->WGS84 inverse formula as
+// src/lib/winterRouteProjection.js (never imported here -- bundler
+// boundary -- and independently re-verified in the test file, the same
+// technique winterRouteProjection.test.js itself uses, same convention
+// as BRIDGE_NEW_POINTS). Deliberately NOT called a "midpoint"/"weather
+// station"/"measurement" -- it is a point on the retained road line,
+// nothing more.
+const ROAD68_NEW_POINTS = [
+  {
+    id: "road68-route-point", labelIs: "Leiðarpunktur á vegi 68", labelEn: "Route point on Road 68",
+    lat: 65.46121354, lon: -21.35020994,
+    sourceId: 3278, vertexIndex: 27, nativeX: 391073.79987450974, nativeY: 553444.6370503665, nativeZ: 132.7855,
+  },
+];
+
 // Point membership + IdButur sections (data-endpoint needs), same
 // coordinate-presence technique as bridgeRoute.js/budardalurHolmavikRoute.js
 // (never the frozen-list technique ring-options uses -- there is no
@@ -259,7 +279,7 @@ export function resolveMixedRingWestfjordsOptions(from, to) {
 // its own single composed path, so real coordinate presence cannot be
 // mistakenly borrowed from a sibling alternative).
 const MIXED_FORECAST_POINTS_BY_ID = new Map();
-for (const p of [...RING_OPTION_POINTS, ...BRIDGE_NEW_POINTS, ...BUDARDALUR_HOLMAVIK_FORECAST_POINTS, ...WESTFJORDS_BATCH_POINTS, ...WESTFJORDS_COMPLETION_POINTS]) {
+for (const p of [...RING_OPTION_POINTS, ...BRIDGE_NEW_POINTS, ...BUDARDALUR_HOLMAVIK_FORECAST_POINTS, ...WESTFJORDS_BATCH_POINTS, ...WESTFJORDS_COMPLETION_POINTS, ...ROAD68_NEW_POINTS]) {
   if (!MIXED_FORECAST_POINTS_BY_ID.has(p.id)) MIXED_FORECAST_POINTS_BY_ID.set(p.id, p);
 }
 export const MIXED_FORECAST_POINTS = [...MIXED_FORECAST_POINTS_BY_ID.values()];
@@ -277,6 +297,17 @@ export const MIXED_FORECAST_POINTS = [...MIXED_FORECAST_POINTS_BY_ID.values()];
 // approved prompt's own "einfaldasta mynstri" instruction).
 const THROSKULDAR_IDS = new Set(["throskuldar-south-route", "throskuldar-pass-route"]);
 const THROSKULDAR_IDBUTUR = 907000037;
+
+// Ticket #493 road68-weather-point, P2 -- the new road68-route-point
+// counts as on-route only when the route's own real IdButur list
+// contains the real 907010037 (Laxárdalsheiði-Þambárvellir) section, same
+// guard pattern as THROSKULDAR_IDS above (belt-and-suspenders: the
+// literal native XY is independently confirmed unique -- measured 54/54
+// via-hrutafjordur offered routes carry both the coordinate AND the
+// IdButur together, 0/58 via-baulan carry either -- but the approved
+// prompt still requires the explicit IdButur confirmation, not XY alone).
+const ROAD68_POINT_IDS = new Set(["road68-route-point"]);
+const ROAD68_POINT_IDBUTUR = 907010037;
 
 const MIXED_NAME_EN = {
   "Skógstagl-Búðardalur": "Skógstagl–Búðardalur",
@@ -339,9 +370,11 @@ export function resolveMixedRingWestfjordsGeometry(from, to, option) {
     }
   });
   const hasThroskuldarSection = idButurOrder.includes(THROSKULDAR_IDBUTUR);
+  const hasRoad68Section = idButurOrder.includes(ROAD68_POINT_IDBUTUR);
   const onRoute = [];
   for (const p of MIXED_FORECAST_POINTS) {
     if (THROSKULDAR_IDS.has(p.id) && !hasThroskuldarSection) continue;
+    if (ROAD68_POINT_IDS.has(p.id) && !hasRoad68Section) continue;
     const idx = allCoords.findIndex((c) => c.x === p.nativeX && c.y === p.nativeY);
     if (idx !== -1) onRoute.push({ id: p.id, idx });
   }

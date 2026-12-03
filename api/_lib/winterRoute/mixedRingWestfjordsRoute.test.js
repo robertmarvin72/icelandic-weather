@@ -33,6 +33,33 @@ import {
 } from "./mixedRingWestfjordsRoute.js";
 import { loadGeometryDataset } from "./geometryDataset.js";
 import { loadWestfjordsRoad68HolmavikRegionDataset } from "./westfjordsRoad68HolmavikRegionDataset.js";
+import { loadWestfjordsCombinedRegionDataset } from "./westfjordsCombinedRegionDataset.js";
+
+// Independent re-derivation of the same offline Lambert Conformal Conic
+// 2SP inverse (GRS80), copied verbatim from bridgeRoute.test.js/
+// westfjordsCompletionRoute.test.js -- never imported from
+// src/lib/winterRouteProjection.js or mixedRingWestfjordsRoute.js itself.
+const A_ELL = 6378137.0, F_ELL = 1 / 298.257222101, E2_ELL = F_ELL * (2 - F_ELL), E_ELL = Math.sqrt(E2_ELL);
+const LAT0 = (65 * Math.PI) / 180, LON0 = (-19 * Math.PI) / 180, LAT1 = (64.25 * Math.PI) / 180, LAT2 = (65.75 * Math.PI) / 180;
+const X0 = 500000, Y0 = 500000;
+function mFunc(phi) { return Math.cos(phi) / Math.sqrt(1 - E2_ELL * Math.sin(phi) ** 2); }
+function tFunc(phi) { const s = Math.sin(phi); return Math.tan(Math.PI / 4 - phi / 2) / ((1 - E_ELL * s) / (1 + E_ELL * s)) ** (E_ELL / 2); }
+const m1 = mFunc(LAT1), m2 = mFunc(LAT2), t0 = tFunc(LAT0), t1 = tFunc(LAT1), t2 = tFunc(LAT2);
+const N_LCC = (Math.log(m1) - Math.log(m2)) / (Math.log(t1) - Math.log(t2));
+const FF = m1 / (N_LCC * t1 ** N_LCC);
+const RHO0 = A_ELL * FF * t0 ** N_LCC;
+function inverseWgs84(x, y) {
+  const dx = x - X0, dy = RHO0 - (y - Y0);
+  const rho = Math.sign(N_LCC) * Math.hypot(dx, dy);
+  const theta = Math.atan2(dx, dy) / N_LCC;
+  const t = (rho / (A_ELL * FF)) ** (1 / N_LCC);
+  let phi = Math.PI / 2 - 2 * Math.atan(t);
+  for (let i = 0; i < 10; i++) {
+    const s = Math.sin(phi);
+    phi = Math.PI / 2 - 2 * Math.atan(t * (((1 - E_ELL * s) / (1 + E_ELL * s)) ** (E_ELL / 2)));
+  }
+  return { lon: ((theta + LON0) * 180) / Math.PI, lat: (phi * 180) / Math.PI };
+}
 
 describe("isMixedRingWestfjordsPair -- the 29 ring<->Westfjords pairs (58 ordered directions)", () => {
   it("true for every ring*Westfjords combination except the reserved bridge pair", () => {
@@ -103,6 +130,141 @@ describe("the two real cross-tier junction node correspondences -- literal x/y/z
     expect(HRUTAFJORDUR_JUNCTION_VERSION).toMatch(/sourceId=1481/);
     expect(HRUTAFJORDUR_JUNCTION_VERSION).toMatch(/sourceId=3828/);
     expect(HRUTAFJORDUR_JUNCTION_VERSION).toMatch(/sourceId=1796/);
+  });
+});
+
+// Ticket #493 road68-weather-point (approved-prompt-v1.md) -- the one
+// new fixed point on the already-retained Road 68 line (source 3278
+// vertex 27, IdButur 907010037 "Laxárdalsheiði-Þambárvellir"), added to
+// reduce the Hrútafjörður-side largest point gap. P2: counts as on-route
+// only when BOTH the literal native XY is present on the real composed
+// path AND the route's own real IdButur list contains 907010037 (same
+// guard discipline as the F2 Þröskuldar fix).
+describe("road68-route-point (approved-prompt-v1.md, road68-weather-point) -- registry and membership", () => {
+  const combined = loadWestfjordsCombinedRegionDataset();
+  const line3278 = combined.lines.find((l) => l.sourceId === 3278);
+  const p = mixedForecastPoints(["road68-route-point"])[0];
+
+  it("native x/y/z is byte-identical to the real retained vertex 27 of line 3278, IdButur 907010037", () => {
+    expect(p.sourceId).toBe(3278);
+    expect(p.vertexIndex).toBe(27);
+    const v = line3278.vertices[p.vertexIndex];
+    expect(v.x).toBe(p.nativeX);
+    expect(v.y).toBe(p.nativeY);
+    expect(v.z).toBe(p.nativeZ);
+    expect(line3278.idbutur).toBe(907010037);
+  });
+
+  it("WGS84 is independently re-derived here to within 1e-7 deg of the cited reference (lat 65.46121354, lon -21.35020994)", () => {
+    const wgs = inverseWgs84(p.nativeX, p.nativeY);
+    expect(Math.abs(wgs.lat - 65.46121354)).toBeLessThanOrEqual(1e-7);
+    expect(Math.abs(wgs.lon - -21.35020994)).toBeLessThanOrEqual(1e-7);
+    expect(Math.abs(p.lat - 65.46121354)).toBeLessThanOrEqual(1e-7);
+    expect(Math.abs(p.lon - -21.35020994)).toBeLessThanOrEqual(1e-7);
+  });
+
+  it("the coordinate is unique within the retained data -- no other line's own vertex shares it (no ghost-point risk)", () => {
+    let matches = 0;
+    for (const line of combined.lines) {
+      for (const v of line.vertices) {
+        if (v.x === p.nativeX && v.y === p.nativeY) matches += 1;
+      }
+    }
+    expect(matches).toBe(1);
+  });
+
+  it("neutral naming -- never called a midpoint, weather station, or measurement", () => {
+    expect(p.labelIs).toBe("Leiðarpunktur á vegi 68");
+    expect(p.labelEn).toBe("Route point on Road 68");
+    expect(p.labelIs).not.toMatch(/miðpunkt|mæling|stöð/i);
+    expect(p.labelEn).not.toMatch(/midpoint|station|measurement/i);
+  });
+
+  it("membership across all 112 offered routes: exactly 54/54 via-hrutafjordur include it, 0/58 via-baulan do", () => {
+    let hrutaWith = 0, hrutaTotal = 0, baulanWith = 0, baulanTotal = 0;
+    for (const r of RING_PLACE_IDS) {
+      for (const w of WESTFJORDS_PLACE_IDS) {
+        if (r === "reykjavik-raudavatn" && w === "budardalur") continue;
+        for (const [from, to] of [[r, w], [w, r]]) {
+          for (const option of ["via-baulan", "via-hrutafjordur"]) {
+            const g = resolveMixedRingWestfjordsGeometry(from, to, option);
+            if (!g.ok) continue;
+            const has = g.pointIds.includes("road68-route-point");
+            if (option === "via-hrutafjordur") { hrutaTotal += 1; if (has) hrutaWith += 1; }
+            else { baulanTotal += 1; if (has) baulanWith += 1; }
+          }
+        }
+      }
+    }
+    expect({ hrutaWith, hrutaTotal, baulanWith, baulanTotal }).toEqual({ hrutaWith: 54, hrutaTotal: 54, baulanWith: 0, baulanTotal: 58 });
+  });
+
+  it("whenever it is included, the route's own real IdButur list also contains 907010037 (never XY alone)", () => {
+    for (const r of RING_PLACE_IDS) {
+      for (const w of WESTFJORDS_PLACE_IDS) {
+        if (r === "reykjavik-raudavatn" && w === "budardalur") continue;
+        for (const [from, to] of [[r, w], [w, r]]) {
+          const g = resolveMixedRingWestfjordsGeometry(from, to, "via-hrutafjordur");
+          if (!g.ok) continue;
+          if (g.pointIds.includes("road68-route-point")) {
+            expect(g.idButurList, `${from}->${to}`).toContain(907010037);
+          }
+        }
+      }
+    }
+  });
+
+  it("correct chainage order both directions (e.g. reykjavik-raudavatn<->flokalundur): neighbors are holtavorduheidi-route and throskuldar-pass-route either way", () => {
+    const fwd = resolveMixedRingWestfjordsGeometry("reykjavik-raudavatn", "flokalundur", "via-hrutafjordur");
+    const rev = resolveMixedRingWestfjordsGeometry("flokalundur", "reykjavik-raudavatn", "via-hrutafjordur");
+    const idxFwd = fwd.pointIds.indexOf("road68-route-point");
+    const idxRev = rev.pointIds.indexOf("road68-route-point");
+    expect(fwd.pointIds[idxFwd - 1]).toBe("holtavorduheidi-route");
+    expect(fwd.pointIds[idxFwd + 1]).toBe("throskuldar-pass-route");
+    expect(rev.pointIds[idxRev - 1]).toBe("throskuldar-pass-route");
+    expect(rev.pointIds[idxRev + 1]).toBe("holtavorduheidi-route");
+    expect(fwd.pointChainageKm["holtavorduheidi-route"]).toBeLessThan(fwd.pointChainageKm["road68-route-point"]);
+    expect(fwd.pointChainageKm["road68-route-point"]).toBeLessThan(fwd.pointChainageKm["throskuldar-pass-route"]);
+  });
+
+  it("the worst gap immediately adjacent to the new point, across all 112 routes, is ~93.4km (Jonesy's own figure); Hrútafjörður-side max point count is now 21 (was 20), overall max stays 24 (Baulan side, unaffected)", () => {
+    let worstLocalGap = 0;
+    let maxHrutaPoints = 0;
+    let overallMax = 0;
+    for (const r of RING_PLACE_IDS) {
+      for (const w of WESTFJORDS_PLACE_IDS) {
+        if (r === "reykjavik-raudavatn" && w === "budardalur") continue;
+        for (const [from, to] of [[r, w], [w, r]]) {
+          for (const option of ["via-baulan", "via-hrutafjordur"]) {
+            const g = resolveMixedRingWestfjordsGeometry(from, to, option);
+            if (!g.ok) continue;
+            overallMax = Math.max(overallMax, g.pointIds.length);
+            if (option === "via-hrutafjordur") maxHrutaPoints = Math.max(maxHrutaPoints, g.pointIds.length);
+            const idx = g.pointIds.indexOf("road68-route-point");
+            if (idx === -1) continue;
+            const before = idx > 0 ? g.pointChainageKm[g.pointIds[idx - 1]] : null;
+            const after = idx < g.pointIds.length - 1 ? g.pointChainageKm[g.pointIds[idx + 1]] : null;
+            const here = g.pointChainageKm["road68-route-point"];
+            if (before != null) worstLocalGap = Math.max(worstLocalGap, here - before);
+            if (after != null) worstLocalGap = Math.max(worstLocalGap, after - here);
+          }
+        }
+      }
+    }
+    expect(worstLocalGap).toBeCloseTo(93.4, 1);
+    expect(maxHrutaPoints).toBe(21);
+    expect(overallMax).toBe(24);
+  });
+
+  it("Ísafjörður/Djúp routes still have their own, unrelated 106.3km gap (vatnsfjardarhals-route<->sudavikurhlid-route), independent of this point", () => {
+    const g = resolveMixedRingWestfjordsGeometry("reykjavik-raudavatn", "isafjordur", "via-hrutafjordur");
+    expect(g.ok).toBe(true);
+    expect(g.pointIds).toContain("road68-route-point");
+    const idxA = g.pointIds.indexOf("vatnsfjardarhals-route");
+    const idxB = g.pointIds.indexOf("sudavikurhlid-route");
+    expect(idxA).toBeGreaterThanOrEqual(0);
+    expect(idxB).toBeGreaterThanOrEqual(0);
+    expect(g.pointChainageKm["sudavikurhlid-route"] - g.pointChainageKm["vatnsfjardarhals-route"]).toBeCloseTo(106.3, 1);
   });
 });
 
@@ -259,7 +421,14 @@ describe("resolveMixedRingWestfjordsGeometry -- full data shape", () => {
     expect(southIdx).toBeLessThan(passIdx);
   });
 
-  it("F2: after the fix, the real max point count across all 112 routes is 24 (not 25), and the Baulan/Hrútafjörður gap ranges match Jonesy's own re-measurement exactly", () => {
+  // Ticket #493 road68-weather-point (approved-prompt-v1.md, P4) --
+  // updated after the new road68-route-point (source 3278 v27, IdButur
+  // 907010037) reduced the Hrútafjörður-side largest-gap range from
+  // 128.6-186.7 km to 67.1-106.3 km (the remaining 106.3 km max is the
+  // unrelated Ísafjörður/Djúp gap, vatnsfjardarhals-route->
+  // sudavikurhlid-route -- untouched by this point). Overall max point
+  // count stays 24 (the Baulan side's own max, unaffected).
+  it("F2/road68: after both fixes, the real max point count across all 112 routes is still 24, and the Baulan/Hrútafjörður gap ranges match Jonesy's own re-measurement exactly", () => {
     let maxPoints = 0;
     const gaps = { "via-baulan": [], "via-hrutafjordur": [] };
     for (const r of RING_PLACE_IDS) {
@@ -281,8 +450,8 @@ describe("resolveMixedRingWestfjordsGeometry -- full data shape", () => {
     expect(maxPoints).toBe(24);
     expect(Math.min(...gaps["via-baulan"])).toBeCloseTo(64.4, 1);
     expect(Math.max(...gaps["via-baulan"])).toBeCloseTo(83.6, 1);
-    expect(Math.min(...gaps["via-hrutafjordur"])).toBeCloseTo(128.6, 1);
-    expect(Math.max(...gaps["via-hrutafjordur"])).toBeCloseTo(186.7, 1);
+    expect(Math.min(...gaps["via-hrutafjordur"])).toBeCloseTo(67.1, 1);
+    expect(Math.max(...gaps["via-hrutafjordur"])).toBeCloseTo(106.3, 1); // vatnsfjardarhals-route<->sudavikurhlid-route (Djúpið), unrelated to road68-route-point
   });
 
   it("egilsstadir->isafjordur, via-hrutafjordur: real data, no estimated connector needed on this particular route", () => {
@@ -340,6 +509,23 @@ describe("mixedCacheKey -- canonical real point-set/IdButur-base, never geometry
     const baulanKey = mixedCacheKey("via-baulan", baulan.pointIds, baulan.idButurList, baulan.datasetVersion, baulan.regionVersion, baulan.junctionVersion);
     const hrutaKey = mixedCacheKey("via-hrutafjordur", hruta.pointIds, hruta.idButurList, hruta.datasetVersion, hruta.regionVersion, hruta.junctionVersion);
     expect(baulanKey).not.toBe(hrutaKey);
+  });
+
+  // Ticket #493 road68-weather-point, P3 -- "no new geometry/policy
+  // version is needed for the new point: the cache key already includes
+  // the point set." This proves it: the OLD point set (reconstructed as
+  // it was before road68-route-point existed, same pair/direction/
+  // option/versions otherwise) produces a DIFFERENT cache key than the
+  // real, current one -- so any stale cache entry from before this point
+  // existed can never be served to a request expecting the new point
+  // set, with no explicit version bump required anywhere.
+  it("the OLD point set (without road68-route-point) never shares a bucket with the NEW point set for the same pair/direction/option", () => {
+    const g = resolveMixedRingWestfjordsGeometry("reykjavik-raudavatn", "flokalundur", "via-hrutafjordur");
+    expect(g.pointIds).toContain("road68-route-point");
+    const oldPointIds = g.pointIds.filter((id) => id !== "road68-route-point");
+    const newKey = mixedCacheKey("via-hrutafjordur", g.pointIds, g.idButurList, g.datasetVersion, g.regionVersion, g.junctionVersion);
+    const oldKey = mixedCacheKey("via-hrutafjordur", oldPointIds, g.idButurList, g.datasetVersion, g.regionVersion, g.junctionVersion);
+    expect(newKey).not.toBe(oldKey);
   });
 });
 

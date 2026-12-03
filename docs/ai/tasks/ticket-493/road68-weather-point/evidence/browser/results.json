@@ -1,0 +1,38 @@
+[
+  {
+    "scenario": "egilsstadir-isafjordur-360-is",
+    "check": "egilsstadir->isafjordur (default, via-hrutafjordur): new point visible",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "scenario": "egilsstadir-isafjordur-360-is",
+    "check": "after swap (isafjordur->egilsstadir, via-hrutafjordur): new point still visible, correct position",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "scenario": "egilsstadir-isafjordur-360-is",
+    "check": "via-baulan: new point NOT shown (out of path)",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "scenario": "egilsstadir-isafjordur-1280-en",
+    "check": "egilsstadir->isafjordur (default, via-hrutafjordur): new point visible",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "scenario": "egilsstadir-isafjordur-1280-en",
+    "check": "after swap (isafjordur->egilsstadir, via-hrutafjordur): new point still visible, correct position",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "scenario": "egilsstadir-isafjordur-1280-en",
+    "check": "via-baulan: new point NOT shown (out of path)",
+    "pass": true,
+    "detail": ""
+  }
+]
