@@ -1,0 +1,48 @@
+[
+  {
+    "from": "siglufjordur",
+    "to": "saudarkrokur",
+    "geometryStatus": "geometry_only",
+    "option": "west76:direct",
+    "options": [
+      "west76:direct",
+      "east82:direct"
+    ],
+    "lengthM": 92775.51077850575,
+    "componentTiers": [
+      0
+    ],
+    "forecastAvailable": true,
+    "roadAvailable": true,
+    "pointIds": [
+      "siglufjordur-route",
+      "saudarkrokur-route"
+    ]
+  },
+  {
+    "from": "siglufjordur",
+    "to": "egilsstadir",
+    "geometryStatus": "geometry_only",
+    "option": "east82:via-akureyri",
+    "options": [
+      "east82:via-akureyri"
+    ],
+    "lengthM": 321124.81751400273,
+    "componentTiers": [
+      0,
+      2
+    ],
+    "forecastAvailable": true,
+    "roadAvailable": true,
+    "pointIds": [
+      "siglufjordur-route",
+      "ljosavatnsskard-route",
+      "myvatnsheidi-route",
+      "myvatnsoraefi-route",
+      "biskupshals-route",
+      "haereksstadir-route",
+      "fellabaer-route",
+      "egilsstadir-route"
+    ]
+  }
+]

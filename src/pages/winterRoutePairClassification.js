@@ -158,6 +158,7 @@ export function isValidAkranesOption(from, to, option) {
 // cross-tier shape, never folded into `isWinterRouteDataPair`). Used so
 // the UI can reject a malformed/blended response, not just a missing one.
 export function identityKindFor(from, to) {
+  if (isSiglufjordurPair(from,to)) return "siglufjordur";
   if (isVarmahlidPair(from,to)) return "varmahlid";
   if (isSaudarkrokurPair(from,to)) return "saudarkrokur";
   if (isSkagastrondPair(from,to)) return "skagastrond";
@@ -274,3 +275,11 @@ export function isVarmahlidPair(from,to) {
  return ["saudarkrokur","skagastrond","blonduos","hvammstangi","sudavik","bolungarvik","thingeyri","bildudalur","reykholar","drangsnes"].includes(other) || SNAEFELLSNES_NETWORK_IDS.has(other);
 }
 export const isValidVarmahlidOption = isValidBlonduosOption;
+
+export function isSiglufjordurPair(from,to) {
+ const other=from==="siglufjordur"?to:to==="siglufjordur"?from:null;
+ return ["varmahlid","saudarkrokur","skagastrond","blonduos","hvammstangi","sudavik","bolungarvik","thingeyri","bildudalur","reykholar","drangsnes"].includes(other) || SNAEFELLSNES_NETWORK_IDS.has(other);
+}
+export function isValidSiglufjordurOption(option) {
+ return typeof option === "string" && ["west76:", "east82:"].some(prefix=>option.startsWith(prefix) && isValidBlonduosOption(option.slice(prefix.length)));
+}

@@ -1,0 +1,165 @@
+[
+  {
+    "from": "siglufjordur",
+    "to": "saudarkrokur",
+    "lang": "is",
+    "width": 360,
+    "pass": true,
+    "samePlace": true,
+    "options": 2,
+    "calls": [
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "siglufjordur",
+          "to": "saudarkrokur"
+        },
+        "status": 200,
+        "selectedOption": "west76:direct"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "siglufjordur",
+          "to": "saudarkrokur",
+          "geometryId": "2fe5c84c0d7516f5e5a09e373a359a16",
+          "option": "west76:direct"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "west76:direct",
+        "pointIds": [
+          "siglufjordur-route",
+          "saudarkrokur-route"
+        ]
+      },
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "siglufjordur",
+          "to": "saudarkrokur",
+          "option": "east82:direct"
+        },
+        "status": 200,
+        "selectedOption": "east82:direct"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "siglufjordur",
+          "to": "saudarkrokur",
+          "geometryId": "a88be4946d7e543df67c0350f21b4357",
+          "option": "east82:direct"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "east82:direct",
+        "pointIds": [
+          "siglufjordur-route",
+          "oxnadalsheidi-route",
+          "kjalkavegur-route",
+          "varmahlid-route",
+          "saudarkrokur-route"
+        ]
+      },
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "saudarkrokur",
+          "to": "siglufjordur"
+        },
+        "status": 200,
+        "selectedOption": "west76:direct"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "saudarkrokur",
+          "to": "siglufjordur",
+          "geometryId": "6df8642d8ef6095f72e1f32123c39198",
+          "option": "west76:direct"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "west76:direct",
+        "pointIds": [
+          "saudarkrokur-route",
+          "siglufjordur-route"
+        ]
+      }
+    ]
+  },
+  {
+    "from": "siglufjordur",
+    "to": "egilsstadir",
+    "lang": "en",
+    "width": 1280,
+    "pass": true,
+    "samePlace": true,
+    "options": 0,
+    "calls": [
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "siglufjordur",
+          "to": "egilsstadir"
+        },
+        "status": 200,
+        "selectedOption": "east82:via-akureyri"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "siglufjordur",
+          "to": "egilsstadir",
+          "geometryId": "5a74dd6796738985483ceffa37b3d161",
+          "option": "east82:via-akureyri"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "east82:via-akureyri",
+        "pointIds": [
+          "siglufjordur-route",
+          "ljosavatnsskard-route",
+          "myvatnsheidi-route",
+          "myvatnsoraefi-route",
+          "biskupshals-route",
+          "haereksstadir-route",
+          "fellabaer-route",
+          "egilsstadir-route"
+        ]
+      },
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "egilsstadir",
+          "to": "siglufjordur"
+        },
+        "status": 200,
+        "selectedOption": "east82:via-akureyri"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "egilsstadir",
+          "to": "siglufjordur",
+          "geometryId": "621cf9d22a1ab2722103574c1486ff8b",
+          "option": "east82:via-akureyri"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "east82:via-akureyri",
+        "pointIds": [
+          "egilsstadir-route",
+          "fellabaer-route",
+          "haereksstadir-route",
+          "biskupshals-route",
+          "myvatnsoraefi-route",
+          "myvatnsheidi-route",
+          "ljosavatnsskard-route",
+          "siglufjordur-route"
+        ]
+      }
+    ]
+  }
+]
