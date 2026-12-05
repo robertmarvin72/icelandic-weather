@@ -1,0 +1,172 @@
+[
+  {
+    "from": "blonduos",
+    "to": "hvammstangi",
+    "lang": "is",
+    "width": 360,
+    "pass": true,
+    "samePlace": true,
+    "options": 0,
+    "calls": [
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "blonduos",
+          "to": "hvammstangi"
+        },
+        "status": 200,
+        "selectedOption": "direct"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "blonduos",
+          "to": "hvammstangi",
+          "geometryId": "65510ca42c789bc2db386c5b24ec3603",
+          "option": "direct"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "direct",
+        "pointIds": [
+          "blonduos-route",
+          "gljufura-route",
+          "hvammstangi-route"
+        ]
+      },
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "hvammstangi",
+          "to": "blonduos"
+        },
+        "status": 200,
+        "selectedOption": "direct"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "hvammstangi",
+          "to": "blonduos",
+          "geometryId": "5f98f69642fba92c1f481a6e1d304959",
+          "option": "direct"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "direct",
+        "pointIds": [
+          "hvammstangi-route",
+          "gljufura-route",
+          "blonduos-route"
+        ]
+      }
+    ]
+  },
+  {
+    "from": "blonduos",
+    "to": "stykkisholmur",
+    "lang": "en",
+    "width": 1280,
+    "pass": true,
+    "samePlace": true,
+    "options": 2,
+    "calls": [
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "blonduos",
+          "to": "stykkisholmur"
+        },
+        "status": 200,
+        "selectedOption": "via-skogarstrond"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "blonduos",
+          "to": "stykkisholmur",
+          "geometryId": "e944282a174aaa0984741119b5f6dd1a",
+          "option": "via-skogarstrond"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "via-skogarstrond",
+        "pointIds": [
+          "blonduos-route",
+          "gljufura-route",
+          "holtavorduheidi-route",
+          "nordura-route",
+          "brottubrekka-route",
+          "snaefellsnes-904340037-route",
+          "snaefellsnes-904320037-route",
+          "stykkisholmur-route"
+        ]
+      },
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "blonduos",
+          "to": "stykkisholmur",
+          "option": "via-vegamot"
+        },
+        "status": 200,
+        "selectedOption": "via-vegamot"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "blonduos",
+          "to": "stykkisholmur",
+          "geometryId": "c1dbeb946f8fa4675ee7d733b81b4a9b",
+          "option": "via-vegamot"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "via-vegamot",
+        "pointIds": [
+          "blonduos-route",
+          "gljufura-route",
+          "holtavorduheidi-route",
+          "nordura-route",
+          "borgarnes-route",
+          "snaefellsnes-904260037-route",
+          "snaefellsnes-454040037-route",
+          "snaefellsnes-904270037-route",
+          "snaefellsnes-904330037-route",
+          "snaefellsnes-904320037-route",
+          "stykkisholmur-route"
+        ]
+      },
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "stykkisholmur",
+          "to": "blonduos"
+        },
+        "status": 200,
+        "selectedOption": "via-skogarstrond"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "stykkisholmur",
+          "to": "blonduos",
+          "geometryId": "4b68e668ff63d6dcaffd9309ffddca93",
+          "option": "via-skogarstrond"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "via-skogarstrond",
+        "pointIds": [
+          "stykkisholmur-route",
+          "snaefellsnes-904320037-route",
+          "snaefellsnes-904340037-route",
+          "brottubrekka-route",
+          "holtavorduheidi-route",
+          "gljufura-route",
+          "blonduos-route"
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,331 @@
+{
+  "selection": {
+    "status": "SELECTED_PRODUCT_APPROACH",
+    "selection_basis": "MAP_PRODUCT_APPROVED_VIA_PROMPT",
+    "source": {
+      "database": "acquisition-raw",
+      "idferill": 2593,
+      "stored_field": "end",
+      "file": "docs/ai/tasks/ticket-500/acquisition/samples/raw-BATCH-5.json",
+      "sha256": "51389c9224cdf898f858d639517d1240d5383738ab4229095d966b7d62fabbe6",
+      "objectid": 5668,
+      "tier": -1
+    },
+    "wgs84": {
+      "latitude": 65.65634119,
+      "longitude": -20.28373541,
+      "crs": "EPSG:4326"
+    },
+    "access_status": "EXACT_GAP",
+    "approach_is": "Punktur við Hringveg og Flóðabakka á Blönduósi.",
+    "approach_en": "Point at Hringvegur and Flóðabakki in Blönduós.",
+    "map_recommendation_reason": "Vörupunktur valinn eftir Ripley kortaskoðun (MAP_PRODUCT_APPROVED_VIA_PROMPT); retained source-hnútur IDFERILL 2593 (OBJECTID 5668, tier -1, end). Kortastoð er fyrir vöruval, ekki staðfesting á ytri graph-tengingu, akstursstefnu eða bæjarmörkum. Access_status EXACT_GAP.",
+    "map_reference": "docs/ai/tasks/ticket-500/remaining-map-selection/map-review.md",
+    "map_observation": {
+      "source_role": "RIPLEY_VISUAL_CHECK",
+      "url": "https://www.openstreetmap.org/?mlat=65.65634119&mlon=-20.28373541#map=15/65.659/-20.285",
+      "observation": "Pinninn við veg1/731 í byggð sunnan Blöndu."
+    }
+  },
+  "endpoint": {
+    "placeId": "blonduos",
+    "x": 440934.306,
+    "y": 573775.47
+  },
+  "sourceId": 2593,
+  "vertexIndex": 1,
+  "datasetVersion": "f64c379cd8d029922c705bb14a9fa61b0f340358aa29235a7bf4cd639858f92a",
+  "endpointEvidence": {
+    "approvedObjectId": 5668,
+    "approvedTier": -1,
+    "approvedVertices": 55,
+    "runtimeSourceObjectId": 1155,
+    "runtimeTier": 2,
+    "runtimeVertices": 2,
+    "sameWgs84": true,
+    "projectionGapM": 0.0018414006345830625,
+    "sourceZ": 14.483
+  },
+  "rows": [
+    {
+      "from": "blonduos",
+      "to": "reykjavik-raudavatn",
+      "default": "n-cut-policy",
+      "offered": [
+        "n-cut-policy"
+      ],
+      "candidates": [
+        {
+          "id": "n-cut-policy",
+          "lengthM": 230344.99865275488,
+          "status": "geometry_only"
+        },
+        {
+          "id": "uncut-policy",
+          "lengthM": 1050969.3844664986,
+          "status": "geometry_only"
+        }
+      ]
+    },
+    {
+      "from": "reykjavik-raudavatn",
+      "to": "blonduos",
+      "default": "n-cut-policy",
+      "offered": [
+        "n-cut-policy"
+      ],
+      "candidates": [
+        {
+          "id": "n-cut-policy",
+          "lengthM": 230170.7472465306,
+          "status": "geometry_only"
+        },
+        {
+          "id": "uncut-policy",
+          "lengthM": 1050863.7637927893,
+          "status": "geometry_only"
+        }
+      ]
+    },
+    {
+      "from": "blonduos",
+      "to": "selfoss",
+      "default": "n-cut-policy",
+      "offered": [
+        "n-cut-policy"
+      ],
+      "candidates": [
+        {
+          "id": "n-cut-policy",
+          "lengthM": 275327.1376127885,
+          "status": "geometry_only"
+        },
+        {
+          "id": "uncut-policy",
+          "lengthM": 1005867.5749638957,
+          "status": "geometry_only"
+        }
+      ]
+    },
+    {
+      "from": "selfoss",
+      "to": "blonduos",
+      "default": "n-cut-policy",
+      "offered": [
+        "n-cut-policy"
+      ],
+      "candidates": [
+        {
+          "id": "n-cut-policy",
+          "lengthM": 275269.9253310748,
+          "status": "geometry_only"
+        },
+        {
+          "id": "uncut-policy",
+          "lengthM": 1005878.993414697,
+          "status": "geometry_only"
+        }
+      ]
+    },
+    {
+      "from": "blonduos",
+      "to": "hella",
+      "default": "n-cut-policy",
+      "offered": [
+        "n-cut-policy"
+      ],
+      "candidates": [
+        {
+          "id": "n-cut-policy",
+          "lengthM": 311023.6791682367,
+          "status": "geometry_only"
+        },
+        {
+          "id": "uncut-policy",
+          "lengthM": 970223.9035198152,
+          "status": "geometry_only"
+        }
+      ]
+    },
+    {
+      "from": "hella",
+      "to": "blonduos",
+      "default": "n-cut-policy",
+      "offered": [
+        "n-cut-policy"
+      ],
+      "candidates": [
+        {
+          "id": "n-cut-policy",
+          "lengthM": 310916.10278056626,
+          "status": "geometry_only"
+        },
+        {
+          "id": "uncut-policy",
+          "lengthM": 970188.8295841746,
+          "status": "geometry_only"
+        }
+      ]
+    },
+    {
+      "from": "blonduos",
+      "to": "egilsstadir",
+      "default": "uncut-policy",
+      "offered": [
+        "uncut-policy"
+      ],
+      "candidates": [
+        {
+          "id": "uncut-policy",
+          "lengthM": 385200.0973353766,
+          "status": "geometry_only"
+        },
+        {
+          "id": "n-cut-policy",
+          "lengthM": 896006.0336921087,
+          "status": "geometry_only"
+        }
+      ]
+    },
+    {
+      "from": "egilsstadir",
+      "to": "blonduos",
+      "default": "uncut-policy",
+      "offered": [
+        "uncut-policy"
+      ],
+      "candidates": [
+        {
+          "id": "uncut-policy",
+          "lengthM": 385200.09733537666,
+          "status": "geometry_only"
+        },
+        {
+          "id": "n-cut-policy",
+          "lengthM": 895937.402959594,
+          "status": "geometry_only"
+        }
+      ]
+    },
+    {
+      "from": "blonduos",
+      "to": "seydisfjordur",
+      "default": "uncut-policy",
+      "offered": [
+        "uncut-policy"
+      ],
+      "candidates": [
+        {
+          "id": "uncut-policy",
+          "lengthM": 409348.95821631874,
+          "status": "geometry_only"
+        },
+        {
+          "id": "n-cut-policy",
+          "lengthM": 920154.8945730509,
+          "status": "geometry_only"
+        }
+      ]
+    },
+    {
+      "from": "seydisfjordur",
+      "to": "blonduos",
+      "default": "uncut-policy",
+      "offered": [
+        "uncut-policy"
+      ],
+      "candidates": [
+        {
+          "id": "uncut-policy",
+          "lengthM": 409348.9582163189,
+          "status": "geometry_only"
+        },
+        {
+          "id": "n-cut-policy",
+          "lengthM": 920086.2638405361,
+          "status": "geometry_only"
+        }
+      ]
+    },
+    {
+      "from": "blonduos",
+      "to": "borgarnes",
+      "default": "n-cut-policy",
+      "offered": [
+        "n-cut-policy"
+      ],
+      "candidates": [
+        {
+          "id": "n-cut-policy",
+          "lengthM": 163733.60867201566,
+          "status": "geometry_only"
+        },
+        {
+          "id": "uncut-policy",
+          "lengthM": 1117420.6061430592,
+          "status": "geometry_only"
+        }
+      ]
+    },
+    {
+      "from": "borgarnes",
+      "to": "blonduos",
+      "default": "n-cut-policy",
+      "offered": [
+        "n-cut-policy"
+      ],
+      "candidates": [
+        {
+          "id": "n-cut-policy",
+          "lengthM": 163720.43501951138,
+          "status": "geometry_only"
+        },
+        {
+          "id": "uncut-policy",
+          "lengthM": 1117476.0632230693,
+          "status": "geometry_only"
+        }
+      ]
+    },
+    {
+      "from": "blonduos",
+      "to": "hvammstangi",
+      "default": "uncut-policy",
+      "offered": [
+        "uncut-policy"
+      ],
+      "candidates": [
+        {
+          "id": "uncut-policy",
+          "lengthM": 56844.87250171237,
+          "status": "geometry_only"
+        },
+        {
+          "id": "n-cut-policy",
+          "lengthM": 1235982.1799892043,
+          "status": "geometry_only"
+        }
+      ]
+    },
+    {
+      "from": "hvammstangi",
+      "to": "blonduos",
+      "default": "uncut-policy",
+      "offered": [
+        "uncut-policy"
+      ],
+      "candidates": [
+        {
+          "id": "uncut-policy",
+          "lengthM": 56844.87250171236,
+          "status": "geometry_only"
+        },
+        {
+          "id": "n-cut-policy",
+          "lengthM": 1236050.8107217182,
+          "status": "geometry_only"
+        }
+      ]
+    }
+  ]
+}

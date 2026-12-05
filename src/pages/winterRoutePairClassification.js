@@ -158,6 +158,7 @@ export function isValidAkranesOption(from, to, option) {
 // cross-tier shape, never folded into `isWinterRouteDataPair`). Used so
 // the UI can reject a malformed/blended response, not just a missing one.
 export function identityKindFor(from, to) {
+  if (isBlonduosPair(from,to)) return "blonduos";
   if (isHvammstangiPair(from,to)) return "hvammstangi";
   if (isDrangsnesPair(from,to)) return "drangsnes";
   if (isReykholarPair(from,to)) return "reykholar";
@@ -240,4 +241,13 @@ export function isHvammstangiPair(from,to) {
 }
 export function isValidHvammstangiOption(option) {
  return ["via-holtavorduheidi","via-akureyri","via-vegamot","via-skogarstrond","via-baulan","via-hrutafjordur","halfdan:via-baulan","halfdan:via-hrutafjordur","airport63:via-baulan","airport63:via-hrutafjordur"].includes(option);
+}
+
+// #493: Blönduós is an existing ring vertex, separate from the Road 72 family.
+export function isBlonduosPair(from,to) {
+ const other=from==="blonduos"?to:to==="blonduos"?from:null;
+ return ["hvammstangi","sudavik","bolungarvik","thingeyri","bildudalur","reykholar","drangsnes"].includes(other) || SNAEFELLSNES_NETWORK_IDS.has(other);
+}
+export function isValidBlonduosOption(option) {
+ return option==="direct" || isValidHvammstangiOption(option);
 }

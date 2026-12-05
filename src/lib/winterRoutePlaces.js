@@ -1,6 +1,6 @@
 // src/lib/winterRoutePlaces.js
 //
-// UI-facing Frá/Til list: 23 general network places plus legacy Vík.
+// UI-facing Frá/Til list: 24 general network places plus legacy Vík.
 // Maintained independently of server_data; tests cross-check canonical
 // names without bundling backend JSON into the frontend. Groups are
 // presentation only, not routing allowlists: cross-group routes are
@@ -35,6 +35,7 @@ export const WINTER_ROUTE_GROUP_GENERAL = "general";
 // Rauðavatn), not the city centre, same distinction places.json's own
 // `approach` field for this id already makes.
 export const WINTER_ROUTE_PLACES = [
+  { id: "blonduos", nameIs: "Blönduós", nameEn: "Blönduós", group: WINTER_ROUTE_GROUP_GENERAL },
   { id: "hvammstangi", nameIs: "Hvammstangi", nameEn: "Hvammstangi", group: WINTER_ROUTE_GROUP_GENERAL },
   { id: "drangsnes", nameIs: "Drangsnes", nameEn: "Drangsnes", group: WINTER_ROUTE_GROUP_GENERAL },
   { id: "reykholar", nameIs: "Reykhólar", nameEn: "Reykhólar", group: WINTER_ROUTE_GROUP_GENERAL },

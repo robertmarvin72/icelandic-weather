@@ -53,13 +53,19 @@ export function resolveHvammstangiOptions(from, to) {
   const localRaw = composeGeometryPath({ crs: "EPSG:3057", tier: 0, lines: loadHvammstangiRegionDataset().lines, from: forward ? endpoint : junction.local, to: forward ? junction.local : endpoint });
   if (localRaw.status !== "geometry_only") return { ok: false, reason: localRaw.reason };
   const localLeg = { tier: 0, result: { ...localRaw, linesById: new Map(region.lines.map(l => [l.sourceId, l])) } };
+  const { candidates, offered } = composeRetainedRingCandidates({ ds, junction, localLeg, forward, other, contextForApproach: contextRegion });
+  return { ok: true, ds, candidates, offered, default: offered[0] ?? null, datasetVersion: ds.ring.datasetVersion, snaefellsnesRegionVersion: ds.version, hvammstangiVersion: hash({ version: ds.version, junction }) };
+}
+
+// Small raw-ring-point reuse surface. Existing caller retains its own versions/identity.
+export function composeRetainedRingCandidates({ ds, junction, localLeg = null, forward, other, contextForApproach }) {
   const candidates = new Map();
   function add(id, remaining) {
     if (remaining.some(l => !l)) return;
-    const g = assembleSnaefellsnesLegs(forward ? [localLeg, ...remaining] : [...remaining, localLeg]);
+    const g = assembleSnaefellsnesLegs(forward ? [...(localLeg ? [localLeg] : []), ...remaining] : [...remaining, ...(localLeg ? [localLeg] : [])]);
     if (g && (!candidates.has(id) || g.lengthM < candidates.get(id).lengthM)) candidates.set(id, g);
   }
-  if (RING_PLACE_IDS.has(other) || other === "akranes") {
+  if (RING_PLACE_IDS.has(other) || other === "akranes" || other === "hvammstangi") {
     for (const option of ["south", "north"]) {
       // N-cut names describe the old cut policy, not compass directions here.
       const id = option === "north" ? "via-holtavorduheidi" : "via-akureyri";
@@ -67,16 +73,27 @@ export function resolveHvammstangiOptions(from, to) {
         const g = composeAkranesApproachToPoint(junction.ring, !forward, option);
         if (g.ok) add(id, g.legs);
       } else {
-        const target = other === "borgarnes" ? borgarnesEndpointPoint(ds.ring) : other;
+        const hv = other === "hvammstangi" ? loadHvammstangiRegionDataset() : null;
+        const hvJunction = hv ? hvammstangiJunction(ds.ring) : null;
+        const target = hv ? hvJunction.ring : other === "borgarnes" ? borgarnesEndpointPoint(ds.ring) : other;
         const fn = option === "south" ? composeSouthViaNCut : composeNorthViaNCut;
         const g = forward ? fn(junction.ring, target, ds.ring) : fn(target, junction.ring, ds.ring);
-        if (g.status === "geometry_only") add(id, [{ tier: 2, result: g }]);
+        if (g.status !== "geometry_only") continue;
+        const ringLeg = { tier: 2, result: g };
+        if (hv) {
+          const raw = composeGeometryPath({ crs: "EPSG:3057", tier: 0, lines: hv.lines, from: forward ? hvJunction.local : hv.endpoint, to: forward ? hv.endpoint : hvJunction.local });
+          if (raw.status !== "geometry_only") continue;
+          const hvLeg = { tier: 0, result: { ...raw, linesById: new Map(hv.lines.map(l => [l.sourceId, l])) } };
+          // This short northern pair traverses neither Akureyri nor Holtavörðuheiði.
+          const actualId = option === "south" ? "direct" : id;
+          add(actualId, forward ? [ringLeg, hvLeg] : [hvLeg, ringLeg]);
+        } else add(id, [ringLeg]);
       }
     }
   } else {
     const isSnaef = SNAEFELLSNES_PLACE_IDS.has(other);
     for (const approach of other === "bildudalur" ? ["halfdan", "airport63"] : [undefined]) {
-      const branch = approach ? loadSnaefellsnesNetworkContext(contextRegion(approach)) : ds;
+      const branch = approach ? loadSnaefellsnesNetworkContext(contextForApproach(approach)) : ds;
       const targets = { sudavik: sudavikEndpoint(), bolungarvik: loadBolungarvikRegionDataset().endpoint, thingeyri: loadThingeyriRegionDataset().endpoint, bildudalur: loadBildudalurRegionDataset().endpoint, reykholar: loadReykholarRegionDataset().endpoint, drangsnes: loadDrangsnesRegionDataset().endpoint };
       const target = isSnaef ? ds.region.endpoints[other] : WESTFJORDS_PLACE_IDS.has(other) ? ds.wf.endpoints[other] : targets[other];
       // Existing anchors: Vegamót, Bröttubrekka/Baulan, Hrútafjörður.
@@ -99,7 +116,7 @@ export function resolveHvammstangiOptions(from, to) {
     if (seen.has(fingerprint)) continue;
     seen.add(fingerprint); offered.push(id);
   }
-  return { ok: true, ds, candidates, offered, default: offered[0] ?? null, datasetVersion: ds.ring.datasetVersion, snaefellsnesRegionVersion: ds.version, hvammstangiVersion: hash({ version: ds.version, junction }) };
+  return { candidates, offered };
 }
 
 export function resolveHvammstangiGeometry(from, to, option) {
@@ -111,3 +128,5 @@ export function resolveHvammstangiGeometry(from, to, option) {
   return { ...g, hvammstangiVersion: opts.hvammstangiVersion, geometryId: hash({ base: g.geometryId, endpoint: opts.hvammstangiVersion }), junctionVersion: `hvammstangi-3586-3584v0:${option}:v1` };
 }
 export function hvammstangiForecastPoints(ids) { return snaefellsnesForecastPoints(ids, contextRegion()); }
+
+export { contextRegion as loadHvammstangiNetworkRegion };

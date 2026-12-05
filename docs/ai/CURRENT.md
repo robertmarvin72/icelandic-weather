@@ -4,21 +4,29 @@ Task: ticket-493
 Stage: CLOSED
 
 Task directory:
-docs/ai/tasks/ticket-493/hvammstangi-network/
+docs/ai/tasks/ticket-493/blonduos-network/
 
 Prompt review:
-docs/ai/tasks/ticket-493/hvammstangi-network/prompt-review.md
+docs/ai/tasks/ticket-493/blonduos-network/prompt-review.md
 
 Approved prompt:
-docs/ai/tasks/ticket-493/hvammstangi-network/approved-prompt-v1.md
+docs/ai/tasks/ticket-493/blonduos-network/approved-prompt-v1.md
 
 CC report:
-docs/ai/tasks/ticket-493/hvammstangi-network/cc-report.md
+docs/ai/tasks/ticket-493/blonduos-network/cc-report.md
 
 Result review:
-docs/ai/tasks/ticket-493/hvammstangi-network/result-review.md
+docs/ai/tasks/ticket-493/blonduos-network/result-review.md
 
 ## Current handoff
+2026-12-05 (Ripley): Eigandi staðfesti Blönduós-lotu: „Virkar“. Samþykki skráð í blonduos-network/result-review.md; PASS/CLOSED undirlotu stendur með skráðum prófunarskilyrðum. Næst commit-ákvörðun eiganda. #493 áfram opið; engin commit/stage/push/GitHub-aðgerð.
+
+2026-12-05 (Codex/Ripley): Blönduós CC_COMPLETE og eigin PASS/CLOSED.46áttir/80kostir, native2593v1/óbreytt pilot-version, einnpunktur/enginn nýr vegur. Hvammstangi56,845km direct, réttar raunleiðir/100km ogBíldudals-systurpunktar. Fullcoverage4390próf/267skrár PASS með maxWorkers=4; lint/build/IS-ENvafrapróf græn. Fyrri78Hvammstanga og eldri snapshot óbreytt;maxslice2,55mm/punktabil106,311km.Þekja23af56almennir,Víkfixed,32ekkiUI +Flókalundurutan56. Næst eigandaprófun/commit-ákvörðun; #493opið, ekkertgit/GitHub. Ekki default/hostedCI-keyrsla fullyrt.
+
+2026-12-05 (Codex): Eigandi heimilar Blönduós-framkvæmd hér. Owner-approved snapshot v1, READY_FOR_CC staðfest og CC_IN_PROGRESS. Native tier2 endpoint,46áttir og afmörkuð composition-endurnýting með óbreyttum eldri identity/punktum. Eigin review, ekkert git/GitHub.
+
+2026-12-05 (Ripley/Codex): Eigandi kveðst búinn að committa Hvammstanga og velur Blönduós. Prompt fyrir46áttir við23netstaði. Offline probe14áttir:2593END þegar ítier2runtime vertex1, samþykkt5668/tier-1 samaWGS84 og1155/tier2; enginn nýr vegleggur. NativeXY440934.306/573775.47; endurvörpunarmunur1,84mm. Hvammstangi56,845km bein leið, ekki Akureyri/Holtavörðuheiði þótt rawN-cut heiti gefi ranga ályktun. Nýr point-pool má ekki breyta eldri snapshot. PROMPT_REVIEW, engin app-innleiðing/ný öflun/git/GitHub.
+
 2026-12-05 (Ripley): Eigandi staðfesti Hvammstanga-lotu: „Virkar“. Samþykki skráð í hvammstangi-network/result-review.md; PASS/CLOSED undirlotu stendur með skráðri fullcoverage-takmörkun. Næst commit-ákvörðun eiganda. #493 áfram opið; engin commit/stage/push/GitHub-aðgerð.
 
 2026-12-05 (Codex/Ripley): Hvammstangi CC_COMPLETE og eigin PASS/CLOSED.44áttir/78kostir,72aðkoma/einnpunktur, ný tier0/tier2mót1,70mm og raunheitiHoltavörðuheiði/Akureyri.46focusedpróf, lint/build/IS-EN-vafrapróf græn. Fullcoverage4381próf/266skrár græn með maxWorkers=4; fyrsta default-keyrsla hafði3eldri tímasleða-timeout/setupvillur,22/22PASS einangruð, takmörkun skráð. Ekki hosted/defaultCI-græn fullyrðing. Fyrri leiðasnapshot óbreytt;maxbil106,311km.Þekja22af56almennir,Víkfixed,33ekkiUI +Flókalundurutan56. Næst eigandaprófun/commit-ákvörðun; #493opið, ekkertgit/GitHub.
