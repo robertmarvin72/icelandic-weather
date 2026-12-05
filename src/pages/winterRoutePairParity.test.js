@@ -28,9 +28,14 @@
 // used by api/** tests, not jsdom.
 // @vitest-environment node
 import { describe, it, expect } from "vitest";
-import { WINTER_ROUTE_PLACES, WINTER_ROUTE_GROUP_OTHER } from "../lib/winterRoutePlaces";
+import { WINTER_ROUTE_PLACES, WINTER_ROUTE_GROUP_OTHER, WINTER_ROUTE_GROUP_GENERAL } from "../lib/winterRoutePlaces";
 import { WINTER_ROUTE_DIRECT_PAIRS, resolveDirectPairRouteId } from "../lib/winterRouteRoutes";
 import { isWinterRouteDataPair, isRingOptionPair as frontendIsRingOptionPair, isRingCompletionPair as frontendIsRingCompletionPair, isBridgePair as frontendIsBridgePair } from "./winterRoutePairClassification.js";
+// Ticket #493 borgarnes-network -- the 10 Borgarnes<->ring-place
+// directions, a SEPARATE 6th layer (own describe block below), same
+// convention as the bridge/mixed layers.
+import { isBorgarnesRingPair as frontendIsBorgarnesRingPair } from "./winterRoutePairClassification.js";
+import { isBorgarnesRingPair as backendIsBorgarnesRingPair } from "../../api/_lib/winterRoute/borgarnesRingRoute.js";
 import { BUDARDALUR_HOLMAVIK_PLACE_IDS } from "../../api/_lib/winterRoute/budardalurHolmavikRoute.js";
 import { isWestfjordsBatchPair } from "../../api/_lib/winterRoute/westfjordsBatchRoute.js";
 import { isWestfjordsCompletionPair } from "../../api/_lib/winterRoute/westfjordsCompletionRoute.js";
@@ -47,12 +52,18 @@ import { isBridgePair as backendIsBridgePair } from "../../api/_lib/winterRoute/
 // counts.
 import { isMixedRingWestfjordsPair as frontendIsMixedRingWestfjordsPair } from "./winterRoutePairClassification.js";
 import { isMixedRingWestfjordsPair as backendIsMixedRingWestfjordsPair } from "../../api/_lib/winterRoute/mixedRingWestfjordsRoute.js";
+// Ticket #493 akranes-network -- the 24 Akranes directions, a SEPARATE
+// 8th layer, tested on its own (same convention as every layer above).
+import { isAkranesNetworkPair as frontendIsAkranesNetworkPair } from "./winterRoutePairClassification.js";
+import { isAkranesNetworkPair as backendIsAkranesNetworkPair } from "../../api/_lib/winterRoute/akranesNetworkRoute.js";
 
 // All 13 UI places (same list winterRoutePlaces.js offers).
 const ALL_PLACES = WINTER_ROUTE_PLACES.map((place) => place.id);
-// The original 11, derived from group membership (not hardcoded) -- the
-// two direct-flow places are the only ones in WINTER_ROUTE_GROUP_OTHER.
-const OLD_PLACES = WINTER_ROUTE_PLACES.filter((p) => p.group !== WINTER_ROUTE_GROUP_OTHER).map((p) => p.id);
+// The original 11, derived from group membership (not hardcoded) -- `vik`
+// (WINTER_ROUTE_GROUP_OTHER) and, since ticket #493 borgarnes-network P6,
+// `borgarnes` (moved to its own WINTER_ROUTE_GROUP_GENERAL) are the two
+// places excluded from this OLD layer.
+const OLD_PLACES = WINTER_ROUTE_PLACES.filter((p) => p.group !== WINTER_ROUTE_GROUP_OTHER && p.group !== WINTER_ROUTE_GROUP_GENERAL).map((p) => p.id);
 
 function isBudardalurHolmavikPair(from, to) {
   return from !== to && BUDARDALUR_HOLMAVIK_PLACE_IDS.includes(from) && BUDARDALUR_HOLMAVIK_PLACE_IDS.includes(to);
@@ -85,7 +96,9 @@ function supportedAnyLayer(from, to) {
     frontendEligible(from, to) ||
     resolveDirectPairRouteId(from, to) != null ||
     frontendIsBridgePair(from, to) ||
-    frontendIsMixedRingWestfjordsPair(from, to)
+    frontendIsMixedRingWestfjordsPair(from, to) ||
+    frontendIsBorgarnesRingPair(from, to) ||
+    frontendIsAkranesNetworkPair(from, to)
   );
 }
 
@@ -261,20 +274,56 @@ describe("Ticket #493, network-connection -- the 29 mixed ring<->Westfjords pair
   });
 });
 
-// Ticket #492, direct-flow, R2/V2 -- the NEW fixed-pair layer, tested
-// entirely separately from the old classification layer above.
-describe("Ticket #492, direct-flow -- the two new fixed-route-adapter directions, a separate layer", () => {
-  it("has exactly two directions, both reykjavik-raudavatn -> {vik, borgarnes}", () => {
-    expect(Object.keys(WINTER_ROUTE_DIRECT_PAIRS)).toHaveLength(2);
-    expect(resolveDirectPairRouteId("reykjavik-raudavatn", "vik")).toBe("raudavatn-vik");
-    expect(resolveDirectPairRouteId("reykjavik-raudavatn", "borgarnes")).toBe("raudavatn-borgarnes");
+// Ticket #493 borgarnes-network, P3 -- Borgarnes added as a 6th
+// RING_PLACE_IDS member in mixedRingWestfjordsRoute.js (frontend
+// MIXED_RING_PLACE_IDS parity), so it now also connects to all 6
+// Westfjords places via the SAME mixed-pair layer -- 6 new unordered
+// pairs/12 ordered directions, never a new identity shape.
+describe("Ticket #493, borgarnes-network -- Borgarnes added to the mixed ring<->Westfjords layer, 6 new pairs", () => {
+  const WESTFJORDS_PLACES = ["budardalur", "flokalundur", "isafjordur", "holmavik", "patreksfjordur", "talknafjordur"];
+
+  it("frontend and backend agree on all 6 new unordered pairs (12 ordered directions)", () => {
+    const mismatches = [];
+    let connected = 0;
+    for (const w of WESTFJORDS_PLACES) {
+      for (const [from, to] of [["borgarnes", w], [w, "borgarnes"]]) {
+        const fe = frontendIsMixedRingWestfjordsPair(from, to);
+        const be = backendIsMixedRingWestfjordsPair(from, to);
+        if (fe !== be) mismatches.push(`${from}->${to}: frontend=${fe} backend=${be}`);
+        if (fe && be) connected += 1;
+      }
+    }
+    expect(mismatches).toEqual([]);
+    expect(connected).toBe(12);
   });
 
-  it("neither fixed direction is ALSO claimed by the old geometry/data classification layer (no double-layer overlap)", () => {
+  it("is NOT also claimed by the old classification layer, the bridge layer, or the Borgarnes-ring layer", () => {
+    for (const w of WESTFJORDS_PLACES) {
+      for (const [from, to] of [["borgarnes", w], [w, "borgarnes"]]) {
+        expect(frontendEligible(from, to)).toBe(false);
+        expect(backendEligible(from, to)).toBe(false);
+        expect(frontendIsBridgePair(from, to)).toBe(false);
+        expect(frontendIsBorgarnesRingPair(from, to)).toBe(false);
+      }
+    }
+  });
+});
+
+// Ticket #492, direct-flow, R2/V2 -- the fixed-pair layer, tested
+// entirely separately from the old classification layer above. Narrowed
+// by ticket #493 borgarnes-network P4 to `vik` only -- Borgarnes moved to
+// its own general layer, tested in the next describe block below.
+describe("Ticket #492, direct-flow -- the one remaining fixed-route-adapter direction, a separate layer", () => {
+  it("has exactly one direction, reykjavik-raudavatn -> vik", () => {
+    expect(Object.keys(WINTER_ROUTE_DIRECT_PAIRS)).toHaveLength(1);
+    expect(resolveDirectPairRouteId("reykjavik-raudavatn", "vik")).toBe("raudavatn-vik");
+    // Ticket #493 borgarnes-network P4 -- removed from this layer.
+    expect(resolveDirectPairRouteId("reykjavik-raudavatn", "borgarnes")).toBeNull();
+  });
+
+  it("the fixed direction is NOT ALSO claimed by the old geometry/data classification layer (no double-layer overlap)", () => {
     expect(frontendEligible("reykjavik-raudavatn", "vik")).toBe(false);
-    expect(frontendEligible("reykjavik-raudavatn", "borgarnes")).toBe(false);
     expect(backendEligible("reykjavik-raudavatn", "vik")).toBe(false);
-    expect(backendEligible("reykjavik-raudavatn", "borgarnes")).toBe(false);
   });
 
   it("the reverse direction and every other combination involving vik/borgarnes resolve to null (never an invented reversal or wildcard)", () => {
@@ -298,24 +347,115 @@ describe("Ticket #492, direct-flow -- the two new fixed-route-adapter directions
   });
 });
 
-// Ticket #492, direct-flow, R2/V2 -- the combined total across all 13
-// places, computed FROM WINTER_ROUTE_PLACES (not a hardcoded constant),
-// so this test documents the real current numbers rather than asserting
-// an unrelated fixed figure. "156 directional pairs, 52 supported, 104
-// unsupported" per V2 -- never stated as "78 unordered pairs" (that
-// count describes something else: UNORDERED pairs among 13 places,
-// which conflates the two different-cardinality layers above and is not
-// used as a claim about connectivity here).
-describe("Ticket #492, direct-flow -- combined total across all 13 places (derived, not hardcoded)", () => {
-  it("has exactly 13 places", () => {
-    expect(ALL_PLACES).toHaveLength(13);
+// Ticket #493 borgarnes-network -- the 10 Borgarnes<->ring-place
+// directions (api/_lib/winterRoute/borgarnesRingRoute.js), a separate
+// 7th layer, tested entirely separately from every layer above (same
+// convention the bridge/mixed layers already use). Real measured
+// offline this round: EVERY one of these 10 directions has only ONE
+// real offered option (south for Reykjavík/Selfoss/Hella, north for
+// Egilsstaðir/Seyðisfjörður via Holtavörðuheiði) -- the other option's
+// own composed length differs by well over the shared <=100km rule in
+// every case, so a genuine "both offered" direction does not exist in
+// current data (documented, not asserted as a permanent limitation).
+describe("Ticket #493, borgarnes-network -- the 10 Borgarnes<->ring-place directions, a separate layer", () => {
+  const RING_PLACES = ["reykjavik-raudavatn", "selfoss", "hella", "egilsstadir", "seydisfjordur"];
+
+  it("frontend and backend agree on all 5 unordered pairs (10 ordered directions)", () => {
+    const mismatches = [];
+    let connected = 0;
+    for (const r of RING_PLACES) {
+      for (const [from, to] of [[r, "borgarnes"], ["borgarnes", r]]) {
+        const fe = frontendIsBorgarnesRingPair(from, to);
+        const be = backendIsBorgarnesRingPair(from, to);
+        if (fe !== be) mismatches.push(`${from}->${to}: frontend=${fe} backend=${be}`);
+        if (fe && be) connected += 1;
+      }
+    }
+    expect(mismatches).toEqual([]);
+    expect(connected).toBe(10);
   });
 
-  it("156 directional pairs total, exactly 112 supported (the old 50 + the 2 fixed directions + the 2 bridge directions + the 58 mixed ring<->Westfjords directions), 44 unsupported", () => {
-    // Ticket #493 network-connection -- 54->112 supported, 102->44
-    // unsupported (the 29 new unordered mixed ring<->Westfjords pairs,
-    // both directions); the place list itself is unchanged (still 13
-    // places, 156 total).
+  it("is NOT also claimed by the old classification layer, the bridge layer, or the mixed-pair layer (no double-layer overlap)", () => {
+    for (const r of RING_PLACES) {
+      for (const [from, to] of [[r, "borgarnes"], ["borgarnes", r]]) {
+        expect(frontendEligible(from, to)).toBe(false);
+        expect(backendEligible(from, to)).toBe(false);
+        expect(frontendIsBridgePair(from, to)).toBe(false);
+        expect(frontendIsMixedRingWestfjordsPair(from, to)).toBe(false);
+      }
+    }
+  });
+
+  it("borgarnes<->vik and same-place borgarnes<->borgarnes are NOT claimed by this layer", () => {
+    expect(frontendIsBorgarnesRingPair("borgarnes", "vik")).toBe(false);
+    expect(frontendIsBorgarnesRingPair("vik", "borgarnes")).toBe(false);
+    expect(frontendIsBorgarnesRingPair("borgarnes", "borgarnes")).toBe(false);
+    expect(backendIsBorgarnesRingPair("borgarnes", "vik")).toBe(false);
+    expect(backendIsBorgarnesRingPair("vik", "borgarnes")).toBe(false);
+    expect(backendIsBorgarnesRingPair("borgarnes", "borgarnes")).toBe(false);
+  });
+});
+
+// Ticket #493 akranes-network -- the 24 Akranes<->(ring+Borgarnes+
+// Westfjords) directions, a separate 9th layer, tested entirely
+// separately from every layer above (same convention the bridge/mixed/
+// borgarnes-ring layers already use).
+describe("Ticket #493, akranes-network -- the 24 Akranes directions, a separate layer", () => {
+  const AKRANES_RING_PLACES = ["reykjavik-raudavatn", "selfoss", "hella", "egilsstadir", "seydisfjordur", "borgarnes"];
+  const WESTFJORDS_PLACES = ["budardalur", "flokalundur", "isafjordur", "holmavik", "patreksfjordur", "talknafjordur"];
+
+  it("frontend and backend agree on all 12 unordered pairs (24 ordered directions)", () => {
+    const mismatches = [];
+    let connected = 0;
+    for (const other of [...AKRANES_RING_PLACES, ...WESTFJORDS_PLACES]) {
+      for (const [from, to] of [[other, "akranes"], ["akranes", other]]) {
+        const fe = frontendIsAkranesNetworkPair(from, to);
+        const be = backendIsAkranesNetworkPair(from, to);
+        if (fe !== be) mismatches.push(`${from}->${to}: frontend=${fe} backend=${be}`);
+        if (fe && be) connected += 1;
+      }
+    }
+    expect(mismatches).toEqual([]);
+    expect(connected).toBe(24);
+  });
+
+  it("is NOT also claimed by the old classification layer, the bridge layer, the mixed-pair layer, or the Borgarnes-ring layer", () => {
+    for (const other of [...AKRANES_RING_PLACES, ...WESTFJORDS_PLACES]) {
+      for (const [from, to] of [[other, "akranes"], ["akranes", other]]) {
+        expect(frontendEligible(from, to)).toBe(false);
+        expect(backendEligible(from, to)).toBe(false);
+        expect(frontendIsBridgePair(from, to)).toBe(false);
+        expect(frontendIsMixedRingWestfjordsPair(from, to)).toBe(false);
+        expect(frontendIsBorgarnesRingPair(from, to)).toBe(false);
+      }
+    }
+  });
+
+  it("akranes<->vik and same-place akranes<->akranes are NOT claimed by this layer", () => {
+    expect(frontendIsAkranesNetworkPair("akranes", "vik")).toBe(false);
+    expect(frontendIsAkranesNetworkPair("vik", "akranes")).toBe(false);
+    expect(frontendIsAkranesNetworkPair("akranes", "akranes")).toBe(false);
+    expect(backendIsAkranesNetworkPair("akranes", "vik")).toBe(false);
+    expect(backendIsAkranesNetworkPair("vik", "akranes")).toBe(false);
+    expect(backendIsAkranesNetworkPair("akranes", "akranes")).toBe(false);
+  });
+});
+
+// Ticket #492, direct-flow, R2/V2 -- the combined total across all 14
+// places, computed FROM WINTER_ROUTE_PLACES (not a hardcoded constant),
+// so this test documents the real current numbers rather than asserting
+// an unrelated fixed figure.
+describe("Ticket #492, direct-flow -- combined total across all 14 places (derived, not hardcoded)", () => {
+  it("has exactly 14 places", () => {
+    expect(ALL_PLACES).toHaveLength(14);
+  });
+
+  it("182 directional pairs total, exactly 157 supported (the old 133 + 24 new Akranes directions), 25 unsupported", () => {
+    // Ticket #493 akranes-network -- adding the 14th place (Akranes)
+    // adds 26 new ordered pairs (13 other places x 2 directions); 24 of
+    // them are newly supported (12 ring/Borgarnes + 12 Westfjords
+    // directions), the other 2 (akranes<->vik, both directions) stay
+    // unsupported. 133->157 supported, 23->25 unsupported.
     let total = 0;
     let supported = 0;
     for (const from of ALL_PLACES) {
@@ -325,8 +465,8 @@ describe("Ticket #492, direct-flow -- combined total across all 13 places (deriv
         if (supportedAnyLayer(from, to)) supported += 1;
       }
     }
-    expect(total).toBe(156);
-    expect(supported).toBe(112);
-    expect(total - supported).toBe(44);
+    expect(total).toBe(182);
+    expect(supported).toBe(157);
+    expect(total - supported).toBe(25);
   });
 });

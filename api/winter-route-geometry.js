@@ -50,6 +50,16 @@ import { isBridgePair, resolveBridgeGeometry } from "./_lib/winterRoute/bridgeRo
 // Westfjords pairs (reused by api/winter-route-data.js too, same I4
 // convention as the bridge resolver above).
 import { isMixedRingWestfjordsPair, resolveMixedRingWestfjordsOptions } from "./_lib/winterRoute/mixedRingWestfjordsRoute.js";
+// Ticket #493 borgarnes-network -- shared resolver for the 10 Borgarnes
+// <->ring-place directions (reused by api/winter-route-data.js too, same
+// I4 convention as the resolvers above). Borgarnes is never a
+// dataset.endpoints entry, so (like the bridge/mixed branches above) this
+// is dispatched before the general KNOWN_PLACE_IDS/endpoint-mapping gate.
+import { isBorgarnesRingPair, resolveBorgarnesRingOptions } from "./_lib/winterRoute/borgarnesRingRoute.js";
+// Ticket #493 akranes-network -- shared resolver for the 24 Akranes
+// directions (reused by api/winter-route-data.js too, same I4
+// convention as the resolvers above).
+import { isAkranesNetworkPair, resolveAkranesNetworkOptions, resolveAkranesNetworkGeometry } from "./_lib/winterRoute/akranesNetworkRoute.js";
 
 const SCHEMA_VERSION = 1;
 
@@ -1255,6 +1265,166 @@ export default async function handler(req, res) {
         geometryId: chosen.geometryId,
         lengthM: chosen.lengthM,
         lengthNote: "Blended-resolution planar geometry length (EPSG:3057): tier 2 (Ring Road) + tier 0 (Westfjords), composed as two separate legs joined at the real Baulan/Hrútafjörður road junction -- not a driving-distance contract.",
+        estimatedConnectorLengthM,
+        components: chosen.components,
+        coordinates: chosen.coordinates,
+        slices: buildResponseSlices(chosen.allSlices, chosen.combinedLinesById),
+      });
+    }
+
+    // Ticket #493 borgarnes-network -- the 10 Borgarnes<->ring-place
+    // directions. Same options[]/selectedOption/mode shape as the plain
+    // ring-options branch further below, dispatched early (same
+    // convention as the bridge/mixed branches above) because Borgarnes's
+    // own endpoint is a raw point, never a dataset.endpoints entry, so it
+    // would otherwise hit `endpoint_mapping_unavailable` at the
+    // KNOWN_PLACE_IDS gate just below. Single-tier (tier 2 only, no
+    // cross-tier components) -- same envelope shape as the plain ring
+    // branch, never the bridge/mixed branches' own `tier: null`.
+    if (isBorgarnesRingPair(from, to)) {
+      const optionQuery = req.query && typeof req.query === "object" && Object.prototype.hasOwnProperty.call(req.query, "option") ? req.query.option : undefined;
+      let requestedOption = null;
+      if (optionQuery !== undefined) {
+        if (typeof optionQuery !== "string" || (optionQuery !== "south" && optionQuery !== "north")) {
+          return res.status(400).json({ error: "invalid_option", field: "option" });
+        }
+        requestedOption = optionQuery;
+      }
+
+      const ringOptions = resolveBorgarnesRingOptions(from, to);
+      const borgarnesEnvelope = {
+        schemaVersion: SCHEMA_VERSION,
+        datasetVersion: ringOptions.datasetVersion,
+        compositionVersion: GEOMETRY_COMPOSITION_VERSION,
+        from, to,
+        crs: "EPSG:3057",
+        tier: 2,
+        drivingAccess: "UNVERIFIED",
+      };
+
+      const OPTION_LABEL = { south: "Southern route", north: "Northern route" };
+      const options = ringOptions.offered.map((id) => describeOption(id, OPTION_LABEL[id], ringOptions.results[id], `${from}-${to}`));
+
+      if (requestedOption && ringOptions.byOption[requestedOption]?.excludedReason) {
+        return res.status(200).json({
+          ...borgarnesEnvelope,
+          status: "unsupported",
+          reason: ringOptions.byOption[requestedOption].excludedReason,
+          requestedOption,
+          options,
+          defaultOption: ringOptions.default,
+        });
+      }
+
+      const selectedOption = requestedOption ?? ringOptions.default;
+      if (!selectedOption || !ringOptions.offered.includes(selectedOption)) {
+        const fallback = selectedOption
+          ? ringOptions.results[selectedOption]
+          : (ringOptions.results.south.status !== "geometry_only" ? ringOptions.results.south : ringOptions.results.north);
+        return res.status(200).json({
+          ...borgarnesEnvelope,
+          status: "unsupported",
+          reason: fallback?.reason ?? "geometry_unavailable",
+          selectedOption: selectedOption ?? undefined,
+          options,
+        });
+      }
+
+      const chosen = ringOptions.results[selectedOption];
+      const coordinates = buildCoordinates(chosen.slices, chosen.linesById);
+      const estimatedConnectorLengthM = chosen.slices.filter((s) => s.sourceId < 0).reduce((sum, s) => sum + s.lengthM, 0);
+
+      return res.status(200).json({
+        ...borgarnesEnvelope,
+        status: chosen.status,
+        mode: "directed",
+        policyVersion: chosen.policyVersion,
+        selectedOption,
+        options,
+        geometryId: chosen.geometryId,
+        lengthM: chosen.lengthM,
+        lengthNote: "Tier-2 planar geometry length (EPSG:3057) -- not a driving-distance contract.",
+        estimatedConnectorLengthM,
+        coordinates,
+        slices: buildResponseSlices(chosen.slices, chosen.linesById),
+      });
+    }
+
+    // Ticket #493 akranes-network -- the 24 Akranes directions. Same
+    // early-dispatch convention as bridge/mixed/borgarnes-ring above
+    // (Akranes is never a dataset.endpoints entry). Always tier:null
+    // (P4) -- every Akranes pair spans at least 2 tiers (its own tier-0
+    // region + tier-2 ring), 3 for Westfjords destinations.
+    if (isAkranesNetworkPair(from, to)) {
+      const optionQuery = req.query && typeof req.query === "object" && Object.prototype.hasOwnProperty.call(req.query, "option") ? req.query.option : undefined;
+      const akranesOpts = resolveAkranesNetworkOptions(from, to);
+      const validOptionIds = akranesOpts.kind === "ring" ? ["south", "north"] : ["via-baulan", "via-hrutafjordur"];
+      let requestedOption = null;
+      if (optionQuery !== undefined) {
+        if (typeof optionQuery !== "string" || !validOptionIds.includes(optionQuery)) {
+          return res.status(400).json({ error: "invalid_option", field: "option" });
+        }
+        requestedOption = optionQuery;
+      }
+
+      const akranesEnvelope = {
+        schemaVersion: SCHEMA_VERSION,
+        datasetVersion: akranesOpts.datasetVersion,
+        akranesRegionVersion: akranesOpts.akranesRegionVersion,
+        regionVersion: akranesOpts.kind === "mixed" ? akranesOpts.regionVersion : undefined,
+        compositionVersion: GEOMETRY_COMPOSITION_VERSION,
+        from, to,
+        crs: "EPSG:3057",
+        tier: null,
+        drivingAccess: "UNVERIFIED",
+      };
+
+      const AKRANES_OPTION_LABEL = { south: "Southern route", north: "Northern route", "via-baulan": "Via Bröttubrekka", "via-hrutafjordur": "Via Hrútafjörður" };
+      const options = akranesOpts.offered.map((id) => {
+        const g = resolveAkranesNetworkGeometry(from, to, id);
+        if (!g.ok) return { id, label: AKRANES_OPTION_LABEL[id], unsupported: true, reason: g.reason ?? "unknown" };
+        return { id, label: AKRANES_OPTION_LABEL[id], lengthM: g.lengthM, via: computeVia(g.allSlices, g.combinedLinesById), routeId: `akranes-${from}-${to}-${id}-${g.geometryId}` };
+      });
+
+      if (requestedOption && akranesOpts.byOption[requestedOption]?.excludedReason) {
+        return res.status(200).json({
+          ...akranesEnvelope,
+          status: "unsupported",
+          reason: akranesOpts.byOption[requestedOption].excludedReason,
+          requestedOption,
+          options,
+          defaultOption: akranesOpts.default,
+        });
+      }
+
+      const selectedOption = requestedOption ?? akranesOpts.default;
+      if (!selectedOption || !akranesOpts.offered.includes(selectedOption)) {
+        return res.status(200).json({
+          ...akranesEnvelope,
+          status: "unsupported",
+          reason: "geometry_unavailable",
+          selectedOption: selectedOption ?? undefined,
+          options,
+        });
+      }
+
+      const chosen = resolveAkranesNetworkGeometry(from, to, selectedOption);
+      if (!chosen.ok) {
+        return res.status(200).json({ ...akranesEnvelope, status: "unsupported", reason: chosen.reason ?? "geometry_unavailable", selectedOption, options });
+      }
+      const estimatedConnectorLengthM = chosen.allSlices.filter((s) => s.sourceId < 0).reduce((sum, s) => sum + s.lengthM, 0);
+
+      return res.status(200).json({
+        ...akranesEnvelope,
+        status: "geometry_only",
+        mode: "directed",
+        policyVersion: chosen.policyVersion,
+        junctionVersion: chosen.junctionVersion,
+        selectedOption,
+        options,
+        geometryId: chosen.geometryId,
+        lengthM: chosen.lengthM,
+        lengthNote: "Blended-resolution planar geometry length (EPSG:3057): tier 0 (Akranes) + tier 2 (Ring Road), composed as separate legs joined at the real J1/J2 road junctions -- not a driving-distance contract.",
         estimatedConnectorLengthM,
         components: chosen.components,
         coordinates: chosen.coordinates,

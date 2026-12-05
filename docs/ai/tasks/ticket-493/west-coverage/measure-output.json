@@ -1,0 +1,235 @@
+{
+ "forward3057SelfCheckM": {
+  "dx": 0,
+  "dy": 0.0001
+ },
+ "tier0": {
+  "totalFeatures": 1564,
+  "excludedJokulhalsleidFeatures": 1
+ },
+ "whitelistedGraph": {
+  "vegnrWhitelist": [
+   "1",
+   "51",
+   "54",
+   "55",
+   "56",
+   "58",
+   "60",
+   "61",
+   "509",
+   "574"
+  ],
+  "linesIncluded": 372,
+  "graphNodes": 8326
+ },
+ "approachPointsNative3057": {
+  "akranes": {
+   "x": 352444.24737921054,
+   "y": 428613.5138886655
+  },
+  "borgarnes": {
+   "x": 361119.191,
+   "y": 454127.5752
+  },
+  "stykkisholmur": {
+   "x": 324159.9639288867,
+   "y": 512782.74616499245
+  },
+  "grundarfjordur": {
+   "x": 297974.5157392053,
+   "y": 498298.0577645395
+  },
+  "olafsvik": {
+   "x": 276325.54019000597,
+   "y": 497236.871812175
+  }
+ },
+ "approachPointsOnWhitelistedGraph": {
+  "akranes": true,
+  "borgarnes": true,
+  "stykkisholmur": true,
+  "grundarfjordur": true,
+  "olafsvik": true
+ },
+ "borgarnes": {
+  "sourceId2819InTier2": true,
+  "idbutur": 904040037,
+  "name": "Borgarnes-Baulan",
+  "rvkToBorgarnesM": 66416.3,
+  "rvkToBorgarnesStatus": "geometry_only",
+  "borgarnesToBaulanM": 34475,
+  "borgarnesToBaulanStatus": "geometry_only",
+  "isDeadEndStub": true
+ },
+ "akranes": {
+  "chain": "3797(Hringvegur-Akranesvegur,509) -> 3795(Akrafjallsvegur að sunnan,51) -> 42573(Hvalfjarðargöng,1)",
+  "gapToRoundabout21441M": 2.509,
+  "tunnelMouthToAkranes": {
+   "ok": true,
+   "lengthKm": 7.9,
+   "distinctIdferillPieces": 3
+  },
+  "akranesToBorgarnesViaNorthAkrafjall": {
+   "ok": true,
+   "lengthKm": 37.4,
+   "distinctIdferillPieces": 10
+  },
+  "akranesToBorgarnesViaTunnel": {
+   "ok": true,
+   "lengthKm": 44.3,
+   "distinctIdferillPieces": 13
+  },
+  "sourceId42573AlsoInTier2": true,
+  "tier2_42573VertexCount": 6,
+  "newPackage42573VertexCount": 8,
+  "crossTierSeamGapM": 0.002
+ },
+ "snaefellsnesPairwiseKm": {
+  "borgarnes|stykkisholmur": {
+   "ok": true,
+   "lengthKm": 95.4,
+   "distinctIdferillPieces": 12
+  },
+  "borgarnes|grundarfjordur": {
+   "ok": true,
+   "lengthKm": 101.7,
+   "distinctIdferillPieces": 14
+  },
+  "borgarnes|olafsvik": {
+   "ok": true,
+   "lengthKm": 119.9,
+   "distinctIdferillPieces": 16
+  },
+  "stykkisholmur|grundarfjordur": {
+   "ok": true,
+   "lengthKm": 38.4,
+   "distinctIdferillPieces": 6
+  },
+  "stykkisholmur|olafsvik": {
+   "ok": true,
+   "lengthKm": 64.5,
+   "distinctIdferillPieces": 11
+  },
+  "grundarfjordur|olafsvik": {
+   "ok": true,
+   "lengthKm": 26.1,
+   "distinctIdferillPieces": 5
+  },
+  "akranes|borgarnes": {
+   "ok": true,
+   "lengthKm": 37.4,
+   "distinctIdferillPieces": 10
+  }
+ },
+ "fourCrossingsPieceCounts": {
+  "574_coastal": 11,
+  "54_frodarheidi": 25,
+  "56_vatnaleid": 2,
+  "55_heydalsvegur": 2
+ },
+ "olafsvikBorgarnes": {
+  "viaFrodarheidiKm": {
+   "ok": true,
+   "lengthKm": 119.9,
+   "distinctIdferillPieces": 16
+  },
+  "viaGrundarfjordurKm": {
+   "ok": true,
+   "lengthKm": 127.7,
+   "distinctIdferillPieces": 19
+  },
+  "viaPure574CoastalKm": {
+   "ok": true,
+   "lengthKm": 159.6,
+   "distinctIdferillPieces": 20
+  }
+ },
+ "stykkisholmurBorgarnesCrossings": {
+  "via574": {
+   "ok": false,
+   "reason": "disconnected"
+  },
+  "via54Frodarheidi": {
+   "ok": true,
+   "lengthKm": 142.1,
+   "distinctIdferillPieces": 18
+  },
+  "via56Vatnaleid": {
+   "ok": false,
+   "reason": "disconnected"
+  },
+  "via55Heydalsvegur": {
+   "ok": false,
+   "reason": "disconnected"
+  },
+  "globalShortest": {
+   "ok": true,
+   "lengthKm": 95.4,
+   "distinctIdferillPieces": 12
+  }
+ },
+ "grundarfjordurBorgarnesCrossings": {
+  "via574": {
+   "ok": false,
+   "reason": "node_not_found"
+  },
+  "via54Frodarheidi": {
+   "ok": true,
+   "lengthKm": 133.1,
+   "distinctIdferillPieces": 15
+  },
+  "via56Vatnaleid": {
+   "ok": false,
+   "reason": "node_not_found"
+  },
+  "via55Heydalsvegur": {
+   "ok": false,
+   "reason": "node_not_found"
+  },
+  "globalShortest": {
+   "ok": true,
+   "lengthKm": 101.7,
+   "distinctIdferillPieces": 14
+  }
+ },
+ "budardalurSeam": {
+  "gapToExistingWestfjordsTier0PointM": 205.385,
+  "nearestVertex": {
+   "x": 370387.2956137043,
+   "y": 515207.6094349432
+  }
+ },
+ "stykkisholmurBudardalur": {
+  "directViaSkogarstrondKm": {
+   "ok": true,
+   "lengthKm": 85.5,
+   "distinctIdferillPieces": 11
+  },
+  "viaBorgarnesKm": {
+   "ok": true,
+   "lengthKm": 173.1,
+   "distinctIdferillPieces": 22
+  }
+ },
+ "existingForecastPointCoverage": {
+  "uniquePointsRepoWide": 52,
+  "toleranceM": 2000,
+  "bbox": {
+   "xMin": 260000,
+   "xMax": 375000,
+   "yMin": 415000,
+   "yMax": 520000
+  },
+  "pointsNearCandidateLines": [
+   {
+    "id": "grundartangi-route",
+    "nearestM": 0
+   },
+   {
+    "id": "budardalur-route",
+    "nearestM": 205.4
+   }
+  ]
+ }
+}

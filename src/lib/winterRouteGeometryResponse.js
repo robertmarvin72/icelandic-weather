@@ -8,7 +8,7 @@
 // importing from src/pages/ -- not a server/bundler boundary (both are
 // plain frontend modules bundled together), just avoiding a second
 // frontend copy of the same literal pair-key set.
-import { isBridgePair, isMixedRingWestfjordsPair } from "../pages/winterRoutePairClassification";
+import { isBridgePair, isMixedRingWestfjordsPair, isAkranesNetworkPair, akranesPairKind } from "../pages/winterRoutePairClassification";
 //
 // Ticket #502 — pure helpers interpreting a real /api/winter-route-geometry
 // response (ticket #501) for the new "Velja staði" Frá/Til UI. No React, no
@@ -79,10 +79,18 @@ export function classifyWinterRouteGeometryResponse({ httpStatus, payload, appli
   // are a second cross-tier shape, same `tier: null` + 2-component
   // envelope convention as the bridge pair (no single number could
   // honestly describe this blended ring+Westfjords response either).
-  const isCrossTierApplied = isBridgePair(applied.from, applied.to) || isMixedRingWestfjordsPair(applied.from, applied.to);
+  // Ticket #493 akranes-network -- a THIRD cross-tier shape: Akranes's
+  // own ring/Borgarnes destinations compose 2 legs (Akranes region +
+  // ring), but Westfjords destinations compose 3 (Akranes region + ring
+  // + Westfjords region) -- never exactly 2 for every Akranes pair, so
+  // this one gets its own expected-component-count check instead of the
+  // shared literal `2`.
+  const isAkranesApplied = isAkranesNetworkPair(applied.from, applied.to);
+  const isCrossTierApplied = isBridgePair(applied.from, applied.to) || isMixedRingWestfjordsPair(applied.from, applied.to) || isAkranesApplied;
   if (isCrossTierApplied) {
     if (payload.tier !== null) return { outcome: WINTER_ROUTE_OUTCOME.ERROR };
-    if (payload.status === "geometry_only" && (!Array.isArray(payload.components) || payload.components.length !== 2)) {
+    const expectedComponents = isAkranesApplied ? (akranesPairKind(applied.from, applied.to) === "mixed" ? 3 : 2) : 2;
+    if (payload.status === "geometry_only" && (!Array.isArray(payload.components) || payload.components.length !== expectedComponents)) {
       return { outcome: WINTER_ROUTE_OUTCOME.ERROR };
     }
   } else if (typeof payload.tier !== "number") {

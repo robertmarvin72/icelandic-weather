@@ -1,0 +1,621 @@
+{
+  "provenance": "Old bug reconstructed in memory; production file unchanged. Not a historical pre-fix test run.",
+  "compositions": 34,
+  "redBefore": 6,
+  "greenAfter": 34,
+  "unchangedJ2Compositions": 28,
+  "rows": [
+    {
+      "from": "akranes",
+      "to": "reykjavik-raudavatn",
+      "option": "south",
+      "j1": true,
+      "beforeM": 40802.125829068376,
+      "afterM": 40834.289473140525,
+      "deltaM": 32.1636440721486,
+      "beforeGap": {
+        "measured": 35,
+        "maxM": 32.16400667650004
+      },
+      "afterGap": {
+        "measured": 36,
+        "maxM": 0.002295675596090381
+      },
+      "geometryIdChanged": true
+    },
+    {
+      "from": "reykjavik-raudavatn",
+      "to": "akranes",
+      "option": "south",
+      "j1": true,
+      "beforeM": 40641.04807534843,
+      "afterM": 40705.47567073811,
+      "deltaM": 64.42759538967948,
+      "beforeGap": {
+        "measured": 33,
+        "maxM": 32.16400667650004
+      },
+      "afterGap": {
+        "measured": 34,
+        "maxM": 0.002295675596090381
+      },
+      "geometryIdChanged": true
+    },
+    {
+      "from": "akranes",
+      "to": "selfoss",
+      "option": "south",
+      "j1": true,
+      "beforeM": 85784.26478910194,
+      "afterM": 85816.4284331741,
+      "deltaM": 32.1636440721486,
+      "beforeGap": {
+        "measured": 45,
+        "maxM": 32.16400667650004
+      },
+      "afterGap": {
+        "measured": 46,
+        "maxM": 0.002295675596090381
+      },
+      "geometryIdChanged": true
+    },
+    {
+      "from": "selfoss",
+      "to": "akranes",
+      "option": "south",
+      "j1": true,
+      "beforeM": 85740.2261598926,
+      "afterM": 85804.65375528228,
+      "deltaM": 64.42759538968676,
+      "beforeGap": {
+        "measured": 41,
+        "maxM": 32.16400667650004
+      },
+      "afterGap": {
+        "measured": 42,
+        "maxM": 0.002295675596090381
+      },
+      "geometryIdChanged": true
+    },
+    {
+      "from": "akranes",
+      "to": "hella",
+      "option": "south",
+      "j1": true,
+      "beforeM": 121480.80634455018,
+      "afterM": 121512.96998862231,
+      "deltaM": 32.16364407213405,
+      "beforeGap": {
+        "measured": 55,
+        "maxM": 32.16400667650004
+      },
+      "afterGap": {
+        "measured": 56,
+        "maxM": 0.002295675596090381
+      },
+      "geometryIdChanged": true
+    },
+    {
+      "from": "hella",
+      "to": "akranes",
+      "option": "south",
+      "j1": true,
+      "beforeM": 121386.40360938413,
+      "afterM": 121450.83120477381,
+      "deltaM": 64.42759538968676,
+      "beforeGap": {
+        "measured": 51,
+        "maxM": 32.16400667650004
+      },
+      "afterGap": {
+        "measured": 52,
+        "maxM": 0.002295675596090381
+      },
+      "geometryIdChanged": true
+    },
+    {
+      "from": "akranes",
+      "to": "egilsstadir",
+      "option": "north",
+      "j1": false,
+      "beforeM": 585724.6391846599,
+      "afterM": 585724.6391846599,
+      "deltaM": 0,
+      "beforeGap": {
+        "measured": 84,
+        "maxM": 0.0016431295189526182
+      },
+      "afterGap": {
+        "measured": 84,
+        "maxM": 0.0016431295189526182
+      },
+      "geometryIdChanged": false
+    },
+    {
+      "from": "egilsstadir",
+      "to": "akranes",
+      "option": "north",
+      "j1": false,
+      "beforeM": 585737.812837164,
+      "afterM": 585737.812837164,
+      "deltaM": 0,
+      "beforeGap": {
+        "measured": 84,
+        "maxM": 0.0016431295189526182
+      },
+      "afterGap": {
+        "measured": 84,
+        "maxM": 0.0016431295189526182
+      },
+      "geometryIdChanged": false
+    },
+    {
+      "from": "akranes",
+      "to": "seydisfjordur",
+      "option": "north",
+      "j1": false,
+      "beforeM": 609873.5000656021,
+      "afterM": 609873.5000656021,
+      "deltaM": 0,
+      "beforeGap": {
+        "measured": 88,
+        "maxM": 0.0016431295189526182
+      },
+      "afterGap": {
+        "measured": 88,
+        "maxM": 0.0016431295189526182
+      },
+      "geometryIdChanged": false
+    },
+    {
+      "from": "seydisfjordur",
+      "to": "akranes",
+      "option": "north",
+      "j1": false,
+      "beforeM": 609886.6737181064,
+      "afterM": 609886.6737181064,
+      "deltaM": 0,
+      "beforeGap": {
+        "measured": 88,
+        "maxM": 0.0016431295189526182
+      },
+      "afterGap": {
+        "measured": 88,
+        "maxM": 0.0016431295189526182
+      },
+      "geometryIdChanged": false
+    },
+    {
+      "from": "akranes",
+      "to": "borgarnes",
+      "option": "south",
+      "j1": false,
+      "beforeM": 36807.64769737174,
+      "afterM": 36807.64769737174,
+      "deltaM": 0,
+      "beforeGap": {
+        "measured": 9,
+        "maxM": 0.0016431295189526182
+      },
+      "afterGap": {
+        "measured": 9,
+        "maxM": 0.0016431295189526182
+      },
+      "geometryIdChanged": false
+    },
+    {
+      "from": "borgarnes",
+      "to": "akranes",
+      "option": "south",
+      "j1": false,
+      "beforeM": 36807.647697371736,
+      "afterM": 36807.647697371736,
+      "deltaM": 0,
+      "beforeGap": {
+        "measured": 9,
+        "maxM": 0.0016431295189526182
+      },
+      "afterGap": {
+        "measured": 9,
+        "maxM": 0.0016431295189526182
+      },
+      "geometryIdChanged": false
+    },
+    {
+      "from": "akranes",
+      "to": "budardalur",
+      "option": "via-baulan",
+      "j1": false,
+      "beforeM": 113434.26665482149,
+      "afterM": 113434.26665482149,
+      "deltaM": 0,
+      "beforeGap": {
+        "measured": 21,
+        "maxM": 0.0025451574766245117
+      },
+      "afterGap": {
+        "measured": 21,
+        "maxM": 0.0025451574766245117
+      },
+      "geometryIdChanged": false
+    },
+    {
+      "from": "budardalur",
+      "to": "akranes",
+      "option": "via-baulan",
+      "j1": false,
+      "beforeM": 113447.44030732574,
+      "afterM": 113447.44030732574,
+      "deltaM": 0,
+      "beforeGap": {
+        "measured": 21,
+        "maxM": 0.0025451574766245117
+      },
+      "afterGap": {
+        "measured": 21,
+        "maxM": 0.0025451574766245117
+      },
+      "geometryIdChanged": false
+    },
+    {
+      "from": "akranes",
+      "to": "flokalundur",
+      "option": "via-baulan",
+      "j1": false,
+      "beforeM": 285908.4894908371,
+      "afterM": 285908.4894908371,
+      "deltaM": 0,
+      "beforeGap": {
+        "measured": 41,
+        "maxM": 0.0025451574766245117
+      },
+      "afterGap": {
+        "measured": 41,
+        "maxM": 0.0025451574766245117
+      },
+      "geometryIdChanged": false
+    },
+    {
+      "from": "akranes",
+      "to": "flokalundur",
+      "option": "via-hrutafjordur",
+      "j1": false,
+      "beforeM": 375261.9191331567,
+      "afterM": 375261.9191331567,
+      "deltaM": 0,
+      "beforeGap": {
+        "measured": 45,
+        "maxM": 0.0020134562093331843
+      },
+      "afterGap": {
+        "measured": 45,
+        "maxM": 0.0020134562093331843
+      },
+      "geometryIdChanged": false
+    },
+    {
+      "from": "flokalundur",
+      "to": "akranes",
+      "option": "via-baulan",
+      "j1": false,
+      "beforeM": 285921.6631433413,
+      "afterM": 285921.6631433413,
+      "deltaM": 0,
+      "beforeGap": {
+        "measured": 41,
+        "maxM": 0.0025451574766245117
+      },
+      "afterGap": {
+        "measured": 41,
+        "maxM": 0.0025451574766245117
+      },
+      "geometryIdChanged": false
+    },
+    {
+      "from": "flokalundur",
+      "to": "akranes",
+      "option": "via-hrutafjordur",
+      "j1": false,
+      "beforeM": 375275.092785661,
+      "afterM": 375275.092785661,
+      "deltaM": 0,
+      "beforeGap": {
+        "measured": 45,
+        "maxM": 0.0020134562093331843
+      },
+      "afterGap": {
+        "measured": 45,
+        "maxM": 0.0020134562093331843
+      },
+      "geometryIdChanged": false
+    },
+    {
+      "from": "akranes",
+      "to": "isafjordur",
+      "option": "via-baulan",
+      "j1": false,
+      "beforeM": 373527.0377949788,
+      "afterM": 373527.0377949788,
+      "deltaM": 0,
+      "beforeGap": {
+        "measured": 58,
+        "maxM": 0.0025451574766245117
+      },
+      "afterGap": {
+        "measured": 58,
+        "maxM": 0.0025451574766245117
+      },
+      "geometryIdChanged": false
+    },
+    {
+      "from": "akranes",
+      "to": "isafjordur",
+      "option": "via-hrutafjordur",
+      "j1": false,
+      "beforeM": 453925.9113102625,
+      "afterM": 453925.9113102625,
+      "deltaM": 0,
+      "beforeGap": {
+        "measured": 56,
+        "maxM": 0.0020134562093331843
+      },
+      "afterGap": {
+        "measured": 56,
+        "maxM": 0.0020134562093331843
+      },
+      "geometryIdChanged": false
+    },
+    {
+      "from": "isafjordur",
+      "to": "akranes",
+      "option": "via-baulan",
+      "j1": false,
+      "beforeM": 373540.2114474829,
+      "afterM": 373540.2114474829,
+      "deltaM": 0,
+      "beforeGap": {
+        "measured": 58,
+        "maxM": 0.0025451574766245117
+      },
+      "afterGap": {
+        "measured": 58,
+        "maxM": 0.0025451574766245117
+      },
+      "geometryIdChanged": false
+    },
+    {
+      "from": "isafjordur",
+      "to": "akranes",
+      "option": "via-hrutafjordur",
+      "j1": false,
+      "beforeM": 453939.08496276685,
+      "afterM": 453939.08496276685,
+      "deltaM": 0,
+      "beforeGap": {
+        "measured": 56,
+        "maxM": 0.0020134562093331843
+      },
+      "afterGap": {
+        "measured": 56,
+        "maxM": 0.0020134562093331843
+      },
+      "geometryIdChanged": false
+    },
+    {
+      "from": "akranes",
+      "to": "holmavik",
+      "option": "via-baulan",
+      "j1": false,
+      "beforeM": 192132.03719987825,
+      "afterM": 192132.03719987825,
+      "deltaM": 0,
+      "beforeGap": {
+        "measured": 32,
+        "maxM": 0.0025451574766245117
+      },
+      "afterGap": {
+        "measured": 32,
+        "maxM": 0.0025451574766245117
+      },
+      "geometryIdChanged": false
+    },
+    {
+      "from": "akranes",
+      "to": "holmavik",
+      "option": "via-hrutafjordur",
+      "j1": false,
+      "beforeM": 231823.7677736962,
+      "afterM": 231823.7677736962,
+      "deltaM": 0,
+      "beforeGap": {
+        "measured": 32,
+        "maxM": 0.0020134562093331843
+      },
+      "afterGap": {
+        "measured": 32,
+        "maxM": 0.0020134562093331843
+      },
+      "geometryIdChanged": false
+    },
+    {
+      "from": "holmavik",
+      "to": "akranes",
+      "option": "via-baulan",
+      "j1": false,
+      "beforeM": 192145.21085238253,
+      "afterM": 192145.21085238253,
+      "deltaM": 0,
+      "beforeGap": {
+        "measured": 32,
+        "maxM": 0.0025451574766245117
+      },
+      "afterGap": {
+        "measured": 32,
+        "maxM": 0.0025451574766245117
+      },
+      "geometryIdChanged": false
+    },
+    {
+      "from": "holmavik",
+      "to": "akranes",
+      "option": "via-hrutafjordur",
+      "j1": false,
+      "beforeM": 231836.94142620044,
+      "afterM": 231836.94142620044,
+      "deltaM": 0,
+      "beforeGap": {
+        "measured": 32,
+        "maxM": 0.0020134562093331843
+      },
+      "afterGap": {
+        "measured": 32,
+        "maxM": 0.0020134562093331843
+      },
+      "geometryIdChanged": false
+    },
+    {
+      "from": "akranes",
+      "to": "patreksfjordur",
+      "option": "via-baulan",
+      "j1": false,
+      "beforeM": 347308.58845595806,
+      "afterM": 347308.58845595806,
+      "deltaM": 0,
+      "beforeGap": {
+        "measured": 48,
+        "maxM": 0.0025451574766245117
+      },
+      "afterGap": {
+        "measured": 48,
+        "maxM": 0.0025451574766245117
+      },
+      "geometryIdChanged": false
+    },
+    {
+      "from": "akranes",
+      "to": "patreksfjordur",
+      "option": "via-hrutafjordur",
+      "j1": false,
+      "beforeM": 436662.0180982776,
+      "afterM": 436662.0180982776,
+      "deltaM": 0,
+      "beforeGap": {
+        "measured": 52,
+        "maxM": 0.0020134562093331843
+      },
+      "afterGap": {
+        "measured": 52,
+        "maxM": 0.0020134562093331843
+      },
+      "geometryIdChanged": false
+    },
+    {
+      "from": "patreksfjordur",
+      "to": "akranes",
+      "option": "via-baulan",
+      "j1": false,
+      "beforeM": 347321.76210846234,
+      "afterM": 347321.76210846234,
+      "deltaM": 0,
+      "beforeGap": {
+        "measured": 48,
+        "maxM": 0.0025451574766245117
+      },
+      "afterGap": {
+        "measured": 48,
+        "maxM": 0.0025451574766245117
+      },
+      "geometryIdChanged": false
+    },
+    {
+      "from": "patreksfjordur",
+      "to": "akranes",
+      "option": "via-hrutafjordur",
+      "j1": false,
+      "beforeM": 436675.19175078196,
+      "afterM": 436675.19175078196,
+      "deltaM": 0,
+      "beforeGap": {
+        "measured": 52,
+        "maxM": 0.0020134562093331843
+      },
+      "afterGap": {
+        "measured": 52,
+        "maxM": 0.0020134562093331843
+      },
+      "geometryIdChanged": false
+    },
+    {
+      "from": "akranes",
+      "to": "talknafjordur",
+      "option": "via-baulan",
+      "j1": false,
+      "beforeM": 361654.2563976352,
+      "afterM": 361654.2563976352,
+      "deltaM": 0,
+      "beforeGap": {
+        "measured": 48,
+        "maxM": 0.0025451574766245117
+      },
+      "afterGap": {
+        "measured": 48,
+        "maxM": 0.0025451574766245117
+      },
+      "geometryIdChanged": false
+    },
+    {
+      "from": "akranes",
+      "to": "talknafjordur",
+      "option": "via-hrutafjordur",
+      "j1": false,
+      "beforeM": 451007.6860399548,
+      "afterM": 451007.6860399548,
+      "deltaM": 0,
+      "beforeGap": {
+        "measured": 52,
+        "maxM": 0.0020134562093331843
+      },
+      "afterGap": {
+        "measured": 52,
+        "maxM": 0.0020134562093331843
+      },
+      "geometryIdChanged": false
+    },
+    {
+      "from": "talknafjordur",
+      "to": "akranes",
+      "option": "via-baulan",
+      "j1": false,
+      "beforeM": 361667.43005013943,
+      "afterM": 361667.43005013943,
+      "deltaM": 0,
+      "beforeGap": {
+        "measured": 48,
+        "maxM": 0.0025451574766245117
+      },
+      "afterGap": {
+        "measured": 48,
+        "maxM": 0.0025451574766245117
+      },
+      "geometryIdChanged": false
+    },
+    {
+      "from": "talknafjordur",
+      "to": "akranes",
+      "option": "via-hrutafjordur",
+      "j1": false,
+      "beforeM": 451020.8596924591,
+      "afterM": 451020.8596924591,
+      "deltaM": 0,
+      "beforeGap": {
+        "measured": 52,
+        "maxM": 0.0020134562093331843
+      },
+      "afterGap": {
+        "measured": 52,
+        "maxM": 0.0020134562093331843
+      },
+      "geometryIdChanged": false
+    }
+  ]
+}

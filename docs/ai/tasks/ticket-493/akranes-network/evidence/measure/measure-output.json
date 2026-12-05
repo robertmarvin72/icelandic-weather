@@ -1,0 +1,1164 @@
+{
+ "ringDirections": [
+  {
+   "from": "akranes",
+   "to": "reykjavik-raudavatn",
+   "offered": [
+    "south"
+   ],
+   "default": "south",
+   "byOption": {
+    "south": {
+     "offered": true,
+     "lengthM": 40834.289473140525,
+     "pointIds": [
+      "akranes-route",
+      "borgarnes-kjalarnes-route",
+      "raudavatn-route"
+     ],
+     "maxGapKm": 23.056164169374437,
+     "junctionVersion": "akranes-j1:tier0[sourceId=3795,vertex0]~tier2[sourceId=42573,vertex4]:v2",
+     "idButurList": [
+      904020037,
+      904690037,
+      814700037,
+      903030037,
+      903020037,
+      914020037,
+      1410010037
+     ]
+    },
+    "north": {
+     "offered": false,
+     "lengthM": 1251493.926315782
+    }
+   }
+  },
+  {
+   "from": "reykjavik-raudavatn",
+   "to": "akranes",
+   "offered": [
+    "south"
+   ],
+   "default": "south",
+   "byOption": {
+    "south": {
+     "offered": true,
+     "lengthM": 40705.47567073811,
+     "pointIds": [
+      "raudavatn-route",
+      "borgarnes-kjalarnes-route",
+      "akranes-route"
+     ],
+     "maxGapKm": 22.89508641565449,
+     "junctionVersion": "akranes-j1:tier0[sourceId=3795,vertex0]~tier2[sourceId=42573,vertex4]:v2",
+     "idButurList": [
+      1410010037,
+      914020037,
+      903020037,
+      903030037,
+      904690037,
+      814700037,
+      904020037
+     ]
+    },
+    "north": {
+     "offered": false,
+     "lengthM": 1251401.4792945767
+    }
+   }
+  },
+  {
+   "from": "akranes",
+   "to": "selfoss",
+   "offered": [
+    "south"
+   ],
+   "default": "south",
+   "byOption": {
+    "south": {
+     "offered": true,
+     "lengthM": 85816.4284331741,
+     "pointIds": [
+      "akranes-route",
+      "borgarnes-kjalarnes-route",
+      "hellisheidi-east-route",
+      "selfoss-route"
+     ],
+     "maxGapKm": 48.12928208025755,
+     "junctionVersion": "akranes-j1:tier0[sourceId=3795,vertex0]~tier2[sourceId=42573,vertex4]:v2",
+     "idButurList": [
+      904020037,
+      904690037,
+      814700037,
+      903030037,
+      903020037,
+      914020037,
+      1410010037,
+      903010037,
+      253020037,
+      252090037,
+      902030037
+     ]
+    },
+    "north": {
+     "offered": false,
+     "lengthM": 1206392.1168131786
+    }
+   }
+  },
+  {
+   "from": "selfoss",
+   "to": "akranes",
+   "offered": [
+    "south"
+   ],
+   "default": "south",
+   "byOption": {
+    "south": {
+     "offered": true,
+     "lengthM": 85804.65375528228,
+     "pointIds": [
+      "selfoss-route",
+      "hellisheidi-west-route",
+      "borgarnes-kjalarnes-route",
+      "akranes-route"
+     ],
+     "maxGapKm": 48.04202021867928,
+     "junctionVersion": "akranes-j1:tier0[sourceId=3795,vertex0]~tier2[sourceId=42573,vertex4]:v2",
+     "idButurList": [
+      902030037,
+      902020037,
+      902010037,
+      903010037,
+      1410010037,
+      914020037,
+      903020037,
+      903030037,
+      904690037,
+      814700037,
+      904020037
+     ]
+    },
+    "north": {
+     "offered": false,
+     "lengthM": 1206416.7089164841
+    }
+   }
+  },
+  {
+   "from": "akranes",
+   "to": "hella",
+   "offered": [
+    "south"
+   ],
+   "default": "south",
+   "byOption": {
+    "south": {
+     "offered": true,
+     "lengthM": 121512.96998862231,
+     "pointIds": [
+      "akranes-route",
+      "borgarnes-kjalarnes-route",
+      "hellisheidi-east-route",
+      "selfoss-route",
+      "hella-route"
+     ],
+     "maxGapKm": 48.12928208025755,
+     "junctionVersion": "akranes-j1:tier0[sourceId=3795,vertex0]~tier2[sourceId=42573,vertex4]:v2",
+     "idButurList": [
+      904020037,
+      904690037,
+      814700037,
+      903030037,
+      903020037,
+      914020037,
+      1410010037,
+      903010037,
+      253020037,
+      252090037,
+      902030037,
+      902040037,
+      901130037
+     ]
+    },
+    "north": {
+     "offered": false,
+     "lengthM": 1170748.4453690983
+    }
+   }
+  },
+  {
+   "from": "hella",
+   "to": "akranes",
+   "offered": [
+    "south"
+   ],
+   "default": "south",
+   "byOption": {
+    "south": {
+     "offered": true,
+     "lengthM": 121450.83120477381,
+     "pointIds": [
+      "hella-route",
+      "selfoss-route",
+      "hellisheidi-west-route",
+      "borgarnes-kjalarnes-route",
+      "akranes-route"
+     ],
+     "maxGapKm": 48.0420202186793,
+     "junctionVersion": "akranes-j1:tier0[sourceId=3795,vertex0]~tier2[sourceId=42573,vertex4]:v2",
+     "idButurList": [
+      901130037,
+      902040037,
+      902030037,
+      902020037,
+      902010037,
+      903010037,
+      1410010037,
+      914020037,
+      903020037,
+      903030037,
+      904690037,
+      814700037,
+      904020037
+     ]
+    },
+    "north": {
+     "offered": false,
+     "lengthM": 1170726.5450859622
+    }
+   }
+  },
+  {
+   "from": "akranes",
+   "to": "egilsstadir",
+   "offered": [
+    "north"
+   ],
+   "default": "north",
+   "byOption": {
+    "south": {
+     "offered": false,
+     "lengthM": 706495.3245124944
+    },
+    "north": {
+     "offered": true,
+     "lengthM": 585724.6391846599,
+     "pointIds": [
+      "akranes-route",
+      "borgarnes-hafnarfjall-route",
+      "nordura-route",
+      "holtavorduheidi-route",
+      "gljufura-route",
+      "langidalur-route",
+      "kjalkavegur-route",
+      "oxnadalsheidi-route",
+      "ljosavatnsskard-route",
+      "myvatnsheidi-route",
+      "myvatnsoraefi-route",
+      "biskupshals-route",
+      "haereksstadir-route",
+      "fellabaer-route",
+      "egilsstadir-route"
+     ],
+     "maxGapKm": 78.64045769041473,
+     "junctionVersion": "akranes-j2:tier0[sourceId=3102,lastVertex]~tier2[sourceId=3802,vertex3]~tier2[sourceId=3740,vertex0]:v1",
+     "idButurList": [
+      904020037,
+      904030037,
+      904010037,
+      804020037,
+      904040037,
+      904050037,
+      904060037,
+      907150037,
+      907160037,
+      770040037,
+      907210037,
+      908010037,
+      908020037,
+      908030037,
+      908040037,
+      909010037,
+      909020037,
+      909030037,
+      909360037,
+      909350037,
+      909000037,
+      909060037,
+      910010037,
+      910020037,
+      910030037,
+      810040037,
+      910040037,
+      910460037,
+      911000037,
+      911010037,
+      911020037,
+      911030037,
+      911040037
+     ]
+    }
+   }
+  },
+  {
+   "from": "egilsstadir",
+   "to": "akranes",
+   "offered": [
+    "north"
+   ],
+   "default": "north",
+   "byOption": {
+    "south": {
+     "offered": false,
+     "lengthM": 706472.1313838012
+    },
+    "north": {
+     "offered": true,
+     "lengthM": 585737.812837164,
+     "pointIds": [
+      "egilsstadir-route",
+      "fellabaer-route",
+      "haereksstadir-route",
+      "biskupshals-route",
+      "myvatnsoraefi-route",
+      "myvatnsheidi-route",
+      "ljosavatnsskard-route",
+      "oxnadalsheidi-route",
+      "kjalkavegur-route",
+      "langidalur-route",
+      "gljufura-route",
+      "holtavorduheidi-route",
+      "nordura-route",
+      "borgarnes-hafnarfjall-route",
+      "akranes-route"
+     ],
+     "maxGapKm": 78.64045769041476,
+     "junctionVersion": "akranes-j2:tier0[sourceId=3102,lastVertex]~tier2[sourceId=3802,vertex3]~tier2[sourceId=3740,vertex0]:v1",
+     "idButurList": [
+      911040037,
+      911030037,
+      911020037,
+      911010037,
+      911000037,
+      910460037,
+      910040037,
+      810040037,
+      910030037,
+      910020037,
+      910010037,
+      909060037,
+      909000037,
+      909350037,
+      909360037,
+      909030037,
+      909020037,
+      909010037,
+      908040037,
+      908030037,
+      908020037,
+      908010037,
+      907210037,
+      770040037,
+      907160037,
+      907150037,
+      904060037,
+      904050037,
+      904040037,
+      804020037,
+      904010037,
+      904030037,
+      904020037
+     ]
+    }
+   }
+  },
+  {
+   "from": "akranes",
+   "to": "seydisfjordur",
+   "offered": [
+    "north"
+   ],
+   "default": "north",
+   "byOption": {
+    "south": {
+     "offered": false,
+     "lengthM": 730644.1853934366
+    },
+    "north": {
+     "offered": true,
+     "lengthM": 609873.5000656021,
+     "pointIds": [
+      "akranes-route",
+      "borgarnes-hafnarfjall-route",
+      "nordura-route",
+      "holtavorduheidi-route",
+      "gljufura-route",
+      "langidalur-route",
+      "kjalkavegur-route",
+      "oxnadalsheidi-route",
+      "ljosavatnsskard-route",
+      "myvatnsheidi-route",
+      "myvatnsoraefi-route",
+      "biskupshals-route",
+      "haereksstadir-route",
+      "fellabaer-route",
+      "egilsstadir-route",
+      "fjardarheidi-route",
+      "seydisfjordur-route"
+     ],
+     "maxGapKm": 78.64045769041473,
+     "junctionVersion": "akranes-j2:tier0[sourceId=3102,lastVertex]~tier2[sourceId=3802,vertex3]~tier2[sourceId=3740,vertex0]:v1",
+     "idButurList": [
+      904020037,
+      904030037,
+      904010037,
+      804020037,
+      904040037,
+      904050037,
+      904060037,
+      907150037,
+      907160037,
+      770040037,
+      907210037,
+      908010037,
+      908020037,
+      908030037,
+      908040037,
+      909010037,
+      909020037,
+      909030037,
+      909360037,
+      909350037,
+      909000037,
+      909060037,
+      910010037,
+      910020037,
+      910030037,
+      810040037,
+      910040037,
+      910460037,
+      911000037,
+      911010037,
+      911020037,
+      911030037,
+      911040037,
+      911170037
+     ]
+    }
+   }
+  },
+  {
+   "from": "seydisfjordur",
+   "to": "akranes",
+   "offered": [
+    "north"
+   ],
+   "default": "north",
+   "byOption": {
+    "south": {
+     "offered": false,
+     "lengthM": 730620.9922647433
+    },
+    "north": {
+     "offered": true,
+     "lengthM": 609886.6737181064,
+     "pointIds": [
+      "seydisfjordur-route",
+      "fjardarheidi-route",
+      "egilsstadir-route",
+      "fellabaer-route",
+      "haereksstadir-route",
+      "biskupshals-route",
+      "myvatnsoraefi-route",
+      "myvatnsheidi-route",
+      "ljosavatnsskard-route",
+      "oxnadalsheidi-route",
+      "kjalkavegur-route",
+      "langidalur-route",
+      "gljufura-route",
+      "holtavorduheidi-route",
+      "nordura-route",
+      "borgarnes-hafnarfjall-route",
+      "akranes-route"
+     ],
+     "maxGapKm": 78.64045769041476,
+     "junctionVersion": "akranes-j2:tier0[sourceId=3102,lastVertex]~tier2[sourceId=3802,vertex3]~tier2[sourceId=3740,vertex0]:v1",
+     "idButurList": [
+      911170037,
+      911040037,
+      911030037,
+      911020037,
+      911010037,
+      911000037,
+      910460037,
+      910040037,
+      810040037,
+      910030037,
+      910020037,
+      910010037,
+      909060037,
+      909000037,
+      909350037,
+      909360037,
+      909030037,
+      909020037,
+      909010037,
+      908040037,
+      908030037,
+      908020037,
+      908010037,
+      907210037,
+      770040037,
+      907160037,
+      907150037,
+      904060037,
+      904050037,
+      904040037,
+      804020037,
+      904010037,
+      904030037,
+      904020037
+     ]
+    }
+   }
+  },
+  {
+   "from": "akranes",
+   "to": "borgarnes",
+   "offered": [
+    "south"
+   ],
+   "default": "south",
+   "byOption": {
+    "south": {
+     "offered": true,
+     "lengthM": 36807.64769737174,
+     "pointIds": [
+      "akranes-route",
+      "borgarnes-hafnarfjall-route",
+      "borgarnes-route"
+     ],
+     "maxGapKm": 20.398752645276502,
+     "junctionVersion": "akranes-j2:tier0[sourceId=3102,lastVertex]~tier2[sourceId=3802,vertex3]~tier2[sourceId=3740,vertex0]:v1",
+     "idButurList": [
+      904020037,
+      904030037,
+      904010037,
+      804020037,
+      904040037
+     ]
+    },
+    "north": {
+     "offered": false,
+     "lengthM": 1255429.0305198864
+    }
+   }
+  },
+  {
+   "from": "borgarnes",
+   "to": "akranes",
+   "offered": [
+    "south"
+   ],
+   "default": "south",
+   "byOption": {
+    "south": {
+     "offered": true,
+     "lengthM": 36807.647697371736,
+     "pointIds": [
+      "borgarnes-route",
+      "borgarnes-hafnarfjall-route",
+      "akranes-route"
+     ],
+     "maxGapKm": 20.39875323848904,
+     "junctionVersion": "akranes-j2:tier0[sourceId=3102,lastVertex]~tier2[sourceId=3802,vertex3]~tier2[sourceId=3740,vertex0]:v1",
+     "idButurList": [
+      904040037,
+      804020037,
+      904010037,
+      904030037,
+      904020037
+     ]
+    },
+    "north": {
+     "offered": false,
+     "lengthM": 1255392.66373869
+    }
+   }
+  }
+ ],
+ "westfjordsDirections": [
+  {
+   "from": "akranes",
+   "to": "budardalur",
+   "offered": [
+    "via-baulan"
+   ],
+   "default": "via-baulan",
+   "byOption": {
+    "via-baulan": {
+     "offered": true,
+     "lengthM": 113434.26665482149,
+     "pointIds": [
+      "akranes-route",
+      "borgarnes-hafnarfjall-route",
+      "nordura-route",
+      "brottubrekka-route",
+      "budardalur-route"
+     ],
+     "maxGapKm": 50.88030952081131,
+     "junctionVersion": "akranes-j2:tier0[sourceId=3102,lastVertex]~tier2[sourceId=3802,vertex3]~tier2[sourceId=3740,vertex0]:v1|junction-1-60-baulan:tier2[sourceId=2753,lastVertex]~tier0[sourceId=3544,vertex0]:v1"
+    },
+    "via-hrutafjordur": {
+     "offered": false,
+     "lengthM": 299072.6064729016
+    }
+   }
+  },
+  {
+   "from": "budardalur",
+   "to": "akranes",
+   "offered": [
+    "via-baulan"
+   ],
+   "default": "via-baulan",
+   "byOption": {
+    "via-baulan": {
+     "offered": true,
+     "lengthM": 113447.44030732574,
+     "pointIds": [
+      "budardalur-route",
+      "brottubrekka-route",
+      "borgarnes-hafnarfjall-route",
+      "akranes-route"
+     ],
+     "maxGapKm": 59.377309882164404,
+     "junctionVersion": "akranes-j2:tier0[sourceId=3102,lastVertex]~tier2[sourceId=3802,vertex3]~tier2[sourceId=3740,vertex0]:v1|junction-1-60-baulan:tier2[sourceId=2753,lastVertex]~tier0[sourceId=3544,vertex0]:v1"
+    },
+    "via-hrutafjordur": {
+     "offered": false,
+     "lengthM": 299085.7801254059
+    }
+   }
+  },
+  {
+   "from": "akranes",
+   "to": "flokalundur",
+   "offered": [
+    "via-baulan",
+    "via-hrutafjordur"
+   ],
+   "default": "via-baulan",
+   "byOption": {
+    "via-baulan": {
+     "offered": true,
+     "lengthM": 285908.4894908371,
+     "pointIds": [
+      "akranes-route",
+      "borgarnes-hafnarfjall-route",
+      "nordura-route",
+      "brottubrekka-route",
+      "budardalur-route",
+      "svinadalur-route",
+      "gilsfjordur-route",
+      "klettshals-route",
+      "flokalundur-route"
+     ],
+     "maxGapKm": 83.64240911361497,
+     "junctionVersion": "akranes-j2:tier0[sourceId=3102,lastVertex]~tier2[sourceId=3802,vertex3]~tier2[sourceId=3740,vertex0]:v1|junction-1-60-baulan:tier2[sourceId=2753,lastVertex]~tier0[sourceId=3544,vertex0]:v1"
+    },
+    "via-hrutafjordur": {
+     "offered": true,
+     "lengthM": 375261.9191331567,
+     "pointIds": [
+      "akranes-route",
+      "borgarnes-hafnarfjall-route",
+      "nordura-route",
+      "holtavorduheidi-route",
+      "road68-route-point",
+      "throskuldar-pass-route",
+      "throskuldar-south-route",
+      "klettshals-route",
+      "flokalundur-route"
+     ],
+     "maxGapKm": 76.15195905757392,
+     "junctionVersion": "akranes-j2:tier0[sourceId=3102,lastVertex]~tier2[sourceId=3802,vertex3]~tier2[sourceId=3740,vertex0]:v1|junction-hrutafjordur-stadarskali:tier2[sourceId=1481,lastVertex=sourceId=3828,vertex0]~tier0[sourceId=1796,vertex0]:v1"
+    }
+   }
+  },
+  {
+   "from": "flokalundur",
+   "to": "akranes",
+   "offered": [
+    "via-baulan",
+    "via-hrutafjordur"
+   ],
+   "default": "via-baulan",
+   "byOption": {
+    "via-baulan": {
+     "offered": true,
+     "lengthM": 285921.6631433413,
+     "pointIds": [
+      "flokalundur-route",
+      "klettshals-route",
+      "gilsfjordur-route",
+      "svinadalur-route",
+      "budardalur-route",
+      "brottubrekka-route",
+      "borgarnes-hafnarfjall-route",
+      "akranes-route"
+     ],
+     "maxGapKm": 83.64240911361497,
+     "junctionVersion": "akranes-j2:tier0[sourceId=3102,lastVertex]~tier2[sourceId=3802,vertex3]~tier2[sourceId=3740,vertex0]:v1|junction-1-60-baulan:tier2[sourceId=2753,lastVertex]~tier0[sourceId=3544,vertex0]:v1"
+    },
+    "via-hrutafjordur": {
+     "offered": true,
+     "lengthM": 375275.092785661,
+     "pointIds": [
+      "flokalundur-route",
+      "klettshals-route",
+      "throskuldar-south-route",
+      "throskuldar-pass-route",
+      "road68-route-point",
+      "holtavorduheidi-route",
+      "nordura-route",
+      "borgarnes-hafnarfjall-route",
+      "akranes-route"
+     ],
+     "maxGapKm": 76.15195905757389,
+     "junctionVersion": "akranes-j2:tier0[sourceId=3102,lastVertex]~tier2[sourceId=3802,vertex3]~tier2[sourceId=3740,vertex0]:v1|junction-hrutafjordur-stadarskali:tier2[sourceId=1481,lastVertex=sourceId=3828,vertex0]~tier0[sourceId=1796,vertex0]:v1"
+    }
+   }
+  },
+  {
+   "from": "akranes",
+   "to": "isafjordur",
+   "offered": [
+    "via-baulan",
+    "via-hrutafjordur"
+   ],
+   "default": "via-baulan",
+   "byOption": {
+    "via-baulan": {
+     "offered": true,
+     "lengthM": 373527.0377949788,
+     "pointIds": [
+      "akranes-route",
+      "borgarnes-hafnarfjall-route",
+      "nordura-route",
+      "brottubrekka-route",
+      "budardalur-route",
+      "svinadalur-route",
+      "gilsfjordur-route",
+      "klettshals-route",
+      "flokalundur-route",
+      "dynjandisheidi-route",
+      "gemlufallsheidi-route",
+      "isafjordur-route"
+     ],
+     "maxGapKm": 83.64240911361497,
+     "junctionVersion": "akranes-j2:tier0[sourceId=3102,lastVertex]~tier2[sourceId=3802,vertex3]~tier2[sourceId=3740,vertex0]:v1|junction-1-60-baulan:tier2[sourceId=2753,lastVertex]~tier0[sourceId=3544,vertex0]:v1"
+    },
+    "via-hrutafjordur": {
+     "offered": true,
+     "lengthM": 453925.9113102625,
+     "pointIds": [
+      "akranes-route",
+      "borgarnes-hafnarfjall-route",
+      "nordura-route",
+      "holtavorduheidi-route",
+      "road68-route-point",
+      "steingrimsfjardarheidi-route",
+      "vatnsfjardarhals-route",
+      "sudavikurhlid-route",
+      "isafjordur-route"
+     ],
+     "maxGapKm": 106.31074045979318,
+     "junctionVersion": "akranes-j2:tier0[sourceId=3102,lastVertex]~tier2[sourceId=3802,vertex3]~tier2[sourceId=3740,vertex0]:v1|junction-hrutafjordur-stadarskali:tier2[sourceId=1481,lastVertex=sourceId=3828,vertex0]~tier0[sourceId=1796,vertex0]:v1"
+    }
+   }
+  },
+  {
+   "from": "isafjordur",
+   "to": "akranes",
+   "offered": [
+    "via-baulan",
+    "via-hrutafjordur"
+   ],
+   "default": "via-baulan",
+   "byOption": {
+    "via-baulan": {
+     "offered": true,
+     "lengthM": 373540.2114474829,
+     "pointIds": [
+      "isafjordur-route",
+      "gemlufallsheidi-route",
+      "dynjandisheidi-route",
+      "flokalundur-route",
+      "klettshals-route",
+      "gilsfjordur-route",
+      "svinadalur-route",
+      "budardalur-route",
+      "brottubrekka-route",
+      "borgarnes-hafnarfjall-route",
+      "akranes-route"
+     ],
+     "maxGapKm": 83.64240911361497,
+     "junctionVersion": "akranes-j2:tier0[sourceId=3102,lastVertex]~tier2[sourceId=3802,vertex3]~tier2[sourceId=3740,vertex0]:v1|junction-1-60-baulan:tier2[sourceId=2753,lastVertex]~tier0[sourceId=3544,vertex0]:v1"
+    },
+    "via-hrutafjordur": {
+     "offered": true,
+     "lengthM": 453939.08496276685,
+     "pointIds": [
+      "isafjordur-route",
+      "sudavikurhlid-route",
+      "vatnsfjardarhals-route",
+      "steingrimsfjardarheidi-route",
+      "road68-route-point",
+      "holtavorduheidi-route",
+      "nordura-route",
+      "borgarnes-hafnarfjall-route",
+      "akranes-route"
+     ],
+     "maxGapKm": 106.3107404597932,
+     "junctionVersion": "akranes-j2:tier0[sourceId=3102,lastVertex]~tier2[sourceId=3802,vertex3]~tier2[sourceId=3740,vertex0]:v1|junction-hrutafjordur-stadarskali:tier2[sourceId=1481,lastVertex=sourceId=3828,vertex0]~tier0[sourceId=1796,vertex0]:v1"
+    }
+   }
+  },
+  {
+   "from": "akranes",
+   "to": "holmavik",
+   "offered": [
+    "via-baulan",
+    "via-hrutafjordur"
+   ],
+   "default": "via-baulan",
+   "byOption": {
+    "via-baulan": {
+     "offered": true,
+     "lengthM": 192132.03719987825,
+     "pointIds": [
+      "akranes-route",
+      "borgarnes-hafnarfjall-route",
+      "nordura-route",
+      "brottubrekka-route",
+      "budardalur-route",
+      "svinadalur-route",
+      "gilsfjordur-route",
+      "throskuldar-south-route",
+      "throskuldar-pass-route",
+      "holmavik-route"
+     ],
+     "maxGapKm": 50.88030952081131,
+     "junctionVersion": "akranes-j2:tier0[sourceId=3102,lastVertex]~tier2[sourceId=3802,vertex3]~tier2[sourceId=3740,vertex0]:v1|junction-1-60-baulan:tier2[sourceId=2753,lastVertex]~tier0[sourceId=3544,vertex0]:v1"
+    },
+    "via-hrutafjordur": {
+     "offered": true,
+     "lengthM": 231823.7677736962,
+     "pointIds": [
+      "akranes-route",
+      "borgarnes-hafnarfjall-route",
+      "nordura-route",
+      "holtavorduheidi-route",
+      "road68-route-point",
+      "holmavik-route"
+     ],
+     "maxGapKm": 67.0977029410291,
+     "junctionVersion": "akranes-j2:tier0[sourceId=3102,lastVertex]~tier2[sourceId=3802,vertex3]~tier2[sourceId=3740,vertex0]:v1|junction-hrutafjordur-stadarskali:tier2[sourceId=1481,lastVertex=sourceId=3828,vertex0]~tier0[sourceId=1796,vertex0]:v1"
+    }
+   }
+  },
+  {
+   "from": "holmavik",
+   "to": "akranes",
+   "offered": [
+    "via-baulan",
+    "via-hrutafjordur"
+   ],
+   "default": "via-baulan",
+   "byOption": {
+    "via-baulan": {
+     "offered": true,
+     "lengthM": 192145.21085238253,
+     "pointIds": [
+      "holmavik-route",
+      "throskuldar-pass-route",
+      "throskuldar-south-route",
+      "gilsfjordur-route",
+      "svinadalur-route",
+      "budardalur-route",
+      "brottubrekka-route",
+      "borgarnes-hafnarfjall-route",
+      "akranes-route"
+     ],
+     "maxGapKm": 59.37730988216438,
+     "junctionVersion": "akranes-j2:tier0[sourceId=3102,lastVertex]~tier2[sourceId=3802,vertex3]~tier2[sourceId=3740,vertex0]:v1|junction-1-60-baulan:tier2[sourceId=2753,lastVertex]~tier0[sourceId=3544,vertex0]:v1"
+    },
+    "via-hrutafjordur": {
+     "offered": true,
+     "lengthM": 231836.94142620044,
+     "pointIds": [
+      "holmavik-route",
+      "road68-route-point",
+      "holtavorduheidi-route",
+      "nordura-route",
+      "borgarnes-hafnarfjall-route",
+      "akranes-route"
+     ],
+     "maxGapKm": 67.09770294102904,
+     "junctionVersion": "akranes-j2:tier0[sourceId=3102,lastVertex]~tier2[sourceId=3802,vertex3]~tier2[sourceId=3740,vertex0]:v1|junction-hrutafjordur-stadarskali:tier2[sourceId=1481,lastVertex=sourceId=3828,vertex0]~tier0[sourceId=1796,vertex0]:v1"
+    }
+   }
+  },
+  {
+   "from": "akranes",
+   "to": "patreksfjordur",
+   "offered": [
+    "via-baulan",
+    "via-hrutafjordur"
+   ],
+   "default": "via-baulan",
+   "byOption": {
+    "via-baulan": {
+     "offered": true,
+     "lengthM": 347308.58845595806,
+     "pointIds": [
+      "akranes-route",
+      "borgarnes-hafnarfjall-route",
+      "nordura-route",
+      "brottubrekka-route",
+      "budardalur-route",
+      "svinadalur-route",
+      "gilsfjordur-route",
+      "klettshals-route",
+      "flokalundur-route",
+      "kleifaheidi-route",
+      "patreksfjordur-route"
+     ],
+     "maxGapKm": 83.64240911361497,
+     "junctionVersion": "akranes-j2:tier0[sourceId=3102,lastVertex]~tier2[sourceId=3802,vertex3]~tier2[sourceId=3740,vertex0]:v1|junction-1-60-baulan:tier2[sourceId=2753,lastVertex]~tier0[sourceId=3544,vertex0]:v1"
+    },
+    "via-hrutafjordur": {
+     "offered": true,
+     "lengthM": 436662.0180982776,
+     "pointIds": [
+      "akranes-route",
+      "borgarnes-hafnarfjall-route",
+      "nordura-route",
+      "holtavorduheidi-route",
+      "road68-route-point",
+      "throskuldar-pass-route",
+      "throskuldar-south-route",
+      "klettshals-route",
+      "flokalundur-route",
+      "kleifaheidi-route",
+      "patreksfjordur-route"
+     ],
+     "maxGapKm": 76.15195905757392,
+     "junctionVersion": "akranes-j2:tier0[sourceId=3102,lastVertex]~tier2[sourceId=3802,vertex3]~tier2[sourceId=3740,vertex0]:v1|junction-hrutafjordur-stadarskali:tier2[sourceId=1481,lastVertex=sourceId=3828,vertex0]~tier0[sourceId=1796,vertex0]:v1"
+    }
+   }
+  },
+  {
+   "from": "patreksfjordur",
+   "to": "akranes",
+   "offered": [
+    "via-baulan",
+    "via-hrutafjordur"
+   ],
+   "default": "via-baulan",
+   "byOption": {
+    "via-baulan": {
+     "offered": true,
+     "lengthM": 347321.76210846234,
+     "pointIds": [
+      "patreksfjordur-route",
+      "kleifaheidi-route",
+      "flokalundur-route",
+      "klettshals-route",
+      "gilsfjordur-route",
+      "svinadalur-route",
+      "budardalur-route",
+      "brottubrekka-route",
+      "borgarnes-hafnarfjall-route",
+      "akranes-route"
+     ],
+     "maxGapKm": 83.64240911361502,
+     "junctionVersion": "akranes-j2:tier0[sourceId=3102,lastVertex]~tier2[sourceId=3802,vertex3]~tier2[sourceId=3740,vertex0]:v1|junction-1-60-baulan:tier2[sourceId=2753,lastVertex]~tier0[sourceId=3544,vertex0]:v1"
+    },
+    "via-hrutafjordur": {
+     "offered": true,
+     "lengthM": 436675.19175078196,
+     "pointIds": [
+      "patreksfjordur-route",
+      "kleifaheidi-route",
+      "flokalundur-route",
+      "klettshals-route",
+      "throskuldar-south-route",
+      "throskuldar-pass-route",
+      "road68-route-point",
+      "holtavorduheidi-route",
+      "nordura-route",
+      "borgarnes-hafnarfjall-route",
+      "akranes-route"
+     ],
+     "maxGapKm": 76.15195905757409,
+     "junctionVersion": "akranes-j2:tier0[sourceId=3102,lastVertex]~tier2[sourceId=3802,vertex3]~tier2[sourceId=3740,vertex0]:v1|junction-hrutafjordur-stadarskali:tier2[sourceId=1481,lastVertex=sourceId=3828,vertex0]~tier0[sourceId=1796,vertex0]:v1"
+    }
+   }
+  },
+  {
+   "from": "akranes",
+   "to": "talknafjordur",
+   "offered": [
+    "via-baulan",
+    "via-hrutafjordur"
+   ],
+   "default": "via-baulan",
+   "byOption": {
+    "via-baulan": {
+     "offered": true,
+     "lengthM": 361654.2563976352,
+     "pointIds": [
+      "akranes-route",
+      "borgarnes-hafnarfjall-route",
+      "nordura-route",
+      "brottubrekka-route",
+      "budardalur-route",
+      "svinadalur-route",
+      "gilsfjordur-route",
+      "klettshals-route",
+      "flokalundur-route",
+      "kleifaheidi-route",
+      "miklidalur-route",
+      "talknafjordur-route"
+     ],
+     "maxGapKm": 83.64240911361497,
+     "junctionVersion": "akranes-j2:tier0[sourceId=3102,lastVertex]~tier2[sourceId=3802,vertex3]~tier2[sourceId=3740,vertex0]:v1|junction-1-60-baulan:tier2[sourceId=2753,lastVertex]~tier0[sourceId=3544,vertex0]:v1"
+    },
+    "via-hrutafjordur": {
+     "offered": true,
+     "lengthM": 451007.6860399548,
+     "pointIds": [
+      "akranes-route",
+      "borgarnes-hafnarfjall-route",
+      "nordura-route",
+      "holtavorduheidi-route",
+      "road68-route-point",
+      "throskuldar-pass-route",
+      "throskuldar-south-route",
+      "klettshals-route",
+      "flokalundur-route",
+      "kleifaheidi-route",
+      "miklidalur-route",
+      "talknafjordur-route"
+     ],
+     "maxGapKm": 76.15195905757392,
+     "junctionVersion": "akranes-j2:tier0[sourceId=3102,lastVertex]~tier2[sourceId=3802,vertex3]~tier2[sourceId=3740,vertex0]:v1|junction-hrutafjordur-stadarskali:tier2[sourceId=1481,lastVertex=sourceId=3828,vertex0]~tier0[sourceId=1796,vertex0]:v1"
+    }
+   }
+  },
+  {
+   "from": "talknafjordur",
+   "to": "akranes",
+   "offered": [
+    "via-baulan",
+    "via-hrutafjordur"
+   ],
+   "default": "via-baulan",
+   "byOption": {
+    "via-baulan": {
+     "offered": true,
+     "lengthM": 361667.43005013943,
+     "pointIds": [
+      "talknafjordur-route",
+      "miklidalur-route",
+      "kleifaheidi-route",
+      "flokalundur-route",
+      "klettshals-route",
+      "gilsfjordur-route",
+      "svinadalur-route",
+      "budardalur-route",
+      "brottubrekka-route",
+      "borgarnes-hafnarfjall-route",
+      "akranes-route"
+     ],
+     "maxGapKm": 83.64240911361509,
+     "junctionVersion": "akranes-j2:tier0[sourceId=3102,lastVertex]~tier2[sourceId=3802,vertex3]~tier2[sourceId=3740,vertex0]:v1|junction-1-60-baulan:tier2[sourceId=2753,lastVertex]~tier0[sourceId=3544,vertex0]:v1"
+    },
+    "via-hrutafjordur": {
+     "offered": true,
+     "lengthM": 451020.8596924591,
+     "pointIds": [
+      "talknafjordur-route",
+      "miklidalur-route",
+      "kleifaheidi-route",
+      "flokalundur-route",
+      "klettshals-route",
+      "throskuldar-south-route",
+      "throskuldar-pass-route",
+      "road68-route-point",
+      "holtavorduheidi-route",
+      "nordura-route",
+      "borgarnes-hafnarfjall-route",
+      "akranes-route"
+     ],
+     "maxGapKm": 76.15195905757406,
+     "junctionVersion": "akranes-j2:tier0[sourceId=3102,lastVertex]~tier2[sourceId=3802,vertex3]~tier2[sourceId=3740,vertex0]:v1|junction-hrutafjordur-stadarskali:tier2[sourceId=1481,lastVertex=sourceId=3828,vertex0]~tier0[sourceId=1796,vertex0]:v1"
+    }
+   }
+  }
+ ],
+ "m1BeforeAfter": [
+  {
+   "from": "akranes",
+   "to": "reykjavik-raudavatn",
+   "beforeM": 40802.125829068376,
+   "afterM": 40834.289473140525,
+   "diffM": 32.1636440721486,
+   "junctionVersion": "akranes-j1:tier0[sourceId=3795,vertex0]~tier2[sourceId=42573,vertex4]:v2"
+  },
+  {
+   "from": "reykjavik-raudavatn",
+   "to": "akranes",
+   "beforeM": 40641.04807534843,
+   "afterM": 40705.47567073811,
+   "diffM": 64.42759538967948,
+   "junctionVersion": "akranes-j1:tier0[sourceId=3795,vertex0]~tier2[sourceId=42573,vertex4]:v2"
+  },
+  {
+   "from": "akranes",
+   "to": "selfoss",
+   "beforeM": 85784.26478910194,
+   "afterM": 85816.4284331741,
+   "diffM": 32.1636440721486,
+   "junctionVersion": "akranes-j1:tier0[sourceId=3795,vertex0]~tier2[sourceId=42573,vertex4]:v2"
+  },
+  {
+   "from": "selfoss",
+   "to": "akranes",
+   "beforeM": 85740.2261598926,
+   "afterM": 85804.65375528228,
+   "diffM": 64.42759538968676,
+   "junctionVersion": "akranes-j1:tier0[sourceId=3795,vertex0]~tier2[sourceId=42573,vertex4]:v2"
+  },
+  {
+   "from": "akranes",
+   "to": "hella",
+   "beforeM": 121480.80634455018,
+   "afterM": 121512.96998862231,
+   "diffM": 32.16364407213405,
+   "junctionVersion": "akranes-j1:tier0[sourceId=3795,vertex0]~tier2[sourceId=42573,vertex4]:v2"
+  },
+  {
+   "from": "hella",
+   "to": "akranes",
+   "beforeM": 121386.40360938413,
+   "afterM": 121450.83120477381,
+   "diffM": 64.42759538968676,
+   "junctionVersion": "akranes-j1:tier0[sourceId=3795,vertex0]~tier2[sourceId=42573,vertex4]:v2"
+  }
+ ]
+}

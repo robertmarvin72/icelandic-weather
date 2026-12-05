@@ -99,14 +99,9 @@ function composeFree(dataset, base, fromPoint, toPoint, policyVersion) {
   });
 }
 
-function endpointPoint(dataset, placeId) {
-  const e = dataset.endpoints[placeId];
-  return { placeId, x: e.x, y: e.y };
-}
-
 export function composeSouthViaNCut(from, to, dataset) {
   const base = buildNCutBase(dataset);
-  const result = composeFree(dataset, base, endpointPoint(dataset, from), endpointPoint(dataset, to), base.policyVersionSouth);
+  const result = composeFree(dataset, base, resolveRingPoint(dataset, from), resolveRingPoint(dataset, to), base.policyVersionSouth);
   if (result.status !== "geometry_only") {
     return { status: "unsupported", reason: result.reason ?? "no_directed_path", policyVersion: base.policyVersionSouth };
   }
@@ -131,8 +126,8 @@ function composeOneOrientation(dataset, base, fromPoint, toPoint, enter, exit, e
 
 export function composeNorthViaNCut(from, to, dataset) {
   const base = buildNCutBase(dataset);
-  const fromPoint = endpointPoint(dataset, from);
-  const toPoint = endpointPoint(dataset, to);
+  const fromPoint = resolveRingPoint(dataset, from);
+  const toPoint = resolveRingPoint(dataset, to);
   const viaAtoB = composeOneOrientation(dataset, base, fromPoint, toPoint, base.nA, base.nB, base.n3406, base.n3407);
   const viaBtoA = composeOneOrientation(dataset, base, fromPoint, toPoint, base.nB, base.nA, base.n3407, base.n3406);
   const validA = viaAtoB.status === "geometry_only" ? viaAtoB : null;
@@ -148,8 +143,8 @@ export function composeNorthViaNCut(from, to, dataset) {
 // Ticket #493 network-connection (approved-prompt-v1.md, "Heimil lítil
 // viðbót í ringNCutOption.js: hrá-punkts hjálparfall/yfirhleðsla fyrir
 // {x,y}") -- a raw-point overload, needed because composeSouthOption/
-// composeNorthOption/composeSouthViaNCut/composeNorthViaNCut above only
-// ever read dataset.endpoints[placeId], but the new ring<->Westfjords
+// composeNorthOption/composeSouthViaNCut/composeNorthViaNCut above used
+// to only ever read dataset.endpoints[placeId], but the ring<->Westfjords
 // junctions (Baulan/Hrútafjörður) are ordinary mid-line ring vertices,
 // never one of the five named place endpoints. `placeOrPoint` accepts
 // either a known place id string (looked up in dataset.endpoints, same
@@ -157,10 +152,22 @@ export function composeNorthViaNCut(from, to, dataset) {
 // junction's own literal vertex) -- never a new dataset.endpoints entry,
 // never mutating dataset.endpoints itself.
 //
-// This deliberately does NOT reuse the N-cut subtraction (composeSouthViaNCut/
-// composeNorthViaNCut) -- that technique exists only to avoid/force travel
-// through N when composing BETWEEN two ring PLACES. Reaching a raw
-// junction point needs no such forcing: south-policy and north-policy
+// Ticket #493 borgarnes-network -- composeSouthViaNCut/composeNorthViaNCut
+// above were generalized (from the prior `endpointPoint(dataset, placeId)`
+// -- place-id-only -- helper, now removed) to call this same function, so
+// Borgarnes (also a raw point, never a dataset.endpoints entry) can use
+// the real N-cut south/north composition instead of the plain
+// composeRingLegToPoint below. For every existing string place-id input
+// this is behavior-preserving: `resolveRingPoint` returns the exact same
+// `{placeId, x, y}` shape `endpointPoint` did (regression-tested in
+// borgarnesRingRoute.test.js against all 18 pre-existing directions).
+//
+// composeRingLegToPoint below deliberately does NOT reuse the N-cut
+// subtraction (composeSouthViaNCut/composeNorthViaNCut) -- that technique
+// exists to avoid/force travel through N when composing BETWEEN two ring
+// PLACES (or, as of this ticket, a ring place and Borgarnes). Reaching a
+// raw JUNCTION point (Baulan/Hrútafjörður, used only to reach the
+// Westfjords region) needs no such forcing: south-policy and north-policy
 // (buildMvpDirectedInput/buildNorthDirectedInput, the same two policies
 // composeSouthOption/composeNorthOption already use) are each tried
 // directly, and whichever succeeds -- or is shorter, if both do -- is

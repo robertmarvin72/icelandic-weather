@@ -35,6 +35,17 @@ import { loadGeometryDataset } from "./geometryDataset.js";
 import { loadWestfjordsRoad68HolmavikRegionDataset } from "./westfjordsRoad68HolmavikRegionDataset.js";
 import { loadWestfjordsCombinedRegionDataset } from "./westfjordsCombinedRegionDataset.js";
 
+// Ticket #493 borgarnes-network -- `RING_PLACE_IDS` now has a 6th member
+// (`borgarnes`, added so Borgarnes<->Westfjords naturally reuses this
+// module). Every pre-existing regression assertion below (road68-point
+// membership/gaps, the 29-pair option-distribution count) is about the
+// ORIGINAL 5 ring places/29 pairs ONLY, so those loops use this local,
+// frozen 5-place list instead of the (now 6-member) import -- never
+// silently re-scoped by a future RING_PLACE_IDS change. Borgarnes's own
+// 6 new pairs get their own dedicated describe block further below,
+// using the real (6-member) `RING_PLACE_IDS` import.
+const ORIGINAL_RING_PLACE_IDS = ["reykjavik-raudavatn", "selfoss", "hella", "egilsstadir", "seydisfjordur"];
+
 // Independent re-derivation of the same offline Lambert Conformal Conic
 // 2SP inverse (GRS80), copied verbatim from bridgeRoute.test.js/
 // westfjordsCompletionRoute.test.js -- never imported from
@@ -182,7 +193,7 @@ describe("road68-route-point (approved-prompt-v1.md, road68-weather-point) -- re
 
   it("membership across all 112 offered routes: exactly 54/54 via-hrutafjordur include it, 0/58 via-baulan do", () => {
     let hrutaWith = 0, hrutaTotal = 0, baulanWith = 0, baulanTotal = 0;
-    for (const r of RING_PLACE_IDS) {
+    for (const r of ORIGINAL_RING_PLACE_IDS) {
       for (const w of WESTFJORDS_PLACE_IDS) {
         if (r === "reykjavik-raudavatn" && w === "budardalur") continue;
         for (const [from, to] of [[r, w], [w, r]]) {
@@ -200,7 +211,7 @@ describe("road68-route-point (approved-prompt-v1.md, road68-weather-point) -- re
   });
 
   it("whenever it is included, the route's own real IdButur list also contains 907010037 (never XY alone)", () => {
-    for (const r of RING_PLACE_IDS) {
+    for (const r of ORIGINAL_RING_PLACE_IDS) {
       for (const w of WESTFJORDS_PLACE_IDS) {
         if (r === "reykjavik-raudavatn" && w === "budardalur") continue;
         for (const [from, to] of [[r, w], [w, r]]) {
@@ -231,7 +242,7 @@ describe("road68-route-point (approved-prompt-v1.md, road68-weather-point) -- re
     let worstLocalGap = 0;
     let maxHrutaPoints = 0;
     let overallMax = 0;
-    for (const r of RING_PLACE_IDS) {
+    for (const r of ORIGINAL_RING_PLACE_IDS) {
       for (const w of WESTFJORDS_PLACE_IDS) {
         if (r === "reykjavik-raudavatn" && w === "budardalur") continue;
         for (const [from, to] of [[r, w], [w, r]]) {
@@ -330,7 +341,7 @@ describe("resolveMixedRingWestfjordsOptions -- representative pairs, cross-check
   it("across all 29 pairs/58 directions: exactly 54 offer both options, 4 offer via-baulan only (selfoss/hella<->budardalur); default is via-baulan on 38 directions, via-hrutafjordur on 20 (Jonesy's own PROMPT_REVIEW umferð 2 figures of 40/20 additionally counted the 2 reserved bridge directions, which this module's own scope excludes)", () => {
     let twoOption = 0, oneOption = 0, baulanDefault = 0, hrutaDefault = 0;
     const oneOptionPairs = [];
-    for (const r of RING_PLACE_IDS) {
+    for (const r of ORIGINAL_RING_PLACE_IDS) {
       for (const w of WESTFJORDS_PLACE_IDS) {
         if (r === "reykjavik-raudavatn" && w === "budardalur") continue; // reserved bridge pair
         for (const [from, to] of [[r, w], [w, r]]) {
@@ -348,6 +359,79 @@ describe("resolveMixedRingWestfjordsOptions -- representative pairs, cross-check
     expect(oneOptionPairs.sort()).toEqual(["budardalur->hella", "budardalur->selfoss", "hella->budardalur", "selfoss->budardalur"]);
     expect(baulanDefault).toBe(38);
     expect(hrutaDefault).toBe(20);
+  });
+});
+
+// Ticket #493 borgarnes-network, P3 -- Borgarnes added as a 6th
+// RING_PLACE_IDS member, so it connects to all 6 Westfjords places via
+// this SAME module/identity shape. Borgarnes's own endpoint sits right at
+// the Baulan junction already (ring leg 34475.0 m, matching west-
+// coverage's own real composeGeometryPath measurement), so via-baulan is
+// the real, measured default for every one of these 6 new pairs; only
+// budardalur (the closest Westfjords place) excludes via-hrutafjordur
+// entirely under the <=100km rule (same shape as the pre-existing
+// selfoss/hella<->budardalur one-option pairs).
+describe("Borgarnes<->Westfjords -- the 6 new pairs added via RING_PLACE_IDS (ticket #493 borgarnes-network)", () => {
+  it("RING_PLACE_IDS now has exactly 6 members, including borgarnes", () => {
+    expect([...RING_PLACE_IDS].sort()).toEqual(
+      ["borgarnes", "egilsstadir", "hella", "reykjavik-raudavatn", "selfoss", "seydisfjordur"]
+    );
+  });
+
+  it("across all 6 new unordered pairs/12 directions: budardalur is via-baulan-only, the other 5 offer both (via-baulan default in every case)", () => {
+    let twoOption = 0, oneOption = 0;
+    const oneOptionPairs = [];
+    for (const w of WESTFJORDS_PLACE_IDS) {
+      for (const [from, to] of [["borgarnes", w], [w, "borgarnes"]]) {
+        const opts = resolveMixedRingWestfjordsOptions(from, to);
+        expect(opts.offered.length).toBeGreaterThan(0);
+        expect(opts.default).toBe("via-baulan");
+        if (opts.offered.length === 2) twoOption += 1;
+        else { oneOption += 1; oneOptionPairs.push(`${from}->${to}`); }
+      }
+    }
+    expect(twoOption).toBe(10);
+    expect(oneOption).toBe(2);
+    expect(oneOptionPairs.sort()).toEqual(["borgarnes->budardalur", "budardalur->borgarnes"]);
+  });
+
+  it("borgarnes->budardalur: real measured lengths (76630.2 via-baulan, excluded via-hrutafjordur at 262268.5, +185638.3m over the rule)", () => {
+    const opts = resolveMixedRingWestfjordsOptions("borgarnes", "budardalur");
+    expect(opts.offered).toEqual(["via-baulan"]);
+    expect(opts.byOption["via-baulan"].lengthM).toBeCloseTo(76630.2, 0);
+    expect(opts.byOption["via-hrutafjordur"].lengthM).toBeCloseTo(262268.5, 0);
+    expect(opts.byOption["via-hrutafjordur"].excludedReason).toBe("option_outside_distance_limit");
+  });
+
+  it("borgarnes->isafjordur: both offered, real measured lengths (336722.9 via-baulan, 417121.8 via-hrutafjordur)", () => {
+    const opts = resolveMixedRingWestfjordsOptions("borgarnes", "isafjordur");
+    expect(opts.offered).toEqual(["via-baulan", "via-hrutafjordur"]);
+    expect(opts.byOption["via-baulan"].lengthM).toBeCloseTo(336722.9, 0);
+    expect(opts.byOption["via-hrutafjordur"].lengthM).toBeCloseTo(417121.8, 0);
+  });
+
+  it("the Borgarnes endpoint point (borgarnes-route) is always first in pointIds/chainage 0 on every one of the 12 directions", () => {
+    for (const w of WESTFJORDS_PLACE_IDS) {
+      for (const option of ["via-baulan", "via-hrutafjordur"]) {
+        const fwd = resolveMixedRingWestfjordsGeometry("borgarnes", w, option);
+        if (fwd.ok) {
+          expect(fwd.pointIds[0]).toBe("borgarnes-route");
+          expect(fwd.pointChainageKm["borgarnes-route"]).toBe(0);
+        }
+        const rev = resolveMixedRingWestfjordsGeometry(w, "borgarnes", option);
+        if (rev.ok) {
+          expect(rev.pointIds.at(-1)).toBe("borgarnes-route");
+        }
+      }
+    }
+  });
+
+  it("borgarnes<->reykjavik-raudavatn/selfoss/hella (ring<->ring) and borgarnes<->vik stay unsupported here", () => {
+    expect(isMixedRingWestfjordsPair("borgarnes", "reykjavik-raudavatn")).toBe(false);
+    expect(isMixedRingWestfjordsPair("borgarnes", "selfoss")).toBe(false);
+    expect(isMixedRingWestfjordsPair("borgarnes", "hella")).toBe(false);
+    expect(isMixedRingWestfjordsPair("borgarnes", "vik")).toBe(false);
+    expect(isMixedRingWestfjordsPair("vik", "borgarnes")).toBe(false);
   });
 });
 
@@ -431,7 +515,7 @@ describe("resolveMixedRingWestfjordsGeometry -- full data shape", () => {
   it("F2/road68: after both fixes, the real max point count across all 112 routes is still 24, and the Baulan/Hrútafjörður gap ranges match Jonesy's own re-measurement exactly", () => {
     let maxPoints = 0;
     const gaps = { "via-baulan": [], "via-hrutafjordur": [] };
-    for (const r of RING_PLACE_IDS) {
+    for (const r of ORIGINAL_RING_PLACE_IDS) {
       for (const w of WESTFJORDS_PLACE_IDS) {
         if (r === "reykjavik-raudavatn" && w === "budardalur") continue;
         for (const [from, to] of [[r, w], [w, r]]) {

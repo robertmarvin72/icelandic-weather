@@ -1910,3 +1910,125 @@ describe("GET /api/winter-route-geometry -- reykjavik-raudavatn<->budardalur (br
     }
   });
 });
+
+// Ticket #493 borgarnes-network (approved-prompt-v1.md) -- the 10
+// Borgarnes<->ring-place directions. Dispatched BEFORE the general
+// KNOWN_PLACE_IDS/dataset.endpoints gate (same convention as the bridge
+// and mixed branches above), since Borgarnes is never a dataset.endpoints
+// entry -- without that, these pairs would incorrectly hit
+// endpoint_mapping_unavailable instead.
+describe("GET /api/winter-route-geometry -- Borgarnes<->ring-place pairs (ticket #493 borgarnes-network)", () => {
+  it("reykjavik-raudavatn<->borgarnes: geometry_only, tier 2 (single-tier, never null), options=[south] only, real measured length", async () => {
+    const res = makeRes();
+    await handler(makeReq("GET", { from: "reykjavik-raudavatn", to: "borgarnes" }), res);
+    expect(res.statusCode).toBe(200);
+    expect(res.body.status).toBe("geometry_only");
+    expect(res.body.tier).toBe(2);
+    expect(res.body.selectedOption).toBe("south");
+    expect(res.body.options.map((o) => o.id)).toEqual(["south"]);
+    expect(res.body.options[0].lengthM).toBeCloseTo(66453.9, 0);
+    expect(typeof res.body.datasetVersion).toBe("string");
+    expect(typeof res.body.policyVersion).toBe("string");
+  });
+
+  it("egilsstadir<->borgarnes: north only (via Holtavörðuheiði), south explicitly requested is rejected with the distance-limit reason, options[] still lists the north alternative", async () => {
+    const res = makeRes();
+    await handler(makeReq("GET", { from: "egilsstadir", to: "borgarnes", option: "south" }), res);
+    expect(res.statusCode).toBe(200);
+    expect(res.body.status).toBe("unsupported");
+    expect(res.body.reason).toBe("option_outside_distance_limit");
+    expect(res.body.requestedOption).toBe("south");
+    expect(res.body.options.map((o) => o.id)).toEqual(["north"]);
+  });
+
+  it("an invalid option string is rejected with 400, before any dataset/composition work", async () => {
+    const res = makeRes();
+    await handler(makeReq("GET", { from: "reykjavik-raudavatn", to: "borgarnes", option: "via-baulan" }), res);
+    expect(res.statusCode).toBe(400);
+    expect(res.body.error).toBe("invalid_option");
+  });
+
+  it("borgarnes<->borgarnes (same place) is NOT classified as a Borgarnes-ring pair, falls through to endpoint_mapping_unavailable (no dataset.endpoints entry) -- the one deliberate case WINTER_ROUTE_CLIENT_SAME_PLACE_IDS still guards client-side", async () => {
+    const res = makeRes();
+    await handler(makeReq("GET", { from: "borgarnes", to: "borgarnes" }), res);
+    expect(res.statusCode).toBe(200);
+    expect(res.body.status).toBe("unsupported");
+    expect(res.body.reason).toBe("endpoint_mapping_unavailable");
+  });
+
+  it("borgarnes<->vik is untouched by this branch (neither place's own pair layer claims it)", async () => {
+    const res = makeRes();
+    await handler(makeReq("GET", { from: "borgarnes", to: "vik" }), res);
+    expect(res.statusCode).toBe(200);
+    expect(res.body.status).toBe("unsupported");
+    expect(res.body.reason).toBe("endpoint_mapping_unavailable");
+  });
+});
+
+// Ticket #493 akranes-network (approved-prompt-v1.md) -- the 24 Akranes
+// directions. Dispatched BEFORE the general KNOWN_PLACE_IDS/dataset.
+// endpoints gate (same convention as bridge/mixed/borgarnes-ring above),
+// since Akranes is never a dataset.endpoints entry. Always tier:null
+// (P4) -- every Akranes pair spans at least 2 tiers.
+describe("GET /api/winter-route-geometry -- Akranes<->(ring+Borgarnes+Westfjords) pairs (ticket #493 akranes-network)", () => {
+  it("akranes<->reykjavik-raudavatn: geometry_only, tier null, options=[south] only, real measured length", async () => {
+    const res = makeRes();
+    await handler(makeReq("GET", { from: "akranes", to: "reykjavik-raudavatn" }), res);
+    expect(res.statusCode).toBe(200);
+    expect(res.body.status).toBe("geometry_only");
+    expect(res.body.tier).toBeNull();
+    expect(res.body.selectedOption).toBe("south");
+    expect(res.body.options.map((o) => o.id)).toEqual(["south"]);
+    expect(res.body.options[0].lengthM).toBeCloseTo(40834.3, 0); // M1-corrected (was 40802.1 under the J1 vertex bug)
+    expect(typeof res.body.datasetVersion).toBe("string");
+    expect(typeof res.body.akranesRegionVersion).toBe("string");
+    expect(typeof res.body.policyVersion).toBe("string");
+    expect(typeof res.body.junctionVersion).toBe("string");
+    expect(res.body.regionVersion).toBeUndefined();
+  });
+
+  it("akranes<->isafjordur: both options, via-baulan default, regionVersion AND akranesRegionVersion both present", async () => {
+    const res = makeRes();
+    await handler(makeReq("GET", { from: "akranes", to: "isafjordur" }), res);
+    expect(res.statusCode).toBe(200);
+    expect(res.body.status).toBe("geometry_only");
+    expect(res.body.tier).toBeNull();
+    expect(res.body.selectedOption).toBe("via-baulan");
+    expect(res.body.options.map((o) => o.id)).toEqual(["via-baulan", "via-hrutafjordur"]);
+    expect(typeof res.body.regionVersion).toBe("string");
+    expect(typeof res.body.akranesRegionVersion).toBe("string");
+  });
+
+  it("egilsstadir<->akranes: north only; south explicitly requested is rejected with the distance-limit reason, options[] still lists the north alternative", async () => {
+    const res = makeRes();
+    await handler(makeReq("GET", { from: "egilsstadir", to: "akranes", option: "south" }), res);
+    expect(res.statusCode).toBe(200);
+    expect(res.body.status).toBe("unsupported");
+    expect(res.body.reason).toBe("option_outside_distance_limit");
+    expect(res.body.requestedOption).toBe("south");
+    expect(res.body.options.map((o) => o.id)).toEqual(["north"]);
+  });
+
+  it("an invalid option string is rejected with 400, before any dataset/composition work", async () => {
+    const res = makeRes();
+    await handler(makeReq("GET", { from: "akranes", to: "reykjavik-raudavatn", option: "via-baulan" }), res);
+    expect(res.statusCode).toBe(400);
+    expect(res.body.error).toBe("invalid_option");
+  });
+
+  it("akranes<->akranes (same place) is NOT classified as an Akranes-network pair, falls through to endpoint_mapping_unavailable (no dataset.endpoints entry)", async () => {
+    const res = makeRes();
+    await handler(makeReq("GET", { from: "akranes", to: "akranes" }), res);
+    expect(res.statusCode).toBe(200);
+    expect(res.body.status).toBe("unsupported");
+    expect(res.body.reason).toBe("endpoint_mapping_unavailable");
+  });
+
+  it("akranes<->vik is untouched by this branch (neither place's own pair layer claims it)", async () => {
+    const res = makeRes();
+    await handler(makeReq("GET", { from: "akranes", to: "vik" }), res);
+    expect(res.statusCode).toBe(200);
+    expect(res.body.status).toBe("unsupported");
+    expect(res.body.reason).toBe("endpoint_mapping_unavailable");
+  });
+});

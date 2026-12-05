@@ -70,6 +70,28 @@ import {
   ringOptionCacheKey,
   ringOptionForecastPoints,
 } from "./_lib/winterRoute/ringOptionsRoute.js";
+// Ticket #493 borgarnes-network -- Borgarnes<->ring-place pairs (10 new
+// directions), own separate resolver/cache-key, same "no reverse-sharing"
+// convention as the ring-options module above (never shares a bucket
+// across direction).
+import {
+  isBorgarnesRingPair,
+  resolveBorgarnesRingGeometry,
+  borgarnesRingCacheKey,
+  borgarnesRingForecastPoints,
+} from "./_lib/winterRoute/borgarnesRingRoute.js";
+// Ticket #493 akranes-network -- Akranes<->(ring+Borgarnes+Westfjords)
+// pairs (24 new directions), own separate resolver. option is
+// south|north for ring/Borgarnes destinations, via-baulan|via-hrutafjordur
+// for Westfjords destinations -- same "no reverse-sharing" cache
+// convention as the two resolvers above.
+import {
+  isAkranesNetworkPair,
+  isValidAkranesOption,
+  resolveAkranesNetworkGeometry,
+  akranesNetworkCacheKey,
+  akranesNetworkForecastPoints,
+} from "./_lib/winterRoute/akranesNetworkRoute.js";
 // Ticket #503 ring-completion — the last 8 Ring Road pairs (no south/north
 // option at all), own separate resolver/cache-key/identity shape
 // (datasetVersion only, never selectedOption/policyVersion/regionVersion).
@@ -256,10 +278,21 @@ export default async function handler(req, res) {
     if (isRingOptionPair(from, to) && rawOption !== "south" && rawOption !== "north") {
       return res.status(400).json({ error: "invalid_option", field: "option" });
     }
+    // Ticket #493 borgarnes-network -- same south|north option requirement
+    // as the ring-options check above, checked before any network call.
+    if (isBorgarnesRingPair(from, to) && rawOption !== "south" && rawOption !== "north") {
+      return res.status(400).json({ error: "invalid_option", field: "option" });
+    }
     // Ticket #493 network-connection -- mixed ring<->Westfjords pairs
     // require a valid via-baulan|via-hrutafjordur option, same convention
     // as the ring-options check above (checked before any network call).
     if (isMixedRingWestfjordsPair(from, to) && !isValidMixedOption(rawOption)) {
+      return res.status(400).json({ error: "invalid_option", field: "option" });
+    }
+    // Ticket #493 akranes-network -- Akranes pairs require a valid
+    // option too (south|north or via-baulan|via-hrutafjordur, depending
+    // on destination kind), checked before any network call.
+    if (isAkranesNetworkPair(from, to) && !isValidAkranesOption(from, to, rawOption)) {
       return res.status(400).json({ error: "invalid_option", field: "option" });
     }
 
@@ -304,6 +337,25 @@ export default async function handler(req, res) {
       if (geo.ok) {
         cacheKey = ringOptionCacheKey(from, to, rawOption, geo.geometryId);
         canonicalPoints = ringOptionForecastPoints(geo.pointIds);
+        displayPoints = canonicalPoints;
+      }
+    } else if (isBorgarnesRingPair(from, to)) {
+      // Same "no reverse-sharing" convention as the ring-options branch
+      // above: each direction is its own single-flight bucket, so
+      // canonical fetch order and display order are simply the same.
+      geo = resolveBorgarnesRingGeometry(from, to, rawOption);
+      if (geo.ok) {
+        cacheKey = borgarnesRingCacheKey(from, to, rawOption, geo.geometryId);
+        canonicalPoints = borgarnesRingForecastPoints(geo.pointIds);
+        displayPoints = canonicalPoints;
+      }
+    } else if (isAkranesNetworkPair(from, to)) {
+      // Same "no reverse-sharing" convention as the ring-options/
+      // borgarnes-ring branches above.
+      geo = resolveAkranesNetworkGeometry(from, to, rawOption);
+      if (geo.ok) {
+        cacheKey = akranesNetworkCacheKey(from, to, rawOption, geo.geometryId);
+        canonicalPoints = akranesNetworkForecastPoints(geo.pointIds, geo.kind);
         displayPoints = canonicalPoints;
       }
     } else if (isRingCompletionPair(from, to)) {
@@ -402,13 +454,19 @@ export default async function handler(req, res) {
       // pairs are a 5th identity shape: datasetVersion+regionVersion+
       // policyVersion+selectedOption together, plus a new junctionVersion
       // (which junction -- Baulan/Hrútafjörður -- the chosen option used).
-      // Only this resolver's own result ever sets `junctionVersion`.
+      // Ticket #493 akranes-network -- a 6th identity shape, adding
+      // `akranesRegionVersion` (only this resolver's own result ever sets
+      // it) on top of the same datasetVersion/policyVersion/
+      // selectedOption/junctionVersion fields; `regionVersion` (the
+      // Westfjords one) is also present only for Akranes<->Westfjords
+      // pairs, same field already used by the mixed-pair shape above.
       regionVersion: geo.regionVersion,
       selectedOption: geo.selectedOption,
       datasetVersion: geo.datasetVersion,
       policyVersion: geo.policyVersion,
       bridgeVersion: geo.bridgeVersion,
       junctionVersion: geo.junctionVersion,
+      akranesRegionVersion: geo.akranesRegionVersion,
       routeLengthM: geo.lengthM,
       unmappedLengthM: geo.unmappedLengthM ?? 0,
       generatedAt: now.toISOString(),

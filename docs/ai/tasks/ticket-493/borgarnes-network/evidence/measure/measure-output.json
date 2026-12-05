@@ -1,0 +1,1057 @@
+{
+ "ringDirections": [
+  {
+   "from": "reykjavik-raudavatn",
+   "to": "borgarnes",
+   "offered": [
+    "south"
+   ],
+   "default": "south",
+   "byOption": {
+    "south": {
+     "offered": true,
+     "lengthM": 66453.85309461913,
+     "pointIds": [
+      "raudavatn-route",
+      "borgarnes-kjalarnes-route",
+      "grundartangi-route",
+      "borgarnes-hafnarfjall-route",
+      "borgarnes-route"
+     ],
+     "maxGapKm": 22.89508641565449,
+     "idButurList": [
+      1410010037,
+      914020037,
+      903020037,
+      903030037,
+      904690037,
+      904000037,
+      904010037,
+      804020037,
+      904040037
+     ]
+    },
+    "north": {
+     "offered": false,
+     "lengthM": 1214597.372464805
+    }
+   }
+  },
+  {
+   "from": "borgarnes",
+   "to": "reykjavik-raudavatn",
+   "offered": [
+    "south"
+   ],
+   "default": "south",
+   "byOption": {
+    "south": {
+     "offered": true,
+     "lengthM": 66614.93084833908,
+     "pointIds": [
+      "borgarnes-route",
+      "borgarnes-hafnarfjall-route",
+      "grundartangi-route",
+      "borgarnes-kjalarnes-route",
+      "raudavatn-route"
+     ],
+     "maxGapKm": 23.056164169374398,
+     "idButurList": [
+      904040037,
+      804020037,
+      904010037,
+      904000037,
+      904690037,
+      903030037,
+      903020037,
+      914020037,
+      1410010037
+     ]
+    },
+    "north": {
+     "offered": false,
+     "lengthM": 1214689.8194860101
+    }
+   }
+  },
+  {
+   "from": "selfoss",
+   "to": "borgarnes",
+   "offered": [
+    "south"
+   ],
+   "default": "south",
+   "byOption": {
+    "south": {
+     "offered": true,
+     "lengthM": 111553.03117916331,
+     "pointIds": [
+      "selfoss-route",
+      "hellisheidi-west-route",
+      "borgarnes-kjalarnes-route",
+      "grundartangi-route",
+      "borgarnes-hafnarfjall-route",
+      "borgarnes-route"
+     ],
+     "maxGapKm": 48.04202021867928,
+     "idButurList": [
+      902030037,
+      902020037,
+      902010037,
+      903010037,
+      1410010037,
+      914020037,
+      903020037,
+      903030037,
+      904690037,
+      904000037,
+      904010037,
+      804020037,
+      904040037
+     ]
+    },
+    "north": {
+     "offered": false,
+     "lengthM": 1169612.6020867124
+    }
+   }
+  },
+  {
+   "from": "borgarnes",
+   "to": "selfoss",
+   "offered": [
+    "south"
+   ],
+   "default": "south",
+   "byOption": {
+    "south": {
+     "offered": true,
+     "lengthM": 111597.06980837265,
+     "pointIds": [
+      "borgarnes-route",
+      "borgarnes-hafnarfjall-route",
+      "grundartangi-route",
+      "borgarnes-kjalarnes-route",
+      "hellisheidi-east-route",
+      "selfoss-route"
+     ],
+     "maxGapKm": 48.12928208025751,
+     "idButurList": [
+      904040037,
+      804020037,
+      904010037,
+      904000037,
+      904690037,
+      903030037,
+      903020037,
+      914020037,
+      1410010037,
+      903010037,
+      253020037,
+      252090037,
+      902030037
+     ]
+    },
+    "north": {
+     "offered": false,
+     "lengthM": 1169588.0099834069
+    }
+   }
+  },
+  {
+   "from": "hella",
+   "to": "borgarnes",
+   "offered": [
+    "south"
+   ],
+   "default": "south",
+   "byOption": {
+    "south": {
+     "offered": true,
+     "lengthM": 147199.2086286548,
+     "pointIds": [
+      "hella-route",
+      "selfoss-route",
+      "hellisheidi-west-route",
+      "borgarnes-kjalarnes-route",
+      "grundartangi-route",
+      "borgarnes-hafnarfjall-route",
+      "borgarnes-route"
+     ],
+     "maxGapKm": 48.0420202186793,
+     "idButurList": [
+      901130037,
+      902040037,
+      902030037,
+      902020037,
+      902010037,
+      903010037,
+      1410010037,
+      914020037,
+      903020037,
+      903030037,
+      904690037,
+      904000037,
+      904010037,
+      804020037,
+      904040037
+     ]
+    },
+    "north": {
+     "offered": false,
+     "lengthM": 1133922.4382561904
+    }
+   }
+  },
+  {
+   "from": "borgarnes",
+   "to": "hella",
+   "offered": [
+    "south"
+   ],
+   "default": "south",
+   "byOption": {
+    "south": {
+     "offered": true,
+     "lengthM": 147293.61136382088,
+     "pointIds": [
+      "borgarnes-route",
+      "borgarnes-hafnarfjall-route",
+      "grundartangi-route",
+      "borgarnes-kjalarnes-route",
+      "hellisheidi-east-route",
+      "selfoss-route",
+      "hella-route"
+     ],
+     "maxGapKm": 48.12928208025751,
+     "idButurList": [
+      904040037,
+      804020037,
+      904010037,
+      904000037,
+      904690037,
+      903030037,
+      903020037,
+      914020037,
+      1410010037,
+      903010037,
+      253020037,
+      252090037,
+      902030037,
+      902040037,
+      901130037
+     ]
+    },
+    "north": {
+     "offered": false,
+     "lengthM": 1133944.3385393266
+    }
+   }
+  },
+  {
+   "from": "egilsstadir",
+   "to": "borgarnes",
+   "offered": [
+    "north"
+   ],
+   "default": "north",
+   "byOption": {
+    "south": {
+     "offered": false,
+     "lengthM": 732220.5088076824
+    },
+    "north": {
+     "offered": true,
+     "lengthM": 548933.7060073923,
+     "pointIds": [
+      "egilsstadir-route",
+      "fellabaer-route",
+      "haereksstadir-route",
+      "biskupshals-route",
+      "myvatnsoraefi-route",
+      "myvatnsheidi-route",
+      "ljosavatnsskard-route",
+      "oxnadalsheidi-route",
+      "kjalkavegur-route",
+      "langidalur-route",
+      "gljufura-route",
+      "holtavorduheidi-route",
+      "nordura-route",
+      "borgarnes-route"
+     ],
+     "maxGapKm": 78.64045769041476,
+     "idButurList": [
+      911040037,
+      911030037,
+      911020037,
+      911010037,
+      911000037,
+      910460037,
+      910040037,
+      810040037,
+      910030037,
+      910020037,
+      910010037,
+      909060037,
+      909000037,
+      909350037,
+      909360037,
+      909030037,
+      909020037,
+      909010037,
+      908040037,
+      908030037,
+      908020037,
+      908010037,
+      907210037,
+      770040037,
+      907160037,
+      907150037,
+      904060037,
+      904050037,
+      904040037
+     ]
+    }
+   }
+  },
+  {
+   "from": "borgarnes",
+   "to": "egilsstadir",
+   "offered": [
+    "north"
+   ],
+   "default": "north",
+   "byOption": {
+    "south": {
+     "offered": false,
+     "lengthM": 732275.9658876929
+    },
+    "north": {
+     "offered": true,
+     "lengthM": 548920.532354888,
+     "pointIds": [
+      "borgarnes-route",
+      "nordura-route",
+      "holtavorduheidi-route",
+      "gljufura-route",
+      "langidalur-route",
+      "kjalkavegur-route",
+      "oxnadalsheidi-route",
+      "ljosavatnsskard-route",
+      "myvatnsheidi-route",
+      "myvatnsoraefi-route",
+      "biskupshals-route",
+      "haereksstadir-route",
+      "fellabaer-route",
+      "egilsstadir-route"
+     ],
+     "maxGapKm": 78.64045769041473,
+     "idButurList": [
+      904040037,
+      904050037,
+      904060037,
+      907150037,
+      907160037,
+      770040037,
+      907210037,
+      908010037,
+      908020037,
+      908030037,
+      908040037,
+      909010037,
+      909020037,
+      909030037,
+      909360037,
+      909350037,
+      909000037,
+      909060037,
+      910010037,
+      910020037,
+      910030037,
+      810040037,
+      910040037,
+      910460037,
+      911000037,
+      911010037,
+      911020037,
+      911030037,
+      911040037
+     ]
+    }
+   }
+  },
+  {
+   "from": "seydisfjordur",
+   "to": "borgarnes",
+   "offered": [
+    "north"
+   ],
+   "default": "north",
+   "byOption": {
+    "south": {
+     "offered": false,
+     "lengthM": 756369.3696886245
+    },
+    "north": {
+     "offered": true,
+     "lengthM": 573082.5668883346,
+     "pointIds": [
+      "seydisfjordur-route",
+      "fjardarheidi-route",
+      "egilsstadir-route",
+      "fellabaer-route",
+      "haereksstadir-route",
+      "biskupshals-route",
+      "myvatnsoraefi-route",
+      "myvatnsheidi-route",
+      "ljosavatnsskard-route",
+      "oxnadalsheidi-route",
+      "kjalkavegur-route",
+      "langidalur-route",
+      "gljufura-route",
+      "holtavorduheidi-route",
+      "nordura-route",
+      "borgarnes-route"
+     ],
+     "maxGapKm": 78.64045769041476,
+     "idButurList": [
+      911170037,
+      911040037,
+      911030037,
+      911020037,
+      911010037,
+      911000037,
+      910460037,
+      910040037,
+      810040037,
+      910030037,
+      910020037,
+      910010037,
+      909060037,
+      909000037,
+      909350037,
+      909360037,
+      909030037,
+      909020037,
+      909010037,
+      908040037,
+      908030037,
+      908020037,
+      908010037,
+      907210037,
+      770040037,
+      907160037,
+      907150037,
+      904060037,
+      904050037,
+      904040037
+     ]
+    }
+   }
+  },
+  {
+   "from": "borgarnes",
+   "to": "seydisfjordur",
+   "offered": [
+    "north"
+   ],
+   "default": "north",
+   "byOption": {
+    "south": {
+     "offered": false,
+     "lengthM": 756424.8267686351
+    },
+    "north": {
+     "offered": true,
+     "lengthM": 573069.3932358302,
+     "pointIds": [
+      "borgarnes-route",
+      "nordura-route",
+      "holtavorduheidi-route",
+      "gljufura-route",
+      "langidalur-route",
+      "kjalkavegur-route",
+      "oxnadalsheidi-route",
+      "ljosavatnsskard-route",
+      "myvatnsheidi-route",
+      "myvatnsoraefi-route",
+      "biskupshals-route",
+      "haereksstadir-route",
+      "fellabaer-route",
+      "egilsstadir-route",
+      "fjardarheidi-route",
+      "seydisfjordur-route"
+     ],
+     "maxGapKm": 78.64045769041473,
+     "idButurList": [
+      904040037,
+      904050037,
+      904060037,
+      907150037,
+      907160037,
+      770040037,
+      907210037,
+      908010037,
+      908020037,
+      908030037,
+      908040037,
+      909010037,
+      909020037,
+      909030037,
+      909360037,
+      909350037,
+      909000037,
+      909060037,
+      910010037,
+      910020037,
+      910030037,
+      810040037,
+      910040037,
+      910460037,
+      911000037,
+      911010037,
+      911020037,
+      911030037,
+      911040037,
+      911170037
+     ]
+    }
+   }
+  }
+ ],
+ "westfjordsDirections": [
+  {
+   "from": "borgarnes",
+   "to": "budardalur",
+   "offered": [
+    "via-baulan"
+   ],
+   "default": "via-baulan",
+   "byOption": {
+    "via-baulan": {
+     "offered": true,
+     "lengthM": 76630.1598250496,
+     "pointIds": [
+      "borgarnes-route",
+      "nordura-route",
+      "brottubrekka-route",
+      "budardalur-route"
+     ],
+     "maxGapKm": 34.474956978030995
+    },
+    "via-hrutafjordur": {
+     "offered": false,
+     "lengthM": 262268.4996431297
+    }
+   }
+  },
+  {
+   "from": "budardalur",
+   "to": "borgarnes",
+   "offered": [
+    "via-baulan"
+   ],
+   "default": "via-baulan",
+   "byOption": {
+    "via-baulan": {
+     "offered": true,
+     "lengthM": 76643.33347755388,
+     "pointIds": [
+      "budardalur-route",
+      "brottubrekka-route",
+      "nordura-route",
+      "borgarnes-route"
+     ],
+     "maxGapKm": 34.48813063053528
+    },
+    "via-hrutafjordur": {
+     "offered": false,
+     "lengthM": 262281.673295634
+    }
+   }
+  },
+  {
+   "from": "borgarnes",
+   "to": "flokalundur",
+   "offered": [
+    "via-baulan",
+    "via-hrutafjordur"
+   ],
+   "default": "via-baulan",
+   "byOption": {
+    "via-baulan": {
+     "offered": true,
+     "lengthM": 249104.3826610652,
+     "pointIds": [
+      "borgarnes-route",
+      "nordura-route",
+      "brottubrekka-route",
+      "budardalur-route",
+      "svinadalur-route",
+      "gilsfjordur-route",
+      "klettshals-route",
+      "flokalundur-route"
+     ],
+     "maxGapKm": 83.64240911361492
+    },
+    "via-hrutafjordur": {
+     "offered": true,
+     "lengthM": 338457.8123033848,
+     "pointIds": [
+      "borgarnes-route",
+      "nordura-route",
+      "holtavorduheidi-route",
+      "road68-route-point",
+      "throskuldar-pass-route",
+      "throskuldar-south-route",
+      "klettshals-route",
+      "flokalundur-route"
+     ],
+     "maxGapKm": 76.15195905757388
+    }
+   }
+  },
+  {
+   "from": "flokalundur",
+   "to": "borgarnes",
+   "offered": [
+    "via-baulan",
+    "via-hrutafjordur"
+   ],
+   "default": "via-baulan",
+   "byOption": {
+    "via-baulan": {
+     "offered": true,
+     "lengthM": 249117.55631356942,
+     "pointIds": [
+      "flokalundur-route",
+      "klettshals-route",
+      "gilsfjordur-route",
+      "svinadalur-route",
+      "budardalur-route",
+      "brottubrekka-route",
+      "nordura-route",
+      "borgarnes-route"
+     ],
+     "maxGapKm": 83.64240911361497
+    },
+    "via-hrutafjordur": {
+     "offered": true,
+     "lengthM": 338470.9859558891,
+     "pointIds": [
+      "flokalundur-route",
+      "klettshals-route",
+      "throskuldar-south-route",
+      "throskuldar-pass-route",
+      "road68-route-point",
+      "holtavorduheidi-route",
+      "nordura-route",
+      "borgarnes-route"
+     ],
+     "maxGapKm": 76.15195905757389
+    }
+   }
+  },
+  {
+   "from": "borgarnes",
+   "to": "isafjordur",
+   "offered": [
+    "via-baulan",
+    "via-hrutafjordur"
+   ],
+   "default": "via-baulan",
+   "byOption": {
+    "via-baulan": {
+     "offered": true,
+     "lengthM": 336722.9309652069,
+     "pointIds": [
+      "borgarnes-route",
+      "nordura-route",
+      "brottubrekka-route",
+      "budardalur-route",
+      "svinadalur-route",
+      "gilsfjordur-route",
+      "klettshals-route",
+      "flokalundur-route",
+      "dynjandisheidi-route",
+      "gemlufallsheidi-route",
+      "isafjordur-route"
+     ],
+     "maxGapKm": 83.64240911361492
+    },
+    "via-hrutafjordur": {
+     "offered": true,
+     "lengthM": 417121.8044804906,
+     "pointIds": [
+      "borgarnes-route",
+      "nordura-route",
+      "holtavorduheidi-route",
+      "road68-route-point",
+      "steingrimsfjardarheidi-route",
+      "vatnsfjardarhals-route",
+      "sudavikurhlid-route",
+      "isafjordur-route"
+     ],
+     "maxGapKm": 106.31074045979318
+    }
+   }
+  },
+  {
+   "from": "isafjordur",
+   "to": "borgarnes",
+   "offered": [
+    "via-baulan",
+    "via-hrutafjordur"
+   ],
+   "default": "via-baulan",
+   "byOption": {
+    "via-baulan": {
+     "offered": true,
+     "lengthM": 336736.10461771104,
+     "pointIds": [
+      "isafjordur-route",
+      "gemlufallsheidi-route",
+      "dynjandisheidi-route",
+      "flokalundur-route",
+      "klettshals-route",
+      "gilsfjordur-route",
+      "svinadalur-route",
+      "budardalur-route",
+      "brottubrekka-route",
+      "nordura-route",
+      "borgarnes-route"
+     ],
+     "maxGapKm": 83.64240911361497
+    },
+    "via-hrutafjordur": {
+     "offered": true,
+     "lengthM": 417134.97813299496,
+     "pointIds": [
+      "isafjordur-route",
+      "sudavikurhlid-route",
+      "vatnsfjardarhals-route",
+      "steingrimsfjardarheidi-route",
+      "road68-route-point",
+      "holtavorduheidi-route",
+      "nordura-route",
+      "borgarnes-route"
+     ],
+     "maxGapKm": 106.3107404597932
+    }
+   }
+  },
+  {
+   "from": "borgarnes",
+   "to": "holmavik",
+   "offered": [
+    "via-baulan",
+    "via-hrutafjordur"
+   ],
+   "default": "via-baulan",
+   "byOption": {
+    "via-baulan": {
+     "offered": true,
+     "lengthM": 155327.93037010636,
+     "pointIds": [
+      "borgarnes-route",
+      "nordura-route",
+      "brottubrekka-route",
+      "budardalur-route",
+      "svinadalur-route",
+      "gilsfjordur-route",
+      "throskuldar-south-route",
+      "throskuldar-pass-route",
+      "holmavik-route"
+     ],
+     "maxGapKm": 34.474956978030995
+    },
+    "via-hrutafjordur": {
+     "offered": true,
+     "lengthM": 195019.66094392427,
+     "pointIds": [
+      "borgarnes-route",
+      "nordura-route",
+      "holtavorduheidi-route",
+      "road68-route-point",
+      "holmavik-route"
+     ],
+     "maxGapKm": 67.09770294102906
+    }
+   }
+  },
+  {
+   "from": "holmavik",
+   "to": "borgarnes",
+   "offered": [
+    "via-baulan",
+    "via-hrutafjordur"
+   ],
+   "default": "via-baulan",
+   "byOption": {
+    "via-baulan": {
+     "offered": true,
+     "lengthM": 155341.10402261067,
+     "pointIds": [
+      "holmavik-route",
+      "throskuldar-pass-route",
+      "throskuldar-south-route",
+      "gilsfjordur-route",
+      "svinadalur-route",
+      "budardalur-route",
+      "brottubrekka-route",
+      "nordura-route",
+      "borgarnes-route"
+     ],
+     "maxGapKm": 34.48813063053527
+    },
+    "via-hrutafjordur": {
+     "offered": true,
+     "lengthM": 195032.83459642855,
+     "pointIds": [
+      "holmavik-route",
+      "road68-route-point",
+      "holtavorduheidi-route",
+      "nordura-route",
+      "borgarnes-route"
+     ],
+     "maxGapKm": 67.09770294102904
+    }
+   }
+  },
+  {
+   "from": "borgarnes",
+   "to": "patreksfjordur",
+   "offered": [
+    "via-baulan",
+    "via-hrutafjordur"
+   ],
+   "default": "via-baulan",
+   "byOption": {
+    "via-baulan": {
+     "offered": true,
+     "lengthM": 310504.48162618617,
+     "pointIds": [
+      "borgarnes-route",
+      "nordura-route",
+      "brottubrekka-route",
+      "budardalur-route",
+      "svinadalur-route",
+      "gilsfjordur-route",
+      "klettshals-route",
+      "flokalundur-route",
+      "kleifaheidi-route",
+      "patreksfjordur-route"
+     ],
+     "maxGapKm": 83.64240911361492
+    },
+    "via-hrutafjordur": {
+     "offered": true,
+     "lengthM": 399857.91126850573,
+     "pointIds": [
+      "borgarnes-route",
+      "nordura-route",
+      "holtavorduheidi-route",
+      "road68-route-point",
+      "throskuldar-pass-route",
+      "throskuldar-south-route",
+      "klettshals-route",
+      "flokalundur-route",
+      "kleifaheidi-route",
+      "patreksfjordur-route"
+     ],
+     "maxGapKm": 76.15195905757388
+    }
+   }
+  },
+  {
+   "from": "patreksfjordur",
+   "to": "borgarnes",
+   "offered": [
+    "via-baulan",
+    "via-hrutafjordur"
+   ],
+   "default": "via-baulan",
+   "byOption": {
+    "via-baulan": {
+     "offered": true,
+     "lengthM": 310517.65527869045,
+     "pointIds": [
+      "patreksfjordur-route",
+      "kleifaheidi-route",
+      "flokalundur-route",
+      "klettshals-route",
+      "gilsfjordur-route",
+      "svinadalur-route",
+      "budardalur-route",
+      "brottubrekka-route",
+      "nordura-route",
+      "borgarnes-route"
+     ],
+     "maxGapKm": 83.64240911361502
+    },
+    "via-hrutafjordur": {
+     "offered": true,
+     "lengthM": 399871.0849210101,
+     "pointIds": [
+      "patreksfjordur-route",
+      "kleifaheidi-route",
+      "flokalundur-route",
+      "klettshals-route",
+      "throskuldar-south-route",
+      "throskuldar-pass-route",
+      "road68-route-point",
+      "holtavorduheidi-route",
+      "nordura-route",
+      "borgarnes-route"
+     ],
+     "maxGapKm": 76.15195905757409
+    }
+   }
+  },
+  {
+   "from": "borgarnes",
+   "to": "talknafjordur",
+   "offered": [
+    "via-baulan",
+    "via-hrutafjordur"
+   ],
+   "default": "via-baulan",
+   "byOption": {
+    "via-baulan": {
+     "offered": true,
+     "lengthM": 324850.1495678633,
+     "pointIds": [
+      "borgarnes-route",
+      "nordura-route",
+      "brottubrekka-route",
+      "budardalur-route",
+      "svinadalur-route",
+      "gilsfjordur-route",
+      "klettshals-route",
+      "flokalundur-route",
+      "kleifaheidi-route",
+      "miklidalur-route",
+      "talknafjordur-route"
+     ],
+     "maxGapKm": 83.64240911361492
+    },
+    "via-hrutafjordur": {
+     "offered": true,
+     "lengthM": 414203.5792101829,
+     "pointIds": [
+      "borgarnes-route",
+      "nordura-route",
+      "holtavorduheidi-route",
+      "road68-route-point",
+      "throskuldar-pass-route",
+      "throskuldar-south-route",
+      "klettshals-route",
+      "flokalundur-route",
+      "kleifaheidi-route",
+      "miklidalur-route",
+      "talknafjordur-route"
+     ],
+     "maxGapKm": 76.15195905757388
+    }
+   }
+  },
+  {
+   "from": "talknafjordur",
+   "to": "borgarnes",
+   "offered": [
+    "via-baulan",
+    "via-hrutafjordur"
+   ],
+   "default": "via-baulan",
+   "byOption": {
+    "via-baulan": {
+     "offered": true,
+     "lengthM": 324863.32322036754,
+     "pointIds": [
+      "talknafjordur-route",
+      "miklidalur-route",
+      "kleifaheidi-route",
+      "flokalundur-route",
+      "klettshals-route",
+      "gilsfjordur-route",
+      "svinadalur-route",
+      "budardalur-route",
+      "brottubrekka-route",
+      "nordura-route",
+      "borgarnes-route"
+     ],
+     "maxGapKm": 83.64240911361509
+    },
+    "via-hrutafjordur": {
+     "offered": true,
+     "lengthM": 414216.7528626872,
+     "pointIds": [
+      "talknafjordur-route",
+      "miklidalur-route",
+      "kleifaheidi-route",
+      "flokalundur-route",
+      "klettshals-route",
+      "throskuldar-south-route",
+      "throskuldar-pass-route",
+      "road68-route-point",
+      "holtavorduheidi-route",
+      "nordura-route",
+      "borgarnes-route"
+     ],
+     "maxGapKm": 76.15195905757406
+    }
+   }
+  }
+ ],
+ "reykjavikBorgarnesBeforeAfter": {
+  "before": {
+   "entrypoint": "/api/winter-route?routeId=raudavatn-borgarnes (still preserved, no longer reached from choose-flow)",
+   "lengthKm": 70.566,
+   "measurement": "haversine sum over a 29-piece hand-measured WGS84 polyline (routes.js B1 comment)",
+   "pointCount": 4,
+   "pointIds": [
+    "P1",
+    "P2",
+    "P3",
+    "P4"
+   ],
+   "idButurList": [
+    914020037,
+    903020037,
+    903030037,
+    904690037,
+    904000037,
+    904010037,
+    804020037,
+    904040037
+   ]
+  },
+  "after": {
+   "entrypoint": "general geometry/data resolver (borgarnesRingRoute.js), reached from choose-flow",
+   "lengthKm": 66.45385309461913,
+   "measurement": "native EPSG:3057 planar composeGeometryPath length",
+   "pointCount": 5,
+   "pointIds": [
+    "raudavatn-route",
+    "borgarnes-kjalarnes-route",
+    "grundartangi-route",
+    "borgarnes-hafnarfjall-route",
+    "borgarnes-route"
+   ],
+   "idButurList": [
+    1410010037,
+    914020037,
+    903020037,
+    903030037,
+    904690037,
+    904000037,
+    904010037,
+    804020037,
+    904040037
+   ]
+  }
+ },
+ "directPairsAfter": {
+  "reykjavik-raudavatn|vik": "raudavatn-vik"
+ }
+}

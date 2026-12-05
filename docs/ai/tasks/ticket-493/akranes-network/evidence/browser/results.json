@@ -1,0 +1,80 @@
+[
+  {
+    "scenario": "akranes-borgarnes-360-is",
+    "check": "0 option radios rendered (single real offered option, south-only)",
+    "pass": true,
+    "detail": "count=0"
+  },
+  {
+    "scenario": "akranes-borgarnes-360-is",
+    "check": "akranes->borgarnes (south): page shows a largest-gap figure near the real computed 20.4km",
+    "pass": true,
+    "detail": "found=\"20,4 km\" realMaxGapKm=20.4"
+  },
+  {
+    "scenario": "akranes-borgarnes-360-is",
+    "check": "map renders (real Leaflet map container)",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "scenario": "akranes-borgarnes-360-is",
+    "check": "time slider rendered",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "scenario": "akranes-borgarnes-360-is",
+    "check": "after swap: still 0 option radios (south-only in reverse direction too)",
+    "pass": true,
+    "detail": "count=0"
+  },
+  {
+    "scenario": "akranes-borgarnes-360-is",
+    "check": "borgarnes->akranes (south, after swap): page shows a largest-gap figure near the real computed 20.4km",
+    "pass": true,
+    "detail": "found=\"20,4 km\" realMaxGapKm=20.4"
+  },
+  {
+    "scenario": "akranes-isafjordur-1280-en",
+    "check": "2 option radios rendered (both offered)",
+    "pass": true,
+    "detail": "count=2"
+  },
+  {
+    "scenario": "akranes-isafjordur-1280-en",
+    "check": "the SHORTER option (via-baulan, since Akranes's own J2 approach sits right at Borgarnes/Baulan) is pre-selected by default",
+    "pass": true,
+    "detail": "default=via-baulan checkedLabel=\"Via Bröttubrekka\""
+  },
+  {
+    "scenario": "akranes-isafjordur-1280-en",
+    "check": "default option: page shows a largest-gap figure near the real computed 83.6km",
+    "pass": true,
+    "detail": "found=\"83.6 km\" realMaxGapKm=83.6"
+  },
+  {
+    "scenario": "akranes-isafjordur-1280-en",
+    "check": "map renders (real Leaflet map container)",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "scenario": "akranes-isafjordur-1280-en",
+    "check": "time slider rendered",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "scenario": "akranes-isafjordur-1280-en",
+    "check": "other option: page shows a largest-gap figure near the real computed 106.3km",
+    "pass": true,
+    "detail": "found=\"106.3 km\" realMaxGapKm=106.3"
+  },
+  {
+    "scenario": "akranes-isafjordur-1280-en",
+    "check": "after swap: still 2 option radios (both offered in reverse direction too)",
+    "pass": true,
+    "detail": "count=2"
+  }
+]

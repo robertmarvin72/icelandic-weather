@@ -57,6 +57,7 @@ import {
   WINTER_ROUTE_GROUP_RING,
   WINTER_ROUTE_GROUP_WESTFJORDS,
   WINTER_ROUTE_GROUP_OTHER,
+  WINTER_ROUTE_GROUP_GENERAL,
   winterRoutePlaceName,
   winterRoutePlaceMatchesSearch,
 } from "../lib/winterRoutePlaces";
@@ -76,6 +77,9 @@ import {
   isRingCompletionPair,
   isBridgePair,
   isMixedRingWestfjordsPair,
+  isBorgarnesRingPair,
+  isAkranesNetworkPair,
+  akranesPairKind,
   identityKindFor,
 } from "./winterRoutePairClassification";
 
@@ -295,8 +299,13 @@ function PlaceField({ idPrefix, label, searchLabel, noResultsText, value, onChan
   const hasNoRealMatches = matches.length === 0;
   const ringPlaces = matches.filter((p) => p.group === WINTER_ROUTE_GROUP_RING);
   const westfjordsPlaces = matches.filter((p) => p.group === WINTER_ROUTE_GROUP_WESTFJORDS);
+  // Ticket #493 borgarnes-network, P6 -- Borgarnes's own new group,
+  // rendered between Westfjords and Other (see its own render block
+  // below) so the general "Connecting places" group reads naturally
+  // before the narrower fixed-route-only "Other" group.
+  const generalPlaces = matches.filter((p) => p.group === WINTER_ROUTE_GROUP_GENERAL);
   const otherPlaces = matches.filter((p) => p.group === WINTER_ROUTE_GROUP_OTHER);
-  const flat = [...ringPlaces, ...westfjordsPlaces, ...otherPlaces];
+  const flat = [...ringPlaces, ...westfjordsPlaces, ...generalPlaces, ...otherPlaces];
   const activeOption = activeIndex >= 0 ? flat[activeIndex] : null;
 
   // Ticket #492, final-controls, F2 -- move the highlighted option into
@@ -455,6 +464,11 @@ function PlaceField({ idPrefix, label, searchLabel, noResultsText, value, onChan
                     {westfjordsPlaces.map((p) => renderOption(p, flat.indexOf(p)))}
                   </div>
                 ) : null}
+                {generalPlaces.length > 0 ? (
+                  <div role="group" aria-label={t("winterRouteGroupGeneralLabel")}>
+                    {generalPlaces.map((p) => renderOption(p, flat.indexOf(p)))}
+                  </div>
+                ) : null}
                 {otherPlaces.length > 0 ? (
                   <div role="group" aria-label={t("winterRouteGroupOtherLabel")}>
                     {otherPlaces.map((p) => renderOption(p, flat.indexOf(p)))}
@@ -604,6 +618,28 @@ function hasValidIdentityShape(data, from, to) {
   }
   if (kind === "region") return nonEmpty(data.regionVersion) && noOption && data.datasetVersion === undefined;
   if (kind === "option") return noRegion && nonEmpty(data.datasetVersion) && nonEmpty(data.policyVersion) && (data.selectedOption === "south" || data.selectedOption === "north");
+  // Ticket #493 akranes-network -- a 7th shape: datasetVersion,
+  // akranesRegionVersion, policyVersion, junctionVersion always present;
+  // regionVersion (the Westfjords one) present only for the "mixed"
+  // sub-kind (Akranes<->Westfjords), absent for the "ring" sub-kind
+  // (Akranes<->ring-place/Borgarnes); selectedOption shape follows
+  // whichever sub-kind this specific pair is; never bridgeVersion.
+  if (kind === "akranes") {
+    const pairKind = akranesPairKind(from, to);
+    const validOption = pairKind === "mixed"
+      ? (data.selectedOption === "via-baulan" || data.selectedOption === "via-hrutafjordur")
+      : (data.selectedOption === "south" || data.selectedOption === "north");
+    const regionOk = pairKind === "mixed" ? nonEmpty(data.regionVersion) : data.regionVersion === undefined;
+    return (
+      nonEmpty(data.akranesRegionVersion) &&
+      nonEmpty(data.datasetVersion) &&
+      nonEmpty(data.policyVersion) &&
+      nonEmpty(data.junctionVersion) &&
+      data.bridgeVersion === undefined &&
+      regionOk &&
+      validOption
+    );
+  }
   if (kind === "generic") return nonEmpty(data.datasetVersion) && noRegion && noOption;
   return false;
 }
@@ -1458,6 +1494,19 @@ function WinterRouteGeometrySection({ t, lang, onAppliedChange }) {
   // (via-baulan|via-hrutafjordur), never hardcoded/re-derived client-side.
   const isMixedPair = Boolean(applied) && isMixedRingWestfjordsPair(applied.from, applied.to);
   const mixedSelectedOption = isMixedPair ? view?.payload?.selectedOption : null;
+  // Ticket #493 borgarnes-network -- same P8a discipline as the ring and
+  // mixed pairs above: a Borgarnes<->ring-place pair is only data-eligible
+  // once the geometry response itself carries a resolved selectedOption
+  // (south|north), never hardcoded/re-derived client-side.
+  const isBorgarnesPair = Boolean(applied) && isBorgarnesRingPair(applied.from, applied.to);
+  const borgarnesSelectedOption = isBorgarnesPair ? view?.payload?.selectedOption : null;
+  // Ticket #493 akranes-network -- same P8a discipline again: an
+  // Akranes pair is only data-eligible once the geometry response
+  // itself carries a resolved selectedOption, whichever option shape
+  // (south|north or via-baulan|via-hrutafjordur) its own destination
+  // kind uses.
+  const isAkranesPair = Boolean(applied) && isAkranesNetworkPair(applied.from, applied.to);
+  const akranesSelectedOption = isAkranesPair ? view?.payload?.selectedOption : null;
   // Ticket #492, direct-flow, C2 -- a fixed-route result IS the final
   // data already (one single fetch, no separate geometry+data two-step
   // at all) -- data-eligible the moment the request settles, with no
@@ -1473,9 +1522,11 @@ function WinterRouteGeometrySection({ t, lang, onAppliedChange }) {
           isRingCompletionPair(applied.from, applied.to) ||
           isBridgePair(applied.from, applied.to) ||
           (isRingPair && (ringSelectedOption === "south" || ringSelectedOption === "north")) ||
-          (isMixedPair && (mixedSelectedOption === "via-baulan" || mixedSelectedOption === "via-hrutafjordur")))));
+          (isMixedPair && (mixedSelectedOption === "via-baulan" || mixedSelectedOption === "via-hrutafjordur")) ||
+          (isBorgarnesPair && (borgarnesSelectedOption === "south" || borgarnesSelectedOption === "north")) ||
+          (isAkranesPair && (akranesSelectedOption === "south" || akranesSelectedOption === "north" || akranesSelectedOption === "via-baulan" || akranesSelectedOption === "via-hrutafjordur")))));
   const dataGeometryId = isDataEligible && !isFixedRoute ? view.payload.geometryId : null;
-  const dataOption = isDataEligible && !isFixedRoute ? (isRingPair ? ringSelectedOption : isMixedPair ? mixedSelectedOption : null) : null;
+  const dataOption = isDataEligible && !isFixedRoute ? (isRingPair ? ringSelectedOption : isMixedPair ? mixedSelectedOption : isBorgarnesPair ? borgarnesSelectedOption : isAkranesPair ? akranesSelectedOption : null) : null;
   const currentDataKey = isDataEligible && !isFixedRoute && dataGeometryId ? `${applied.from}|${applied.to}|${dataOption ?? ""}|${dataGeometryId}` : null;
   // Ticket #492, route-map -- a stable identity string for the map's own
   // fitBounds re-trigger (never the hour/popup state): fixed routes have

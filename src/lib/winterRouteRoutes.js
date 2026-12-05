@@ -64,15 +64,23 @@ export function expectedIdButurOrderForRoute(routeId) {
   return WINTER_ROUTE_OPTIONS.find((r) => r.routeId === routeId)?.idButurOrder ?? null;
 }
 
-// Ticket #492, direct-flow, C1 — the ONLY two cross-pair keys the choose-
-// flow's own Frá/Til submit resolves directly to a fixed `/api/winter-
+// Ticket #492, direct-flow, C1 — the cross-pair keys the choose-flow's
+// own Frá/Til submit resolves directly to a fixed `/api/winter-
 // route?routeId=...` request, bypassing the geometry endpoint entirely
-// (C2: geometry has no data for these two routes at all). Deliberately a
-// flat two-entry map, never a sort/wildcard/generated key -- adding a
-// third pair is a new product decision, not a side effect of this one.
+// (C2: geometry has no data for these routes at all). Deliberately a
+// flat map, never a sort/wildcard/generated key -- adding another pair is
+// a new product decision, not a side effect of this one.
+//
+// Ticket #493 borgarnes-network, P4 -- "reykjavik-raudavatn|borgarnes"
+// REMOVED: Reykjavík<->Borgarnes now goes through the general geometry
+// resolver (api/_lib/winterRoute/borgarnesRingRoute.js) instead of this
+// fixed bypass. The `raudavatn-borgarnes` routeId itself is NOT deleted
+// (see WINTER_ROUTE_OPTIONS below and api/_lib/winterRoute/routes.js) --
+// the legacy `/api/winter-route?routeId=raudavatn-borgarnes` entrypoint
+// still works, it is simply no longer reached from the choose-flow's own
+// Frá/Til submit.
 export const WINTER_ROUTE_DIRECT_PAIRS = {
   "reykjavik-raudavatn|vik": "raudavatn-vik",
-  "reykjavik-raudavatn|borgarnes": "raudavatn-borgarnes",
 };
 
 export function resolveDirectPairRouteId(from, to) {

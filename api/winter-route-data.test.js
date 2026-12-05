@@ -13,6 +13,8 @@ import { loadGeometryDataset } from "./_lib/winterRoute/geometryDataset.js";
 import { resolveRingCompletionGeometry } from "./_lib/winterRoute/ringCompletionRoute.js";
 import { resolveBridgeGeometry } from "./_lib/winterRoute/bridgeRoute.js";
 import { resolveMixedRingWestfjordsGeometry } from "./_lib/winterRoute/mixedRingWestfjordsRoute.js";
+import { resolveBorgarnesRingGeometry } from "./_lib/winterRoute/borgarnesRingRoute.js";
+import { resolveAkranesNetworkGeometry } from "./_lib/winterRoute/akranesNetworkRoute.js";
 
 const EXPECTED_IDBUTUR = [805030037, 905070037, 905080037, 805090037, 907000037, 707040037, 907040037];
 const FORWARD_GEOMETRY_ID = resolveBudardalurHolmavikGeometry("budardalur", "holmavik").geometryId;
@@ -1028,6 +1030,114 @@ describe("GET /api/winter-route-data — ring-options pairs (reykjavik-raudavatn
   });
 });
 
+// Ticket #493 borgarnes-network (approved-prompt-v1.md, P5) -- the 10
+// Borgarnes<->ring-place directions, same "no reverse-sharing"
+// cache/dispatch convention as the ring-options pairs above, own
+// separate resolver (borgarnesRingRoute.js).
+describe("GET /api/winter-route-data — Borgarnes<->ring-place pairs (ticket #493 borgarnes-network, option=south|north)", () => {
+  function borgarnesRingForecastApiResponse(pointCount, window) {
+    return Array.from({ length: pointCount }, (_, i) => ({
+      latitude: window.coordinates?.[i]?.lat ?? 65, longitude: window.coordinates?.[i]?.lon ?? -20, elevation: 10 + i, utc_offset_seconds: 0,
+      hourly_units: { temperature_2m: "°C", wind_speed_10m: "m/s", wind_gusts_10m: "m/s", precipitation: "mm", weather_code: "wmo code" },
+      hourly: {
+        time: window.expectedHours,
+        temperature_2m: window.expectedHours.map(() => i),
+        wind_speed_10m: window.expectedHours.map(() => 1),
+        wind_gusts_10m: window.expectedHours.map(() => 1),
+        precipitation: window.expectedHours.map(() => 0),
+        weather_code: window.expectedHours.map(() => 0),
+      },
+    }));
+  }
+  function borgarnesRingStubFetch({ segmentIds, forecastPointCount } = {}) {
+    const calls = { segments: 0, points: 0, forecast: 0 };
+    return {
+      calls,
+      fn: vi.fn().mockImplementation((url) => {
+        const u = String(url);
+        if (u.includes("faerdpunktar")) { calls.points += 1; return Promise.resolve(okJsonResponse([])); }
+        if (u.includes("faerd2017_1")) { calls.segments += 1; return Promise.resolve(okJsonResponse((segmentIds ?? []).map((id) => validSegmentRow(id)))); }
+        calls.forecast += 1;
+        return Promise.resolve(okJsonResponse(borgarnesRingForecastApiResponse(forecastPointCount ?? 3, { ...computeForecastWindow(), coordinates: new URL(u).searchParams.get("latitude").split(",").map((lat, i) => ({ lat: Number(lat), lon: Number(new URL(u).searchParams.get("longitude").split(",")[i]) })) })));
+      }),
+    };
+  }
+
+  it("missing option: 400 invalid_option, zero network calls", async () => {
+    const fetchMock = vi.fn();
+    global.fetch = fetchMock;
+    const res = makeRes();
+    await handler(makeReq("GET", { from: "reykjavik-raudavatn", to: "borgarnes", geometryId: "x" }), res);
+    expect(res.statusCode).toBe(400);
+    expect(res.body.error).toBe("invalid_option");
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it("reykjavik-raudavatn->borgarnes, south: 5 points in real travel order, selectedOption/datasetVersion/policyVersion present, never regionVersion", async () => {
+    const geo = resolveBorgarnesRingGeometry("reykjavik-raudavatn", "borgarnes", "south");
+    const stub = borgarnesRingStubFetch({ segmentIds: geo.idButurList, forecastPointCount: geo.pointIds.length });
+    global.fetch = stub.fn;
+    const res = makeRes();
+    await handler(makeReq("GET", { from: "reykjavik-raudavatn", to: "borgarnes", option: "south", geometryId: geo.geometryId }), res);
+
+    expect(res.statusCode).toBe(200);
+    expect(res.body.selectedOption).toBe("south");
+    expect(res.body.datasetVersion).toBeDefined();
+    expect(res.body.policyVersion).toBeDefined();
+    expect(res.body.regionVersion).toBeUndefined();
+    expect(res.body.forecast.points.map((p) => p.id)).toEqual([
+      "raudavatn-route", "borgarnes-kjalarnes-route", "grundartangi-route", "borgarnes-hafnarfjall-route", "borgarnes-route",
+    ]);
+    expect(stub.calls).toEqual({ segments: 1, points: 1, forecast: 1 });
+  });
+
+  // P5(a) -- one Borgarnes-Vestfjarðapar merkt-fetch próf (the approved
+  // prompt's own explicit requirement: at least one Borgarnes<->ring and
+  // one Borgarnes<->Westfjords pair, both request orders).
+  it("egilsstadir<->borgarnes, north, both request orders: requested/returned lat/lon/elevation/series correct per direction, separate cache buckets (no reverse-sharing)", async () => {
+    for (const [from, to] of [["egilsstadir", "borgarnes"], ["borgarnes", "egilsstadir"]]) {
+      __resetWinterRouteCacheForTests();
+      const geo = resolveBorgarnesRingGeometry(from, to, "north");
+      const stub = borgarnesRingStubFetch({ segmentIds: geo.idButurList, forecastPointCount: geo.pointIds.length });
+      global.fetch = stub.fn;
+      const res = makeRes();
+      await handler(makeReq("GET", { from, to, option: "north", geometryId: geo.geometryId }), res);
+      expect(res.statusCode).toBe(200);
+      const points = res.body.forecast.points;
+      expect(points).toHaveLength(geo.pointIds.length);
+      points.forEach((point, i) => {
+        expect(point.available).toBe(true);
+        expect(point.id).toBe(geo.pointIds[i]);
+        expect(point.requestedLat).toBeCloseTo(point.returnedLatitude, 5);
+        expect(point.requestedLon).toBeCloseTo(point.returnedLongitude, 5);
+        expect(point.series.temperature_2m[0]).toBe(i); // identified by own requested-coordinate index
+      });
+      expect(stub.calls).toEqual({ segments: 1, points: 1, forecast: 1 });
+    }
+  });
+
+  it("an explicitly requested, distance-excluded option (north for reykjavik-raudavatn<->borgarnes) is rejected with 0 network calls", async () => {
+    const fetchMock = vi.fn();
+    global.fetch = fetchMock;
+    const res = makeRes();
+    await handler(makeReq("GET", { from: "reykjavik-raudavatn", to: "borgarnes", option: "north", geometryId: "x" }), res);
+    expect(res.statusCode).toBe(400);
+    expect(res.body.error).toBe("unsupported");
+    expect(res.body.reason).toBe("option_outside_distance_limit");
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it("a stale/mismatched client geometryId is rejected (P5(d))", async () => {
+    const fetchMock = vi.fn();
+    global.fetch = fetchMock;
+    const res = makeRes();
+    await handler(makeReq("GET", { from: "reykjavik-raudavatn", to: "borgarnes", option: "south", geometryId: "wrong-id" }), res);
+    expect(res.statusCode).toBe(400);
+    expect(res.body.error).toBe("geometry_mismatch");
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+});
+
 // Ticket #493 ring-option-limit v3 (S4) -- 14 of the original 16
 // ring-completion directions moved to "option" identity (a real second
 // ring direction exists for them too, even where the <=100km rule always
@@ -1501,6 +1611,35 @@ describe("GET /api/winter-route-data — mixed ring<->Westfjords pairs (option=v
     expect(stub.calls.forecast).toBe(1);
   });
 
+  // Ticket #493 borgarnes-network, P5(b) -- one Borgarnes<->Westfjords
+  // merkt-fetch próf, both request orders, same shared-bucket convention
+  // as the pre-existing ring<->Westfjords pairs above (canonical point
+  // set matches on both directions since Borgarnes's own endpoint is a
+  // single fixed point, not a direction-dependent one).
+  it("borgarnes<->isafjordur (via-baulan) shares one bucket across both directions; every point's requested/returned lat/lon match after cache-hit, elevation/series by canonical (sorted) index", async () => {
+    const geoF = resolveMixedRingWestfjordsGeometry("borgarnes", "isafjordur", "via-baulan");
+    const geoR = resolveMixedRingWestfjordsGeometry("isafjordur", "borgarnes", "via-baulan");
+    const canonicalSortedIds = geoF.pointIds.slice().sort();
+    expect(geoR.pointIds.slice().sort()).toEqual(canonicalSortedIds); // same real set -> same bucket
+    const stub = mixedStubFetch({ segmentIds: geoF.idButurList, forecastPointCount: geoF.pointIds.length });
+    global.fetch = stub.fn;
+    const resF = makeRes(), resR = makeRes();
+    await handler(makeReq("GET", { from: "borgarnes", to: "isafjordur", option: "via-baulan", geometryId: geoF.geometryId }), resF);
+    await handler(makeReq("GET", { from: "isafjordur", to: "borgarnes", option: "via-baulan", geometryId: geoR.geometryId }), resR);
+    expect(stub.calls).toEqual({ segments: 1, points: 1, forecast: 1 });
+    for (const res of [resF, resR]) {
+      expect(res.statusCode).toBe(200);
+      for (const point of res.body.forecast.points) {
+        expect(point.available).toBe(true);
+        expect(point.returnedLatitude).toBeCloseTo(point.requestedLat, 6);
+        expect(point.returnedLongitude).toBeCloseTo(point.requestedLon, 6);
+        const canonicalIndex = canonicalSortedIds.indexOf(point.id);
+        expect(point.elevation).toBe(10 + canonicalIndex);
+        expect(point.series.temperature_2m[0]).toBe(canonicalIndex);
+      }
+    }
+  });
+
   // F1 regression (result-review.md umferð 1, P1/P2) -- the real bug
   // Jonesy found: canonicalPoints used to be the REQUESTING direction's
   // own travel order, but mixedCacheKey shares one bucket across BOTH
@@ -1631,5 +1770,157 @@ describe("GET /api/winter-route-data — mixed ring<->Westfjords pairs (option=v
     for (const id of geo.idButurList.filter((x) => x !== closedId)) {
       expect(byId.get(id).category).toBe("passable");
     }
+  });
+});
+
+// Ticket #493 akranes-network (approved-prompt-v1.md, P5) -- the 24
+// Akranes directions, same "no reverse-sharing" cache/dispatch
+// convention as the ring-options/borgarnes-ring branches above, own
+// separate resolver (akranesNetworkRoute.js).
+describe("GET /api/winter-route-data — Akranes<->(ring+Borgarnes+Westfjords) pairs (ticket #493 akranes-network)", () => {
+  function akranesForecastApiResponse(pointCount, window) {
+    return Array.from({ length: pointCount }, (_, i) => ({
+      latitude: window.coordinates?.[i]?.lat ?? 65, longitude: window.coordinates?.[i]?.lon ?? -22, elevation: 10 + i, utc_offset_seconds: 0,
+      hourly_units: { temperature_2m: "°C", wind_speed_10m: "m/s", wind_gusts_10m: "m/s", precipitation: "mm", weather_code: "wmo code" },
+      hourly: {
+        time: window.expectedHours,
+        temperature_2m: window.expectedHours.map(() => i),
+        wind_speed_10m: window.expectedHours.map(() => 1),
+        wind_gusts_10m: window.expectedHours.map(() => 1),
+        precipitation: window.expectedHours.map(() => 0),
+        weather_code: window.expectedHours.map(() => 0),
+      },
+    }));
+  }
+  function akranesStubFetch({ segmentIds, forecastPointCount } = {}) {
+    const calls = { segments: 0, points: 0, forecast: 0 };
+    return {
+      calls,
+      fn: vi.fn().mockImplementation((url) => {
+        const u = String(url);
+        if (u.includes("faerdpunktar")) { calls.points += 1; return Promise.resolve(okJsonResponse([])); }
+        if (u.includes("faerd2017_1")) { calls.segments += 1; return Promise.resolve(okJsonResponse((segmentIds ?? []).map((id) => validSegmentRow(id)))); }
+        calls.forecast += 1;
+        return Promise.resolve(okJsonResponse(akranesForecastApiResponse(forecastPointCount ?? 3, { ...computeForecastWindow(), coordinates: new URL(u).searchParams.get("latitude").split(",").map((lat, i) => ({ lat: Number(lat), lon: Number(new URL(u).searchParams.get("longitude").split(",")[i]) })) })));
+      }),
+    };
+  }
+
+  it("missing option: 400 invalid_option, zero network calls", async () => {
+    const fetchMock = vi.fn();
+    global.fetch = fetchMock;
+    const res = makeRes();
+    await handler(makeReq("GET", { from: "akranes", to: "reykjavik-raudavatn", geometryId: "x" }), res);
+    expect(res.statusCode).toBe(400);
+    expect(res.body.error).toBe("invalid_option");
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it("wrong option shape for the pair's own kind (via-baulan for a ring destination): 400 invalid_option", async () => {
+    const fetchMock = vi.fn();
+    global.fetch = fetchMock;
+    const res = makeRes();
+    await handler(makeReq("GET", { from: "akranes", to: "reykjavik-raudavatn", option: "via-baulan", geometryId: "x" }), res);
+    expect(res.statusCode).toBe(400);
+    expect(res.body.error).toBe("invalid_option");
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it("akranes->reykjavik-raudavatn, south: real points in travel order, selectedOption/datasetVersion/akranesRegionVersion/policyVersion/junctionVersion present, never regionVersion", async () => {
+    const geo = resolveAkranesNetworkGeometry("akranes", "reykjavik-raudavatn", "south");
+    const stub = akranesStubFetch({ segmentIds: geo.idButurList, forecastPointCount: geo.pointIds.length });
+    global.fetch = stub.fn;
+    const res = makeRes();
+    await handler(makeReq("GET", { from: "akranes", to: "reykjavik-raudavatn", option: "south", geometryId: geo.geometryId }), res);
+
+    expect(res.statusCode).toBe(200);
+    expect(res.body.selectedOption).toBe("south");
+    expect(typeof res.body.datasetVersion).toBe("string");
+    expect(typeof res.body.akranesRegionVersion).toBe("string");
+    expect(typeof res.body.policyVersion).toBe("string");
+    expect(typeof res.body.junctionVersion).toBe("string");
+    expect(res.body.regionVersion).toBeUndefined();
+    expect(res.body.forecast.points.map((p) => p.id)).toEqual(["akranes-route", "borgarnes-kjalarnes-route", "raudavatn-route"]);
+    expect(stub.calls).toEqual({ segments: 1, points: 1, forecast: 1 });
+  });
+
+  // P5 -- merkt-fetch próf, one Akranes<->ring-place pair, both request
+  // orders: requested/returned lat/lon/elevation/series correct per
+  // direction. No reverse-sharing (separate cache buckets).
+  it("akranes<->egilsstadir, north, both request orders: requested/returned lat/lon/elevation/series correct per direction, separate cache buckets", async () => {
+    for (const [from, to] of [["akranes", "egilsstadir"], ["egilsstadir", "akranes"]]) {
+      __resetWinterRouteCacheForTests();
+      const geo = resolveAkranesNetworkGeometry(from, to, "north");
+      const stub = akranesStubFetch({ segmentIds: geo.idButurList, forecastPointCount: geo.pointIds.length });
+      global.fetch = stub.fn;
+      const res = makeRes();
+      await handler(makeReq("GET", { from, to, option: "north", geometryId: geo.geometryId }), res);
+      expect(res.statusCode).toBe(200);
+      const points = res.body.forecast.points;
+      expect(points).toHaveLength(geo.pointIds.length);
+      points.forEach((point, i) => {
+        expect(point.available).toBe(true);
+        expect(point.id).toBe(geo.pointIds[i]);
+        expect(point.requestedLat).toBeCloseTo(point.returnedLatitude, 5);
+        expect(point.requestedLon).toBeCloseTo(point.returnedLongitude, 5);
+        expect(point.series.temperature_2m[0]).toBe(i);
+      });
+      expect(stub.calls).toEqual({ segments: 1, points: 1, forecast: 1 });
+    }
+  });
+
+  // P5 -- merkt-fetch próf, one Akranes<->Westfjords pair, both request
+  // orders.
+  it("akranes<->isafjordur, via-baulan, both request orders: requested/returned lat/lon/elevation/series correct per direction, regionVersion present", async () => {
+    for (const [from, to] of [["akranes", "isafjordur"], ["isafjordur", "akranes"]]) {
+      __resetWinterRouteCacheForTests();
+      const geo = resolveAkranesNetworkGeometry(from, to, "via-baulan");
+      const stub = akranesStubFetch({ segmentIds: geo.idButurList, forecastPointCount: geo.pointIds.length });
+      global.fetch = stub.fn;
+      const res = makeRes();
+      await handler(makeReq("GET", { from, to, option: "via-baulan", geometryId: geo.geometryId }), res);
+      expect(res.statusCode).toBe(200);
+      expect(typeof res.body.regionVersion).toBe("string");
+      expect(typeof res.body.akranesRegionVersion).toBe("string");
+      const points = res.body.forecast.points;
+      expect(points).toHaveLength(geo.pointIds.length);
+      points.forEach((point, i) => {
+        expect(point.available).toBe(true);
+        expect(point.id).toBe(geo.pointIds[i]);
+        expect(point.requestedLat).toBeCloseTo(point.returnedLatitude, 5);
+        expect(point.requestedLon).toBeCloseTo(point.returnedLongitude, 5);
+        expect(point.series.temperature_2m[0]).toBe(i);
+      });
+      expect(stub.calls).toEqual({ segments: 1, points: 1, forecast: 1 });
+    }
+  });
+
+  it("an explicitly requested, distance-excluded option (north for reykjavik-raudavatn<->akranes) is rejected with 0 network calls", async () => {
+    const fetchMock = vi.fn();
+    global.fetch = fetchMock;
+    const res = makeRes();
+    await handler(makeReq("GET", { from: "akranes", to: "reykjavik-raudavatn", option: "north", geometryId: "x" }), res);
+    expect(res.statusCode).toBe(400);
+    expect(res.body.error).toBe("unsupported");
+    expect(res.body.reason).toBe("option_outside_distance_limit");
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it("a stale/mismatched client geometryId is rejected (P5(d))", async () => {
+    const fetchMock = vi.fn();
+    global.fetch = fetchMock;
+    const res = makeRes();
+    await handler(makeReq("GET", { from: "akranes", to: "reykjavik-raudavatn", option: "south", geometryId: "wrong-id" }), res);
+    expect(res.statusCode).toBe(400);
+    expect(res.body.error).toBe("geometry_mismatch");
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it("akranes<->vik stays unsupported (untouched by this branch)", async () => {
+    const res = makeRes();
+    await handler(makeReq("GET", { from: "akranes", to: "vik", geometryId: "x" }), res);
+    expect(res.statusCode).toBe(400);
+    expect(res.body.error).toBe("unsupported");
+    expect(res.body.reason).toBe("unsupported_pair");
   });
 });

@@ -106,6 +106,9 @@ export const winterRouteTranslations = {
     // claim that these two places connect to each other or to the ring/
     // Westfjords groups above.
     winterRouteGroupOtherLabel: "Other supported places",
+    // Ticket #493 borgarnes-network, P6 -- Borgarnes's own group, moved
+    // out of winterRouteGroupOtherLabel above.
+    winterRouteGroupGeneralLabel: "Connecting places",
     winterRouteNoSearchResults: "No place matches this search.",
     // Ticket #492, final-controls, F5 -- accessible name for the single
     // swap control between the From/To fields; kept under the SAME key
@@ -292,6 +295,7 @@ export const winterRouteTranslations = {
     winterRouteGroupRingLabel: "Suður- og Austurland",
     winterRouteGroupWestfjordsLabel: "Vestfirðir",
     winterRouteGroupOtherLabel: "Aðrir studdir staðir",
+    winterRouteGroupGeneralLabel: "Tengistaðir",
     winterRouteNoSearchResults: "Enginn staður fannst með þessari leit.",
     winterRouteSwapLabel: "Víxla upphafsstað og áfangastað",
     winterRouteShowRouteButton: "Sýna leið",

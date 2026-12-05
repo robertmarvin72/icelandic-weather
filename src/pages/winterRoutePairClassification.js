@@ -84,12 +84,15 @@ export function isBridgePair(from, to) {
 }
 
 // Ticket #493 network-connection (api/_lib/winterRoute/mixedRingWestfjordsRoute.js)
-// -- the 29 ring<->Westfjords pairs (30 unordered pairs minus the one
+// -- the ring<->Westfjords pairs (30 unordered pairs minus the one
 // reserved bridge pair above). A SEPARATE, 5th pair set: `option` is
 // required (via-baulan|via-hrutafjordur), never south/north, never
 // hardcoded/re-derived client-side (same P8a discipline as the ring
-// option pairs below).
-export const MIXED_RING_PLACE_IDS = new Set(["reykjavik-raudavatn", "selfoss", "hella", "egilsstadir", "seydisfjordur"]);
+// option pairs below). Ticket #493 borgarnes-network added Borgarnes as a
+// 6th member (backend RING_PLACE_IDS parity) -- the 6 new Borgarnes<->
+// Westfjords directions use this exact same identity shape, never a new
+// one.
+export const MIXED_RING_PLACE_IDS = new Set(["reykjavik-raudavatn", "selfoss", "hella", "egilsstadir", "seydisfjordur", "borgarnes"]);
 export const MIXED_WESTFJORDS_PLACE_IDS = new Set(["budardalur", "flokalundur", "isafjordur", "holmavik", "patreksfjordur", "talknafjordur"]);
 export function isMixedRingWestfjordsPair(from, to) {
   if (isBridgePair(from, to)) return false;
@@ -99,23 +102,68 @@ export function isValidMixedOption(option) {
   return option === "via-baulan" || option === "via-hrutafjordur";
 }
 
-// P3 -- which of the FIVE mutually-exclusive response identity shapes a
-// pair is allowed to carry: Westfjords `regionVersion`; the two option
-// pairs `selectedOption`+`policyVersion`(+`datasetVersion`); the eight
-// generic ring-completion pairs `datasetVersion` only; the one bridge
-// pair `regionVersion`+`datasetVersion`+`bridgeVersion` together (I1/I3
-// -- checked FIRST, never folded into `isWinterRouteDataPair`, which
-// does not and must not recognize this pair); the 29 mixed ring<->
-// Westfjords pairs `datasetVersion`+`regionVersion`+`policyVersion`+
-// `selectedOption`+`junctionVersion` together (checked right after the
-// bridge pair, for the same reason -- a separate, cross-tier shape, never
-// folded into `isWinterRouteDataPair`). Used so the UI can reject a
-// malformed/blended response, not just a missing one.
+// Ticket #493 borgarnes-network -- the 10 Borgarnes<->ring-place
+// directions (api/_lib/winterRoute/borgarnesRingRoute.js). Same
+// `selectedOption`(south|north)+`policyVersion`+`datasetVersion` identity
+// shape as the plain ring-option pairs below (`option` kind), but a
+// SEPARATE pair set -- Borgarnes is deliberately never added to
+// `RING_OPTION_PAIR_KEYS` (that frozen 18-direction table stays
+// untouched).
+const BORGARNES_RING_PLACE_IDS = new Set(["reykjavik-raudavatn", "selfoss", "hella", "egilsstadir", "seydisfjordur"]);
+export function isBorgarnesRingPair(from, to) {
+  return (from === "borgarnes" && BORGARNES_RING_PLACE_IDS.has(to)) || (to === "borgarnes" && BORGARNES_RING_PLACE_IDS.has(from));
+}
+export function isValidBorgarnesRingOption(option) {
+  return option === "south" || option === "north";
+}
+
+// Ticket #493 akranes-network -- the 24 Akranes<->(ring+Borgarnes+
+// Westfjords) directions (api/_lib/winterRoute/akranesNetworkRoute.js).
+// A BRAND NEW identity kind ("akranes", P4) -- not "option"/"mixed" --
+// since the response shape adds `akranesRegionVersion` on top of
+// whichever of the two existing shapes (ring selectedOption/
+// policyVersion, or mixed regionVersion/junctionVersion) the destination
+// kind otherwise matches. `akranesPairKind` mirrors the backend's own
+// function name/shape exactly.
+const AKRANES_RING_PLACE_IDS = new Set(["reykjavik-raudavatn", "selfoss", "hella", "egilsstadir", "seydisfjordur", "borgarnes"]);
+export function isAkranesNetworkPair(from, to) {
+  const other = from === "akranes" ? to : to === "akranes" ? from : null;
+  if (other == null) return false;
+  return AKRANES_RING_PLACE_IDS.has(other) || MIXED_WESTFJORDS_PLACE_IDS.has(other);
+}
+export function akranesPairKind(from, to) {
+  const other = from === "akranes" ? to : from;
+  if (AKRANES_RING_PLACE_IDS.has(other)) return "ring";
+  if (MIXED_WESTFJORDS_PLACE_IDS.has(other)) return "mixed";
+  return null;
+}
+export function isValidAkranesOption(from, to, option) {
+  const kind = akranesPairKind(from, to);
+  if (kind === "ring") return option === "south" || option === "north";
+  if (kind === "mixed") return option === "via-baulan" || option === "via-hrutafjordur";
+  return false;
+}
+
+// P3 -- which of the mutually-exclusive response identity shapes a pair
+// is allowed to carry: Westfjords `regionVersion`; the ring-option pairs
+// (now including Borgarnes<->ring-place) `selectedOption`+`policyVersion`
+// (+`datasetVersion`); the eight generic ring-completion pairs
+// `datasetVersion` only; the one bridge pair `regionVersion`+
+// `datasetVersion`+`bridgeVersion` together (I1/I3 -- checked FIRST,
+// never folded into `isWinterRouteDataPair`, which does not and must not
+// recognize this pair); the mixed ring<->Westfjords pairs (now including
+// Borgarnes<->Westfjords) `datasetVersion`+`regionVersion`+
+// `policyVersion`+`selectedOption`+`junctionVersion` together (checked
+// right after the bridge pair, for the same reason -- a separate,
+// cross-tier shape, never folded into `isWinterRouteDataPair`). Used so
+// the UI can reject a malformed/blended response, not just a missing one.
 export function identityKindFor(from, to) {
   if (isBridgePair(from, to)) return "bridge";
+  if (isAkranesNetworkPair(from, to)) return "akranes";
   if (isMixedRingWestfjordsPair(from, to)) return "mixed";
   if (isWinterRouteDataPair(from, to)) return "region";
   if (isRingOptionPair(from, to)) return "option";
+  if (isBorgarnesRingPair(from, to)) return "option";
   if (isRingCompletionPair(from, to)) return "generic";
   return null;
 }

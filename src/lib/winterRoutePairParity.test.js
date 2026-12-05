@@ -34,13 +34,17 @@ describe("Ticket #492, direct-flow, C1/C3 — fixed-route point-id/idButur order
     expect(frontendRoute("raudavatn-borgarnes").pointIdOrder).toEqual(BORGARNES_FORECAST_POINTS.map((p) => p.id));
   });
 
-  // C1 "Festar ákvarðanir" -- exactly these two direct pairs, no more.
-  it("exactly the two direct pairs resolve, both using explicit routeId (never a default-omission match)", () => {
-    expect(Object.keys(WINTER_ROUTE_DIRECT_PAIRS).sort()).toEqual(
-      ["reykjavik-raudavatn|borgarnes", "reykjavik-raudavatn|vik"].sort()
-    );
+  // C1 "Festar ákvarðanir", narrowed by ticket #493 borgarnes-network P4 --
+  // "reykjavik-raudavatn|borgarnes" removed: Reykjavík<->Borgarnes now
+  // goes through the general geometry resolver. The legacy
+  // `raudavatn-borgarnes` routeId itself is unchanged (see the
+  // pointIdOrder/idButurOrder parity tests above) and still resolvable
+  // via `/api/winter-route?routeId=raudavatn-borgarnes` directly -- only
+  // the DIRECT_PAIRS choose-flow bypass is gone.
+  it("exactly one direct pair resolves, using explicit routeId (never a default-omission match)", () => {
+    expect(Object.keys(WINTER_ROUTE_DIRECT_PAIRS).sort()).toEqual(["reykjavik-raudavatn|vik"]);
     expect(resolveDirectPairRouteId("reykjavik-raudavatn", "vik")).toBe("raudavatn-vik");
-    expect(resolveDirectPairRouteId("reykjavik-raudavatn", "borgarnes")).toBe("raudavatn-borgarnes");
+    expect(resolveDirectPairRouteId("reykjavik-raudavatn", "borgarnes")).toBeNull();
   });
 
   // The reverse direction and every other combination involving these

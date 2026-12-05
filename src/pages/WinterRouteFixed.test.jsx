@@ -171,15 +171,23 @@ describe("Ticket #492, direct-flow round 2 -- fetch count: exactly 1 fixed reque
     expect(urls.filter((u) => u.includes("geometry"))).toHaveLength(0);
   });
 
-  it("Rauðavatn -> Borgarnes: exactly 1 fixed request, 0 geometry", async () => {
-    const fetchMock = fixedFetchMock({ borgarnes: fixedPayload(BORGARNES_ROUTE) });
+  // Ticket #493 borgarnes-network, P4/P6 -- Reykjavík->Borgarnes moved OUT
+  // of the fixed-route-adapter flow into the general geometry/data
+  // resolver (api/_lib/winterRoute/borgarnesRingRoute.js). The legacy
+  // `raudavatn-borgarnes` routeId/fixture (BORGARNES_ROUTE) is no longer
+  // reachable from this choose-flow at all -- only via the preserved
+  // `/api/winter-route?routeId=raudavatn-borgarnes` direct entrypoint,
+  // unaffected by this component. This test now documents the OPPOSITE
+  // of its own pre-#493 name: 0 fixed requests, geometry used instead.
+  it("Rauðavatn -> Borgarnes: 0 fixed requests, uses geometry instead (ticket #493 borgarnes-network)", async () => {
+    const fetchMock = fixedFetchMock({});
     vi.stubGlobal("fetch", fetchMock);
     render(<MemoryRouter><WinterRoute /></MemoryRouter>);
     await selectAndSubmit("reykjavik-raudavatn", "borgarnes");
-    await screen.findByTestId("winter-route-data");
+    await waitFor(() => expect(screen.getByText(translations.is.winterRouteNoRouteYet)).toBeInTheDocument());
     const urls = fetchMock.mock.calls.map((c) => String(c[0]));
-    expect(urls.filter((u) => u.includes("/api/winter-route?"))).toHaveLength(1);
-    expect(urls.filter((u) => u.includes("geometry"))).toHaveLength(0);
+    expect(urls.filter((u) => u.includes("/api/winter-route?"))).toHaveLength(0);
+    expect(urls.filter((u) => u.includes("/api/winter-route-geometry"))).toHaveLength(1);
   });
 
   it("stepping the time slider never fires a new fetch on the fixed flow", async () => {
@@ -221,20 +229,24 @@ describe("Ticket #492, direct-flow round 2, R1/V1 -- retry re-runs the FIXED req
     expect(screen.queryByText(translations.is.winterRouteNoRouteYet)).toBeNull();
   });
 
-  it("a 200 response that fails validFixedRouteData (invalid shape) on Borgarnes: retry re-sends the fixed request and succeeds", async () => {
+  // Ticket #493 borgarnes-network -- Borgarnes no longer reaches the fixed
+  // flow at all (see the fetch-count describe block above), so this
+  // malformed-200-response scenario is re-targeted at Vík, the one
+  // remaining fixed pair.
+  it("a 200 response that fails validFixedRouteData (invalid shape) on Vík: retry re-sends the fixed request and succeeds", async () => {
     let attempt = 0;
     const fetchMock = vi.fn().mockImplementation((url) => {
       const u = String(url);
       if (u.includes("/api/winter-route?")) {
         attempt += 1;
-        if (attempt === 1) return Promise.resolve({ status: 200, json: async () => ({ routeId: "raudavatn-borgarnes", expectedPointCount: 999 }) });
-        return Promise.resolve({ status: 200, json: async () => fixedPayload(BORGARNES_ROUTE) });
+        if (attempt === 1) return Promise.resolve({ status: 200, json: async () => ({ routeId: "raudavatn-vik", expectedPointCount: 999 }) });
+        return Promise.resolve({ status: 200, json: async () => fixedPayload(VIK_ROUTE) });
       }
       return Promise.reject(new Error(`unexpected ${u}`));
     });
     vi.stubGlobal("fetch", fetchMock);
     render(<MemoryRouter><WinterRoute /></MemoryRouter>);
-    await selectAndSubmit("reykjavik-raudavatn", "borgarnes");
+    await selectAndSubmit("reykjavik-raudavatn", "vik");
     await waitFor(() => expect(screen.getByText(translations.is.winterRouteGenericError)).toBeInTheDocument());
 
     fireEvent.click(screen.getByRole("button", { name: translations.is.winterRouteRetryButton }));
@@ -379,6 +391,12 @@ describe("Ticket #492, direct-flow round 2, R3/V3 -- client same-place guard (vi
 });
 
 describe("Ticket #492, direct-flow round 2, R3/V3(d)/M8 -- a stale response race never overwrites a newer applied pair", () => {
+  // Ticket #493 borgarnes-network -- the "abandoned for Borgarnes" middle
+  // step now goes through geometry (mocked as unsupported, same
+  // convention as the sibling "fixed <-> geometry" test below), never
+  // the fixed endpoint. The test's own real subject -- the SAME-key Vík
+  // request/requestId guard -- is unaffected by what the interleaved
+  // unrelated pair's own mechanism is.
   it("SAME pair (Vík) requested, abandoned for Borgarnes, then requested again: the FIRST Vík request's response arriving LAST (after the SECOND Vík request already resolved) never overwrites it -- both share the identical requestState `key`, so only the requestId guard (not the key-match check) can tell them apart", async () => {
     let resolveFirstVik;
     const firstVikPromise = new Promise((res) => { resolveFirstVik = res; });
@@ -393,14 +411,16 @@ describe("Ticket #492, direct-flow round 2, R3/V3(d)/M8 -- a stale response race
         if (vikCall === 1) return firstVikPromise;
         return Promise.resolve({ status: 200, json: async () => secondVikPayload });
       }
-      if (u.includes("routeId=raudavatn-borgarnes")) return Promise.resolve({ status: 200, json: async () => fixedPayload(BORGARNES_ROUTE) });
+      if (u.includes("/api/winter-route-geometry")) {
+        return Promise.resolve({ status: 200, json: async () => unsupportedGeometryPayload("reykjavik-raudavatn", "borgarnes") });
+      }
       return Promise.reject(new Error(`unexpected ${u}`));
     });
     vi.stubGlobal("fetch", fetchMock);
     render(<MemoryRouter><WinterRoute /></MemoryRouter>);
     await selectAndSubmit("reykjavik-raudavatn", "vik"); // request #1 (held pending)
-    await selectAndSubmit("reykjavik-raudavatn", "borgarnes"); // unrelated pair, resolves immediately
-    await screen.findByTestId("winter-route-data");
+    await selectAndSubmit("reykjavik-raudavatn", "borgarnes"); // unrelated pair, resolves immediately (unsupported)
+    await waitFor(() => expect(screen.getByText(translations.is.winterRouteNoRouteYet)).toBeInTheDocument());
     await selectAndSubmit("reykjavik-raudavatn", "vik"); // request #2, SAME key as #1, resolves immediately
     const region = await screen.findByTestId("winter-route-data");
     await waitFor(() => expect(within(region).getByText(/Seinni-vik-vegavinna/)).toBeInTheDocument());
@@ -417,29 +437,13 @@ describe("Ticket #492, direct-flow round 2, R3/V3(d)/M8 -- a stale response race
     expect(screen.queryByText(/FYRSTA-vik-STALE/)).toBeNull();
   });
 
-  it("fixed <-> fixed: submitting Vík then quickly Borgarnes, with Vík's response arriving LAST, shows Borgarnes (never the stale Vík data)", async () => {
-    let resolveVik;
-    const vikPromise = new Promise((res) => { resolveVik = res; });
-    const fetchMock = vi.fn().mockImplementation((url) => {
-      const u = String(url);
-      if (u.includes("routeId=raudavatn-vik")) return vikPromise;
-      if (u.includes("routeId=raudavatn-borgarnes")) return Promise.resolve({ status: 200, json: async () => fixedPayload(BORGARNES_ROUTE) });
-      return Promise.reject(new Error(`unexpected ${u}`));
-    });
-    vi.stubGlobal("fetch", fetchMock);
-    render(<MemoryRouter><WinterRoute /></MemoryRouter>);
-    await selectAndSubmit("reykjavik-raudavatn", "vik");
-    await selectAndSubmit("reykjavik-raudavatn", "borgarnes");
-    const region = await screen.findByTestId("winter-route-data");
-    await waitFor(() => expect(within(region).getAllByText(translations.is.winterRouteDataForecastHeading.replace("{count}", "4")).length).toBeGreaterThan(0));
-
-    resolveVik({ status: 200, json: async () => fixedPayload(VIK_ROUTE) });
-    // give the late Vík response a tick to (wrongly) apply, if it were going to
-    await new Promise((r) => setTimeout(r, 0));
-    expect(within(region).getAllByText(translations.is.winterRouteDataForecastHeading.replace("{count}", "4")).length).toBeGreaterThan(0);
-    expect(screen.queryAllByText(translations.is.winterRouteDataForecastHeading.replace("{count}", "6")).length).toBe(0);
-  });
-
+  // Ticket #493 borgarnes-network -- the former "fixed <-> fixed"
+  // (Vík/Borgarnes) race test is REMOVED: Borgarnes no longer uses the
+  // fixed endpoint at all, so there is no longer a second fixed pair to
+  // race against Vík with. The exact same race-safety property (a late
+  // stale fixed response never clobbering an already-applied OTHER
+  // pair) is still proven by the sibling "fixed <-> geometry" test right
+  // below, which Borgarnes itself now falls under.
   it("fixed <-> geometry: submitting Vík then quickly a geometry pair, with Vík's response arriving LAST, shows the geometry pair (never stale Vík data)", async () => {
     let resolveVik;
     const vikPromise = new Promise((res) => { resolveVik = res; });
@@ -465,15 +469,19 @@ describe("Ticket #492, direct-flow round 2, R3/V3(d)/M8 -- a stale response race
   });
 });
 
-describe("Ticket #492, direct-flow round 2, R3/C5 -- Borgarnes shows its own section-coverage note, Vík does not", () => {
-  it("Borgarnes shows winterRouteSectionCoverageNote", async () => {
-    vi.stubGlobal("fetch", fixedFetchMock({ borgarnes: fixedPayload(BORGARNES_ROUTE) }));
-    render(<MemoryRouter><WinterRoute /></MemoryRouter>);
-    await selectAndSubmit("reykjavik-raudavatn", "borgarnes");
-    await screen.findByTestId("winter-route-data");
-    expect(screen.getByText(translations.is.winterRouteSectionCoverageNote)).toBeInTheDocument();
-  });
-
+// Ticket #493 borgarnes-network -- the former "Borgarnes shows
+// winterRouteSectionCoverageNote" test is REMOVED: that caveat
+// (WinterRoute.jsx's own `sectionCoverageNote={isFixedRoute &&
+// view.payload.routeId === "raudavatn-borgarnes"}`) is about the LEGACY
+// fixed-route's own reused IDBUTUR road data covering a longer stretch
+// than that route's real drive -- it is now UNREACHABLE from this
+// component's own choose-flow (Borgarnes never produces
+// `routeId==="raudavatn-borgarnes"` here anymore). The underlying JSX
+// condition and i18n string are deliberately left unchanged (no
+// deletion of the legacy contract, per the approved prompt's own P4),
+// but there is no remaining component-level UI path to exercise it with
+// -- documented in cc-report.md, not silently dropped.
+describe("Ticket #492, direct-flow round 2, R3/C5 -- Vík does not show the (Borgarnes-only) section-coverage note", () => {
   it("Vík does NOT show winterRouteSectionCoverageNote", async () => {
     vi.stubGlobal("fetch", fixedFetchMock({ vik: fixedPayload(VIK_ROUTE) }));
     render(<MemoryRouter><WinterRoute /></MemoryRouter>);

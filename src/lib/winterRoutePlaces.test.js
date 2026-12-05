@@ -7,6 +7,7 @@ import {
   WINTER_ROUTE_GROUP_RING,
   WINTER_ROUTE_GROUP_WESTFJORDS,
   WINTER_ROUTE_GROUP_OTHER,
+  WINTER_ROUTE_GROUP_GENERAL,
   isKnownWinterRoutePlaceId,
   winterRoutePlaceName,
   winterRoutePlacesByGroup,
@@ -19,10 +20,12 @@ const EXPECTED_IDS = [
   "budardalur", "flokalundur", "isafjordur", "holmavik", "patreksfjordur", "talknafjordur",
   // Ticket #492, direct-flow, C6 -- the two fixed-route-adapter places.
   "vik", "borgarnes",
+  // Ticket #493 akranes-network -- joins borgarnes in WINTER_ROUTE_GROUP_GENERAL.
+  "akranes",
 ];
 
-describe("winterRoutePlaces — frozen 13-id list (P2a, extended by #492 direct-flow C6)", () => {
-  it("has exactly these 13 ids, no more, no fewer", () => {
+describe("winterRoutePlaces — frozen 14-id list (P2a, extended by #492 direct-flow C6/#493)", () => {
+  it("has exactly these 14 ids, no more, no fewer", () => {
     expect(WINTER_ROUTE_PLACES.map((p) => p.id).sort()).toEqual([...EXPECTED_IDS].sort());
   });
 
@@ -30,14 +33,19 @@ describe("winterRoutePlaces — frozen 13-id list (P2a, extended by #492 direct-
     for (const place of WINTER_ROUTE_PLACES) {
       expect(place.nameIs.length).toBeGreaterThan(0);
       expect(place.nameEn.length).toBeGreaterThan(0);
-      expect([WINTER_ROUTE_GROUP_RING, WINTER_ROUTE_GROUP_WESTFJORDS, WINTER_ROUTE_GROUP_OTHER]).toContain(place.group);
+      expect([WINTER_ROUTE_GROUP_RING, WINTER_ROUTE_GROUP_WESTFJORDS, WINTER_ROUTE_GROUP_OTHER, WINTER_ROUTE_GROUP_GENERAL]).toContain(place.group);
     }
   });
 
-  it("groups are exactly 5 (ring) + 6 (westfjords) + 2 (other) = 13", () => {
+  // Ticket #493 borgarnes-network, P6 -- Borgarnes moved from OTHER into
+  // its own new GENERAL group (vik is now the only OTHER member). Ticket
+  // #493 akranes-network -- Akranes joins Borgarnes in that SAME group
+  // (reused, not a new one), now 2 members.
+  it("groups are exactly 5 (ring) + 6 (westfjords) + 1 (other) + 2 (general) = 14", () => {
     expect(winterRoutePlacesByGroup(WINTER_ROUTE_GROUP_RING)).toHaveLength(5);
     expect(winterRoutePlacesByGroup(WINTER_ROUTE_GROUP_WESTFJORDS)).toHaveLength(6);
-    expect(winterRoutePlacesByGroup(WINTER_ROUTE_GROUP_OTHER)).toHaveLength(2);
+    expect(winterRoutePlacesByGroup(WINTER_ROUTE_GROUP_OTHER)).toHaveLength(1);
+    expect(winterRoutePlacesByGroup(WINTER_ROUTE_GROUP_GENERAL)).toHaveLength(2);
   });
 
   it("junction ids and any id outside the frozen list are not known", () => {
@@ -57,13 +65,14 @@ describe("winterRoutePlaces — frozen 13-id list (P2a, extended by #492 direct-
     expect(winterRoutePlaceName("not-a-real-id", "is")).toBe("not-a-real-id");
   });
 
-  // 12 of 13 ids exist in the real winter-route-places.json; `flokalundur`
+  // 13 of 14 ids exist in the real winter-route-places.json; `flokalundur`
   // is the one documented exception (ticket #501's own connector-insertion
   // endpoint, never added to that 56-place file). `vik`/`borgarnes` (added
-  // by #492 direct-flow C6) ARE in that file too, verified here the same
-  // way as the original 11. Read via `fs` here, at test time only — the
-  // production module above never imports this JSON.
-  it("12 of 13 ids' Icelandic display names match server_data/winter-route-places.json verbatim; flokalundur is the documented exception", () => {
+  // by #492 direct-flow C6) and `akranes` (#493 akranes-network) ARE in
+  // that file too, verified here the same way as the original 11. Read
+  // via `fs` here, at test time only — the production module above
+  // never imports this JSON.
+  it("13 of 14 ids' Icelandic display names match server_data/winter-route-places.json verbatim; flokalundur is the documented exception", () => {
     const placesJsonPath = path.join(process.cwd(), "server_data/winter-route-places.json");
     const placesJson = JSON.parse(fs.readFileSync(placesJsonPath, "utf8"));
     const byId = new Map(placesJson.places.map((p) => [p.id, p]));
@@ -86,7 +95,7 @@ describe("winterRoutePlaces — frozen 13-id list (P2a, extended by #492 direct-
       }
       matched += 1;
     }
-    expect(matched).toBe(12);
+    expect(matched).toBe(13);
   });
 });
 
@@ -99,7 +108,7 @@ describe("winterRoutePlaces — diacritic-insensitive search (P3a)", () => {
     expect(normalizeWinterRouteSearchText("Búðardalur")).toBe("budardalur");
   });
 
-  it("every one of the 13 places is found by its own plain-ASCII (accent-stripped) search term", () => {
+  it("every one of the 14 places is found by its own plain-ASCII (accent-stripped) search term", () => {
     for (const place of WINTER_ROUTE_PLACES) {
       const asciiQuery = normalizeWinterRouteSearchText(place.nameIs);
       expect(winterRoutePlaceMatchesSearch(place, "is", asciiQuery)).toBe(true);

@@ -21,13 +21,26 @@
 
 export const WINTER_ROUTE_GROUP_RING = "ring";
 export const WINTER_ROUTE_GROUP_WESTFJORDS = "westfjords";
-// Ticket #492, direct-flow, C6 -- a THIRD presentation group, for the two
-// fixed-route-adapter places only (vik/borgarnes). This is an optgroup/
-// listbox-group label only, never a route-allowlist or a claim that
-// these two places connect to each other or to any other place in this
-// list -- see WINTER_ROUTE_DIRECT_PAIRS (winterRouteRoutes.js), which is
-// the actual (and only) source of which pairs are supported.
+// Ticket #492, direct-flow, C6 -- a THIRD presentation group, originally
+// for the two fixed-route-adapter places (vik/borgarnes). This is an
+// optgroup/listbox-group label only, never a route-allowlist or a claim
+// that these two places connect to each other or to any other place in
+// this list -- see WINTER_ROUTE_DIRECT_PAIRS (winterRouteRoutes.js),
+// which is the actual (and only) source of which pairs are supported for
+// `vik` (the only remaining member of this group).
 export const WINTER_ROUTE_GROUP_OTHER = "other";
+// Ticket #493 borgarnes-network, P6 -- Borgarnes moved out of OTHER into
+// its own presentation group: it is no longer a fixed-route-adapter-only
+// place, now connecting generally to all 5 ring places (own
+// borgarnesRingRoute.js identity) and all 6 Westfjords places (as a 6th
+// RING_PLACE_IDS member in mixedRingWestfjordsRoute.js), so grouping it
+// with `vik` (still fixed-route-only) would misleadingly imply the same
+// limited support. A dedicated group rather than reusing
+// WINTER_ROUTE_GROUP_RING because Borgarnes is not one of the five named
+// ring-dataset endpoints (no N-cut south/north "ring place" semantics of
+// its own -- it is always the OTHER side of a Borgarnes<->ring-place
+// pair, never a third endpoint in a ring-place<->ring-place composition).
+export const WINTER_ROUTE_GROUP_GENERAL = "general";
 
 // reykjavik-raudavatn displays as "Reykjavík (Rauðavatn)" in both
 // languages (approved-prompt-v1.md P2(b)) — the parenthetical names the
@@ -53,7 +66,14 @@ export const WINTER_ROUTE_PLACES = [
   // explicit pairs it supports -- adding them here does NOT itself make
   // any pair supported.
   { id: "vik", nameIs: "Vík", nameEn: "Vík", group: WINTER_ROUTE_GROUP_OTHER },
-  { id: "borgarnes", nameIs: "Borgarnes", nameEn: "Borgarnes", group: WINTER_ROUTE_GROUP_OTHER },
+  // Ticket #493 borgarnes-network, P6 -- moved out of OTHER (see
+  // WINTER_ROUTE_GROUP_GENERAL's own comment above).
+  { id: "borgarnes", nameIs: "Borgarnes", nameEn: "Borgarnes", group: WINTER_ROUTE_GROUP_GENERAL },
+  // Ticket #493 akranes-network -- reuses the SAME general ("Tengistaðir")
+  // group as Borgarnes (approved prompt's own explicit instruction), not
+  // a new group: Akranes connects generally to all 5 ring places,
+  // Borgarnes, and all 6 Westfjords places too.
+  { id: "akranes", nameIs: "Akranes", nameEn: "Akranes", group: WINTER_ROUTE_GROUP_GENERAL },
 ];
 
 export function isKnownWinterRoutePlaceId(id) {

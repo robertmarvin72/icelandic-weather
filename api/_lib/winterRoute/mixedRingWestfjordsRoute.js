@@ -62,8 +62,18 @@ import { BRIDGE_NEW_POINTS } from "./bridgeRoute.js";
 import { BUDARDALUR_HOLMAVIK_FORECAST_POINTS } from "./budardalurHolmavikRoute.js";
 import { WESTFJORDS_BATCH_POINTS } from "./westfjordsBatchRoute.js";
 import { WESTFJORDS_COMPLETION_POINTS } from "./westfjordsCompletionRoute.js";
+import { borgarnesEndpointPoint, BORGARNES_ROUTE_POINT } from "./borgarnesEndpoint.js";
 
-export const RING_PLACE_IDS = new Set(["reykjavik-raudavatn", "selfoss", "hella", "egilsstadir", "seydisfjordur"]);
+// Ticket #493 borgarnes-network (approved-prompt-v1.md, P3) -- Borgarnes
+// added as a 6th ring place, so isMixedRingWestfjordsPair/composeMixedOption
+// below naturally cover the 6 new Borgarnes<->Westfjords directions
+// (confirmed offline: via-baulan is the real, measured default for every
+// one of them, since Borgarnes's own endpoint sits right at the Baulan
+// junction already). This does NOT touch Borgarnes<->Reykjavík/Selfoss/
+// Hella (ring<->ring, never matched by the cross-membership check below)
+// or Borgarnes<->Vík (vik is in neither set) -- both stay out of this
+// module's scope, exactly as before.
+export const RING_PLACE_IDS = new Set(["reykjavik-raudavatn", "selfoss", "hella", "egilsstadir", "seydisfjordur", "borgarnes"]);
 export const WESTFJORDS_PLACE_IDS = new Set(["budardalur", "flokalundur", "isafjordur", "holmavik", "patreksfjordur", "talknafjordur"]);
 
 export function isMixedRingWestfjordsPair(from, to) {
@@ -142,15 +152,26 @@ function computeMixedGeometryId({ from, to, option, ringGeometryId, wfGeometryId
 // the Westfjords leg is composed once per direction too (undirected, so
 // mechanically equivalent either way, but composed via the literal
 // requested from/to for response clarity, same as every sibling module).
+// Ticket #493 borgarnes-network -- Borgarnes is a raw point, never a
+// dataset.endpoints entry, so it cannot be passed to composeRingLegToPoint
+// as a place-id string the way the other five ring places are. Resolved
+// via the one shared endpoint reader (borgarnesEndpoint.js) every time;
+// composeRingLegToPoint/resolveRingPoint already accept a raw point on
+// either side, so no change to that function was needed.
+function ringPlacePoint(ringPlace, ds) {
+  return ringPlace === "borgarnes" ? borgarnesEndpointPoint(ds.tier2) : ringPlace;
+}
+
 function composeMixedOption(from, to, option, ds) {
   const ringPlace = RING_PLACE_IDS.has(from) ? from : to;
   const wfPlace = RING_PLACE_IDS.has(from) ? to : from;
   const forward = RING_PLACE_IDS.has(from); // ring place -> Westfjords place
   const { ring: ringJunction, wf: wfJunction, junctionVersion } = junctionPointsFor(option, ds);
+  const ringPoint = ringPlacePoint(ringPlace, ds);
 
   const ringResult = forward
-    ? composeRingLegToPoint(ringPlace, ringJunction, ds.tier2)
-    : composeRingLegToPoint(ringJunction, ringPlace, ds.tier2);
+    ? composeRingLegToPoint(ringPoint, ringJunction, ds.tier2)
+    : composeRingLegToPoint(ringJunction, ringPoint, ds.tier2);
   if (ringResult.status !== "geometry_only") {
     return { ok: false, reason: ringResult.reason ?? "no_directed_path" };
   }
@@ -278,8 +299,16 @@ const ROAD68_NEW_POINTS = [
 // north/south-style sharing ambiguity here: each pair/direction/option is
 // its own single composed path, so real coordinate presence cannot be
 // mistakenly borrowed from a sibling alternative).
+// Ticket #493 borgarnes-network -- only the Borgarnes endpoint point
+// itself (never Kjalarnes/Hafnarfjall, which U2 scopes to the
+// Reykjavík/Selfoss/Hella south-route pairs in borgarnesRingRoute.js
+// only). Confirmed offline before adding: this point's literal native XY
+// never appears on any of the 29 pre-existing mixed pairs' own composed
+// routes (Borgarnes's own endpoint is a short dead-end stub past the
+// real Baulan junction vertex those routes actually use), so adding it
+// here cannot change any pre-existing pair's own point list.
 const MIXED_FORECAST_POINTS_BY_ID = new Map();
-for (const p of [...RING_OPTION_POINTS, ...BRIDGE_NEW_POINTS, ...BUDARDALUR_HOLMAVIK_FORECAST_POINTS, ...WESTFJORDS_BATCH_POINTS, ...WESTFJORDS_COMPLETION_POINTS, ...ROAD68_NEW_POINTS]) {
+for (const p of [...RING_OPTION_POINTS, ...BRIDGE_NEW_POINTS, ...BUDARDALUR_HOLMAVIK_FORECAST_POINTS, ...WESTFJORDS_BATCH_POINTS, ...WESTFJORDS_COMPLETION_POINTS, ...ROAD68_NEW_POINTS, BORGARNES_ROUTE_POINT]) {
   if (!MIXED_FORECAST_POINTS_BY_ID.has(p.id)) MIXED_FORECAST_POINTS_BY_ID.set(p.id, p);
 }
 export const MIXED_FORECAST_POINTS = [...MIXED_FORECAST_POINTS_BY_ID.values()];

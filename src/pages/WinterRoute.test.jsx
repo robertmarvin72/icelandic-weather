@@ -391,7 +391,7 @@ describe("WinterRoute page", () => {
       expect(fetchMock).not.toHaveBeenCalled();
     });
 
-    it("P2: full ARIA combobox/listbox/group pattern -- expanded state, activedescendant tracking, and named Ring/Westfjords/Other groups", async () => {
+    it("P2: full ARIA combobox/listbox/group pattern -- expanded state, activedescendant tracking, and named Ring/Westfjords/General/Other groups", async () => {
       vi.stubGlobal("fetch", vi.fn());
       render(<MemoryRouter initialEntries={["/winter-route"]}><WinterRoute /></MemoryRouter>);
 
@@ -406,7 +406,10 @@ describe("WinterRoute page", () => {
       expect(groups.map((g) => g.getAttribute("aria-label"))).toEqual([
         translations.is.winterRouteGroupRingLabel,
         translations.is.winterRouteGroupWestfjordsLabel,
-        // Ticket #492, direct-flow, C6 -- the third group, for vik/borgarnes.
+        // Ticket #493 borgarnes-network, P6 -- Borgarnes's own new group,
+        // moved out of the Other group below.
+        translations.is.winterRouteGroupGeneralLabel,
+        // Ticket #492, direct-flow, C6 -- the fourth group, now vik only.
         translations.is.winterRouteGroupOtherLabel,
       ]);
 
@@ -2005,6 +2008,208 @@ describe("WinterRoute page", () => {
       await waitFor(() => expect(screen.getByText(translations.is.winterRouteEdgeSegmentNoteShort)).toBeInTheDocument());
       expect(screen.queryByText(/0,0%/)).toBeNull();
       expect(screen.queryByText(/0\.0%/)).toBeNull();
+    });
+  });
+
+  // Ticket #493 borgarnes-network -- the 10 Borgarnes<->ring-place
+  // directions, same selectedOption(south|north)-gated data-eligibility
+  // discipline as the ring-options block above (P8a). This block's own
+  // first test caught a REAL bug this round: WinterRoute.jsx's own
+  // `isDataEligible` check only recognized `isRingOptionPair` (the
+  // frozen 18-direction predicate) and `isMixedRingWestfjordsPair` --
+  // Borgarnes<->ring-place pairs (their own separate `isBorgarnesRingPair`
+  // predicate) were never added to that gate, so a real GEOMETRY_ONLY
+  // response with a resolved selectedOption never triggered the
+  // /api/winter-route-data fetch at all (the page silently showed the
+  // "not yet connected" base-disclaimer text instead) -- caught by this
+  // round's own required real-browser STUB check, not by any unit test
+  // using a synthetic "unsupported" fixture.
+  describe("Ticket #493 borgarnes-network — Borgarnes<->ring-place weather/road data", () => {
+    const DATA_HOURS = [futureHourString(2), futureHourString(3)];
+
+    function borgarnesRingGeometryFixture(from, to, option) {
+      return {
+        schemaVersion: 1, tier: 2, status: "geometry_only", from, to,
+        selectedOption: option, estimatedConnectorLengthM: 0,
+        geometryId: `${from}-${to}-${option}-geo`,
+        options: option === "south"
+          ? [{ id: "south", label: "Southern route", lengthM: 1, via: [], routeId: "a" }]
+          : [{ id: "north", label: "Northern route", lengthM: 1, via: [], routeId: "a" }],
+      };
+    }
+
+    function borgarnesRingDataFixture({ from, to, option, geometryId, routeLengthM, points }) {
+      return {
+        from, to, geometryId, selectedOption: option,
+        datasetVersion: "ds1", policyVersion: `${option}-policy`,
+        routeLengthM, unmappedLengthM: 0,
+        generatedAt: "2026-11-24T09:00:00.000Z",
+        roadSections: [
+          { idButur: 1, nameIs: "Dæmiskafli", nameEn: "Example section", routeLengthM, routeLengthFraction: 1, isEdgeSegment: false, segmentDataAvailable: true, category: "passable", positiveStyleEligible: true, astandYfirbord: "GREIDFAERT", astandLysing: "Greiðfært", astandLysingEn: "Easily passable", export: { isStale: false }, registration: { isOld: false }, notices: [] },
+        ],
+        roadMeta: { available: true, stale: false, cacheAgeMs: 0, segmentsAvailable: true, pointsAvailable: true, pointsFeedUnavailableOrStale: false },
+        forecast: { available: true, window: { startHour: DATA_HOURS[0], endHour: DATA_HOURS[1], expectedHours: DATA_HOURS }, points, stale: false, cacheAgeMs: 0 },
+      };
+    }
+
+    function borgarnesPointFixture(id) {
+      return { id, labelIs: id, labelEn: id, available: true, returnedLatitude: 64.5, returnedLongitude: -21.9, elevation: 10, hours: DATA_HOURS, series: { temperature_2m: [1, 1], wind_speed_10m: [1, 1], wind_gusts_10m: [1, 1], precipitation: [0, 0], weather_code: [3, 3] } };
+    }
+
+    function borgarnesRingFetch(from, to, option, pointIds) {
+      return vi.fn().mockImplementation((url) => {
+        const u = String(url);
+        if (u.includes("/api/winter-route-data")) {
+          const params = new URL(u, "http://localhost").searchParams;
+          return Promise.resolve({ status: 200, json: async () => borgarnesRingDataFixture({ from, to, option, geometryId: params.get("geometryId"), routeLengthM: 66453.9, points: pointIds.map(borgarnesPointFixture) }) });
+        }
+        const params = new URL(u, "http://localhost").searchParams;
+        if (params.get("from") === from && params.get("to") === to) {
+          return Promise.resolve({ status: 200, json: async () => borgarnesRingGeometryFixture(from, to, option) });
+        }
+        return Promise.reject(new Error(`no fixture for ${u}`));
+      });
+    }
+
+    async function submitPair(from, to) {
+      const fromSelect = await screen.findByLabelText(translations.is.winterRouteFromLabel);
+      const toSelect = screen.getByLabelText(translations.is.winterRouteToLabel);
+      selectWinterRoutePlace(fromSelect, from);
+      selectWinterRoutePlace(toSelect, to);
+      fireEvent.click(screen.getByRole("button", { name: translations.is.winterRouteShowRouteButton }));
+    }
+
+    it("reykjavik-raudavatn<->borgarnes (south, single real offered option -- 0 radios): data fetch fires with option=south, 2 points rendered", async () => {
+      vi.stubGlobal("fetch", borgarnesRingFetch("reykjavik-raudavatn", "borgarnes", "south", ["raudavatn-route", "borgarnes-route"]));
+      render(<MemoryRouter initialEntries={["/winter-route"]}><WinterRoute /></MemoryRouter>);
+      await submitPair("reykjavik-raudavatn", "borgarnes");
+
+      await waitFor(() => expect(screen.getByText(translations.is.winterRouteDataConnectedDisclaimer)).toBeInTheDocument());
+      expect(global.fetch.mock.calls.some((c) => String(c[0]).includes("/api/winter-route-data") && String(c[0]).includes("option=south"))).toBe(true);
+      expect(screen.queryByRole("radiogroup")).toBeNull();
+      const dataRegion = screen.getByTestId("winter-route-data");
+      expect(within(dataRegion).getByRole("heading", { name: translations.is.winterRouteDataForecastHeading.replace("{count}", "2") })).toBeInTheDocument();
+    });
+
+    it("egilsstadir<->borgarnes (north): data fetch fires with option=north", async () => {
+      vi.stubGlobal("fetch", borgarnesRingFetch("egilsstadir", "borgarnes", "north", ["egilsstadir-route", "borgarnes-route"]));
+      render(<MemoryRouter initialEntries={["/winter-route"]}><WinterRoute /></MemoryRouter>);
+      await submitPair("egilsstadir", "borgarnes");
+
+      await waitFor(() => expect(screen.getByText(translations.is.winterRouteDataConnectedDisclaimer)).toBeInTheDocument());
+      expect(global.fetch.mock.calls.some((c) => String(c[0]).includes("/api/winter-route-data") && String(c[0]).includes("option=north"))).toBe(true);
+    });
+  });
+
+  // Ticket #493 akranes-network -- the 24 Akranes directions. This
+  // block's own first test (ring kind) and third test (mixed kind) cover
+  // the SAME class of bug the Borgarnes block above was written to catch
+  // (isDataEligible/hasValidIdentityShape not recognizing a new pair
+  // kind) -- both use a real GEOMETRY_ONLY fixture (never a synthetic
+  // "unsupported" shortcut) so a missing isAkranesPair/"akranes"-kind
+  // wiring gap would fail here, not be silently masked.
+  describe("Ticket #493 akranes-network — Akranes<->(ring+Westfjords) weather/road data", () => {
+    const DATA_HOURS = [futureHourString(2), futureHourString(3)];
+
+    function akranesGeometryFixture(from, to, option, kind) {
+      const base = {
+        schemaVersion: 1, tier: null, status: "geometry_only", from, to,
+        selectedOption: option, estimatedConnectorLengthM: 0,
+        geometryId: `${from}-${to}-${option}-geo`,
+        datasetVersion: "ds1", akranesRegionVersion: "ars1", policyVersion: `${option}-policy`,
+        junctionVersion: kind === "mixed" ? "akranes-j2:v1|junction-1-60-baulan:v1" : "akranes-j1:v1",
+        // 2 legs (Akranes region + ring) for ring/Borgarnes destinations,
+        // 3 legs (Akranes region + ring + Westfjords region) for
+        // Westfjords destinations.
+        components: kind === "mixed"
+          ? [{ order: 0, tier: 0, crs: "EPSG:3057", lengthM: 1 }, { order: 1, tier: 2, crs: "EPSG:3057", lengthM: 1 }, { order: 2, tier: 0, crs: "EPSG:3057", lengthM: 1 }]
+          : [{ order: 0, tier: 0, crs: "EPSG:3057", lengthM: 1 }, { order: 1, tier: 2, crs: "EPSG:3057", lengthM: 1 }],
+      };
+      if (kind === "mixed") {
+        base.regionVersion = "rv1";
+        base.options = option === "via-baulan"
+          ? [{ id: "via-baulan", label: "Via Bröttubrekka", lengthM: 1, via: [], routeId: "a" }, { id: "via-hrutafjordur", label: "Via Hrútafjörður", lengthM: 2, via: [], routeId: "b" }]
+          : [{ id: "via-hrutafjordur", label: "Via Hrútafjörður", lengthM: 1, via: [], routeId: "a" }, { id: "via-baulan", label: "Via Bröttubrekka", lengthM: 2, via: [], routeId: "b" }];
+      } else {
+        base.options = option === "south"
+          ? [{ id: "south", label: "Southern route", lengthM: 1, via: [], routeId: "a" }]
+          : [{ id: "north", label: "Northern route", lengthM: 1, via: [], routeId: "a" }];
+      }
+      return base;
+    }
+
+    function akranesDataFixture({ from, to, option, geometryId, routeLengthM, points, kind }) {
+      return {
+        from, to, geometryId, selectedOption: option,
+        datasetVersion: "ds1", akranesRegionVersion: "ars1", policyVersion: `${option}-policy`,
+        junctionVersion: kind === "mixed" ? "akranes-j2:v1|junction-1-60-baulan:v1" : "akranes-j1:v1",
+        regionVersion: kind === "mixed" ? "rv1" : undefined,
+        routeLengthM, unmappedLengthM: 0,
+        generatedAt: "2026-11-24T09:00:00.000Z",
+        roadSections: [
+          { idButur: 1, nameIs: "Dæmiskafli", nameEn: "Example section", routeLengthM, routeLengthFraction: 1, isEdgeSegment: false, segmentDataAvailable: true, category: "passable", positiveStyleEligible: true, astandYfirbord: "GREIDFAERT", astandLysing: "Greiðfært", astandLysingEn: "Easily passable", export: { isStale: false }, registration: { isOld: false }, notices: [] },
+        ],
+        roadMeta: { available: true, stale: false, cacheAgeMs: 0, segmentsAvailable: true, pointsAvailable: true, pointsFeedUnavailableOrStale: false },
+        forecast: { available: true, window: { startHour: DATA_HOURS[0], endHour: DATA_HOURS[1], expectedHours: DATA_HOURS }, points, stale: false, cacheAgeMs: 0 },
+      };
+    }
+
+    function akranesPointFixture(id) {
+      return { id, labelIs: id, labelEn: id, available: true, returnedLatitude: 64.3, returnedLongitude: -22.0, elevation: 10, hours: DATA_HOURS, series: { temperature_2m: [1, 1], wind_speed_10m: [1, 1], wind_gusts_10m: [1, 1], precipitation: [0, 0], weather_code: [3, 3] } };
+    }
+
+    function akranesFetch(from, to, option, pointIds, kind) {
+      return vi.fn().mockImplementation((url) => {
+        const u = String(url);
+        if (u.includes("/api/winter-route-data")) {
+          const params = new URL(u, "http://localhost").searchParams;
+          return Promise.resolve({ status: 200, json: async () => akranesDataFixture({ from, to, option, geometryId: params.get("geometryId"), routeLengthM: 40802.1, points: pointIds.map(akranesPointFixture), kind }) });
+        }
+        const params = new URL(u, "http://localhost").searchParams;
+        if (params.get("from") === from && params.get("to") === to) {
+          return Promise.resolve({ status: 200, json: async () => akranesGeometryFixture(from, to, option, kind) });
+        }
+        return Promise.reject(new Error(`no fixture for ${u}`));
+      });
+    }
+
+    async function submitPair(from, to) {
+      const fromSelect = await screen.findByLabelText(translations.is.winterRouteFromLabel);
+      const toSelect = screen.getByLabelText(translations.is.winterRouteToLabel);
+      selectWinterRoutePlace(fromSelect, from);
+      selectWinterRoutePlace(toSelect, to);
+      fireEvent.click(screen.getByRole("button", { name: translations.is.winterRouteShowRouteButton }));
+    }
+
+    it("akranes<->reykjavik-raudavatn (ring kind, south, single real offered option -- 0 radios): data fetch fires with option=south, 2 points rendered", async () => {
+      vi.stubGlobal("fetch", akranesFetch("akranes", "reykjavik-raudavatn", "south", ["akranes-route", "raudavatn-route"], "ring"));
+      render(<MemoryRouter initialEntries={["/winter-route"]}><WinterRoute /></MemoryRouter>);
+      await submitPair("akranes", "reykjavik-raudavatn");
+
+      await waitFor(() => expect(screen.getByText(translations.is.winterRouteDataConnectedDisclaimer)).toBeInTheDocument());
+      expect(global.fetch.mock.calls.some((c) => String(c[0]).includes("/api/winter-route-data") && String(c[0]).includes("option=south"))).toBe(true);
+      expect(screen.queryByRole("radiogroup")).toBeNull();
+      const dataRegion = screen.getByTestId("winter-route-data");
+      expect(within(dataRegion).getByRole("heading", { name: translations.is.winterRouteDataForecastHeading.replace("{count}", "2") })).toBeInTheDocument();
+    });
+
+    it("egilsstadir<->akranes (ring kind, north): data fetch fires with option=north", async () => {
+      vi.stubGlobal("fetch", akranesFetch("egilsstadir", "akranes", "north", ["egilsstadir-route", "akranes-route"], "ring"));
+      render(<MemoryRouter initialEntries={["/winter-route"]}><WinterRoute /></MemoryRouter>);
+      await submitPair("egilsstadir", "akranes");
+
+      await waitFor(() => expect(screen.getByText(translations.is.winterRouteDataConnectedDisclaimer)).toBeInTheDocument());
+      expect(global.fetch.mock.calls.some((c) => String(c[0]).includes("/api/winter-route-data") && String(c[0]).includes("option=north"))).toBe(true);
+    });
+
+    it("akranes<->isafjordur (mixed kind, both options -- 2 radios): data fetch fires with option=via-baulan by default", async () => {
+      vi.stubGlobal("fetch", akranesFetch("akranes", "isafjordur", "via-baulan", ["akranes-route", "isafjordur-route"], "mixed"));
+      render(<MemoryRouter initialEntries={["/winter-route"]}><WinterRoute /></MemoryRouter>);
+      await submitPair("akranes", "isafjordur");
+
+      await waitFor(() => expect(screen.getByText(translations.is.winterRouteDataConnectedDisclaimer)).toBeInTheDocument());
+      expect(global.fetch.mock.calls.some((c) => String(c[0]).includes("/api/winter-route-data") && String(c[0]).includes("option=via-baulan"))).toBe(true);
+      expect(screen.getAllByRole("radio")).toHaveLength(2);
     });
   });
 

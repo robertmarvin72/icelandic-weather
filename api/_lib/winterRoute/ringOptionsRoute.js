@@ -269,6 +269,12 @@ export const TUNNEL_IDBUTUR_IDS = new Set([904690037, 909000037, 911260037]);
 // for display consistency -- this does NOT change tunnel-guard matching,
 // which stays a fixed-id check against the three tunnel segments only).
 export const IDBUTUR_NAME_EN = {
+  // Ticket #493 akranes-network, P5 -- CC's own translation, to review.
+  // "Norðan Akrafjalls" names a road SECTION (north of Akrafjall
+  // mountain), never a south/north ring-option identifier -- never
+  // confused with this module's own unrelated "north"/"south" option ids.
+  "Hringvegur-Akranesvegur": "Ring Road–Akranesvegur",
+  "Norðan Akrafjalls": "North of Akrafjall",
   "Hellisheiði til austurs": "Hellisheiði eastbound",
   "Fossvellir-Þrengslavegur": "Fossvellir–Þrengslavegur",
   "Víðigerði-Gljúfurá": "Víðigerði–Gljúfurá",
