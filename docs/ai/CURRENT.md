@@ -4,21 +4,29 @@ Task: ticket-493
 Stage: CLOSED
 
 Task directory:
-docs/ai/tasks/ticket-493/skagastrond-network/
+docs/ai/tasks/ticket-493/saudarkrokur-network/
 
 Prompt review:
-docs/ai/tasks/ticket-493/skagastrond-network/prompt-review.md
+docs/ai/tasks/ticket-493/saudarkrokur-network/prompt-review.md
 
 Approved prompt:
-docs/ai/tasks/ticket-493/skagastrond-network/approved-prompt-v1.md
+docs/ai/tasks/ticket-493/saudarkrokur-network/approved-prompt-v1.md
 
 CC report:
-docs/ai/tasks/ticket-493/skagastrond-network/cc-report.md
+docs/ai/tasks/ticket-493/saudarkrokur-network/cc-report.md
 
 Result review:
-docs/ai/tasks/ticket-493/skagastrond-network/result-review.md
+docs/ai/tasks/ticket-493/saudarkrokur-network/result-review.md
 
 ## Current handoff
+2026-12-05 (Ripley): Eigandi staðfesti Sauðárkróks-lotu: „Virkar“. Samþykki skráð í saudarkrokur-network/result-review.md. PASS/CLOSED undirlotu stendur; #493 áfram opið. Næst commit-ákvörðun eiganda; engin commit/stage/push/GitHub-aðgerð.
+
+2026-12-05 (Codex/Ripley): Sauðárkrókur CC_COMPLETE og eigin PASS/CLOSED,50áttir/84kostir um75aðkomu24,373km,mót2,44mm/einnpunktur.47focusedpróf ogfullcoverage4408próf/269skrár PASS með4workers;lint/build/IS-ENvafrapróf græn.788eldri identity/lengdir/punktar óbreytt. Raunstaðbundin geometry/data-beiðni meðveðri/færð græn. Same-place-vörn leiðrétt; prófunar-/pointer-frávik skráð ískýrslu.27UIstaðir/26almennir,af56eru25almennir,Víkfixed,30ekkiUI +Flókalundurutan56. Næst eigandaprófun/commit-ákvörðun;#493opið,ekkertgit/GitHub.
+
+2026-12-05 (Codex): Eigandi heimilar Sauðárkróks-framkvæmd: „Haltu áfram“. Owner-approved snapshot v1, READY_FOR_CC staðfest og CC_IN_PROGRESS.50áttir um75aðkomu, eigin review; ekkertgit/GitHub.
+
+2026-12-05 (Ripley/Codex): Eigandi biður um undirbúning Sauðárkróks. PROMPT_REVIEW fyrir50áttir við25núverandi netstaði um75aðkomu2715/2716/2717,24,373km. Samþykkt2485END staðfest, tier0/tier2mót2,44mm við2734v0/2477v1. Offline12áttir geometry_only; ekki runtime-innleiðing eða full/API/veður/UI-próf. Skagastrandar-samþykki varðveitt; commit-staða ekki ályktuð. Næst yfirferð/heimild til framkvæmdar samkvæmt gildandi eiganda-undantekningu, engin tilbúin Jonesy-samþykkt. Ekkertgit/GitHub.
+
 2026-12-05 (Ripley): Eigandi staðfesti Skagastrandar-lotu: „Virkar“, eftir að fyrirliggjandi staðbundinn þróunarbakendi var ræstur á porti 3000. Samþykki og raunbeiðnapróf skráð í skagastrond-network/result-review.md. PASS/CLOSED undirlotu stendur; #493 áfram opið. Næst commit-ákvörðun eiganda; engin commit/stage/push/GitHub-aðgerð.
 
 2026-12-05 (Codex/Ripley): Skagaströnd CC_COMPLETE og eigin PASS/CLOSED fyrir vestari74/73aðkomu.48áttir/82kostir,þrjár línur/einnpunktur,mót2,07mm.47focusedpróf ogloka-fullcoverage4399próf/268skrár PASS með4workers;lint/build/IS-ENvafrapróf græn. Fyrri affiliate-prófsvilla/coverage-samhliða framkvæmdarmistök oggræn lokaendurkeyrsla skráð ícc-report. Eldri snapshot/pilot-version óbreytt. Austari73 67,43mmgagnabil áfram utanumfangs;maxpunktabil106,311km.Þekja24af56almennir,Víkfixed,31ekkiUI +Flókalundurutan56. Næst eigandaprófun/commit-ákvörðun;#493opið,ekkertgit/GitHub. Ekki default/hostedCI-græn fullyrðing.

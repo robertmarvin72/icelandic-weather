@@ -1,0 +1,178 @@
+[
+  {
+    "from": "saudarkrokur",
+    "to": "skagastrond",
+    "lang": "is",
+    "width": 360,
+    "pass": true,
+    "samePlace": true,
+    "options": 0,
+    "calls": [
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "saudarkrokur",
+          "to": "skagastrond"
+        },
+        "status": 200,
+        "selectedOption": "direct"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "saudarkrokur",
+          "to": "skagastrond",
+          "geometryId": "ff24fc469f8437b07455e9644e6b184f",
+          "option": "direct"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "direct",
+        "pointIds": [
+          "saudarkrokur-route",
+          "langidalur-route",
+          "skagastrond-route"
+        ]
+      },
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "skagastrond",
+          "to": "saudarkrokur"
+        },
+        "status": 200,
+        "selectedOption": "direct"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "skagastrond",
+          "to": "saudarkrokur",
+          "geometryId": "29c7b36aa014fd27a369a3372cba74c5",
+          "option": "direct"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "direct",
+        "pointIds": [
+          "skagastrond-route",
+          "langidalur-route",
+          "saudarkrokur-route"
+        ]
+      }
+    ]
+  },
+  {
+    "from": "saudarkrokur",
+    "to": "stykkisholmur",
+    "lang": "en",
+    "width": 1280,
+    "pass": true,
+    "samePlace": true,
+    "options": 2,
+    "calls": [
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "saudarkrokur",
+          "to": "stykkisholmur"
+        },
+        "status": 200,
+        "selectedOption": "via-skogarstrond"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "saudarkrokur",
+          "to": "stykkisholmur",
+          "geometryId": "3030d7f8137d45ffa92812047c102349",
+          "option": "via-skogarstrond"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "via-skogarstrond",
+        "pointIds": [
+          "saudarkrokur-route",
+          "langidalur-route",
+          "blonduos-route",
+          "gljufura-route",
+          "holtavorduheidi-route",
+          "nordura-route",
+          "brottubrekka-route",
+          "snaefellsnes-904340037-route",
+          "snaefellsnes-904320037-route",
+          "stykkisholmur-route"
+        ]
+      },
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "saudarkrokur",
+          "to": "stykkisholmur",
+          "option": "via-vegamot"
+        },
+        "status": 200,
+        "selectedOption": "via-vegamot"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "saudarkrokur",
+          "to": "stykkisholmur",
+          "geometryId": "0d78f3c0907f3756304454d567a27d87",
+          "option": "via-vegamot"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "via-vegamot",
+        "pointIds": [
+          "saudarkrokur-route",
+          "langidalur-route",
+          "blonduos-route",
+          "gljufura-route",
+          "holtavorduheidi-route",
+          "nordura-route",
+          "borgarnes-route",
+          "snaefellsnes-904260037-route",
+          "snaefellsnes-454040037-route",
+          "snaefellsnes-904270037-route",
+          "snaefellsnes-904330037-route",
+          "snaefellsnes-904320037-route",
+          "stykkisholmur-route"
+        ]
+      },
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "stykkisholmur",
+          "to": "saudarkrokur"
+        },
+        "status": 200,
+        "selectedOption": "via-skogarstrond"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "stykkisholmur",
+          "to": "saudarkrokur",
+          "geometryId": "1b590979231e09382a79042328d19433",
+          "option": "via-skogarstrond"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "via-skogarstrond",
+        "pointIds": [
+          "stykkisholmur-route",
+          "snaefellsnes-904320037-route",
+          "snaefellsnes-904340037-route",
+          "brottubrekka-route",
+          "holtavorduheidi-route",
+          "gljufura-route",
+          "blonduos-route",
+          "langidalur-route",
+          "saudarkrokur-route"
+        ]
+      }
+    ]
+  }
+]

@@ -1,4 +1,5 @@
 // #493: a retained Road 72 approach onto the existing directed Ring Road.
+import { loadSkagastrondRegionDataset } from "./skagastrondRegionDataset.js";
 import crypto from "node:crypto";
 import { blonduosEndpoint } from "./blonduosEndpoint.js";
 import { loadHvammstangiRegionDataset } from "./hvammstangiRegionDataset.js";
@@ -66,7 +67,7 @@ export function composeRetainedRingCandidates({ ds, junction, localLeg = null, f
     const g = assembleSnaefellsnesLegs(forward ? [...(localLeg ? [localLeg] : []), ...remaining] : [...remaining, ...(localLeg ? [localLeg] : [])]);
     if (g && (!candidates.has(id) || g.lengthM < candidates.get(id).lengthM)) candidates.set(id, g);
   }
-  if (RING_PLACE_IDS.has(other) || other === "akranes" || other === "hvammstangi" || other === "blonduos") {
+  if (RING_PLACE_IDS.has(other) || other === "akranes" || other === "hvammstangi" || other === "blonduos" || other === "skagastrond") {
     for (const option of ["south", "north"]) {
       // N-cut names describe the old cut policy, not compass directions here.
       const id = option === "north" ? "via-holtavorduheidi" : "via-akureyri";
@@ -74,8 +75,9 @@ export function composeRetainedRingCandidates({ ds, junction, localLeg = null, f
         const g = composeAkranesApproachToPoint(junction.ring, !forward, option);
         if (g.ok) add(id, g.legs);
       } else {
-        const hv = other === "hvammstangi" ? loadHvammstangiRegionDataset() : null;
-        const hvJunction = hv ? hvammstangiJunction(ds.ring) : null;
+        const hv = other === "hvammstangi" ? loadHvammstangiRegionDataset() : other === "skagastrond" ? loadSkagastrondRegionDataset() : null;
+        const hvJunction = other === "skagastrond" ? { local: hv.junction, ring: ds.ring.lines.find(l=>l.sourceId===2423).vertices[1] } : hv ? hvammstangiJunction(ds.ring) : null;
+        if (hvJunction && Math.hypot(hvJunction.local.x-hvJunction.ring.x,hvJunction.local.y-hvJunction.ring.y) > .005) throw new Error("retained_target_junction_gap");
         const target = hv ? hvJunction.ring : other === "blonduos" ? blonduosEndpoint(ds.ring) : other === "borgarnes" ? borgarnesEndpointPoint(ds.ring) : other;
         const fn = option === "south" ? composeSouthViaNCut : composeNorthViaNCut;
         const g = forward ? fn(junction.ring, target, ds.ring) : fn(target, junction.ring, ds.ring);

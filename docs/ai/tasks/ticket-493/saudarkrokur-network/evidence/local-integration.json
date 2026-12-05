@@ -1,0 +1,15 @@
+{
+  "geometryStatus": "geometry_only",
+  "option": "direct",
+  "geometryId": "ff24fc469f8437b07455e9644e6b184f",
+  "forecastAvailable": true,
+  "roadAvailable": true,
+  "roadSegmentsAvailable": true,
+  "roadPointsAvailable": true,
+  "roadSectionCount": 5,
+  "pointIds": [
+    "saudarkrokur-route",
+    "langidalur-route",
+    "skagastrond-route"
+  ]
+}
