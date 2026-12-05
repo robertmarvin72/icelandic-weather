@@ -1,0 +1,181 @@
+[
+  {
+    "from": "olafsfjordur",
+    "to": "siglufjordur",
+    "lang": "is",
+    "width": 360,
+    "pass": true,
+    "samePlace": true,
+    "options": 0,
+    "calls": [
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "olafsfjordur",
+          "to": "siglufjordur"
+        },
+        "status": 200,
+        "selectedOption": "hedinsfjordur"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "olafsfjordur",
+          "to": "siglufjordur",
+          "geometryId": "2ac6847df76917ad2e02dcb1d97ae010",
+          "option": "hedinsfjordur"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "hedinsfjordur",
+        "pointIds": [
+          "olafsfjordur-route",
+          "siglufjordur-route"
+        ]
+      },
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "siglufjordur",
+          "to": "olafsfjordur"
+        },
+        "status": 200,
+        "selectedOption": "hedinsfjordur"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "siglufjordur",
+          "to": "olafsfjordur",
+          "geometryId": "47bb210fd035f5f1dc5bb4c7de1ca234",
+          "option": "hedinsfjordur"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "hedinsfjordur",
+        "pointIds": [
+          "siglufjordur-route",
+          "olafsfjordur-route"
+        ]
+      }
+    ]
+  },
+  {
+    "from": "olafsfjordur",
+    "to": "reykjavik-raudavatn",
+    "lang": "en",
+    "width": 1280,
+    "pass": true,
+    "samePlace": true,
+    "options": 2,
+    "calls": [
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "olafsfjordur",
+          "to": "reykjavik-raudavatn"
+        },
+        "status": 200,
+        "selectedOption": "olaf:west76:via-holtavorduheidi"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "olafsfjordur",
+          "to": "reykjavik-raudavatn",
+          "geometryId": "37ba44cd12e166515e2a33d05877af2b",
+          "option": "olaf:west76:via-holtavorduheidi"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "olaf:west76:via-holtavorduheidi",
+        "pointIds": [
+          "olafsfjordur-route",
+          "siglufjordur-route",
+          "varmahlid-route",
+          "langidalur-route",
+          "blonduos-route",
+          "gljufura-route",
+          "holtavorduheidi-route",
+          "nordura-route",
+          "borgarnes-hafnarfjall-route",
+          "grundartangi-route",
+          "borgarnes-kjalarnes-route",
+          "raudavatn-route"
+        ]
+      },
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "olafsfjordur",
+          "to": "reykjavik-raudavatn",
+          "option": "olaf:east82:via-holtavorduheidi"
+        },
+        "status": 200,
+        "selectedOption": "olaf:east82:via-holtavorduheidi"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "olafsfjordur",
+          "to": "reykjavik-raudavatn",
+          "geometryId": "04f6bff398cea9b4beb7d130cf2b6806",
+          "option": "olaf:east82:via-holtavorduheidi"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "olaf:east82:via-holtavorduheidi",
+        "pointIds": [
+          "olafsfjordur-route",
+          "oxnadalsheidi-route",
+          "kjalkavegur-route",
+          "varmahlid-route",
+          "langidalur-route",
+          "blonduos-route",
+          "gljufura-route",
+          "holtavorduheidi-route",
+          "nordura-route",
+          "borgarnes-hafnarfjall-route",
+          "grundartangi-route",
+          "borgarnes-kjalarnes-route",
+          "raudavatn-route"
+        ]
+      },
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "reykjavik-raudavatn",
+          "to": "olafsfjordur"
+        },
+        "status": 200,
+        "selectedOption": "olaf:west76:via-holtavorduheidi"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "reykjavik-raudavatn",
+          "to": "olafsfjordur",
+          "geometryId": "8f2f2290952af8e36d4bfa7a5bbf9bc3",
+          "option": "olaf:west76:via-holtavorduheidi"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "olaf:west76:via-holtavorduheidi",
+        "pointIds": [
+          "raudavatn-route",
+          "borgarnes-kjalarnes-route",
+          "grundartangi-route",
+          "borgarnes-hafnarfjall-route",
+          "nordura-route",
+          "holtavorduheidi-route",
+          "gljufura-route",
+          "blonduos-route",
+          "langidalur-route",
+          "varmahlid-route",
+          "siglufjordur-route",
+          "olafsfjordur-route"
+        ]
+      }
+    ]
+  }
+]

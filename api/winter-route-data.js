@@ -1,3 +1,4 @@
+import { isOlafsfjordurPair, isValidOlafsfjordurOption, resolveOlafsfjordurGeometry, olafsfjordurForecastPoints } from "./_lib/winterRoute/olafsfjordurNetworkRoute.js";
 import { isSiglufjordurPair, isValidSiglufjordurOption, resolveSiglufjordurGeometry, siglufjordurForecastPoints } from "./_lib/winterRoute/siglufjordurNetworkRoute.js";
 import { isVarmahlidPair, isValidVarmahlidOption, resolveVarmahlidGeometry, varmahlidForecastPoints } from "./_lib/winterRoute/varmahlidNetworkRoute.js";
 import { isSaudarkrokurPair, isValidSaudarkrokurOption, resolveSaudarkrokurGeometry, saudarkrokurForecastPoints } from "./_lib/winterRoute/saudarkrokurNetworkRoute.js";
@@ -310,6 +311,7 @@ export default async function handler(req, res) {
     }
 
     if (isBildudalurPair(from,to) && !isValidBildudalurOption(rawOption)) return res.status(400).json({error:"invalid_option",field:"option"});
+    if (isOlafsfjordurPair(from,to) && !isValidOlafsfjordurOption(rawOption)) return res.status(400).json({error:"invalid_option",field:"option"});
     if (isSiglufjordurPair(from,to) && !isValidSiglufjordurOption(rawOption)) return res.status(400).json({error:"invalid_option",field:"option"});
     if (isVarmahlidPair(from,to) && !isValidVarmahlidOption(rawOption)) return res.status(400).json({error:"invalid_option",field:"option"});
     if (isSaudarkrokurPair(from,to) && !isValidSaudarkrokurOption(rawOption)) return res.status(400).json({error:"invalid_option",field:"option"});
@@ -381,6 +383,13 @@ export default async function handler(req, res) {
       if(geo.ok) {
         cacheKey = `winter-route-data:bildudalur:${from}|${to}|${rawOption}|${geo.geometryId}`;
         displayPoints = bildudalurForecastPoints(geo.pointIds);
+        canonicalPoints = [...displayPoints].sort((a,b)=>a.id.localeCompare(b.id));
+      }
+    } else if (isOlafsfjordurPair(from,to)) {
+      geo = resolveOlafsfjordurGeometry(from,to,rawOption);
+      if(geo.ok) {
+        cacheKey = `winter-route-data:olafsfjordur:${from}|${to}|${rawOption}|${geo.geometryId}`;
+        displayPoints = olafsfjordurForecastPoints(geo.pointIds);
         canonicalPoints = [...displayPoints].sort((a,b)=>a.id.localeCompare(b.id));
       }
     } else if (isSiglufjordurPair(from,to)) {
@@ -589,6 +598,7 @@ export default async function handler(req, res) {
       sudavikVersion: geo.sudavikVersion,
       bolungarvikVersion: geo.bolungarvikVersion,
       bildudalurVersion: geo.bildudalurVersion,
+      olafsfjordurVersion: geo.olafsfjordurVersion,
       siglufjordurVersion: geo.siglufjordurVersion,
       varmahlidVersion: geo.varmahlidVersion,
       saudarkrokurVersion: geo.saudarkrokurVersion,

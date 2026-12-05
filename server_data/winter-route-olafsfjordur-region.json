@@ -1,0 +1,53 @@
+{
+ "schemaVersion": 1,
+ "crs": "EPSG:3057",
+ "tier": 0,
+ "source": {
+  "file": "docs/ai/tasks/ticket-501/owner-packages-2026-11-19/vegagerdin-ids/Vegagerdin-faerdferlar-WGS84.geojson",
+  "sha256": "cab197ad1bdff7d020a782418bb7dfbd7f44297d1e3875d13c36a8a9f57488f2",
+  "elevation": "Retained source Z, not survey or returned forecast elevation",
+  "selectionRef": "winter-route-approach-selections.json#selections.olafsfjordur"
+ },
+ "lines": [
+  {
+   "sourceId": 15361,
+   "objectid": 3277,
+   "idbutur": 909320037,
+   "tier": 0,
+   "veghluti": 1,
+   "name": "Ólafsfjörður",
+   "evidenceRef": "docs/ai/tasks/ticket-501/owner-packages-2026-11-19/vegagerdin-ids/Vegagerdin-faerdferlar-WGS84.geojson#IDFERILL=15361&OBJECTID=3277&tier=0",
+   "vertices": [
+    {
+     "x": 515663.5227147562,
+     "y": 619425.0945722586,
+     "z": 1.4232
+    },
+    {
+     "x": 515656.6819679636,
+     "y": 619044.4680559826,
+     "z": 3.097
+    }
+   ]
+  }
+ ],
+ "points": [
+  {
+   "id": "olafsfjordur-route",
+   "labelIs": "Ólafsfjörður",
+   "labelEn": "Ólafsfjörður",
+   "lat": 66.06730376,
+   "lon": -18.65429271,
+   "sourceId": 15361,
+   "vertexIndex": 1,
+   "tier": 0,
+   "objectid": 3277,
+   "nativeX": 515656.6819679636,
+   "nativeY": 619044.4680559826,
+   "nativeZ": 3.097
+  }
+ ],
+ "nameEnOverrides": {
+  "Ólafsfjörður": "Ólafsfjörður"
+ }
+}

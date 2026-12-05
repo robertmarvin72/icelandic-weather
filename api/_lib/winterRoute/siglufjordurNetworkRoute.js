@@ -46,7 +46,12 @@ function localLeg(region, from, to) {
 export function resolveSiglufjordurOptions(from, to) {
   if (!isSiglufjordurPair(from, to)) return { ok: false, reason: "unsupported_pair" };
   const region = loadSiglufjordurRegionDataset(), ds = loadSnaefellsnesNetworkContext(contextRegion());
-  const forward = from === "siglufjordur", other = forward ? to : from, candidates = new Map();
+  return composeSiglufjordurRetainedEndpoint(from, to, region, ds, contextRegion);
+}
+
+// Bounded reuse for the retained Ólafsfjörður endpoint; old caller keeps its context/identity.
+export function composeSiglufjordurRetainedEndpoint(from, to, region, ds, contextForApproach) {
+  const forward = from === region.endpoint.placeId, other = forward ? to : from, candidates = new Map();
   const add = (id, g) => { if (g && (!candidates.has(id) || g.lengthM < candidates.get(id).lengthM)) candidates.set(id, g); };
   for (const approach of ["west76", "east82"]) {
     const junction = siglufjordurJunction(ds.ring, approach);
@@ -66,7 +71,7 @@ export function resolveSiglufjordurOptions(from, to) {
         add(`${approach}:${suffix}`, assembleSnaefellsnesLegs(legs));
       }
     } else {
-      const result = composeRetainedRingCandidates({ ds, junction, localLeg: leg, forward, other, contextForApproach: contextRegion });
+      const result = composeRetainedRingCandidates({ ds, junction, localLeg: leg, forward, other, contextForApproach });
       // Use ALL candidates: the approach-local distance filter is not the global rule.
       for (const [id, g] of result.candidates) add(`${approach}:${id}`, g);
     }
@@ -96,3 +101,5 @@ export function resolveSiglufjordurGeometry(from, to, option) {
     geometryId: hash({ base: g.geometryId, endpoint: opts.siglufjordurVersion }), junctionVersion: `siglufjordur-76-82:${option}:v1` };
 }
 export function siglufjordurForecastPoints(ids) { return snaefellsnesForecastPoints(ids, contextRegion()); }
+
+export { contextRegion as loadSiglufjordurNetworkRegion };

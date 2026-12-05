@@ -1,0 +1,3427 @@
+{
+  "source": {
+    "file": "docs/ai/tasks/ticket-501/owner-packages-2026-11-19/vegagerdin-ids/Vegagerdin-faerdferlar-WGS84.geojson",
+    "sha256": "cab197ad1bdff7d020a782418bb7dfbd7f44297d1e3875d13c36a8a9f57488f2"
+  },
+  "selected": {
+    "status": "SELECTED_PRODUCT_APPROACH",
+    "selection_basis": "RETAINED_CANDIDATE_APPROVED_VIA_PROMPT",
+    "source": {
+      "database": "approach-analysis",
+      "idferill": 15361,
+      "stored_field": "end"
+    },
+    "wgs84": {
+      "latitude": 66.06730376,
+      "longitude": -18.65429271,
+      "crs": "EPSG:4326"
+    },
+    "access_status": "EXACT_GAP",
+    "approach_is": "Punktur við tengingu Ólafsfjörður–Vermundarstaðir.",
+    "approach_en": "Point at the connection to Ólafsfjörður–Vermundarstaðir.",
+    "map_recommendation_reason": "Source lýsir Aðalgata-Hornbrekka og tengingu við Ólafsfjörður-Vermundarstaðir, staðfest gegn raw tier -1.",
+    "map_reference": "docs/ai/tasks/ticket-500/retained-selection/approved-prompt-v1.md"
+  },
+  "endpoint": {
+    "x": 515656.6819679636,
+    "y": 619044.4680559826,
+    "z": 3.097
+  },
+  "newLine": {
+    "sourceId": 15361,
+    "objectid": 3277,
+    "tier": 0,
+    "idbutur": 909320037,
+    "name": "Ólafsfjörður",
+    "road": "82",
+    "vertices": [
+      {
+        "x": 515663.5227147562,
+        "y": 619425.0945722586,
+        "z": 1.4232
+      },
+      {
+        "x": 515656.6819679636,
+        "y": 619044.4680559826,
+        "z": 3.097
+      }
+    ]
+  },
+  "sourceEndpoint": {
+    "sourceId": 15361,
+    "objectid": 3277,
+    "tier": 0,
+    "vertexIndex": 1
+  },
+  "join": {
+    "existingSourceId": 3565,
+    "vertexIndex": 4,
+    "gapM": 0
+  },
+  "approaches": [
+    {
+      "name": "west76",
+      "junction": {
+        "x": 484011.67490662326,
+        "y": 561530.4199501206,
+        "z": 17.675
+      },
+      "ring": [
+        {
+          "sourceId": 2733,
+          "vertexIndex": 0,
+          "vertex": {
+            "x": 484011.6747,
+            "y": 561530.418,
+            "z": 17.6752
+          },
+          "gapM": 0.0019610364118201567
+        },
+        {
+          "sourceId": 2734,
+          "vertexIndex": 2,
+          "vertex": {
+            "x": 484011.6747,
+            "y": 561530.418,
+            "z": 17.675
+          },
+          "gapM": 0.0019610364118201567
+        }
+      ],
+      "status": "geometry_only",
+      "lengthM": 118556.53160748752,
+      "slices": [
+        {
+          "sourceId": 15361,
+          "idbutur": 909320037,
+          "tier": 0,
+          "fromIndex": 1,
+          "toIndex": 0,
+          "direction": "reverse",
+          "evidenceRef": null,
+          "lengthM": 380.6879834051957,
+          "fromXY": {
+            "x": 515656.6819679636,
+            "y": 619044.4680559826,
+            "z": 3.097
+          },
+          "toXY": {
+            "x": 515663.5227147562,
+            "y": 619425.0945722586,
+            "z": 1.4232
+          }
+        },
+        {
+          "sourceId": 3565,
+          "idbutur": 909320037,
+          "tier": 0,
+          "fromIndex": 4,
+          "toIndex": 3,
+          "direction": "reverse",
+          "evidenceRef": null,
+          "lengthM": 16.203990467840043,
+          "fromXY": {
+            "x": 515663.5227147562,
+            "y": 619425.0945722586,
+            "z": 1.4232
+          },
+          "toXY": {
+            "x": 515664.0141726469,
+            "y": 619441.2911081915,
+            "z": 1.624
+          }
+        },
+        {
+          "sourceId": 2978,
+          "idbutur": 909320037,
+          "tier": 0,
+          "fromIndex": 4,
+          "toIndex": 0,
+          "direction": "reverse",
+          "evidenceRef": null,
+          "lengthM": 898.558328139021,
+          "fromXY": {
+            "x": 515664.0141726469,
+            "y": 619441.2911081915,
+            "z": 0
+          },
+          "toXY": {
+            "x": 514816.4186646313,
+            "y": 619681.5941554024,
+            "z": 0
+          }
+        },
+        {
+          "sourceId": 2721,
+          "idbutur": 909300037,
+          "tier": 0,
+          "fromIndex": 7,
+          "toIndex": 0,
+          "direction": "reverse",
+          "evidenceRef": null,
+          "lengthM": 7218.454832248002,
+          "fromXY": {
+            "x": 514816.4186646313,
+            "y": 619681.5941554024,
+            "z": 0
+          },
+          "toXY": {
+            "x": 508417.58998584066,
+            "y": 622972.2148524141,
+            "z": 0
+          }
+        },
+        {
+          "sourceId": 2959,
+          "idbutur": 909340037,
+          "tier": 0,
+          "fromIndex": 3,
+          "toIndex": 0,
+          "direction": "reverse",
+          "evidenceRef": null,
+          "lengthM": 629.5100076599267,
+          "fromXY": {
+            "x": 508417.58998584066,
+            "y": 622972.2148524141,
+            "z": 0
+          },
+          "toXY": {
+            "x": 508031.724339862,
+            "y": 623464.9934150446,
+            "z": 0
+          }
+        },
+        {
+          "sourceId": 2738,
+          "idbutur": 909300037,
+          "tier": 0,
+          "fromIndex": 4,
+          "toIndex": 0,
+          "direction": "reverse",
+          "evidenceRef": null,
+          "lengthM": 3878.9272589454276,
+          "fromXY": {
+            "x": 508031.724339862,
+            "y": 623464.9934150446,
+            "z": 0
+          },
+          "toXY": {
+            "x": 504843.61433487985,
+            "y": 625663.4936915347,
+            "z": 0
+          }
+        },
+        {
+          "sourceId": 2958,
+          "idbutur": 909310037,
+          "tier": 0,
+          "fromIndex": 9,
+          "toIndex": 0,
+          "direction": "reverse",
+          "evidenceRef": null,
+          "lengthM": 1497.7837133332098,
+          "fromXY": {
+            "x": 504843.61433487985,
+            "y": 625663.4936915347,
+            "z": 0
+          },
+          "toXY": {
+            "x": 503593.3456220316,
+            "y": 626331.7266024393,
+            "z": 0
+          }
+        },
+        {
+          "sourceId": 2953,
+          "idbutur": 909310037,
+          "tier": 0,
+          "fromIndex": 6,
+          "toIndex": 0,
+          "direction": "reverse",
+          "evidenceRef": null,
+          "lengthM": 1061.9848750088488,
+          "fromXY": {
+            "x": 503593.3456220316,
+            "y": 626331.7266024393,
+            "z": 3.6042
+          },
+          "toXY": {
+            "x": 503832.49988364556,
+            "y": 627319.183520853,
+            "z": 1.9522
+          }
+        },
+        {
+          "sourceId": 3562,
+          "idbutur": 909310037,
+          "tier": 0,
+          "fromIndex": 5,
+          "toIndex": 0,
+          "direction": "reverse",
+          "evidenceRef": null,
+          "lengthM": 965.676367056921,
+          "fromXY": {
+            "x": 503832.49988364556,
+            "y": 627319.183520853,
+            "z": 1.9522
+          },
+          "toXY": {
+            "x": 504045.59366153413,
+            "y": 628249.567200915,
+            "z": 1.9142
+          }
+        },
+        {
+          "sourceId": 3564,
+          "idbutur": 909310037,
+          "tier": 0,
+          "fromIndex": 8,
+          "toIndex": 0,
+          "direction": "reverse",
+          "evidenceRef": null,
+          "lengthM": 1261.5684602380736,
+          "fromXY": {
+            "x": 504045.59366153413,
+            "y": 628249.567200915,
+            "z": 1.9142
+          },
+          "toXY": {
+            "x": 504363.40707516135,
+            "y": 629407.7147442582,
+            "z": 20.6434
+          }
+        },
+        {
+          "sourceId": 3240,
+          "idbutur": 976110037,
+          "tier": 0,
+          "fromIndex": 7,
+          "toIndex": 0,
+          "direction": "reverse",
+          "evidenceRef": null,
+          "lengthM": 2197.938538495515,
+          "fromXY": {
+            "x": 504363.40707516135,
+            "y": 629407.7147442582,
+            "z": 20.6434
+          },
+          "toXY": {
+            "x": 504023.61409138027,
+            "y": 631526.9850077289,
+            "z": 93.2
+          }
+        },
+        {
+          "sourceId": 3503,
+          "idbutur": 908230037,
+          "tier": 0,
+          "fromIndex": 5,
+          "toIndex": 0,
+          "direction": "reverse",
+          "evidenceRef": null,
+          "lengthM": 928.15482578006,
+          "fromXY": {
+            "x": 504023.61409138027,
+            "y": 631526.9850077289,
+            "z": 93.2
+          },
+          "toXY": {
+            "x": 503389.3146863935,
+            "y": 632158.736536352,
+            "z": 106.1303
+          }
+        },
+        {
+          "sourceId": 3299,
+          "idbutur": 908140037,
+          "tier": 0,
+          "fromIndex": 32,
+          "toIndex": 0,
+          "direction": "reverse",
+          "evidenceRef": null,
+          "lengthM": 7050.413880292574,
+          "fromXY": {
+            "x": 503389.3146863935,
+            "y": 632158.736536352,
+            "z": 106.1303
+          },
+          "toXY": {
+            "x": 498168.16909601167,
+            "y": 629142.5136373807,
+            "z": 89.697
+          }
+        },
+        {
+          "sourceId": 3277,
+          "idbutur": 908140037,
+          "tier": 0,
+          "fromIndex": 57,
+          "toIndex": 0,
+          "direction": "reverse",
+          "evidenceRef": null,
+          "lengthM": 13442.652497817377,
+          "fromXY": {
+            "x": 498168.16909601167,
+            "y": 629142.5136373807,
+            "z": 89.697
+          },
+          "toXY": {
+            "x": 499305.1128809087,
+            "y": 617273.6748062181,
+            "z": 12.949
+          }
+        },
+        {
+          "sourceId": 3035,
+          "idbutur": 908130037,
+          "tier": 0,
+          "fromIndex": 22,
+          "toIndex": 0,
+          "direction": "reverse",
+          "evidenceRef": null,
+          "lengthM": 11839.998774147036,
+          "fromXY": {
+            "x": 499305.1128809087,
+            "y": 617273.6748062181,
+            "z": 12.949
+          },
+          "toXY": {
+            "x": 488486.1024975342,
+            "y": 619634.6527304156,
+            "z": 29.1038
+          }
+        },
+        {
+          "sourceId": 3036,
+          "idbutur": 908130037,
+          "tier": 0,
+          "fromIndex": 31,
+          "toIndex": 0,
+          "direction": "reverse",
+          "evidenceRef": null,
+          "lengthM": 13909.307186786335,
+          "fromXY": {
+            "x": 488486.1024975342,
+            "y": 619634.6527304156,
+            "z": 29.104
+          },
+          "toXY": {
+            "x": 481399.5047579531,
+            "y": 609091.4891276048,
+            "z": 11.6218
+          }
+        },
+        {
+          "sourceId": 3037,
+          "idbutur": 908130037,
+          "tier": 0,
+          "fromIndex": 26,
+          "toIndex": 0,
+          "direction": "reverse",
+          "evidenceRef": null,
+          "lengthM": 8905.669113659014,
+          "fromXY": {
+            "x": 481399.5047579531,
+            "y": 609091.4891276048,
+            "z": 11.622
+          },
+          "toXY": {
+            "x": 482023.45917943853,
+            "y": 600385.8749646149,
+            "z": 30.836
+          }
+        },
+        {
+          "sourceId": 3032,
+          "idbutur": 908110037,
+          "tier": 0,
+          "fromIndex": 44,
+          "toIndex": 0,
+          "direction": "reverse",
+          "evidenceRef": null,
+          "lengthM": 13057.69925784911,
+          "fromXY": {
+            "x": 482023.45917943853,
+            "y": 600385.8749646149,
+            "z": 30.836
+          },
+          "toXY": {
+            "x": 486393.3327261163,
+            "y": 588586.5778039088,
+            "z": 62.906
+          }
+        },
+        {
+          "sourceId": 3066,
+          "idbutur": 908110037,
+          "tier": 0,
+          "fromIndex": 19,
+          "toIndex": 0,
+          "direction": "reverse",
+          "evidenceRef": null,
+          "lengthM": 7938.90158485625,
+          "fromXY": {
+            "x": 486393.3327261163,
+            "y": 588586.5778039088,
+            "z": 62.906
+          },
+          "toXY": {
+            "x": 483056.1778198752,
+            "y": 581627.6786597576,
+            "z": 68.861
+          }
+        },
+        {
+          "sourceId": 2638,
+          "idbutur": 908100037,
+          "tier": 0,
+          "fromIndex": 19,
+          "toIndex": 0,
+          "direction": "reverse",
+          "evidenceRef": null,
+          "lengthM": 11241.847471462217,
+          "fromXY": {
+            "x": 483056.1778198752,
+            "y": 581627.6786597576,
+            "z": 68.861
+          },
+          "toXY": {
+            "x": 482026.90671172633,
+            "y": 570569.3680751775,
+            "z": 8.265
+          }
+        },
+        {
+          "sourceId": 2656,
+          "idbutur": 908100037,
+          "tier": 0,
+          "fromIndex": 41,
+          "toIndex": 0,
+          "direction": "reverse",
+          "evidenceRef": null,
+          "lengthM": 10234.592659839569,
+          "fromXY": {
+            "x": 482026.90671172633,
+            "y": 570569.3680751775,
+            "z": 8.265
+          },
+          "toXY": {
+            "x": 484011.67490662326,
+            "y": 561530.4199501206,
+            "z": 17.675
+          }
+        }
+      ]
+    },
+    {
+      "name": "east82",
+      "junction": {
+        "x": 535505.758643494,
+        "y": 583607.2510574171,
+        "z": 0
+      },
+      "ring": [
+        {
+          "sourceId": 3015,
+          "vertexIndex": 2,
+          "vertex": {
+            "x": 535505.7586,
+            "y": 583607.2488,
+            "z": 85.452
+          },
+          "gapM": 0.0022578361536952506
+        },
+        {
+          "sourceId": 2995,
+          "vertexIndex": 0,
+          "vertex": {
+            "x": 535505.7586,
+            "y": 583607.2488,
+            "z": 85.452
+          },
+          "gapM": 0.0022578361536952506
+        }
+      ],
+      "status": "geometry_only",
+      "lengthM": 51447.43605657348,
+      "slices": [
+        {
+          "sourceId": 15361,
+          "idbutur": 909320037,
+          "tier": 0,
+          "fromIndex": 1,
+          "toIndex": 0,
+          "direction": "reverse",
+          "evidenceRef": null,
+          "lengthM": 380.6879834051957,
+          "fromXY": {
+            "x": 515656.6819679636,
+            "y": 619044.4680559826,
+            "z": 3.097
+          },
+          "toXY": {
+            "x": 515663.5227147562,
+            "y": 619425.0945722586,
+            "z": 1.4232
+          }
+        },
+        {
+          "sourceId": 3565,
+          "idbutur": 909320037,
+          "tier": 0,
+          "fromIndex": 4,
+          "toIndex": 0,
+          "direction": "reverse",
+          "evidenceRef": null,
+          "lengthM": 1121.5987009281198,
+          "fromXY": {
+            "x": 515663.5227147562,
+            "y": 619425.0945722586,
+            "z": 1.4232
+          },
+          "toXY": {
+            "x": 516488.260729914,
+            "y": 620138.6108536012,
+            "z": 13.799
+          }
+        },
+        {
+          "sourceId": 2957,
+          "idbutur": 909320037,
+          "tier": 0,
+          "fromIndex": 1,
+          "toIndex": 0,
+          "direction": "reverse",
+          "evidenceRef": null,
+          "lengthM": 159.52167846022596,
+          "fromXY": {
+            "x": 516488.260729914,
+            "y": 620138.6108536012,
+            "z": 0
+          },
+          "toXY": {
+            "x": 516610.4447368404,
+            "y": 620241.1692971843,
+            "z": 0
+          }
+        },
+        {
+          "sourceId": 54721,
+          "idbutur": 982070037,
+          "tier": 0,
+          "fromIndex": 6,
+          "toIndex": 0,
+          "direction": "reverse",
+          "evidenceRef": null,
+          "lengthM": 1400.7578228539653,
+          "fromXY": {
+            "x": 516610.4447368404,
+            "y": 620241.1692971843,
+            "z": 0
+          },
+          "toXY": {
+            "x": 517812.85241376,
+            "y": 620917.7656989265,
+            "z": 0
+          }
+        },
+        {
+          "sourceId": 3530,
+          "idbutur": 909180037,
+          "tier": 0,
+          "fromIndex": 6,
+          "toIndex": 0,
+          "direction": "reverse",
+          "evidenceRef": null,
+          "lengthM": 3403.559243311624,
+          "fromXY": {
+            "x": 517812.85241376,
+            "y": 620917.7656989265,
+            "z": 0
+          },
+          "toXY": {
+            "x": 520952.7800605718,
+            "y": 619733.581379469,
+            "z": 0
+          }
+        },
+        {
+          "sourceId": 3517,
+          "idbutur": 909330037,
+          "tier": 0,
+          "fromIndex": 34,
+          "toIndex": 0,
+          "direction": "reverse",
+          "evidenceRef": null,
+          "lengthM": 10885.77080644907,
+          "fromXY": {
+            "x": 520952.7800605718,
+            "y": 619733.581379469,
+            "z": 0
+          },
+          "toXY": {
+            "x": 521343.3700638447,
+            "y": 609140.011835638,
+            "z": 0
+          }
+        },
+        {
+          "sourceId": 3567,
+          "idbutur": 909150037,
+          "tier": 0,
+          "fromIndex": 7,
+          "toIndex": 0,
+          "direction": "reverse",
+          "evidenceRef": null,
+          "lengthM": 1244.7656606949095,
+          "fromXY": {
+            "x": 521343.3700638447,
+            "y": 609140.011835638,
+            "z": 0
+          },
+          "toXY": {
+            "x": 521391.63975792675,
+            "y": 607957.582034484,
+            "z": 0
+          }
+        },
+        {
+          "sourceId": 3501,
+          "idbutur": 909150037,
+          "tier": 0,
+          "fromIndex": 40,
+          "toIndex": 0,
+          "direction": "reverse",
+          "evidenceRef": null,
+          "lengthM": 11305.393485882041,
+          "fromXY": {
+            "x": 521391.63975792675,
+            "y": 607957.582034484,
+            "z": 0
+          },
+          "toXY": {
+            "x": 529525.5600741336,
+            "y": 602917.9823886016,
+            "z": 0
+          }
+        },
+        {
+          "sourceId": 3568,
+          "idbutur": 909150037,
+          "tier": 0,
+          "fromIndex": 23,
+          "toIndex": 0,
+          "direction": "reverse",
+          "evidenceRef": null,
+          "lengthM": 10690.442576675447,
+          "fromXY": {
+            "x": 529525.5600741336,
+            "y": 602917.9823886016,
+            "z": 0
+          },
+          "toXY": {
+            "x": 534145.6200336051,
+            "y": 594106.6923446278,
+            "z": 0
+          }
+        },
+        {
+          "sourceId": 3017,
+          "idbutur": 909130037,
+          "tier": 0,
+          "fromIndex": 23,
+          "toIndex": 0,
+          "direction": "reverse",
+          "evidenceRef": null,
+          "lengthM": 10854.938097912878,
+          "fromXY": {
+            "x": 534145.6200336051,
+            "y": 594106.6923446278,
+            "z": 0
+          },
+          "toXY": {
+            "x": 535505.758643494,
+            "y": 583607.2510574171,
+            "z": 0
+          }
+        }
+      ]
+    }
+  ],
+  "directSiglu": [
+    {
+      "from": "olafsfjordur",
+      "to": "siglufjordur",
+      "lengthM": 17809.35581650247,
+      "slices": [
+        {
+          "sourceId": 15361,
+          "idbutur": 909320037,
+          "tier": 0,
+          "fromIndex": 1,
+          "toIndex": 0,
+          "direction": "reverse",
+          "evidenceRef": null,
+          "lengthM": 380.6879834051957,
+          "fromXY": {
+            "x": 515656.6819679636,
+            "y": 619044.4680559826,
+            "z": 3.097
+          },
+          "toXY": {
+            "x": 515663.5227147562,
+            "y": 619425.0945722586,
+            "z": 1.4232
+          }
+        },
+        {
+          "sourceId": 3565,
+          "idbutur": 909320037,
+          "tier": 0,
+          "fromIndex": 4,
+          "toIndex": 3,
+          "direction": "reverse",
+          "evidenceRef": null,
+          "lengthM": 16.203990467840043,
+          "fromXY": {
+            "x": 515663.5227147562,
+            "y": 619425.0945722586,
+            "z": 1.4232
+          },
+          "toXY": {
+            "x": 515664.0141726469,
+            "y": 619441.2911081915,
+            "z": 1.624
+          }
+        },
+        {
+          "sourceId": 2978,
+          "idbutur": 909320037,
+          "tier": 0,
+          "fromIndex": 4,
+          "toIndex": 0,
+          "direction": "reverse",
+          "evidenceRef": null,
+          "lengthM": 898.558328139021,
+          "fromXY": {
+            "x": 515664.0141726469,
+            "y": 619441.2911081915,
+            "z": 0
+          },
+          "toXY": {
+            "x": 514816.4186646313,
+            "y": 619681.5941554024,
+            "z": 0
+          }
+        },
+        {
+          "sourceId": 2721,
+          "idbutur": 909300037,
+          "tier": 0,
+          "fromIndex": 7,
+          "toIndex": 0,
+          "direction": "reverse",
+          "evidenceRef": null,
+          "lengthM": 7218.454832248002,
+          "fromXY": {
+            "x": 514816.4186646313,
+            "y": 619681.5941554024,
+            "z": 0
+          },
+          "toXY": {
+            "x": 508417.58998584066,
+            "y": 622972.2148524141,
+            "z": 0
+          }
+        },
+        {
+          "sourceId": 2959,
+          "idbutur": 909340037,
+          "tier": 0,
+          "fromIndex": 3,
+          "toIndex": 0,
+          "direction": "reverse",
+          "evidenceRef": null,
+          "lengthM": 629.5100076599267,
+          "fromXY": {
+            "x": 508417.58998584066,
+            "y": 622972.2148524141,
+            "z": 0
+          },
+          "toXY": {
+            "x": 508031.724339862,
+            "y": 623464.9934150446,
+            "z": 0
+          }
+        },
+        {
+          "sourceId": 2738,
+          "idbutur": 909300037,
+          "tier": 0,
+          "fromIndex": 4,
+          "toIndex": 0,
+          "direction": "reverse",
+          "evidenceRef": null,
+          "lengthM": 3878.9272589454276,
+          "fromXY": {
+            "x": 508031.724339862,
+            "y": 623464.9934150446,
+            "z": 0
+          },
+          "toXY": {
+            "x": 504843.61433487985,
+            "y": 625663.4936915347,
+            "z": 0
+          }
+        },
+        {
+          "sourceId": 2958,
+          "idbutur": 909310037,
+          "tier": 0,
+          "fromIndex": 9,
+          "toIndex": 0,
+          "direction": "reverse",
+          "evidenceRef": null,
+          "lengthM": 1497.7837133332098,
+          "fromXY": {
+            "x": 504843.61433487985,
+            "y": 625663.4936915347,
+            "z": 0
+          },
+          "toXY": {
+            "x": 503593.3456220316,
+            "y": 626331.7266024393,
+            "z": 0
+          }
+        },
+        {
+          "sourceId": 2953,
+          "idbutur": 909310037,
+          "tier": 0,
+          "fromIndex": 6,
+          "toIndex": 0,
+          "direction": "reverse",
+          "evidenceRef": null,
+          "lengthM": 1061.9848750088488,
+          "fromXY": {
+            "x": 503593.3456220316,
+            "y": 626331.7266024393,
+            "z": 3.6042
+          },
+          "toXY": {
+            "x": 503832.49988364556,
+            "y": 627319.183520853,
+            "z": 1.9522
+          }
+        },
+        {
+          "sourceId": 3562,
+          "idbutur": 909310037,
+          "tier": 0,
+          "fromIndex": 5,
+          "toIndex": 0,
+          "direction": "reverse",
+          "evidenceRef": null,
+          "lengthM": 965.676367056921,
+          "fromXY": {
+            "x": 503832.49988364556,
+            "y": 627319.183520853,
+            "z": 1.9522
+          },
+          "toXY": {
+            "x": 504045.59366153413,
+            "y": 628249.567200915,
+            "z": 1.9142
+          }
+        },
+        {
+          "sourceId": 3564,
+          "idbutur": 909310037,
+          "tier": 0,
+          "fromIndex": 8,
+          "toIndex": 0,
+          "direction": "reverse",
+          "evidenceRef": null,
+          "lengthM": 1261.5684602380736,
+          "fromXY": {
+            "x": 504045.59366153413,
+            "y": 628249.567200915,
+            "z": 1.9142
+          },
+          "toXY": {
+            "x": 504363.40707516135,
+            "y": 629407.7147442582,
+            "z": 20.6434
+          }
+        }
+      ]
+    },
+    {
+      "from": "siglufjordur",
+      "to": "olafsfjordur",
+      "lengthM": 17809.355816502466,
+      "slices": [
+        {
+          "sourceId": 3564,
+          "idbutur": 909310037,
+          "tier": 0,
+          "fromIndex": 0,
+          "toIndex": 8,
+          "direction": "forward",
+          "evidenceRef": null,
+          "lengthM": 1261.5684602380736,
+          "fromXY": {
+            "x": 504363.40707516135,
+            "y": 629407.7147442582,
+            "z": 20.6434
+          },
+          "toXY": {
+            "x": 504045.59366153413,
+            "y": 628249.567200915,
+            "z": 1.9142
+          }
+        },
+        {
+          "sourceId": 3562,
+          "idbutur": 909310037,
+          "tier": 0,
+          "fromIndex": 0,
+          "toIndex": 5,
+          "direction": "forward",
+          "evidenceRef": null,
+          "lengthM": 965.676367056921,
+          "fromXY": {
+            "x": 504045.59366153413,
+            "y": 628249.567200915,
+            "z": 1.9142
+          },
+          "toXY": {
+            "x": 503832.49988364556,
+            "y": 627319.183520853,
+            "z": 1.9522
+          }
+        },
+        {
+          "sourceId": 2953,
+          "idbutur": 909310037,
+          "tier": 0,
+          "fromIndex": 0,
+          "toIndex": 6,
+          "direction": "forward",
+          "evidenceRef": null,
+          "lengthM": 1061.984875008849,
+          "fromXY": {
+            "x": 503832.49988364556,
+            "y": 627319.183520853,
+            "z": 1.9522
+          },
+          "toXY": {
+            "x": 503593.3456220316,
+            "y": 626331.7266024393,
+            "z": 3.6042
+          }
+        },
+        {
+          "sourceId": 2958,
+          "idbutur": 909310037,
+          "tier": 0,
+          "fromIndex": 0,
+          "toIndex": 9,
+          "direction": "forward",
+          "evidenceRef": null,
+          "lengthM": 1497.7837133332098,
+          "fromXY": {
+            "x": 503593.3456220316,
+            "y": 626331.7266024393,
+            "z": 0
+          },
+          "toXY": {
+            "x": 504843.61433487985,
+            "y": 625663.4936915347,
+            "z": 0
+          }
+        },
+        {
+          "sourceId": 2738,
+          "idbutur": 909300037,
+          "tier": 0,
+          "fromIndex": 0,
+          "toIndex": 4,
+          "direction": "forward",
+          "evidenceRef": null,
+          "lengthM": 3878.9272589454276,
+          "fromXY": {
+            "x": 504843.61433487985,
+            "y": 625663.4936915347,
+            "z": 0
+          },
+          "toXY": {
+            "x": 508031.724339862,
+            "y": 623464.9934150446,
+            "z": 0
+          }
+        },
+        {
+          "sourceId": 2959,
+          "idbutur": 909340037,
+          "tier": 0,
+          "fromIndex": 0,
+          "toIndex": 3,
+          "direction": "forward",
+          "evidenceRef": null,
+          "lengthM": 629.5100076599267,
+          "fromXY": {
+            "x": 508031.724339862,
+            "y": 623464.9934150446,
+            "z": 0
+          },
+          "toXY": {
+            "x": 508417.58998584066,
+            "y": 622972.2148524141,
+            "z": 0
+          }
+        },
+        {
+          "sourceId": 2721,
+          "idbutur": 909300037,
+          "tier": 0,
+          "fromIndex": 0,
+          "toIndex": 7,
+          "direction": "forward",
+          "evidenceRef": null,
+          "lengthM": 7218.454832248002,
+          "fromXY": {
+            "x": 508417.58998584066,
+            "y": 622972.2148524141,
+            "z": 0
+          },
+          "toXY": {
+            "x": 514816.4186646313,
+            "y": 619681.5941554024,
+            "z": 0
+          }
+        },
+        {
+          "sourceId": 2978,
+          "idbutur": 909320037,
+          "tier": 0,
+          "fromIndex": 0,
+          "toIndex": 4,
+          "direction": "forward",
+          "evidenceRef": null,
+          "lengthM": 898.5583281390209,
+          "fromXY": {
+            "x": 514816.4186646313,
+            "y": 619681.5941554024,
+            "z": 0
+          },
+          "toXY": {
+            "x": 515664.0141726469,
+            "y": 619441.2911081915,
+            "z": 0
+          }
+        },
+        {
+          "sourceId": 3565,
+          "idbutur": 909320037,
+          "tier": 0,
+          "fromIndex": 3,
+          "toIndex": 4,
+          "direction": "forward",
+          "evidenceRef": null,
+          "lengthM": 16.203990467840043,
+          "fromXY": {
+            "x": 515664.0141726469,
+            "y": 619441.2911081915,
+            "z": 1.624
+          },
+          "toXY": {
+            "x": 515663.5227147562,
+            "y": 619425.0945722586,
+            "z": 1.4232
+          }
+        },
+        {
+          "sourceId": 15361,
+          "idbutur": 909320037,
+          "tier": 0,
+          "fromIndex": 0,
+          "toIndex": 1,
+          "direction": "forward",
+          "evidenceRef": null,
+          "lengthM": 380.6879834051957,
+          "fromXY": {
+            "x": 515663.5227147562,
+            "y": 619425.0945722586,
+            "z": 1.4232
+          },
+          "toXY": {
+            "x": 515656.6819679636,
+            "y": 619044.4680559826,
+            "z": 3.097
+          }
+        }
+      ]
+    }
+  ],
+  "sigluAlternativeChecks": [
+    {
+      "fromApproach": "west76",
+      "toApproach": "west76",
+      "policy": "uncut",
+      "ringStatus": "unsupported"
+    },
+    {
+      "fromApproach": "west76",
+      "toApproach": "west76",
+      "policy": "n-cut",
+      "status": "assembly_rejected",
+      "within100km": false
+    },
+    {
+      "fromApproach": "west76",
+      "toApproach": "east82",
+      "policy": "uncut",
+      "status": "assembly_rejected",
+      "within100km": false
+    },
+    {
+      "fromApproach": "west76",
+      "toApproach": "east82",
+      "policy": "n-cut",
+      "status": "assembly_rejected",
+      "within100km": false
+    },
+    {
+      "fromApproach": "east82",
+      "toApproach": "west76",
+      "policy": "uncut",
+      "status": "geometry_only",
+      "lengthM": 230552.04643755473,
+      "within100km": false
+    },
+    {
+      "fromApproach": "east82",
+      "toApproach": "west76",
+      "policy": "n-cut",
+      "status": "geometry_only",
+      "lengthM": 1354974.677552533,
+      "within100km": false
+    },
+    {
+      "fromApproach": "east82",
+      "toApproach": "east82",
+      "policy": "uncut",
+      "ringStatus": "unsupported"
+    },
+    {
+      "fromApproach": "east82",
+      "toApproach": "east82",
+      "policy": "n-cut",
+      "status": "assembly_rejected",
+      "within100km": false
+    }
+  ],
+  "rows": [
+    {
+      "from": "olafsfjordur",
+      "to": "reykjavik-raudavatn",
+      "candidates": [
+        {
+          "id": "west76:n-cut",
+          "lengthM": 403082.38341695006
+        },
+        {
+          "id": "east82:n-cut",
+          "lengthM": 414330.7224560322
+        },
+        {
+          "id": "east82:uncut",
+          "lengthM": 969878.5327763683
+        },
+        {
+          "id": "west76:uncut",
+          "lengthM": 1115345.0629172786
+        }
+      ],
+      "offered": [
+        {
+          "id": "west76:n-cut",
+          "lengthM": 403082.38341695006
+        },
+        {
+          "id": "east82:n-cut",
+          "lengthM": 414330.7224560322
+        }
+      ]
+    },
+    {
+      "from": "reykjavik-raudavatn",
+      "to": "olafsfjordur",
+      "candidates": [
+        {
+          "id": "west76:n-cut",
+          "lengthM": 402908.13201072585
+        },
+        {
+          "id": "east82:n-cut",
+          "lengthM": 414156.4710498079
+        },
+        {
+          "id": "east82:uncut",
+          "lengthM": 969772.9121026588
+        },
+        {
+          "id": "west76:uncut",
+          "lengthM": 1115239.442243569
+        }
+      ],
+      "offered": [
+        {
+          "id": "west76:n-cut",
+          "lengthM": 402908.13201072585
+        },
+        {
+          "id": "east82:n-cut",
+          "lengthM": 414156.4710498079
+        }
+      ]
+    },
+    {
+      "from": "olafsfjordur",
+      "to": "selfoss",
+      "candidates": [
+        {
+          "id": "west76:n-cut",
+          "lengthM": 448064.5223769836
+        },
+        {
+          "id": "east82:n-cut",
+          "lengthM": 459312.8614160658
+        },
+        {
+          "id": "east82:uncut",
+          "lengthM": 924776.7232737655
+        },
+        {
+          "id": "west76:uncut",
+          "lengthM": 1070243.2534146758
+        }
+      ],
+      "offered": [
+        {
+          "id": "west76:n-cut",
+          "lengthM": 448064.5223769836
+        },
+        {
+          "id": "east82:n-cut",
+          "lengthM": 459312.8614160658
+        }
+      ]
+    },
+    {
+      "from": "selfoss",
+      "to": "olafsfjordur",
+      "candidates": [
+        {
+          "id": "west76:n-cut",
+          "lengthM": 448007.31009527
+        },
+        {
+          "id": "east82:n-cut",
+          "lengthM": 459255.64913435216
+        },
+        {
+          "id": "east82:uncut",
+          "lengthM": 924788.1417245666
+        },
+        {
+          "id": "west76:uncut",
+          "lengthM": 1070254.6718654768
+        }
+      ],
+      "offered": [
+        {
+          "id": "west76:n-cut",
+          "lengthM": 448007.31009527
+        },
+        {
+          "id": "east82:n-cut",
+          "lengthM": 459255.64913435216
+        }
+      ]
+    },
+    {
+      "from": "olafsfjordur",
+      "to": "hella",
+      "candidates": [
+        {
+          "id": "west76:n-cut",
+          "lengthM": 483761.06393243186
+        },
+        {
+          "id": "east82:n-cut",
+          "lengthM": 495009.402971514
+        },
+        {
+          "id": "east82:uncut",
+          "lengthM": 889133.051829685
+        },
+        {
+          "id": "west76:uncut",
+          "lengthM": 1034599.5819705952
+        }
+      ],
+      "offered": [
+        {
+          "id": "west76:n-cut",
+          "lengthM": 483761.06393243186
+        },
+        {
+          "id": "east82:n-cut",
+          "lengthM": 495009.402971514
+        }
+      ]
+    },
+    {
+      "from": "hella",
+      "to": "olafsfjordur",
+      "candidates": [
+        {
+          "id": "west76:n-cut",
+          "lengthM": 483653.48754476145
+        },
+        {
+          "id": "east82:n-cut",
+          "lengthM": 494901.8265838436
+        },
+        {
+          "id": "east82:uncut",
+          "lengthM": 889097.977894044
+        },
+        {
+          "id": "west76:uncut",
+          "lengthM": 1034564.5080349543
+        }
+      ],
+      "offered": [
+        {
+          "id": "west76:n-cut",
+          "lengthM": 483653.48754476145
+        },
+        {
+          "id": "east82:n-cut",
+          "lengthM": 494901.8265838436
+        }
+      ]
+    },
+    {
+      "from": "olafsfjordur",
+      "to": "egilsstadir",
+      "candidates": [
+        {
+          "id": "east82:uncut",
+          "lengthM": 304109.24564524635
+        },
+        {
+          "id": "west76:uncut",
+          "lengthM": 449575.77578615665
+        },
+        {
+          "id": "west76:n-cut",
+          "lengthM": 1068743.418456304
+        },
+        {
+          "id": "east82:n-cut",
+          "lengthM": 1079991.757495386
+        }
+      ],
+      "offered": [
+        {
+          "id": "east82:uncut",
+          "lengthM": 304109.24564524635
+        }
+      ]
+    },
+    {
+      "from": "egilsstadir",
+      "to": "olafsfjordur",
+      "candidates": [
+        {
+          "id": "east82:uncut",
+          "lengthM": 304109.2456452463
+        },
+        {
+          "id": "west76:uncut",
+          "lengthM": 449575.77578615653
+        },
+        {
+          "id": "west76:n-cut",
+          "lengthM": 1068674.7877237892
+        },
+        {
+          "id": "east82:n-cut",
+          "lengthM": 1079923.1267628714
+        }
+      ],
+      "offered": [
+        {
+          "id": "east82:uncut",
+          "lengthM": 304109.2456452463
+        }
+      ]
+    },
+    {
+      "from": "olafsfjordur",
+      "to": "seydisfjordur",
+      "candidates": [
+        {
+          "id": "east82:uncut",
+          "lengthM": 328258.10652618844
+        },
+        {
+          "id": "west76:uncut",
+          "lengthM": 473724.6366670988
+        },
+        {
+          "id": "west76:n-cut",
+          "lengthM": 1092892.279337246
+        },
+        {
+          "id": "east82:n-cut",
+          "lengthM": 1104140.6183763281
+        }
+      ],
+      "offered": [
+        {
+          "id": "east82:uncut",
+          "lengthM": 328258.10652618844
+        }
+      ]
+    },
+    {
+      "from": "seydisfjordur",
+      "to": "olafsfjordur",
+      "candidates": [
+        {
+          "id": "east82:uncut",
+          "lengthM": 328258.10652618855
+        },
+        {
+          "id": "west76:uncut",
+          "lengthM": 473724.6366670988
+        },
+        {
+          "id": "west76:n-cut",
+          "lengthM": 1092823.6486047313
+        },
+        {
+          "id": "east82:n-cut",
+          "lengthM": 1104071.9876438132
+        }
+      ],
+      "offered": [
+        {
+          "id": "east82:uncut",
+          "lengthM": 328258.10652618855
+        }
+      ]
+    },
+    {
+      "from": "olafsfjordur",
+      "to": "borgarnes",
+      "candidates": [
+        {
+          "id": "west76:n-cut",
+          "lengthM": 336470.99343621085
+        },
+        {
+          "id": "east82:n-cut",
+          "lengthM": 347719.33247529296
+        },
+        {
+          "id": "east82:uncut",
+          "lengthM": 1036329.7544529288
+        },
+        {
+          "id": "west76:uncut",
+          "lengthM": 1181796.2845938385
+        }
+      ],
+      "offered": [
+        {
+          "id": "west76:n-cut",
+          "lengthM": 336470.99343621085
+        },
+        {
+          "id": "east82:n-cut",
+          "lengthM": 347719.33247529296
+        }
+      ]
+    },
+    {
+      "from": "borgarnes",
+      "to": "olafsfjordur",
+      "candidates": [
+        {
+          "id": "west76:n-cut",
+          "lengthM": 336457.81978370657
+        },
+        {
+          "id": "east82:n-cut",
+          "lengthM": 347706.1588227887
+        },
+        {
+          "id": "east82:uncut",
+          "lengthM": 1036385.2115329391
+        },
+        {
+          "id": "west76:uncut",
+          "lengthM": 1181851.7416738493
+        }
+      ],
+      "offered": [
+        {
+          "id": "west76:n-cut",
+          "lengthM": 336457.81978370657
+        },
+        {
+          "id": "east82:n-cut",
+          "lengthM": 347706.1588227887
+        }
+      ]
+    },
+    {
+      "from": "olafsfjordur",
+      "to": "varmahlid",
+      "candidates": [
+        {
+          "id": "west76:uncut",
+          "lengthM": 123198.25091987292
+        },
+        {
+          "id": "east82:uncut",
+          "lengthM": 134446.58995895507
+        },
+        {
+          "id": "east82:n-cut",
+          "lengthM": 1249585.7824491626
+        },
+        {
+          "id": "west76:n-cut",
+          "lengthM": 1395052.3125900724
+        }
+      ],
+      "offered": [
+        {
+          "id": "west76:uncut",
+          "lengthM": 123198.25091987292
+        },
+        {
+          "id": "east82:uncut",
+          "lengthM": 134446.58995895507
+        }
+      ]
+    },
+    {
+      "from": "varmahlid",
+      "to": "olafsfjordur",
+      "candidates": [
+        {
+          "id": "west76:uncut",
+          "lengthM": 123198.25091987292
+        },
+        {
+          "id": "east82:uncut",
+          "lengthM": 134446.58995895507
+        },
+        {
+          "id": "east82:n-cut",
+          "lengthM": 1249654.413181677
+        },
+        {
+          "id": "west76:n-cut",
+          "lengthM": 1395120.943322587
+        }
+      ],
+      "offered": [
+        {
+          "id": "west76:uncut",
+          "lengthM": 123198.25091987292
+        },
+        {
+          "id": "east82:uncut",
+          "lengthM": 134446.58995895507
+        }
+      ]
+    },
+    {
+      "from": "olafsfjordur",
+      "to": "saudarkrokur",
+      "candidates": [
+        {
+          "id": "west76:local75",
+          "lengthM": 110584.86659500819,
+          "slices": [
+            {
+              "sourceId": 15361,
+              "idbutur": 909320037,
+              "tier": 0,
+              "fromIndex": 1,
+              "toIndex": 0,
+              "direction": "reverse",
+              "evidenceRef": null,
+              "lengthM": 380.6879834051957,
+              "fromXY": {
+                "x": 515656.6819679636,
+                "y": 619044.4680559826,
+                "z": 3.097
+              },
+              "toXY": {
+                "x": 515663.5227147562,
+                "y": 619425.0945722586,
+                "z": 1.4232
+              }
+            },
+            {
+              "sourceId": 3565,
+              "idbutur": 909320037,
+              "tier": 0,
+              "fromIndex": 4,
+              "toIndex": 3,
+              "direction": "reverse",
+              "evidenceRef": null,
+              "lengthM": 16.203990467840043,
+              "fromXY": {
+                "x": 515663.5227147562,
+                "y": 619425.0945722586,
+                "z": 1.4232
+              },
+              "toXY": {
+                "x": 515664.0141726469,
+                "y": 619441.2911081915,
+                "z": 1.624
+              }
+            },
+            {
+              "sourceId": 2978,
+              "idbutur": 909320037,
+              "tier": 0,
+              "fromIndex": 4,
+              "toIndex": 0,
+              "direction": "reverse",
+              "evidenceRef": null,
+              "lengthM": 898.558328139021,
+              "fromXY": {
+                "x": 515664.0141726469,
+                "y": 619441.2911081915,
+                "z": 0
+              },
+              "toXY": {
+                "x": 514816.4186646313,
+                "y": 619681.5941554024,
+                "z": 0
+              }
+            },
+            {
+              "sourceId": 2721,
+              "idbutur": 909300037,
+              "tier": 0,
+              "fromIndex": 7,
+              "toIndex": 0,
+              "direction": "reverse",
+              "evidenceRef": null,
+              "lengthM": 7218.454832248002,
+              "fromXY": {
+                "x": 514816.4186646313,
+                "y": 619681.5941554024,
+                "z": 0
+              },
+              "toXY": {
+                "x": 508417.58998584066,
+                "y": 622972.2148524141,
+                "z": 0
+              }
+            },
+            {
+              "sourceId": 2959,
+              "idbutur": 909340037,
+              "tier": 0,
+              "fromIndex": 3,
+              "toIndex": 0,
+              "direction": "reverse",
+              "evidenceRef": null,
+              "lengthM": 629.5100076599267,
+              "fromXY": {
+                "x": 508417.58998584066,
+                "y": 622972.2148524141,
+                "z": 0
+              },
+              "toXY": {
+                "x": 508031.724339862,
+                "y": 623464.9934150446,
+                "z": 0
+              }
+            },
+            {
+              "sourceId": 2738,
+              "idbutur": 909300037,
+              "tier": 0,
+              "fromIndex": 4,
+              "toIndex": 0,
+              "direction": "reverse",
+              "evidenceRef": null,
+              "lengthM": 3878.9272589454276,
+              "fromXY": {
+                "x": 508031.724339862,
+                "y": 623464.9934150446,
+                "z": 0
+              },
+              "toXY": {
+                "x": 504843.61433487985,
+                "y": 625663.4936915347,
+                "z": 0
+              }
+            },
+            {
+              "sourceId": 2958,
+              "idbutur": 909310037,
+              "tier": 0,
+              "fromIndex": 9,
+              "toIndex": 0,
+              "direction": "reverse",
+              "evidenceRef": null,
+              "lengthM": 1497.7837133332098,
+              "fromXY": {
+                "x": 504843.61433487985,
+                "y": 625663.4936915347,
+                "z": 0
+              },
+              "toXY": {
+                "x": 503593.3456220316,
+                "y": 626331.7266024393,
+                "z": 0
+              }
+            },
+            {
+              "sourceId": 2953,
+              "idbutur": 909310037,
+              "tier": 0,
+              "fromIndex": 6,
+              "toIndex": 0,
+              "direction": "reverse",
+              "evidenceRef": null,
+              "lengthM": 1061.9848750088488,
+              "fromXY": {
+                "x": 503593.3456220316,
+                "y": 626331.7266024393,
+                "z": 3.6042
+              },
+              "toXY": {
+                "x": 503832.49988364556,
+                "y": 627319.183520853,
+                "z": 1.9522
+              }
+            },
+            {
+              "sourceId": 3562,
+              "idbutur": 909310037,
+              "tier": 0,
+              "fromIndex": 5,
+              "toIndex": 0,
+              "direction": "reverse",
+              "evidenceRef": null,
+              "lengthM": 965.676367056921,
+              "fromXY": {
+                "x": 503832.49988364556,
+                "y": 627319.183520853,
+                "z": 1.9522
+              },
+              "toXY": {
+                "x": 504045.59366153413,
+                "y": 628249.567200915,
+                "z": 1.9142
+              }
+            },
+            {
+              "sourceId": 3564,
+              "idbutur": 909310037,
+              "tier": 0,
+              "fromIndex": 8,
+              "toIndex": 0,
+              "direction": "reverse",
+              "evidenceRef": null,
+              "lengthM": 1261.5684602380736,
+              "fromXY": {
+                "x": 504045.59366153413,
+                "y": 628249.567200915,
+                "z": 1.9142
+              },
+              "toXY": {
+                "x": 504363.40707516135,
+                "y": 629407.7147442582,
+                "z": 20.6434
+              }
+            },
+            {
+              "sourceId": 3240,
+              "idbutur": 976110037,
+              "tier": 0,
+              "fromIndex": 7,
+              "toIndex": 0,
+              "direction": "reverse",
+              "evidenceRef": null,
+              "lengthM": 2197.938538495515,
+              "fromXY": {
+                "x": 504363.40707516135,
+                "y": 629407.7147442582,
+                "z": 20.6434
+              },
+              "toXY": {
+                "x": 504023.61409138027,
+                "y": 631526.9850077289,
+                "z": 93.2
+              }
+            },
+            {
+              "sourceId": 3503,
+              "idbutur": 908230037,
+              "tier": 0,
+              "fromIndex": 5,
+              "toIndex": 0,
+              "direction": "reverse",
+              "evidenceRef": null,
+              "lengthM": 928.15482578006,
+              "fromXY": {
+                "x": 504023.61409138027,
+                "y": 631526.9850077289,
+                "z": 93.2
+              },
+              "toXY": {
+                "x": 503389.3146863935,
+                "y": 632158.736536352,
+                "z": 106.1303
+              }
+            },
+            {
+              "sourceId": 3299,
+              "idbutur": 908140037,
+              "tier": 0,
+              "fromIndex": 32,
+              "toIndex": 0,
+              "direction": "reverse",
+              "evidenceRef": null,
+              "lengthM": 7050.413880292574,
+              "fromXY": {
+                "x": 503389.3146863935,
+                "y": 632158.736536352,
+                "z": 106.1303
+              },
+              "toXY": {
+                "x": 498168.16909601167,
+                "y": 629142.5136373807,
+                "z": 89.697
+              }
+            },
+            {
+              "sourceId": 3277,
+              "idbutur": 908140037,
+              "tier": 0,
+              "fromIndex": 57,
+              "toIndex": 0,
+              "direction": "reverse",
+              "evidenceRef": null,
+              "lengthM": 13442.652497817377,
+              "fromXY": {
+                "x": 498168.16909601167,
+                "y": 629142.5136373807,
+                "z": 89.697
+              },
+              "toXY": {
+                "x": 499305.1128809087,
+                "y": 617273.6748062181,
+                "z": 12.949
+              }
+            },
+            {
+              "sourceId": 3035,
+              "idbutur": 908130037,
+              "tier": 0,
+              "fromIndex": 22,
+              "toIndex": 0,
+              "direction": "reverse",
+              "evidenceRef": null,
+              "lengthM": 11839.998774147036,
+              "fromXY": {
+                "x": 499305.1128809087,
+                "y": 617273.6748062181,
+                "z": 12.949
+              },
+              "toXY": {
+                "x": 488486.1024975342,
+                "y": 619634.6527304156,
+                "z": 29.1038
+              }
+            },
+            {
+              "sourceId": 3036,
+              "idbutur": 908130037,
+              "tier": 0,
+              "fromIndex": 31,
+              "toIndex": 0,
+              "direction": "reverse",
+              "evidenceRef": null,
+              "lengthM": 13909.307186786335,
+              "fromXY": {
+                "x": 488486.1024975342,
+                "y": 619634.6527304156,
+                "z": 29.104
+              },
+              "toXY": {
+                "x": 481399.5047579531,
+                "y": 609091.4891276048,
+                "z": 11.6218
+              }
+            },
+            {
+              "sourceId": 3037,
+              "idbutur": 908130037,
+              "tier": 0,
+              "fromIndex": 26,
+              "toIndex": 0,
+              "direction": "reverse",
+              "evidenceRef": null,
+              "lengthM": 8905.669113659014,
+              "fromXY": {
+                "x": 481399.5047579531,
+                "y": 609091.4891276048,
+                "z": 11.622
+              },
+              "toXY": {
+                "x": 482023.45917943853,
+                "y": 600385.8749646149,
+                "z": 30.836
+              }
+            },
+            {
+              "sourceId": 3032,
+              "idbutur": 908110037,
+              "tier": 0,
+              "fromIndex": 44,
+              "toIndex": 0,
+              "direction": "reverse",
+              "evidenceRef": null,
+              "lengthM": 13057.69925784911,
+              "fromXY": {
+                "x": 482023.45917943853,
+                "y": 600385.8749646149,
+                "z": 30.836
+              },
+              "toXY": {
+                "x": 486393.3327261163,
+                "y": 588586.5778039088,
+                "z": 62.906
+              }
+            },
+            {
+              "sourceId": 3066,
+              "idbutur": 908110037,
+              "tier": 0,
+              "fromIndex": 19,
+              "toIndex": 0,
+              "direction": "reverse",
+              "evidenceRef": null,
+              "lengthM": 7938.90158485625,
+              "fromXY": {
+                "x": 486393.3327261163,
+                "y": 588586.5778039088,
+                "z": 62.906
+              },
+              "toXY": {
+                "x": 483056.1778198752,
+                "y": 581627.6786597576,
+                "z": 68.861
+              }
+            },
+            {
+              "sourceId": 3038,
+              "idbutur": 908110037,
+              "tier": 0,
+              "fromIndex": 42,
+              "toIndex": 0,
+              "direction": "reverse",
+              "evidenceRef": null,
+              "lengthM": 11922.464024199888,
+              "fromXY": {
+                "x": 483056.1778198752,
+                "y": 581627.6786597576,
+                "z": 0
+              },
+              "toXY": {
+                "x": 473119.8899884497,
+                "y": 582944.8419725783,
+                "z": 0
+              }
+            },
+            {
+              "sourceId": 3067,
+              "idbutur": 908110037,
+              "tier": 0,
+              "fromIndex": 4,
+              "toIndex": 0,
+              "direction": "reverse",
+              "evidenceRef": null,
+              "lengthM": 1582.311094622581,
+              "fromXY": {
+                "x": 473119.8899884497,
+                "y": 582944.8419725783,
+                "z": 0
+              },
+              "toXY": {
+                "x": 471554.28009680065,
+                "y": 583067.191825306,
+                "z": 0
+              }
+            }
+          ]
+        },
+        {
+          "id": "west76:uncut",
+          "lengthM": 147571.30612358128
+        },
+        {
+          "id": "east82:uncut",
+          "lengthM": 158819.64516266342
+        },
+        {
+          "id": "east82:n-cut",
+          "lengthM": 1273958.837652871
+        },
+        {
+          "id": "west76:n-cut",
+          "lengthM": 1419425.3677937808
+        }
+      ],
+      "offered": [
+        {
+          "id": "west76:local75",
+          "lengthM": 110584.86659500819,
+          "slices": [
+            {
+              "sourceId": 15361,
+              "idbutur": 909320037,
+              "tier": 0,
+              "fromIndex": 1,
+              "toIndex": 0,
+              "direction": "reverse",
+              "evidenceRef": null,
+              "lengthM": 380.6879834051957,
+              "fromXY": {
+                "x": 515656.6819679636,
+                "y": 619044.4680559826,
+                "z": 3.097
+              },
+              "toXY": {
+                "x": 515663.5227147562,
+                "y": 619425.0945722586,
+                "z": 1.4232
+              }
+            },
+            {
+              "sourceId": 3565,
+              "idbutur": 909320037,
+              "tier": 0,
+              "fromIndex": 4,
+              "toIndex": 3,
+              "direction": "reverse",
+              "evidenceRef": null,
+              "lengthM": 16.203990467840043,
+              "fromXY": {
+                "x": 515663.5227147562,
+                "y": 619425.0945722586,
+                "z": 1.4232
+              },
+              "toXY": {
+                "x": 515664.0141726469,
+                "y": 619441.2911081915,
+                "z": 1.624
+              }
+            },
+            {
+              "sourceId": 2978,
+              "idbutur": 909320037,
+              "tier": 0,
+              "fromIndex": 4,
+              "toIndex": 0,
+              "direction": "reverse",
+              "evidenceRef": null,
+              "lengthM": 898.558328139021,
+              "fromXY": {
+                "x": 515664.0141726469,
+                "y": 619441.2911081915,
+                "z": 0
+              },
+              "toXY": {
+                "x": 514816.4186646313,
+                "y": 619681.5941554024,
+                "z": 0
+              }
+            },
+            {
+              "sourceId": 2721,
+              "idbutur": 909300037,
+              "tier": 0,
+              "fromIndex": 7,
+              "toIndex": 0,
+              "direction": "reverse",
+              "evidenceRef": null,
+              "lengthM": 7218.454832248002,
+              "fromXY": {
+                "x": 514816.4186646313,
+                "y": 619681.5941554024,
+                "z": 0
+              },
+              "toXY": {
+                "x": 508417.58998584066,
+                "y": 622972.2148524141,
+                "z": 0
+              }
+            },
+            {
+              "sourceId": 2959,
+              "idbutur": 909340037,
+              "tier": 0,
+              "fromIndex": 3,
+              "toIndex": 0,
+              "direction": "reverse",
+              "evidenceRef": null,
+              "lengthM": 629.5100076599267,
+              "fromXY": {
+                "x": 508417.58998584066,
+                "y": 622972.2148524141,
+                "z": 0
+              },
+              "toXY": {
+                "x": 508031.724339862,
+                "y": 623464.9934150446,
+                "z": 0
+              }
+            },
+            {
+              "sourceId": 2738,
+              "idbutur": 909300037,
+              "tier": 0,
+              "fromIndex": 4,
+              "toIndex": 0,
+              "direction": "reverse",
+              "evidenceRef": null,
+              "lengthM": 3878.9272589454276,
+              "fromXY": {
+                "x": 508031.724339862,
+                "y": 623464.9934150446,
+                "z": 0
+              },
+              "toXY": {
+                "x": 504843.61433487985,
+                "y": 625663.4936915347,
+                "z": 0
+              }
+            },
+            {
+              "sourceId": 2958,
+              "idbutur": 909310037,
+              "tier": 0,
+              "fromIndex": 9,
+              "toIndex": 0,
+              "direction": "reverse",
+              "evidenceRef": null,
+              "lengthM": 1497.7837133332098,
+              "fromXY": {
+                "x": 504843.61433487985,
+                "y": 625663.4936915347,
+                "z": 0
+              },
+              "toXY": {
+                "x": 503593.3456220316,
+                "y": 626331.7266024393,
+                "z": 0
+              }
+            },
+            {
+              "sourceId": 2953,
+              "idbutur": 909310037,
+              "tier": 0,
+              "fromIndex": 6,
+              "toIndex": 0,
+              "direction": "reverse",
+              "evidenceRef": null,
+              "lengthM": 1061.9848750088488,
+              "fromXY": {
+                "x": 503593.3456220316,
+                "y": 626331.7266024393,
+                "z": 3.6042
+              },
+              "toXY": {
+                "x": 503832.49988364556,
+                "y": 627319.183520853,
+                "z": 1.9522
+              }
+            },
+            {
+              "sourceId": 3562,
+              "idbutur": 909310037,
+              "tier": 0,
+              "fromIndex": 5,
+              "toIndex": 0,
+              "direction": "reverse",
+              "evidenceRef": null,
+              "lengthM": 965.676367056921,
+              "fromXY": {
+                "x": 503832.49988364556,
+                "y": 627319.183520853,
+                "z": 1.9522
+              },
+              "toXY": {
+                "x": 504045.59366153413,
+                "y": 628249.567200915,
+                "z": 1.9142
+              }
+            },
+            {
+              "sourceId": 3564,
+              "idbutur": 909310037,
+              "tier": 0,
+              "fromIndex": 8,
+              "toIndex": 0,
+              "direction": "reverse",
+              "evidenceRef": null,
+              "lengthM": 1261.5684602380736,
+              "fromXY": {
+                "x": 504045.59366153413,
+                "y": 628249.567200915,
+                "z": 1.9142
+              },
+              "toXY": {
+                "x": 504363.40707516135,
+                "y": 629407.7147442582,
+                "z": 20.6434
+              }
+            },
+            {
+              "sourceId": 3240,
+              "idbutur": 976110037,
+              "tier": 0,
+              "fromIndex": 7,
+              "toIndex": 0,
+              "direction": "reverse",
+              "evidenceRef": null,
+              "lengthM": 2197.938538495515,
+              "fromXY": {
+                "x": 504363.40707516135,
+                "y": 629407.7147442582,
+                "z": 20.6434
+              },
+              "toXY": {
+                "x": 504023.61409138027,
+                "y": 631526.9850077289,
+                "z": 93.2
+              }
+            },
+            {
+              "sourceId": 3503,
+              "idbutur": 908230037,
+              "tier": 0,
+              "fromIndex": 5,
+              "toIndex": 0,
+              "direction": "reverse",
+              "evidenceRef": null,
+              "lengthM": 928.15482578006,
+              "fromXY": {
+                "x": 504023.61409138027,
+                "y": 631526.9850077289,
+                "z": 93.2
+              },
+              "toXY": {
+                "x": 503389.3146863935,
+                "y": 632158.736536352,
+                "z": 106.1303
+              }
+            },
+            {
+              "sourceId": 3299,
+              "idbutur": 908140037,
+              "tier": 0,
+              "fromIndex": 32,
+              "toIndex": 0,
+              "direction": "reverse",
+              "evidenceRef": null,
+              "lengthM": 7050.413880292574,
+              "fromXY": {
+                "x": 503389.3146863935,
+                "y": 632158.736536352,
+                "z": 106.1303
+              },
+              "toXY": {
+                "x": 498168.16909601167,
+                "y": 629142.5136373807,
+                "z": 89.697
+              }
+            },
+            {
+              "sourceId": 3277,
+              "idbutur": 908140037,
+              "tier": 0,
+              "fromIndex": 57,
+              "toIndex": 0,
+              "direction": "reverse",
+              "evidenceRef": null,
+              "lengthM": 13442.652497817377,
+              "fromXY": {
+                "x": 498168.16909601167,
+                "y": 629142.5136373807,
+                "z": 89.697
+              },
+              "toXY": {
+                "x": 499305.1128809087,
+                "y": 617273.6748062181,
+                "z": 12.949
+              }
+            },
+            {
+              "sourceId": 3035,
+              "idbutur": 908130037,
+              "tier": 0,
+              "fromIndex": 22,
+              "toIndex": 0,
+              "direction": "reverse",
+              "evidenceRef": null,
+              "lengthM": 11839.998774147036,
+              "fromXY": {
+                "x": 499305.1128809087,
+                "y": 617273.6748062181,
+                "z": 12.949
+              },
+              "toXY": {
+                "x": 488486.1024975342,
+                "y": 619634.6527304156,
+                "z": 29.1038
+              }
+            },
+            {
+              "sourceId": 3036,
+              "idbutur": 908130037,
+              "tier": 0,
+              "fromIndex": 31,
+              "toIndex": 0,
+              "direction": "reverse",
+              "evidenceRef": null,
+              "lengthM": 13909.307186786335,
+              "fromXY": {
+                "x": 488486.1024975342,
+                "y": 619634.6527304156,
+                "z": 29.104
+              },
+              "toXY": {
+                "x": 481399.5047579531,
+                "y": 609091.4891276048,
+                "z": 11.6218
+              }
+            },
+            {
+              "sourceId": 3037,
+              "idbutur": 908130037,
+              "tier": 0,
+              "fromIndex": 26,
+              "toIndex": 0,
+              "direction": "reverse",
+              "evidenceRef": null,
+              "lengthM": 8905.669113659014,
+              "fromXY": {
+                "x": 481399.5047579531,
+                "y": 609091.4891276048,
+                "z": 11.622
+              },
+              "toXY": {
+                "x": 482023.45917943853,
+                "y": 600385.8749646149,
+                "z": 30.836
+              }
+            },
+            {
+              "sourceId": 3032,
+              "idbutur": 908110037,
+              "tier": 0,
+              "fromIndex": 44,
+              "toIndex": 0,
+              "direction": "reverse",
+              "evidenceRef": null,
+              "lengthM": 13057.69925784911,
+              "fromXY": {
+                "x": 482023.45917943853,
+                "y": 600385.8749646149,
+                "z": 30.836
+              },
+              "toXY": {
+                "x": 486393.3327261163,
+                "y": 588586.5778039088,
+                "z": 62.906
+              }
+            },
+            {
+              "sourceId": 3066,
+              "idbutur": 908110037,
+              "tier": 0,
+              "fromIndex": 19,
+              "toIndex": 0,
+              "direction": "reverse",
+              "evidenceRef": null,
+              "lengthM": 7938.90158485625,
+              "fromXY": {
+                "x": 486393.3327261163,
+                "y": 588586.5778039088,
+                "z": 62.906
+              },
+              "toXY": {
+                "x": 483056.1778198752,
+                "y": 581627.6786597576,
+                "z": 68.861
+              }
+            },
+            {
+              "sourceId": 3038,
+              "idbutur": 908110037,
+              "tier": 0,
+              "fromIndex": 42,
+              "toIndex": 0,
+              "direction": "reverse",
+              "evidenceRef": null,
+              "lengthM": 11922.464024199888,
+              "fromXY": {
+                "x": 483056.1778198752,
+                "y": 581627.6786597576,
+                "z": 0
+              },
+              "toXY": {
+                "x": 473119.8899884497,
+                "y": 582944.8419725783,
+                "z": 0
+              }
+            },
+            {
+              "sourceId": 3067,
+              "idbutur": 908110037,
+              "tier": 0,
+              "fromIndex": 4,
+              "toIndex": 0,
+              "direction": "reverse",
+              "evidenceRef": null,
+              "lengthM": 1582.311094622581,
+              "fromXY": {
+                "x": 473119.8899884497,
+                "y": 582944.8419725783,
+                "z": 0
+              },
+              "toXY": {
+                "x": 471554.28009680065,
+                "y": 583067.191825306,
+                "z": 0
+              }
+            }
+          ]
+        },
+        {
+          "id": "west76:uncut",
+          "lengthM": 147571.30612358128
+        },
+        {
+          "id": "east82:uncut",
+          "lengthM": 158819.64516266342
+        }
+      ]
+    },
+    {
+      "from": "saudarkrokur",
+      "to": "olafsfjordur",
+      "candidates": [
+        {
+          "id": "west76:local75",
+          "lengthM": 110584.86659500819,
+          "slices": [
+            {
+              "sourceId": 3067,
+              "idbutur": 908110037,
+              "tier": 0,
+              "fromIndex": 0,
+              "toIndex": 4,
+              "direction": "forward",
+              "evidenceRef": null,
+              "lengthM": 1582.3110946225809,
+              "fromXY": {
+                "x": 471554.28009680065,
+                "y": 583067.191825306,
+                "z": 0
+              },
+              "toXY": {
+                "x": 473119.8899884497,
+                "y": 582944.8419725783,
+                "z": 0
+              }
+            },
+            {
+              "sourceId": 3038,
+              "idbutur": 908110037,
+              "tier": 0,
+              "fromIndex": 0,
+              "toIndex": 42,
+              "direction": "forward",
+              "evidenceRef": null,
+              "lengthM": 11922.46402419989,
+              "fromXY": {
+                "x": 473119.8899884497,
+                "y": 582944.8419725783,
+                "z": 0
+              },
+              "toXY": {
+                "x": 483056.1778198752,
+                "y": 581627.6786597576,
+                "z": 0
+              }
+            },
+            {
+              "sourceId": 3066,
+              "idbutur": 908110037,
+              "tier": 0,
+              "fromIndex": 0,
+              "toIndex": 19,
+              "direction": "forward",
+              "evidenceRef": null,
+              "lengthM": 7938.901584856251,
+              "fromXY": {
+                "x": 483056.1778198752,
+                "y": 581627.6786597576,
+                "z": 68.861
+              },
+              "toXY": {
+                "x": 486393.3327261163,
+                "y": 588586.5778039088,
+                "z": 62.906
+              }
+            },
+            {
+              "sourceId": 3032,
+              "idbutur": 908110037,
+              "tier": 0,
+              "fromIndex": 0,
+              "toIndex": 44,
+              "direction": "forward",
+              "evidenceRef": null,
+              "lengthM": 13057.699257849108,
+              "fromXY": {
+                "x": 486393.3327261163,
+                "y": 588586.5778039088,
+                "z": 62.906
+              },
+              "toXY": {
+                "x": 482023.45917943853,
+                "y": 600385.8749646149,
+                "z": 30.836
+              }
+            },
+            {
+              "sourceId": 3037,
+              "idbutur": 908130037,
+              "tier": 0,
+              "fromIndex": 0,
+              "toIndex": 26,
+              "direction": "forward",
+              "evidenceRef": null,
+              "lengthM": 8905.669113659013,
+              "fromXY": {
+                "x": 482023.45917943853,
+                "y": 600385.8749646149,
+                "z": 30.836
+              },
+              "toXY": {
+                "x": 481399.5047579531,
+                "y": 609091.4891276048,
+                "z": 11.622
+              }
+            },
+            {
+              "sourceId": 3036,
+              "idbutur": 908130037,
+              "tier": 0,
+              "fromIndex": 0,
+              "toIndex": 31,
+              "direction": "forward",
+              "evidenceRef": null,
+              "lengthM": 13909.307186786336,
+              "fromXY": {
+                "x": 481399.5047579531,
+                "y": 609091.4891276048,
+                "z": 11.6218
+              },
+              "toXY": {
+                "x": 488486.1024975342,
+                "y": 619634.6527304156,
+                "z": 29.104
+              }
+            },
+            {
+              "sourceId": 3035,
+              "idbutur": 908130037,
+              "tier": 0,
+              "fromIndex": 0,
+              "toIndex": 22,
+              "direction": "forward",
+              "evidenceRef": null,
+              "lengthM": 11839.99877414704,
+              "fromXY": {
+                "x": 488486.1024975342,
+                "y": 619634.6527304156,
+                "z": 29.1038
+              },
+              "toXY": {
+                "x": 499305.1128809087,
+                "y": 617273.6748062181,
+                "z": 12.949
+              }
+            },
+            {
+              "sourceId": 3277,
+              "idbutur": 908140037,
+              "tier": 0,
+              "fromIndex": 0,
+              "toIndex": 57,
+              "direction": "forward",
+              "evidenceRef": null,
+              "lengthM": 13442.652497817377,
+              "fromXY": {
+                "x": 499305.1128809087,
+                "y": 617273.6748062181,
+                "z": 12.949
+              },
+              "toXY": {
+                "x": 498168.16909601167,
+                "y": 629142.5136373807,
+                "z": 89.697
+              }
+            },
+            {
+              "sourceId": 3299,
+              "idbutur": 908140037,
+              "tier": 0,
+              "fromIndex": 0,
+              "toIndex": 32,
+              "direction": "forward",
+              "evidenceRef": null,
+              "lengthM": 7050.413880292572,
+              "fromXY": {
+                "x": 498168.16909601167,
+                "y": 629142.5136373807,
+                "z": 89.697
+              },
+              "toXY": {
+                "x": 503389.3146863935,
+                "y": 632158.736536352,
+                "z": 106.1303
+              }
+            },
+            {
+              "sourceId": 3503,
+              "idbutur": 908230037,
+              "tier": 0,
+              "fromIndex": 0,
+              "toIndex": 5,
+              "direction": "forward",
+              "evidenceRef": null,
+              "lengthM": 928.15482578006,
+              "fromXY": {
+                "x": 503389.3146863935,
+                "y": 632158.736536352,
+                "z": 106.1303
+              },
+              "toXY": {
+                "x": 504023.61409138027,
+                "y": 631526.9850077289,
+                "z": 93.2
+              }
+            },
+            {
+              "sourceId": 3240,
+              "idbutur": 976110037,
+              "tier": 0,
+              "fromIndex": 0,
+              "toIndex": 7,
+              "direction": "forward",
+              "evidenceRef": null,
+              "lengthM": 2197.9385384955144,
+              "fromXY": {
+                "x": 504023.61409138027,
+                "y": 631526.9850077289,
+                "z": 93.2
+              },
+              "toXY": {
+                "x": 504363.40707516135,
+                "y": 629407.7147442582,
+                "z": 20.6434
+              }
+            },
+            {
+              "sourceId": 3564,
+              "idbutur": 909310037,
+              "tier": 0,
+              "fromIndex": 0,
+              "toIndex": 8,
+              "direction": "forward",
+              "evidenceRef": null,
+              "lengthM": 1261.5684602380736,
+              "fromXY": {
+                "x": 504363.40707516135,
+                "y": 629407.7147442582,
+                "z": 20.6434
+              },
+              "toXY": {
+                "x": 504045.59366153413,
+                "y": 628249.567200915,
+                "z": 1.9142
+              }
+            },
+            {
+              "sourceId": 3562,
+              "idbutur": 909310037,
+              "tier": 0,
+              "fromIndex": 0,
+              "toIndex": 5,
+              "direction": "forward",
+              "evidenceRef": null,
+              "lengthM": 965.676367056921,
+              "fromXY": {
+                "x": 504045.59366153413,
+                "y": 628249.567200915,
+                "z": 1.9142
+              },
+              "toXY": {
+                "x": 503832.49988364556,
+                "y": 627319.183520853,
+                "z": 1.9522
+              }
+            },
+            {
+              "sourceId": 2953,
+              "idbutur": 909310037,
+              "tier": 0,
+              "fromIndex": 0,
+              "toIndex": 6,
+              "direction": "forward",
+              "evidenceRef": null,
+              "lengthM": 1061.984875008849,
+              "fromXY": {
+                "x": 503832.49988364556,
+                "y": 627319.183520853,
+                "z": 1.9522
+              },
+              "toXY": {
+                "x": 503593.3456220316,
+                "y": 626331.7266024393,
+                "z": 3.6042
+              }
+            },
+            {
+              "sourceId": 2958,
+              "idbutur": 909310037,
+              "tier": 0,
+              "fromIndex": 0,
+              "toIndex": 9,
+              "direction": "forward",
+              "evidenceRef": null,
+              "lengthM": 1497.7837133332098,
+              "fromXY": {
+                "x": 503593.3456220316,
+                "y": 626331.7266024393,
+                "z": 0
+              },
+              "toXY": {
+                "x": 504843.61433487985,
+                "y": 625663.4936915347,
+                "z": 0
+              }
+            },
+            {
+              "sourceId": 2738,
+              "idbutur": 909300037,
+              "tier": 0,
+              "fromIndex": 0,
+              "toIndex": 4,
+              "direction": "forward",
+              "evidenceRef": null,
+              "lengthM": 3878.9272589454276,
+              "fromXY": {
+                "x": 504843.61433487985,
+                "y": 625663.4936915347,
+                "z": 0
+              },
+              "toXY": {
+                "x": 508031.724339862,
+                "y": 623464.9934150446,
+                "z": 0
+              }
+            },
+            {
+              "sourceId": 2959,
+              "idbutur": 909340037,
+              "tier": 0,
+              "fromIndex": 0,
+              "toIndex": 3,
+              "direction": "forward",
+              "evidenceRef": null,
+              "lengthM": 629.5100076599267,
+              "fromXY": {
+                "x": 508031.724339862,
+                "y": 623464.9934150446,
+                "z": 0
+              },
+              "toXY": {
+                "x": 508417.58998584066,
+                "y": 622972.2148524141,
+                "z": 0
+              }
+            },
+            {
+              "sourceId": 2721,
+              "idbutur": 909300037,
+              "tier": 0,
+              "fromIndex": 0,
+              "toIndex": 7,
+              "direction": "forward",
+              "evidenceRef": null,
+              "lengthM": 7218.454832248002,
+              "fromXY": {
+                "x": 508417.58998584066,
+                "y": 622972.2148524141,
+                "z": 0
+              },
+              "toXY": {
+                "x": 514816.4186646313,
+                "y": 619681.5941554024,
+                "z": 0
+              }
+            },
+            {
+              "sourceId": 2978,
+              "idbutur": 909320037,
+              "tier": 0,
+              "fromIndex": 0,
+              "toIndex": 4,
+              "direction": "forward",
+              "evidenceRef": null,
+              "lengthM": 898.5583281390209,
+              "fromXY": {
+                "x": 514816.4186646313,
+                "y": 619681.5941554024,
+                "z": 0
+              },
+              "toXY": {
+                "x": 515664.0141726469,
+                "y": 619441.2911081915,
+                "z": 0
+              }
+            },
+            {
+              "sourceId": 3565,
+              "idbutur": 909320037,
+              "tier": 0,
+              "fromIndex": 3,
+              "toIndex": 4,
+              "direction": "forward",
+              "evidenceRef": null,
+              "lengthM": 16.203990467840043,
+              "fromXY": {
+                "x": 515664.0141726469,
+                "y": 619441.2911081915,
+                "z": 1.624
+              },
+              "toXY": {
+                "x": 515663.5227147562,
+                "y": 619425.0945722586,
+                "z": 1.4232
+              }
+            },
+            {
+              "sourceId": 15361,
+              "idbutur": 909320037,
+              "tier": 0,
+              "fromIndex": 0,
+              "toIndex": 1,
+              "direction": "forward",
+              "evidenceRef": null,
+              "lengthM": 380.6879834051957,
+              "fromXY": {
+                "x": 515663.5227147562,
+                "y": 619425.0945722586,
+                "z": 1.4232
+              },
+              "toXY": {
+                "x": 515656.6819679636,
+                "y": 619044.4680559826,
+                "z": 3.097
+              }
+            }
+          ]
+        },
+        {
+          "id": "west76:uncut",
+          "lengthM": 147571.30612358128
+        },
+        {
+          "id": "east82:uncut",
+          "lengthM": 158819.64516266342
+        },
+        {
+          "id": "east82:n-cut",
+          "lengthM": 1274027.4683853853
+        },
+        {
+          "id": "west76:n-cut",
+          "lengthM": 1419493.9985262954
+        }
+      ],
+      "offered": [
+        {
+          "id": "west76:local75",
+          "lengthM": 110584.86659500819,
+          "slices": [
+            {
+              "sourceId": 3067,
+              "idbutur": 908110037,
+              "tier": 0,
+              "fromIndex": 0,
+              "toIndex": 4,
+              "direction": "forward",
+              "evidenceRef": null,
+              "lengthM": 1582.3110946225809,
+              "fromXY": {
+                "x": 471554.28009680065,
+                "y": 583067.191825306,
+                "z": 0
+              },
+              "toXY": {
+                "x": 473119.8899884497,
+                "y": 582944.8419725783,
+                "z": 0
+              }
+            },
+            {
+              "sourceId": 3038,
+              "idbutur": 908110037,
+              "tier": 0,
+              "fromIndex": 0,
+              "toIndex": 42,
+              "direction": "forward",
+              "evidenceRef": null,
+              "lengthM": 11922.46402419989,
+              "fromXY": {
+                "x": 473119.8899884497,
+                "y": 582944.8419725783,
+                "z": 0
+              },
+              "toXY": {
+                "x": 483056.1778198752,
+                "y": 581627.6786597576,
+                "z": 0
+              }
+            },
+            {
+              "sourceId": 3066,
+              "idbutur": 908110037,
+              "tier": 0,
+              "fromIndex": 0,
+              "toIndex": 19,
+              "direction": "forward",
+              "evidenceRef": null,
+              "lengthM": 7938.901584856251,
+              "fromXY": {
+                "x": 483056.1778198752,
+                "y": 581627.6786597576,
+                "z": 68.861
+              },
+              "toXY": {
+                "x": 486393.3327261163,
+                "y": 588586.5778039088,
+                "z": 62.906
+              }
+            },
+            {
+              "sourceId": 3032,
+              "idbutur": 908110037,
+              "tier": 0,
+              "fromIndex": 0,
+              "toIndex": 44,
+              "direction": "forward",
+              "evidenceRef": null,
+              "lengthM": 13057.699257849108,
+              "fromXY": {
+                "x": 486393.3327261163,
+                "y": 588586.5778039088,
+                "z": 62.906
+              },
+              "toXY": {
+                "x": 482023.45917943853,
+                "y": 600385.8749646149,
+                "z": 30.836
+              }
+            },
+            {
+              "sourceId": 3037,
+              "idbutur": 908130037,
+              "tier": 0,
+              "fromIndex": 0,
+              "toIndex": 26,
+              "direction": "forward",
+              "evidenceRef": null,
+              "lengthM": 8905.669113659013,
+              "fromXY": {
+                "x": 482023.45917943853,
+                "y": 600385.8749646149,
+                "z": 30.836
+              },
+              "toXY": {
+                "x": 481399.5047579531,
+                "y": 609091.4891276048,
+                "z": 11.622
+              }
+            },
+            {
+              "sourceId": 3036,
+              "idbutur": 908130037,
+              "tier": 0,
+              "fromIndex": 0,
+              "toIndex": 31,
+              "direction": "forward",
+              "evidenceRef": null,
+              "lengthM": 13909.307186786336,
+              "fromXY": {
+                "x": 481399.5047579531,
+                "y": 609091.4891276048,
+                "z": 11.6218
+              },
+              "toXY": {
+                "x": 488486.1024975342,
+                "y": 619634.6527304156,
+                "z": 29.104
+              }
+            },
+            {
+              "sourceId": 3035,
+              "idbutur": 908130037,
+              "tier": 0,
+              "fromIndex": 0,
+              "toIndex": 22,
+              "direction": "forward",
+              "evidenceRef": null,
+              "lengthM": 11839.99877414704,
+              "fromXY": {
+                "x": 488486.1024975342,
+                "y": 619634.6527304156,
+                "z": 29.1038
+              },
+              "toXY": {
+                "x": 499305.1128809087,
+                "y": 617273.6748062181,
+                "z": 12.949
+              }
+            },
+            {
+              "sourceId": 3277,
+              "idbutur": 908140037,
+              "tier": 0,
+              "fromIndex": 0,
+              "toIndex": 57,
+              "direction": "forward",
+              "evidenceRef": null,
+              "lengthM": 13442.652497817377,
+              "fromXY": {
+                "x": 499305.1128809087,
+                "y": 617273.6748062181,
+                "z": 12.949
+              },
+              "toXY": {
+                "x": 498168.16909601167,
+                "y": 629142.5136373807,
+                "z": 89.697
+              }
+            },
+            {
+              "sourceId": 3299,
+              "idbutur": 908140037,
+              "tier": 0,
+              "fromIndex": 0,
+              "toIndex": 32,
+              "direction": "forward",
+              "evidenceRef": null,
+              "lengthM": 7050.413880292572,
+              "fromXY": {
+                "x": 498168.16909601167,
+                "y": 629142.5136373807,
+                "z": 89.697
+              },
+              "toXY": {
+                "x": 503389.3146863935,
+                "y": 632158.736536352,
+                "z": 106.1303
+              }
+            },
+            {
+              "sourceId": 3503,
+              "idbutur": 908230037,
+              "tier": 0,
+              "fromIndex": 0,
+              "toIndex": 5,
+              "direction": "forward",
+              "evidenceRef": null,
+              "lengthM": 928.15482578006,
+              "fromXY": {
+                "x": 503389.3146863935,
+                "y": 632158.736536352,
+                "z": 106.1303
+              },
+              "toXY": {
+                "x": 504023.61409138027,
+                "y": 631526.9850077289,
+                "z": 93.2
+              }
+            },
+            {
+              "sourceId": 3240,
+              "idbutur": 976110037,
+              "tier": 0,
+              "fromIndex": 0,
+              "toIndex": 7,
+              "direction": "forward",
+              "evidenceRef": null,
+              "lengthM": 2197.9385384955144,
+              "fromXY": {
+                "x": 504023.61409138027,
+                "y": 631526.9850077289,
+                "z": 93.2
+              },
+              "toXY": {
+                "x": 504363.40707516135,
+                "y": 629407.7147442582,
+                "z": 20.6434
+              }
+            },
+            {
+              "sourceId": 3564,
+              "idbutur": 909310037,
+              "tier": 0,
+              "fromIndex": 0,
+              "toIndex": 8,
+              "direction": "forward",
+              "evidenceRef": null,
+              "lengthM": 1261.5684602380736,
+              "fromXY": {
+                "x": 504363.40707516135,
+                "y": 629407.7147442582,
+                "z": 20.6434
+              },
+              "toXY": {
+                "x": 504045.59366153413,
+                "y": 628249.567200915,
+                "z": 1.9142
+              }
+            },
+            {
+              "sourceId": 3562,
+              "idbutur": 909310037,
+              "tier": 0,
+              "fromIndex": 0,
+              "toIndex": 5,
+              "direction": "forward",
+              "evidenceRef": null,
+              "lengthM": 965.676367056921,
+              "fromXY": {
+                "x": 504045.59366153413,
+                "y": 628249.567200915,
+                "z": 1.9142
+              },
+              "toXY": {
+                "x": 503832.49988364556,
+                "y": 627319.183520853,
+                "z": 1.9522
+              }
+            },
+            {
+              "sourceId": 2953,
+              "idbutur": 909310037,
+              "tier": 0,
+              "fromIndex": 0,
+              "toIndex": 6,
+              "direction": "forward",
+              "evidenceRef": null,
+              "lengthM": 1061.984875008849,
+              "fromXY": {
+                "x": 503832.49988364556,
+                "y": 627319.183520853,
+                "z": 1.9522
+              },
+              "toXY": {
+                "x": 503593.3456220316,
+                "y": 626331.7266024393,
+                "z": 3.6042
+              }
+            },
+            {
+              "sourceId": 2958,
+              "idbutur": 909310037,
+              "tier": 0,
+              "fromIndex": 0,
+              "toIndex": 9,
+              "direction": "forward",
+              "evidenceRef": null,
+              "lengthM": 1497.7837133332098,
+              "fromXY": {
+                "x": 503593.3456220316,
+                "y": 626331.7266024393,
+                "z": 0
+              },
+              "toXY": {
+                "x": 504843.61433487985,
+                "y": 625663.4936915347,
+                "z": 0
+              }
+            },
+            {
+              "sourceId": 2738,
+              "idbutur": 909300037,
+              "tier": 0,
+              "fromIndex": 0,
+              "toIndex": 4,
+              "direction": "forward",
+              "evidenceRef": null,
+              "lengthM": 3878.9272589454276,
+              "fromXY": {
+                "x": 504843.61433487985,
+                "y": 625663.4936915347,
+                "z": 0
+              },
+              "toXY": {
+                "x": 508031.724339862,
+                "y": 623464.9934150446,
+                "z": 0
+              }
+            },
+            {
+              "sourceId": 2959,
+              "idbutur": 909340037,
+              "tier": 0,
+              "fromIndex": 0,
+              "toIndex": 3,
+              "direction": "forward",
+              "evidenceRef": null,
+              "lengthM": 629.5100076599267,
+              "fromXY": {
+                "x": 508031.724339862,
+                "y": 623464.9934150446,
+                "z": 0
+              },
+              "toXY": {
+                "x": 508417.58998584066,
+                "y": 622972.2148524141,
+                "z": 0
+              }
+            },
+            {
+              "sourceId": 2721,
+              "idbutur": 909300037,
+              "tier": 0,
+              "fromIndex": 0,
+              "toIndex": 7,
+              "direction": "forward",
+              "evidenceRef": null,
+              "lengthM": 7218.454832248002,
+              "fromXY": {
+                "x": 508417.58998584066,
+                "y": 622972.2148524141,
+                "z": 0
+              },
+              "toXY": {
+                "x": 514816.4186646313,
+                "y": 619681.5941554024,
+                "z": 0
+              }
+            },
+            {
+              "sourceId": 2978,
+              "idbutur": 909320037,
+              "tier": 0,
+              "fromIndex": 0,
+              "toIndex": 4,
+              "direction": "forward",
+              "evidenceRef": null,
+              "lengthM": 898.5583281390209,
+              "fromXY": {
+                "x": 514816.4186646313,
+                "y": 619681.5941554024,
+                "z": 0
+              },
+              "toXY": {
+                "x": 515664.0141726469,
+                "y": 619441.2911081915,
+                "z": 0
+              }
+            },
+            {
+              "sourceId": 3565,
+              "idbutur": 909320037,
+              "tier": 0,
+              "fromIndex": 3,
+              "toIndex": 4,
+              "direction": "forward",
+              "evidenceRef": null,
+              "lengthM": 16.203990467840043,
+              "fromXY": {
+                "x": 515664.0141726469,
+                "y": 619441.2911081915,
+                "z": 1.624
+              },
+              "toXY": {
+                "x": 515663.5227147562,
+                "y": 619425.0945722586,
+                "z": 1.4232
+              }
+            },
+            {
+              "sourceId": 15361,
+              "idbutur": 909320037,
+              "tier": 0,
+              "fromIndex": 0,
+              "toIndex": 1,
+              "direction": "forward",
+              "evidenceRef": null,
+              "lengthM": 380.6879834051957,
+              "fromXY": {
+                "x": 515663.5227147562,
+                "y": 619425.0945722586,
+                "z": 1.4232
+              },
+              "toXY": {
+                "x": 515656.6819679636,
+                "y": 619044.4680559826,
+                "z": 3.097
+              }
+            }
+          ]
+        },
+        {
+          "id": "west76:uncut",
+          "lengthM": 147571.30612358128
+        },
+        {
+          "id": "east82:uncut",
+          "lengthM": 158819.64516266342
+        }
+      ]
+    }
+  ]
+}

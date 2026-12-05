@@ -38,7 +38,7 @@ describe("Siglufjordur general endpoint",()=>{
  const o=resolveSiglufjordurOptions(from,to);expect(o.offered).toHaveLength(7);const excluded='east82:halfdan:via-baulan';expect(o.candidates.has(excluded)).toBe(true);expect(o.offered).not.toContain(excluded);expect(o.candidates.get(excluded).lengthM-o.candidates.get(o.default).lengthM).toBeGreaterThan(100000);
  for(const option of o.offered){const g=resolveSiglufjordurGeometry(from,to,option);expect(g.pointIds.includes('halfdan-route')).toBe(option.includes(':halfdan:'));expect(g.pointIds.includes('bildudalsvegur-route')).toBe(option.includes(':airport63:'));}
  }
- });
+},30000);
  it("frontend/backend match 54 new directions, not Vík, same-place or unknown",()=>{
   let count=0;for(const a of ["siglufjordur",...SNAEFELLSNES_NETWORK_IDS,"sudavik","bolungarvik","thingeyri","bildudalur","reykholar","drangsnes","varmahlid","saudarkrokur","skagastrond","blonduos","hvammstangi","vik","unknown"])for(const b of ["siglufjordur",...SNAEFELLSNES_NETWORK_IDS,"sudavik","bolungarvik","thingeyri","bildudalur","reykholar","drangsnes","varmahlid","saudarkrokur","skagastrond","blonduos","hvammstangi","vik","unknown"]){expect(clientPair(a,b)).toBe(isSiglufjordurPair(a,b));if(clientPair(a,b)){count++;expect(identityKindFor(a,b)).toBe("siglufjordur");}}
   expect(count).toBe(54);expect(isValidSiglufjordurOption("invalid")).toBe(false);

@@ -39,6 +39,7 @@ export const WINTER_ROUTE_PLACES = [
   { id: "saudarkrokur", nameIs: "Sauðárkrókur", nameEn: "Sauðárkrókur", group: WINTER_ROUTE_GROUP_GENERAL },
   { id: "varmahlid", nameIs: "Varmahlíð", nameEn: "Varmahlíð", group: WINTER_ROUTE_GROUP_GENERAL },
   { id: "siglufjordur", nameIs: "Siglufjörður", nameEn: "Siglufjörður", group: WINTER_ROUTE_GROUP_GENERAL },
+  { id: "olafsfjordur", nameIs: "Ólafsfjörður", nameEn: "Ólafsfjörður", group: WINTER_ROUTE_GROUP_GENERAL },
   { id: "blonduos", nameIs: "Blönduós", nameEn: "Blönduós", group: WINTER_ROUTE_GROUP_GENERAL },
   { id: "hvammstangi", nameIs: "Hvammstangi", nameEn: "Hvammstangi", group: WINTER_ROUTE_GROUP_GENERAL },
   { id: "drangsnes", nameIs: "Drangsnes", nameEn: "Drangsnes", group: WINTER_ROUTE_GROUP_GENERAL },

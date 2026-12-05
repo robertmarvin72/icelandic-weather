@@ -1,4 +1,4 @@
-import { isSiglufjordurPair, isVarmahlidPair, isSaudarkrokurPair, isSkagastrondPair, isBlonduosPair, isHvammstangiPair, isDrangsnesPair, isReykholarPair, isBildudalurPair, isThingeyriPair, isBolungarvikPair, isSudavikPair, isSnaefellsnesPair } from "./winterRoutePairClassification.js";
+import { isOlafsfjordurPair, isSiglufjordurPair, isVarmahlidPair, isSaudarkrokurPair, isSkagastrondPair, isBlonduosPair, isHvammstangiPair, isDrangsnesPair, isReykholarPair, isBildudalurPair, isThingeyriPair, isBolungarvikPair, isSudavikPair, isSnaefellsnesPair } from "./winterRoutePairClassification.js";
 // src/pages/winterRoutePairParity.test.js
 // Ticket #503 ring-completion, P7 -- "Paritetspróf í repo (lokar S1 úr
 // ring-options)": a checked-in test that reads the pair allowlist from
@@ -99,7 +99,7 @@ function supportedAnyLayer(from, to) {
     frontendIsBridgePair(from, to) ||
     frontendIsMixedRingWestfjordsPair(from, to) ||
     frontendIsBorgarnesRingPair(from, to) ||
-    frontendIsAkranesNetworkPair(from, to) || isSnaefellsnesPair(from,to) || isSudavikPair(from,to) || isBolungarvikPair(from,to) || isThingeyriPair(from,to) || isBildudalurPair(from,to) || isReykholarPair(from,to) || isDrangsnesPair(from,to) || isHvammstangiPair(from,to) || isBlonduosPair(from,to) || isSkagastrondPair(from,to) || isSaudarkrokurPair(from,to) || isVarmahlidPair(from,to) || isSiglufjordurPair(from,to)
+    frontendIsAkranesNetworkPair(from, to) || isSnaefellsnesPair(from,to) || isSudavikPair(from,to) || isBolungarvikPair(from,to) || isThingeyriPair(from,to) || isBildudalurPair(from,to) || isReykholarPair(from,to) || isDrangsnesPair(from,to) || isHvammstangiPair(from,to) || isBlonduosPair(from,to) || isSkagastrondPair(from,to) || isSaudarkrokurPair(from,to) || isVarmahlidPair(from,to) || isSiglufjordurPair(from,to) || isOlafsfjordurPair(from,to)
   );
 }
 
@@ -446,12 +446,12 @@ describe("Ticket #493, akranes-network -- the 24 Akranes directions, a separate 
 // places, computed FROM WINTER_ROUTE_PLACES (not a hardcoded constant),
 // so this test documents the real current numbers rather than asserting
 // an unrelated fixed figure.
-describe("Ticket #492, direct-flow -- combined total across all 29 places (derived, not hardcoded)", () => {
-  it("has exactly 29 places", () => {
-    expect(ALL_PLACES).toHaveLength(29);
+describe("Ticket #492, direct-flow -- combined total across all 30 places (derived, not hardcoded)", () => {
+  it("has exactly 30 places", () => {
+    expect(ALL_PLACES).toHaveLength(30);
   });
 
-  it("812 directional pairs total, 757 supported including 54 Siglufjörður directions, 55 unsupported", () => {
+  it("870 directional pairs total, 813 supported including 56 Ólafsfjörður directions, 57 unsupported", () => {
     // Ticket #493 akranes-network -- adding the 14th place (Akranes)
     // adds 26 new ordered pairs (13 other places x 2 directions); 24 of
     // them are newly supported (12 ring/Borgarnes + 12 Westfjords
@@ -466,8 +466,8 @@ describe("Ticket #492, direct-flow -- combined total across all 29 places (deriv
         if (supportedAnyLayer(from, to)) supported += 1;
       }
     }
-    expect(total).toBe(812);
-    expect(supported).toBe(757);
-    expect(total - supported).toBe(55);
+    expect(total).toBe(870);
+    expect(supported).toBe(813);
+    expect(total - supported).toBe(57);
   });
 });

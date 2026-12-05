@@ -1,0 +1,52 @@
+[
+  {
+    "from": "olafsfjordur",
+    "to": "siglufjordur",
+    "geometryStatus": "geometry_only",
+    "option": "hedinsfjordur",
+    "options": [
+      "hedinsfjordur"
+    ],
+    "lengthM": 17809.35581650247,
+    "componentTiers": [
+      0
+    ],
+    "forecastAvailable": true,
+    "roadAvailable": true,
+    "pointIds": [
+      "olafsfjordur-route",
+      "siglufjordur-route"
+    ]
+  },
+  {
+    "from": "olafsfjordur",
+    "to": "reykjavik-raudavatn",
+    "geometryStatus": "geometry_only",
+    "option": "olaf:west76:via-holtavorduheidi",
+    "options": [
+      "olaf:west76:via-holtavorduheidi",
+      "olaf:east82:via-holtavorduheidi"
+    ],
+    "lengthM": 403082.38341695006,
+    "componentTiers": [
+      0,
+      2
+    ],
+    "forecastAvailable": true,
+    "roadAvailable": true,
+    "pointIds": [
+      "olafsfjordur-route",
+      "siglufjordur-route",
+      "varmahlid-route",
+      "langidalur-route",
+      "blonduos-route",
+      "gljufura-route",
+      "holtavorduheidi-route",
+      "nordura-route",
+      "borgarnes-hafnarfjall-route",
+      "grundartangi-route",
+      "borgarnes-kjalarnes-route",
+      "raudavatn-route"
+    ]
+  }
+]
