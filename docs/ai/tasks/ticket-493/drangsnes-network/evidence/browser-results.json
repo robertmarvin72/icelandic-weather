@@ -1,0 +1,220 @@
+[
+  {
+    "from": "drangsnes",
+    "to": "bildudalur",
+    "lang": "is",
+    "width": 360,
+    "pass": true,
+    "samePlace": true,
+    "options": 2,
+    "calls": [
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "drangsnes",
+          "to": "bildudalur"
+        },
+        "status": 200,
+        "selectedOption": "airport63:direct"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "drangsnes",
+          "to": "bildudalur",
+          "geometryId": "b06fb9c4ef9c41961ae7c66aec1a0ba0",
+          "option": "airport63:direct"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "airport63:direct",
+        "pointIds": [
+          "drangsnes-route",
+          "throskuldar-pass-route",
+          "throskuldar-south-route",
+          "klettshals-route",
+          "flokalundur-route",
+          "bildudalsvegur-route",
+          "bildudalur-route"
+        ]
+      },
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "drangsnes",
+          "to": "bildudalur",
+          "option": "halfdan:direct"
+        },
+        "status": 200,
+        "selectedOption": "halfdan:direct"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "drangsnes",
+          "to": "bildudalur",
+          "geometryId": "bcf8d249eeb8ec3e43c977429f4a35be",
+          "option": "halfdan:direct"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "halfdan:direct",
+        "pointIds": [
+          "drangsnes-route",
+          "throskuldar-pass-route",
+          "throskuldar-south-route",
+          "klettshals-route",
+          "flokalundur-route",
+          "kleifaheidi-route",
+          "miklidalur-route",
+          "halfdan-route",
+          "bildudalur-route"
+        ]
+      },
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "bildudalur",
+          "to": "drangsnes"
+        },
+        "status": 200,
+        "selectedOption": "airport63:direct"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "bildudalur",
+          "to": "drangsnes",
+          "geometryId": "6f04826ffa4726b800cb9486905e7f9e",
+          "option": "airport63:direct"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "airport63:direct",
+        "pointIds": [
+          "bildudalur-route",
+          "bildudalsvegur-route",
+          "flokalundur-route",
+          "klettshals-route",
+          "throskuldar-south-route",
+          "throskuldar-pass-route",
+          "drangsnes-route"
+        ]
+      }
+    ]
+  },
+  {
+    "from": "drangsnes",
+    "to": "stykkisholmur",
+    "lang": "en",
+    "width": 1280,
+    "pass": true,
+    "samePlace": true,
+    "options": 2,
+    "calls": [
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "drangsnes",
+          "to": "stykkisholmur"
+        },
+        "status": 200,
+        "selectedOption": "via-skogarstrond"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "drangsnes",
+          "to": "stykkisholmur",
+          "geometryId": "808b811e2f62728a67e8b5b5b9569989",
+          "option": "via-skogarstrond"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "via-skogarstrond",
+        "pointIds": [
+          "drangsnes-route",
+          "throskuldar-pass-route",
+          "throskuldar-south-route",
+          "gilsfjordur-route",
+          "svinadalur-route",
+          "budardalur-route",
+          "snaefellsnes-904340037-route",
+          "snaefellsnes-904320037-route",
+          "stykkisholmur-route"
+        ]
+      },
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "drangsnes",
+          "to": "stykkisholmur",
+          "option": "vegamot-baulan"
+        },
+        "status": 200,
+        "selectedOption": "vegamot-baulan"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "drangsnes",
+          "to": "stykkisholmur",
+          "geometryId": "6a79633e883504709dcdaaf5dd59e585",
+          "option": "vegamot-baulan"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "vegamot-baulan",
+        "pointIds": [
+          "drangsnes-route",
+          "throskuldar-pass-route",
+          "throskuldar-south-route",
+          "gilsfjordur-route",
+          "svinadalur-route",
+          "budardalur-route",
+          "brottubrekka-route",
+          "nordura-route",
+          "borgarnes-route",
+          "snaefellsnes-904260037-route",
+          "snaefellsnes-454040037-route",
+          "snaefellsnes-904270037-route",
+          "snaefellsnes-904330037-route",
+          "snaefellsnes-904320037-route",
+          "stykkisholmur-route"
+        ]
+      },
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "stykkisholmur",
+          "to": "drangsnes"
+        },
+        "status": 200,
+        "selectedOption": "via-skogarstrond"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "stykkisholmur",
+          "to": "drangsnes",
+          "geometryId": "f7cafade19816f79e1dc3557c6e04b30",
+          "option": "via-skogarstrond"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "via-skogarstrond",
+        "pointIds": [
+          "stykkisholmur-route",
+          "snaefellsnes-904320037-route",
+          "snaefellsnes-904340037-route",
+          "budardalur-route",
+          "svinadalur-route",
+          "gilsfjordur-route",
+          "throskuldar-south-route",
+          "throskuldar-pass-route",
+          "drangsnes-route"
+        ]
+      }
+    ]
+  }
+]

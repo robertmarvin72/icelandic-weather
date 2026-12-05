@@ -158,6 +158,7 @@ export function isValidAkranesOption(from, to, option) {
 // cross-tier shape, never folded into `isWinterRouteDataPair`). Used so
 // the UI can reject a malformed/blended response, not just a missing one.
 export function identityKindFor(from, to) {
+  if (isDrangsnesPair(from,to)) return "drangsnes";
   if (isReykholarPair(from,to)) return "reykholar";
   if (isBildudalurPair(from,to)) return "bildudalur";
   if (isThingeyriPair(from,to)) return "thingeyri";
@@ -223,3 +224,10 @@ export function isReykholarPair(from,to) {
 export function isValidReykholarOption(option) {
  return option==="halfdan:direct" || option==="airport63:direct" || isValidThingeyriOption(option);
 }
+
+// #493: Drangsnes extends the network without changing prior pair families.
+export function isDrangsnesPair(from,to) {
+ const other=from==="drangsnes"?to:to==="drangsnes"?from:null;
+ return ["sudavik","bolungarvik","thingeyri","bildudalur","reykholar"].includes(other) || SNAEFELLSNES_NETWORK_IDS.has(other);
+}
+export const isValidDrangsnesOption = isValidReykholarOption;

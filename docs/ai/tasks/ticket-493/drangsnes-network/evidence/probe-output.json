@@ -1,0 +1,3842 @@
+{
+  "source": {
+    "file": "docs/ai/tasks/ticket-501/owner-packages-2026-11-19/vegagerdin-ids/Vegagerdin-faerdferlar-WGS84.geojson",
+    "sha256": "cab197ad1bdff7d020a782418bb7dfbd7f44297d1e3875d13c36a8a9f57488f2"
+  },
+  "selection": {
+    "status": "SELECTED_PRODUCT_APPROACH",
+    "selection_basis": "MAP_PRODUCT_APPROVED_VIA_PROMPT",
+    "source": {
+      "database": "acquisition-raw",
+      "idferill": 3245,
+      "stored_field": "end",
+      "file": "docs/ai/tasks/ticket-500/acquisition/samples/raw-BATCH-4.json",
+      "sha256": "f39a5f68f96e85f93f08f3672f60d52ad1421dbffa727b03a09408fd71a95575",
+      "objectid": 6185,
+      "tier": -1
+    },
+    "wgs84": {
+      "latitude": 65.69125093,
+      "longitude": -21.44027942,
+      "crs": "EPSG:4326"
+    },
+    "access_status": "EXACT_GAP",
+    "approach_is": "Punktur á Aðalbraut við norðurhluta byggðar á Drangsnesi.",
+    "approach_en": "Point on Aðalbraut at the northern part of the settlement in Drangsnes.",
+    "map_recommendation_reason": "Vörupunktur valinn eftir Ripley kortaskoðun (MAP_PRODUCT_APPROVED_VIA_PROMPT); retained source-hnútur IDFERILL 3245 (OBJECTID 6185, tier -1, end). Kortastoð er fyrir vöruval, ekki staðfesting á ytri graph-tengingu, akstursstefnu eða bæjarmörkum. Access_status EXACT_GAP.",
+    "map_reference": "docs/ai/tasks/ticket-500/remaining-map-selection/map-review.md",
+    "map_observation": {
+      "source_role": "RIPLEY_VISUAL_CHECK",
+      "url": "https://www.openstreetmap.org/?mlat=65.69125093&mlon=-21.44027942#map=15/65.69/-21.443",
+      "observation": "Pinninn þar sem Aðalbraut/Drangsnesvegur645 liggur við norðurhluta byggðar; ekki fullyrðing um aðalinnkomu frá Hólmavík."
+    }
+  },
+  "endpoint": {
+    "placeId": "drangsnes",
+    "x": 387891.1750317418,
+    "y": 579232.2557657235
+  },
+  "endpointEvidence": {
+    "approvedObjectId": 6185,
+    "approvedTier": -1,
+    "approvedVertexCount": 19,
+    "ownerObjectId": 4098,
+    "ownerTier": 0,
+    "ownerVertexCount": 7,
+    "endpointSameXY": true,
+    "sourceZ": 36.1161
+  },
+  "entryMatches": [
+    {
+      "sourceId": 3890,
+      "vertexIndex": 0,
+      "vertexCount": 40
+    },
+    {
+      "sourceId": 3370,
+      "vertexIndex": 0,
+      "vertexCount": 43
+    },
+    {
+      "sourceId": 3347,
+      "vertexIndex": 56,
+      "vertexCount": 57
+    }
+  ],
+  "local": [
+    {
+      "sourceId": 3890,
+      "name": "Djúpvegur-Drangsnes",
+      "idbutur": 907100037,
+      "vertices": 40,
+      "lengthM": 7217.950944368698
+    },
+    {
+      "sourceId": 3185,
+      "name": "Djúpvegur-Drangsnes",
+      "idbutur": 907100037,
+      "vertices": 107,
+      "lengthM": 14554.833945024804
+    },
+    {
+      "sourceId": 3245,
+      "name": "Djúpvegur-Drangsnes",
+      "idbutur": 907100037,
+      "vertices": 7,
+      "lengthM": 756.2065029078294
+    }
+  ],
+  "localLengthM": 22528.99139230133,
+  "rows": [
+    {
+      "corridor": "shortest",
+      "from": "drangsnes",
+      "to": "budardalur",
+      "lengthM": 110387.13253639467,
+      "status": "geometry_only",
+      "slices": [
+        {
+          "sourceId": 3245,
+          "fromIndex": 6,
+          "toIndex": 0,
+          "lengthM": 756.2065029078292
+        },
+        {
+          "sourceId": 3185,
+          "fromIndex": 106,
+          "toIndex": 0,
+          "lengthM": 14554.833945024811
+        },
+        {
+          "sourceId": 3890,
+          "fromIndex": 39,
+          "toIndex": 0,
+          "lengthM": 7217.950944368701
+        },
+        {
+          "sourceId": 3347,
+          "fromIndex": 56,
+          "toIndex": 0,
+          "lengthM": 9677.793576475198
+        },
+        {
+          "sourceId": 3611,
+          "fromIndex": 26,
+          "toIndex": 0,
+          "lengthM": 5207.042945487037
+        },
+        {
+          "sourceId": 3324,
+          "fromIndex": 63,
+          "toIndex": 0,
+          "lengthM": 14778.722039470402
+        },
+        {
+          "sourceId": 3321,
+          "fromIndex": 47,
+          "toIndex": 0,
+          "lengthM": 10052.127494780467
+        },
+        {
+          "sourceId": 3755,
+          "fromIndex": 15,
+          "toIndex": 0,
+          "lengthM": 3155.644708935047
+        },
+        {
+          "sourceId": 3771,
+          "fromIndex": 18,
+          "toIndex": 0,
+          "lengthM": 3237.1769384425334
+        },
+        {
+          "sourceId": 3460,
+          "fromIndex": 20,
+          "toIndex": 0,
+          "lengthM": 5813.114142357455
+        },
+        {
+          "sourceId": 40961,
+          "fromIndex": 13,
+          "toIndex": 0,
+          "lengthM": 5445.571541548971
+        },
+        {
+          "sourceId": 3462,
+          "fromIndex": 22,
+          "toIndex": 0,
+          "lengthM": 5492.115360942814
+        },
+        {
+          "sourceId": 3247,
+          "fromIndex": 33,
+          "toIndex": 0,
+          "lengthM": 9237.61211774522
+        },
+        {
+          "sourceId": 3197,
+          "fromIndex": 45,
+          "toIndex": 0,
+          "lengthM": 15555.835029570295
+        },
+        {
+          "sourceId": 2769,
+          "fromIndex": 4,
+          "toIndex": 3,
+          "lengthM": 205.3852483378858
+        }
+      ]
+    },
+    {
+      "corridor": "shortest",
+      "from": "budardalur",
+      "to": "drangsnes",
+      "lengthM": 110387.13253639467,
+      "status": "geometry_only",
+      "slices": [
+        {
+          "sourceId": 2769,
+          "fromIndex": 3,
+          "toIndex": 4,
+          "lengthM": 205.3852483378858
+        },
+        {
+          "sourceId": 3197,
+          "fromIndex": 0,
+          "toIndex": 45,
+          "lengthM": 15555.835029570295
+        },
+        {
+          "sourceId": 3247,
+          "fromIndex": 0,
+          "toIndex": 33,
+          "lengthM": 9237.61211774522
+        },
+        {
+          "sourceId": 3462,
+          "fromIndex": 0,
+          "toIndex": 22,
+          "lengthM": 5492.115360942813
+        },
+        {
+          "sourceId": 40961,
+          "fromIndex": 0,
+          "toIndex": 13,
+          "lengthM": 5445.571541548972
+        },
+        {
+          "sourceId": 3460,
+          "fromIndex": 0,
+          "toIndex": 20,
+          "lengthM": 5813.1141423574545
+        },
+        {
+          "sourceId": 3771,
+          "fromIndex": 0,
+          "toIndex": 18,
+          "lengthM": 3237.1769384425324
+        },
+        {
+          "sourceId": 3755,
+          "fromIndex": 0,
+          "toIndex": 15,
+          "lengthM": 3155.6447089350468
+        },
+        {
+          "sourceId": 3321,
+          "fromIndex": 0,
+          "toIndex": 47,
+          "lengthM": 10052.127494780467
+        },
+        {
+          "sourceId": 3324,
+          "fromIndex": 0,
+          "toIndex": 63,
+          "lengthM": 14778.7220394704
+        },
+        {
+          "sourceId": 3611,
+          "fromIndex": 0,
+          "toIndex": 26,
+          "lengthM": 5207.042945487036
+        },
+        {
+          "sourceId": 3347,
+          "fromIndex": 0,
+          "toIndex": 56,
+          "lengthM": 9677.7935764752
+        },
+        {
+          "sourceId": 3890,
+          "fromIndex": 0,
+          "toIndex": 39,
+          "lengthM": 7217.950944368698
+        },
+        {
+          "sourceId": 3185,
+          "fromIndex": 0,
+          "toIndex": 106,
+          "lengthM": 14554.833945024804
+        },
+        {
+          "sourceId": 3245,
+          "fromIndex": 0,
+          "toIndex": 6,
+          "lengthM": 756.2065029078294
+        }
+      ]
+    },
+    {
+      "corridor": "shortest",
+      "from": "drangsnes",
+      "to": "flokalundur",
+      "lengthM": 186576.44519664985,
+      "status": "geometry_only",
+      "slices": [
+        {
+          "sourceId": 3245,
+          "fromIndex": 6,
+          "toIndex": 0,
+          "lengthM": 756.2065029078292
+        },
+        {
+          "sourceId": 3185,
+          "fromIndex": 106,
+          "toIndex": 0,
+          "lengthM": 14554.833945024811
+        },
+        {
+          "sourceId": 3890,
+          "fromIndex": 39,
+          "toIndex": 0,
+          "lengthM": 7217.950944368701
+        },
+        {
+          "sourceId": 3347,
+          "fromIndex": 56,
+          "toIndex": 0,
+          "lengthM": 9677.793576475198
+        },
+        {
+          "sourceId": 3611,
+          "fromIndex": 26,
+          "toIndex": 0,
+          "lengthM": 5207.042945487037
+        },
+        {
+          "sourceId": 3324,
+          "fromIndex": 63,
+          "toIndex": 0,
+          "lengthM": 14778.722039470402
+        },
+        {
+          "sourceId": 3321,
+          "fromIndex": 47,
+          "toIndex": 0,
+          "lengthM": 10052.127494780467
+        },
+        {
+          "sourceId": 3754,
+          "fromIndex": 0,
+          "toIndex": 61,
+          "lengthM": 12596.766075049592
+        },
+        {
+          "sourceId": 3750,
+          "fromIndex": 0,
+          "toIndex": 22,
+          "lengthM": 4171.815862211951
+        },
+        {
+          "sourceId": 49925,
+          "fromIndex": 0,
+          "toIndex": 48,
+          "lengthM": 10805.287312064998
+        },
+        {
+          "sourceId": -4,
+          "fromIndex": 0,
+          "toIndex": 1,
+          "lengthM": 0.0050234308413424035
+        },
+        {
+          "sourceId": 50566,
+          "fromIndex": 0,
+          "toIndex": 36,
+          "lengthM": 6887.6110260343785
+        },
+        {
+          "sourceId": 3678,
+          "fromIndex": 0,
+          "toIndex": 65,
+          "lengthM": 9203.16281783164
+        },
+        {
+          "sourceId": 3677,
+          "fromIndex": 0,
+          "toIndex": 55,
+          "lengthM": 11982.380979137859
+        },
+        {
+          "sourceId": 3675,
+          "fromIndex": 0,
+          "toIndex": 60,
+          "lengthM": 12811.99598342359
+        },
+        {
+          "sourceId": 3672,
+          "fromIndex": 0,
+          "toIndex": 66,
+          "lengthM": 11842.50461103098
+        },
+        {
+          "sourceId": 3651,
+          "fromIndex": 0,
+          "toIndex": 72,
+          "lengthM": 13131.73760122651
+        },
+        {
+          "sourceId": 3869,
+          "fromIndex": 0,
+          "toIndex": 53,
+          "lengthM": 10115.481122098186
+        },
+        {
+          "sourceId": 3868,
+          "fromIndex": 0,
+          "toIndex": 28,
+          "lengthM": 9494.925444171713
+        },
+        {
+          "sourceId": 3648,
+          "fromIndex": 0,
+          "toIndex": 50,
+          "lengthM": 11288.093890423123
+        }
+      ]
+    },
+    {
+      "corridor": "shortest",
+      "from": "flokalundur",
+      "to": "drangsnes",
+      "lengthM": 186576.4451966498,
+      "status": "geometry_only",
+      "slices": [
+        {
+          "sourceId": 3648,
+          "fromIndex": 50,
+          "toIndex": 0,
+          "lengthM": 11288.09389042312
+        },
+        {
+          "sourceId": 3868,
+          "fromIndex": 28,
+          "toIndex": 0,
+          "lengthM": 9494.92544417171
+        },
+        {
+          "sourceId": 3869,
+          "fromIndex": 53,
+          "toIndex": 0,
+          "lengthM": 10115.48112209819
+        },
+        {
+          "sourceId": 3651,
+          "fromIndex": 72,
+          "toIndex": 0,
+          "lengthM": 13131.737601226512
+        },
+        {
+          "sourceId": 3672,
+          "fromIndex": 66,
+          "toIndex": 0,
+          "lengthM": 11842.50461103098
+        },
+        {
+          "sourceId": 3675,
+          "fromIndex": 60,
+          "toIndex": 0,
+          "lengthM": 12811.995983423587
+        },
+        {
+          "sourceId": 3677,
+          "fromIndex": 55,
+          "toIndex": 0,
+          "lengthM": 11982.380979137855
+        },
+        {
+          "sourceId": 3678,
+          "fromIndex": 65,
+          "toIndex": 0,
+          "lengthM": 9203.162817831637
+        },
+        {
+          "sourceId": 50566,
+          "fromIndex": 36,
+          "toIndex": 0,
+          "lengthM": 6887.611026034375
+        },
+        {
+          "sourceId": -4,
+          "fromIndex": 1,
+          "toIndex": 0,
+          "lengthM": 0.0050234308413424035
+        },
+        {
+          "sourceId": 49925,
+          "fromIndex": 48,
+          "toIndex": 0,
+          "lengthM": 10805.287312064997
+        },
+        {
+          "sourceId": 3750,
+          "fromIndex": 22,
+          "toIndex": 0,
+          "lengthM": 4171.81586221195
+        },
+        {
+          "sourceId": 3754,
+          "fromIndex": 61,
+          "toIndex": 0,
+          "lengthM": 12596.766075049592
+        },
+        {
+          "sourceId": 3321,
+          "fromIndex": 0,
+          "toIndex": 47,
+          "lengthM": 10052.127494780467
+        },
+        {
+          "sourceId": 3324,
+          "fromIndex": 0,
+          "toIndex": 63,
+          "lengthM": 14778.7220394704
+        },
+        {
+          "sourceId": 3611,
+          "fromIndex": 0,
+          "toIndex": 26,
+          "lengthM": 5207.042945487036
+        },
+        {
+          "sourceId": 3347,
+          "fromIndex": 0,
+          "toIndex": 56,
+          "lengthM": 9677.7935764752
+        },
+        {
+          "sourceId": 3890,
+          "fromIndex": 0,
+          "toIndex": 39,
+          "lengthM": 7217.950944368698
+        },
+        {
+          "sourceId": 3185,
+          "fromIndex": 0,
+          "toIndex": 106,
+          "lengthM": 14554.833945024804
+        },
+        {
+          "sourceId": 3245,
+          "fromIndex": 0,
+          "toIndex": 6,
+          "lengthM": 756.2065029078294
+        }
+      ]
+    },
+    {
+      "corridor": "shortest",
+      "from": "drangsnes",
+      "to": "isafjordur",
+      "lengthM": 235470.7643298311,
+      "status": "geometry_only",
+      "slices": [
+        {
+          "sourceId": 3245,
+          "fromIndex": 6,
+          "toIndex": 0,
+          "lengthM": 756.2065029078292
+        },
+        {
+          "sourceId": 3185,
+          "fromIndex": 106,
+          "toIndex": 0,
+          "lengthM": 14554.833945024811
+        },
+        {
+          "sourceId": 3890,
+          "fromIndex": 39,
+          "toIndex": 0,
+          "lengthM": 7217.950944368701
+        },
+        {
+          "sourceId": 3370,
+          "fromIndex": 0,
+          "toIndex": 42,
+          "lengthM": 9980.330986146726
+        },
+        {
+          "sourceId": 53466,
+          "fromIndex": 0,
+          "toIndex": 14,
+          "lengthM": 2244.5178884436605
+        },
+        {
+          "sourceId": 3415,
+          "fromIndex": 0,
+          "toIndex": 23,
+          "lengthM": 5960.237921397553
+        },
+        {
+          "sourceId": 3418,
+          "fromIndex": 0,
+          "toIndex": 94,
+          "lengthM": 19387.649063061042
+        },
+        {
+          "sourceId": 3419,
+          "fromIndex": 0,
+          "toIndex": 50,
+          "lengthM": 11405.558287277276
+        },
+        {
+          "sourceId": 3605,
+          "fromIndex": 0,
+          "toIndex": 65,
+          "lengthM": 13542.070407189012
+        },
+        {
+          "sourceId": 3626,
+          "fromIndex": 0,
+          "toIndex": 58,
+          "lengthM": 15611.334806851384
+        },
+        {
+          "sourceId": 3195,
+          "fromIndex": 0,
+          "toIndex": 28,
+          "lengthM": 4518.672573448292
+        },
+        {
+          "sourceId": 3148,
+          "fromIndex": 0,
+          "toIndex": 29,
+          "lengthM": 4578.326397215857
+        },
+        {
+          "sourceId": 3194,
+          "fromIndex": 0,
+          "toIndex": 12,
+          "lengthM": 1785.3514505070084
+        },
+        {
+          "sourceId": 3220,
+          "fromIndex": 0,
+          "toIndex": 79,
+          "lengthM": 13136.333884659874
+        },
+        {
+          "sourceId": 3216,
+          "fromIndex": 0,
+          "toIndex": 67,
+          "lengthM": 13782.563742291286
+        },
+        {
+          "sourceId": 3217,
+          "fromIndex": 0,
+          "toIndex": 40,
+          "lengthM": 13682.808404927033
+        },
+        {
+          "sourceId": 3218,
+          "fromIndex": 0,
+          "toIndex": 39,
+          "lengthM": 11745.66988629055
+        },
+        {
+          "sourceId": 3244,
+          "fromIndex": 0,
+          "toIndex": 49,
+          "lengthM": 13820.056096489221
+        },
+        {
+          "sourceId": 3609,
+          "fromIndex": 0,
+          "toIndex": 52,
+          "lengthM": 13410.689779468814
+        },
+        {
+          "sourceId": 3629,
+          "fromIndex": 0,
+          "toIndex": 35,
+          "lengthM": 13567.233505089122
+        },
+        {
+          "sourceId": 3627,
+          "fromIndex": 0,
+          "toIndex": 30,
+          "lengthM": 9526.618069353492
+        },
+        {
+          "sourceId": 3535,
+          "fromIndex": 0,
+          "toIndex": 8,
+          "lengthM": 1742.427459552609
+        },
+        {
+          "sourceId": 3298,
+          "fromIndex": 0,
+          "toIndex": 41,
+          "lengthM": 8453.34127747848
+        },
+        {
+          "sourceId": 3392,
+          "fromIndex": 0,
+          "toIndex": 14,
+          "lengthM": 6296.4415877252995
+        },
+        {
+          "sourceId": 3830,
+          "fromIndex": 0,
+          "toIndex": 8,
+          "lengthM": 1633.1656889282926
+        },
+        {
+          "sourceId": 3833,
+          "fromIndex": 0,
+          "toIndex": 13,
+          "lengthM": 2260.265660631562
+        },
+        {
+          "sourceId": 3834,
+          "fromIndex": 0,
+          "toIndex": 5,
+          "lengthM": 870.1081131062895
+        }
+      ]
+    },
+    {
+      "corridor": "shortest",
+      "from": "isafjordur",
+      "to": "drangsnes",
+      "lengthM": 235470.7643298311,
+      "status": "geometry_only",
+      "slices": [
+        {
+          "sourceId": 3834,
+          "fromIndex": 5,
+          "toIndex": 0,
+          "lengthM": 870.1081131062895
+        },
+        {
+          "sourceId": 3833,
+          "fromIndex": 13,
+          "toIndex": 0,
+          "lengthM": 2260.265660631562
+        },
+        {
+          "sourceId": 3830,
+          "fromIndex": 8,
+          "toIndex": 0,
+          "lengthM": 1633.1656889282926
+        },
+        {
+          "sourceId": 3392,
+          "fromIndex": 14,
+          "toIndex": 0,
+          "lengthM": 6296.4415877253
+        },
+        {
+          "sourceId": 3298,
+          "fromIndex": 41,
+          "toIndex": 0,
+          "lengthM": 8453.341277478477
+        },
+        {
+          "sourceId": 3535,
+          "fromIndex": 8,
+          "toIndex": 0,
+          "lengthM": 1742.4274595526094
+        },
+        {
+          "sourceId": 3627,
+          "fromIndex": 30,
+          "toIndex": 0,
+          "lengthM": 9526.61806935349
+        },
+        {
+          "sourceId": 3629,
+          "fromIndex": 35,
+          "toIndex": 0,
+          "lengthM": 13567.233505089123
+        },
+        {
+          "sourceId": 3609,
+          "fromIndex": 52,
+          "toIndex": 0,
+          "lengthM": 13410.689779468818
+        },
+        {
+          "sourceId": 3244,
+          "fromIndex": 49,
+          "toIndex": 0,
+          "lengthM": 13820.056096489217
+        },
+        {
+          "sourceId": 3218,
+          "fromIndex": 39,
+          "toIndex": 0,
+          "lengthM": 11745.669886290549
+        },
+        {
+          "sourceId": 3217,
+          "fromIndex": 40,
+          "toIndex": 0,
+          "lengthM": 13682.808404927035
+        },
+        {
+          "sourceId": 3216,
+          "fromIndex": 67,
+          "toIndex": 0,
+          "lengthM": 13782.563742291277
+        },
+        {
+          "sourceId": 3220,
+          "fromIndex": 79,
+          "toIndex": 0,
+          "lengthM": 13136.333884659867
+        },
+        {
+          "sourceId": 3194,
+          "fromIndex": 12,
+          "toIndex": 0,
+          "lengthM": 1785.3514505070086
+        },
+        {
+          "sourceId": 3148,
+          "fromIndex": 29,
+          "toIndex": 0,
+          "lengthM": 4578.326397215858
+        },
+        {
+          "sourceId": 3195,
+          "fromIndex": 28,
+          "toIndex": 0,
+          "lengthM": 4518.6725734482925
+        },
+        {
+          "sourceId": 3626,
+          "fromIndex": 58,
+          "toIndex": 0,
+          "lengthM": 15611.334806851379
+        },
+        {
+          "sourceId": 3605,
+          "fromIndex": 65,
+          "toIndex": 0,
+          "lengthM": 13542.070407189009
+        },
+        {
+          "sourceId": 3419,
+          "fromIndex": 50,
+          "toIndex": 0,
+          "lengthM": 11405.558287277283
+        },
+        {
+          "sourceId": 3418,
+          "fromIndex": 94,
+          "toIndex": 0,
+          "lengthM": 19387.64906306105
+        },
+        {
+          "sourceId": 3415,
+          "fromIndex": 23,
+          "toIndex": 0,
+          "lengthM": 5960.237921397555
+        },
+        {
+          "sourceId": 53466,
+          "fromIndex": 14,
+          "toIndex": 0,
+          "lengthM": 2244.517888443661
+        },
+        {
+          "sourceId": 3370,
+          "fromIndex": 42,
+          "toIndex": 0,
+          "lengthM": 9980.330986146722
+        },
+        {
+          "sourceId": 3890,
+          "fromIndex": 0,
+          "toIndex": 39,
+          "lengthM": 7217.950944368698
+        },
+        {
+          "sourceId": 3185,
+          "fromIndex": 0,
+          "toIndex": 106,
+          "lengthM": 14554.833945024804
+        },
+        {
+          "sourceId": 3245,
+          "fromIndex": 0,
+          "toIndex": 6,
+          "lengthM": 756.2065029078294
+        }
+      ]
+    },
+    {
+      "corridor": "shortest",
+      "from": "drangsnes",
+      "to": "holmavik",
+      "lengthM": 32724.207946215192,
+      "status": "geometry_only",
+      "slices": [
+        {
+          "sourceId": 3245,
+          "fromIndex": 6,
+          "toIndex": 0,
+          "lengthM": 756.2065029078292
+        },
+        {
+          "sourceId": 3185,
+          "fromIndex": 106,
+          "toIndex": 0,
+          "lengthM": 14554.833945024811
+        },
+        {
+          "sourceId": 3890,
+          "fromIndex": 39,
+          "toIndex": 0,
+          "lengthM": 7217.950944368701
+        },
+        {
+          "sourceId": 3347,
+          "fromIndex": 56,
+          "toIndex": 0,
+          "lengthM": 9677.793576475198
+        },
+        {
+          "sourceId": 3883,
+          "fromIndex": 0,
+          "toIndex": 3,
+          "lengthM": 517.4229774386502
+        }
+      ]
+    },
+    {
+      "corridor": "shortest",
+      "from": "holmavik",
+      "to": "drangsnes",
+      "lengthM": 32724.20794621518,
+      "status": "geometry_only",
+      "slices": [
+        {
+          "sourceId": 3883,
+          "fromIndex": 3,
+          "toIndex": 0,
+          "lengthM": 517.4229774386502
+        },
+        {
+          "sourceId": 3347,
+          "fromIndex": 0,
+          "toIndex": 56,
+          "lengthM": 9677.7935764752
+        },
+        {
+          "sourceId": 3890,
+          "fromIndex": 0,
+          "toIndex": 39,
+          "lengthM": 7217.950944368698
+        },
+        {
+          "sourceId": 3185,
+          "fromIndex": 0,
+          "toIndex": 106,
+          "lengthM": 14554.833945024804
+        },
+        {
+          "sourceId": 3245,
+          "fromIndex": 0,
+          "toIndex": 6,
+          "lengthM": 756.2065029078294
+        }
+      ]
+    },
+    {
+      "corridor": "shortest",
+      "from": "drangsnes",
+      "to": "patreksfjordur",
+      "lengthM": 247976.54416177087,
+      "status": "geometry_only",
+      "slices": [
+        {
+          "sourceId": 3245,
+          "fromIndex": 6,
+          "toIndex": 0,
+          "lengthM": 756.2065029078292
+        },
+        {
+          "sourceId": 3185,
+          "fromIndex": 106,
+          "toIndex": 0,
+          "lengthM": 14554.833945024811
+        },
+        {
+          "sourceId": 3890,
+          "fromIndex": 39,
+          "toIndex": 0,
+          "lengthM": 7217.950944368701
+        },
+        {
+          "sourceId": 3347,
+          "fromIndex": 56,
+          "toIndex": 0,
+          "lengthM": 9677.793576475198
+        },
+        {
+          "sourceId": 3611,
+          "fromIndex": 26,
+          "toIndex": 0,
+          "lengthM": 5207.042945487037
+        },
+        {
+          "sourceId": 3324,
+          "fromIndex": 63,
+          "toIndex": 0,
+          "lengthM": 14778.722039470402
+        },
+        {
+          "sourceId": 3321,
+          "fromIndex": 47,
+          "toIndex": 0,
+          "lengthM": 10052.127494780467
+        },
+        {
+          "sourceId": 3754,
+          "fromIndex": 0,
+          "toIndex": 61,
+          "lengthM": 12596.766075049592
+        },
+        {
+          "sourceId": 3750,
+          "fromIndex": 0,
+          "toIndex": 22,
+          "lengthM": 4171.815862211951
+        },
+        {
+          "sourceId": 49925,
+          "fromIndex": 0,
+          "toIndex": 48,
+          "lengthM": 10805.287312064998
+        },
+        {
+          "sourceId": -4,
+          "fromIndex": 0,
+          "toIndex": 1,
+          "lengthM": 0.0050234308413424035
+        },
+        {
+          "sourceId": 50566,
+          "fromIndex": 0,
+          "toIndex": 36,
+          "lengthM": 6887.6110260343785
+        },
+        {
+          "sourceId": 3678,
+          "fromIndex": 0,
+          "toIndex": 65,
+          "lengthM": 9203.16281783164
+        },
+        {
+          "sourceId": 3677,
+          "fromIndex": 0,
+          "toIndex": 55,
+          "lengthM": 11982.380979137859
+        },
+        {
+          "sourceId": 3675,
+          "fromIndex": 0,
+          "toIndex": 60,
+          "lengthM": 12811.99598342359
+        },
+        {
+          "sourceId": 3672,
+          "fromIndex": 0,
+          "toIndex": 66,
+          "lengthM": 11842.50461103098
+        },
+        {
+          "sourceId": 3651,
+          "fromIndex": 0,
+          "toIndex": 72,
+          "lengthM": 13131.73760122651
+        },
+        {
+          "sourceId": 3869,
+          "fromIndex": 0,
+          "toIndex": 53,
+          "lengthM": 10115.481122098186
+        },
+        {
+          "sourceId": 3868,
+          "fromIndex": 0,
+          "toIndex": 28,
+          "lengthM": 9494.925444171713
+        },
+        {
+          "sourceId": 3648,
+          "fromIndex": 0,
+          "toIndex": 53,
+          "lengthM": 11634.866755268158
+        },
+        {
+          "sourceId": 3698,
+          "fromIndex": 0,
+          "toIndex": 22,
+          "lengthM": 5646.158687482471
+        },
+        {
+          "sourceId": 3339,
+          "fromIndex": 0,
+          "toIndex": 53,
+          "lengthM": 14640.581746523452
+        },
+        {
+          "sourceId": 3334,
+          "fromIndex": 0,
+          "toIndex": 49,
+          "lengthM": 15214.557263002343
+        },
+        {
+          "sourceId": 3332,
+          "fromIndex": 0,
+          "toIndex": 69,
+          "lengthM": 12004.248378096256
+        },
+        {
+          "sourceId": 2271,
+          "fromIndex": 0,
+          "toIndex": 59,
+          "lengthM": 12163.1422861522
+        },
+        {
+          "sourceId": -5,
+          "fromIndex": 0,
+          "toIndex": 1,
+          "lengthM": 4.39318262751713
+        },
+        {
+          "sourceId": 53127,
+          "fromIndex": 0,
+          "toIndex": 7,
+          "lengthM": 1380.244556391751
+        }
+      ]
+    },
+    {
+      "corridor": "shortest",
+      "from": "patreksfjordur",
+      "to": "drangsnes",
+      "lengthM": 247976.54416177078,
+      "status": "geometry_only",
+      "slices": [
+        {
+          "sourceId": 53127,
+          "fromIndex": 7,
+          "toIndex": 0,
+          "lengthM": 1380.244556391751
+        },
+        {
+          "sourceId": -5,
+          "fromIndex": 1,
+          "toIndex": 0,
+          "lengthM": 4.39318262751713
+        },
+        {
+          "sourceId": 2271,
+          "fromIndex": 59,
+          "toIndex": 0,
+          "lengthM": 12163.1422861522
+        },
+        {
+          "sourceId": 3332,
+          "fromIndex": 69,
+          "toIndex": 0,
+          "lengthM": 12004.248378096256
+        },
+        {
+          "sourceId": 3334,
+          "fromIndex": 49,
+          "toIndex": 0,
+          "lengthM": 15214.557263002342
+        },
+        {
+          "sourceId": 3339,
+          "fromIndex": 53,
+          "toIndex": 0,
+          "lengthM": 14640.581746523452
+        },
+        {
+          "sourceId": 3698,
+          "fromIndex": 22,
+          "toIndex": 0,
+          "lengthM": 5646.158687482472
+        },
+        {
+          "sourceId": 3648,
+          "fromIndex": 53,
+          "toIndex": 0,
+          "lengthM": 11634.866755268155
+        },
+        {
+          "sourceId": 3868,
+          "fromIndex": 28,
+          "toIndex": 0,
+          "lengthM": 9494.92544417171
+        },
+        {
+          "sourceId": 3869,
+          "fromIndex": 53,
+          "toIndex": 0,
+          "lengthM": 10115.48112209819
+        },
+        {
+          "sourceId": 3651,
+          "fromIndex": 72,
+          "toIndex": 0,
+          "lengthM": 13131.737601226512
+        },
+        {
+          "sourceId": 3672,
+          "fromIndex": 66,
+          "toIndex": 0,
+          "lengthM": 11842.50461103098
+        },
+        {
+          "sourceId": 3675,
+          "fromIndex": 60,
+          "toIndex": 0,
+          "lengthM": 12811.995983423587
+        },
+        {
+          "sourceId": 3677,
+          "fromIndex": 55,
+          "toIndex": 0,
+          "lengthM": 11982.380979137855
+        },
+        {
+          "sourceId": 3678,
+          "fromIndex": 65,
+          "toIndex": 0,
+          "lengthM": 9203.162817831637
+        },
+        {
+          "sourceId": 50566,
+          "fromIndex": 36,
+          "toIndex": 0,
+          "lengthM": 6887.611026034375
+        },
+        {
+          "sourceId": -4,
+          "fromIndex": 1,
+          "toIndex": 0,
+          "lengthM": 0.0050234308413424035
+        },
+        {
+          "sourceId": 49925,
+          "fromIndex": 48,
+          "toIndex": 0,
+          "lengthM": 10805.287312064997
+        },
+        {
+          "sourceId": 3750,
+          "fromIndex": 22,
+          "toIndex": 0,
+          "lengthM": 4171.81586221195
+        },
+        {
+          "sourceId": 3754,
+          "fromIndex": 61,
+          "toIndex": 0,
+          "lengthM": 12596.766075049592
+        },
+        {
+          "sourceId": 3321,
+          "fromIndex": 0,
+          "toIndex": 47,
+          "lengthM": 10052.127494780467
+        },
+        {
+          "sourceId": 3324,
+          "fromIndex": 0,
+          "toIndex": 63,
+          "lengthM": 14778.7220394704
+        },
+        {
+          "sourceId": 3611,
+          "fromIndex": 0,
+          "toIndex": 26,
+          "lengthM": 5207.042945487036
+        },
+        {
+          "sourceId": 3347,
+          "fromIndex": 0,
+          "toIndex": 56,
+          "lengthM": 9677.7935764752
+        },
+        {
+          "sourceId": 3890,
+          "fromIndex": 0,
+          "toIndex": 39,
+          "lengthM": 7217.950944368698
+        },
+        {
+          "sourceId": 3185,
+          "fromIndex": 0,
+          "toIndex": 106,
+          "lengthM": 14554.833945024804
+        },
+        {
+          "sourceId": 3245,
+          "fromIndex": 0,
+          "toIndex": 6,
+          "lengthM": 756.2065029078294
+        }
+      ]
+    },
+    {
+      "corridor": "shortest",
+      "from": "drangsnes",
+      "to": "talknafjordur",
+      "lengthM": 247456.30031571173,
+      "status": "geometry_only",
+      "slices": [
+        {
+          "sourceId": 3245,
+          "fromIndex": 6,
+          "toIndex": 0,
+          "lengthM": 756.2065029078292
+        },
+        {
+          "sourceId": 3185,
+          "fromIndex": 106,
+          "toIndex": 0,
+          "lengthM": 14554.833945024811
+        },
+        {
+          "sourceId": 3890,
+          "fromIndex": 39,
+          "toIndex": 0,
+          "lengthM": 7217.950944368701
+        },
+        {
+          "sourceId": 3347,
+          "fromIndex": 56,
+          "toIndex": 0,
+          "lengthM": 9677.793576475198
+        },
+        {
+          "sourceId": 3611,
+          "fromIndex": 26,
+          "toIndex": 0,
+          "lengthM": 5207.042945487037
+        },
+        {
+          "sourceId": 3324,
+          "fromIndex": 63,
+          "toIndex": 0,
+          "lengthM": 14778.722039470402
+        },
+        {
+          "sourceId": 3321,
+          "fromIndex": 47,
+          "toIndex": 0,
+          "lengthM": 10052.127494780467
+        },
+        {
+          "sourceId": 3754,
+          "fromIndex": 0,
+          "toIndex": 61,
+          "lengthM": 12596.766075049592
+        },
+        {
+          "sourceId": 3750,
+          "fromIndex": 0,
+          "toIndex": 22,
+          "lengthM": 4171.815862211951
+        },
+        {
+          "sourceId": 49925,
+          "fromIndex": 0,
+          "toIndex": 48,
+          "lengthM": 10805.287312064998
+        },
+        {
+          "sourceId": -4,
+          "fromIndex": 0,
+          "toIndex": 1,
+          "lengthM": 0.0050234308413424035
+        },
+        {
+          "sourceId": 50566,
+          "fromIndex": 0,
+          "toIndex": 36,
+          "lengthM": 6887.6110260343785
+        },
+        {
+          "sourceId": 3678,
+          "fromIndex": 0,
+          "toIndex": 65,
+          "lengthM": 9203.16281783164
+        },
+        {
+          "sourceId": 3677,
+          "fromIndex": 0,
+          "toIndex": 55,
+          "lengthM": 11982.380979137859
+        },
+        {
+          "sourceId": 3675,
+          "fromIndex": 0,
+          "toIndex": 60,
+          "lengthM": 12811.99598342359
+        },
+        {
+          "sourceId": 3672,
+          "fromIndex": 0,
+          "toIndex": 66,
+          "lengthM": 11842.50461103098
+        },
+        {
+          "sourceId": 3651,
+          "fromIndex": 0,
+          "toIndex": 72,
+          "lengthM": 13131.73760122651
+        },
+        {
+          "sourceId": 3869,
+          "fromIndex": 0,
+          "toIndex": 53,
+          "lengthM": 10115.481122098186
+        },
+        {
+          "sourceId": 3868,
+          "fromIndex": 0,
+          "toIndex": 28,
+          "lengthM": 9494.925444171713
+        },
+        {
+          "sourceId": 3648,
+          "fromIndex": 0,
+          "toIndex": 53,
+          "lengthM": 11634.866755268158
+        },
+        {
+          "sourceId": 3009,
+          "fromIndex": 0,
+          "toIndex": 39,
+          "lengthM": 7467.86597005261
+        },
+        {
+          "sourceId": 2318,
+          "fromIndex": 66,
+          "toIndex": 0,
+          "lengthM": 8696.582061850468
+        },
+        {
+          "sourceId": 2319,
+          "fromIndex": 79,
+          "toIndex": 0,
+          "lengthM": 14453.22779225758
+        },
+        {
+          "sourceId": 2997,
+          "fromIndex": 22,
+          "toIndex": 0,
+          "lengthM": 3122.5272784014887
+        },
+        {
+          "sourceId": 34243,
+          "fromIndex": 13,
+          "toIndex": 0,
+          "lengthM": 3034.9766615033786
+        },
+        {
+          "sourceId": 3111,
+          "fromIndex": 34,
+          "toIndex": 0,
+          "lengthM": 6325.6434987774865
+        },
+        {
+          "sourceId": 2088,
+          "fromIndex": 93,
+          "toIndex": 0,
+          "lengthM": 14539.0636152317
+        },
+        {
+          "sourceId": 2889,
+          "fromIndex": 0,
+          "toIndex": 12,
+          "lengthM": 2893.1953761421687
+        }
+      ]
+    },
+    {
+      "corridor": "shortest",
+      "from": "talknafjordur",
+      "to": "drangsnes",
+      "lengthM": 247456.30031571168,
+      "status": "geometry_only",
+      "slices": [
+        {
+          "sourceId": 2889,
+          "fromIndex": 12,
+          "toIndex": 0,
+          "lengthM": 2893.1953761421687
+        },
+        {
+          "sourceId": 2088,
+          "fromIndex": 0,
+          "toIndex": 93,
+          "lengthM": 14539.063615231698
+        },
+        {
+          "sourceId": 3111,
+          "fromIndex": 0,
+          "toIndex": 34,
+          "lengthM": 6325.643498777484
+        },
+        {
+          "sourceId": 34243,
+          "fromIndex": 0,
+          "toIndex": 13,
+          "lengthM": 3034.976661503379
+        },
+        {
+          "sourceId": 2997,
+          "fromIndex": 0,
+          "toIndex": 22,
+          "lengthM": 3122.527278401489
+        },
+        {
+          "sourceId": 2319,
+          "fromIndex": 0,
+          "toIndex": 79,
+          "lengthM": 14453.227792257578
+        },
+        {
+          "sourceId": 2318,
+          "fromIndex": 0,
+          "toIndex": 66,
+          "lengthM": 8696.582061850471
+        },
+        {
+          "sourceId": 3009,
+          "fromIndex": 39,
+          "toIndex": 0,
+          "lengthM": 7467.8659700526105
+        },
+        {
+          "sourceId": 3648,
+          "fromIndex": 53,
+          "toIndex": 0,
+          "lengthM": 11634.866755268155
+        },
+        {
+          "sourceId": 3868,
+          "fromIndex": 28,
+          "toIndex": 0,
+          "lengthM": 9494.92544417171
+        },
+        {
+          "sourceId": 3869,
+          "fromIndex": 53,
+          "toIndex": 0,
+          "lengthM": 10115.48112209819
+        },
+        {
+          "sourceId": 3651,
+          "fromIndex": 72,
+          "toIndex": 0,
+          "lengthM": 13131.737601226512
+        },
+        {
+          "sourceId": 3672,
+          "fromIndex": 66,
+          "toIndex": 0,
+          "lengthM": 11842.50461103098
+        },
+        {
+          "sourceId": 3675,
+          "fromIndex": 60,
+          "toIndex": 0,
+          "lengthM": 12811.995983423587
+        },
+        {
+          "sourceId": 3677,
+          "fromIndex": 55,
+          "toIndex": 0,
+          "lengthM": 11982.380979137855
+        },
+        {
+          "sourceId": 3678,
+          "fromIndex": 65,
+          "toIndex": 0,
+          "lengthM": 9203.162817831637
+        },
+        {
+          "sourceId": 50566,
+          "fromIndex": 36,
+          "toIndex": 0,
+          "lengthM": 6887.611026034375
+        },
+        {
+          "sourceId": -4,
+          "fromIndex": 1,
+          "toIndex": 0,
+          "lengthM": 0.0050234308413424035
+        },
+        {
+          "sourceId": 49925,
+          "fromIndex": 48,
+          "toIndex": 0,
+          "lengthM": 10805.287312064997
+        },
+        {
+          "sourceId": 3750,
+          "fromIndex": 22,
+          "toIndex": 0,
+          "lengthM": 4171.81586221195
+        },
+        {
+          "sourceId": 3754,
+          "fromIndex": 61,
+          "toIndex": 0,
+          "lengthM": 12596.766075049592
+        },
+        {
+          "sourceId": 3321,
+          "fromIndex": 0,
+          "toIndex": 47,
+          "lengthM": 10052.127494780467
+        },
+        {
+          "sourceId": 3324,
+          "fromIndex": 0,
+          "toIndex": 63,
+          "lengthM": 14778.7220394704
+        },
+        {
+          "sourceId": 3611,
+          "fromIndex": 0,
+          "toIndex": 26,
+          "lengthM": 5207.042945487036
+        },
+        {
+          "sourceId": 3347,
+          "fromIndex": 0,
+          "toIndex": 56,
+          "lengthM": 9677.7935764752
+        },
+        {
+          "sourceId": 3890,
+          "fromIndex": 0,
+          "toIndex": 39,
+          "lengthM": 7217.950944368698
+        },
+        {
+          "sourceId": 3185,
+          "fromIndex": 0,
+          "toIndex": 106,
+          "lengthM": 14554.833945024804
+        },
+        {
+          "sourceId": 3245,
+          "fromIndex": 0,
+          "toIndex": 6,
+          "lengthM": 756.2065029078294
+        }
+      ]
+    },
+    {
+      "corridor": "shortest",
+      "from": "drangsnes",
+      "to": "sudavik",
+      "lengthM": 214215.01454240855,
+      "status": "geometry_only",
+      "slices": [
+        {
+          "sourceId": 3245,
+          "fromIndex": 6,
+          "toIndex": 0,
+          "lengthM": 756.2065029078292
+        },
+        {
+          "sourceId": 3185,
+          "fromIndex": 106,
+          "toIndex": 0,
+          "lengthM": 14554.833945024811
+        },
+        {
+          "sourceId": 3890,
+          "fromIndex": 39,
+          "toIndex": 0,
+          "lengthM": 7217.950944368701
+        },
+        {
+          "sourceId": 3370,
+          "fromIndex": 0,
+          "toIndex": 42,
+          "lengthM": 9980.330986146726
+        },
+        {
+          "sourceId": 53466,
+          "fromIndex": 0,
+          "toIndex": 14,
+          "lengthM": 2244.5178884436605
+        },
+        {
+          "sourceId": 3415,
+          "fromIndex": 0,
+          "toIndex": 23,
+          "lengthM": 5960.237921397553
+        },
+        {
+          "sourceId": 3418,
+          "fromIndex": 0,
+          "toIndex": 94,
+          "lengthM": 19387.649063061042
+        },
+        {
+          "sourceId": 3419,
+          "fromIndex": 0,
+          "toIndex": 50,
+          "lengthM": 11405.558287277276
+        },
+        {
+          "sourceId": 3605,
+          "fromIndex": 0,
+          "toIndex": 65,
+          "lengthM": 13542.070407189012
+        },
+        {
+          "sourceId": 3626,
+          "fromIndex": 0,
+          "toIndex": 58,
+          "lengthM": 15611.334806851384
+        },
+        {
+          "sourceId": 3195,
+          "fromIndex": 0,
+          "toIndex": 28,
+          "lengthM": 4518.672573448292
+        },
+        {
+          "sourceId": 3148,
+          "fromIndex": 0,
+          "toIndex": 29,
+          "lengthM": 4578.326397215857
+        },
+        {
+          "sourceId": 3194,
+          "fromIndex": 0,
+          "toIndex": 12,
+          "lengthM": 1785.3514505070084
+        },
+        {
+          "sourceId": 3220,
+          "fromIndex": 0,
+          "toIndex": 79,
+          "lengthM": 13136.333884659874
+        },
+        {
+          "sourceId": 3216,
+          "fromIndex": 0,
+          "toIndex": 67,
+          "lengthM": 13782.563742291286
+        },
+        {
+          "sourceId": 3217,
+          "fromIndex": 0,
+          "toIndex": 40,
+          "lengthM": 13682.808404927033
+        },
+        {
+          "sourceId": 3218,
+          "fromIndex": 0,
+          "toIndex": 39,
+          "lengthM": 11745.66988629055
+        },
+        {
+          "sourceId": 3244,
+          "fromIndex": 0,
+          "toIndex": 49,
+          "lengthM": 13820.056096489221
+        },
+        {
+          "sourceId": 3609,
+          "fromIndex": 0,
+          "toIndex": 52,
+          "lengthM": 13410.689779468814
+        },
+        {
+          "sourceId": 3629,
+          "fromIndex": 0,
+          "toIndex": 35,
+          "lengthM": 13567.233505089122
+        },
+        {
+          "sourceId": 3627,
+          "fromIndex": 0,
+          "toIndex": 30,
+          "lengthM": 9526.618069353492
+        }
+      ]
+    },
+    {
+      "corridor": "shortest",
+      "from": "sudavik",
+      "to": "drangsnes",
+      "lengthM": 214215.01454240852,
+      "status": "geometry_only",
+      "slices": [
+        {
+          "sourceId": 3627,
+          "fromIndex": 30,
+          "toIndex": 0,
+          "lengthM": 9526.61806935349
+        },
+        {
+          "sourceId": 3629,
+          "fromIndex": 35,
+          "toIndex": 0,
+          "lengthM": 13567.233505089123
+        },
+        {
+          "sourceId": 3609,
+          "fromIndex": 52,
+          "toIndex": 0,
+          "lengthM": 13410.689779468818
+        },
+        {
+          "sourceId": 3244,
+          "fromIndex": 49,
+          "toIndex": 0,
+          "lengthM": 13820.056096489217
+        },
+        {
+          "sourceId": 3218,
+          "fromIndex": 39,
+          "toIndex": 0,
+          "lengthM": 11745.669886290549
+        },
+        {
+          "sourceId": 3217,
+          "fromIndex": 40,
+          "toIndex": 0,
+          "lengthM": 13682.808404927035
+        },
+        {
+          "sourceId": 3216,
+          "fromIndex": 67,
+          "toIndex": 0,
+          "lengthM": 13782.563742291277
+        },
+        {
+          "sourceId": 3220,
+          "fromIndex": 79,
+          "toIndex": 0,
+          "lengthM": 13136.333884659867
+        },
+        {
+          "sourceId": 3194,
+          "fromIndex": 12,
+          "toIndex": 0,
+          "lengthM": 1785.3514505070086
+        },
+        {
+          "sourceId": 3148,
+          "fromIndex": 29,
+          "toIndex": 0,
+          "lengthM": 4578.326397215858
+        },
+        {
+          "sourceId": 3195,
+          "fromIndex": 28,
+          "toIndex": 0,
+          "lengthM": 4518.6725734482925
+        },
+        {
+          "sourceId": 3626,
+          "fromIndex": 58,
+          "toIndex": 0,
+          "lengthM": 15611.334806851379
+        },
+        {
+          "sourceId": 3605,
+          "fromIndex": 65,
+          "toIndex": 0,
+          "lengthM": 13542.070407189009
+        },
+        {
+          "sourceId": 3419,
+          "fromIndex": 50,
+          "toIndex": 0,
+          "lengthM": 11405.558287277283
+        },
+        {
+          "sourceId": 3418,
+          "fromIndex": 94,
+          "toIndex": 0,
+          "lengthM": 19387.64906306105
+        },
+        {
+          "sourceId": 3415,
+          "fromIndex": 23,
+          "toIndex": 0,
+          "lengthM": 5960.237921397555
+        },
+        {
+          "sourceId": 53466,
+          "fromIndex": 14,
+          "toIndex": 0,
+          "lengthM": 2244.517888443661
+        },
+        {
+          "sourceId": 3370,
+          "fromIndex": 42,
+          "toIndex": 0,
+          "lengthM": 9980.330986146722
+        },
+        {
+          "sourceId": 3890,
+          "fromIndex": 0,
+          "toIndex": 39,
+          "lengthM": 7217.950944368698
+        },
+        {
+          "sourceId": 3185,
+          "fromIndex": 0,
+          "toIndex": 106,
+          "lengthM": 14554.833945024804
+        },
+        {
+          "sourceId": 3245,
+          "fromIndex": 0,
+          "toIndex": 6,
+          "lengthM": 756.2065029078294
+        }
+      ]
+    },
+    {
+      "corridor": "shortest",
+      "from": "drangsnes",
+      "to": "bolungarvik",
+      "lengthM": 245980.5168934282,
+      "status": "geometry_only",
+      "slices": [
+        {
+          "sourceId": 3245,
+          "fromIndex": 6,
+          "toIndex": 0,
+          "lengthM": 756.2065029078292
+        },
+        {
+          "sourceId": 3185,
+          "fromIndex": 106,
+          "toIndex": 0,
+          "lengthM": 14554.833945024811
+        },
+        {
+          "sourceId": 3890,
+          "fromIndex": 39,
+          "toIndex": 0,
+          "lengthM": 7217.950944368701
+        },
+        {
+          "sourceId": 3370,
+          "fromIndex": 0,
+          "toIndex": 42,
+          "lengthM": 9980.330986146726
+        },
+        {
+          "sourceId": 53466,
+          "fromIndex": 0,
+          "toIndex": 14,
+          "lengthM": 2244.5178884436605
+        },
+        {
+          "sourceId": 3415,
+          "fromIndex": 0,
+          "toIndex": 23,
+          "lengthM": 5960.237921397553
+        },
+        {
+          "sourceId": 3418,
+          "fromIndex": 0,
+          "toIndex": 94,
+          "lengthM": 19387.649063061042
+        },
+        {
+          "sourceId": 3419,
+          "fromIndex": 0,
+          "toIndex": 50,
+          "lengthM": 11405.558287277276
+        },
+        {
+          "sourceId": 3605,
+          "fromIndex": 0,
+          "toIndex": 65,
+          "lengthM": 13542.070407189012
+        },
+        {
+          "sourceId": 3626,
+          "fromIndex": 0,
+          "toIndex": 58,
+          "lengthM": 15611.334806851384
+        },
+        {
+          "sourceId": 3195,
+          "fromIndex": 0,
+          "toIndex": 28,
+          "lengthM": 4518.672573448292
+        },
+        {
+          "sourceId": 3148,
+          "fromIndex": 0,
+          "toIndex": 29,
+          "lengthM": 4578.326397215857
+        },
+        {
+          "sourceId": 3194,
+          "fromIndex": 0,
+          "toIndex": 12,
+          "lengthM": 1785.3514505070084
+        },
+        {
+          "sourceId": 3220,
+          "fromIndex": 0,
+          "toIndex": 79,
+          "lengthM": 13136.333884659874
+        },
+        {
+          "sourceId": 3216,
+          "fromIndex": 0,
+          "toIndex": 67,
+          "lengthM": 13782.563742291286
+        },
+        {
+          "sourceId": 3217,
+          "fromIndex": 0,
+          "toIndex": 40,
+          "lengthM": 13682.808404927033
+        },
+        {
+          "sourceId": 3218,
+          "fromIndex": 0,
+          "toIndex": 39,
+          "lengthM": 11745.66988629055
+        },
+        {
+          "sourceId": 3244,
+          "fromIndex": 0,
+          "toIndex": 49,
+          "lengthM": 13820.056096489221
+        },
+        {
+          "sourceId": 3609,
+          "fromIndex": 0,
+          "toIndex": 52,
+          "lengthM": 13410.689779468814
+        },
+        {
+          "sourceId": 3629,
+          "fromIndex": 0,
+          "toIndex": 35,
+          "lengthM": 13567.233505089122
+        },
+        {
+          "sourceId": 3627,
+          "fromIndex": 0,
+          "toIndex": 30,
+          "lengthM": 9526.618069353492
+        },
+        {
+          "sourceId": 3535,
+          "fromIndex": 0,
+          "toIndex": 8,
+          "lengthM": 1742.427459552609
+        },
+        {
+          "sourceId": 3298,
+          "fromIndex": 0,
+          "toIndex": 41,
+          "lengthM": 8453.34127747848
+        },
+        {
+          "sourceId": 3392,
+          "fromIndex": 0,
+          "toIndex": 14,
+          "lengthM": 6296.4415877252995
+        },
+        {
+          "sourceId": 3830,
+          "fromIndex": 0,
+          "toIndex": 8,
+          "lengthM": 1633.1656889282926
+        },
+        {
+          "sourceId": 3833,
+          "fromIndex": 0,
+          "toIndex": 13,
+          "lengthM": 2260.265660631562
+        },
+        {
+          "sourceId": 3834,
+          "fromIndex": 0,
+          "toIndex": 2,
+          "lengthM": 782.9921704485771
+        },
+        {
+          "sourceId": 25602,
+          "fromIndex": 5,
+          "toIndex": 3,
+          "lengthM": 42.112903572970666
+        },
+        {
+          "sourceId": 25603,
+          "fromIndex": 3,
+          "toIndex": 0,
+          "lengthM": 180.03450538016153
+        },
+        {
+          "sourceId": 3834,
+          "fromIndex": 7,
+          "toIndex": 12,
+          "lengthM": 524.637675518516
+        },
+        {
+          "sourceId": 3846,
+          "fromIndex": 0,
+          "toIndex": 12,
+          "lengthM": 3065.458135473948
+        },
+        {
+          "sourceId": 3844,
+          "fromIndex": 0,
+          "toIndex": 11,
+          "lengthM": 1394.8231663800507
+        },
+        {
+          "sourceId": 2216,
+          "fromIndex": 0,
+          "toIndex": 6,
+          "lengthM": 5389.802119929135
+        }
+      ]
+    },
+    {
+      "corridor": "shortest",
+      "from": "bolungarvik",
+      "to": "drangsnes",
+      "lengthM": 245980.51689342817,
+      "status": "geometry_only",
+      "slices": [
+        {
+          "sourceId": 2216,
+          "fromIndex": 6,
+          "toIndex": 0,
+          "lengthM": 5389.802119929134
+        },
+        {
+          "sourceId": 3844,
+          "fromIndex": 11,
+          "toIndex": 0,
+          "lengthM": 1394.8231663800507
+        },
+        {
+          "sourceId": 3846,
+          "fromIndex": 12,
+          "toIndex": 0,
+          "lengthM": 3065.4581354739476
+        },
+        {
+          "sourceId": 3834,
+          "fromIndex": 12,
+          "toIndex": 7,
+          "lengthM": 524.637675518516
+        },
+        {
+          "sourceId": 25603,
+          "fromIndex": 0,
+          "toIndex": 3,
+          "lengthM": 180.03450538016153
+        },
+        {
+          "sourceId": 25602,
+          "fromIndex": 3,
+          "toIndex": 5,
+          "lengthM": 42.112903572970666
+        },
+        {
+          "sourceId": 3834,
+          "fromIndex": 2,
+          "toIndex": 0,
+          "lengthM": 782.9921704485771
+        },
+        {
+          "sourceId": 3833,
+          "fromIndex": 13,
+          "toIndex": 0,
+          "lengthM": 2260.265660631562
+        },
+        {
+          "sourceId": 3830,
+          "fromIndex": 8,
+          "toIndex": 0,
+          "lengthM": 1633.1656889282926
+        },
+        {
+          "sourceId": 3392,
+          "fromIndex": 14,
+          "toIndex": 0,
+          "lengthM": 6296.4415877253
+        },
+        {
+          "sourceId": 3298,
+          "fromIndex": 41,
+          "toIndex": 0,
+          "lengthM": 8453.341277478477
+        },
+        {
+          "sourceId": 3535,
+          "fromIndex": 8,
+          "toIndex": 0,
+          "lengthM": 1742.4274595526094
+        },
+        {
+          "sourceId": 3627,
+          "fromIndex": 30,
+          "toIndex": 0,
+          "lengthM": 9526.61806935349
+        },
+        {
+          "sourceId": 3629,
+          "fromIndex": 35,
+          "toIndex": 0,
+          "lengthM": 13567.233505089123
+        },
+        {
+          "sourceId": 3609,
+          "fromIndex": 52,
+          "toIndex": 0,
+          "lengthM": 13410.689779468818
+        },
+        {
+          "sourceId": 3244,
+          "fromIndex": 49,
+          "toIndex": 0,
+          "lengthM": 13820.056096489217
+        },
+        {
+          "sourceId": 3218,
+          "fromIndex": 39,
+          "toIndex": 0,
+          "lengthM": 11745.669886290549
+        },
+        {
+          "sourceId": 3217,
+          "fromIndex": 40,
+          "toIndex": 0,
+          "lengthM": 13682.808404927035
+        },
+        {
+          "sourceId": 3216,
+          "fromIndex": 67,
+          "toIndex": 0,
+          "lengthM": 13782.563742291277
+        },
+        {
+          "sourceId": 3220,
+          "fromIndex": 79,
+          "toIndex": 0,
+          "lengthM": 13136.333884659867
+        },
+        {
+          "sourceId": 3194,
+          "fromIndex": 12,
+          "toIndex": 0,
+          "lengthM": 1785.3514505070086
+        },
+        {
+          "sourceId": 3148,
+          "fromIndex": 29,
+          "toIndex": 0,
+          "lengthM": 4578.326397215858
+        },
+        {
+          "sourceId": 3195,
+          "fromIndex": 28,
+          "toIndex": 0,
+          "lengthM": 4518.6725734482925
+        },
+        {
+          "sourceId": 3626,
+          "fromIndex": 58,
+          "toIndex": 0,
+          "lengthM": 15611.334806851379
+        },
+        {
+          "sourceId": 3605,
+          "fromIndex": 65,
+          "toIndex": 0,
+          "lengthM": 13542.070407189009
+        },
+        {
+          "sourceId": 3419,
+          "fromIndex": 50,
+          "toIndex": 0,
+          "lengthM": 11405.558287277283
+        },
+        {
+          "sourceId": 3418,
+          "fromIndex": 94,
+          "toIndex": 0,
+          "lengthM": 19387.64906306105
+        },
+        {
+          "sourceId": 3415,
+          "fromIndex": 23,
+          "toIndex": 0,
+          "lengthM": 5960.237921397555
+        },
+        {
+          "sourceId": 53466,
+          "fromIndex": 14,
+          "toIndex": 0,
+          "lengthM": 2244.517888443661
+        },
+        {
+          "sourceId": 3370,
+          "fromIndex": 42,
+          "toIndex": 0,
+          "lengthM": 9980.330986146722
+        },
+        {
+          "sourceId": 3890,
+          "fromIndex": 0,
+          "toIndex": 39,
+          "lengthM": 7217.950944368698
+        },
+        {
+          "sourceId": 3185,
+          "fromIndex": 0,
+          "toIndex": 106,
+          "lengthM": 14554.833945024804
+        },
+        {
+          "sourceId": 3245,
+          "fromIndex": 0,
+          "toIndex": 6,
+          "lengthM": 756.2065029078294
+        }
+      ]
+    },
+    {
+      "corridor": "shortest",
+      "from": "drangsnes",
+      "to": "thingeyri",
+      "lengthM": 241409.24383875576,
+      "status": "geometry_only",
+      "slices": [
+        {
+          "sourceId": 3245,
+          "fromIndex": 6,
+          "toIndex": 0,
+          "lengthM": 756.2065029078292
+        },
+        {
+          "sourceId": 3185,
+          "fromIndex": 106,
+          "toIndex": 0,
+          "lengthM": 14554.833945024811
+        },
+        {
+          "sourceId": 3890,
+          "fromIndex": 39,
+          "toIndex": 0,
+          "lengthM": 7217.950944368701
+        },
+        {
+          "sourceId": 3347,
+          "fromIndex": 56,
+          "toIndex": 0,
+          "lengthM": 9677.793576475198
+        },
+        {
+          "sourceId": 3611,
+          "fromIndex": 26,
+          "toIndex": 0,
+          "lengthM": 5207.042945487037
+        },
+        {
+          "sourceId": 3324,
+          "fromIndex": 63,
+          "toIndex": 0,
+          "lengthM": 14778.722039470402
+        },
+        {
+          "sourceId": 3321,
+          "fromIndex": 47,
+          "toIndex": 0,
+          "lengthM": 10052.127494780467
+        },
+        {
+          "sourceId": 3754,
+          "fromIndex": 0,
+          "toIndex": 61,
+          "lengthM": 12596.766075049592
+        },
+        {
+          "sourceId": 3750,
+          "fromIndex": 0,
+          "toIndex": 22,
+          "lengthM": 4171.815862211951
+        },
+        {
+          "sourceId": 49925,
+          "fromIndex": 0,
+          "toIndex": 48,
+          "lengthM": 10805.287312064998
+        },
+        {
+          "sourceId": -4,
+          "fromIndex": 0,
+          "toIndex": 1,
+          "lengthM": 0.0050234308413424035
+        },
+        {
+          "sourceId": 50566,
+          "fromIndex": 0,
+          "toIndex": 36,
+          "lengthM": 6887.6110260343785
+        },
+        {
+          "sourceId": 3678,
+          "fromIndex": 0,
+          "toIndex": 65,
+          "lengthM": 9203.16281783164
+        },
+        {
+          "sourceId": 3677,
+          "fromIndex": 0,
+          "toIndex": 55,
+          "lengthM": 11982.380979137859
+        },
+        {
+          "sourceId": 3675,
+          "fromIndex": 0,
+          "toIndex": 60,
+          "lengthM": 12811.99598342359
+        },
+        {
+          "sourceId": 3672,
+          "fromIndex": 0,
+          "toIndex": 66,
+          "lengthM": 11842.50461103098
+        },
+        {
+          "sourceId": 3651,
+          "fromIndex": 0,
+          "toIndex": 72,
+          "lengthM": 13131.73760122651
+        },
+        {
+          "sourceId": 3869,
+          "fromIndex": 0,
+          "toIndex": 53,
+          "lengthM": 10115.481122098186
+        },
+        {
+          "sourceId": 3868,
+          "fromIndex": 0,
+          "toIndex": 28,
+          "lengthM": 9494.925444171713
+        },
+        {
+          "sourceId": 3648,
+          "fromIndex": 0,
+          "toIndex": 53,
+          "lengthM": 11634.866755268158
+        },
+        {
+          "sourceId": 3009,
+          "fromIndex": 0,
+          "toIndex": 39,
+          "lengthM": 7467.86597005261
+        },
+        {
+          "sourceId": 3008,
+          "fromIndex": 0,
+          "toIndex": 77,
+          "lengthM": 11427.824499321865
+        },
+        {
+          "sourceId": 2870,
+          "fromIndex": 0,
+          "toIndex": 66,
+          "lengthM": 9684.800793786371
+        },
+        {
+          "sourceId": 38085,
+          "fromIndex": 0,
+          "toIndex": 41,
+          "lengthM": 8151.87067549712
+        },
+        {
+          "sourceId": 38087,
+          "fromIndex": 0,
+          "toIndex": 15,
+          "lengthM": 5617.4794020532045
+        },
+        {
+          "sourceId": 38088,
+          "fromIndex": 0,
+          "toIndex": 18,
+          "lengthM": 4801.941259762854
+        },
+        {
+          "sourceId": 2399,
+          "fromIndex": 0,
+          "toIndex": 25,
+          "lengthM": 7334.243176786893
+        }
+      ]
+    },
+    {
+      "corridor": "shortest",
+      "from": "thingeyri",
+      "to": "drangsnes",
+      "lengthM": 241409.24383875573,
+      "status": "geometry_only",
+      "slices": [
+        {
+          "sourceId": 2399,
+          "fromIndex": 25,
+          "toIndex": 0,
+          "lengthM": 7334.243176786893
+        },
+        {
+          "sourceId": 38088,
+          "fromIndex": 18,
+          "toIndex": 0,
+          "lengthM": 4801.941259762853
+        },
+        {
+          "sourceId": 38087,
+          "fromIndex": 15,
+          "toIndex": 0,
+          "lengthM": 5617.479402053205
+        },
+        {
+          "sourceId": 38085,
+          "fromIndex": 41,
+          "toIndex": 0,
+          "lengthM": 8151.870675497121
+        },
+        {
+          "sourceId": 2870,
+          "fromIndex": 66,
+          "toIndex": 0,
+          "lengthM": 9684.800793786371
+        },
+        {
+          "sourceId": 3008,
+          "fromIndex": 77,
+          "toIndex": 0,
+          "lengthM": 11427.824499321867
+        },
+        {
+          "sourceId": 3009,
+          "fromIndex": 39,
+          "toIndex": 0,
+          "lengthM": 7467.8659700526105
+        },
+        {
+          "sourceId": 3648,
+          "fromIndex": 53,
+          "toIndex": 0,
+          "lengthM": 11634.866755268155
+        },
+        {
+          "sourceId": 3868,
+          "fromIndex": 28,
+          "toIndex": 0,
+          "lengthM": 9494.92544417171
+        },
+        {
+          "sourceId": 3869,
+          "fromIndex": 53,
+          "toIndex": 0,
+          "lengthM": 10115.48112209819
+        },
+        {
+          "sourceId": 3651,
+          "fromIndex": 72,
+          "toIndex": 0,
+          "lengthM": 13131.737601226512
+        },
+        {
+          "sourceId": 3672,
+          "fromIndex": 66,
+          "toIndex": 0,
+          "lengthM": 11842.50461103098
+        },
+        {
+          "sourceId": 3675,
+          "fromIndex": 60,
+          "toIndex": 0,
+          "lengthM": 12811.995983423587
+        },
+        {
+          "sourceId": 3677,
+          "fromIndex": 55,
+          "toIndex": 0,
+          "lengthM": 11982.380979137855
+        },
+        {
+          "sourceId": 3678,
+          "fromIndex": 65,
+          "toIndex": 0,
+          "lengthM": 9203.162817831637
+        },
+        {
+          "sourceId": 50566,
+          "fromIndex": 36,
+          "toIndex": 0,
+          "lengthM": 6887.611026034375
+        },
+        {
+          "sourceId": -4,
+          "fromIndex": 1,
+          "toIndex": 0,
+          "lengthM": 0.0050234308413424035
+        },
+        {
+          "sourceId": 49925,
+          "fromIndex": 48,
+          "toIndex": 0,
+          "lengthM": 10805.287312064997
+        },
+        {
+          "sourceId": 3750,
+          "fromIndex": 22,
+          "toIndex": 0,
+          "lengthM": 4171.81586221195
+        },
+        {
+          "sourceId": 3754,
+          "fromIndex": 61,
+          "toIndex": 0,
+          "lengthM": 12596.766075049592
+        },
+        {
+          "sourceId": 3321,
+          "fromIndex": 0,
+          "toIndex": 47,
+          "lengthM": 10052.127494780467
+        },
+        {
+          "sourceId": 3324,
+          "fromIndex": 0,
+          "toIndex": 63,
+          "lengthM": 14778.7220394704
+        },
+        {
+          "sourceId": 3611,
+          "fromIndex": 0,
+          "toIndex": 26,
+          "lengthM": 5207.042945487036
+        },
+        {
+          "sourceId": 3347,
+          "fromIndex": 0,
+          "toIndex": 56,
+          "lengthM": 9677.7935764752
+        },
+        {
+          "sourceId": 3890,
+          "fromIndex": 0,
+          "toIndex": 39,
+          "lengthM": 7217.950944368698
+        },
+        {
+          "sourceId": 3185,
+          "fromIndex": 0,
+          "toIndex": 106,
+          "lengthM": 14554.833945024804
+        },
+        {
+          "sourceId": 3245,
+          "fromIndex": 0,
+          "toIndex": 6,
+          "lengthM": 756.2065029078294
+        }
+      ]
+    },
+    {
+      "corridor": "shortest",
+      "from": "drangsnes",
+      "to": "bildudalur",
+      "lengthM": 230024.0413243379,
+      "status": "geometry_only",
+      "slices": [
+        {
+          "sourceId": 3245,
+          "fromIndex": 6,
+          "toIndex": 0,
+          "lengthM": 756.2065029078292
+        },
+        {
+          "sourceId": 3185,
+          "fromIndex": 106,
+          "toIndex": 0,
+          "lengthM": 14554.833945024811
+        },
+        {
+          "sourceId": 3890,
+          "fromIndex": 39,
+          "toIndex": 0,
+          "lengthM": 7217.950944368701
+        },
+        {
+          "sourceId": 3347,
+          "fromIndex": 56,
+          "toIndex": 0,
+          "lengthM": 9677.793576475198
+        },
+        {
+          "sourceId": 3611,
+          "fromIndex": 26,
+          "toIndex": 0,
+          "lengthM": 5207.042945487037
+        },
+        {
+          "sourceId": 3324,
+          "fromIndex": 63,
+          "toIndex": 0,
+          "lengthM": 14778.722039470402
+        },
+        {
+          "sourceId": 3321,
+          "fromIndex": 47,
+          "toIndex": 0,
+          "lengthM": 10052.127494780467
+        },
+        {
+          "sourceId": 3754,
+          "fromIndex": 0,
+          "toIndex": 61,
+          "lengthM": 12596.766075049592
+        },
+        {
+          "sourceId": 3750,
+          "fromIndex": 0,
+          "toIndex": 22,
+          "lengthM": 4171.815862211951
+        },
+        {
+          "sourceId": 49925,
+          "fromIndex": 0,
+          "toIndex": 48,
+          "lengthM": 10805.287312064998
+        },
+        {
+          "sourceId": -4,
+          "fromIndex": 0,
+          "toIndex": 1,
+          "lengthM": 0.0050234308413424035
+        },
+        {
+          "sourceId": 50566,
+          "fromIndex": 0,
+          "toIndex": 36,
+          "lengthM": 6887.6110260343785
+        },
+        {
+          "sourceId": 3678,
+          "fromIndex": 0,
+          "toIndex": 65,
+          "lengthM": 9203.16281783164
+        },
+        {
+          "sourceId": 3677,
+          "fromIndex": 0,
+          "toIndex": 55,
+          "lengthM": 11982.380979137859
+        },
+        {
+          "sourceId": 3675,
+          "fromIndex": 0,
+          "toIndex": 60,
+          "lengthM": 12811.99598342359
+        },
+        {
+          "sourceId": 3672,
+          "fromIndex": 0,
+          "toIndex": 66,
+          "lengthM": 11842.50461103098
+        },
+        {
+          "sourceId": 3651,
+          "fromIndex": 0,
+          "toIndex": 72,
+          "lengthM": 13131.73760122651
+        },
+        {
+          "sourceId": 3869,
+          "fromIndex": 0,
+          "toIndex": 53,
+          "lengthM": 10115.481122098186
+        },
+        {
+          "sourceId": 3868,
+          "fromIndex": 0,
+          "toIndex": 28,
+          "lengthM": 9494.925444171713
+        },
+        {
+          "sourceId": 3648,
+          "fromIndex": 0,
+          "toIndex": 53,
+          "lengthM": 11634.866755268158
+        },
+        {
+          "sourceId": 3009,
+          "fromIndex": 0,
+          "toIndex": 39,
+          "lengthM": 7467.86597005261
+        },
+        {
+          "sourceId": 2318,
+          "fromIndex": 66,
+          "toIndex": 0,
+          "lengthM": 8696.582061850468
+        },
+        {
+          "sourceId": 2319,
+          "fromIndex": 79,
+          "toIndex": 0,
+          "lengthM": 14453.22779225758
+        },
+        {
+          "sourceId": 2997,
+          "fromIndex": 22,
+          "toIndex": 0,
+          "lengthM": 3122.5272784014887
+        },
+        {
+          "sourceId": 34243,
+          "fromIndex": 13,
+          "toIndex": 0,
+          "lengthM": 3034.9766615033786
+        },
+        {
+          "sourceId": 3111,
+          "fromIndex": 34,
+          "toIndex": 0,
+          "lengthM": 6325.6434987774865
+        }
+      ]
+    },
+    {
+      "corridor": "shortest",
+      "from": "bildudalur",
+      "to": "drangsnes",
+      "lengthM": 230024.04132433783,
+      "status": "geometry_only",
+      "slices": [
+        {
+          "sourceId": 3111,
+          "fromIndex": 0,
+          "toIndex": 34,
+          "lengthM": 6325.643498777484
+        },
+        {
+          "sourceId": 34243,
+          "fromIndex": 0,
+          "toIndex": 13,
+          "lengthM": 3034.976661503379
+        },
+        {
+          "sourceId": 2997,
+          "fromIndex": 0,
+          "toIndex": 22,
+          "lengthM": 3122.527278401489
+        },
+        {
+          "sourceId": 2319,
+          "fromIndex": 0,
+          "toIndex": 79,
+          "lengthM": 14453.227792257578
+        },
+        {
+          "sourceId": 2318,
+          "fromIndex": 0,
+          "toIndex": 66,
+          "lengthM": 8696.582061850471
+        },
+        {
+          "sourceId": 3009,
+          "fromIndex": 39,
+          "toIndex": 0,
+          "lengthM": 7467.8659700526105
+        },
+        {
+          "sourceId": 3648,
+          "fromIndex": 53,
+          "toIndex": 0,
+          "lengthM": 11634.866755268155
+        },
+        {
+          "sourceId": 3868,
+          "fromIndex": 28,
+          "toIndex": 0,
+          "lengthM": 9494.92544417171
+        },
+        {
+          "sourceId": 3869,
+          "fromIndex": 53,
+          "toIndex": 0,
+          "lengthM": 10115.48112209819
+        },
+        {
+          "sourceId": 3651,
+          "fromIndex": 72,
+          "toIndex": 0,
+          "lengthM": 13131.737601226512
+        },
+        {
+          "sourceId": 3672,
+          "fromIndex": 66,
+          "toIndex": 0,
+          "lengthM": 11842.50461103098
+        },
+        {
+          "sourceId": 3675,
+          "fromIndex": 60,
+          "toIndex": 0,
+          "lengthM": 12811.995983423587
+        },
+        {
+          "sourceId": 3677,
+          "fromIndex": 55,
+          "toIndex": 0,
+          "lengthM": 11982.380979137855
+        },
+        {
+          "sourceId": 3678,
+          "fromIndex": 65,
+          "toIndex": 0,
+          "lengthM": 9203.162817831637
+        },
+        {
+          "sourceId": 50566,
+          "fromIndex": 36,
+          "toIndex": 0,
+          "lengthM": 6887.611026034375
+        },
+        {
+          "sourceId": -4,
+          "fromIndex": 1,
+          "toIndex": 0,
+          "lengthM": 0.0050234308413424035
+        },
+        {
+          "sourceId": 49925,
+          "fromIndex": 48,
+          "toIndex": 0,
+          "lengthM": 10805.287312064997
+        },
+        {
+          "sourceId": 3750,
+          "fromIndex": 22,
+          "toIndex": 0,
+          "lengthM": 4171.81586221195
+        },
+        {
+          "sourceId": 3754,
+          "fromIndex": 61,
+          "toIndex": 0,
+          "lengthM": 12596.766075049592
+        },
+        {
+          "sourceId": 3321,
+          "fromIndex": 0,
+          "toIndex": 47,
+          "lengthM": 10052.127494780467
+        },
+        {
+          "sourceId": 3324,
+          "fromIndex": 0,
+          "toIndex": 63,
+          "lengthM": 14778.7220394704
+        },
+        {
+          "sourceId": 3611,
+          "fromIndex": 0,
+          "toIndex": 26,
+          "lengthM": 5207.042945487036
+        },
+        {
+          "sourceId": 3347,
+          "fromIndex": 0,
+          "toIndex": 56,
+          "lengthM": 9677.7935764752
+        },
+        {
+          "sourceId": 3890,
+          "fromIndex": 0,
+          "toIndex": 39,
+          "lengthM": 7217.950944368698
+        },
+        {
+          "sourceId": 3185,
+          "fromIndex": 0,
+          "toIndex": 106,
+          "lengthM": 14554.833945024804
+        },
+        {
+          "sourceId": 3245,
+          "fromIndex": 0,
+          "toIndex": 6,
+          "lengthM": 756.2065029078294
+        }
+      ]
+    },
+    {
+      "corridor": "shortest",
+      "from": "drangsnes",
+      "to": "reykholar",
+      "lengthM": 88906.2489753915,
+      "status": "geometry_only",
+      "slices": [
+        {
+          "sourceId": 3245,
+          "fromIndex": 6,
+          "toIndex": 0,
+          "lengthM": 756.2065029078292
+        },
+        {
+          "sourceId": 3185,
+          "fromIndex": 106,
+          "toIndex": 0,
+          "lengthM": 14554.833945024811
+        },
+        {
+          "sourceId": 3890,
+          "fromIndex": 39,
+          "toIndex": 0,
+          "lengthM": 7217.950944368701
+        },
+        {
+          "sourceId": 3347,
+          "fromIndex": 56,
+          "toIndex": 0,
+          "lengthM": 9677.793576475198
+        },
+        {
+          "sourceId": 3611,
+          "fromIndex": 26,
+          "toIndex": 0,
+          "lengthM": 5207.042945487037
+        },
+        {
+          "sourceId": 3324,
+          "fromIndex": 63,
+          "toIndex": 0,
+          "lengthM": 14778.722039470402
+        },
+        {
+          "sourceId": 3321,
+          "fromIndex": 47,
+          "toIndex": 0,
+          "lengthM": 10052.127494780467
+        },
+        {
+          "sourceId": 3754,
+          "fromIndex": 0,
+          "toIndex": 61,
+          "lengthM": 12596.766075049592
+        },
+        {
+          "sourceId": 2973,
+          "fromIndex": 0,
+          "toIndex": 54,
+          "lengthM": 12998.513512480375
+        },
+        {
+          "sourceId": 2035,
+          "fromIndex": 0,
+          "toIndex": 3,
+          "lengthM": 437.96901395087065
+        },
+        {
+          "sourceId": 2662,
+          "fromIndex": 0,
+          "toIndex": 2,
+          "lengthM": 628.322925396227
+        }
+      ]
+    },
+    {
+      "corridor": "shortest",
+      "from": "reykholar",
+      "to": "drangsnes",
+      "lengthM": 88906.2489753915,
+      "status": "geometry_only",
+      "slices": [
+        {
+          "sourceId": 2662,
+          "fromIndex": 2,
+          "toIndex": 0,
+          "lengthM": 628.322925396227
+        },
+        {
+          "sourceId": 2035,
+          "fromIndex": 3,
+          "toIndex": 0,
+          "lengthM": 437.96901395087065
+        },
+        {
+          "sourceId": 2973,
+          "fromIndex": 54,
+          "toIndex": 0,
+          "lengthM": 12998.513512480373
+        },
+        {
+          "sourceId": 3754,
+          "fromIndex": 61,
+          "toIndex": 0,
+          "lengthM": 12596.766075049592
+        },
+        {
+          "sourceId": 3321,
+          "fromIndex": 0,
+          "toIndex": 47,
+          "lengthM": 10052.127494780467
+        },
+        {
+          "sourceId": 3324,
+          "fromIndex": 0,
+          "toIndex": 63,
+          "lengthM": 14778.7220394704
+        },
+        {
+          "sourceId": 3611,
+          "fromIndex": 0,
+          "toIndex": 26,
+          "lengthM": 5207.042945487036
+        },
+        {
+          "sourceId": 3347,
+          "fromIndex": 0,
+          "toIndex": 56,
+          "lengthM": 9677.7935764752
+        },
+        {
+          "sourceId": 3890,
+          "fromIndex": 0,
+          "toIndex": 39,
+          "lengthM": 7217.950944368698
+        },
+        {
+          "sourceId": 3185,
+          "fromIndex": 0,
+          "toIndex": 106,
+          "lengthM": 14554.833945024804
+        },
+        {
+          "sourceId": 3245,
+          "fromIndex": 0,
+          "toIndex": 6,
+          "lengthM": 756.2065029078294
+        }
+      ]
+    },
+    {
+      "corridor": "halfdan",
+      "from": "drangsnes",
+      "to": "bildudalur",
+      "lengthM": 273968.08034253755,
+      "status": "geometry_only",
+      "slices": [
+        {
+          "sourceId": 3245,
+          "fromIndex": 6,
+          "toIndex": 0,
+          "lengthM": 756.2065029078292
+        },
+        {
+          "sourceId": 3185,
+          "fromIndex": 106,
+          "toIndex": 0,
+          "lengthM": 14554.833945024811
+        },
+        {
+          "sourceId": 3890,
+          "fromIndex": 39,
+          "toIndex": 0,
+          "lengthM": 7217.950944368701
+        },
+        {
+          "sourceId": 3347,
+          "fromIndex": 56,
+          "toIndex": 0,
+          "lengthM": 9677.793576475198
+        },
+        {
+          "sourceId": 3611,
+          "fromIndex": 26,
+          "toIndex": 0,
+          "lengthM": 5207.042945487037
+        },
+        {
+          "sourceId": 3324,
+          "fromIndex": 63,
+          "toIndex": 0,
+          "lengthM": 14778.722039470402
+        },
+        {
+          "sourceId": 3321,
+          "fromIndex": 47,
+          "toIndex": 0,
+          "lengthM": 10052.127494780467
+        },
+        {
+          "sourceId": 3754,
+          "fromIndex": 0,
+          "toIndex": 61,
+          "lengthM": 12596.766075049592
+        },
+        {
+          "sourceId": 3750,
+          "fromIndex": 0,
+          "toIndex": 22,
+          "lengthM": 4171.815862211951
+        },
+        {
+          "sourceId": 49925,
+          "fromIndex": 0,
+          "toIndex": 48,
+          "lengthM": 10805.287312064998
+        },
+        {
+          "sourceId": -4,
+          "fromIndex": 0,
+          "toIndex": 1,
+          "lengthM": 0.0050234308413424035
+        },
+        {
+          "sourceId": 50566,
+          "fromIndex": 0,
+          "toIndex": 36,
+          "lengthM": 6887.6110260343785
+        },
+        {
+          "sourceId": 3678,
+          "fromIndex": 0,
+          "toIndex": 65,
+          "lengthM": 9203.16281783164
+        },
+        {
+          "sourceId": 3677,
+          "fromIndex": 0,
+          "toIndex": 55,
+          "lengthM": 11982.380979137859
+        },
+        {
+          "sourceId": 3675,
+          "fromIndex": 0,
+          "toIndex": 60,
+          "lengthM": 12811.99598342359
+        },
+        {
+          "sourceId": 3672,
+          "fromIndex": 0,
+          "toIndex": 66,
+          "lengthM": 11842.50461103098
+        },
+        {
+          "sourceId": 3651,
+          "fromIndex": 0,
+          "toIndex": 72,
+          "lengthM": 13131.73760122651
+        },
+        {
+          "sourceId": 3869,
+          "fromIndex": 0,
+          "toIndex": 53,
+          "lengthM": 10115.481122098186
+        },
+        {
+          "sourceId": 3868,
+          "fromIndex": 0,
+          "toIndex": 28,
+          "lengthM": 9494.925444171713
+        },
+        {
+          "sourceId": 3648,
+          "fromIndex": 0,
+          "toIndex": 53,
+          "lengthM": 11634.866755268158
+        },
+        {
+          "sourceId": 3698,
+          "fromIndex": 0,
+          "toIndex": 22,
+          "lengthM": 5646.158687482471
+        },
+        {
+          "sourceId": 3339,
+          "fromIndex": 0,
+          "toIndex": 53,
+          "lengthM": 14640.581746523452
+        },
+        {
+          "sourceId": 3334,
+          "fromIndex": 0,
+          "toIndex": 49,
+          "lengthM": 15214.557263002343
+        },
+        {
+          "sourceId": 3332,
+          "fromIndex": 0,
+          "toIndex": 69,
+          "lengthM": 12004.248378096256
+        },
+        {
+          "sourceId": 2271,
+          "fromIndex": 0,
+          "toIndex": 59,
+          "lengthM": 12163.1422861522
+        },
+        {
+          "sourceId": 3361,
+          "fromIndex": 0,
+          "toIndex": 53,
+          "lengthM": 12837.110304554233
+        },
+        {
+          "sourceId": 2088,
+          "fromIndex": 0,
+          "toIndex": 93,
+          "lengthM": 14539.063615231698
+        }
+      ]
+    },
+    {
+      "corridor": "halfdan",
+      "from": "bildudalur",
+      "to": "drangsnes",
+      "lengthM": 273968.08034253743,
+      "status": "geometry_only",
+      "slices": [
+        {
+          "sourceId": 2088,
+          "fromIndex": 93,
+          "toIndex": 0,
+          "lengthM": 14539.0636152317
+        },
+        {
+          "sourceId": 3361,
+          "fromIndex": 53,
+          "toIndex": 0,
+          "lengthM": 12837.110304554228
+        },
+        {
+          "sourceId": 2271,
+          "fromIndex": 59,
+          "toIndex": 0,
+          "lengthM": 12163.1422861522
+        },
+        {
+          "sourceId": 3332,
+          "fromIndex": 69,
+          "toIndex": 0,
+          "lengthM": 12004.248378096256
+        },
+        {
+          "sourceId": 3334,
+          "fromIndex": 49,
+          "toIndex": 0,
+          "lengthM": 15214.557263002342
+        },
+        {
+          "sourceId": 3339,
+          "fromIndex": 53,
+          "toIndex": 0,
+          "lengthM": 14640.581746523452
+        },
+        {
+          "sourceId": 3698,
+          "fromIndex": 22,
+          "toIndex": 0,
+          "lengthM": 5646.158687482472
+        },
+        {
+          "sourceId": 3648,
+          "fromIndex": 53,
+          "toIndex": 0,
+          "lengthM": 11634.866755268155
+        },
+        {
+          "sourceId": 3868,
+          "fromIndex": 28,
+          "toIndex": 0,
+          "lengthM": 9494.92544417171
+        },
+        {
+          "sourceId": 3869,
+          "fromIndex": 53,
+          "toIndex": 0,
+          "lengthM": 10115.48112209819
+        },
+        {
+          "sourceId": 3651,
+          "fromIndex": 72,
+          "toIndex": 0,
+          "lengthM": 13131.737601226512
+        },
+        {
+          "sourceId": 3672,
+          "fromIndex": 66,
+          "toIndex": 0,
+          "lengthM": 11842.50461103098
+        },
+        {
+          "sourceId": 3675,
+          "fromIndex": 60,
+          "toIndex": 0,
+          "lengthM": 12811.995983423587
+        },
+        {
+          "sourceId": 3677,
+          "fromIndex": 55,
+          "toIndex": 0,
+          "lengthM": 11982.380979137855
+        },
+        {
+          "sourceId": 3678,
+          "fromIndex": 65,
+          "toIndex": 0,
+          "lengthM": 9203.162817831637
+        },
+        {
+          "sourceId": 50566,
+          "fromIndex": 36,
+          "toIndex": 0,
+          "lengthM": 6887.611026034375
+        },
+        {
+          "sourceId": -4,
+          "fromIndex": 1,
+          "toIndex": 0,
+          "lengthM": 0.0050234308413424035
+        },
+        {
+          "sourceId": 49925,
+          "fromIndex": 48,
+          "toIndex": 0,
+          "lengthM": 10805.287312064997
+        },
+        {
+          "sourceId": 3750,
+          "fromIndex": 22,
+          "toIndex": 0,
+          "lengthM": 4171.81586221195
+        },
+        {
+          "sourceId": 3754,
+          "fromIndex": 61,
+          "toIndex": 0,
+          "lengthM": 12596.766075049592
+        },
+        {
+          "sourceId": 3321,
+          "fromIndex": 0,
+          "toIndex": 47,
+          "lengthM": 10052.127494780467
+        },
+        {
+          "sourceId": 3324,
+          "fromIndex": 0,
+          "toIndex": 63,
+          "lengthM": 14778.7220394704
+        },
+        {
+          "sourceId": 3611,
+          "fromIndex": 0,
+          "toIndex": 26,
+          "lengthM": 5207.042945487036
+        },
+        {
+          "sourceId": 3347,
+          "fromIndex": 0,
+          "toIndex": 56,
+          "lengthM": 9677.7935764752
+        },
+        {
+          "sourceId": 3890,
+          "fromIndex": 0,
+          "toIndex": 39,
+          "lengthM": 7217.950944368698
+        },
+        {
+          "sourceId": 3185,
+          "fromIndex": 0,
+          "toIndex": 106,
+          "lengthM": 14554.833945024804
+        },
+        {
+          "sourceId": 3245,
+          "fromIndex": 0,
+          "toIndex": 6,
+          "lengthM": 756.2065029078294
+        }
+      ]
+    },
+    {
+      "corridor": "airport63",
+      "from": "drangsnes",
+      "to": "bildudalur",
+      "lengthM": 230024.0413243379,
+      "status": "geometry_only",
+      "slices": [
+        {
+          "sourceId": 3245,
+          "fromIndex": 6,
+          "toIndex": 0,
+          "lengthM": 756.2065029078292
+        },
+        {
+          "sourceId": 3185,
+          "fromIndex": 106,
+          "toIndex": 0,
+          "lengthM": 14554.833945024811
+        },
+        {
+          "sourceId": 3890,
+          "fromIndex": 39,
+          "toIndex": 0,
+          "lengthM": 7217.950944368701
+        },
+        {
+          "sourceId": 3347,
+          "fromIndex": 56,
+          "toIndex": 0,
+          "lengthM": 9677.793576475198
+        },
+        {
+          "sourceId": 3611,
+          "fromIndex": 26,
+          "toIndex": 0,
+          "lengthM": 5207.042945487037
+        },
+        {
+          "sourceId": 3324,
+          "fromIndex": 63,
+          "toIndex": 0,
+          "lengthM": 14778.722039470402
+        },
+        {
+          "sourceId": 3321,
+          "fromIndex": 47,
+          "toIndex": 0,
+          "lengthM": 10052.127494780467
+        },
+        {
+          "sourceId": 3754,
+          "fromIndex": 0,
+          "toIndex": 61,
+          "lengthM": 12596.766075049592
+        },
+        {
+          "sourceId": 3750,
+          "fromIndex": 0,
+          "toIndex": 22,
+          "lengthM": 4171.815862211951
+        },
+        {
+          "sourceId": 49925,
+          "fromIndex": 0,
+          "toIndex": 48,
+          "lengthM": 10805.287312064998
+        },
+        {
+          "sourceId": -4,
+          "fromIndex": 0,
+          "toIndex": 1,
+          "lengthM": 0.0050234308413424035
+        },
+        {
+          "sourceId": 50566,
+          "fromIndex": 0,
+          "toIndex": 36,
+          "lengthM": 6887.6110260343785
+        },
+        {
+          "sourceId": 3678,
+          "fromIndex": 0,
+          "toIndex": 65,
+          "lengthM": 9203.16281783164
+        },
+        {
+          "sourceId": 3677,
+          "fromIndex": 0,
+          "toIndex": 55,
+          "lengthM": 11982.380979137859
+        },
+        {
+          "sourceId": 3675,
+          "fromIndex": 0,
+          "toIndex": 60,
+          "lengthM": 12811.99598342359
+        },
+        {
+          "sourceId": 3672,
+          "fromIndex": 0,
+          "toIndex": 66,
+          "lengthM": 11842.50461103098
+        },
+        {
+          "sourceId": 3651,
+          "fromIndex": 0,
+          "toIndex": 72,
+          "lengthM": 13131.73760122651
+        },
+        {
+          "sourceId": 3869,
+          "fromIndex": 0,
+          "toIndex": 53,
+          "lengthM": 10115.481122098186
+        },
+        {
+          "sourceId": 3868,
+          "fromIndex": 0,
+          "toIndex": 28,
+          "lengthM": 9494.925444171713
+        },
+        {
+          "sourceId": 3648,
+          "fromIndex": 0,
+          "toIndex": 53,
+          "lengthM": 11634.866755268158
+        },
+        {
+          "sourceId": 3009,
+          "fromIndex": 0,
+          "toIndex": 39,
+          "lengthM": 7467.86597005261
+        },
+        {
+          "sourceId": 2318,
+          "fromIndex": 66,
+          "toIndex": 0,
+          "lengthM": 8696.582061850468
+        },
+        {
+          "sourceId": 2319,
+          "fromIndex": 79,
+          "toIndex": 0,
+          "lengthM": 14453.22779225758
+        },
+        {
+          "sourceId": 2997,
+          "fromIndex": 22,
+          "toIndex": 0,
+          "lengthM": 3122.5272784014887
+        },
+        {
+          "sourceId": 34243,
+          "fromIndex": 13,
+          "toIndex": 0,
+          "lengthM": 3034.9766615033786
+        },
+        {
+          "sourceId": 3111,
+          "fromIndex": 34,
+          "toIndex": 0,
+          "lengthM": 6325.6434987774865
+        }
+      ]
+    },
+    {
+      "corridor": "airport63",
+      "from": "bildudalur",
+      "to": "drangsnes",
+      "lengthM": 230024.04132433783,
+      "status": "geometry_only",
+      "slices": [
+        {
+          "sourceId": 3111,
+          "fromIndex": 0,
+          "toIndex": 34,
+          "lengthM": 6325.643498777484
+        },
+        {
+          "sourceId": 34243,
+          "fromIndex": 0,
+          "toIndex": 13,
+          "lengthM": 3034.976661503379
+        },
+        {
+          "sourceId": 2997,
+          "fromIndex": 0,
+          "toIndex": 22,
+          "lengthM": 3122.527278401489
+        },
+        {
+          "sourceId": 2319,
+          "fromIndex": 0,
+          "toIndex": 79,
+          "lengthM": 14453.227792257578
+        },
+        {
+          "sourceId": 2318,
+          "fromIndex": 0,
+          "toIndex": 66,
+          "lengthM": 8696.582061850471
+        },
+        {
+          "sourceId": 3009,
+          "fromIndex": 39,
+          "toIndex": 0,
+          "lengthM": 7467.8659700526105
+        },
+        {
+          "sourceId": 3648,
+          "fromIndex": 53,
+          "toIndex": 0,
+          "lengthM": 11634.866755268155
+        },
+        {
+          "sourceId": 3868,
+          "fromIndex": 28,
+          "toIndex": 0,
+          "lengthM": 9494.92544417171
+        },
+        {
+          "sourceId": 3869,
+          "fromIndex": 53,
+          "toIndex": 0,
+          "lengthM": 10115.48112209819
+        },
+        {
+          "sourceId": 3651,
+          "fromIndex": 72,
+          "toIndex": 0,
+          "lengthM": 13131.737601226512
+        },
+        {
+          "sourceId": 3672,
+          "fromIndex": 66,
+          "toIndex": 0,
+          "lengthM": 11842.50461103098
+        },
+        {
+          "sourceId": 3675,
+          "fromIndex": 60,
+          "toIndex": 0,
+          "lengthM": 12811.995983423587
+        },
+        {
+          "sourceId": 3677,
+          "fromIndex": 55,
+          "toIndex": 0,
+          "lengthM": 11982.380979137855
+        },
+        {
+          "sourceId": 3678,
+          "fromIndex": 65,
+          "toIndex": 0,
+          "lengthM": 9203.162817831637
+        },
+        {
+          "sourceId": 50566,
+          "fromIndex": 36,
+          "toIndex": 0,
+          "lengthM": 6887.611026034375
+        },
+        {
+          "sourceId": -4,
+          "fromIndex": 1,
+          "toIndex": 0,
+          "lengthM": 0.0050234308413424035
+        },
+        {
+          "sourceId": 49925,
+          "fromIndex": 48,
+          "toIndex": 0,
+          "lengthM": 10805.287312064997
+        },
+        {
+          "sourceId": 3750,
+          "fromIndex": 22,
+          "toIndex": 0,
+          "lengthM": 4171.81586221195
+        },
+        {
+          "sourceId": 3754,
+          "fromIndex": 61,
+          "toIndex": 0,
+          "lengthM": 12596.766075049592
+        },
+        {
+          "sourceId": 3321,
+          "fromIndex": 0,
+          "toIndex": 47,
+          "lengthM": 10052.127494780467
+        },
+        {
+          "sourceId": 3324,
+          "fromIndex": 0,
+          "toIndex": 63,
+          "lengthM": 14778.7220394704
+        },
+        {
+          "sourceId": 3611,
+          "fromIndex": 0,
+          "toIndex": 26,
+          "lengthM": 5207.042945487036
+        },
+        {
+          "sourceId": 3347,
+          "fromIndex": 0,
+          "toIndex": 56,
+          "lengthM": 9677.7935764752
+        },
+        {
+          "sourceId": 3890,
+          "fromIndex": 0,
+          "toIndex": 39,
+          "lengthM": 7217.950944368698
+        },
+        {
+          "sourceId": 3185,
+          "fromIndex": 0,
+          "toIndex": 106,
+          "lengthM": 14554.833945024804
+        },
+        {
+          "sourceId": 3245,
+          "fromIndex": 0,
+          "toIndex": 6,
+          "lengthM": 756.2065029078294
+        }
+      ]
+    }
+  ]
+}

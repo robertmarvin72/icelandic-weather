@@ -4,21 +4,29 @@ Task: ticket-493
 Stage: CLOSED
 
 Task directory:
-docs/ai/tasks/ticket-493/reykholar-network/
+docs/ai/tasks/ticket-493/drangsnes-network/
 
 Prompt review:
-docs/ai/tasks/ticket-493/reykholar-network/prompt-review.md
+docs/ai/tasks/ticket-493/drangsnes-network/prompt-review.md
 
 Approved prompt:
-docs/ai/tasks/ticket-493/reykholar-network/approved-prompt-v1.md
+docs/ai/tasks/ticket-493/drangsnes-network/approved-prompt-v1.md
 
 CC report:
-docs/ai/tasks/ticket-493/reykholar-network/cc-report.md
+docs/ai/tasks/ticket-493/drangsnes-network/cc-report.md
 
 Result review:
-docs/ai/tasks/ticket-493/reykholar-network/result-review.md
+docs/ai/tasks/ticket-493/drangsnes-network/result-review.md
 
 ## Current handoff
+2026-12-05 (Ripley): Eigandi staðfesti Drangsnes-lotu: „Virkar“. Samþykki skráð í drangsnes-network/result-review.md; PASS/CLOSED undirlotu stendur. Næst commit-ákvörðun eiganda. #493 áfram opið fyrir frekari þekju; engin commit/stage/push/GitHub-aðgerð.
+
+2026-12-05 (Codex/Ripley): Drangsnes CC_COMPLETE og eigin PASS/CLOSED, án Jonesy-review. 42 nýjar áttir/64 kostir, þrjár línur/einn punktur. 546 próf/15 skrár, lint/build og tvær bounded IS/EN-vafrasenur grænar. Fyrri62Reykhóla/98Bíldudals/56Þingeyrar/54Bolungarvíkur/52Súðavíkur/162Snæfellsnes óbreytt. Maxslice2,55mm/punktabil106,311km. Þekja21af56almennir,Víkfixed,34ekkiUI +Flókalundurutan56. Næst eigandaprófun/commit-ákvörðun; #493opið, ekkertgit/GitHub.
+
+2026-12-05 (Codex): Owner-approved snapshot v1, READY_FOR_CC staðfest og CC_IN_PROGRESS að heimild eiganda. Drangsnes/42 áttir, eigin review, engin Jonesy-samþykkt eða git-aðgerð.
+
+2026-12-05 (Ripley/Codex): Framhald eftir samþykkta Reykhóla-lotu: Drangsnes-prompt tilbúið fyrir42nýjaráttir við21netstað. Offline probe22WFáttir og4Bíldudalsmælingar geometry_only; þriggja lína643/645aðkoma22,529km. Samþykkt3245END OBJECTID6185/tier-1 hefur sama XY og owner4098/tier0; heimildir aðgreindar. Báðar Bíldudalsaðkomur230,024/273,968km innan100km. PROMPT_REVIEW, engin app-innleiðing/ný öflun/git/GitHub.
+
 2026-12-05 (Ripley): Eigandi staðfesti Reykhóla-lotu: „Virkar“. Samþykki skráð í reykholar-network/result-review.md; PASS/CLOSED undirlotu stendur. Næst commit-ákvörðun eiganda. #493 áfram opið fyrir frekari þekju; engin commit/stage/push/GitHub-aðgerð.
 
 2026-12-05 (Codex/Ripley): Reykhólar CC_COMPLETE og eigin PASS/CLOSED, án Jonesy-review. 40 nýjar áttir/62 kostir, þriggja lína aðkoma og einn punktur. 539 próf/14 skrár, lint/build og tvær bounded IS/EN-vafrasenur grænar. Fyrri98Bíldudals/56Þingeyrar/54Bolungarvíkur/52Súðavíkur/162Snæfellsnes óbreytt. Maxslice2,55mm/punktabil93,391km. Þekja20af56almennir,Víkfixed,35ekkiUI +Flókalundurutan56. Næst eigandaprófun/commit-ákvörðun; #493opið, ekkertgit/GitHub.
