@@ -1,3 +1,4 @@
+import { isReykholarPair, isValidReykholarOption, resolveReykholarGeometry, reykholarForecastPoints } from "./_lib/winterRoute/reykholarNetworkRoute.js";
 import { isBildudalurPair, isValidBildudalurOption, resolveBildudalurGeometry, bildudalurForecastPoints } from "./_lib/winterRoute/bildudalurNetworkRoute.js";
 import { isThingeyriPair, isValidThingeyriOption, resolveThingeyriGeometry, thingeyriForecastPoints } from "./_lib/winterRoute/thingeyriNetworkRoute.js";
 import { isBolungarvikPair, isValidBolungarvikOption, resolveBolungarvikGeometry, bolungarvikForecastPoints } from "./_lib/winterRoute/bolungarvikNetworkRoute.js";
@@ -302,6 +303,7 @@ export default async function handler(req, res) {
     }
 
     if (isBildudalurPair(from,to) && !isValidBildudalurOption(rawOption)) return res.status(400).json({error:"invalid_option",field:"option"});
+    if (isReykholarPair(from,to) && !isValidReykholarOption(rawOption)) return res.status(400).json({error:"invalid_option",field:"option"});
     if (isThingeyriPair(from,to) && !isValidThingeyriOption(rawOption)) return res.status(400).json({error:"invalid_option",field:"option"});
     if (isBolungarvikPair(from,to) && !isValidBolungarvikOption(rawOption)) return res.status(400).json({error:"invalid_option",field:"option"});
     if (isSudavikPair(from,to) && !isValidSudavikOption(rawOption)) return res.status(400).json({error:"invalid_option",field:"option"});
@@ -365,6 +367,13 @@ export default async function handler(req, res) {
       if(geo.ok) {
         cacheKey = `winter-route-data:bildudalur:${from}|${to}|${rawOption}|${geo.geometryId}`;
         displayPoints = bildudalurForecastPoints(geo.pointIds);
+        canonicalPoints = [...displayPoints].sort((a,b)=>a.id.localeCompare(b.id));
+      }
+    } else if (isReykholarPair(from,to)) {
+      geo = resolveReykholarGeometry(from,to,rawOption);
+      if(geo.ok) {
+        cacheKey = `winter-route-data:reykholar:${from}|${to}|${rawOption}|${geo.geometryId}`;
+        displayPoints = reykholarForecastPoints(geo.pointIds);
         canonicalPoints = [...displayPoints].sort((a,b)=>a.id.localeCompare(b.id));
       }
     } else if (isThingeyriPair(from,to)) {
@@ -517,6 +526,7 @@ export default async function handler(req, res) {
       sudavikVersion: geo.sudavikVersion,
       bolungarvikVersion: geo.bolungarvikVersion,
       bildudalurVersion: geo.bildudalurVersion,
+      reykholarVersion: geo.reykholarVersion,
       thingeyriVersion: geo.thingeyriVersion,
       routeLengthM: geo.lengthM,
       unmappedLengthM: geo.unmappedLengthM ?? 0,

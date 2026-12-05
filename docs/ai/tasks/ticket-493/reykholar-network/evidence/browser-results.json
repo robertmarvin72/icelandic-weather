@@ -1,0 +1,208 @@
+[
+  {
+    "from": "reykholar",
+    "to": "bildudalur",
+    "lang": "is",
+    "width": 360,
+    "pass": true,
+    "samePlace": true,
+    "options": 2,
+    "calls": [
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "reykholar",
+          "to": "bildudalur"
+        },
+        "status": 200,
+        "selectedOption": "airport63:direct"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "reykholar",
+          "to": "bildudalur",
+          "geometryId": "a37da72ae4b1c84b5670d7df947e61fb",
+          "option": "airport63:direct"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "airport63:direct",
+        "pointIds": [
+          "reykholar-route",
+          "klettshals-route",
+          "flokalundur-route",
+          "bildudalsvegur-route",
+          "bildudalur-route"
+        ]
+      },
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "reykholar",
+          "to": "bildudalur",
+          "option": "halfdan:direct"
+        },
+        "status": 200,
+        "selectedOption": "halfdan:direct"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "reykholar",
+          "to": "bildudalur",
+          "geometryId": "5d43ecacd13c6a00072894eb269c78e4",
+          "option": "halfdan:direct"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "halfdan:direct",
+        "pointIds": [
+          "reykholar-route",
+          "klettshals-route",
+          "flokalundur-route",
+          "kleifaheidi-route",
+          "miklidalur-route",
+          "halfdan-route",
+          "bildudalur-route"
+        ]
+      },
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "bildudalur",
+          "to": "reykholar"
+        },
+        "status": 200,
+        "selectedOption": "airport63:direct"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "bildudalur",
+          "to": "reykholar",
+          "geometryId": "85f56da39816179cbe7a7f69be8addc0",
+          "option": "airport63:direct"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "airport63:direct",
+        "pointIds": [
+          "bildudalur-route",
+          "bildudalsvegur-route",
+          "flokalundur-route",
+          "klettshals-route",
+          "reykholar-route"
+        ]
+      }
+    ]
+  },
+  {
+    "from": "reykholar",
+    "to": "stykkisholmur",
+    "lang": "en",
+    "width": 1280,
+    "pass": true,
+    "samePlace": true,
+    "options": 2,
+    "calls": [
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "reykholar",
+          "to": "stykkisholmur"
+        },
+        "status": 200,
+        "selectedOption": "via-skogarstrond"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "reykholar",
+          "to": "stykkisholmur",
+          "geometryId": "3c4ea345bbe0c3a1b6a002812004b11c",
+          "option": "via-skogarstrond"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "via-skogarstrond",
+        "pointIds": [
+          "reykholar-route",
+          "gilsfjordur-route",
+          "svinadalur-route",
+          "budardalur-route",
+          "snaefellsnes-904340037-route",
+          "snaefellsnes-904320037-route",
+          "stykkisholmur-route"
+        ]
+      },
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "reykholar",
+          "to": "stykkisholmur",
+          "option": "vegamot-baulan"
+        },
+        "status": 200,
+        "selectedOption": "vegamot-baulan"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "reykholar",
+          "to": "stykkisholmur",
+          "geometryId": "301a1eb034ee58a4942c6484cf1009dc",
+          "option": "vegamot-baulan"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "vegamot-baulan",
+        "pointIds": [
+          "reykholar-route",
+          "gilsfjordur-route",
+          "svinadalur-route",
+          "budardalur-route",
+          "brottubrekka-route",
+          "nordura-route",
+          "borgarnes-route",
+          "snaefellsnes-904260037-route",
+          "snaefellsnes-454040037-route",
+          "snaefellsnes-904270037-route",
+          "snaefellsnes-904330037-route",
+          "snaefellsnes-904320037-route",
+          "stykkisholmur-route"
+        ]
+      },
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "stykkisholmur",
+          "to": "reykholar"
+        },
+        "status": 200,
+        "selectedOption": "via-skogarstrond"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "stykkisholmur",
+          "to": "reykholar",
+          "geometryId": "37d4fe0d5f464f99e984fca933dfd445",
+          "option": "via-skogarstrond"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "via-skogarstrond",
+        "pointIds": [
+          "stykkisholmur-route",
+          "snaefellsnes-904320037-route",
+          "snaefellsnes-904340037-route",
+          "budardalur-route",
+          "svinadalur-route",
+          "gilsfjordur-route",
+          "reykholar-route"
+        ]
+      }
+    ]
+  }
+]

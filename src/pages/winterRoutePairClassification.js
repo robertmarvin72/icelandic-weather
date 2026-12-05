@@ -158,6 +158,7 @@ export function isValidAkranesOption(from, to, option) {
 // cross-tier shape, never folded into `isWinterRouteDataPair`). Used so
 // the UI can reject a malformed/blended response, not just a missing one.
 export function identityKindFor(from, to) {
+  if (isReykholarPair(from,to)) return "reykholar";
   if (isBildudalurPair(from,to)) return "bildudalur";
   if (isThingeyriPair(from,to)) return "thingeyri";
   if (isBolungarvikPair(from,to)) return "bolungarvik";
@@ -212,4 +213,13 @@ export function isBildudalurPair(from,to) {
 }
 export function isValidBildudalurOption(option) {
  return ["halfdan","airport63"].some(a=>["direct","via-baulan","via-hrutafjordur","via-skogarstrond","vegamot-baulan","vegamot-hrutafjordur"].some(b=>option===`${a}:${b}`));
+}
+
+// #493: isolated Reykhólar family includes all four newer Westfjords endpoints.
+export function isReykholarPair(from,to) {
+ const other=from==="reykholar"?to:to==="reykholar"?from:null;
+ return ["sudavik","bolungarvik","thingeyri","bildudalur"].includes(other) || SNAEFELLSNES_NETWORK_IDS.has(other);
+}
+export function isValidReykholarOption(option) {
+ return option==="halfdan:direct" || option==="airport63:direct" || isValidThingeyriOption(option);
 }

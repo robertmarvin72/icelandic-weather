@@ -4,21 +4,29 @@ Task: ticket-493
 Stage: CLOSED
 
 Task directory:
-docs/ai/tasks/ticket-493/bildudalur-network/
+docs/ai/tasks/ticket-493/reykholar-network/
 
 Prompt review:
-docs/ai/tasks/ticket-493/bildudalur-network/prompt-review.md
+docs/ai/tasks/ticket-493/reykholar-network/prompt-review.md
 
 Approved prompt:
-docs/ai/tasks/ticket-493/bildudalur-network/approved-prompt-v1.md
+docs/ai/tasks/ticket-493/reykholar-network/approved-prompt-v1.md
 
 CC report:
-docs/ai/tasks/ticket-493/bildudalur-network/cc-report.md
+docs/ai/tasks/ticket-493/reykholar-network/cc-report.md
 
 Result review:
-docs/ai/tasks/ticket-493/bildudalur-network/result-review.md
+docs/ai/tasks/ticket-493/reykholar-network/result-review.md
 
 ## Current handoff
+2026-12-05 (Ripley): Eigandi staðfesti Reykhóla-lotu: „Virkar“. Samþykki skráð í reykholar-network/result-review.md; PASS/CLOSED undirlotu stendur. Næst commit-ákvörðun eiganda. #493 áfram opið fyrir frekari þekju; engin commit/stage/push/GitHub-aðgerð.
+
+2026-12-05 (Codex/Ripley): Reykhólar CC_COMPLETE og eigin PASS/CLOSED, án Jonesy-review. 40 nýjar áttir/62 kostir, þriggja lína aðkoma og einn punktur. 539 próf/14 skrár, lint/build og tvær bounded IS/EN-vafrasenur grænar. Fyrri98Bíldudals/56Þingeyrar/54Bolungarvíkur/52Súðavíkur/162Snæfellsnes óbreytt. Maxslice2,55mm/punktabil93,391km. Þekja20af56almennir,Víkfixed,35ekkiUI +Flókalundurutan56. Næst eigandaprófun/commit-ákvörðun; #493opið, ekkertgit/GitHub.
+
+2026-12-05 (Codex): Owner-approved snapshot v1, READY_FOR_CC staðfest og CC_IN_PROGRESS að heimild eiganda „Haltu áfram“. Reykhólar/40 áttir og báðar Bíldudalsaðkomur; eigin review, engin Jonesy-samþykkt eða git-aðgerð.
+
+2026-12-05 (Ripley/Codex): Eigandi heimilar framhald að Reykhólum eftir samþykkta Bíldudals-lotu. Prompt tilbúið fyrir 40 nýjar áttir við 20 netstaði. Offline probe sannar 20 WF-áttir með þremur nýjum owner-línum (2662/2035/2973), 14,065 km aðkomu. Samþykkt tier-1 endpoint og tier0 owner-endi hafa sama XY; heimildir/innri rúmfræði aðgreind. Vestari607armur disconnected, ekki boðinn. Bíldudalsleiðir169,247/213,191km innan100km. PROMPT_REVIEW, engin app-innleiðing eða ný öflun/git/GitHub.
+
 2026-12-05 (Ripley): Eigandi staðfesti Bíldudals-lotu: „Virkar“. Samþykki skráð í bildudalur-network/result-review.md; PASS/CLOSED undirlotu stendur. Næst commit-ákvörðun eiganda. #493 áfram opið fyrir frekari þekju; engin commit/stage/push/GitHub-aðgerð.
 
 2026-12-05 (Codex/Ripley): Bíldudalur CC_COMPLETE og eigin PASS/CLOSED, án Jonesy-review.38nýjaráttir/98kostir, tvær aðkomur/þrírpunktar.532focusedpróf13skrár eftir markvissar endurkeyrslur, lint/build og2boundedIS/ENvafrasenur græn. Fyrri56Þingeyrar/54Bolungarvíkur/52Súðavíkur/162Snæfellsnes óbreytt. Maxslice2,55mm/punktabil93,391km. Þekja19af56almennir,Víkfixed,36ekkiUI +Flókalundurutan56. Næst eigandaprófun/commitákvörðun; #493opið, ekkertgit/GitHub.
