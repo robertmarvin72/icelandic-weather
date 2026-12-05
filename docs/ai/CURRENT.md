@@ -4,21 +4,25 @@ Task: ticket-493
 Stage: CLOSED
 
 Task directory:
-docs/ai/tasks/ticket-493/drangsnes-network/
+docs/ai/tasks/ticket-493/ci-stability/
 
 Prompt review:
-docs/ai/tasks/ticket-493/drangsnes-network/prompt-review.md
+None — direct owner-authorized correction.
 
 Approved prompt:
-docs/ai/tasks/ticket-493/drangsnes-network/approved-prompt-v1.md
+docs/ai/tasks/ticket-493/ci-stability/approved-prompt-v1.md
 
 CC report:
-docs/ai/tasks/ticket-493/drangsnes-network/cc-report.md
+docs/ai/tasks/ticket-493/ci-stability/cc-report.md
 
 Result review:
-docs/ai/tasks/ticket-493/drangsnes-network/result-review.md
+docs/ai/tasks/ticket-493/ci-stability/result-review.md
 
 ## Current handoff
+2026-12-05 (Codex/Ripley): CI-leiðrétting CC_COMPLETE og eigin PASS/CLOSED. Ein CSV-checkout CRLF-regla lagar sannað Linux LF/SHA-misræmi; fjögur matrix-próf fá30s án assertion-breytinga. Fullcoverage4373/4373próf í265skrám og lint grænt. Checkout-hash staðfest með core.autocrlf=false. Næst commit/push og raunCI-staðfesting eiganda; engin git/GitHub-aðgerð hér. #493áframopið, Drangsnes-samþykki varðveitt.
+
+2026-12-05 (Codex): Eigandi forgangsraðar CI-leiðréttingu fyrir frekari þekju. Owner-approved snapshot, READY_FOR_CC staðfest og CC_IN_PROGRESS. Sannað CSV LF/CRLF hash-misræmi og fjögur 5s matrix-timeout úr CI-skjámynd. Afmörkuð leiðrétting/eigin review; ekkert git/GitHub.
+
 2026-12-05 (Ripley): Eigandi staðfesti Drangsnes-lotu: „Virkar“. Samþykki skráð í drangsnes-network/result-review.md; PASS/CLOSED undirlotu stendur. Næst commit-ákvörðun eiganda. #493 áfram opið fyrir frekari þekju; engin commit/stage/push/GitHub-aðgerð.
 
 2026-12-05 (Codex/Ripley): Drangsnes CC_COMPLETE og eigin PASS/CLOSED, án Jonesy-review. 42 nýjar áttir/64 kostir, þrjár línur/einn punktur. 546 próf/15 skrár, lint/build og tvær bounded IS/EN-vafrasenur grænar. Fyrri62Reykhóla/98Bíldudals/56Þingeyrar/54Bolungarvíkur/52Súðavíkur/162Snæfellsnes óbreytt. Maxslice2,55mm/punktabil106,311km. Þekja21af56almennir,Víkfixed,34ekkiUI +Flókalundurutan56. Næst eigandaprófun/commit-ákvörðun; #493opið, ekkertgit/GitHub.

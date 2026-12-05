@@ -208,7 +208,7 @@ describe("road68-route-point (approved-prompt-v1.md, road68-weather-point) -- re
       }
     }
     expect({ hrutaWith, hrutaTotal, baulanWith, baulanTotal }).toEqual({ hrutaWith: 54, hrutaTotal: 54, baulanWith: 0, baulanTotal: 58 });
-  });
+  }, 30000);
 
   it("whenever it is included, the route's own real IdButur list also contains 907010037 (never XY alone)", () => {
     for (const r of ORIGINAL_RING_PLACE_IDS) {
@@ -265,7 +265,7 @@ describe("road68-route-point (approved-prompt-v1.md, road68-weather-point) -- re
     expect(worstLocalGap).toBeCloseTo(93.4, 1);
     expect(maxHrutaPoints).toBe(21);
     expect(overallMax).toBe(24);
-  });
+  }, 30000);
 
   it("Ísafjörður/Djúp routes still have their own, unrelated 106.3km gap (vatnsfjardarhals-route<->sudavikurhlid-route), independent of this point", () => {
     const g = resolveMixedRingWestfjordsGeometry("reykjavik-raudavatn", "isafjordur", "via-hrutafjordur");
@@ -536,7 +536,7 @@ describe("resolveMixedRingWestfjordsGeometry -- full data shape", () => {
     expect(Math.max(...gaps["via-baulan"])).toBeCloseTo(83.6, 1);
     expect(Math.min(...gaps["via-hrutafjordur"])).toBeCloseTo(67.1, 1);
     expect(Math.max(...gaps["via-hrutafjordur"])).toBeCloseTo(106.3, 1); // vatnsfjardarhals-route<->sudavikurhlid-route (Djúpið), unrelated to road68-route-point
-  });
+  }, 30000);
 
   it("egilsstadir->isafjordur, via-hrutafjordur: real data, no estimated connector needed on this particular route", () => {
     const g = resolveMixedRingWestfjordsGeometry("egilsstadir", "isafjordur", "via-hrutafjordur");

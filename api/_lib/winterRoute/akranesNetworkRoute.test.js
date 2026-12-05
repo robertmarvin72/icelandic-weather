@@ -308,7 +308,7 @@ describe("M1 -- real tier0<->tier2 junction continuity, every offered compositio
           `${from}->${to} (${option}): slice boundary ${i}`).toBeLessThanOrEqual(0.005);
       }
     }
-  });
+  }, 30000);
 
   it("A2 -- the real used tier-2 vertex at every J1-winning composition is literally sourceId=42573 vertex 4 (359107.4,426128.2), never vertex 5/0 (the closed-loop's own shared point)", () => {
     for (const [from, to] of ["reykjavik-raudavatn", "selfoss", "hella"].flatMap((dest) => [["akranes", dest], [dest, "akranes"]])) {
