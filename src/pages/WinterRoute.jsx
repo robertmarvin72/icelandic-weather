@@ -83,6 +83,8 @@ import {
   identityKindFor,
   isBildudalurPair,
   isValidBildudalurOption,
+  isHvammstangiPair,
+  isValidHvammstangiOption,
   isDrangsnesPair,
   isValidDrangsnesOption,
   isReykholarPair,
@@ -108,7 +110,7 @@ const DEFAULT_GEOMETRY_TO = "selfoss";
 // entirely client-side (see handleSubmit). The original 11 ids are
 // deliberately NOT in this set -- they keep using the real geometry
 // endpoint's own existing `same_place` classification unchanged.
-const WINTER_ROUTE_CLIENT_SAME_PLACE_IDS = new Set(["drangsnes", "reykholar", "bildudalur", "vik", "borgarnes", "thingeyri", "bolungarvik", "sudavik", "stykkisholmur", "grundarfjordur", "olafsvik"]);
+const WINTER_ROUTE_CLIENT_SAME_PLACE_IDS = new Set(["hvammstangi", "drangsnes", "reykholar", "bildudalur", "vik", "borgarnes", "thingeyri", "bolungarvik", "sudavik", "stykkisholmur", "grundarfjordur", "olafsvik"]);
 
 const VEGAGERDIN_LINKS = {
   is: "https://www.vegagerdin.is/upplysingar-og-utgafa/gagnaveita-vegagerdarinnar/",
@@ -617,6 +619,7 @@ function hasValidIdentityShape(data, from, to) {
   // bridgeVersion) is correctly rejected rather than accepted as if it
   // were a plain Westfjords response.
   if (kind === "bildudalur") return nonEmpty(data.bildudalurVersion) && nonEmpty(data.snaefellsnesRegionVersion) && nonEmpty(data.datasetVersion) && nonEmpty(data.policyVersion) && nonEmpty(data.junctionVersion) && isValidBildudalurOption(data.selectedOption) && noRegion && data.bridgeVersion === undefined && data.akranesRegionVersion === undefined;
+  if (kind === "hvammstangi") return nonEmpty(data.hvammstangiVersion) && nonEmpty(data.snaefellsnesRegionVersion) && nonEmpty(data.datasetVersion) && nonEmpty(data.policyVersion) && nonEmpty(data.junctionVersion) && isValidHvammstangiOption(data.selectedOption) && noRegion && data.bridgeVersion === undefined && data.akranesRegionVersion === undefined;
   if (kind === "drangsnes") return nonEmpty(data.drangsnesVersion) && nonEmpty(data.snaefellsnesRegionVersion) && nonEmpty(data.datasetVersion) && nonEmpty(data.policyVersion) && nonEmpty(data.junctionVersion) && isValidDrangsnesOption(data.selectedOption) && noRegion && data.bridgeVersion === undefined && data.akranesRegionVersion === undefined;
   if (kind === "reykholar") return nonEmpty(data.reykholarVersion) && nonEmpty(data.snaefellsnesRegionVersion) && nonEmpty(data.datasetVersion) && nonEmpty(data.policyVersion) && nonEmpty(data.junctionVersion) && isValidReykholarOption(data.selectedOption) && noRegion && data.bridgeVersion === undefined && data.akranesRegionVersion === undefined;
   if (kind === "thingeyri") return nonEmpty(data.thingeyriVersion) && nonEmpty(data.snaefellsnesRegionVersion) && nonEmpty(data.datasetVersion) && nonEmpty(data.policyVersion) && nonEmpty(data.junctionVersion) && isValidThingeyriOption(data.selectedOption) && noRegion && data.bridgeVersion === undefined && data.akranesRegionVersion === undefined;
@@ -1535,6 +1538,8 @@ function WinterRouteGeometrySection({ t, lang, onAppliedChange }) {
   const isFixedRoute = view?.outcome === WINTER_ROUTE_OUTCOME.FIXED_ROUTE;
   const isBildudalur = Boolean(applied) && isBildudalurPair(applied.from,applied.to);
   const bildudalurOption = isBildudalur ? view?.payload?.selectedOption : null;
+  const isHvammstangi = Boolean(applied) && isHvammstangiPair(applied.from,applied.to);
+  const hvammstangiOption = isHvammstangi ? view?.payload?.selectedOption : null;
   const isDrangsnes = Boolean(applied) && isDrangsnesPair(applied.from,applied.to);
   const drangsnesOption = isDrangsnes ? view?.payload?.selectedOption : null;
   const isReykholar = Boolean(applied) && isReykholarPair(applied.from,applied.to);
@@ -1553,7 +1558,7 @@ function WinterRouteGeometrySection({ t, lang, onAppliedChange }) {
     !isCurrentLoading &&
     (isFixedRoute ||
       (view?.outcome === WINTER_ROUTE_OUTCOME.GEOMETRY_ONLY &&
-        ((isDrangsnes && isValidDrangsnesOption(drangsnesOption)) || (isReykholar && isValidReykholarOption(reykholarOption)) || (isBildudalur && isValidBildudalurOption(bildudalurOption)) || (isThingeyri && isValidThingeyriOption(thingeyriOption)) || (isBolungarvik && isValidBolungarvikOption(bolungarvikOption)) || (isSudavik && isValidSudavikOption(sudavikOption)) || (isSnaefellsnes && isValidSnaefellsnesOption(snaefellsnesOption)) || isWinterRouteDataPair(applied.from, applied.to) ||
+        ((isHvammstangi && isValidHvammstangiOption(hvammstangiOption)) || (isDrangsnes && isValidDrangsnesOption(drangsnesOption)) || (isReykholar && isValidReykholarOption(reykholarOption)) || (isBildudalur && isValidBildudalurOption(bildudalurOption)) || (isThingeyri && isValidThingeyriOption(thingeyriOption)) || (isBolungarvik && isValidBolungarvikOption(bolungarvikOption)) || (isSudavik && isValidSudavikOption(sudavikOption)) || (isSnaefellsnes && isValidSnaefellsnesOption(snaefellsnesOption)) || isWinterRouteDataPair(applied.from, applied.to) ||
           isRingCompletionPair(applied.from, applied.to) ||
           isBridgePair(applied.from, applied.to) ||
           (isRingPair && (ringSelectedOption === "south" || ringSelectedOption === "north")) ||
@@ -1561,7 +1566,7 @@ function WinterRouteGeometrySection({ t, lang, onAppliedChange }) {
           (isBorgarnesPair && (borgarnesSelectedOption === "south" || borgarnesSelectedOption === "north")) ||
           (isAkranesPair && (akranesSelectedOption === "south" || akranesSelectedOption === "north" || akranesSelectedOption === "via-baulan" || akranesSelectedOption === "via-hrutafjordur")))));
   const dataGeometryId = isDataEligible && !isFixedRoute ? view.payload.geometryId : null;
-  const dataOption = isDataEligible && !isFixedRoute ? (isDrangsnes ? drangsnesOption : isReykholar ? reykholarOption : isBildudalur ? bildudalurOption : isThingeyri ? thingeyriOption : isBolungarvik ? bolungarvikOption : isSudavik ? sudavikOption : isSnaefellsnes ? snaefellsnesOption : isRingPair ? ringSelectedOption : isMixedPair ? mixedSelectedOption : isBorgarnesPair ? borgarnesSelectedOption : isAkranesPair ? akranesSelectedOption : null) : null;
+  const dataOption = isDataEligible && !isFixedRoute ? (isHvammstangi ? hvammstangiOption : isDrangsnes ? drangsnesOption : isReykholar ? reykholarOption : isBildudalur ? bildudalurOption : isThingeyri ? thingeyriOption : isBolungarvik ? bolungarvikOption : isSudavik ? sudavikOption : isSnaefellsnes ? snaefellsnesOption : isRingPair ? ringSelectedOption : isMixedPair ? mixedSelectedOption : isBorgarnesPair ? borgarnesSelectedOption : isAkranesPair ? akranesSelectedOption : null) : null;
   const currentDataKey = isDataEligible && !isFixedRoute && dataGeometryId ? `${applied.from}|${applied.to}|${dataOption ?? ""}|${dataGeometryId}` : null;
   // Ticket #492, route-map -- a stable identity string for the map's own
   // fitBounds re-trigger (never the hour/popup state): fixed routes have

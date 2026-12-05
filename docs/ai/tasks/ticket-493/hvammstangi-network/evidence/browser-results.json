@@ -1,0 +1,177 @@
+[
+  {
+    "from": "hvammstangi",
+    "to": "reykjavik-raudavatn",
+    "lang": "is",
+    "width": 360,
+    "pass": true,
+    "samePlace": true,
+    "options": 0,
+    "calls": [
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "hvammstangi",
+          "to": "reykjavik-raudavatn"
+        },
+        "status": 200,
+        "selectedOption": "via-holtavorduheidi"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "hvammstangi",
+          "to": "reykjavik-raudavatn",
+          "geometryId": "894aee6b7bbac4e3a27ce1c6fb400f39",
+          "option": "via-holtavorduheidi"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "via-holtavorduheidi",
+        "pointIds": [
+          "hvammstangi-route",
+          "holtavorduheidi-route",
+          "nordura-route",
+          "borgarnes-hafnarfjall-route",
+          "grundartangi-route",
+          "borgarnes-kjalarnes-route",
+          "raudavatn-route"
+        ]
+      },
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "reykjavik-raudavatn",
+          "to": "hvammstangi"
+        },
+        "status": 200,
+        "selectedOption": "via-holtavorduheidi"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "reykjavik-raudavatn",
+          "to": "hvammstangi",
+          "geometryId": "5285b63fb2dec1a05c0628d310ae0b37",
+          "option": "via-holtavorduheidi"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "via-holtavorduheidi",
+        "pointIds": [
+          "raudavatn-route",
+          "borgarnes-kjalarnes-route",
+          "grundartangi-route",
+          "borgarnes-hafnarfjall-route",
+          "nordura-route",
+          "holtavorduheidi-route",
+          "hvammstangi-route"
+        ]
+      }
+    ]
+  },
+  {
+    "from": "hvammstangi",
+    "to": "stykkisholmur",
+    "lang": "en",
+    "width": 1280,
+    "pass": true,
+    "samePlace": true,
+    "options": 2,
+    "calls": [
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "hvammstangi",
+          "to": "stykkisholmur"
+        },
+        "status": 200,
+        "selectedOption": "via-skogarstrond"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "hvammstangi",
+          "to": "stykkisholmur",
+          "geometryId": "8da2a3c7414617b706be9e6e17479a19",
+          "option": "via-skogarstrond"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "via-skogarstrond",
+        "pointIds": [
+          "hvammstangi-route",
+          "holtavorduheidi-route",
+          "nordura-route",
+          "brottubrekka-route",
+          "snaefellsnes-904340037-route",
+          "snaefellsnes-904320037-route",
+          "stykkisholmur-route"
+        ]
+      },
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "hvammstangi",
+          "to": "stykkisholmur",
+          "option": "via-vegamot"
+        },
+        "status": 200,
+        "selectedOption": "via-vegamot"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "hvammstangi",
+          "to": "stykkisholmur",
+          "geometryId": "6d948a9e568d89bbdec8fd8606921794",
+          "option": "via-vegamot"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "via-vegamot",
+        "pointIds": [
+          "hvammstangi-route",
+          "holtavorduheidi-route",
+          "nordura-route",
+          "borgarnes-route",
+          "snaefellsnes-904260037-route",
+          "snaefellsnes-454040037-route",
+          "snaefellsnes-904270037-route",
+          "snaefellsnes-904330037-route",
+          "snaefellsnes-904320037-route",
+          "stykkisholmur-route"
+        ]
+      },
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "stykkisholmur",
+          "to": "hvammstangi"
+        },
+        "status": 200,
+        "selectedOption": "via-skogarstrond"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "stykkisholmur",
+          "to": "hvammstangi",
+          "geometryId": "e597bd062bb12f913014501694086872",
+          "option": "via-skogarstrond"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "via-skogarstrond",
+        "pointIds": [
+          "stykkisholmur-route",
+          "snaefellsnes-904320037-route",
+          "snaefellsnes-904340037-route",
+          "brottubrekka-route",
+          "holtavorduheidi-route",
+          "hvammstangi-route"
+        ]
+      }
+    ]
+  }
+]

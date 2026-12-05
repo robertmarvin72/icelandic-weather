@@ -158,6 +158,7 @@ export function isValidAkranesOption(from, to, option) {
 // cross-tier shape, never folded into `isWinterRouteDataPair`). Used so
 // the UI can reject a malformed/blended response, not just a missing one.
 export function identityKindFor(from, to) {
+  if (isHvammstangiPair(from,to)) return "hvammstangi";
   if (isDrangsnesPair(from,to)) return "drangsnes";
   if (isReykholarPair(from,to)) return "reykholar";
   if (isBildudalurPair(from,to)) return "bildudalur";
@@ -231,3 +232,12 @@ export function isDrangsnesPair(from,to) {
  return ["sudavik","bolungarvik","thingeyri","bildudalur","reykholar"].includes(other) || SNAEFELLSNES_NETWORK_IDS.has(other);
 }
 export const isValidDrangsnesOption = isValidReykholarOption;
+
+// #493: a Road 72 approach onto the Ring Road, isolated from prior families.
+export function isHvammstangiPair(from,to) {
+ const other=from==="hvammstangi"?to:to==="hvammstangi"?from:null;
+ return ["sudavik","bolungarvik","thingeyri","bildudalur","reykholar","drangsnes"].includes(other) || SNAEFELLSNES_NETWORK_IDS.has(other);
+}
+export function isValidHvammstangiOption(option) {
+ return ["via-holtavorduheidi","via-akureyri","via-vegamot","via-skogarstrond","via-baulan","via-hrutafjordur","halfdan:via-baulan","halfdan:via-hrutafjordur","airport63:via-baulan","airport63:via-hrutafjordur"].includes(option);
+}

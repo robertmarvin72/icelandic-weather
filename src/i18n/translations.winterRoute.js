@@ -5,6 +5,8 @@
 
 export const winterRouteTranslations = {
   en: {
+    winterRouteOptionViaHoltavorduheidi: "Via Holtavörðuheiði",
+    winterRouteOptionViaAkureyri: "Via Akureyri",
     winterRouteOptionBildudalurHalfdanDirect: "Via Hálfdán",
     winterRouteOptionBildudalurHalfdanViaBaulan: "Via Hálfdán and Bröttubrekka",
     winterRouteOptionBildudalurHalfdanViaHrutafjordur: "Via Hálfdán and Hrútafjörður",
@@ -246,6 +248,8 @@ export const winterRouteTranslations = {
   },
 
   is: {
+    winterRouteOptionViaHoltavorduheidi: "Um Holtavörðuheiði",
+    winterRouteOptionViaAkureyri: "Um Akureyri",
     winterRouteOptionBildudalurHalfdanDirect: "Um Hálfdán",
     winterRouteOptionBildudalurHalfdanViaBaulan: "Um Hálfdán og Bröttubrekku",
     winterRouteOptionBildudalurHalfdanViaHrutafjordur: "Um Hálfdán og Hrútafjörð",

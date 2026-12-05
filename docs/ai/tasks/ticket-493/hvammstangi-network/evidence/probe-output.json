@@ -1,0 +1,428 @@
+{
+  "source": {
+    "file": "docs/ai/tasks/ticket-501/owner-packages-2026-11-19/vegagerdin-ids/Vegagerdin-faerdferlar-WGS84.geojson",
+    "sha256": "cab197ad1bdff7d020a782418bb7dfbd7f44297d1e3875d13c36a8a9f57488f2"
+  },
+  "selection": {
+    "status": "SELECTED_PRODUCT_APPROACH",
+    "selection_basis": "MAP_PRODUCT_APPROVED_VIA_PROMPT",
+    "source": {
+      "database": "acquisition-raw",
+      "idferill": 3487,
+      "stored_field": "start",
+      "file": "docs/ai/tasks/ticket-500/acquisition/samples/raw-BATCH-5.json",
+      "sha256": "51389c9224cdf898f858d639517d1240d5383738ab4229095d966b7d62fabbe6",
+      "objectid": 5929,
+      "tier": -1
+    },
+    "wgs84": {
+      "latitude": 65.39804115,
+      "longitude": -20.94389335,
+      "crs": "EPSG:4326"
+    },
+    "access_status": "EXACT_GAP",
+    "approach_is": "Punktur á Norðurbraut við byggð á Hvammstanga.",
+    "approach_en": "Point on Norðurbraut at the settlement in Hvammstangi.",
+    "map_recommendation_reason": "Vörupunktur valinn eftir Ripley kortaskoðun (MAP_PRODUCT_APPROVED_VIA_PROMPT); retained source-hnútur IDFERILL 3487 (OBJECTID 5929, tier -1, start). Kortastoð er fyrir vöruval, ekki staðfesting á ytri graph-tengingu, akstursstefnu eða bæjarmörkum. Access_status EXACT_GAP.",
+    "map_reference": "docs/ai/tasks/ticket-500/remaining-map-selection/map-review.md",
+    "map_observation": {
+      "source_role": "RIPLEY_VISUAL_CHECK",
+      "url": "https://www.openstreetmap.org/?mlat=65.39804115&mlon=-20.94389335#map=15/65.398/-20.944",
+      "observation": "Við byggð og skipti vegar72/711, nálægt Hvammstangaheiti; ekki Hringvegsgatnamót fjarri bænum."
+    }
+  },
+  "endpoint": {
+    "placeId": "hvammstangi",
+    "x": 409682.4324699766,
+    "y": 545765.1045022462
+  },
+  "endpointEvidence": {
+    "approvedObjectId": 5929,
+    "approvedTier": -1,
+    "approvedVertices": 8,
+    "ownerObjectId": 4079,
+    "ownerTier": 0,
+    "ownerVertices": 4,
+    "endpointSameXY": true
+  },
+  "junction": {
+    "local": {
+      "x": 412279.50193499203,
+      "y": 540574.5562933269,
+      "z": 77.73
+    },
+    "ring": {
+      "x": 412279.5021,
+      "y": 540574.5546,
+      "z": 77.7296
+    },
+    "sourceId": 3584,
+    "vertexIndex": 0,
+    "alsoSourceId": 3825,
+    "alsoVertexIndex": 3,
+    "gapM": 0.0017013475512572985
+  },
+  "localLengthM": 5844.776097972825,
+  "localSourceIds": [
+    3585,
+    3586
+  ],
+  "additions": [
+    {
+      "sourceId": 3487,
+      "objectid": 4079,
+      "idbutur": 907720037,
+      "vertices": 4
+    },
+    {
+      "sourceId": 3585,
+      "objectid": 3926,
+      "idbutur": 907720037,
+      "vertices": 5
+    },
+    {
+      "sourceId": 3586,
+      "objectid": 4045,
+      "idbutur": 907720037,
+      "vertices": 14
+    }
+  ],
+  "rows": [
+    {
+      "from": "hvammstangi",
+      "to": "reykjavik-raudavatn",
+      "default": "north",
+      "offered": [
+        "north"
+      ],
+      "candidates": [
+        {
+          "option": "south",
+          "status": "geometry_only",
+          "lengthM": 1107814.2569682111,
+          "geometryId": [
+            "effb28dd375ed07df2894490385f982b",
+            "2fd0c4fa51dc682de802e571fa222455"
+          ]
+        },
+        {
+          "option": "north",
+          "status": "geometry_only",
+          "lengthM": 185189.67834698813,
+          "geometryId": [
+            "effb28dd375ed07df2894490385f982b",
+            "df108ce76c18d4076cd857ddc783a546"
+          ]
+        }
+      ]
+    },
+    {
+      "from": "reykjavik-raudavatn",
+      "to": "hvammstangi",
+      "default": "north",
+      "offered": [
+        "north"
+      ],
+      "candidates": [
+        {
+          "option": "south",
+          "status": "geometry_only",
+          "lengthM": 1107708.6362945018,
+          "geometryId": [
+            "949827a6d0a5c367bcf6bcfc8aa4b8f4",
+            "4d460e5ca2108c44d29bc09b09348e09"
+          ]
+        },
+        {
+          "option": "north",
+          "status": "geometry_only",
+          "lengthM": 185015.4269407639,
+          "geometryId": [
+            "38491b5ad73f07a9c9766f42469e0aeb",
+            "4d460e5ca2108c44d29bc09b09348e09"
+          ]
+        }
+      ]
+    },
+    {
+      "from": "hvammstangi",
+      "to": "selfoss",
+      "default": "north",
+      "offered": [
+        "north"
+      ],
+      "candidates": [
+        {
+          "option": "south",
+          "status": "geometry_only",
+          "lengthM": 1062712.447465608,
+          "geometryId": [
+            "effb28dd375ed07df2894490385f982b",
+            "544ceb888f467bfb8d742115c84bd56a"
+          ]
+        },
+        {
+          "option": "north",
+          "status": "geometry_only",
+          "lengthM": 230171.8173070217,
+          "geometryId": [
+            "effb28dd375ed07df2894490385f982b",
+            "7ddfef5087520a7607a7fffbb71fdb4c"
+          ]
+        }
+      ]
+    },
+    {
+      "from": "selfoss",
+      "to": "hvammstangi",
+      "default": "north",
+      "offered": [
+        "north"
+      ],
+      "candidates": [
+        {
+          "option": "south",
+          "status": "geometry_only",
+          "lengthM": 1062723.8659164093,
+          "geometryId": [
+            "f70cbb6f4d0fea13e0a13c0a10cfe663",
+            "4d460e5ca2108c44d29bc09b09348e09"
+          ]
+        },
+        {
+          "option": "north",
+          "status": "geometry_only",
+          "lengthM": 230114.6050253081,
+          "geometryId": [
+            "08bfad48a01aca5712bdf65775b50731",
+            "4d460e5ca2108c44d29bc09b09348e09"
+          ]
+        }
+      ]
+    },
+    {
+      "from": "hvammstangi",
+      "to": "hella",
+      "default": "north",
+      "offered": [
+        "north"
+      ],
+      "candidates": [
+        {
+          "option": "south",
+          "status": "geometry_only",
+          "lengthM": 1027068.7760215275,
+          "geometryId": [
+            "effb28dd375ed07df2894490385f982b",
+            "a794ceb8e148ea373d791195e5a69bb4"
+          ]
+        },
+        {
+          "option": "north",
+          "status": "geometry_only",
+          "lengthM": 265868.35886246996,
+          "geometryId": [
+            "effb28dd375ed07df2894490385f982b",
+            "d5fafedb1c4bae1bf243673602cc96f7"
+          ]
+        }
+      ]
+    },
+    {
+      "from": "hella",
+      "to": "hvammstangi",
+      "default": "north",
+      "offered": [
+        "north"
+      ],
+      "candidates": [
+        {
+          "option": "south",
+          "status": "geometry_only",
+          "lengthM": 1027033.7020858868,
+          "geometryId": [
+            "a60b993d551153b330eada72554141ad",
+            "4d460e5ca2108c44d29bc09b09348e09"
+          ]
+        },
+        {
+          "option": "north",
+          "status": "geometry_only",
+          "lengthM": 265760.78247479955,
+          "geometryId": [
+            "144a89fc45f44cd196a0e46793ab7cb8",
+            "4d460e5ca2108c44d29bc09b09348e09"
+          ]
+        }
+      ]
+    },
+    {
+      "from": "hvammstangi",
+      "to": "egilsstadir",
+      "default": "south",
+      "offered": [
+        "south"
+      ],
+      "candidates": [
+        {
+          "option": "south",
+          "status": "geometry_only",
+          "lengthM": 442044.96983708895,
+          "geometryId": [
+            "effb28dd375ed07df2894490385f982b",
+            "751d4d4bbac18ad22abade7946eb64b2"
+          ]
+        },
+        {
+          "option": "north",
+          "status": "geometry_only",
+          "lengthM": 850850.7133863419,
+          "geometryId": [
+            "effb28dd375ed07df2894490385f982b",
+            "a6924fe20300cab35609a942aee2d51b"
+          ]
+        }
+      ]
+    },
+    {
+      "from": "egilsstadir",
+      "to": "hvammstangi",
+      "default": "south",
+      "offered": [
+        "south"
+      ],
+      "candidates": [
+        {
+          "option": "south",
+          "status": "geometry_only",
+          "lengthM": 442044.96983708895,
+          "geometryId": [
+            "a9a087ae9b266b1708fa786cb5ff0fcb",
+            "4d460e5ca2108c44d29bc09b09348e09"
+          ]
+        },
+        {
+          "option": "north",
+          "status": "geometry_only",
+          "lengthM": 850782.0826538274,
+          "geometryId": [
+            "a6e96a8bffb2da0a9c14108e9fa5ab50",
+            "4d460e5ca2108c44d29bc09b09348e09"
+          ]
+        }
+      ]
+    },
+    {
+      "from": "hvammstangi",
+      "to": "seydisfjordur",
+      "default": "south",
+      "offered": [
+        "south"
+      ],
+      "candidates": [
+        {
+          "option": "south",
+          "status": "geometry_only",
+          "lengthM": 466193.8307180311,
+          "geometryId": [
+            "effb28dd375ed07df2894490385f982b",
+            "9262d02d9ad0a0f87618d1530980470f"
+          ]
+        },
+        {
+          "option": "north",
+          "status": "geometry_only",
+          "lengthM": 874999.5742672842,
+          "geometryId": [
+            "effb28dd375ed07df2894490385f982b",
+            "eaaf51a9e7e3795384c9592985463bc1"
+          ]
+        }
+      ]
+    },
+    {
+      "from": "seydisfjordur",
+      "to": "hvammstangi",
+      "default": "south",
+      "offered": [
+        "south"
+      ],
+      "candidates": [
+        {
+          "option": "south",
+          "status": "geometry_only",
+          "lengthM": 466193.8307180312,
+          "geometryId": [
+            "bf771b9a217e633ba8dbcd7aec015527",
+            "4d460e5ca2108c44d29bc09b09348e09"
+          ]
+        },
+        {
+          "option": "north",
+          "status": "geometry_only",
+          "lengthM": 874930.9435347695,
+          "geometryId": [
+            "f693568f0085be3f17d69e115d808e0e",
+            "4d460e5ca2108c44d29bc09b09348e09"
+          ]
+        }
+      ]
+    },
+    {
+      "from": "hvammstangi",
+      "to": "borgarnes",
+      "default": "north",
+      "offered": [
+        "north"
+      ],
+      "candidates": [
+        {
+          "option": "south",
+          "status": "geometry_only",
+          "lengthM": 1174265.4786447717,
+          "geometryId": [
+            "effb28dd375ed07df2894490385f982b",
+            "809d62fcaed81c7f05288bcebda3ba0f"
+          ]
+        },
+        {
+          "option": "north",
+          "status": "geometry_only",
+          "lengthM": 118578.28836624892,
+          "geometryId": [
+            "effb28dd375ed07df2894490385f982b",
+            "eb30683aef34a3ec9a6cecb06a484c6b"
+          ]
+        }
+      ]
+    },
+    {
+      "from": "borgarnes",
+      "to": "hvammstangi",
+      "default": "north",
+      "offered": [
+        "north"
+      ],
+      "candidates": [
+        {
+          "option": "south",
+          "status": "geometry_only",
+          "lengthM": 1174320.9357247818,
+          "geometryId": [
+            "d63b25ea356d728a57d0d508ccc7b91f",
+            "4d460e5ca2108c44d29bc09b09348e09"
+          ]
+        },
+        {
+          "option": "north",
+          "status": "geometry_only",
+          "lengthM": 118565.11471374465,
+          "geometryId": [
+            "5e6cbb4bc97b4fd24ff96cad6b4fbc69",
+            "4d460e5ca2108c44d29bc09b09348e09"
+          ]
+        }
+      ]
+    }
+  ]
+}

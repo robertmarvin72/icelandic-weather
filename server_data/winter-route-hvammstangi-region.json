@@ -1,0 +1,186 @@
+{
+ "schemaVersion": 1,
+ "crs": "EPSG:3057",
+ "tier": 0,
+ "source": {
+  "file": "docs/ai/tasks/ticket-501/owner-packages-2026-11-19/vegagerdin-ids/Vegagerdin-faerdferlar-WGS84.geojson",
+  "sha256": "cab197ad1bdff7d020a782418bb7dfbd7f44297d1e3875d13c36a8a9f57488f2",
+  "elevation": "Retained source Z, not a confirmed survey elevation or Open-Meteo returned elevation",
+  "approvedEndpointSource": {
+   "database": "acquisition-raw",
+   "idferill": 3487,
+   "stored_field": "start",
+   "file": "docs/ai/tasks/ticket-500/acquisition/samples/raw-BATCH-5.json",
+   "sha256": "51389c9224cdf898f858d639517d1240d5383738ab4229095d966b7d62fabbe6",
+   "objectid": 5929,
+   "tier": -1
+  }
+ },
+ "lines": [
+  {
+   "sourceId": 3487,
+   "objectid": 4079,
+   "idbutur": 907720037,
+   "tier": 0,
+   "veghluti": 1,
+   "name": "Hvammstangavegur",
+   "evidenceRef": "docs/ai/tasks/ticket-501/owner-packages-2026-11-19/vegagerdin-ids/Vegagerdin-faerdferlar-WGS84.geojson#IDFERILL=3487&OBJECTID=4079&tier=0",
+   "vertices": [
+    {
+     "x": 409682.4324699766,
+     "y": 545765.1045022462,
+     "z": 19.4407
+    },
+    {
+     "x": 409626.98005765595,
+     "y": 545832.092106198,
+     "z": 19.8664
+    },
+    {
+     "x": 409603.7298932955,
+     "y": 545879.1824467471,
+     "z": 19.48
+    },
+    {
+     "x": 409546.961582852,
+     "y": 546205.9372543483,
+     "z": 16.0364
+    }
+   ]
+  },
+  {
+   "sourceId": 3585,
+   "objectid": 3926,
+   "idbutur": 907720037,
+   "tier": 0,
+   "veghluti": 1,
+   "name": "Hvammstangavegur",
+   "evidenceRef": "docs/ai/tasks/ticket-501/owner-packages-2026-11-19/vegagerdin-ids/Vegagerdin-faerdferlar-WGS84.geojson#IDFERILL=3585&OBJECTID=3926&tier=0",
+   "vertices": [
+    {
+     "x": 410043.5999416623,
+     "y": 545008.5775776547,
+     "z": 27.6651
+    },
+    {
+     "x": 409882.3498453846,
+     "y": 545271.651479986,
+     "z": 19.385
+    },
+    {
+     "x": 409722.7700278582,
+     "y": 545611.9517931859,
+     "z": 18.2033
+    },
+    {
+     "x": 409704.8801889862,
+     "y": 545713.5119544333,
+     "z": 18.7133
+    },
+    {
+     "x": 409682.4324699766,
+     "y": 545765.1045022462,
+     "z": 19.4407
+    }
+   ]
+  },
+  {
+   "sourceId": 3586,
+   "objectid": 4045,
+   "idbutur": 907720037,
+   "tier": 0,
+   "veghluti": 1,
+   "name": "Hvammstangavegur",
+   "evidenceRef": "docs/ai/tasks/ticket-501/owner-packages-2026-11-19/vegagerdin-ids/Vegagerdin-faerdferlar-WGS84.geojson#IDFERILL=3586&OBJECTID=4045&tier=0",
+   "vertices": [
+    {
+     "x": 412279.50193499203,
+     "y": 540574.5562933269,
+     "z": 77.73
+    },
+    {
+     "x": 412211.4101314455,
+     "y": 540686.4424176784,
+     "z": 75.5598
+    },
+    {
+     "x": 412161.9501988103,
+     "y": 540807.5425043106,
+     "z": 73.5448
+    },
+    {
+     "x": 412070.5898962615,
+     "y": 541282.1716525806,
+     "z": 69.7688
+    },
+    {
+     "x": 412030.1901447625,
+     "y": 541409.4217416262,
+     "z": 72.4371
+    },
+    {
+     "x": 411976.6698360535,
+     "y": 541531.4715000517,
+     "z": 76.1794
+    },
+    {
+     "x": 411877.3701917019,
+     "y": 541696.1719180862,
+     "z": 80.8264
+    },
+    {
+     "x": 411600.8101233859,
+     "y": 542050.6223373218,
+     "z": 81.8885
+    },
+    {
+     "x": 411450.4400567494,
+     "y": 542277.3122130074,
+     "z": 81.9906
+    },
+    {
+     "x": 411268.9799363592,
+     "y": 542688.6323918691,
+     "z": 78.4355
+    },
+    {
+     "x": 411015.84985120926,
+     "y": 543125.5118278763,
+     "z": 68.1365
+    },
+    {
+     "x": 410567.55002522346,
+     "y": 543962.6219040109,
+     "z": 56.6985
+    },
+    {
+     "x": 410193.8302243781,
+     "y": 544759.971890654,
+     "z": 38.5845
+    },
+    {
+     "x": 410043.5999416623,
+     "y": 545008.5775776547,
+     "z": 27.6651
+    }
+   ]
+  }
+ ],
+ "points": [
+  {
+   "id": "hvammstangi-route",
+   "labelIs": "Hvammstangi",
+   "labelEn": "Hvammstangi",
+   "lat": 65.39804115,
+   "lon": -20.94389335,
+   "sourceId": 3487,
+   "vertexIndex": 0,
+   "nativeX": 409682.4324699766,
+   "nativeY": 545765.1045022462,
+   "nativeZ": 19.4407
+  }
+ ],
+ "nameEnOverrides": {
+  "Hvammstangi": "Hvammstangi"
+ }
+}

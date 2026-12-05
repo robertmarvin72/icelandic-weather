@@ -1,0 +1,1603 @@
+{
+  "directions": 44,
+  "compositions": 78,
+  "endpoint": {
+    "placeId": "hvammstangi",
+    "x": 409682.4324699766,
+    "y": 545765.1045022462
+  },
+  "pointId": "hvammstangi-route",
+  "maxSliceGapM": 0.0025451574766245117,
+  "maxForecastGapKm": 106.3107404597932,
+  "maxPointCount": 14,
+  "rows": [
+    {
+      "from": "hvammstangi",
+      "to": "stykkisholmur",
+      "option": "via-skogarstrond",
+      "default": "via-skogarstrond",
+      "geometryId": "8da2a3c7414617b706be9e6e17479a19",
+      "lengthM": 190769.55848040018,
+      "pointIds": [
+        "hvammstangi-route",
+        "holtavorduheidi-route",
+        "nordura-route",
+        "brottubrekka-route",
+        "snaefellsnes-904340037-route",
+        "snaefellsnes-904320037-route",
+        "stykkisholmur-route"
+      ],
+      "maxSliceGapM": 0.0025451574766245117,
+      "maxForecastGapKm": 82.84218738895026
+    },
+    {
+      "from": "hvammstangi",
+      "to": "stykkisholmur",
+      "option": "via-vegamot",
+      "default": "via-skogarstrond",
+      "geometryId": "6d948a9e568d89bbdec8fd8606921794",
+      "lengthM": 214001.83381212672,
+      "pointIds": [
+        "hvammstangi-route",
+        "holtavorduheidi-route",
+        "nordura-route",
+        "borgarnes-route",
+        "snaefellsnes-904260037-route",
+        "snaefellsnes-454040037-route",
+        "snaefellsnes-904270037-route",
+        "snaefellsnes-904330037-route",
+        "snaefellsnes-904320037-route",
+        "stykkisholmur-route"
+      ],
+      "maxSliceGapM": 0.0017013475512572985,
+      "maxForecastGapKm": 52.11838800395082
+    },
+    {
+      "from": "stykkisholmur",
+      "to": "hvammstangi",
+      "option": "via-skogarstrond",
+      "default": "via-skogarstrond",
+      "geometryId": "e597bd062bb12f913014501694086872",
+      "lengthM": 190769.55848040018,
+      "pointIds": [
+        "stykkisholmur-route",
+        "snaefellsnes-904320037-route",
+        "snaefellsnes-904340037-route",
+        "brottubrekka-route",
+        "holtavorduheidi-route",
+        "hvammstangi-route"
+      ],
+      "maxSliceGapM": 0.0025451574766245117,
+      "maxForecastGapKm": 82.84218738895034
+    },
+    {
+      "from": "stykkisholmur",
+      "to": "hvammstangi",
+      "option": "via-vegamot",
+      "default": "via-skogarstrond",
+      "geometryId": "cbe1fb5093e3dd49a1ecd8650b4eb7ad",
+      "lengthM": 213988.66015962244,
+      "pointIds": [
+        "stykkisholmur-route",
+        "snaefellsnes-904320037-route",
+        "snaefellsnes-904330037-route",
+        "snaefellsnes-904270037-route",
+        "snaefellsnes-454040037-route",
+        "snaefellsnes-904260037-route",
+        "borgarnes-route",
+        "nordura-route",
+        "holtavorduheidi-route",
+        "hvammstangi-route"
+      ],
+      "maxSliceGapM": 0.0017013475512572985,
+      "maxForecastGapKm": 52.11838797270107
+    },
+    {
+      "from": "hvammstangi",
+      "to": "grundarfjordur",
+      "option": "via-skogarstrond",
+      "default": "via-skogarstrond",
+      "geometryId": "760f30a6013bb4e8329e5b18a504132b",
+      "lengthM": 211873.22113485273,
+      "pointIds": [
+        "hvammstangi-route",
+        "holtavorduheidi-route",
+        "nordura-route",
+        "brottubrekka-route",
+        "snaefellsnes-904340037-route",
+        "snaefellsnes-904310037-route",
+        "grundarfjordur-route"
+      ],
+      "maxSliceGapM": 0.0025451574766245117,
+      "maxForecastGapKm": 82.84218738895026
+    },
+    {
+      "from": "hvammstangi",
+      "to": "grundarfjordur",
+      "option": "via-vegamot",
+      "default": "via-skogarstrond",
+      "geometryId": "840e18c26aadc31d6b4926b89f8116bf",
+      "lengthM": 220254.2172143095,
+      "pointIds": [
+        "hvammstangi-route",
+        "holtavorduheidi-route",
+        "nordura-route",
+        "borgarnes-route",
+        "snaefellsnes-904260037-route",
+        "snaefellsnes-454040037-route",
+        "snaefellsnes-904270037-route",
+        "snaefellsnes-904330037-route",
+        "snaefellsnes-904310037-route",
+        "grundarfjordur-route"
+      ],
+      "maxSliceGapM": 0.0017013475512572985,
+      "maxForecastGapKm": 52.11838800395082
+    },
+    {
+      "from": "grundarfjordur",
+      "to": "hvammstangi",
+      "option": "via-skogarstrond",
+      "default": "via-skogarstrond",
+      "geometryId": "e0dcd54e08d532bdca824a5f9098fcae",
+      "lengthM": 211873.22113485273,
+      "pointIds": [
+        "grundarfjordur-route",
+        "snaefellsnes-904310037-route",
+        "snaefellsnes-904340037-route",
+        "brottubrekka-route",
+        "holtavorduheidi-route",
+        "hvammstangi-route"
+      ],
+      "maxSliceGapM": 0.0025451574766245117,
+      "maxForecastGapKm": 82.84218738895026
+    },
+    {
+      "from": "grundarfjordur",
+      "to": "hvammstangi",
+      "option": "via-vegamot",
+      "default": "via-skogarstrond",
+      "geometryId": "917f7430e134d0c713923c8afaf31705",
+      "lengthM": 220241.0435618052,
+      "pointIds": [
+        "grundarfjordur-route",
+        "snaefellsnes-904310037-route",
+        "snaefellsnes-904330037-route",
+        "snaefellsnes-904270037-route",
+        "snaefellsnes-454040037-route",
+        "snaefellsnes-904260037-route",
+        "borgarnes-route",
+        "nordura-route",
+        "holtavorduheidi-route",
+        "hvammstangi-route"
+      ],
+      "maxSliceGapM": 0.0017013475512572985,
+      "maxForecastGapKm": 52.11838797270107
+    },
+    {
+      "from": "hvammstangi",
+      "to": "olafsvik",
+      "option": "via-skogarstrond",
+      "default": "via-skogarstrond",
+      "geometryId": "c819ea558cfeb9ff1b65a1531f248990",
+      "lengthM": 237941.2265941429,
+      "pointIds": [
+        "hvammstangi-route",
+        "holtavorduheidi-route",
+        "nordura-route",
+        "brottubrekka-route",
+        "snaefellsnes-904340037-route",
+        "snaefellsnes-904310037-route",
+        "grundarfjordur-route",
+        "snaefellsnes-904300037-route",
+        "olafsvik-route"
+      ],
+      "maxSliceGapM": 0.0025451574766245117,
+      "maxForecastGapKm": 82.84218738895026
+    },
+    {
+      "from": "hvammstangi",
+      "to": "olafsvik",
+      "option": "via-vegamot",
+      "default": "via-skogarstrond",
+      "geometryId": "0aca628fdeb6207f4785b9b3ee191386",
+      "lengthM": 238442.48224538783,
+      "pointIds": [
+        "hvammstangi-route",
+        "holtavorduheidi-route",
+        "nordura-route",
+        "borgarnes-route",
+        "snaefellsnes-904260037-route",
+        "snaefellsnes-454040037-route",
+        "snaefellsnes-904270037-route",
+        "snaefellsnes-904280037-route",
+        "snaefellsnes-904290037-route",
+        "olafsvik-route"
+      ],
+      "maxSliceGapM": 0.0017013475512572985,
+      "maxForecastGapKm": 52.11838800395082
+    },
+    {
+      "from": "olafsvik",
+      "to": "hvammstangi",
+      "option": "via-skogarstrond",
+      "default": "via-skogarstrond",
+      "geometryId": "c766382779b4a60615d3eae9610c2beb",
+      "lengthM": 237941.2265941429,
+      "pointIds": [
+        "olafsvik-route",
+        "snaefellsnes-904300037-route",
+        "grundarfjordur-route",
+        "snaefellsnes-904310037-route",
+        "snaefellsnes-904340037-route",
+        "brottubrekka-route",
+        "holtavorduheidi-route",
+        "hvammstangi-route"
+      ],
+      "maxSliceGapM": 0.0025451574766245117,
+      "maxForecastGapKm": 82.84218738895012
+    },
+    {
+      "from": "olafsvik",
+      "to": "hvammstangi",
+      "option": "via-vegamot",
+      "default": "via-skogarstrond",
+      "geometryId": "94ac53538c8a584875f6ce9210cf3a15",
+      "lengthM": 238429.30859288352,
+      "pointIds": [
+        "olafsvik-route",
+        "snaefellsnes-904290037-route",
+        "snaefellsnes-904280037-route",
+        "snaefellsnes-904270037-route",
+        "snaefellsnes-454040037-route",
+        "snaefellsnes-904260037-route",
+        "borgarnes-route",
+        "nordura-route",
+        "holtavorduheidi-route",
+        "hvammstangi-route"
+      ],
+      "maxSliceGapM": 0.0017013475512572985,
+      "maxForecastGapKm": 52.11838797270107
+    },
+    {
+      "from": "hvammstangi",
+      "to": "reykjavik-raudavatn",
+      "option": "via-holtavorduheidi",
+      "default": "via-holtavorduheidi",
+      "geometryId": "894aee6b7bbac4e3a27ce1c6fb400f39",
+      "lengthM": 185189.67834698813,
+      "pointIds": [
+        "hvammstangi-route",
+        "holtavorduheidi-route",
+        "nordura-route",
+        "borgarnes-hafnarfjall-route",
+        "grundartangi-route",
+        "borgarnes-kjalarnes-route",
+        "raudavatn-route"
+      ],
+      "maxSliceGapM": 0.0017013475512572985,
+      "maxForecastGapKm": 52.11838800395082
+    },
+    {
+      "from": "reykjavik-raudavatn",
+      "to": "hvammstangi",
+      "option": "via-holtavorduheidi",
+      "default": "via-holtavorduheidi",
+      "geometryId": "5285b63fb2dec1a05c0628d310ae0b37",
+      "lengthM": 185015.4269407639,
+      "pointIds": [
+        "raudavatn-route",
+        "borgarnes-kjalarnes-route",
+        "grundartangi-route",
+        "borgarnes-hafnarfjall-route",
+        "nordura-route",
+        "holtavorduheidi-route",
+        "hvammstangi-route"
+      ],
+      "maxSliceGapM": 0.0017013475512572985,
+      "maxForecastGapKm": 52.1183879727011
+    },
+    {
+      "from": "hvammstangi",
+      "to": "selfoss",
+      "option": "via-holtavorduheidi",
+      "default": "via-holtavorduheidi",
+      "geometryId": "f8dc40f63aa6b38b7e31d745a4fc3b6f",
+      "lengthM": 230171.8173070217,
+      "pointIds": [
+        "hvammstangi-route",
+        "holtavorduheidi-route",
+        "nordura-route",
+        "borgarnes-hafnarfjall-route",
+        "grundartangi-route",
+        "borgarnes-kjalarnes-route",
+        "hellisheidi-east-route",
+        "selfoss-route"
+      ],
+      "maxSliceGapM": 0.0017013475512572985,
+      "maxForecastGapKm": 52.11838800395082
+    },
+    {
+      "from": "selfoss",
+      "to": "hvammstangi",
+      "option": "via-holtavorduheidi",
+      "default": "via-holtavorduheidi",
+      "geometryId": "2de01406a837eb9f905481a42ca50f3f",
+      "lengthM": 230114.6050253081,
+      "pointIds": [
+        "selfoss-route",
+        "hellisheidi-west-route",
+        "borgarnes-kjalarnes-route",
+        "grundartangi-route",
+        "borgarnes-hafnarfjall-route",
+        "nordura-route",
+        "holtavorduheidi-route",
+        "hvammstangi-route"
+      ],
+      "maxSliceGapM": 0.0017013475512572985,
+      "maxForecastGapKm": 52.11838797270107
+    },
+    {
+      "from": "hvammstangi",
+      "to": "hella",
+      "option": "via-holtavorduheidi",
+      "default": "via-holtavorduheidi",
+      "geometryId": "97af1316d4c637bb9de7e9eef8c30b4d",
+      "lengthM": 265868.35886246996,
+      "pointIds": [
+        "hvammstangi-route",
+        "holtavorduheidi-route",
+        "nordura-route",
+        "borgarnes-hafnarfjall-route",
+        "grundartangi-route",
+        "borgarnes-kjalarnes-route",
+        "hellisheidi-east-route",
+        "selfoss-route",
+        "hella-route"
+      ],
+      "maxSliceGapM": 0.0017013475512572985,
+      "maxForecastGapKm": 52.11838800395082
+    },
+    {
+      "from": "hella",
+      "to": "hvammstangi",
+      "option": "via-holtavorduheidi",
+      "default": "via-holtavorduheidi",
+      "geometryId": "482de857c4afdbbd67ec0aee87fe980f",
+      "lengthM": 265760.78247479955,
+      "pointIds": [
+        "hella-route",
+        "selfoss-route",
+        "hellisheidi-west-route",
+        "borgarnes-kjalarnes-route",
+        "grundartangi-route",
+        "borgarnes-hafnarfjall-route",
+        "nordura-route",
+        "holtavorduheidi-route",
+        "hvammstangi-route"
+      ],
+      "maxSliceGapM": 0.0017013475512572985,
+      "maxForecastGapKm": 52.11838797270124
+    },
+    {
+      "from": "hvammstangi",
+      "to": "egilsstadir",
+      "option": "via-akureyri",
+      "default": "via-akureyri",
+      "geometryId": "d9485a53ae1cf81b8f5786d9db0c87c6",
+      "lengthM": 442044.96983708895,
+      "pointIds": [
+        "hvammstangi-route",
+        "gljufura-route",
+        "langidalur-route",
+        "kjalkavegur-route",
+        "oxnadalsheidi-route",
+        "ljosavatnsskard-route",
+        "myvatnsheidi-route",
+        "myvatnsoraefi-route",
+        "biskupshals-route",
+        "haereksstadir-route",
+        "fellabaer-route",
+        "egilsstadir-route"
+      ],
+      "maxSliceGapM": 0.0017013475512572985,
+      "maxForecastGapKm": 78.64045769041473
+    },
+    {
+      "from": "egilsstadir",
+      "to": "hvammstangi",
+      "option": "via-akureyri",
+      "default": "via-akureyri",
+      "geometryId": "f5cd51f513ecf89070723911ccc96896",
+      "lengthM": 442044.96983708895,
+      "pointIds": [
+        "egilsstadir-route",
+        "fellabaer-route",
+        "haereksstadir-route",
+        "biskupshals-route",
+        "myvatnsoraefi-route",
+        "myvatnsheidi-route",
+        "ljosavatnsskard-route",
+        "oxnadalsheidi-route",
+        "kjalkavegur-route",
+        "langidalur-route",
+        "gljufura-route",
+        "hvammstangi-route"
+      ],
+      "maxSliceGapM": 0.0017013475512572985,
+      "maxForecastGapKm": 78.64045769041476
+    },
+    {
+      "from": "hvammstangi",
+      "to": "seydisfjordur",
+      "option": "via-akureyri",
+      "default": "via-akureyri",
+      "geometryId": "30c7cf943e509662ae4dd0da7a7e9c26",
+      "lengthM": 466193.8307180311,
+      "pointIds": [
+        "hvammstangi-route",
+        "gljufura-route",
+        "langidalur-route",
+        "kjalkavegur-route",
+        "oxnadalsheidi-route",
+        "ljosavatnsskard-route",
+        "myvatnsheidi-route",
+        "myvatnsoraefi-route",
+        "biskupshals-route",
+        "haereksstadir-route",
+        "fellabaer-route",
+        "egilsstadir-route",
+        "fjardarheidi-route",
+        "seydisfjordur-route"
+      ],
+      "maxSliceGapM": 0.0017013475512572985,
+      "maxForecastGapKm": 78.64045769041473
+    },
+    {
+      "from": "seydisfjordur",
+      "to": "hvammstangi",
+      "option": "via-akureyri",
+      "default": "via-akureyri",
+      "geometryId": "e431362def8a3e41930e3a03536c4077",
+      "lengthM": 466193.8307180312,
+      "pointIds": [
+        "seydisfjordur-route",
+        "fjardarheidi-route",
+        "egilsstadir-route",
+        "fellabaer-route",
+        "haereksstadir-route",
+        "biskupshals-route",
+        "myvatnsoraefi-route",
+        "myvatnsheidi-route",
+        "ljosavatnsskard-route",
+        "oxnadalsheidi-route",
+        "kjalkavegur-route",
+        "langidalur-route",
+        "gljufura-route",
+        "hvammstangi-route"
+      ],
+      "maxSliceGapM": 0.0017013475512572985,
+      "maxForecastGapKm": 78.64045769041476
+    },
+    {
+      "from": "hvammstangi",
+      "to": "borgarnes",
+      "option": "via-holtavorduheidi",
+      "default": "via-holtavorduheidi",
+      "geometryId": "14b8429f227b5391e98d134ba0315c27",
+      "lengthM": 118578.28836624892,
+      "pointIds": [
+        "hvammstangi-route",
+        "holtavorduheidi-route",
+        "nordura-route",
+        "borgarnes-route"
+      ],
+      "maxSliceGapM": 0.0017013475512572985,
+      "maxForecastGapKm": 52.11838800395082
+    },
+    {
+      "from": "borgarnes",
+      "to": "hvammstangi",
+      "option": "via-holtavorduheidi",
+      "default": "via-holtavorduheidi",
+      "geometryId": "a497472a70cc697f504ef20e45a64503",
+      "lengthM": 118565.11471374465,
+      "pointIds": [
+        "borgarnes-route",
+        "nordura-route",
+        "holtavorduheidi-route",
+        "hvammstangi-route"
+      ],
+      "maxSliceGapM": 0.0017013475512572985,
+      "maxForecastGapKm": 52.11838797270116
+    },
+    {
+      "from": "hvammstangi",
+      "to": "akranes",
+      "option": "via-holtavorduheidi",
+      "default": "via-holtavorduheidi",
+      "geometryId": "a16876057c0b6a6c5b60923aa4118e43",
+      "lengthM": 155382.39519602078,
+      "pointIds": [
+        "hvammstangi-route",
+        "holtavorduheidi-route",
+        "nordura-route",
+        "borgarnes-hafnarfjall-route",
+        "akranes-route"
+      ],
+      "maxSliceGapM": 0.0017013475512572985,
+      "maxForecastGapKm": 52.11838800395082
+    },
+    {
+      "from": "akranes",
+      "to": "hvammstangi",
+      "option": "via-holtavorduheidi",
+      "default": "via-holtavorduheidi",
+      "geometryId": "e22b057918c70462ace6a1b1ea137452",
+      "lengthM": 155369.22154351656,
+      "pointIds": [
+        "akranes-route",
+        "borgarnes-hafnarfjall-route",
+        "nordura-route",
+        "holtavorduheidi-route",
+        "hvammstangi-route"
+      ],
+      "maxSliceGapM": 0.0017013475512572985,
+      "maxForecastGapKm": 52.11838797270107
+    },
+    {
+      "from": "hvammstangi",
+      "to": "budardalur",
+      "option": "via-baulan",
+      "default": "via-baulan",
+      "geometryId": "57833e480460a2fb633aa58d3cef8d59",
+      "lengthM": 126245.36058273228,
+      "pointIds": [
+        "hvammstangi-route",
+        "holtavorduheidi-route",
+        "nordura-route",
+        "brottubrekka-route",
+        "budardalur-route"
+      ],
+      "maxSliceGapM": 0.0025451574766245117,
+      "maxForecastGapKm": 52.11838800395082
+    },
+    {
+      "from": "hvammstangi",
+      "to": "budardalur",
+      "option": "via-hrutafjordur",
+      "default": "via-baulan",
+      "geometryId": "fb390c6df1909ba7a365e9b7781ee354",
+      "lengthM": 210942.24215010792,
+      "pointIds": [
+        "hvammstangi-route",
+        "road68-route-point",
+        "throskuldar-pass-route",
+        "throskuldar-south-route",
+        "gilsfjordur-route",
+        "svinadalur-route",
+        "budardalur-route"
+      ],
+      "maxSliceGapM": 0.0020134562093331843,
+      "maxForecastGapKm": 76.5957036885431
+    },
+    {
+      "from": "budardalur",
+      "to": "hvammstangi",
+      "option": "via-baulan",
+      "default": "via-baulan",
+      "geometryId": "6d28885b389af810a7d6cd2e24bee94d",
+      "lengthM": 126245.36058273226,
+      "pointIds": [
+        "budardalur-route",
+        "brottubrekka-route",
+        "holtavorduheidi-route",
+        "hvammstangi-route"
+      ],
+      "maxSliceGapM": 0.0025451574766245117,
+      "maxForecastGapKm": 52.11838797270114
+    },
+    {
+      "from": "budardalur",
+      "to": "hvammstangi",
+      "option": "via-hrutafjordur",
+      "default": "via-baulan",
+      "geometryId": "25e203f2708348baf9805566f0d3e4f4",
+      "lengthM": 210942.2421501079,
+      "pointIds": [
+        "budardalur-route",
+        "svinadalur-route",
+        "gilsfjordur-route",
+        "throskuldar-south-route",
+        "throskuldar-pass-route",
+        "road68-route-point",
+        "hvammstangi-route"
+      ],
+      "maxSliceGapM": 0.0020134562093331843,
+      "maxForecastGapKm": 76.59570063098255
+    },
+    {
+      "from": "hvammstangi",
+      "to": "flokalundur",
+      "option": "via-hrutafjordur",
+      "default": "via-hrutafjordur",
+      "geometryId": "faeeeead316084882df3894d103352db",
+      "lengthM": 287131.55481036304,
+      "pointIds": [
+        "hvammstangi-route",
+        "road68-route-point",
+        "throskuldar-pass-route",
+        "throskuldar-south-route",
+        "klettshals-route",
+        "flokalundur-route"
+      ],
+      "maxSliceGapM": 0.0020134562093331843,
+      "maxForecastGapKm": 76.5957036885431
+    },
+    {
+      "from": "hvammstangi",
+      "to": "flokalundur",
+      "option": "via-baulan",
+      "default": "via-hrutafjordur",
+      "geometryId": "5d264e454e35258fe674480b963850f2",
+      "lengthM": 298719.5834187479,
+      "pointIds": [
+        "hvammstangi-route",
+        "holtavorduheidi-route",
+        "nordura-route",
+        "brottubrekka-route",
+        "budardalur-route",
+        "svinadalur-route",
+        "gilsfjordur-route",
+        "klettshals-route",
+        "flokalundur-route"
+      ],
+      "maxSliceGapM": 0.0025451574766245117,
+      "maxForecastGapKm": 83.64240911361497
+    },
+    {
+      "from": "flokalundur",
+      "to": "hvammstangi",
+      "option": "via-hrutafjordur",
+      "default": "via-hrutafjordur",
+      "geometryId": "c30a6035e5bcfdbc7fc2bc05d9a5a33d",
+      "lengthM": 287131.554810363,
+      "pointIds": [
+        "flokalundur-route",
+        "klettshals-route",
+        "throskuldar-south-route",
+        "throskuldar-pass-route",
+        "road68-route-point",
+        "hvammstangi-route"
+      ],
+      "maxSliceGapM": 0.0020134562093331843,
+      "maxForecastGapKm": 76.59570063098266
+    },
+    {
+      "from": "flokalundur",
+      "to": "hvammstangi",
+      "option": "via-baulan",
+      "default": "via-hrutafjordur",
+      "geometryId": "db5d98981df24a7825f8258d25a77416",
+      "lengthM": 298719.5834187478,
+      "pointIds": [
+        "flokalundur-route",
+        "klettshals-route",
+        "gilsfjordur-route",
+        "svinadalur-route",
+        "budardalur-route",
+        "brottubrekka-route",
+        "holtavorduheidi-route",
+        "hvammstangi-route"
+      ],
+      "maxSliceGapM": 0.0025451574766245117,
+      "maxForecastGapKm": 83.64240911361497
+    },
+    {
+      "from": "hvammstangi",
+      "to": "isafjordur",
+      "option": "via-hrutafjordur",
+      "default": "via-hrutafjordur",
+      "geometryId": "4b29be1955c6d6492e3bfb721e19c578",
+      "lengthM": 365795.54698746884,
+      "pointIds": [
+        "hvammstangi-route",
+        "road68-route-point",
+        "steingrimsfjardarheidi-route",
+        "vatnsfjardarhals-route",
+        "sudavikurhlid-route",
+        "isafjordur-route"
+      ],
+      "maxSliceGapM": 0.0020134562093331843,
+      "maxForecastGapKm": 106.31074045979307
+    },
+    {
+      "from": "hvammstangi",
+      "to": "isafjordur",
+      "option": "via-baulan",
+      "default": "via-hrutafjordur",
+      "geometryId": "63adbf19cc8c8f2b72f236171930cace",
+      "lengthM": 386338.13172288955,
+      "pointIds": [
+        "hvammstangi-route",
+        "holtavorduheidi-route",
+        "nordura-route",
+        "brottubrekka-route",
+        "budardalur-route",
+        "svinadalur-route",
+        "gilsfjordur-route",
+        "klettshals-route",
+        "flokalundur-route",
+        "dynjandisheidi-route",
+        "gemlufallsheidi-route",
+        "isafjordur-route"
+      ],
+      "maxSliceGapM": 0.0025451574766245117,
+      "maxForecastGapKm": 83.64240911361497
+    },
+    {
+      "from": "isafjordur",
+      "to": "hvammstangi",
+      "option": "via-hrutafjordur",
+      "default": "via-hrutafjordur",
+      "geometryId": "eee5c0b532ced5616dfc62b99abc8549",
+      "lengthM": 365795.54698746884,
+      "pointIds": [
+        "isafjordur-route",
+        "sudavikurhlid-route",
+        "vatnsfjardarhals-route",
+        "steingrimsfjardarheidi-route",
+        "road68-route-point",
+        "hvammstangi-route"
+      ],
+      "maxSliceGapM": 0.0020134562093331843,
+      "maxForecastGapKm": 106.3107404597932
+    },
+    {
+      "from": "isafjordur",
+      "to": "hvammstangi",
+      "option": "via-baulan",
+      "default": "via-hrutafjordur",
+      "geometryId": "8151c2655dd81f3972641a01da935cbe",
+      "lengthM": 386338.13172288943,
+      "pointIds": [
+        "isafjordur-route",
+        "gemlufallsheidi-route",
+        "dynjandisheidi-route",
+        "flokalundur-route",
+        "klettshals-route",
+        "gilsfjordur-route",
+        "svinadalur-route",
+        "budardalur-route",
+        "brottubrekka-route",
+        "holtavorduheidi-route",
+        "hvammstangi-route"
+      ],
+      "maxSliceGapM": 0.0025451574766245117,
+      "maxForecastGapKm": 83.64240911361497
+    },
+    {
+      "from": "hvammstangi",
+      "to": "holmavik",
+      "option": "via-hrutafjordur",
+      "default": "via-hrutafjordur",
+      "geometryId": "dfe82a2b6827c2dab0d657d05fd87763",
+      "lengthM": 143693.40345090252,
+      "pointIds": [
+        "hvammstangi-route",
+        "road68-route-point",
+        "holmavik-route"
+      ],
+      "maxSliceGapM": 0.0020134562093331843,
+      "maxForecastGapKm": 76.5957036885431
+    },
+    {
+      "from": "hvammstangi",
+      "to": "holmavik",
+      "option": "via-baulan",
+      "default": "via-hrutafjordur",
+      "geometryId": "1da524b15d09e2b6a6585170c775d3d1",
+      "lengthM": 204943.13112778903,
+      "pointIds": [
+        "hvammstangi-route",
+        "holtavorduheidi-route",
+        "nordura-route",
+        "brottubrekka-route",
+        "budardalur-route",
+        "svinadalur-route",
+        "gilsfjordur-route",
+        "throskuldar-south-route",
+        "throskuldar-pass-route",
+        "holmavik-route"
+      ],
+      "maxSliceGapM": 0.0025451574766245117,
+      "maxForecastGapKm": 52.11838800395082
+    },
+    {
+      "from": "holmavik",
+      "to": "hvammstangi",
+      "option": "via-hrutafjordur",
+      "default": "via-hrutafjordur",
+      "geometryId": "4146a4d3de0899af1bb7dedb77430277",
+      "lengthM": 143693.4034509025,
+      "pointIds": [
+        "holmavik-route",
+        "road68-route-point",
+        "hvammstangi-route"
+      ],
+      "maxSliceGapM": 0.0020134562093331843,
+      "maxForecastGapKm": 76.59570063098255
+    },
+    {
+      "from": "holmavik",
+      "to": "hvammstangi",
+      "option": "via-baulan",
+      "default": "via-hrutafjordur",
+      "geometryId": "643657e38a88a6459b2659c604f495b3",
+      "lengthM": 204943.13112778903,
+      "pointIds": [
+        "holmavik-route",
+        "throskuldar-pass-route",
+        "throskuldar-south-route",
+        "gilsfjordur-route",
+        "svinadalur-route",
+        "budardalur-route",
+        "brottubrekka-route",
+        "holtavorduheidi-route",
+        "hvammstangi-route"
+      ],
+      "maxSliceGapM": 0.0025451574766245117,
+      "maxForecastGapKm": 52.1183879727011
+    },
+    {
+      "from": "hvammstangi",
+      "to": "patreksfjordur",
+      "option": "via-hrutafjordur",
+      "default": "via-hrutafjordur",
+      "geometryId": "714281a1fb8bedbd5697a6a8f4d3f9ad",
+      "lengthM": 348531.65377548395,
+      "pointIds": [
+        "hvammstangi-route",
+        "road68-route-point",
+        "throskuldar-pass-route",
+        "throskuldar-south-route",
+        "klettshals-route",
+        "flokalundur-route",
+        "kleifaheidi-route",
+        "patreksfjordur-route"
+      ],
+      "maxSliceGapM": 0.0020134562093331843,
+      "maxForecastGapKm": 76.5957036885431
+    },
+    {
+      "from": "hvammstangi",
+      "to": "patreksfjordur",
+      "option": "via-baulan",
+      "default": "via-hrutafjordur",
+      "geometryId": "7d1be3b30551a04ef11caa6c3535927c",
+      "lengthM": 360119.68238386884,
+      "pointIds": [
+        "hvammstangi-route",
+        "holtavorduheidi-route",
+        "nordura-route",
+        "brottubrekka-route",
+        "budardalur-route",
+        "svinadalur-route",
+        "gilsfjordur-route",
+        "klettshals-route",
+        "flokalundur-route",
+        "kleifaheidi-route",
+        "patreksfjordur-route"
+      ],
+      "maxSliceGapM": 0.0025451574766245117,
+      "maxForecastGapKm": 83.64240911361497
+    },
+    {
+      "from": "patreksfjordur",
+      "to": "hvammstangi",
+      "option": "via-hrutafjordur",
+      "default": "via-hrutafjordur",
+      "geometryId": "6048b803845728ae25bb838b5760cb9e",
+      "lengthM": 348531.653775484,
+      "pointIds": [
+        "patreksfjordur-route",
+        "kleifaheidi-route",
+        "flokalundur-route",
+        "klettshals-route",
+        "throskuldar-south-route",
+        "throskuldar-pass-route",
+        "road68-route-point",
+        "hvammstangi-route"
+      ],
+      "maxSliceGapM": 0.0020134562093331843,
+      "maxForecastGapKm": 76.59570063098255
+    },
+    {
+      "from": "patreksfjordur",
+      "to": "hvammstangi",
+      "option": "via-baulan",
+      "default": "via-hrutafjordur",
+      "geometryId": "ed31b7dbc0d4e762c1ba490c3775a3f5",
+      "lengthM": 360119.68238386884,
+      "pointIds": [
+        "patreksfjordur-route",
+        "kleifaheidi-route",
+        "flokalundur-route",
+        "klettshals-route",
+        "gilsfjordur-route",
+        "svinadalur-route",
+        "budardalur-route",
+        "brottubrekka-route",
+        "holtavorduheidi-route",
+        "hvammstangi-route"
+      ],
+      "maxSliceGapM": 0.0025451574766245117,
+      "maxForecastGapKm": 83.64240911361502
+    },
+    {
+      "from": "hvammstangi",
+      "to": "talknafjordur",
+      "option": "via-hrutafjordur",
+      "default": "via-hrutafjordur",
+      "geometryId": "3b006368b8df128ad5e036125e129612",
+      "lengthM": 348011.4099294249,
+      "pointIds": [
+        "hvammstangi-route",
+        "road68-route-point",
+        "throskuldar-pass-route",
+        "throskuldar-south-route",
+        "klettshals-route",
+        "flokalundur-route",
+        "bildudalsvegur-route",
+        "bildudalur-route",
+        "halfdan-route",
+        "talknafjordur-route"
+      ],
+      "maxSliceGapM": 0.0020134562093331843,
+      "maxForecastGapKm": 76.5957036885431
+    },
+    {
+      "from": "hvammstangi",
+      "to": "talknafjordur",
+      "option": "via-baulan",
+      "default": "via-hrutafjordur",
+      "geometryId": "9ee6da78d17ccc2d4d06ac8c1bf7bc93",
+      "lengthM": 359599.43853780976,
+      "pointIds": [
+        "hvammstangi-route",
+        "holtavorduheidi-route",
+        "nordura-route",
+        "brottubrekka-route",
+        "budardalur-route",
+        "svinadalur-route",
+        "gilsfjordur-route",
+        "klettshals-route",
+        "flokalundur-route",
+        "bildudalsvegur-route",
+        "bildudalur-route",
+        "halfdan-route",
+        "talknafjordur-route"
+      ],
+      "maxSliceGapM": 0.0025451574766245117,
+      "maxForecastGapKm": 83.64240911361497
+    },
+    {
+      "from": "talknafjordur",
+      "to": "hvammstangi",
+      "option": "via-hrutafjordur",
+      "default": "via-hrutafjordur",
+      "geometryId": "61529a5b84ea0612640e7e3e07a0d6da",
+      "lengthM": 348011.40992942493,
+      "pointIds": [
+        "talknafjordur-route",
+        "halfdan-route",
+        "bildudalur-route",
+        "bildudalsvegur-route",
+        "flokalundur-route",
+        "klettshals-route",
+        "throskuldar-south-route",
+        "throskuldar-pass-route",
+        "road68-route-point",
+        "hvammstangi-route"
+      ],
+      "maxSliceGapM": 0.0020134562093331843,
+      "maxForecastGapKm": 76.5957006309826
+    },
+    {
+      "from": "talknafjordur",
+      "to": "hvammstangi",
+      "option": "via-baulan",
+      "default": "via-hrutafjordur",
+      "geometryId": "9608cebb76ad478e39407b3dc31e7a13",
+      "lengthM": 359599.4385378097,
+      "pointIds": [
+        "talknafjordur-route",
+        "halfdan-route",
+        "bildudalur-route",
+        "bildudalsvegur-route",
+        "flokalundur-route",
+        "klettshals-route",
+        "gilsfjordur-route",
+        "svinadalur-route",
+        "budardalur-route",
+        "brottubrekka-route",
+        "holtavorduheidi-route",
+        "hvammstangi-route"
+      ],
+      "maxSliceGapM": 0.0025451574766245117,
+      "maxForecastGapKm": 83.64240911361502
+    },
+    {
+      "from": "hvammstangi",
+      "to": "sudavik",
+      "option": "via-hrutafjordur",
+      "default": "via-hrutafjordur",
+      "geometryId": "f5342a36e83bd8a65d8faef918bbdac7",
+      "lengthM": 344539.7972000463,
+      "pointIds": [
+        "hvammstangi-route",
+        "road68-route-point",
+        "steingrimsfjardarheidi-route",
+        "vatnsfjardarhals-route",
+        "sudavikurhlid-route"
+      ],
+      "maxSliceGapM": 0.0020134562093331843,
+      "maxForecastGapKm": 106.31074045979307
+    },
+    {
+      "from": "hvammstangi",
+      "to": "sudavik",
+      "option": "via-baulan",
+      "default": "via-hrutafjordur",
+      "geometryId": "8517781a0eac86680828aceb2973f268",
+      "lengthM": 401333.13396283635,
+      "pointIds": [
+        "hvammstangi-route",
+        "holtavorduheidi-route",
+        "nordura-route",
+        "brottubrekka-route",
+        "budardalur-route",
+        "svinadalur-route",
+        "gilsfjordur-route",
+        "klettshals-route",
+        "flokalundur-route",
+        "dynjandisheidi-route",
+        "gemlufallsheidi-route",
+        "sudavikurhlid-route"
+      ],
+      "maxSliceGapM": 0.0025451574766245117,
+      "maxForecastGapKm": 83.64240911361497
+    },
+    {
+      "from": "sudavik",
+      "to": "hvammstangi",
+      "option": "via-hrutafjordur",
+      "default": "via-hrutafjordur",
+      "geometryId": "5a8488786d627c86dafb623459fc5698",
+      "lengthM": 344539.79720004625,
+      "pointIds": [
+        "sudavikurhlid-route",
+        "vatnsfjardarhals-route",
+        "steingrimsfjardarheidi-route",
+        "road68-route-point",
+        "hvammstangi-route"
+      ],
+      "maxSliceGapM": 0.0020134562093331843,
+      "maxForecastGapKm": 106.31074045979317
+    },
+    {
+      "from": "sudavik",
+      "to": "hvammstangi",
+      "option": "via-baulan",
+      "default": "via-hrutafjordur",
+      "geometryId": "0ca5b75bf765837d9b7ac12201917306",
+      "lengthM": 401333.13396283623,
+      "pointIds": [
+        "sudavikurhlid-route",
+        "gemlufallsheidi-route",
+        "dynjandisheidi-route",
+        "flokalundur-route",
+        "klettshals-route",
+        "gilsfjordur-route",
+        "svinadalur-route",
+        "budardalur-route",
+        "brottubrekka-route",
+        "holtavorduheidi-route",
+        "hvammstangi-route"
+      ],
+      "maxSliceGapM": 0.0025451574766245117,
+      "maxForecastGapKm": 83.642409113615
+    },
+    {
+      "from": "hvammstangi",
+      "to": "bolungarvik",
+      "option": "via-hrutafjordur",
+      "default": "via-hrutafjordur",
+      "geometryId": "4bd21419111395cf2d6a38a3e710de81",
+      "lengthM": 376305.2995510659,
+      "pointIds": [
+        "hvammstangi-route",
+        "road68-route-point",
+        "steingrimsfjardarheidi-route",
+        "vatnsfjardarhals-route",
+        "sudavikurhlid-route",
+        "bolungarvik-route"
+      ],
+      "maxSliceGapM": 0.0020134562093331843,
+      "maxForecastGapKm": 106.31074045979307
+    },
+    {
+      "from": "hvammstangi",
+      "to": "bolungarvik",
+      "option": "via-baulan",
+      "default": "via-hrutafjordur",
+      "geometryId": "9a9a41a3544c01d26c44b08a28d8a367",
+      "lengthM": 396847.8842864866,
+      "pointIds": [
+        "hvammstangi-route",
+        "holtavorduheidi-route",
+        "nordura-route",
+        "brottubrekka-route",
+        "budardalur-route",
+        "svinadalur-route",
+        "gilsfjordur-route",
+        "klettshals-route",
+        "flokalundur-route",
+        "dynjandisheidi-route",
+        "gemlufallsheidi-route",
+        "bolungarvik-route"
+      ],
+      "maxSliceGapM": 0.0025451574766245117,
+      "maxForecastGapKm": 83.64240911361497
+    },
+    {
+      "from": "bolungarvik",
+      "to": "hvammstangi",
+      "option": "via-hrutafjordur",
+      "default": "via-hrutafjordur",
+      "geometryId": "7b853436f7263bc64e8411d65f1d7daa",
+      "lengthM": 376305.2995510659,
+      "pointIds": [
+        "bolungarvik-route",
+        "sudavikurhlid-route",
+        "vatnsfjardarhals-route",
+        "steingrimsfjardarheidi-route",
+        "road68-route-point",
+        "hvammstangi-route"
+      ],
+      "maxSliceGapM": 0.0020134562093331843,
+      "maxForecastGapKm": 106.31074045979315
+    },
+    {
+      "from": "bolungarvik",
+      "to": "hvammstangi",
+      "option": "via-baulan",
+      "default": "via-hrutafjordur",
+      "geometryId": "e3f20dcb8ca2842145855f0c0d05cbd4",
+      "lengthM": 396847.8842864865,
+      "pointIds": [
+        "bolungarvik-route",
+        "gemlufallsheidi-route",
+        "dynjandisheidi-route",
+        "flokalundur-route",
+        "klettshals-route",
+        "gilsfjordur-route",
+        "svinadalur-route",
+        "budardalur-route",
+        "brottubrekka-route",
+        "holtavorduheidi-route",
+        "hvammstangi-route"
+      ],
+      "maxSliceGapM": 0.0025451574766245117,
+      "maxForecastGapKm": 83.64240911361497
+    },
+    {
+      "from": "hvammstangi",
+      "to": "thingeyri",
+      "option": "via-hrutafjordur",
+      "default": "via-hrutafjordur",
+      "geometryId": "70c6d6be1901043a20cde30e32c6d123",
+      "lengthM": 341964.35345246893,
+      "pointIds": [
+        "hvammstangi-route",
+        "road68-route-point",
+        "throskuldar-pass-route",
+        "throskuldar-south-route",
+        "klettshals-route",
+        "flokalundur-route",
+        "dynjandisheidi-route",
+        "thingeyri-route"
+      ],
+      "maxSliceGapM": 0.0020134562093331843,
+      "maxForecastGapKm": 76.5957036885431
+    },
+    {
+      "from": "hvammstangi",
+      "to": "thingeyri",
+      "option": "via-baulan",
+      "default": "via-hrutafjordur",
+      "geometryId": "efaf6a8b42e0fefa4fcfef38fa024b94",
+      "lengthM": 353552.38206085376,
+      "pointIds": [
+        "hvammstangi-route",
+        "holtavorduheidi-route",
+        "nordura-route",
+        "brottubrekka-route",
+        "budardalur-route",
+        "svinadalur-route",
+        "gilsfjordur-route",
+        "klettshals-route",
+        "flokalundur-route",
+        "dynjandisheidi-route",
+        "thingeyri-route"
+      ],
+      "maxSliceGapM": 0.0025451574766245117,
+      "maxForecastGapKm": 83.64240911361497
+    },
+    {
+      "from": "thingeyri",
+      "to": "hvammstangi",
+      "option": "via-hrutafjordur",
+      "default": "via-hrutafjordur",
+      "geometryId": "e60f6ab99c720a0f52f80c261fd4cc6e",
+      "lengthM": 341964.353452469,
+      "pointIds": [
+        "thingeyri-route",
+        "dynjandisheidi-route",
+        "flokalundur-route",
+        "klettshals-route",
+        "throskuldar-south-route",
+        "throskuldar-pass-route",
+        "road68-route-point",
+        "hvammstangi-route"
+      ],
+      "maxSliceGapM": 0.0020134562093331843,
+      "maxForecastGapKm": 76.5957006309826
+    },
+    {
+      "from": "thingeyri",
+      "to": "hvammstangi",
+      "option": "via-baulan",
+      "default": "via-hrutafjordur",
+      "geometryId": "d8c141745691548fc7b2ffc0391bc37a",
+      "lengthM": 353552.38206085376,
+      "pointIds": [
+        "thingeyri-route",
+        "dynjandisheidi-route",
+        "flokalundur-route",
+        "klettshals-route",
+        "gilsfjordur-route",
+        "svinadalur-route",
+        "budardalur-route",
+        "brottubrekka-route",
+        "holtavorduheidi-route",
+        "hvammstangi-route"
+      ],
+      "maxSliceGapM": 0.0025451574766245117,
+      "maxForecastGapKm": 83.64240911361505
+    },
+    {
+      "from": "hvammstangi",
+      "to": "bildudalur",
+      "option": "airport63:via-hrutafjordur",
+      "default": "airport63:via-hrutafjordur",
+      "geometryId": "7123a2700b056e6970b8ea47c872e424",
+      "lengthM": 330579.150938051,
+      "pointIds": [
+        "hvammstangi-route",
+        "road68-route-point",
+        "throskuldar-pass-route",
+        "throskuldar-south-route",
+        "klettshals-route",
+        "flokalundur-route",
+        "bildudalsvegur-route",
+        "bildudalur-route"
+      ],
+      "maxSliceGapM": 0.0020134562093331843,
+      "maxForecastGapKm": 76.5957036885431
+    },
+    {
+      "from": "hvammstangi",
+      "to": "bildudalur",
+      "option": "airport63:via-baulan",
+      "default": "airport63:via-hrutafjordur",
+      "geometryId": "c4b3536f2463367b03702677f2e15288",
+      "lengthM": 342167.1795464359,
+      "pointIds": [
+        "hvammstangi-route",
+        "holtavorduheidi-route",
+        "nordura-route",
+        "brottubrekka-route",
+        "budardalur-route",
+        "svinadalur-route",
+        "gilsfjordur-route",
+        "klettshals-route",
+        "flokalundur-route",
+        "bildudalsvegur-route",
+        "bildudalur-route"
+      ],
+      "maxSliceGapM": 0.0025451574766245117,
+      "maxForecastGapKm": 83.64240911361497
+    },
+    {
+      "from": "hvammstangi",
+      "to": "bildudalur",
+      "option": "halfdan:via-hrutafjordur",
+      "default": "airport63:via-hrutafjordur",
+      "geometryId": "02de0bb4d318cfffe00108f5cb6354d0",
+      "lengthM": 374523.18995625066,
+      "pointIds": [
+        "hvammstangi-route",
+        "road68-route-point",
+        "throskuldar-pass-route",
+        "throskuldar-south-route",
+        "klettshals-route",
+        "flokalundur-route",
+        "kleifaheidi-route",
+        "miklidalur-route",
+        "halfdan-route",
+        "bildudalur-route"
+      ],
+      "maxSliceGapM": 0.0020134562093331843,
+      "maxForecastGapKm": 76.5957036885431
+    },
+    {
+      "from": "hvammstangi",
+      "to": "bildudalur",
+      "option": "halfdan:via-baulan",
+      "default": "airport63:via-hrutafjordur",
+      "geometryId": "1e4342f44326e620650050bccf05271a",
+      "lengthM": 386111.21856463555,
+      "pointIds": [
+        "hvammstangi-route",
+        "holtavorduheidi-route",
+        "nordura-route",
+        "brottubrekka-route",
+        "budardalur-route",
+        "svinadalur-route",
+        "gilsfjordur-route",
+        "klettshals-route",
+        "flokalundur-route",
+        "kleifaheidi-route",
+        "miklidalur-route",
+        "halfdan-route",
+        "bildudalur-route"
+      ],
+      "maxSliceGapM": 0.0025451574766245117,
+      "maxForecastGapKm": 83.64240911361497
+    },
+    {
+      "from": "bildudalur",
+      "to": "hvammstangi",
+      "option": "airport63:via-hrutafjordur",
+      "default": "airport63:via-hrutafjordur",
+      "geometryId": "f5f8b5a54bbdd043221f8240da0a1d10",
+      "lengthM": 330579.15093805105,
+      "pointIds": [
+        "bildudalur-route",
+        "bildudalsvegur-route",
+        "flokalundur-route",
+        "klettshals-route",
+        "throskuldar-south-route",
+        "throskuldar-pass-route",
+        "road68-route-point",
+        "hvammstangi-route"
+      ],
+      "maxSliceGapM": 0.0020134562093331843,
+      "maxForecastGapKm": 76.59570063098252
+    },
+    {
+      "from": "bildudalur",
+      "to": "hvammstangi",
+      "option": "airport63:via-baulan",
+      "default": "airport63:via-hrutafjordur",
+      "geometryId": "d72c2087fd206750886bc03ef0247e14",
+      "lengthM": 342167.1795464359,
+      "pointIds": [
+        "bildudalur-route",
+        "bildudalsvegur-route",
+        "flokalundur-route",
+        "klettshals-route",
+        "gilsfjordur-route",
+        "svinadalur-route",
+        "budardalur-route",
+        "brottubrekka-route",
+        "holtavorduheidi-route",
+        "hvammstangi-route"
+      ],
+      "maxSliceGapM": 0.0025451574766245117,
+      "maxForecastGapKm": 83.64240911361506
+    },
+    {
+      "from": "bildudalur",
+      "to": "hvammstangi",
+      "option": "halfdan:via-hrutafjordur",
+      "default": "airport63:via-hrutafjordur",
+      "geometryId": "e366109f9ecd7821f3fa3ddd389ef8c6",
+      "lengthM": 374523.18995625066,
+      "pointIds": [
+        "bildudalur-route",
+        "halfdan-route",
+        "miklidalur-route",
+        "kleifaheidi-route",
+        "flokalundur-route",
+        "klettshals-route",
+        "throskuldar-south-route",
+        "throskuldar-pass-route",
+        "road68-route-point",
+        "hvammstangi-route"
+      ],
+      "maxSliceGapM": 0.0020134562093331843,
+      "maxForecastGapKm": 76.5957006309826
+    },
+    {
+      "from": "bildudalur",
+      "to": "hvammstangi",
+      "option": "halfdan:via-baulan",
+      "default": "airport63:via-hrutafjordur",
+      "geometryId": "dd29a684a08fe90101c9865c666ad5f4",
+      "lengthM": 386111.2185646355,
+      "pointIds": [
+        "bildudalur-route",
+        "halfdan-route",
+        "miklidalur-route",
+        "kleifaheidi-route",
+        "flokalundur-route",
+        "klettshals-route",
+        "gilsfjordur-route",
+        "svinadalur-route",
+        "budardalur-route",
+        "brottubrekka-route",
+        "holtavorduheidi-route",
+        "hvammstangi-route"
+      ],
+      "maxSliceGapM": 0.0025451574766245117,
+      "maxForecastGapKm": 83.64240911361497
+    },
+    {
+      "from": "hvammstangi",
+      "to": "reykholar",
+      "option": "via-hrutafjordur",
+      "default": "via-hrutafjordur",
+      "geometryId": "73bb5458f69093cfcf3b4d3a949b8a9c",
+      "lengthM": 189461.35858910478,
+      "pointIds": [
+        "hvammstangi-route",
+        "road68-route-point",
+        "throskuldar-pass-route",
+        "throskuldar-south-route",
+        "reykholar-route"
+      ],
+      "maxSliceGapM": 0.0020134562093331843,
+      "maxForecastGapKm": 76.5957036885431
+    },
+    {
+      "from": "hvammstangi",
+      "to": "reykholar",
+      "option": "via-baulan",
+      "default": "via-hrutafjordur",
+      "geometryId": "2c63618b9b37263bc7d4f2fd8f088fdf",
+      "lengthM": 201049.38719748956,
+      "pointIds": [
+        "hvammstangi-route",
+        "holtavorduheidi-route",
+        "nordura-route",
+        "brottubrekka-route",
+        "budardalur-route",
+        "svinadalur-route",
+        "gilsfjordur-route",
+        "reykholar-route"
+      ],
+      "maxSliceGapM": 0.0025451574766245117,
+      "maxForecastGapKm": 52.11838800395082
+    },
+    {
+      "from": "reykholar",
+      "to": "hvammstangi",
+      "option": "via-hrutafjordur",
+      "default": "via-hrutafjordur",
+      "geometryId": "b2778c4af3941e476ba7a68788be7b2e",
+      "lengthM": 189461.35858910473,
+      "pointIds": [
+        "reykholar-route",
+        "throskuldar-south-route",
+        "throskuldar-pass-route",
+        "road68-route-point",
+        "hvammstangi-route"
+      ],
+      "maxSliceGapM": 0.0020134562093331843,
+      "maxForecastGapKm": 76.5957006309826
+    },
+    {
+      "from": "reykholar",
+      "to": "hvammstangi",
+      "option": "via-baulan",
+      "default": "via-hrutafjordur",
+      "geometryId": "ca7a41f2ee1e18defaed2c55020daac8",
+      "lengthM": 201049.38719748956,
+      "pointIds": [
+        "reykholar-route",
+        "gilsfjordur-route",
+        "svinadalur-route",
+        "budardalur-route",
+        "brottubrekka-route",
+        "holtavorduheidi-route",
+        "hvammstangi-route"
+      ],
+      "maxSliceGapM": 0.0025451574766245117,
+      "maxForecastGapKm": 52.11838797270107
+    },
+    {
+      "from": "hvammstangi",
+      "to": "drangsnes",
+      "option": "via-hrutafjordur",
+      "default": "via-hrutafjordur",
+      "geometryId": "e231c4c760c15b51fe4d3a6348cd02c5",
+      "lengthM": 175382.7654422404,
+      "pointIds": [
+        "hvammstangi-route",
+        "road68-route-point",
+        "drangsnes-route"
+      ],
+      "maxSliceGapM": 0.0020134562093331843,
+      "maxForecastGapKm": 98.78706493236666
+    },
+    {
+      "from": "hvammstangi",
+      "to": "drangsnes",
+      "option": "via-baulan",
+      "default": "via-hrutafjordur",
+      "geometryId": "b0ca215086c68d54637d87c37bccab37",
+      "lengthM": 236632.49311912694,
+      "pointIds": [
+        "hvammstangi-route",
+        "holtavorduheidi-route",
+        "nordura-route",
+        "brottubrekka-route",
+        "budardalur-route",
+        "svinadalur-route",
+        "gilsfjordur-route",
+        "throskuldar-south-route",
+        "throskuldar-pass-route",
+        "drangsnes-route"
+      ],
+      "maxSliceGapM": 0.0025451574766245117,
+      "maxForecastGapKm": 52.192549953733845
+    },
+    {
+      "from": "drangsnes",
+      "to": "hvammstangi",
+      "option": "via-hrutafjordur",
+      "default": "via-hrutafjordur",
+      "geometryId": "e172bfc45936551f27b94191e0f75c6b",
+      "lengthM": 175382.76544224037,
+      "pointIds": [
+        "drangsnes-route",
+        "road68-route-point",
+        "hvammstangi-route"
+      ],
+      "maxSliceGapM": 0.0020134562093331843,
+      "maxForecastGapKm": 98.78706493236699
+    },
+    {
+      "from": "drangsnes",
+      "to": "hvammstangi",
+      "option": "via-baulan",
+      "default": "via-hrutafjordur",
+      "geometryId": "772ff43f4f3d08308ecef42688203dfe",
+      "lengthM": 236632.49311912688,
+      "pointIds": [
+        "drangsnes-route",
+        "throskuldar-pass-route",
+        "throskuldar-south-route",
+        "gilsfjordur-route",
+        "svinadalur-route",
+        "budardalur-route",
+        "brottubrekka-route",
+        "holtavorduheidi-route",
+        "hvammstangi-route"
+      ],
+      "maxSliceGapM": 0.0025451574766245117,
+      "maxForecastGapKm": 52.19254995373396
+    }
+  ]
+}

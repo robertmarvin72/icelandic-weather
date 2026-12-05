@@ -1,3 +1,4 @@
+import { isHvammstangiPair, isValidHvammstangiOption, resolveHvammstangiGeometry, hvammstangiForecastPoints } from "./_lib/winterRoute/hvammstangiNetworkRoute.js";
 import { isDrangsnesPair, isValidDrangsnesOption, resolveDrangsnesGeometry, drangsnesForecastPoints } from "./_lib/winterRoute/drangsnesNetworkRoute.js";
 import { isReykholarPair, isValidReykholarOption, resolveReykholarGeometry, reykholarForecastPoints } from "./_lib/winterRoute/reykholarNetworkRoute.js";
 import { isBildudalurPair, isValidBildudalurOption, resolveBildudalurGeometry, bildudalurForecastPoints } from "./_lib/winterRoute/bildudalurNetworkRoute.js";
@@ -304,6 +305,7 @@ export default async function handler(req, res) {
     }
 
     if (isBildudalurPair(from,to) && !isValidBildudalurOption(rawOption)) return res.status(400).json({error:"invalid_option",field:"option"});
+    if (isHvammstangiPair(from,to) && !isValidHvammstangiOption(rawOption)) return res.status(400).json({error:"invalid_option",field:"option"});
     if (isDrangsnesPair(from,to) && !isValidDrangsnesOption(rawOption)) return res.status(400).json({error:"invalid_option",field:"option"});
     if (isReykholarPair(from,to) && !isValidReykholarOption(rawOption)) return res.status(400).json({error:"invalid_option",field:"option"});
     if (isThingeyriPair(from,to) && !isValidThingeyriOption(rawOption)) return res.status(400).json({error:"invalid_option",field:"option"});
@@ -369,6 +371,13 @@ export default async function handler(req, res) {
       if(geo.ok) {
         cacheKey = `winter-route-data:bildudalur:${from}|${to}|${rawOption}|${geo.geometryId}`;
         displayPoints = bildudalurForecastPoints(geo.pointIds);
+        canonicalPoints = [...displayPoints].sort((a,b)=>a.id.localeCompare(b.id));
+      }
+    } else if (isHvammstangiPair(from,to)) {
+      geo = resolveHvammstangiGeometry(from,to,rawOption);
+      if(geo.ok) {
+        cacheKey = `winter-route-data:hvammstangi:${from}|${to}|${rawOption}|${geo.geometryId}`;
+        displayPoints = hvammstangiForecastPoints(geo.pointIds);
         canonicalPoints = [...displayPoints].sort((a,b)=>a.id.localeCompare(b.id));
       }
     } else if (isDrangsnesPair(from,to)) {
@@ -535,6 +544,7 @@ export default async function handler(req, res) {
       sudavikVersion: geo.sudavikVersion,
       bolungarvikVersion: geo.bolungarvikVersion,
       bildudalurVersion: geo.bildudalurVersion,
+      hvammstangiVersion: geo.hvammstangiVersion,
       drangsnesVersion: geo.drangsnesVersion,
       reykholarVersion: geo.reykholarVersion,
       thingeyriVersion: geo.thingeyriVersion,

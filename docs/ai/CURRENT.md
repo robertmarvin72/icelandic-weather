@@ -4,21 +4,29 @@ Task: ticket-493
 Stage: CLOSED
 
 Task directory:
-docs/ai/tasks/ticket-493/ci-stability/
+docs/ai/tasks/ticket-493/hvammstangi-network/
 
 Prompt review:
-None — direct owner-authorized correction.
+docs/ai/tasks/ticket-493/hvammstangi-network/prompt-review.md
 
 Approved prompt:
-docs/ai/tasks/ticket-493/ci-stability/approved-prompt-v1.md
+docs/ai/tasks/ticket-493/hvammstangi-network/approved-prompt-v1.md
 
 CC report:
-docs/ai/tasks/ticket-493/ci-stability/cc-report.md
+docs/ai/tasks/ticket-493/hvammstangi-network/cc-report.md
 
 Result review:
-docs/ai/tasks/ticket-493/ci-stability/result-review.md
+docs/ai/tasks/ticket-493/hvammstangi-network/result-review.md
 
 ## Current handoff
+2026-12-05 (Ripley): Eigandi staðfesti Hvammstanga-lotu: „Virkar“. Samþykki skráð í hvammstangi-network/result-review.md; PASS/CLOSED undirlotu stendur með skráðri fullcoverage-takmörkun. Næst commit-ákvörðun eiganda. #493 áfram opið; engin commit/stage/push/GitHub-aðgerð.
+
+2026-12-05 (Codex/Ripley): Hvammstangi CC_COMPLETE og eigin PASS/CLOSED.44áttir/78kostir,72aðkoma/einnpunktur, ný tier0/tier2mót1,70mm og raunheitiHoltavörðuheiði/Akureyri.46focusedpróf, lint/build/IS-EN-vafrapróf græn. Fullcoverage4381próf/266skrár græn með maxWorkers=4; fyrsta default-keyrsla hafði3eldri tímasleða-timeout/setupvillur,22/22PASS einangruð, takmörkun skráð. Ekki hosted/defaultCI-græn fullyrðing. Fyrri leiðasnapshot óbreytt;maxbil106,311km.Þekja22af56almennir,Víkfixed,33ekkiUI +Flókalundurutan56. Næst eigandaprófun/commit-ákvörðun; #493opið, ekkertgit/GitHub.
+
+2026-12-05 (Codex): Eigandi heimilar Hvammstanga-framkvæmd hér. Owner-approved snapshot v1 og READY_FOR_CC staðfest, nú CC_IN_PROGRESS. Eigin review, engin Jonesy-samþykkt eða git-aðgerð.
+
+2026-12-05 (Ripley/Codex): Eigandi velur Hvammstanga næst. Prompt tilbúið fyrir44áttir við22netstaði. Offline probe12hring/Borgarnesáttir; þrjár owner-línur, notaður72leggur5,845km og tier0/tier2mót1,70mm við3584v0/3825v3. Samþykkt3487START OBJECTID5929/tier-1 hefur sama XY og4079/tier0. N-cut tækniheiti má ekki túlka sem landfræðileg heiti á nýju pörunum. PROMPT_REVIEW, engin app-innleiðing eða ný öflun/git/GitHub. CI-lota CLOSED/staðbundin fullcoverage græn stendur; engin hostedCI-staðfesting fullyrt.
+
 2026-12-05 (Codex/Ripley): CI-leiðrétting CC_COMPLETE og eigin PASS/CLOSED. Ein CSV-checkout CRLF-regla lagar sannað Linux LF/SHA-misræmi; fjögur matrix-próf fá30s án assertion-breytinga. Fullcoverage4373/4373próf í265skrám og lint grænt. Checkout-hash staðfest með core.autocrlf=false. Næst commit/push og raunCI-staðfesting eiganda; engin git/GitHub-aðgerð hér. #493áframopið, Drangsnes-samþykki varðveitt.
 
 2026-12-05 (Codex): Eigandi forgangsraðar CI-leiðréttingu fyrir frekari þekju. Owner-approved snapshot, READY_FOR_CC staðfest og CC_IN_PROGRESS. Sannað CSV LF/CRLF hash-misræmi og fjögur 5s matrix-timeout úr CI-skjámynd. Afmörkuð leiðrétting/eigin review; ekkert git/GitHub.
