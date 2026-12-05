@@ -158,6 +158,7 @@ export function isValidAkranesOption(from, to, option) {
 // cross-tier shape, never folded into `isWinterRouteDataPair`). Used so
 // the UI can reject a malformed/blended response, not just a missing one.
 export function identityKindFor(from, to) {
+  if (isSudavikPair(from,to)) return "sudavik";
   if (isSnaefellsnesPair(from,to)) return "snaefellsnes";
   if (isBridgePair(from, to)) return "bridge";
   if (isAkranesNetworkPair(from, to)) return "akranes";
@@ -176,4 +177,13 @@ export function isSnaefellsnesPair(from,to) {
 }
 export function isValidSnaefellsnesOption(option) {
   return ["direct", "via-vegamot", "via-skogarstrond", "vegamot-south", "vegamot-north", "skogarstrond-south", "skogarstrond-north", "vegamot-baulan", "vegamot-hrutafjordur"].includes(option);
+}
+
+// #493: retained Súðavík endpoint, without widening prior pair families.
+export function isSudavikPair(from,to) {
+  const other=from==="sudavik"?to:to==="sudavik"?from:null;
+  return SNAEFELLSNES_NETWORK_IDS.has(other);
+}
+export function isValidSudavikOption(option) {
+  return option === "via-baulan" || option === "via-hrutafjordur" || isValidSnaefellsnesOption(option);
 }

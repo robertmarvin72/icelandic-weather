@@ -460,3 +460,12 @@ export function mixedCacheKey(option, pointIds, idButurList, datasetVersion, reg
   const hash = crypto.createHash("sha256").update(canonical).digest("hex").slice(0, 16);
   return `winter-route-data:mixed:${option}:${hash}`;
 }
+
+// #493 Súðavík: compose to a retained endpoint without widening old pair
+// allowlists or changing the on-disk region/version for existing routes.
+export function composeMixedRetainedEndpoint(ringPlace, endpoint, forward, option) {
+  if (!RING_PLACE_IDS.has(ringPlace) || !isValidMixedOption(option)) return { ok: false };
+  const ds = loadDatasets();
+  ds.combined = { ...ds.combined, endpoints: { ...ds.combined.endpoints, [endpoint.placeId]: endpoint } };
+  return composeMixedOption(forward ? ringPlace : endpoint.placeId, forward ? endpoint.placeId : ringPlace, option, ds);
+}

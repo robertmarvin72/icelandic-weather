@@ -1,5 +1,78 @@
 # #493 — Valstaðir og tengingar um landið
 
+## Gildandi framkvæmdarstaða — 2026-12-05
+
+Þessi uppfærsla gengur framar eldri vinnulista neðar. Heildarmarkmið er 56 eigandasamþykktir staðir úr server_data/winter-route-places.json. Gamli listinn frá 6. nóvember er rannsóknarsaga, ekki viðbótarumfang.
+
+**16 af 56 eru almennir netstaðir**, tengdir í báðar áttir. **Vík** er 17. eigandastaðurinn í UI en hefur aðeins eldri Reykjavík→Vík stuðning. **39 af 56 eru enn ekki í Frá/Til-listanum.** Flókalundur er viðbótarstaður utan 56-listans: samtals eru því 18 UI-staðir og almenna netið 17 staðir. Sýnileiki staðar, veðurpunktur á leið og almennur Frá/Til-staður eru aðskilin hugtök.
+
+Nýjasta afhending: [Snæfellsnes](snaefellsnes-network/cc-report.md), 84 nýjar áttir/162 boðnar samsetningar, 456 focused próf og bounded stubbuð vafrapróf. [Akranes](akranes-network/cc-report.md) J1-v2 og [Borgarnes](borgarnes-network/cc-report.md) standa. Þessi tafla er stöðuyfirlit út frá núverandi kóða/skýrslum, ekki ný lifandi veður-/færðarprófun. DrivingAccess er áfram UNVERIFIED þar sem svo er skráð.
+
+Nýjast: [Súðavík](sudavik-network/cc-report.md), 32 nýjar áttir/52 boðnir valkostir, 513 focused próf og bounded IS/EN-vafrapróf með upstream-stubbum. Endurnýtir source3535v0 og núverandi sudavikurhlid-route punkt; engin ný vegagögn/spáhnit. Næstu óloknu Vestfjarðastaðir eru Reykhólar, Bíldudalur, Þingeyri, Bolungarvík og Drangsnes. Varðveitt aðkoma þeirra er fundin, heilar tengikeðjur þeirra ekki staðfestar í Súðavík-lotu.
+
+| Staður | Auðkenni | Núverandi staða |
+|---|---|---|
+| Reykjavík | reykjavik-raudavatn | Almennur netstaður, báðar áttir við hina 16 |
+| Kópavogur | kopavogur | Óinnleitt í Frá/Til |
+| Hafnarfjörður | hafnarfjordur | Óinnleitt í Frá/Til |
+| Mosfellsbær | mosfellsbaer | Óinnleitt í Frá/Til |
+| Keflavík | keflavik | Óinnleitt í Frá/Til |
+| Keflavíkurflugvöllur (KEF) | keflavikurflugvollur-kef | Óinnleitt í Frá/Til |
+| Grindavík | grindavik | Óinnleitt í Frá/Til |
+| Akranes | akranes | Almennur netstaður, báðar áttir við hina 16 |
+| Borgarnes | borgarnes | Almennur netstaður, báðar áttir við hina 16 |
+| Stykkishólmur | stykkisholmur | Almennur netstaður, báðar áttir við hina 16 |
+| Grundarfjörður | grundarfjordur | Almennur netstaður, báðar áttir við hina 16 |
+| Ólafsvík | olafsvik | Almennur netstaður, báðar áttir við hina 16 |
+| Búðardalur | budardalur | Almennur netstaður, báðar áttir við hina 16 |
+| Reykhólar | reykholar | Óinnleitt í Frá/Til |
+| Patreksfjörður | patreksfjordur | Almennur netstaður, báðar áttir við hina 16 |
+| Tálknafjörður | talknafjordur | Almennur netstaður, báðar áttir við hina 16 |
+| Bíldudalur | bildudalur | Óinnleitt í Frá/Til |
+| Þingeyri | thingeyri | Óinnleitt í Frá/Til |
+| Ísafjörður | isafjordur | Almennur netstaður, báðar áttir við hina 16 |
+| Bolungarvík | bolungarvik | Óinnleitt í Frá/Til |
+| Súðavík | sudavik | Almennur netstaður, báðar áttir við hina 16 |
+| Hólmavík | holmavik | Almennur netstaður, báðar áttir við hina 16 |
+| Drangsnes | drangsnes | Óinnleitt í Frá/Til |
+| Hvammstangi | hvammstangi | Óinnleitt í Frá/Til |
+| Blönduós | blonduos | Óinnleitt í Frá/Til |
+| Skagaströnd | skagastrond | Óinnleitt í Frá/Til |
+| Sauðárkrókur | saudarkrokur | Óinnleitt í Frá/Til |
+| Varmahlíð | varmahlid | Óinnleitt í Frá/Til |
+| Siglufjörður | siglufjordur | Óinnleitt í Frá/Til |
+| Ólafsfjörður | olafsfjordur | Óinnleitt í Frá/Til |
+| Dalvík | dalvik | Óinnleitt í Frá/Til |
+| Akureyri | akureyri | Óinnleitt í Frá/Til |
+| Húsavík | husavik | Óinnleitt í Frá/Til |
+| Reykjahlíð (Mývatn) | reykjahlid-myvatn | Óinnleitt í Frá/Til |
+| Kópasker | kopasker | Óinnleitt í Frá/Til |
+| Raufarhöfn | raufarhofn | Óinnleitt í Frá/Til |
+| Þórshöfn | thorshofn | Óinnleitt í Frá/Til |
+| Vopnafjörður | vopnafjordur | Óinnleitt í Frá/Til |
+| Egilsstaðir | egilsstadir | Almennur netstaður, báðar áttir við hina 16 |
+| Seyðisfjörður | seydisfjordur | Almennur netstaður, báðar áttir við hina 16 |
+| Neskaupstaður | neskaupstadur | Óinnleitt í Frá/Til |
+| Eskifjörður | eskifjordur | Óinnleitt í Frá/Til |
+| Reyðarfjörður | reydarfjordur | Óinnleitt í Frá/Til |
+| Fáskrúðsfjörður | faskrudsfjordur | Óinnleitt í Frá/Til |
+| Djúpivogur | djupivogur | Óinnleitt í Frá/Til |
+| Höfn | hofn | Óinnleitt í Frá/Til |
+| Skaftafell | skaftafell | Óinnleitt í Frá/Til |
+| Kirkjubæjarklaustur | kirkjubaejarklaustur | Óinnleitt í Frá/Til |
+| Vík | vik | Aðeins eldri Reykjavík→Vík |
+| Hvolsvöllur | hvolsvollur | Óinnleitt í Frá/Til |
+| Hella | hella | Almennur netstaður, báðar áttir við hina 16 |
+| Selfoss | selfoss | Almennur netstaður, báðar áttir við hina 16 |
+| Hveragerði | hveragerdi | Óinnleitt í Frá/Til |
+| Þorlákshöfn | thorlakshofn | Óinnleitt í Frá/Til |
+| Flúðir | fludir | Óinnleitt í Frá/Til |
+| Laugarvatn | laugarvatn | Óinnleitt í Frá/Til |
+
+Ekki loka #493 með þessari töflu eða afmörkuðu svæðis-PASS. Vík og staðirnir 39 halda áfram sem ólokin netþekja; eigandi ræður lokun miðans.
+
+---
+
 2026-11-06. Vinnuskrá fyrir yfirferð valstaða. Eigandi vill að notandi geti valið helstu staði við allan Hringveginn í báða enda og valda stærri staði á tengivegum. Reykjavík–Selfoss, Reykjavík–Hella og Egilsstaðir–Seyðisfjörður eru viðmiðunardæmi.
 
 ## Vinnulisti eftir svæðum

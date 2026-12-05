@@ -1,0 +1,138 @@
+[
+  {
+    "from": "sudavik",
+    "to": "reykjavik-raudavatn",
+    "lang": "is",
+    "width": 360,
+    "pass": true,
+    "options": 2,
+    "calls": [
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "sudavik",
+          "to": "reykjavik-raudavatn"
+        },
+        "status": 200
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "sudavik",
+          "to": "reykjavik-raudavatn",
+          "geometryId": "d515be46193151f4911f4f63bdf7d82c",
+          "option": "via-baulan"
+        },
+        "status": 200,
+        "available": true
+      },
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "sudavik",
+          "to": "reykjavik-raudavatn",
+          "option": "via-hrutafjordur"
+        },
+        "status": 200
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "sudavik",
+          "to": "reykjavik-raudavatn",
+          "geometryId": "f6993d827440beab51481a7b9d898eb5",
+          "option": "via-hrutafjordur"
+        },
+        "status": 200,
+        "available": true
+      },
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "reykjavik-raudavatn",
+          "to": "sudavik"
+        },
+        "status": 200
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "reykjavik-raudavatn",
+          "to": "sudavik",
+          "geometryId": "3794934226e5ec8ba81699f22f13e2ff",
+          "option": "via-baulan"
+        },
+        "status": 200,
+        "available": true
+      }
+    ]
+  },
+  {
+    "from": "sudavik",
+    "to": "stykkisholmur",
+    "lang": "en",
+    "width": 1280,
+    "pass": true,
+    "options": 2,
+    "calls": [
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "sudavik",
+          "to": "stykkisholmur"
+        },
+        "status": 200
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "sudavik",
+          "to": "stykkisholmur",
+          "geometryId": "032995ffb49effbd7da44b3314f7218c",
+          "option": "via-skogarstrond"
+        },
+        "status": 200,
+        "available": true
+      },
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "sudavik",
+          "to": "stykkisholmur",
+          "option": "vegamot-baulan"
+        },
+        "status": 200
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "sudavik",
+          "to": "stykkisholmur",
+          "geometryId": "a2841265a2c81db1d30aaca0d3fc3aec",
+          "option": "vegamot-baulan"
+        },
+        "status": 200,
+        "available": true
+      },
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "stykkisholmur",
+          "to": "sudavik"
+        },
+        "status": 200
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "stykkisholmur",
+          "to": "sudavik",
+          "geometryId": "0f5addaa3ca88a71f8f6bbb5421b3932",
+          "option": "via-skogarstrond"
+        },
+        "status": 200,
+        "available": true
+      }
+    ]
+  }
+]

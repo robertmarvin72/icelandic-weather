@@ -4,21 +4,29 @@ Task: ticket-493
 Stage: CLOSED
 
 Task directory:
-docs/ai/tasks/ticket-493/snaefellsnes-network/
+docs/ai/tasks/ticket-493/sudavik-network/
 
 Prompt review:
-docs/ai/tasks/ticket-493/snaefellsnes-network/prompt-review.md
+docs/ai/tasks/ticket-493/sudavik-network/prompt-review.md
 
 Approved prompt:
-docs/ai/tasks/ticket-493/snaefellsnes-network/approved-prompt-v1.md
+docs/ai/tasks/ticket-493/sudavik-network/approved-prompt-v1.md
 
 CC report:
-docs/ai/tasks/ticket-493/snaefellsnes-network/cc-report.md
+docs/ai/tasks/ticket-493/sudavik-network/cc-report.md
 
 Result review:
-docs/ai/tasks/ticket-493/snaefellsnes-network/result-review.md
+docs/ai/tasks/ticket-493/sudavik-network/result-review.md
 
 ## Current handoff
+2026-12-05 (Ripley): Eigandi staðfesti Súðavík-lotu: „Þetta virkar“. Samþykki skráð í sudavik-network/result-review.md; PASS/CLOSED undirlotu stendur. Næst commit-ákvörðun eiganda. #493 áfram opið fyrir frekari þekju; engin commit/stage/push/GitHub-aðgerð.
+
+2026-12-05 (Codex/Ripley): Súðavík-afhending CC_COMPLETE og eigin lokaúttekt PASS/CLOSED, án nýs Jonesy-review.32nýjaráttir/52boðnir valkostir; source3535v0 + sudavikurhlid-route endurnýtt án nýrra geometry/spáhnita.513próf/10skrár,lint,build og2bounded IS/EN Chromium-senur græn.162fyrri Snæfellsnes-samsetningar óbreyttar. Maxslice2,55mm; fyrirliggjandi Djúp-punktabil106,31km skráð. Þekjuskrá uppfærð:16af56almennir,Víkfixed,39ekkiUI +Flókalundur utan56. Næst eigandaprófun/commitákvörðun;#493áframopið,enginn commit/stage/push/GitHub.
+
+2026-12-05 (Codex): Eigandi heimilar Súðavík-innleiðingu hér. Owner-approved snapshot gefið út og CC_IN_PROGRESS, án Jonesy-samþykktar. Ekkert commit/stage/push. Fyrst raw-endpoint endurnýting og þrjú raunparapróf.
+
+2026-12-05 (Ripley/Codex): Eigandi heimilar áframhald undirbúnings. national-place-coverage.md uppfært með56staðatöflu:15almennir eigandastaðir + Vík fixed-only +40ekkiUI; Flókalundur viðbót utan56. Valin minnsta heil næsta lota: sudavik-network/prompt-review.md,32áttir við16núverandi netstaði. 3535v0 þegar í framleiðslugrunni, offlinecomposition við6Vestfjarðastaði báðar áttir gengur upp. Hin5 aðkomugögn fundust í ownerpakka, heilar keðjur ekki sannreyndar hér. PROMPT_REVIEW; engin app-innleiðing eða ný öflun/git/GitHub-skrif. Snæfellsnes undirlotu CLOSED stendur.
+
 2026-12-05 (Codex/Ripley): CC_COMPLETE skýrsla afhent og eigin lokaúttekt PASS/CLOSED fyrir snaefellsnes-network, að heimild eiganda um framkvæmd hér (ekkert Jonesy-review fullyrt). 84 nýjar áttir/162 boðnar samsetningar, 16 nýir spápunktar, maxslice-gap2,55mm/maxforecast-gap83,64km. 456 focused próf/lint/build og3bounded Chromium-senur IS/EN standast, upstream stubbuð. Skýrslur/slóðir skráðar. Næst eigandaprófun/commitákvörðun; #493 áfram opið, engin git/GitHub-aðgerð.
 
 2026-12-05 (Codex): Eigandi segir „Gerðu það“ við innleiðingu Snæfellsness hér; owner-approved execution snapshot gefið út, engin Jonesy-samþykkt fullyrt. CC_IN_PROGRESS í framkvæmdarhlutverki; fyrst offline rauncomposition-gátt fyrir þrjú pör.

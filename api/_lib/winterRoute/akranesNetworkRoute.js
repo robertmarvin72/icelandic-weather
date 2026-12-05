@@ -445,3 +445,12 @@ export function composeAkranesApproachToPoint(point, forward, option) {
   return { ...composeAkranesRingOption(forward, point, option, ds),
     akranesRegionVersion: ds.akranes.regionVersion };
 }
+
+// #493 Súðavík: same J1/J2 selection, with a retained WF endpoint in a
+// local copy. Existing place allowlists and region identity stay intact.
+export function composeAkranesMixedRetainedEndpoint(endpoint, forward, option) {
+  if (option !== "via-baulan" && option !== "via-hrutafjordur") return { ok: false };
+  const ds = loadDatasets();
+  ds.combined = { ...ds.combined, endpoints: { ...ds.combined.endpoints, [endpoint.placeId]: endpoint } };
+  return composeAkranesMixedOption(forward, endpoint.placeId, option, ds);
+}

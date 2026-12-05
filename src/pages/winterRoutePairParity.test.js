@@ -1,4 +1,4 @@
-import { isSnaefellsnesPair } from "./winterRoutePairClassification.js";
+import { isSudavikPair, isSnaefellsnesPair } from "./winterRoutePairClassification.js";
 // src/pages/winterRoutePairParity.test.js
 // Ticket #503 ring-completion, P7 -- "Paritetspróf í repo (lokar S1 úr
 // ring-options)": a checked-in test that reads the pair allowlist from
@@ -99,7 +99,7 @@ function supportedAnyLayer(from, to) {
     frontendIsBridgePair(from, to) ||
     frontendIsMixedRingWestfjordsPair(from, to) ||
     frontendIsBorgarnesRingPair(from, to) ||
-    frontendIsAkranesNetworkPair(from, to) || isSnaefellsnesPair(from,to)
+    frontendIsAkranesNetworkPair(from, to) || isSnaefellsnesPair(from,to) || isSudavikPair(from,to)
   );
 }
 
@@ -446,12 +446,12 @@ describe("Ticket #493, akranes-network -- the 24 Akranes directions, a separate 
 // places, computed FROM WINTER_ROUTE_PLACES (not a hardcoded constant),
 // so this test documents the real current numbers rather than asserting
 // an unrelated fixed figure.
-describe("Ticket #492, direct-flow -- combined total across all 17 places (derived, not hardcoded)", () => {
-  it("has exactly 17 places", () => {
-    expect(ALL_PLACES).toHaveLength(17);
+describe("Ticket #492, direct-flow -- combined total across all 18 places (derived, not hardcoded)", () => {
+  it("has exactly 18 places", () => {
+    expect(ALL_PLACES).toHaveLength(18);
   });
 
-  it("272 directional pairs total, 241 supported including 84 Snæfellsnes directions, 31 unsupported", () => {
+  it("306 directional pairs total, 273 supported including 32 Súðavík directions, 33 unsupported", () => {
     // Ticket #493 akranes-network -- adding the 14th place (Akranes)
     // adds 26 new ordered pairs (13 other places x 2 directions); 24 of
     // them are newly supported (12 ring/Borgarnes + 12 Westfjords
@@ -466,8 +466,8 @@ describe("Ticket #492, direct-flow -- combined total across all 17 places (deriv
         if (supportedAnyLayer(from, to)) supported += 1;
       }
     }
-    expect(total).toBe(272);
-    expect(supported).toBe(241);
-    expect(total - supported).toBe(31);
+    expect(total).toBe(306);
+    expect(supported).toBe(273);
+    expect(total - supported).toBe(33);
   });
 });

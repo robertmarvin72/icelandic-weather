@@ -9,7 +9,7 @@ import { loadWestfjordsRegionDataset } from "./westfjordsRegionDataset.js";
 import { loadWestfjordsRoad68HolmavikRegionDataset } from "./westfjordsRoad68HolmavikRegionDataset.js";
 import { composeSouthViaNCut, composeNorthViaNCut } from "./ringNCutOption.js";
 import { composeAkranesApproachToPoint, akranesNetworkForecastPoints } from "./akranesNetworkRoute.js";
-import { resolveMixedRingWestfjordsOptions, resolveMixedRingWestfjordsGeometry, MIXED_FORECAST_POINTS, WESTFJORDS_PLACE_IDS } from "./mixedRingWestfjordsRoute.js";
+import { resolveMixedRingWestfjordsOptions, resolveMixedRingWestfjordsGeometry, composeMixedRetainedEndpoint, MIXED_FORECAST_POINTS, WESTFJORDS_PLACE_IDS } from "./mixedRingWestfjordsRoute.js";
 import { RING_OPTION_POINTS, IDBUTUR_NAME_EN, IDBUTUR_NAME_IS_DISPLAY_OVERRIDE } from "./ringOptionsRoute.js";
 import { BORGARNES_FORECAST_POINTS, borgarnesEndpointPoint } from "./borgarnesEndpoint.js";
 
@@ -82,11 +82,11 @@ function buildOptions(from,to,ds) {
   const order=(a,b)=>forward?[a,...b]:[...b,a];
   if(SNAEFELLSNES_PLACE_IDS.has(other)){
     add("direct",[localLeg(ds,ds.region.endpoints[from],ds.region.endpoints[to])]);
-  }else if(WESTFJORDS_PLACE_IDS.has(other)){
+  }else if(WESTFJORDS_PLACE_IDS.has(other) || ds.retainedEndpoint?.placeId === other){
     add("via-skogarstrond",[localLeg(ds,forward?endpoint:ds.wf.endpoints[other],forward?ds.wf.endpoints[other]:endpoint)]);
-    const opts=resolveMixedRingWestfjordsOptions(forward?"borgarnes":other,forward?other:"borgarnes");
+    const opts=ds.retainedEndpoint ? {offered:["via-baulan","via-hrutafjordur"]} : resolveMixedRingWestfjordsOptions(forward?"borgarnes":other,forward?other:"borgarnes");
     for(const option of opts.offered){
-      const g=resolveMixedRingWestfjordsGeometry(forward?"borgarnes":other,forward?other:"borgarnes",option);
+      const g=ds.retainedEndpoint ? composeMixedRetainedEndpoint("borgarnes",ds.retainedEndpoint,forward,option) : resolveMixedRingWestfjordsGeometry(forward?"borgarnes":other,forward?other:"borgarnes",option);
       if(!g.ok)continue;
       const base={tier:null,result:{...g,slices:g.allSlices,linesById:g.combinedLinesById}};
       add(option==="via-baulan"?"vegamot-baulan":"vegamot-hrutafjordur",order(localLeg(ds,forward?endpoint:ds.region.endpoints.borgarnes,forward?ds.region.endpoints.borgarnes:endpoint),[base]));
@@ -135,6 +135,10 @@ export function resolveSnaefellsnesGeometry(from,to,option){
   if(!opts.ok)return opts;
   if(!isValidSnaefellsnesOption(option))return {ok:false,reason:"invalid_option"};
   if(!opts.offered.includes(option))return {ok:false,reason:"option_outside_distance_limit"};
+  return finalizeRetainedNetworkGeometry(from,to,option,opts);
+}
+
+export function finalizeRetainedNetworkGeometry(from,to,option,opts) {
   const g=opts.candidates.get(option), ds=opts.ds;
   const pointIds=[],pointChainageKm={},idButurList=[],lengthById=new Map(),nameById=new Map();
   for(const s of g.allSlices){if(s.idbutur==null)continue;if(!lengthById.has(s.idbutur))idButurList.push(s.idbutur);lengthById.set(s.idbutur,(lengthById.get(s.idbutur)??0)+s.lengthM);nameById.set(s.idbutur,s.lineName??g.combinedLinesById.get(s.sourceId)?.name);}
@@ -154,4 +158,13 @@ export function resolveSnaefellsnesGeometry(from,to,option){
     unmappedLengthM:g.allSlices.filter(s=>s.idbutur==null).reduce((n,s)=>n+s.lengthM,0),
     datasetVersion:ds.ring.datasetVersion,snaefellsnesRegionVersion:opts.snaefellsnesRegionVersion,
     policyVersion:g.policyVersion,junctionVersion:`snaefellsnes:${option}:v1`,selectedOption:option};
+}
+
+// #493 Súðavík: small reuse surface, not another routing implementation.
+export { load as loadSnaefellsnesNetworkContext, localLeg as composeSnaefellsnesLocalLeg, assemble as assembleSnaefellsnesLegs };
+export function composeSnaefellsnesRetainedEndpoint(from,to,endpoint) {
+  const ds=load();
+  ds.retainedEndpoint=endpoint;
+  ds.wf={...ds.wf,endpoints:{...ds.wf.endpoints,[endpoint.placeId]:endpoint}};
+  return {...buildOptions(from,to,ds),ds,snaefellsnesRegionVersion:ds.version};
 }
