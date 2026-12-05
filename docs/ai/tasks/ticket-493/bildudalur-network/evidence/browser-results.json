@@ -1,0 +1,182 @@
+[
+  {
+    "from": "bildudalur",
+    "to": "talknafjordur",
+    "lang": "is",
+    "width": 360,
+    "pass": true,
+    "samePlace": true,
+    "options": 0,
+    "calls": [
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "bildudalur",
+          "to": "talknafjordur"
+        },
+        "status": 200,
+        "selectedOption": "halfdan:direct"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "bildudalur",
+          "to": "talknafjordur",
+          "geometryId": "50b6695b5df2c10bcfa1da08c9f3057e",
+          "option": "halfdan:direct"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "halfdan:direct",
+        "pointIds": [
+          "bildudalur-route",
+          "halfdan-route",
+          "talknafjordur-route"
+        ]
+      },
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "talknafjordur",
+          "to": "bildudalur"
+        },
+        "status": 200,
+        "selectedOption": "halfdan:direct"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "talknafjordur",
+          "to": "bildudalur",
+          "geometryId": "6b68694d1adc7fc3a689346899d48eb0",
+          "option": "halfdan:direct"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "halfdan:direct",
+        "pointIds": [
+          "talknafjordur-route",
+          "halfdan-route",
+          "bildudalur-route"
+        ]
+      }
+    ]
+  },
+  {
+    "from": "bildudalur",
+    "to": "stykkisholmur",
+    "lang": "en",
+    "width": 1280,
+    "pass": true,
+    "samePlace": true,
+    "options": 3,
+    "calls": [
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "bildudalur",
+          "to": "stykkisholmur"
+        },
+        "status": 200,
+        "selectedOption": "airport63:via-skogarstrond"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "bildudalur",
+          "to": "stykkisholmur",
+          "geometryId": "72fbbaa88253ccf128a1166f5f9ce478",
+          "option": "airport63:via-skogarstrond"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "airport63:via-skogarstrond",
+        "pointIds": [
+          "bildudalur-route",
+          "bildudalsvegur-route",
+          "flokalundur-route",
+          "klettshals-route",
+          "gilsfjordur-route",
+          "svinadalur-route",
+          "budardalur-route",
+          "snaefellsnes-904340037-route",
+          "snaefellsnes-904320037-route",
+          "stykkisholmur-route"
+        ]
+      },
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "bildudalur",
+          "to": "stykkisholmur",
+          "option": "airport63:vegamot-baulan"
+        },
+        "status": 200,
+        "selectedOption": "airport63:vegamot-baulan"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "bildudalur",
+          "to": "stykkisholmur",
+          "geometryId": "27e2c86c2f42cb567235ccc3e4a43328",
+          "option": "airport63:vegamot-baulan"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "airport63:vegamot-baulan",
+        "pointIds": [
+          "bildudalur-route",
+          "bildudalsvegur-route",
+          "flokalundur-route",
+          "klettshals-route",
+          "gilsfjordur-route",
+          "svinadalur-route",
+          "budardalur-route",
+          "brottubrekka-route",
+          "nordura-route",
+          "borgarnes-route",
+          "snaefellsnes-904260037-route",
+          "snaefellsnes-454040037-route",
+          "snaefellsnes-904270037-route",
+          "snaefellsnes-904330037-route",
+          "snaefellsnes-904320037-route",
+          "stykkisholmur-route"
+        ]
+      },
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "stykkisholmur",
+          "to": "bildudalur"
+        },
+        "status": 200,
+        "selectedOption": "airport63:via-skogarstrond"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "stykkisholmur",
+          "to": "bildudalur",
+          "geometryId": "b69d3e61593e9b62950a85b229bb6073",
+          "option": "airport63:via-skogarstrond"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "airport63:via-skogarstrond",
+        "pointIds": [
+          "stykkisholmur-route",
+          "snaefellsnes-904320037-route",
+          "snaefellsnes-904340037-route",
+          "budardalur-route",
+          "svinadalur-route",
+          "gilsfjordur-route",
+          "klettshals-route",
+          "flokalundur-route",
+          "bildudalsvegur-route",
+          "bildudalur-route"
+        ]
+      }
+    ]
+  }
+]

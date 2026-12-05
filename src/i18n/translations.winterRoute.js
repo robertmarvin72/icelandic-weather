@@ -5,6 +5,19 @@
 
 export const winterRouteTranslations = {
   en: {
+    winterRouteOptionBildudalurHalfdanDirect: "Via Hálfdán",
+    winterRouteOptionBildudalurHalfdanViaBaulan: "Via Hálfdán and Bröttubrekka",
+    winterRouteOptionBildudalurHalfdanViaHrutafjordur: "Via Hálfdán and Hrútafjörður",
+    winterRouteOptionBildudalurHalfdanViaSkogarstrond: "Via Hálfdán and Skógarströnd",
+    winterRouteOptionBildudalurHalfdanVegamotBaulan: "Via Hálfdán and Vegamót/Bröttubrekka",
+    winterRouteOptionBildudalurHalfdanVegamotHrutafjordur: "Via Hálfdán and Vegamót/Hrútafjörður",
+    winterRouteOptionBildudalurAirport63Direct: "Via Bíldudalur airport",
+    winterRouteOptionBildudalurAirport63ViaBaulan: "Via Bíldudalur airport and Bröttubrekka",
+    winterRouteOptionBildudalurAirport63ViaHrutafjordur: "Via Bíldudalur airport and Hrútafjörður",
+    winterRouteOptionBildudalurAirport63ViaSkogarstrond: "Via Bíldudalur airport and Skógarströnd",
+    winterRouteOptionBildudalurAirport63VegamotBaulan: "Via Bíldudalur airport and Vegamót/Bröttubrekka",
+    winterRouteOptionBildudalurAirport63VegamotHrutafjordur: "Via Bíldudalur airport and Vegamót/Hrútafjörður",
+
     winterRouteOptionDirect: "Direct route",
     winterRouteOptionViaVegamot: "Via Vegamót",
     winterRouteOptionViaSkogarstrond: "Via Skógarströnd",
@@ -233,6 +246,19 @@ export const winterRouteTranslations = {
   },
 
   is: {
+    winterRouteOptionBildudalurHalfdanDirect: "Um Hálfdán",
+    winterRouteOptionBildudalurHalfdanViaBaulan: "Um Hálfdán og Bröttubrekku",
+    winterRouteOptionBildudalurHalfdanViaHrutafjordur: "Um Hálfdán og Hrútafjörð",
+    winterRouteOptionBildudalurHalfdanViaSkogarstrond: "Um Hálfdán og Skógarströnd",
+    winterRouteOptionBildudalurHalfdanVegamotBaulan: "Um Hálfdán og Vegamót/Bröttubrekku",
+    winterRouteOptionBildudalurHalfdanVegamotHrutafjordur: "Um Hálfdán og Vegamót/Hrútafjörð",
+    winterRouteOptionBildudalurAirport63Direct: "Um Bíldudalsflugvöll",
+    winterRouteOptionBildudalurAirport63ViaBaulan: "Um Bíldudalsflugvöll og Bröttubrekku",
+    winterRouteOptionBildudalurAirport63ViaHrutafjordur: "Um Bíldudalsflugvöll og Hrútafjörð",
+    winterRouteOptionBildudalurAirport63ViaSkogarstrond: "Um Bíldudalsflugvöll og Skógarströnd",
+    winterRouteOptionBildudalurAirport63VegamotBaulan: "Um Bíldudalsflugvöll og Vegamót/Bröttubrekku",
+    winterRouteOptionBildudalurAirport63VegamotHrutafjordur: "Um Bíldudalsflugvöll og Vegamót/Hrútafjörð",
+
     winterRouteOptionDirect: "Bein leið",
     winterRouteOptionViaVegamot: "Um Vegamót",
     winterRouteOptionViaSkogarstrond: "Um Skógarströnd",

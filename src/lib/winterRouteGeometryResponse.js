@@ -8,7 +8,7 @@
 // importing from src/pages/ -- not a server/bundler boundary (both are
 // plain frontend modules bundled together), just avoiding a second
 // frontend copy of the same literal pair-key set.
-import { isThingeyriPair, isValidThingeyriOption, isBolungarvikPair, isValidBolungarvikOption, isSudavikPair, isValidSudavikOption, isSnaefellsnesPair, isValidSnaefellsnesOption, isBridgePair, isMixedRingWestfjordsPair, isAkranesNetworkPair, akranesPairKind } from "../pages/winterRoutePairClassification";
+import { isBildudalurPair, isValidBildudalurOption, isThingeyriPair, isValidThingeyriOption, isBolungarvikPair, isValidBolungarvikOption, isSudavikPair, isValidSudavikOption, isSnaefellsnesPair, isValidSnaefellsnesOption, isBridgePair, isMixedRingWestfjordsPair, isAkranesNetworkPair, akranesPairKind } from "../pages/winterRoutePairClassification";
 //
 // Ticket #502 — pure helpers interpreting a real /api/winter-route-geometry
 // response (ticket #501) for the new "Velja staði" Frá/Til UI. No React, no
@@ -87,7 +87,10 @@ export function classifyWinterRouteGeometryResponse({ httpStatus, payload, appli
   // shared literal `2`.
   const isAkranesApplied = isAkranesNetworkPair(applied.from, applied.to);
   const isCrossTierApplied = isBridgePair(applied.from, applied.to) || isMixedRingWestfjordsPair(applied.from, applied.to) || isAkranesApplied;
-  if (isThingeyriPair(applied.from,applied.to)) {
+  if (isBildudalurPair(applied.from,applied.to)) {
+    if(payload.tier !== null || typeof payload.bildudalurVersion !== "string" || !payload.bildudalurVersion) return {outcome:WINTER_ROUTE_OUTCOME.ERROR};
+    if(payload.status === "geometry_only" && (!isValidBildudalurOption(payload.selectedOption) || typeof payload.policyVersion !== "string" || typeof payload.junctionVersion !== "string" || !Array.isArray(payload.components) || payload.components.length < 1 || payload.components.length > 4)) return {outcome:WINTER_ROUTE_OUTCOME.ERROR};
+  } else if (isThingeyriPair(applied.from,applied.to)) {
     if(payload.tier !== null || typeof payload.thingeyriVersion !== "string" || !payload.thingeyriVersion) return {outcome:WINTER_ROUTE_OUTCOME.ERROR};
     if(payload.status === "geometry_only" && (!isValidThingeyriOption(payload.selectedOption) || typeof payload.policyVersion !== "string" || typeof payload.junctionVersion !== "string" || !Array.isArray(payload.components) || payload.components.length < 1 || payload.components.length > 4)) return {outcome:WINTER_ROUTE_OUTCOME.ERROR};
   } else if (isBolungarvikPair(applied.from,applied.to)) {
@@ -186,6 +189,21 @@ export function winterRouteAccessPointShortFlag(payload, placeId) {
 // options, never south/north (that pair always keeps its own ring-
 // direction meaning).
 export function winterRouteOptionLabelKey(optionId) {
+  const bildudalurLabels = {
+  "halfdan:direct": "winterRouteOptionBildudalurHalfdanDirect",
+  "halfdan:via-baulan": "winterRouteOptionBildudalurHalfdanViaBaulan",
+  "halfdan:via-hrutafjordur": "winterRouteOptionBildudalurHalfdanViaHrutafjordur",
+  "halfdan:via-skogarstrond": "winterRouteOptionBildudalurHalfdanViaSkogarstrond",
+  "halfdan:vegamot-baulan": "winterRouteOptionBildudalurHalfdanVegamotBaulan",
+  "halfdan:vegamot-hrutafjordur": "winterRouteOptionBildudalurHalfdanVegamotHrutafjordur",
+  "airport63:direct": "winterRouteOptionBildudalurAirport63Direct",
+  "airport63:via-baulan": "winterRouteOptionBildudalurAirport63ViaBaulan",
+  "airport63:via-hrutafjordur": "winterRouteOptionBildudalurAirport63ViaHrutafjordur",
+  "airport63:via-skogarstrond": "winterRouteOptionBildudalurAirport63ViaSkogarstrond",
+  "airport63:vegamot-baulan": "winterRouteOptionBildudalurAirport63VegamotBaulan",
+  "airport63:vegamot-hrutafjordur": "winterRouteOptionBildudalurAirport63VegamotHrutafjordur"
+};
+  if (bildudalurLabels[optionId]) return bildudalurLabels[optionId];
   if (optionId === "direct") return "winterRouteOptionDirect";
   if (optionId === "via-vegamot") return "winterRouteOptionViaVegamot";
   if (optionId === "via-skogarstrond") return "winterRouteOptionViaSkogarstrond";

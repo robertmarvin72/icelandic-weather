@@ -1,0 +1,52 @@
+{
+  "halfdan": {
+    "sourceId": 2088,
+    "vertexIndex": 45,
+    "chainageM": 7245.863773684568,
+    "legLengthM": 14539.063615231698
+  },
+  "east": {
+    "sourceId": 2319,
+    "vertexIndex": 27,
+    "chainageM": 17763.2817166603,
+    "legLengthM": 35632.95729279043
+  },
+  "points": [
+    {
+      "id": "bildudalur-route",
+      "labelIs": "Bíldudalur",
+      "labelEn": "Bíldudalur",
+      "lat": 65.67709936,
+      "lon": -23.61288347,
+      "sourceId": 2273,
+      "vertexIndex": 0,
+      "nativeX": 288099.99994607817,
+      "nativeY": 583224.7723252135,
+      "nativeZ": null
+    },
+    {
+      "id": "halfdan-route",
+      "labelIs": "Leiðarpunktur á Hálfdáni",
+      "labelEn": "Route point on Hálfdán",
+      "lat": 65.64612116,
+      "lon": -23.69891057,
+      "sourceId": 2088,
+      "vertexIndex": 45,
+      "nativeX": 283898.9199320348,
+      "nativeY": 580071.2717005583,
+      "nativeZ": null
+    },
+    {
+      "id": "bildudalsvegur-route",
+      "labelIs": "Leiðarpunktur á Bíldudalsvegi",
+      "labelEn": "Route point on Bíldudalsvegur",
+      "lat": 65.62503707,
+      "lon": -23.47814642,
+      "sourceId": 2319,
+      "vertexIndex": 27,
+      "nativeX": 293867.9798960993,
+      "nativeY": 576989.3416796224,
+      "nativeZ": null
+    }
+  ]
+}

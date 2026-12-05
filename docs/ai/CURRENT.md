@@ -4,21 +4,29 @@ Task: ticket-493
 Stage: CLOSED
 
 Task directory:
-docs/ai/tasks/ticket-493/thingeyri-network/
+docs/ai/tasks/ticket-493/bildudalur-network/
 
 Prompt review:
-docs/ai/tasks/ticket-493/thingeyri-network/prompt-review.md
+docs/ai/tasks/ticket-493/bildudalur-network/prompt-review.md
 
 Approved prompt:
-docs/ai/tasks/ticket-493/thingeyri-network/approved-prompt-v1.md
+docs/ai/tasks/ticket-493/bildudalur-network/approved-prompt-v1.md
 
 CC report:
-docs/ai/tasks/ticket-493/thingeyri-network/cc-report.md
+docs/ai/tasks/ticket-493/bildudalur-network/cc-report.md
 
 Result review:
-docs/ai/tasks/ticket-493/thingeyri-network/result-review.md
+docs/ai/tasks/ticket-493/bildudalur-network/result-review.md
 
 ## Current handoff
+2026-12-05 (Ripley): Eigandi staðfesti Bíldudals-lotu: „Virkar“. Samþykki skráð í bildudalur-network/result-review.md; PASS/CLOSED undirlotu stendur. Næst commit-ákvörðun eiganda. #493 áfram opið fyrir frekari þekju; engin commit/stage/push/GitHub-aðgerð.
+
+2026-12-05 (Codex/Ripley): Bíldudalur CC_COMPLETE og eigin PASS/CLOSED, án Jonesy-review.38nýjaráttir/98kostir, tvær aðkomur/þrírpunktar.532focusedpróf13skrár eftir markvissar endurkeyrslur, lint/build og2boundedIS/ENvafrasenur græn. Fyrri56Þingeyrar/54Bolungarvíkur/52Súðavíkur/162Snæfellsnes óbreytt. Maxslice2,55mm/punktabil93,391km. Þekja19af56almennir,Víkfixed,36ekkiUI +Flókalundurutan56. Næst eigandaprófun/commitákvörðun; #493opið, ekkertgit/GitHub.
+
+2026-12-05 (Codex): Owner-approved snapshot v1, READY_FOR_CC staðfest og CC_IN_PROGRESS. Bíldudalur/38áttir, tvær aðkomur og allt að3punktar; eigin review, engin Jonesy-samþykkt eða git-aðgerð.
+
+2026-12-05 (Ripley/Codex): Eigandi heimilar Bíldudals-gagnaathugun og prompt fyrir38áttir við19núverandi netstaði. bildudalur-network/prompt-review.md tilbúið: tvær raunverulegar aðkomur Hálfdán/austur63, sjö varðveittar owner-línur og tillaga að allt að3rekjanlegum spápunktum. Probe18áttir við9WF-staði,54geometry-only mælingar með stystu/báðum aðkomum; Tálknafjarðarmunur101,068km fer yfir100km. Source2273START=2088END=3111START; Hálfdán-z óþekkt. PROMPT_REVIEW, engin app-innleiðing/ný öflun/git/GitHub-aðgerð. Samþykkt Þingeyrar-lota CLOSED stendur.
+
 2026-12-05 (Ripley): Eigandi staðfesti Þingeyrar-lotu: „Virkar“. Samþykki skráð í thingeyri-network/result-review.md; PASS/CLOSED undirlotu stendur. Næst commit-ákvörðun eiganda. #493 áfram opið fyrir frekari þekju; engin commit/stage/push/GitHub-aðgerð.
 
 2026-12-05 (Codex/Ripley): Þingeyrar-afhending CC_COMPLETE og eigin lokaúttekt PASS/CLOSED, án nýs Jonesy-review. 36 nýjar áttir/56 valkostir, tveggja lína viðbót og einn spápunktur. 525 próf/12 skrár, lint, build og 2 afmarkaðar IS/EN Chromium-senur græn. Fyrri 54 Bolungarvíkur-/52 Súðavíkur-/162 Snæfellsnes-samsetningar óbreyttar. Max slice-bil 2,55 mm, spápunktabil 93,39 km. Þekjuskrá: 18 af 56 almennir, Vík fixed-only, 37 ekki UI; Flókalundur utan 56. Næst eigandaprófun/commit-ákvörðun. #493 áfram opið; ekkert commit/stage/push/GitHub.

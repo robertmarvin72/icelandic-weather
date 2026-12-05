@@ -158,6 +158,7 @@ export function isValidAkranesOption(from, to, option) {
 // cross-tier shape, never folded into `isWinterRouteDataPair`). Used so
 // the UI can reject a malformed/blended response, not just a missing one.
 export function identityKindFor(from, to) {
+  if (isBildudalurPair(from,to)) return "bildudalur";
   if (isThingeyriPair(from,to)) return "thingeyri";
   if (isBolungarvikPair(from,to)) return "bolungarvik";
   if (isSudavikPair(from,to)) return "sudavik";
@@ -203,3 +204,12 @@ export function isThingeyriPair(from,to) {
   return other === "bolungarvik" || other === "sudavik" || SNAEFELLSNES_NETWORK_IDS.has(other);
 }
 export const isValidThingeyriOption = isValidBolungarvikOption;
+
+// #493: both retained Bíldudalur approaches, isolated from prior families.
+export function isBildudalurPair(from,to) {
+ const other=from==="bildudalur"?to:to==="bildudalur"?from:null;
+ return other==="thingeyri" || other==="bolungarvik" || other==="sudavik" || SNAEFELLSNES_NETWORK_IDS.has(other);
+}
+export function isValidBildudalurOption(option) {
+ return ["halfdan","airport63"].some(a=>["direct","via-baulan","via-hrutafjordur","via-skogarstrond","vegamot-baulan","vegamot-hrutafjordur"].some(b=>option===`${a}:${b}`));
+}

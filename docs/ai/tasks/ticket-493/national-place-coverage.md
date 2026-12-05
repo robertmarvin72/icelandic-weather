@@ -4,36 +4,36 @@
 
 Þessi uppfærsla gengur framar eldri vinnulista neðar. Heildarmarkmið er 56 eigandasamþykktir staðir úr server_data/winter-route-places.json. Gamli listinn frá 6. nóvember er rannsóknarsaga, ekki viðbótarumfang.
 
-**18 af 56 eru almennir netstaðir**, tengdir í báðar áttir. **Vík** er 19. eigandastaðurinn í UI en hefur aðeins eldri Reykjavík→Vík stuðning. **37 af 56 eru enn ekki í Frá/Til-listanum.** Flókalundur er viðbótarstaður utan 56-listans: samtals eru því 20 UI-staðir og almenna netið 19 staðir. Sýnileiki staðar, veðurpunktur á leið og almennur Frá/Til-staður eru aðskilin hugtök.
+**19 af 56 eru almennir netstaðir**, tengdir í báðar áttir. **Vík** er 20. eigandastaðurinn í UI en hefur aðeins eldri Reykjavík→Vík stuðning. **36 af 56 eru enn ekki í Frá/Til-listanum.** Flókalundur er viðbótarstaður utan 56-listans: samtals eru því 21 UI-staðir og almenna netið 20 staðir. Sýnileiki staðar, veðurpunktur á leið og almennur Frá/Til-staður eru aðskilin hugtök.
 
 Fyrri afhendingar: [Snæfellsnes](snaefellsnes-network/cc-report.md), 84 nýjar áttir/162 boðnar samsetningar, 456 focused próf og bounded stubbuð vafrapróf. [Akranes](akranes-network/cc-report.md) J1-v2 og [Borgarnes](borgarnes-network/cc-report.md) standa. Þessi tafla er stöðuyfirlit út frá núverandi kóða/skýrslum, ekki ný lifandi veður-/færðarprófun. DrivingAccess er áfram UNVERIFIED þar sem svo er skráð.
 
-Nýjast: [Þingeyri](thingeyri-network/cc-report.md), 36 nýjar áttir og 56 boðnir valkostir. 525 focused próf og afmörkuð IS/EN-vafrapróf með upstream-stubbum standast. Tveggja lína viðbót úr varðveittum gögnum og einn endapunkts-spápunktur; Bolungarvíkurgrunnur endurnýttur, engin ný öflun. Fyrri 54 Bolungarvíkur-, 52 Súðavíkur- og 162 Snæfellsnes-samsetningar eru óbreyttar í geometryId, lengd og punktum. Eftir eru Bíldudalur, Reykhólar og Drangsnes af Vestfjarðahlutanum; heilar tengikeðjur þeirra eru ekki staðfestar í þessari lotu.
+Nýjast: [Bíldudalur](bildudalur-network/cc-report.md), 38nýjaráttir/98boðnir kostir, tvær aðkomur umHálfdán/flugvöll og þrír rekjanlegir spápunktar úr varðveittum gögnum. 532focusedpróf/13skrár eftir markvissar endurkeyrslur, lint/build og afmörkuð IS/EN-vafrapróf með upstream-stubbum standast. Fyrri56Þingeyrar/54Bolungarvíkur/52Súðavíkur/162Snæfellsnes-samsetningar óbreyttar. Til Tálknafjarðar fellur austurleið út (>100km lengri); til Patreksfjarðar báðar boðnar. Reykhólar og Drangsnes eftir af Vestfjarðahlutanum. Engin ný öflun, fullsuite eða lifandi veituprófun fullyrt.
 
 | Staður | Auðkenni | Núverandi staða |
 |---|---|---|
-| Reykjavík | reykjavik-raudavatn | Almennur netstaður, báðar áttir við hina 18 |
+| Reykjavík | reykjavik-raudavatn | Almennur netstaður, báðar áttir við hina 19 |
 | Kópavogur | kopavogur | Óinnleitt í Frá/Til |
 | Hafnarfjörður | hafnarfjordur | Óinnleitt í Frá/Til |
 | Mosfellsbær | mosfellsbaer | Óinnleitt í Frá/Til |
 | Keflavík | keflavik | Óinnleitt í Frá/Til |
 | Keflavíkurflugvöllur (KEF) | keflavikurflugvollur-kef | Óinnleitt í Frá/Til |
 | Grindavík | grindavik | Óinnleitt í Frá/Til |
-| Akranes | akranes | Almennur netstaður, báðar áttir við hina 18 |
-| Borgarnes | borgarnes | Almennur netstaður, báðar áttir við hina 18 |
-| Stykkishólmur | stykkisholmur | Almennur netstaður, báðar áttir við hina 18 |
-| Grundarfjörður | grundarfjordur | Almennur netstaður, báðar áttir við hina 18 |
-| Ólafsvík | olafsvik | Almennur netstaður, báðar áttir við hina 18 |
-| Búðardalur | budardalur | Almennur netstaður, báðar áttir við hina 18 |
+| Akranes | akranes | Almennur netstaður, báðar áttir við hina 19 |
+| Borgarnes | borgarnes | Almennur netstaður, báðar áttir við hina 19 |
+| Stykkishólmur | stykkisholmur | Almennur netstaður, báðar áttir við hina 19 |
+| Grundarfjörður | grundarfjordur | Almennur netstaður, báðar áttir við hina 19 |
+| Ólafsvík | olafsvik | Almennur netstaður, báðar áttir við hina 19 |
+| Búðardalur | budardalur | Almennur netstaður, báðar áttir við hina 19 |
 | Reykhólar | reykholar | Óinnleitt í Frá/Til |
-| Patreksfjörður | patreksfjordur | Almennur netstaður, báðar áttir við hina 18 |
-| Tálknafjörður | talknafjordur | Almennur netstaður, báðar áttir við hina 18 |
-| Bíldudalur | bildudalur | Óinnleitt í Frá/Til |
-| Þingeyri | thingeyri | Almennur netstaður, báðar áttir við hina 18 |
-| Ísafjörður | isafjordur | Almennur netstaður, báðar áttir við hina 18 |
-| Bolungarvík | bolungarvik | Almennur netstaður, báðar áttir við hina 18 |
-| Súðavík | sudavik | Almennur netstaður, báðar áttir við hina 18 |
-| Hólmavík | holmavik | Almennur netstaður, báðar áttir við hina 18 |
+| Patreksfjörður | patreksfjordur | Almennur netstaður, báðar áttir við hina 19 |
+| Tálknafjörður | talknafjordur | Almennur netstaður, báðar áttir við hina 19 |
+| Bíldudalur | bildudalur | Almennur netstaður, báðar áttir við hina 19 |
+| Þingeyri | thingeyri | Almennur netstaður, báðar áttir við hina 19 |
+| Ísafjörður | isafjordur | Almennur netstaður, báðar áttir við hina 19 |
+| Bolungarvík | bolungarvik | Almennur netstaður, báðar áttir við hina 19 |
+| Súðavík | sudavik | Almennur netstaður, báðar áttir við hina 19 |
+| Hólmavík | holmavik | Almennur netstaður, báðar áttir við hina 19 |
 | Drangsnes | drangsnes | Óinnleitt í Frá/Til |
 | Hvammstangi | hvammstangi | Óinnleitt í Frá/Til |
 | Blönduós | blonduos | Óinnleitt í Frá/Til |
@@ -50,8 +50,8 @@ Nýjast: [Þingeyri](thingeyri-network/cc-report.md), 36 nýjar áttir og 56 bo�
 | Raufarhöfn | raufarhofn | Óinnleitt í Frá/Til |
 | Þórshöfn | thorshofn | Óinnleitt í Frá/Til |
 | Vopnafjörður | vopnafjordur | Óinnleitt í Frá/Til |
-| Egilsstaðir | egilsstadir | Almennur netstaður, báðar áttir við hina 18 |
-| Seyðisfjörður | seydisfjordur | Almennur netstaður, báðar áttir við hina 18 |
+| Egilsstaðir | egilsstadir | Almennur netstaður, báðar áttir við hina 19 |
+| Seyðisfjörður | seydisfjordur | Almennur netstaður, báðar áttir við hina 19 |
 | Neskaupstaður | neskaupstadur | Óinnleitt í Frá/Til |
 | Eskifjörður | eskifjordur | Óinnleitt í Frá/Til |
 | Reyðarfjörður | reydarfjordur | Óinnleitt í Frá/Til |
@@ -62,8 +62,8 @@ Nýjast: [Þingeyri](thingeyri-network/cc-report.md), 36 nýjar áttir og 56 bo�
 | Kirkjubæjarklaustur | kirkjubaejarklaustur | Óinnleitt í Frá/Til |
 | Vík | vik | Aðeins eldri Reykjavík→Vík |
 | Hvolsvöllur | hvolsvollur | Óinnleitt í Frá/Til |
-| Hella | hella | Almennur netstaður, báðar áttir við hina 18 |
-| Selfoss | selfoss | Almennur netstaður, báðar áttir við hina 18 |
+| Hella | hella | Almennur netstaður, báðar áttir við hina 19 |
+| Selfoss | selfoss | Almennur netstaður, báðar áttir við hina 19 |
 | Hveragerði | hveragerdi | Óinnleitt í Frá/Til |
 | Þorlákshöfn | thorlakshofn | Óinnleitt í Frá/Til |
 | Flúðir | fludir | Óinnleitt í Frá/Til |
