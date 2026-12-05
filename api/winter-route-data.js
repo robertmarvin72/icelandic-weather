@@ -1,3 +1,4 @@
+import { isBolungarvikPair, isValidBolungarvikOption, resolveBolungarvikGeometry, bolungarvikForecastPoints } from "./_lib/winterRoute/bolungarvikNetworkRoute.js";
 import { isSudavikPair, isValidSudavikOption, resolveSudavikGeometry, sudavikForecastPoints } from "./_lib/winterRoute/sudavikNetworkRoute.js";
 import { isSnaefellsnesPair, isValidSnaefellsnesOption, resolveSnaefellsnesGeometry, snaefellsnesForecastPoints } from "./_lib/winterRoute/snaefellsnesNetworkRoute.js";
 // api/winter-route-data.js
@@ -298,6 +299,7 @@ export default async function handler(req, res) {
       return res.status(400).json({ error: "invalid_option", field: "option" });
     }
 
+    if (isBolungarvikPair(from,to) && !isValidBolungarvikOption(rawOption)) return res.status(400).json({error:"invalid_option",field:"option"});
     if (isSudavikPair(from,to) && !isValidSudavikOption(rawOption)) return res.status(400).json({error:"invalid_option",field:"option"});
     if (isSnaefellsnesPair(from,to) && !isValidSnaefellsnesOption(rawOption)) return res.status(400).json({error:"invalid_option",field:"option"});
 
@@ -353,6 +355,13 @@ export default async function handler(req, res) {
         cacheKey = borgarnesRingCacheKey(from, to, rawOption, geo.geometryId);
         canonicalPoints = borgarnesRingForecastPoints(geo.pointIds);
         displayPoints = canonicalPoints;
+      }
+    } else if (isBolungarvikPair(from,to)) {
+      geo = resolveBolungarvikGeometry(from,to,rawOption);
+      if(geo.ok) {
+        cacheKey = `winter-route-data:bolungarvik:${from}|${to}|${rawOption}|${geo.geometryId}`;
+        displayPoints = bolungarvikForecastPoints(geo.pointIds);
+        canonicalPoints = [...displayPoints].sort((a,b)=>a.id.localeCompare(b.id));
       }
     } else if (isSudavikPair(from,to)) {
       geo = resolveSudavikGeometry(from,to,rawOption);
@@ -488,6 +497,7 @@ export default async function handler(req, res) {
       akranesRegionVersion: geo.akranesRegionVersion,
       snaefellsnesRegionVersion: geo.snaefellsnesRegionVersion,
       sudavikVersion: geo.sudavikVersion,
+      bolungarvikVersion: geo.bolungarvikVersion,
       routeLengthM: geo.lengthM,
       unmappedLengthM: geo.unmappedLengthM ?? 0,
       generatedAt: now.toISOString(),

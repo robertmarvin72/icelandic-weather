@@ -463,9 +463,10 @@ export function mixedCacheKey(option, pointIds, idButurList, datasetVersion, reg
 
 // #493 Súðavík: compose to a retained endpoint without widening old pair
 // allowlists or changing the on-disk region/version for existing routes.
-export function composeMixedRetainedEndpoint(ringPlace, endpoint, forward, option) {
+export function composeMixedRetainedEndpoint(ringPlace, endpoint, forward, option, additionalRegion = null) {
   if (!RING_PLACE_IDS.has(ringPlace) || !isValidMixedOption(option)) return { ok: false };
   const ds = loadDatasets();
+  if (additionalRegion) ds.combinedLines = [...ds.combinedLines, ...additionalRegion.lines];
   ds.combined = { ...ds.combined, endpoints: { ...ds.combined.endpoints, [endpoint.placeId]: endpoint } };
   return composeMixedOption(forward ? ringPlace : endpoint.placeId, forward ? endpoint.placeId : ringPlace, option, ds);
 }

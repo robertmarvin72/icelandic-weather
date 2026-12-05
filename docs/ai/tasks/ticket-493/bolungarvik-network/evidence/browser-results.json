@@ -1,0 +1,118 @@
+[
+  {
+    "from": "bolungarvik",
+    "to": "sudavik",
+    "lang": "is",
+    "width": 360,
+    "pass": true,
+    "options": 0,
+    "calls": [
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "bolungarvik",
+          "to": "sudavik"
+        },
+        "status": 200
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "bolungarvik",
+          "to": "sudavik",
+          "geometryId": "31e48672d8bb21775f0c7b9706f890fb",
+          "option": "direct"
+        },
+        "status": 200,
+        "available": true
+      },
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "sudavik",
+          "to": "bolungarvik"
+        },
+        "status": 200
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "sudavik",
+          "to": "bolungarvik",
+          "geometryId": "ccd3d10c30f9ece9795466cb15666e5e",
+          "option": "direct"
+        },
+        "status": 200,
+        "available": true
+      }
+    ]
+  },
+  {
+    "from": "bolungarvik",
+    "to": "stykkisholmur",
+    "lang": "en",
+    "width": 1280,
+    "pass": true,
+    "options": 2,
+    "calls": [
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "bolungarvik",
+          "to": "stykkisholmur"
+        },
+        "status": 200
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "bolungarvik",
+          "to": "stykkisholmur",
+          "geometryId": "ca4c4beeb1d48b41495fd485da2f21c7",
+          "option": "via-skogarstrond"
+        },
+        "status": 200,
+        "available": true
+      },
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "bolungarvik",
+          "to": "stykkisholmur",
+          "option": "vegamot-baulan"
+        },
+        "status": 200
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "bolungarvik",
+          "to": "stykkisholmur",
+          "geometryId": "839929bd094d557bd47dcb5848c8d4a0",
+          "option": "vegamot-baulan"
+        },
+        "status": 200,
+        "available": true
+      },
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "stykkisholmur",
+          "to": "bolungarvik"
+        },
+        "status": 200
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "stykkisholmur",
+          "to": "bolungarvik",
+          "geometryId": "bef1dbada300c0a304b53d5addc5d812",
+          "option": "via-skogarstrond"
+        },
+        "status": 200,
+        "available": true
+      }
+    ]
+  }
+]

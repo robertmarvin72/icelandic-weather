@@ -4,21 +4,29 @@ Task: ticket-493
 Stage: CLOSED
 
 Task directory:
-docs/ai/tasks/ticket-493/sudavik-network/
+docs/ai/tasks/ticket-493/bolungarvik-network/
 
 Prompt review:
-docs/ai/tasks/ticket-493/sudavik-network/prompt-review.md
+docs/ai/tasks/ticket-493/bolungarvik-network/prompt-review.md
 
 Approved prompt:
-docs/ai/tasks/ticket-493/sudavik-network/approved-prompt-v1.md
+docs/ai/tasks/ticket-493/bolungarvik-network/approved-prompt-v1.md
 
 CC report:
-docs/ai/tasks/ticket-493/sudavik-network/cc-report.md
+docs/ai/tasks/ticket-493/bolungarvik-network/cc-report.md
 
 Result review:
-docs/ai/tasks/ticket-493/sudavik-network/result-review.md
+docs/ai/tasks/ticket-493/bolungarvik-network/result-review.md
 
 ## Current handoff
+2026-12-05 (Ripley): Eigandi staðfesti Bolungarvíkur-lotu: „Virkar“. Samþykki skráð í bolungarvik-network/result-review.md; PASS/CLOSED undirlotu stendur. Næst commit-ákvörðun eiganda; #493 áfram opið fyrir frekari þekju. Engin commit/stage/push/GitHub-aðgerð.
+
+2026-12-05 (Codex/Ripley): Bolungarvík-afhending CC_COMPLETE og eigin lokaúttekt PASS/CLOSED, án nýs Jonesy-review.34nýjaráttir/54valkostir,sex-línu varðveitt viðbót og einn spápunktur.519próf/11skrár,lint,build og2bounded IS/EN Chromium-senur græn.52Súðavík/162Snæfellsnes-snapshot óbreytt;maxslice2,55mm/Djúp-punktabil106,31km skráð. Þekjuskrá:17af56almennir,Víkfixed,38ekkiUI +Flókalundur utan56. Næst eigandaprófun/commitákvörðun. #493áframopið; ekkert commit/stage/push/GitHub.
+
+2026-12-05 (Codex): Eigandi heimilar Bolungarvíkur-innleiðingu með „Haltu áfram“. Owner-approved snapshot og CC_IN_PROGRESS; fyrst sex-línu svæðisskrá og raunleiðir við Reykjavík/Akranes/Snæfellsnes/Súðavík. Engin Jonesy-samþykkt fullyrt, ekkert commit/stage/push/GitHub.
+
+2026-12-05 (Ripley/Codex): Eigandi heimilar Bolungarvíkur-gagnaathugun og afmarkað prompt. bolungarvik-network/prompt-review.md tilbúið fyrir34áttir við17núverandi netstaði. Offline probe við7Vestfjarðastaði báðar áttir geometry_only; Ísafjarðaraðkoma10,539km/Súðavík31,766km. Notar Bolungarvíkurgöng, Eyrarhlíð og raunhringtorgstengingu;5notaðir nýir source-bútar í varðveittum ownerpakka, endpoint2215START=2216END. Evidence probe/output skráð. PROMPT_REVIEW; engin app-innleiðing, ný öflun eða git/GitHub-aðgerð. Samþykkt Súðavík-lota CLOSED stendur.
+
 2026-12-05 (Ripley): Eigandi staðfesti Súðavík-lotu: „Þetta virkar“. Samþykki skráð í sudavik-network/result-review.md; PASS/CLOSED undirlotu stendur. Næst commit-ákvörðun eiganda. #493 áfram opið fyrir frekari þekju; engin commit/stage/push/GitHub-aðgerð.
 
 2026-12-05 (Codex/Ripley): Súðavík-afhending CC_COMPLETE og eigin lokaúttekt PASS/CLOSED, án nýs Jonesy-review.32nýjaráttir/52boðnir valkostir; source3535v0 + sudavikurhlid-route endurnýtt án nýrra geometry/spáhnita.513próf/10skrár,lint,build og2bounded IS/EN Chromium-senur græn.162fyrri Snæfellsnes-samsetningar óbreyttar. Maxslice2,55mm; fyrirliggjandi Djúp-punktabil106,31km skráð. Þekjuskrá uppfærð:16af56almennir,Víkfixed,39ekkiUI +Flókalundur utan56. Næst eigandaprófun/commitákvörðun;#493áframopið,enginn commit/stage/push/GitHub.

@@ -22,9 +22,10 @@ export function isSnaefellsnesPair(from, to) {
 }
 export function isValidSnaefellsnesOption(option) { return SNAEFELLSNES_OPTIONS.includes(option); }
 function hash(value) { return crypto.createHash("sha256").update(JSON.stringify(value)).digest("hex").slice(0, 32); }
-function load() {
+function load(additionalRegion = null) {
   const region = JSON.parse(fs.readFileSync(new URL("../../../server_data/winter-route-snaefellsnes-region.json", import.meta.url), "utf8"));
   const ring = loadGeometryDataset(), wf = loadWestfjordsCombinedRegionDataset();
+  if (additionalRegion) wf.lines = [...wf.lines, ...additionalRegion.lines];
   const merged = [...region.lines, ...wf.lines.filter(l => !region.lines.some(s => s.sourceId === l.sourceId)), ...wf.connectors];
   const baulan = loadWestfjordsRegionDataset().junction;
   const hrut = loadWestfjordsRoad68HolmavikRegionDataset().junction.endpoint;
@@ -35,7 +36,7 @@ function load() {
     { id: "skogarstrond", local: hrut, ring: vertex(1481) },
   ];
   for (const anchor of anchors) if (Math.hypot(anchor.local.x-anchor.ring.x, anchor.local.y-anchor.ring.y) > .005) throw new Error("snaefellsnes_junction_gap");
-  return { region, ring, wf, merged, anchors, version: hash({ region, westfjords: wf.regionVersion, akranes: loadAkranesRegionDataset().regionVersion }) };
+  return { region, ring, wf, merged, anchors, additionalRegion, extraPoints: additionalRegion?.points, nameEnOverrides: additionalRegion?.nameEnOverrides, version: hash({ region, westfjords: wf.regionVersion, akranes: loadAkranesRegionDataset().regionVersion, additionalRegion: additionalRegion?.regionVersion }) };
 }
 function localLeg(ds, from, to) {
   const result = composeGeometryPath({ crs: "EPSG:3057", tier: 0, lines: ds.merged, from, to });
@@ -86,7 +87,7 @@ function buildOptions(from,to,ds) {
     add("via-skogarstrond",[localLeg(ds,forward?endpoint:ds.wf.endpoints[other],forward?ds.wf.endpoints[other]:endpoint)]);
     const opts=ds.retainedEndpoint ? {offered:["via-baulan","via-hrutafjordur"]} : resolveMixedRingWestfjordsOptions(forward?"borgarnes":other,forward?other:"borgarnes");
     for(const option of opts.offered){
-      const g=ds.retainedEndpoint ? composeMixedRetainedEndpoint("borgarnes",ds.retainedEndpoint,forward,option) : resolveMixedRingWestfjordsGeometry(forward?"borgarnes":other,forward?other:"borgarnes",option);
+      const g=ds.retainedEndpoint ? composeMixedRetainedEndpoint("borgarnes",ds.retainedEndpoint,forward,option,ds.additionalRegion) : resolveMixedRingWestfjordsGeometry(forward?"borgarnes":other,forward?other:"borgarnes",option);
       if(!g.ok)continue;
       const base={tier:null,result:{...g,slices:g.allSlices,linesById:g.combinedLinesById}};
       add(option==="via-baulan"?"vegamot-baulan":"vegamot-hrutafjordur",order(localLeg(ds,forward?endpoint:ds.region.endpoints.borgarnes,forward?ds.region.endpoints.borgarnes:endpoint),[base]));
@@ -123,12 +124,12 @@ export function resolveSnaefellsnesOptions(from,to){
   const ds=load(), opts=buildOptions(from,to,ds);
   return {ok:true,...opts,datasetVersion:ds.ring.datasetVersion,snaefellsnesRegionVersion:ds.version,ds};
 }
-export function snaefellsnesForecastPoints(ids){
-  const ds=load();const pool=pointPool(ds);return ids.map(id=>pool.get(id));
+export function snaefellsnesForecastPoints(ids,additionalRegion = null){
+  const ds=load(additionalRegion);const pool=pointPool(ds);return ids.map(id=>pool.get(id));
 }
 function pointPool(ds){
   return new Map([...RING_OPTION_POINTS,...MIXED_FORECAST_POINTS,...BORGARNES_FORECAST_POINTS,
-    ...akranesNetworkForecastPoints(["akranes-route"],"ring"),...ds.region.points].map(p=>[p.id,p]));
+    ...akranesNetworkForecastPoints(["akranes-route"],"ring"),...ds.region.points,...(ds.extraPoints??[])].map(p=>[p.id,p]));
 }
 export function resolveSnaefellsnesGeometry(from,to,option){
   const opts=resolveSnaefellsnesOptions(from,to);
@@ -154,7 +155,7 @@ export function finalizeRetainedNetworkGeometry(from,to,option,opts) {
   for(const {p,index}of onRoute.sort((a,b)=>a.index-b.index)){pointIds.push(p.id);pointChainageKm[p.id]=cum[index]/1000;}
   const geometryId=hash({from,to,option,version:opts.snaefellsnesRegionVersion,coordinates:g.coordinates,datasetVersion:ds.ring.datasetVersion,policy:g.allSlices.map(s=>s.appliedRule??null)});
   return {ok:true,...g,geometryId,pointIds,pointChainageKm,idButurList,
-    idButurSections:idButurList.map(id=>({idButur:id,nameIs:IDBUTUR_NAME_IS_DISPLAY_OVERRIDE[nameById.get(id)]??nameById.get(id),nameEn:IDBUTUR_NAME_EN[nameById.get(id)]??nameById.get(id),routeLengthM:lengthById.get(id),routeLengthFraction:lengthById.get(id)/g.lengthM,isEdgeSegment:lengthById.get(id)<100})),
+    idButurSections:idButurList.map(id=>({idButur:id,nameIs:IDBUTUR_NAME_IS_DISPLAY_OVERRIDE[nameById.get(id)]??nameById.get(id),nameEn:ds.nameEnOverrides?.[nameById.get(id)]??IDBUTUR_NAME_EN[nameById.get(id)]??nameById.get(id),routeLengthM:lengthById.get(id),routeLengthFraction:lengthById.get(id)/g.lengthM,isEdgeSegment:lengthById.get(id)<100})),
     unmappedLengthM:g.allSlices.filter(s=>s.idbutur==null).reduce((n,s)=>n+s.lengthM,0),
     datasetVersion:ds.ring.datasetVersion,snaefellsnesRegionVersion:opts.snaefellsnesRegionVersion,
     policyVersion:g.policyVersion,junctionVersion:`snaefellsnes:${option}:v1`,selectedOption:option};
@@ -162,8 +163,8 @@ export function finalizeRetainedNetworkGeometry(from,to,option,opts) {
 
 // #493 Súðavík: small reuse surface, not another routing implementation.
 export { load as loadSnaefellsnesNetworkContext, localLeg as composeSnaefellsnesLocalLeg, assemble as assembleSnaefellsnesLegs };
-export function composeSnaefellsnesRetainedEndpoint(from,to,endpoint) {
-  const ds=load();
+export function composeSnaefellsnesRetainedEndpoint(from,to,endpoint,additionalRegion = null) {
+  const ds=load(additionalRegion);
   ds.retainedEndpoint=endpoint;
   ds.wf={...ds.wf,endpoints:{...ds.wf.endpoints,[endpoint.placeId]:endpoint}};
   return {...buildOptions(from,to,ds),ds,snaefellsnesRegionVersion:ds.version};

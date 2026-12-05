@@ -1,0 +1,2306 @@
+{
+  "source": {
+    "file": "docs/ai/tasks/ticket-501/owner-packages-2026-11-19/vegagerdin-ids/Vegagerdin-faerdferlar-WGS84.geojson",
+    "sha256": "cab197ad1bdff7d020a782418bb7dfbd7f44297d1e3875d13c36a8a9f57488f2"
+  },
+  "endpoint": {
+    "placeId": "bolungarvik",
+    "x": 309471.9572657234,
+    "y": 633814.6382470452
+  },
+  "selection": {
+    "status": "SELECTED_PRODUCT_APPROACH",
+    "selection_basis": "RETAINED_CANDIDATE_APPROVED_VIA_PROMPT",
+    "source": {
+      "database": "approach-analysis",
+      "idferill": 2215,
+      "stored_field": "start"
+    },
+    "wgs84": {
+      "latitude": 66.14305273,
+      "longitude": -23.2225211,
+      "crs": "EPSG:4326"
+    },
+    "access_status": "EXACT_GAP",
+    "approach_is": "Punktur við tengingu Bolungarvíkurgangna.",
+    "approach_en": "Point at the connection to the Bolungarvík tunnel (Bolungarvíkurgöng).",
+    "map_recommendation_reason": "Source lýsir Bolungarvíkurgöng-Grundarkambur; einföld vöruaðkoma við tengingu gangakaflans, staðfest gegn raw tier -1.",
+    "map_reference": "docs/ai/tasks/ticket-500/retained-selection/approved-prompt-v1.md"
+  },
+  "additions": [
+    {
+      "sourceId": 25602,
+      "name": "Flugvöllur-Ísafjörður",
+      "idbutur": 906120037,
+      "vertices": 6
+    },
+    {
+      "sourceId": 25603,
+      "name": "Flugvöllur-Ísafjörður",
+      "idbutur": 906120037,
+      "vertices": 6
+    },
+    {
+      "sourceId": 2041,
+      "name": "Bolungarvík",
+      "idbutur": 906110037,
+      "vertices": 3
+    },
+    {
+      "sourceId": 2246,
+      "name": "Bolungarvík",
+      "idbutur": 906110037,
+      "vertices": 6
+    },
+    {
+      "sourceId": 2216,
+      "name": "Bolungarvíkurgöng",
+      "idbutur": 906710037,
+      "vertices": 7
+    },
+    {
+      "sourceId": 2215,
+      "name": "Bolungarvík",
+      "idbutur": 906110037,
+      "vertices": 8
+    },
+    {
+      "sourceId": 3846,
+      "name": "Eyrarhlíð",
+      "idbutur": 906130037,
+      "vertices": 13
+    },
+    {
+      "sourceId": 3844,
+      "name": "Eyrarhlíð",
+      "idbutur": 906130037,
+      "vertices": 12
+    }
+  ],
+  "rows": [
+    {
+      "from": "bolungarvik",
+      "to": "budardalur",
+      "status": "geometry_only",
+      "lengthM": 270602.52370375424,
+      "used": [
+        {
+          "sourceId": 2216,
+          "idbutur": 906710037,
+          "fromIndex": 6,
+          "toIndex": 0
+        },
+        {
+          "sourceId": 3844,
+          "idbutur": 906130037,
+          "fromIndex": 11,
+          "toIndex": 0
+        },
+        {
+          "sourceId": 3846,
+          "idbutur": 906130037,
+          "fromIndex": 12,
+          "toIndex": 0
+        },
+        {
+          "sourceId": 3834,
+          "idbutur": 906120037,
+          "fromIndex": 12,
+          "toIndex": 7
+        },
+        {
+          "sourceId": 25603,
+          "idbutur": 906120037,
+          "fromIndex": 0,
+          "toIndex": 3
+        },
+        {
+          "sourceId": 25602,
+          "idbutur": 906120037,
+          "fromIndex": 3,
+          "toIndex": 5
+        },
+        {
+          "sourceId": 3834,
+          "idbutur": 906120037,
+          "fromIndex": 2,
+          "toIndex": 0
+        },
+        {
+          "sourceId": 3833,
+          "idbutur": 906120037,
+          "fromIndex": 13,
+          "toIndex": 0
+        },
+        {
+          "sourceId": 3835,
+          "idbutur": 806110037,
+          "fromIndex": 13,
+          "toIndex": 0
+        },
+        {
+          "sourceId": 2600,
+          "idbutur": 906700037,
+          "fromIndex": 4,
+          "toIndex": 0
+        },
+        {
+          "sourceId": 2618,
+          "idbutur": 664020037,
+          "fromIndex": 5,
+          "toIndex": 0
+        },
+        {
+          "sourceId": 2890,
+          "idbutur": 906080037,
+          "fromIndex": 10,
+          "toIndex": 0
+        },
+        {
+          "sourceId": 2297,
+          "idbutur": 906080037,
+          "fromIndex": 9,
+          "toIndex": 0
+        },
+        {
+          "sourceId": 2993,
+          "idbutur": 906070037,
+          "fromIndex": 9,
+          "toIndex": 0
+        },
+        {
+          "sourceId": 2767,
+          "idbutur": 906070037,
+          "fromIndex": 44,
+          "toIndex": 0
+        },
+        {
+          "sourceId": 3003,
+          "idbutur": 906040037,
+          "fromIndex": 30,
+          "toIndex": 0
+        },
+        {
+          "sourceId": 2994,
+          "idbutur": 906040037,
+          "fromIndex": 11,
+          "toIndex": 0
+        },
+        {
+          "sourceId": 38088,
+          "idbutur": 806030037,
+          "fromIndex": 18,
+          "toIndex": 0
+        },
+        {
+          "sourceId": 38087,
+          "idbutur": 906720037,
+          "fromIndex": 15,
+          "toIndex": 0
+        },
+        {
+          "sourceId": 38085,
+          "idbutur": 906010037,
+          "fromIndex": 41,
+          "toIndex": 0
+        },
+        {
+          "sourceId": 2870,
+          "idbutur": 905310037,
+          "fromIndex": 66,
+          "toIndex": 0
+        },
+        {
+          "sourceId": 3008,
+          "idbutur": 905310037,
+          "fromIndex": 77,
+          "toIndex": 0
+        },
+        {
+          "sourceId": 3009,
+          "idbutur": 660350037,
+          "fromIndex": 39,
+          "toIndex": 0
+        },
+        {
+          "sourceId": 3648,
+          "idbutur": 905170037,
+          "fromIndex": 53,
+          "toIndex": 0
+        },
+        {
+          "sourceId": 3868,
+          "idbutur": 905170037,
+          "fromIndex": 28,
+          "toIndex": 0
+        },
+        {
+          "sourceId": 3869,
+          "idbutur": 905170037,
+          "fromIndex": 53,
+          "toIndex": 0
+        },
+        {
+          "sourceId": 3651,
+          "idbutur": 905170037,
+          "fromIndex": 72,
+          "toIndex": 0
+        },
+        {
+          "sourceId": 3672,
+          "idbutur": 905160037,
+          "fromIndex": 66,
+          "toIndex": 0
+        },
+        {
+          "sourceId": 3675,
+          "idbutur": 905150037,
+          "fromIndex": 60,
+          "toIndex": 0
+        },
+        {
+          "sourceId": 3677,
+          "idbutur": 905150037,
+          "fromIndex": 55,
+          "toIndex": 0
+        },
+        {
+          "sourceId": 3678,
+          "idbutur": 805140037,
+          "fromIndex": 65,
+          "toIndex": 0
+        },
+        {
+          "sourceId": 50566,
+          "idbutur": 560260037,
+          "fromIndex": 36,
+          "toIndex": 0
+        },
+        {
+          "sourceId": -4,
+          "idbutur": null,
+          "fromIndex": 1,
+          "toIndex": 0
+        },
+        {
+          "sourceId": 49925,
+          "idbutur": 560250037,
+          "fromIndex": 48,
+          "toIndex": 0
+        },
+        {
+          "sourceId": 3750,
+          "idbutur": 905130037,
+          "fromIndex": 22,
+          "toIndex": 0
+        },
+        {
+          "sourceId": 3754,
+          "idbutur": 905110037,
+          "fromIndex": 61,
+          "toIndex": 0
+        },
+        {
+          "sourceId": 3755,
+          "idbutur": 805090037,
+          "fromIndex": 15,
+          "toIndex": 0
+        },
+        {
+          "sourceId": 3771,
+          "idbutur": 805090037,
+          "fromIndex": 18,
+          "toIndex": 0
+        },
+        {
+          "sourceId": 3460,
+          "idbutur": 805090037,
+          "fromIndex": 20,
+          "toIndex": 0
+        },
+        {
+          "sourceId": 40961,
+          "idbutur": 905080037,
+          "fromIndex": 13,
+          "toIndex": 0
+        },
+        {
+          "sourceId": 3462,
+          "idbutur": 905080037,
+          "fromIndex": 22,
+          "toIndex": 0
+        },
+        {
+          "sourceId": 3247,
+          "idbutur": 905080037,
+          "fromIndex": 33,
+          "toIndex": 0
+        },
+        {
+          "sourceId": 3197,
+          "idbutur": 905070037,
+          "fromIndex": 45,
+          "toIndex": 0
+        },
+        {
+          "sourceId": 2769,
+          "idbutur": 805030037,
+          "fromIndex": 4,
+          "toIndex": 3
+        }
+      ]
+    },
+    {
+      "from": "budardalur",
+      "to": "bolungarvik",
+      "status": "geometry_only",
+      "lengthM": 270602.52370375424,
+      "used": [
+        {
+          "sourceId": 2769,
+          "idbutur": 805030037,
+          "fromIndex": 3,
+          "toIndex": 4
+        },
+        {
+          "sourceId": 3197,
+          "idbutur": 905070037,
+          "fromIndex": 0,
+          "toIndex": 45
+        },
+        {
+          "sourceId": 3247,
+          "idbutur": 905080037,
+          "fromIndex": 0,
+          "toIndex": 33
+        },
+        {
+          "sourceId": 3462,
+          "idbutur": 905080037,
+          "fromIndex": 0,
+          "toIndex": 22
+        },
+        {
+          "sourceId": 40961,
+          "idbutur": 905080037,
+          "fromIndex": 0,
+          "toIndex": 13
+        },
+        {
+          "sourceId": 3460,
+          "idbutur": 805090037,
+          "fromIndex": 0,
+          "toIndex": 20
+        },
+        {
+          "sourceId": 3771,
+          "idbutur": 805090037,
+          "fromIndex": 0,
+          "toIndex": 18
+        },
+        {
+          "sourceId": 3755,
+          "idbutur": 805090037,
+          "fromIndex": 0,
+          "toIndex": 15
+        },
+        {
+          "sourceId": 3754,
+          "idbutur": 905110037,
+          "fromIndex": 0,
+          "toIndex": 61
+        },
+        {
+          "sourceId": 3750,
+          "idbutur": 905130037,
+          "fromIndex": 0,
+          "toIndex": 22
+        },
+        {
+          "sourceId": 49925,
+          "idbutur": 560250037,
+          "fromIndex": 0,
+          "toIndex": 48
+        },
+        {
+          "sourceId": -4,
+          "idbutur": null,
+          "fromIndex": 0,
+          "toIndex": 1
+        },
+        {
+          "sourceId": 50566,
+          "idbutur": 560260037,
+          "fromIndex": 0,
+          "toIndex": 36
+        },
+        {
+          "sourceId": 3678,
+          "idbutur": 805140037,
+          "fromIndex": 0,
+          "toIndex": 65
+        },
+        {
+          "sourceId": 3677,
+          "idbutur": 905150037,
+          "fromIndex": 0,
+          "toIndex": 55
+        },
+        {
+          "sourceId": 3675,
+          "idbutur": 905150037,
+          "fromIndex": 0,
+          "toIndex": 60
+        },
+        {
+          "sourceId": 3672,
+          "idbutur": 905160037,
+          "fromIndex": 0,
+          "toIndex": 66
+        },
+        {
+          "sourceId": 3651,
+          "idbutur": 905170037,
+          "fromIndex": 0,
+          "toIndex": 72
+        },
+        {
+          "sourceId": 3869,
+          "idbutur": 905170037,
+          "fromIndex": 0,
+          "toIndex": 53
+        },
+        {
+          "sourceId": 3868,
+          "idbutur": 905170037,
+          "fromIndex": 0,
+          "toIndex": 28
+        },
+        {
+          "sourceId": 3648,
+          "idbutur": 905170037,
+          "fromIndex": 0,
+          "toIndex": 53
+        },
+        {
+          "sourceId": 3009,
+          "idbutur": 660350037,
+          "fromIndex": 0,
+          "toIndex": 39
+        },
+        {
+          "sourceId": 3008,
+          "idbutur": 905310037,
+          "fromIndex": 0,
+          "toIndex": 77
+        },
+        {
+          "sourceId": 2870,
+          "idbutur": 905310037,
+          "fromIndex": 0,
+          "toIndex": 66
+        },
+        {
+          "sourceId": 38085,
+          "idbutur": 906010037,
+          "fromIndex": 0,
+          "toIndex": 41
+        },
+        {
+          "sourceId": 38087,
+          "idbutur": 906720037,
+          "fromIndex": 0,
+          "toIndex": 15
+        },
+        {
+          "sourceId": 38088,
+          "idbutur": 806030037,
+          "fromIndex": 0,
+          "toIndex": 18
+        },
+        {
+          "sourceId": 2994,
+          "idbutur": 906040037,
+          "fromIndex": 0,
+          "toIndex": 11
+        },
+        {
+          "sourceId": 3003,
+          "idbutur": 906040037,
+          "fromIndex": 0,
+          "toIndex": 30
+        },
+        {
+          "sourceId": 2767,
+          "idbutur": 906070037,
+          "fromIndex": 0,
+          "toIndex": 44
+        },
+        {
+          "sourceId": 2993,
+          "idbutur": 906070037,
+          "fromIndex": 0,
+          "toIndex": 9
+        },
+        {
+          "sourceId": 2297,
+          "idbutur": 906080037,
+          "fromIndex": 0,
+          "toIndex": 9
+        },
+        {
+          "sourceId": 2890,
+          "idbutur": 906080037,
+          "fromIndex": 0,
+          "toIndex": 10
+        },
+        {
+          "sourceId": 2618,
+          "idbutur": 664020037,
+          "fromIndex": 0,
+          "toIndex": 5
+        },
+        {
+          "sourceId": 2600,
+          "idbutur": 906700037,
+          "fromIndex": 0,
+          "toIndex": 4
+        },
+        {
+          "sourceId": 3835,
+          "idbutur": 806110037,
+          "fromIndex": 0,
+          "toIndex": 13
+        },
+        {
+          "sourceId": 3833,
+          "idbutur": 906120037,
+          "fromIndex": 0,
+          "toIndex": 13
+        },
+        {
+          "sourceId": 3834,
+          "idbutur": 906120037,
+          "fromIndex": 0,
+          "toIndex": 2
+        },
+        {
+          "sourceId": 25602,
+          "idbutur": 906120037,
+          "fromIndex": 5,
+          "toIndex": 3
+        },
+        {
+          "sourceId": 25603,
+          "idbutur": 906120037,
+          "fromIndex": 3,
+          "toIndex": 0
+        },
+        {
+          "sourceId": 3834,
+          "idbutur": 906120037,
+          "fromIndex": 7,
+          "toIndex": 12
+        },
+        {
+          "sourceId": 3846,
+          "idbutur": 906130037,
+          "fromIndex": 0,
+          "toIndex": 12
+        },
+        {
+          "sourceId": 3844,
+          "idbutur": 906130037,
+          "fromIndex": 0,
+          "toIndex": 11
+        },
+        {
+          "sourceId": 2216,
+          "idbutur": 906710037,
+          "fromIndex": 0,
+          "toIndex": 6
+        }
+      ]
+    },
+    {
+      "from": "bolungarvik",
+      "to": "flokalundur",
+      "status": "geometry_only",
+      "lengthM": 98128.30086773871,
+      "used": [
+        {
+          "sourceId": 2216,
+          "idbutur": 906710037,
+          "fromIndex": 6,
+          "toIndex": 0
+        },
+        {
+          "sourceId": 3844,
+          "idbutur": 906130037,
+          "fromIndex": 11,
+          "toIndex": 0
+        },
+        {
+          "sourceId": 3846,
+          "idbutur": 906130037,
+          "fromIndex": 12,
+          "toIndex": 0
+        },
+        {
+          "sourceId": 3834,
+          "idbutur": 906120037,
+          "fromIndex": 12,
+          "toIndex": 7
+        },
+        {
+          "sourceId": 25603,
+          "idbutur": 906120037,
+          "fromIndex": 0,
+          "toIndex": 3
+        },
+        {
+          "sourceId": 25602,
+          "idbutur": 906120037,
+          "fromIndex": 3,
+          "toIndex": 5
+        },
+        {
+          "sourceId": 3834,
+          "idbutur": 906120037,
+          "fromIndex": 2,
+          "toIndex": 0
+        },
+        {
+          "sourceId": 3833,
+          "idbutur": 906120037,
+          "fromIndex": 13,
+          "toIndex": 0
+        },
+        {
+          "sourceId": 3835,
+          "idbutur": 806110037,
+          "fromIndex": 13,
+          "toIndex": 0
+        },
+        {
+          "sourceId": 2600,
+          "idbutur": 906700037,
+          "fromIndex": 4,
+          "toIndex": 0
+        },
+        {
+          "sourceId": 2618,
+          "idbutur": 664020037,
+          "fromIndex": 5,
+          "toIndex": 0
+        },
+        {
+          "sourceId": 2890,
+          "idbutur": 906080037,
+          "fromIndex": 10,
+          "toIndex": 0
+        },
+        {
+          "sourceId": 2297,
+          "idbutur": 906080037,
+          "fromIndex": 9,
+          "toIndex": 0
+        },
+        {
+          "sourceId": 2993,
+          "idbutur": 906070037,
+          "fromIndex": 9,
+          "toIndex": 0
+        },
+        {
+          "sourceId": 2767,
+          "idbutur": 906070037,
+          "fromIndex": 44,
+          "toIndex": 0
+        },
+        {
+          "sourceId": 3003,
+          "idbutur": 906040037,
+          "fromIndex": 30,
+          "toIndex": 0
+        },
+        {
+          "sourceId": 2994,
+          "idbutur": 906040037,
+          "fromIndex": 11,
+          "toIndex": 0
+        },
+        {
+          "sourceId": 38088,
+          "idbutur": 806030037,
+          "fromIndex": 18,
+          "toIndex": 0
+        },
+        {
+          "sourceId": 38087,
+          "idbutur": 906720037,
+          "fromIndex": 15,
+          "toIndex": 0
+        },
+        {
+          "sourceId": 38085,
+          "idbutur": 906010037,
+          "fromIndex": 41,
+          "toIndex": 0
+        },
+        {
+          "sourceId": 2870,
+          "idbutur": 905310037,
+          "fromIndex": 66,
+          "toIndex": 0
+        },
+        {
+          "sourceId": 3008,
+          "idbutur": 905310037,
+          "fromIndex": 77,
+          "toIndex": 0
+        },
+        {
+          "sourceId": 3009,
+          "idbutur": 660350037,
+          "fromIndex": 39,
+          "toIndex": 0
+        },
+        {
+          "sourceId": 3648,
+          "idbutur": 905170037,
+          "fromIndex": 53,
+          "toIndex": 50
+        }
+      ]
+    },
+    {
+      "from": "flokalundur",
+      "to": "bolungarvik",
+      "status": "geometry_only",
+      "lengthM": 98128.30086773874,
+      "used": [
+        {
+          "sourceId": 3648,
+          "idbutur": 905170037,
+          "fromIndex": 50,
+          "toIndex": 53
+        },
+        {
+          "sourceId": 3009,
+          "idbutur": 660350037,
+          "fromIndex": 0,
+          "toIndex": 39
+        },
+        {
+          "sourceId": 3008,
+          "idbutur": 905310037,
+          "fromIndex": 0,
+          "toIndex": 77
+        },
+        {
+          "sourceId": 2870,
+          "idbutur": 905310037,
+          "fromIndex": 0,
+          "toIndex": 66
+        },
+        {
+          "sourceId": 38085,
+          "idbutur": 906010037,
+          "fromIndex": 0,
+          "toIndex": 41
+        },
+        {
+          "sourceId": 38087,
+          "idbutur": 906720037,
+          "fromIndex": 0,
+          "toIndex": 15
+        },
+        {
+          "sourceId": 38088,
+          "idbutur": 806030037,
+          "fromIndex": 0,
+          "toIndex": 18
+        },
+        {
+          "sourceId": 2994,
+          "idbutur": 906040037,
+          "fromIndex": 0,
+          "toIndex": 11
+        },
+        {
+          "sourceId": 3003,
+          "idbutur": 906040037,
+          "fromIndex": 0,
+          "toIndex": 30
+        },
+        {
+          "sourceId": 2767,
+          "idbutur": 906070037,
+          "fromIndex": 0,
+          "toIndex": 44
+        },
+        {
+          "sourceId": 2993,
+          "idbutur": 906070037,
+          "fromIndex": 0,
+          "toIndex": 9
+        },
+        {
+          "sourceId": 2297,
+          "idbutur": 906080037,
+          "fromIndex": 0,
+          "toIndex": 9
+        },
+        {
+          "sourceId": 2890,
+          "idbutur": 906080037,
+          "fromIndex": 0,
+          "toIndex": 10
+        },
+        {
+          "sourceId": 2618,
+          "idbutur": 664020037,
+          "fromIndex": 0,
+          "toIndex": 5
+        },
+        {
+          "sourceId": 2600,
+          "idbutur": 906700037,
+          "fromIndex": 0,
+          "toIndex": 4
+        },
+        {
+          "sourceId": 3835,
+          "idbutur": 806110037,
+          "fromIndex": 0,
+          "toIndex": 13
+        },
+        {
+          "sourceId": 3833,
+          "idbutur": 906120037,
+          "fromIndex": 0,
+          "toIndex": 13
+        },
+        {
+          "sourceId": 3834,
+          "idbutur": 906120037,
+          "fromIndex": 0,
+          "toIndex": 2
+        },
+        {
+          "sourceId": 25602,
+          "idbutur": 906120037,
+          "fromIndex": 5,
+          "toIndex": 3
+        },
+        {
+          "sourceId": 25603,
+          "idbutur": 906120037,
+          "fromIndex": 3,
+          "toIndex": 0
+        },
+        {
+          "sourceId": 3834,
+          "idbutur": 906120037,
+          "fromIndex": 7,
+          "toIndex": 12
+        },
+        {
+          "sourceId": 3846,
+          "idbutur": 906130037,
+          "fromIndex": 0,
+          "toIndex": 12
+        },
+        {
+          "sourceId": 3844,
+          "idbutur": 906130037,
+          "fromIndex": 0,
+          "toIndex": 11
+        },
+        {
+          "sourceId": 2216,
+          "idbutur": 906710037,
+          "fromIndex": 0,
+          "toIndex": 6
+        }
+      ]
+    },
+    {
+      "from": "bolungarvik",
+      "to": "isafjordur",
+      "status": "geometry_only",
+      "lengthM": 10538.634687189218,
+      "used": [
+        {
+          "sourceId": 2216,
+          "idbutur": 906710037,
+          "fromIndex": 6,
+          "toIndex": 0
+        },
+        {
+          "sourceId": 3844,
+          "idbutur": 906130037,
+          "fromIndex": 11,
+          "toIndex": 0
+        },
+        {
+          "sourceId": 3846,
+          "idbutur": 906130037,
+          "fromIndex": 12,
+          "toIndex": 0
+        },
+        {
+          "sourceId": 3834,
+          "idbutur": 906120037,
+          "fromIndex": 12,
+          "toIndex": 5
+        }
+      ]
+    },
+    {
+      "from": "isafjordur",
+      "to": "bolungarvik",
+      "status": "geometry_only",
+      "lengthM": 10538.63468718922,
+      "used": [
+        {
+          "sourceId": 3834,
+          "idbutur": 906120037,
+          "fromIndex": 5,
+          "toIndex": 12
+        },
+        {
+          "sourceId": 3846,
+          "idbutur": 906130037,
+          "fromIndex": 0,
+          "toIndex": 12
+        },
+        {
+          "sourceId": 3844,
+          "idbutur": 906130037,
+          "fromIndex": 0,
+          "toIndex": 11
+        },
+        {
+          "sourceId": 2216,
+          "idbutur": 906710037,
+          "fromIndex": 0,
+          "toIndex": 6
+        }
+      ]
+    },
+    {
+      "from": "bolungarvik",
+      "to": "holmavik",
+      "status": "geometry_only",
+      "lengthM": 233646.7420550407,
+      "used": [
+        {
+          "sourceId": 2216,
+          "idbutur": 906710037,
+          "fromIndex": 6,
+          "toIndex": 0
+        },
+        {
+          "sourceId": 3844,
+          "idbutur": 906130037,
+          "fromIndex": 11,
+          "toIndex": 0
+        },
+        {
+          "sourceId": 3846,
+          "idbutur": 906130037,
+          "fromIndex": 12,
+          "toIndex": 0
+        },
+        {
+          "sourceId": 3834,
+          "idbutur": 906120037,
+          "fromIndex": 12,
+          "toIndex": 7
+        },
+        {
+          "sourceId": 25603,
+          "idbutur": 906120037,
+          "fromIndex": 0,
+          "toIndex": 3
+        },
+        {
+          "sourceId": 25602,
+          "idbutur": 906120037,
+          "fromIndex": 3,
+          "toIndex": 5
+        },
+        {
+          "sourceId": 3834,
+          "idbutur": 906120037,
+          "fromIndex": 2,
+          "toIndex": 0
+        },
+        {
+          "sourceId": 3833,
+          "idbutur": 906120037,
+          "fromIndex": 13,
+          "toIndex": 0
+        },
+        {
+          "sourceId": 3830,
+          "idbutur": 906120037,
+          "fromIndex": 8,
+          "toIndex": 0
+        },
+        {
+          "sourceId": 3392,
+          "idbutur": 906140037,
+          "fromIndex": 14,
+          "toIndex": 0
+        },
+        {
+          "sourceId": 3298,
+          "idbutur": 906140037,
+          "fromIndex": 41,
+          "toIndex": 0
+        },
+        {
+          "sourceId": 3535,
+          "idbutur": 906140037,
+          "fromIndex": 8,
+          "toIndex": 0
+        },
+        {
+          "sourceId": 3627,
+          "idbutur": 906150037,
+          "fromIndex": 30,
+          "toIndex": 0
+        },
+        {
+          "sourceId": 3629,
+          "idbutur": 906150037,
+          "fromIndex": 35,
+          "toIndex": 0
+        },
+        {
+          "sourceId": 3609,
+          "idbutur": 906150037,
+          "fromIndex": 52,
+          "toIndex": 0
+        },
+        {
+          "sourceId": 3244,
+          "idbutur": 906150037,
+          "fromIndex": 49,
+          "toIndex": 0
+        },
+        {
+          "sourceId": 3218,
+          "idbutur": 906150037,
+          "fromIndex": 39,
+          "toIndex": 0
+        },
+        {
+          "sourceId": 3217,
+          "idbutur": 906150037,
+          "fromIndex": 40,
+          "toIndex": 0
+        },
+        {
+          "sourceId": 3216,
+          "idbutur": 906160037,
+          "fromIndex": 67,
+          "toIndex": 0
+        },
+        {
+          "sourceId": 3220,
+          "idbutur": 906160037,
+          "fromIndex": 79,
+          "toIndex": 0
+        },
+        {
+          "sourceId": 3194,
+          "idbutur": 906160037,
+          "fromIndex": 12,
+          "toIndex": 0
+        },
+        {
+          "sourceId": 3148,
+          "idbutur": 906170037,
+          "fromIndex": 29,
+          "toIndex": 0
+        },
+        {
+          "sourceId": 3195,
+          "idbutur": 907070037,
+          "fromIndex": 28,
+          "toIndex": 0
+        },
+        {
+          "sourceId": 3626,
+          "idbutur": 907070037,
+          "fromIndex": 58,
+          "toIndex": 0
+        },
+        {
+          "sourceId": 3605,
+          "idbutur": 907070037,
+          "fromIndex": 65,
+          "toIndex": 0
+        },
+        {
+          "sourceId": 3419,
+          "idbutur": 907070037,
+          "fromIndex": 50,
+          "toIndex": 0
+        },
+        {
+          "sourceId": 3418,
+          "idbutur": 907050037,
+          "fromIndex": 94,
+          "toIndex": 0
+        },
+        {
+          "sourceId": 3415,
+          "idbutur": 907050037,
+          "fromIndex": 23,
+          "toIndex": 0
+        },
+        {
+          "sourceId": 53466,
+          "idbutur": 907050037,
+          "fromIndex": 14,
+          "toIndex": 0
+        },
+        {
+          "sourceId": 3370,
+          "idbutur": 761220037,
+          "fromIndex": 42,
+          "toIndex": 0
+        },
+        {
+          "sourceId": 3347,
+          "idbutur": 907040037,
+          "fromIndex": 56,
+          "toIndex": 0
+        },
+        {
+          "sourceId": 3883,
+          "idbutur": 907040037,
+          "fromIndex": 0,
+          "toIndex": 3
+        }
+      ]
+    },
+    {
+      "from": "holmavik",
+      "to": "bolungarvik",
+      "status": "geometry_only",
+      "lengthM": 233646.7420550407,
+      "used": [
+        {
+          "sourceId": 3883,
+          "idbutur": 907040037,
+          "fromIndex": 3,
+          "toIndex": 0
+        },
+        {
+          "sourceId": 3347,
+          "idbutur": 907040037,
+          "fromIndex": 0,
+          "toIndex": 56
+        },
+        {
+          "sourceId": 3370,
+          "idbutur": 761220037,
+          "fromIndex": 0,
+          "toIndex": 42
+        },
+        {
+          "sourceId": 53466,
+          "idbutur": 907050037,
+          "fromIndex": 0,
+          "toIndex": 14
+        },
+        {
+          "sourceId": 3415,
+          "idbutur": 907050037,
+          "fromIndex": 0,
+          "toIndex": 23
+        },
+        {
+          "sourceId": 3418,
+          "idbutur": 907050037,
+          "fromIndex": 0,
+          "toIndex": 94
+        },
+        {
+          "sourceId": 3419,
+          "idbutur": 907070037,
+          "fromIndex": 0,
+          "toIndex": 50
+        },
+        {
+          "sourceId": 3605,
+          "idbutur": 907070037,
+          "fromIndex": 0,
+          "toIndex": 65
+        },
+        {
+          "sourceId": 3626,
+          "idbutur": 907070037,
+          "fromIndex": 0,
+          "toIndex": 58
+        },
+        {
+          "sourceId": 3195,
+          "idbutur": 907070037,
+          "fromIndex": 0,
+          "toIndex": 28
+        },
+        {
+          "sourceId": 3148,
+          "idbutur": 906170037,
+          "fromIndex": 0,
+          "toIndex": 29
+        },
+        {
+          "sourceId": 3194,
+          "idbutur": 906160037,
+          "fromIndex": 0,
+          "toIndex": 12
+        },
+        {
+          "sourceId": 3220,
+          "idbutur": 906160037,
+          "fromIndex": 0,
+          "toIndex": 79
+        },
+        {
+          "sourceId": 3216,
+          "idbutur": 906160037,
+          "fromIndex": 0,
+          "toIndex": 67
+        },
+        {
+          "sourceId": 3217,
+          "idbutur": 906150037,
+          "fromIndex": 0,
+          "toIndex": 40
+        },
+        {
+          "sourceId": 3218,
+          "idbutur": 906150037,
+          "fromIndex": 0,
+          "toIndex": 39
+        },
+        {
+          "sourceId": 3244,
+          "idbutur": 906150037,
+          "fromIndex": 0,
+          "toIndex": 49
+        },
+        {
+          "sourceId": 3609,
+          "idbutur": 906150037,
+          "fromIndex": 0,
+          "toIndex": 52
+        },
+        {
+          "sourceId": 3629,
+          "idbutur": 906150037,
+          "fromIndex": 0,
+          "toIndex": 35
+        },
+        {
+          "sourceId": 3627,
+          "idbutur": 906150037,
+          "fromIndex": 0,
+          "toIndex": 30
+        },
+        {
+          "sourceId": 3535,
+          "idbutur": 906140037,
+          "fromIndex": 0,
+          "toIndex": 8
+        },
+        {
+          "sourceId": 3298,
+          "idbutur": 906140037,
+          "fromIndex": 0,
+          "toIndex": 41
+        },
+        {
+          "sourceId": 3392,
+          "idbutur": 906140037,
+          "fromIndex": 0,
+          "toIndex": 14
+        },
+        {
+          "sourceId": 3830,
+          "idbutur": 906120037,
+          "fromIndex": 0,
+          "toIndex": 8
+        },
+        {
+          "sourceId": 3833,
+          "idbutur": 906120037,
+          "fromIndex": 0,
+          "toIndex": 13
+        },
+        {
+          "sourceId": 3834,
+          "idbutur": 906120037,
+          "fromIndex": 0,
+          "toIndex": 2
+        },
+        {
+          "sourceId": 25602,
+          "idbutur": 906120037,
+          "fromIndex": 5,
+          "toIndex": 3
+        },
+        {
+          "sourceId": 25603,
+          "idbutur": 906120037,
+          "fromIndex": 3,
+          "toIndex": 0
+        },
+        {
+          "sourceId": 3834,
+          "idbutur": 906120037,
+          "fromIndex": 7,
+          "toIndex": 12
+        },
+        {
+          "sourceId": 3846,
+          "idbutur": 906130037,
+          "fromIndex": 0,
+          "toIndex": 12
+        },
+        {
+          "sourceId": 3844,
+          "idbutur": 906130037,
+          "fromIndex": 0,
+          "toIndex": 11
+        },
+        {
+          "sourceId": 2216,
+          "idbutur": 906710037,
+          "fromIndex": 0,
+          "toIndex": 6
+        }
+      ]
+    },
+    {
+      "from": "bolungarvik",
+      "to": "patreksfjordur",
+      "status": "geometry_only",
+      "lengthM": 158834.8541031697,
+      "used": [
+        {
+          "sourceId": 2216,
+          "idbutur": 906710037,
+          "fromIndex": 6,
+          "toIndex": 0
+        },
+        {
+          "sourceId": 3844,
+          "idbutur": 906130037,
+          "fromIndex": 11,
+          "toIndex": 0
+        },
+        {
+          "sourceId": 3846,
+          "idbutur": 906130037,
+          "fromIndex": 12,
+          "toIndex": 0
+        },
+        {
+          "sourceId": 3834,
+          "idbutur": 906120037,
+          "fromIndex": 12,
+          "toIndex": 7
+        },
+        {
+          "sourceId": 25603,
+          "idbutur": 906120037,
+          "fromIndex": 0,
+          "toIndex": 3
+        },
+        {
+          "sourceId": 25602,
+          "idbutur": 906120037,
+          "fromIndex": 3,
+          "toIndex": 5
+        },
+        {
+          "sourceId": 3834,
+          "idbutur": 906120037,
+          "fromIndex": 2,
+          "toIndex": 0
+        },
+        {
+          "sourceId": 3833,
+          "idbutur": 906120037,
+          "fromIndex": 13,
+          "toIndex": 0
+        },
+        {
+          "sourceId": 3835,
+          "idbutur": 806110037,
+          "fromIndex": 13,
+          "toIndex": 0
+        },
+        {
+          "sourceId": 2600,
+          "idbutur": 906700037,
+          "fromIndex": 4,
+          "toIndex": 0
+        },
+        {
+          "sourceId": 2618,
+          "idbutur": 664020037,
+          "fromIndex": 5,
+          "toIndex": 0
+        },
+        {
+          "sourceId": 2890,
+          "idbutur": 906080037,
+          "fromIndex": 10,
+          "toIndex": 0
+        },
+        {
+          "sourceId": 2297,
+          "idbutur": 906080037,
+          "fromIndex": 9,
+          "toIndex": 0
+        },
+        {
+          "sourceId": 2993,
+          "idbutur": 906070037,
+          "fromIndex": 9,
+          "toIndex": 0
+        },
+        {
+          "sourceId": 2767,
+          "idbutur": 906070037,
+          "fromIndex": 44,
+          "toIndex": 0
+        },
+        {
+          "sourceId": 3003,
+          "idbutur": 906040037,
+          "fromIndex": 30,
+          "toIndex": 0
+        },
+        {
+          "sourceId": 2994,
+          "idbutur": 906040037,
+          "fromIndex": 11,
+          "toIndex": 0
+        },
+        {
+          "sourceId": 38088,
+          "idbutur": 806030037,
+          "fromIndex": 18,
+          "toIndex": 0
+        },
+        {
+          "sourceId": 38087,
+          "idbutur": 906720037,
+          "fromIndex": 15,
+          "toIndex": 0
+        },
+        {
+          "sourceId": 38085,
+          "idbutur": 906010037,
+          "fromIndex": 41,
+          "toIndex": 0
+        },
+        {
+          "sourceId": 2870,
+          "idbutur": 905310037,
+          "fromIndex": 66,
+          "toIndex": 0
+        },
+        {
+          "sourceId": 3008,
+          "idbutur": 905310037,
+          "fromIndex": 77,
+          "toIndex": 0
+        },
+        {
+          "sourceId": 3009,
+          "idbutur": 660350037,
+          "fromIndex": 39,
+          "toIndex": 0
+        },
+        {
+          "sourceId": 3698,
+          "idbutur": 905180037,
+          "fromIndex": 0,
+          "toIndex": 22
+        },
+        {
+          "sourceId": 3339,
+          "idbutur": 905190037,
+          "fromIndex": 0,
+          "toIndex": 53
+        },
+        {
+          "sourceId": 3334,
+          "idbutur": 905190037,
+          "fromIndex": 0,
+          "toIndex": 49
+        },
+        {
+          "sourceId": 3332,
+          "idbutur": 905200037,
+          "fromIndex": 0,
+          "toIndex": 69
+        },
+        {
+          "sourceId": 2271,
+          "idbutur": 905250037,
+          "fromIndex": 0,
+          "toIndex": 59
+        },
+        {
+          "sourceId": -5,
+          "idbutur": null,
+          "fromIndex": 0,
+          "toIndex": 1
+        },
+        {
+          "sourceId": 53127,
+          "idbutur": 562070037,
+          "fromIndex": 0,
+          "toIndex": 7
+        }
+      ]
+    },
+    {
+      "from": "patreksfjordur",
+      "to": "bolungarvik",
+      "status": "geometry_only",
+      "lengthM": 158834.8541031697,
+      "used": [
+        {
+          "sourceId": 53127,
+          "idbutur": 562070037,
+          "fromIndex": 7,
+          "toIndex": 0
+        },
+        {
+          "sourceId": -5,
+          "idbutur": null,
+          "fromIndex": 1,
+          "toIndex": 0
+        },
+        {
+          "sourceId": 2271,
+          "idbutur": 905250037,
+          "fromIndex": 59,
+          "toIndex": 0
+        },
+        {
+          "sourceId": 3332,
+          "idbutur": 905200037,
+          "fromIndex": 69,
+          "toIndex": 0
+        },
+        {
+          "sourceId": 3334,
+          "idbutur": 905190037,
+          "fromIndex": 49,
+          "toIndex": 0
+        },
+        {
+          "sourceId": 3339,
+          "idbutur": 905190037,
+          "fromIndex": 53,
+          "toIndex": 0
+        },
+        {
+          "sourceId": 3698,
+          "idbutur": 905180037,
+          "fromIndex": 22,
+          "toIndex": 0
+        },
+        {
+          "sourceId": 3009,
+          "idbutur": 660350037,
+          "fromIndex": 0,
+          "toIndex": 39
+        },
+        {
+          "sourceId": 3008,
+          "idbutur": 905310037,
+          "fromIndex": 0,
+          "toIndex": 77
+        },
+        {
+          "sourceId": 2870,
+          "idbutur": 905310037,
+          "fromIndex": 0,
+          "toIndex": 66
+        },
+        {
+          "sourceId": 38085,
+          "idbutur": 906010037,
+          "fromIndex": 0,
+          "toIndex": 41
+        },
+        {
+          "sourceId": 38087,
+          "idbutur": 906720037,
+          "fromIndex": 0,
+          "toIndex": 15
+        },
+        {
+          "sourceId": 38088,
+          "idbutur": 806030037,
+          "fromIndex": 0,
+          "toIndex": 18
+        },
+        {
+          "sourceId": 2994,
+          "idbutur": 906040037,
+          "fromIndex": 0,
+          "toIndex": 11
+        },
+        {
+          "sourceId": 3003,
+          "idbutur": 906040037,
+          "fromIndex": 0,
+          "toIndex": 30
+        },
+        {
+          "sourceId": 2767,
+          "idbutur": 906070037,
+          "fromIndex": 0,
+          "toIndex": 44
+        },
+        {
+          "sourceId": 2993,
+          "idbutur": 906070037,
+          "fromIndex": 0,
+          "toIndex": 9
+        },
+        {
+          "sourceId": 2297,
+          "idbutur": 906080037,
+          "fromIndex": 0,
+          "toIndex": 9
+        },
+        {
+          "sourceId": 2890,
+          "idbutur": 906080037,
+          "fromIndex": 0,
+          "toIndex": 10
+        },
+        {
+          "sourceId": 2618,
+          "idbutur": 664020037,
+          "fromIndex": 0,
+          "toIndex": 5
+        },
+        {
+          "sourceId": 2600,
+          "idbutur": 906700037,
+          "fromIndex": 0,
+          "toIndex": 4
+        },
+        {
+          "sourceId": 3835,
+          "idbutur": 806110037,
+          "fromIndex": 0,
+          "toIndex": 13
+        },
+        {
+          "sourceId": 3833,
+          "idbutur": 906120037,
+          "fromIndex": 0,
+          "toIndex": 13
+        },
+        {
+          "sourceId": 3834,
+          "idbutur": 906120037,
+          "fromIndex": 0,
+          "toIndex": 2
+        },
+        {
+          "sourceId": 25602,
+          "idbutur": 906120037,
+          "fromIndex": 5,
+          "toIndex": 3
+        },
+        {
+          "sourceId": 25603,
+          "idbutur": 906120037,
+          "fromIndex": 3,
+          "toIndex": 0
+        },
+        {
+          "sourceId": 3834,
+          "idbutur": 906120037,
+          "fromIndex": 7,
+          "toIndex": 12
+        },
+        {
+          "sourceId": 3846,
+          "idbutur": 906130037,
+          "fromIndex": 0,
+          "toIndex": 12
+        },
+        {
+          "sourceId": 3844,
+          "idbutur": 906130037,
+          "fromIndex": 0,
+          "toIndex": 11
+        },
+        {
+          "sourceId": 2216,
+          "idbutur": 906710037,
+          "fromIndex": 0,
+          "toIndex": 6
+        }
+      ]
+    },
+    {
+      "from": "bolungarvik",
+      "to": "talknafjordur",
+      "status": "geometry_only",
+      "lengthM": 173180.52204484682,
+      "used": [
+        {
+          "sourceId": 2216,
+          "idbutur": 906710037,
+          "fromIndex": 6,
+          "toIndex": 0
+        },
+        {
+          "sourceId": 3844,
+          "idbutur": 906130037,
+          "fromIndex": 11,
+          "toIndex": 0
+        },
+        {
+          "sourceId": 3846,
+          "idbutur": 906130037,
+          "fromIndex": 12,
+          "toIndex": 0
+        },
+        {
+          "sourceId": 3834,
+          "idbutur": 906120037,
+          "fromIndex": 12,
+          "toIndex": 7
+        },
+        {
+          "sourceId": 25603,
+          "idbutur": 906120037,
+          "fromIndex": 0,
+          "toIndex": 3
+        },
+        {
+          "sourceId": 25602,
+          "idbutur": 906120037,
+          "fromIndex": 3,
+          "toIndex": 5
+        },
+        {
+          "sourceId": 3834,
+          "idbutur": 906120037,
+          "fromIndex": 2,
+          "toIndex": 0
+        },
+        {
+          "sourceId": 3833,
+          "idbutur": 906120037,
+          "fromIndex": 13,
+          "toIndex": 0
+        },
+        {
+          "sourceId": 3835,
+          "idbutur": 806110037,
+          "fromIndex": 13,
+          "toIndex": 0
+        },
+        {
+          "sourceId": 2600,
+          "idbutur": 906700037,
+          "fromIndex": 4,
+          "toIndex": 0
+        },
+        {
+          "sourceId": 2618,
+          "idbutur": 664020037,
+          "fromIndex": 5,
+          "toIndex": 0
+        },
+        {
+          "sourceId": 2890,
+          "idbutur": 906080037,
+          "fromIndex": 10,
+          "toIndex": 0
+        },
+        {
+          "sourceId": 2297,
+          "idbutur": 906080037,
+          "fromIndex": 9,
+          "toIndex": 0
+        },
+        {
+          "sourceId": 2993,
+          "idbutur": 906070037,
+          "fromIndex": 9,
+          "toIndex": 0
+        },
+        {
+          "sourceId": 2767,
+          "idbutur": 906070037,
+          "fromIndex": 44,
+          "toIndex": 0
+        },
+        {
+          "sourceId": 3003,
+          "idbutur": 906040037,
+          "fromIndex": 30,
+          "toIndex": 0
+        },
+        {
+          "sourceId": 2994,
+          "idbutur": 906040037,
+          "fromIndex": 11,
+          "toIndex": 0
+        },
+        {
+          "sourceId": 38088,
+          "idbutur": 806030037,
+          "fromIndex": 18,
+          "toIndex": 0
+        },
+        {
+          "sourceId": 38087,
+          "idbutur": 906720037,
+          "fromIndex": 15,
+          "toIndex": 0
+        },
+        {
+          "sourceId": 38085,
+          "idbutur": 906010037,
+          "fromIndex": 41,
+          "toIndex": 0
+        },
+        {
+          "sourceId": 2870,
+          "idbutur": 905310037,
+          "fromIndex": 66,
+          "toIndex": 0
+        },
+        {
+          "sourceId": 3008,
+          "idbutur": 905310037,
+          "fromIndex": 77,
+          "toIndex": 0
+        },
+        {
+          "sourceId": 3009,
+          "idbutur": 660350037,
+          "fromIndex": 39,
+          "toIndex": 0
+        },
+        {
+          "sourceId": 3698,
+          "idbutur": 905180037,
+          "fromIndex": 0,
+          "toIndex": 22
+        },
+        {
+          "sourceId": 3339,
+          "idbutur": 905190037,
+          "fromIndex": 0,
+          "toIndex": 53
+        },
+        {
+          "sourceId": 3334,
+          "idbutur": 905190037,
+          "fromIndex": 0,
+          "toIndex": 49
+        },
+        {
+          "sourceId": 3332,
+          "idbutur": 905200037,
+          "fromIndex": 0,
+          "toIndex": 69
+        },
+        {
+          "sourceId": 2271,
+          "idbutur": 905250037,
+          "fromIndex": 0,
+          "toIndex": 59
+        },
+        {
+          "sourceId": 3361,
+          "idbutur": 905260037,
+          "fromIndex": 0,
+          "toIndex": 53
+        },
+        {
+          "sourceId": 2889,
+          "idbutur": 506170037,
+          "fromIndex": 0,
+          "toIndex": 12
+        }
+      ]
+    },
+    {
+      "from": "talknafjordur",
+      "to": "bolungarvik",
+      "status": "geometry_only",
+      "lengthM": 173180.52204484682,
+      "used": [
+        {
+          "sourceId": 2889,
+          "idbutur": 506170037,
+          "fromIndex": 12,
+          "toIndex": 0
+        },
+        {
+          "sourceId": 3361,
+          "idbutur": 905260037,
+          "fromIndex": 53,
+          "toIndex": 0
+        },
+        {
+          "sourceId": 2271,
+          "idbutur": 905250037,
+          "fromIndex": 59,
+          "toIndex": 0
+        },
+        {
+          "sourceId": 3332,
+          "idbutur": 905200037,
+          "fromIndex": 69,
+          "toIndex": 0
+        },
+        {
+          "sourceId": 3334,
+          "idbutur": 905190037,
+          "fromIndex": 49,
+          "toIndex": 0
+        },
+        {
+          "sourceId": 3339,
+          "idbutur": 905190037,
+          "fromIndex": 53,
+          "toIndex": 0
+        },
+        {
+          "sourceId": 3698,
+          "idbutur": 905180037,
+          "fromIndex": 22,
+          "toIndex": 0
+        },
+        {
+          "sourceId": 3009,
+          "idbutur": 660350037,
+          "fromIndex": 0,
+          "toIndex": 39
+        },
+        {
+          "sourceId": 3008,
+          "idbutur": 905310037,
+          "fromIndex": 0,
+          "toIndex": 77
+        },
+        {
+          "sourceId": 2870,
+          "idbutur": 905310037,
+          "fromIndex": 0,
+          "toIndex": 66
+        },
+        {
+          "sourceId": 38085,
+          "idbutur": 906010037,
+          "fromIndex": 0,
+          "toIndex": 41
+        },
+        {
+          "sourceId": 38087,
+          "idbutur": 906720037,
+          "fromIndex": 0,
+          "toIndex": 15
+        },
+        {
+          "sourceId": 38088,
+          "idbutur": 806030037,
+          "fromIndex": 0,
+          "toIndex": 18
+        },
+        {
+          "sourceId": 2994,
+          "idbutur": 906040037,
+          "fromIndex": 0,
+          "toIndex": 11
+        },
+        {
+          "sourceId": 3003,
+          "idbutur": 906040037,
+          "fromIndex": 0,
+          "toIndex": 30
+        },
+        {
+          "sourceId": 2767,
+          "idbutur": 906070037,
+          "fromIndex": 0,
+          "toIndex": 44
+        },
+        {
+          "sourceId": 2993,
+          "idbutur": 906070037,
+          "fromIndex": 0,
+          "toIndex": 9
+        },
+        {
+          "sourceId": 2297,
+          "idbutur": 906080037,
+          "fromIndex": 0,
+          "toIndex": 9
+        },
+        {
+          "sourceId": 2890,
+          "idbutur": 906080037,
+          "fromIndex": 0,
+          "toIndex": 10
+        },
+        {
+          "sourceId": 2618,
+          "idbutur": 664020037,
+          "fromIndex": 0,
+          "toIndex": 5
+        },
+        {
+          "sourceId": 2600,
+          "idbutur": 906700037,
+          "fromIndex": 0,
+          "toIndex": 4
+        },
+        {
+          "sourceId": 3835,
+          "idbutur": 806110037,
+          "fromIndex": 0,
+          "toIndex": 13
+        },
+        {
+          "sourceId": 3833,
+          "idbutur": 906120037,
+          "fromIndex": 0,
+          "toIndex": 13
+        },
+        {
+          "sourceId": 3834,
+          "idbutur": 906120037,
+          "fromIndex": 0,
+          "toIndex": 2
+        },
+        {
+          "sourceId": 25602,
+          "idbutur": 906120037,
+          "fromIndex": 5,
+          "toIndex": 3
+        },
+        {
+          "sourceId": 25603,
+          "idbutur": 906120037,
+          "fromIndex": 3,
+          "toIndex": 0
+        },
+        {
+          "sourceId": 3834,
+          "idbutur": 906120037,
+          "fromIndex": 7,
+          "toIndex": 12
+        },
+        {
+          "sourceId": 3846,
+          "idbutur": 906130037,
+          "fromIndex": 0,
+          "toIndex": 12
+        },
+        {
+          "sourceId": 3844,
+          "idbutur": 906130037,
+          "fromIndex": 0,
+          "toIndex": 11
+        },
+        {
+          "sourceId": 2216,
+          "idbutur": 906710037,
+          "fromIndex": 0,
+          "toIndex": 6
+        }
+      ]
+    },
+    {
+      "from": "bolungarvik",
+      "to": "sudavik",
+      "status": "geometry_only",
+      "lengthM": 31765.502351019597,
+      "used": [
+        {
+          "sourceId": 2216,
+          "idbutur": 906710037,
+          "fromIndex": 6,
+          "toIndex": 0
+        },
+        {
+          "sourceId": 3844,
+          "idbutur": 906130037,
+          "fromIndex": 11,
+          "toIndex": 0
+        },
+        {
+          "sourceId": 3846,
+          "idbutur": 906130037,
+          "fromIndex": 12,
+          "toIndex": 0
+        },
+        {
+          "sourceId": 3834,
+          "idbutur": 906120037,
+          "fromIndex": 12,
+          "toIndex": 7
+        },
+        {
+          "sourceId": 25603,
+          "idbutur": 906120037,
+          "fromIndex": 0,
+          "toIndex": 3
+        },
+        {
+          "sourceId": 25602,
+          "idbutur": 906120037,
+          "fromIndex": 3,
+          "toIndex": 5
+        },
+        {
+          "sourceId": 3834,
+          "idbutur": 906120037,
+          "fromIndex": 2,
+          "toIndex": 0
+        },
+        {
+          "sourceId": 3833,
+          "idbutur": 906120037,
+          "fromIndex": 13,
+          "toIndex": 0
+        },
+        {
+          "sourceId": 3830,
+          "idbutur": 906120037,
+          "fromIndex": 8,
+          "toIndex": 0
+        },
+        {
+          "sourceId": 3392,
+          "idbutur": 906140037,
+          "fromIndex": 14,
+          "toIndex": 0
+        },
+        {
+          "sourceId": 3298,
+          "idbutur": 906140037,
+          "fromIndex": 41,
+          "toIndex": 0
+        },
+        {
+          "sourceId": 3535,
+          "idbutur": 906140037,
+          "fromIndex": 8,
+          "toIndex": 0
+        }
+      ]
+    },
+    {
+      "from": "sudavik",
+      "to": "bolungarvik",
+      "status": "geometry_only",
+      "lengthM": 31765.502351019604,
+      "used": [
+        {
+          "sourceId": 3535,
+          "idbutur": 906140037,
+          "fromIndex": 0,
+          "toIndex": 8
+        },
+        {
+          "sourceId": 3298,
+          "idbutur": 906140037,
+          "fromIndex": 0,
+          "toIndex": 41
+        },
+        {
+          "sourceId": 3392,
+          "idbutur": 906140037,
+          "fromIndex": 0,
+          "toIndex": 14
+        },
+        {
+          "sourceId": 3830,
+          "idbutur": 906120037,
+          "fromIndex": 0,
+          "toIndex": 8
+        },
+        {
+          "sourceId": 3833,
+          "idbutur": 906120037,
+          "fromIndex": 0,
+          "toIndex": 13
+        },
+        {
+          "sourceId": 3834,
+          "idbutur": 906120037,
+          "fromIndex": 0,
+          "toIndex": 2
+        },
+        {
+          "sourceId": 25602,
+          "idbutur": 906120037,
+          "fromIndex": 5,
+          "toIndex": 3
+        },
+        {
+          "sourceId": 25603,
+          "idbutur": 906120037,
+          "fromIndex": 3,
+          "toIndex": 0
+        },
+        {
+          "sourceId": 3834,
+          "idbutur": 906120037,
+          "fromIndex": 7,
+          "toIndex": 12
+        },
+        {
+          "sourceId": 3846,
+          "idbutur": 906130037,
+          "fromIndex": 0,
+          "toIndex": 12
+        },
+        {
+          "sourceId": 3844,
+          "idbutur": 906130037,
+          "fromIndex": 0,
+          "toIndex": 11
+        },
+        {
+          "sourceId": 2216,
+          "idbutur": 906710037,
+          "fromIndex": 0,
+          "toIndex": 6
+        }
+      ]
+    }
+  ]
+}
