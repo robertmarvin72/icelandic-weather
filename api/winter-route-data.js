@@ -1,3 +1,4 @@
+import { isThingeyriPair, isValidThingeyriOption, resolveThingeyriGeometry, thingeyriForecastPoints } from "./_lib/winterRoute/thingeyriNetworkRoute.js";
 import { isBolungarvikPair, isValidBolungarvikOption, resolveBolungarvikGeometry, bolungarvikForecastPoints } from "./_lib/winterRoute/bolungarvikNetworkRoute.js";
 import { isSudavikPair, isValidSudavikOption, resolveSudavikGeometry, sudavikForecastPoints } from "./_lib/winterRoute/sudavikNetworkRoute.js";
 import { isSnaefellsnesPair, isValidSnaefellsnesOption, resolveSnaefellsnesGeometry, snaefellsnesForecastPoints } from "./_lib/winterRoute/snaefellsnesNetworkRoute.js";
@@ -299,6 +300,7 @@ export default async function handler(req, res) {
       return res.status(400).json({ error: "invalid_option", field: "option" });
     }
 
+    if (isThingeyriPair(from,to) && !isValidThingeyriOption(rawOption)) return res.status(400).json({error:"invalid_option",field:"option"});
     if (isBolungarvikPair(from,to) && !isValidBolungarvikOption(rawOption)) return res.status(400).json({error:"invalid_option",field:"option"});
     if (isSudavikPair(from,to) && !isValidSudavikOption(rawOption)) return res.status(400).json({error:"invalid_option",field:"option"});
     if (isSnaefellsnesPair(from,to) && !isValidSnaefellsnesOption(rawOption)) return res.status(400).json({error:"invalid_option",field:"option"});
@@ -355,6 +357,13 @@ export default async function handler(req, res) {
         cacheKey = borgarnesRingCacheKey(from, to, rawOption, geo.geometryId);
         canonicalPoints = borgarnesRingForecastPoints(geo.pointIds);
         displayPoints = canonicalPoints;
+      }
+    } else if (isThingeyriPair(from,to)) {
+      geo = resolveThingeyriGeometry(from,to,rawOption);
+      if(geo.ok) {
+        cacheKey = `winter-route-data:thingeyri:${from}|${to}|${rawOption}|${geo.geometryId}`;
+        displayPoints = thingeyriForecastPoints(geo.pointIds);
+        canonicalPoints = [...displayPoints].sort((a,b)=>a.id.localeCompare(b.id));
       }
     } else if (isBolungarvikPair(from,to)) {
       geo = resolveBolungarvikGeometry(from,to,rawOption);
@@ -498,6 +507,7 @@ export default async function handler(req, res) {
       snaefellsnesRegionVersion: geo.snaefellsnesRegionVersion,
       sudavikVersion: geo.sudavikVersion,
       bolungarvikVersion: geo.bolungarvikVersion,
+      thingeyriVersion: geo.thingeyriVersion,
       routeLengthM: geo.lengthM,
       unmappedLengthM: geo.unmappedLengthM ?? 0,
       generatedAt: now.toISOString(),

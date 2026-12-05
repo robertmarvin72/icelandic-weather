@@ -4,21 +4,29 @@ Task: ticket-493
 Stage: CLOSED
 
 Task directory:
-docs/ai/tasks/ticket-493/bolungarvik-network/
+docs/ai/tasks/ticket-493/thingeyri-network/
 
 Prompt review:
-docs/ai/tasks/ticket-493/bolungarvik-network/prompt-review.md
+docs/ai/tasks/ticket-493/thingeyri-network/prompt-review.md
 
 Approved prompt:
-docs/ai/tasks/ticket-493/bolungarvik-network/approved-prompt-v1.md
+docs/ai/tasks/ticket-493/thingeyri-network/approved-prompt-v1.md
 
 CC report:
-docs/ai/tasks/ticket-493/bolungarvik-network/cc-report.md
+docs/ai/tasks/ticket-493/thingeyri-network/cc-report.md
 
 Result review:
-docs/ai/tasks/ticket-493/bolungarvik-network/result-review.md
+docs/ai/tasks/ticket-493/thingeyri-network/result-review.md
 
 ## Current handoff
+2026-12-05 (Ripley): Eigandi staðfesti Þingeyrar-lotu: „Virkar“. Samþykki skráð í thingeyri-network/result-review.md; PASS/CLOSED undirlotu stendur. Næst commit-ákvörðun eiganda. #493 áfram opið fyrir frekari þekju; engin commit/stage/push/GitHub-aðgerð.
+
+2026-12-05 (Codex/Ripley): Þingeyrar-afhending CC_COMPLETE og eigin lokaúttekt PASS/CLOSED, án nýs Jonesy-review. 36 nýjar áttir/56 valkostir, tveggja lína viðbót og einn spápunktur. 525 próf/12 skrár, lint, build og 2 afmarkaðar IS/EN Chromium-senur græn. Fyrri 54 Bolungarvíkur-/52 Súðavíkur-/162 Snæfellsnes-samsetningar óbreyttar. Max slice-bil 2,55 mm, spápunktabil 93,39 km. Þekjuskrá: 18 af 56 almennir, Vík fixed-only, 37 ekki UI; Flókalundur utan 56. Næst eigandaprófun/commit-ákvörðun. #493 áfram opið; ekkert commit/stage/push/GitHub.
+
+2026-12-05 (Codex): Eigandi heimilar Þingeyrar-innleiðingu hér. Owner-approved snapshot og CC_IN_PROGRESS; fyrst tveggja-línu viðbót og raunleiðir við Reykjavík/Akranes/Stykkishólm/Bolungarvík. Engin Jonesy-samþykkt fullyrt, ekkert commit/stage/push/GitHub.
+
+2026-12-05 (Ripley/Codex): Eigandi heimilar Þingeyrar-gagnaathugun/prompt. thingeyri-network/prompt-review.md tilbúið fyrir36áttir við18núverandi netstaði. Offline probe16áttir við8WF-endapunkta geometry_only; samþykkt2272START=2399END, einn notaður nýr tengileggur2399 í varðveittum pakka, engin ný öflun. Ísafjarðaraðkoma47,454km/Bolungarvík57,964km. PROMPT_REVIEW, engin app-innleiðing eða git/GitHub-aðgerð. Samþykkt Bolungarvíkur-lota CLOSED stendur.
+
 2026-12-05 (Ripley): Eigandi staðfesti Bolungarvíkur-lotu: „Virkar“. Samþykki skráð í bolungarvik-network/result-review.md; PASS/CLOSED undirlotu stendur. Næst commit-ákvörðun eiganda; #493 áfram opið fyrir frekari þekju. Engin commit/stage/push/GitHub-aðgerð.
 
 2026-12-05 (Codex/Ripley): Bolungarvík-afhending CC_COMPLETE og eigin lokaúttekt PASS/CLOSED, án nýs Jonesy-review.34nýjaráttir/54valkostir,sex-línu varðveitt viðbót og einn spápunktur.519próf/11skrár,lint,build og2bounded IS/EN Chromium-senur græn.52Súðavík/162Snæfellsnes-snapshot óbreytt;maxslice2,55mm/Djúp-punktabil106,31km skráð. Þekjuskrá:17af56almennir,Víkfixed,38ekkiUI +Flókalundur utan56. Næst eigandaprófun/commitákvörðun. #493áframopið; ekkert commit/stage/push/GitHub.

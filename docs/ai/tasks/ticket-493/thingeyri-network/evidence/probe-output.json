@@ -1,0 +1,2022 @@
+{
+  "source": {
+    "file": "docs/ai/tasks/ticket-501/owner-packages-2026-11-19/vegagerdin-ids/Vegagerdin-faerdferlar-WGS84.geojson",
+    "sha256": "cab197ad1bdff7d020a782418bb7dfbd7f44297d1e3875d13c36a8a9f57488f2"
+  },
+  "endpoint": {
+    "placeId": "thingeyri",
+    "x": 295964.0800025672,
+    "y": 603835.9613833427
+  },
+  "selection": {
+    "status": "SELECTED_PRODUCT_APPROACH",
+    "selection_basis": "MAP_RECOMMENDATION_APPROVED_VIA_PROMPT",
+    "source": {
+      "database": "approach-analysis",
+      "idferill": 2272,
+      "stored_field": "start"
+    },
+    "wgs84": {
+      "latitude": 65.8665326,
+      "longitude": -23.47396873,
+      "crs": "EPSG:4326"
+    },
+    "access_status": "EXACT_GAP",
+    "approach_is": "Aðkoma sunnan við byggðina frá Vestfjarðavegi.",
+    "approach_en": "Approach south of the settlement from Vestfjarðavegur.",
+    "map_recommendation_reason": "Aðkoman sunnan við byggðina frá Vestfjarðavegi, fremur en punkturinn við flugvallarhlið bæjarins.",
+    "map_reference": "docs/ai/tasks/ticket-500/approaches/plain-language-recommendations.md"
+  },
+  "additions": [
+    {
+      "sourceId": 2272,
+      "name": "Þingeyri",
+      "idbutur": 662210037,
+      "vertices": 7
+    },
+    {
+      "sourceId": 2399,
+      "name": "Vestfjarðavegur-Þingeyri",
+      "idbutur": 906540037,
+      "vertices": 26
+    }
+  ],
+  "rows": [
+    {
+      "from": "thingeyri",
+      "to": "budardalur",
+      "status": "geometry_only",
+      "lengthM": 227307.02147812152,
+      "used": [
+        {
+          "sourceId": 2399,
+          "idbutur": 906540037,
+          "fromIndex": 25,
+          "toIndex": 0,
+          "lengthM": 7334.243176786893
+        },
+        {
+          "sourceId": 38088,
+          "idbutur": 806030037,
+          "fromIndex": 18,
+          "toIndex": 0,
+          "lengthM": 4801.941259762853
+        },
+        {
+          "sourceId": 38087,
+          "idbutur": 906720037,
+          "fromIndex": 15,
+          "toIndex": 0,
+          "lengthM": 5617.479402053205
+        },
+        {
+          "sourceId": 38085,
+          "idbutur": 906010037,
+          "fromIndex": 41,
+          "toIndex": 0,
+          "lengthM": 8151.870675497121
+        },
+        {
+          "sourceId": 2870,
+          "idbutur": 905310037,
+          "fromIndex": 66,
+          "toIndex": 0,
+          "lengthM": 9684.800793786371
+        },
+        {
+          "sourceId": 3008,
+          "idbutur": 905310037,
+          "fromIndex": 77,
+          "toIndex": 0,
+          "lengthM": 11427.824499321867
+        },
+        {
+          "sourceId": 3009,
+          "idbutur": 660350037,
+          "fromIndex": 39,
+          "toIndex": 0,
+          "lengthM": 7467.8659700526105
+        },
+        {
+          "sourceId": 3648,
+          "idbutur": 905170037,
+          "fromIndex": 53,
+          "toIndex": 0,
+          "lengthM": 11634.866755268155
+        },
+        {
+          "sourceId": 3868,
+          "idbutur": 905170037,
+          "fromIndex": 28,
+          "toIndex": 0,
+          "lengthM": 9494.92544417171
+        },
+        {
+          "sourceId": 3869,
+          "idbutur": 905170037,
+          "fromIndex": 53,
+          "toIndex": 0,
+          "lengthM": 10115.48112209819
+        },
+        {
+          "sourceId": 3651,
+          "idbutur": 905170037,
+          "fromIndex": 72,
+          "toIndex": 0,
+          "lengthM": 13131.737601226512
+        },
+        {
+          "sourceId": 3672,
+          "idbutur": 905160037,
+          "fromIndex": 66,
+          "toIndex": 0,
+          "lengthM": 11842.50461103098
+        },
+        {
+          "sourceId": 3675,
+          "idbutur": 905150037,
+          "fromIndex": 60,
+          "toIndex": 0,
+          "lengthM": 12811.995983423587
+        },
+        {
+          "sourceId": 3677,
+          "idbutur": 905150037,
+          "fromIndex": 55,
+          "toIndex": 0,
+          "lengthM": 11982.380979137855
+        },
+        {
+          "sourceId": 3678,
+          "idbutur": 805140037,
+          "fromIndex": 65,
+          "toIndex": 0,
+          "lengthM": 9203.162817831637
+        },
+        {
+          "sourceId": 50566,
+          "idbutur": 560260037,
+          "fromIndex": 36,
+          "toIndex": 0,
+          "lengthM": 6887.611026034375
+        },
+        {
+          "sourceId": -4,
+          "idbutur": null,
+          "fromIndex": 1,
+          "toIndex": 0,
+          "lengthM": 0.0050234308413424035
+        },
+        {
+          "sourceId": 49925,
+          "idbutur": 560250037,
+          "fromIndex": 48,
+          "toIndex": 0,
+          "lengthM": 10805.287312064997
+        },
+        {
+          "sourceId": 3750,
+          "idbutur": 905130037,
+          "fromIndex": 22,
+          "toIndex": 0,
+          "lengthM": 4171.81586221195
+        },
+        {
+          "sourceId": 3754,
+          "idbutur": 905110037,
+          "fromIndex": 61,
+          "toIndex": 0,
+          "lengthM": 12596.766075049592
+        },
+        {
+          "sourceId": 3755,
+          "idbutur": 805090037,
+          "fromIndex": 15,
+          "toIndex": 0,
+          "lengthM": 3155.644708935047
+        },
+        {
+          "sourceId": 3771,
+          "idbutur": 805090037,
+          "fromIndex": 18,
+          "toIndex": 0,
+          "lengthM": 3237.1769384425334
+        },
+        {
+          "sourceId": 3460,
+          "idbutur": 805090037,
+          "fromIndex": 20,
+          "toIndex": 0,
+          "lengthM": 5813.114142357455
+        },
+        {
+          "sourceId": 40961,
+          "idbutur": 905080037,
+          "fromIndex": 13,
+          "toIndex": 0,
+          "lengthM": 5445.571541548971
+        },
+        {
+          "sourceId": 3462,
+          "idbutur": 905080037,
+          "fromIndex": 22,
+          "toIndex": 0,
+          "lengthM": 5492.115360942814
+        },
+        {
+          "sourceId": 3247,
+          "idbutur": 905080037,
+          "fromIndex": 33,
+          "toIndex": 0,
+          "lengthM": 9237.61211774522
+        },
+        {
+          "sourceId": 3197,
+          "idbutur": 905070037,
+          "fromIndex": 45,
+          "toIndex": 0,
+          "lengthM": 15555.835029570295
+        },
+        {
+          "sourceId": 2769,
+          "idbutur": 805030037,
+          "fromIndex": 4,
+          "toIndex": 3,
+          "lengthM": 205.3852483378858
+        }
+      ]
+    },
+    {
+      "from": "budardalur",
+      "to": "thingeyri",
+      "status": "geometry_only",
+      "lengthM": 227307.02147812152,
+      "used": [
+        {
+          "sourceId": 2769,
+          "idbutur": 805030037,
+          "fromIndex": 3,
+          "toIndex": 4,
+          "lengthM": 205.3852483378858
+        },
+        {
+          "sourceId": 3197,
+          "idbutur": 905070037,
+          "fromIndex": 0,
+          "toIndex": 45,
+          "lengthM": 15555.835029570295
+        },
+        {
+          "sourceId": 3247,
+          "idbutur": 905080037,
+          "fromIndex": 0,
+          "toIndex": 33,
+          "lengthM": 9237.61211774522
+        },
+        {
+          "sourceId": 3462,
+          "idbutur": 905080037,
+          "fromIndex": 0,
+          "toIndex": 22,
+          "lengthM": 5492.115360942813
+        },
+        {
+          "sourceId": 40961,
+          "idbutur": 905080037,
+          "fromIndex": 0,
+          "toIndex": 13,
+          "lengthM": 5445.571541548972
+        },
+        {
+          "sourceId": 3460,
+          "idbutur": 805090037,
+          "fromIndex": 0,
+          "toIndex": 20,
+          "lengthM": 5813.1141423574545
+        },
+        {
+          "sourceId": 3771,
+          "idbutur": 805090037,
+          "fromIndex": 0,
+          "toIndex": 18,
+          "lengthM": 3237.1769384425324
+        },
+        {
+          "sourceId": 3755,
+          "idbutur": 805090037,
+          "fromIndex": 0,
+          "toIndex": 15,
+          "lengthM": 3155.6447089350468
+        },
+        {
+          "sourceId": 3754,
+          "idbutur": 905110037,
+          "fromIndex": 0,
+          "toIndex": 61,
+          "lengthM": 12596.766075049592
+        },
+        {
+          "sourceId": 3750,
+          "idbutur": 905130037,
+          "fromIndex": 0,
+          "toIndex": 22,
+          "lengthM": 4171.815862211951
+        },
+        {
+          "sourceId": 49925,
+          "idbutur": 560250037,
+          "fromIndex": 0,
+          "toIndex": 48,
+          "lengthM": 10805.287312064998
+        },
+        {
+          "sourceId": -4,
+          "idbutur": null,
+          "fromIndex": 0,
+          "toIndex": 1,
+          "lengthM": 0.0050234308413424035
+        },
+        {
+          "sourceId": 50566,
+          "idbutur": 560260037,
+          "fromIndex": 0,
+          "toIndex": 36,
+          "lengthM": 6887.6110260343785
+        },
+        {
+          "sourceId": 3678,
+          "idbutur": 805140037,
+          "fromIndex": 0,
+          "toIndex": 65,
+          "lengthM": 9203.16281783164
+        },
+        {
+          "sourceId": 3677,
+          "idbutur": 905150037,
+          "fromIndex": 0,
+          "toIndex": 55,
+          "lengthM": 11982.380979137859
+        },
+        {
+          "sourceId": 3675,
+          "idbutur": 905150037,
+          "fromIndex": 0,
+          "toIndex": 60,
+          "lengthM": 12811.99598342359
+        },
+        {
+          "sourceId": 3672,
+          "idbutur": 905160037,
+          "fromIndex": 0,
+          "toIndex": 66,
+          "lengthM": 11842.50461103098
+        },
+        {
+          "sourceId": 3651,
+          "idbutur": 905170037,
+          "fromIndex": 0,
+          "toIndex": 72,
+          "lengthM": 13131.73760122651
+        },
+        {
+          "sourceId": 3869,
+          "idbutur": 905170037,
+          "fromIndex": 0,
+          "toIndex": 53,
+          "lengthM": 10115.481122098186
+        },
+        {
+          "sourceId": 3868,
+          "idbutur": 905170037,
+          "fromIndex": 0,
+          "toIndex": 28,
+          "lengthM": 9494.925444171713
+        },
+        {
+          "sourceId": 3648,
+          "idbutur": 905170037,
+          "fromIndex": 0,
+          "toIndex": 53,
+          "lengthM": 11634.866755268158
+        },
+        {
+          "sourceId": 3009,
+          "idbutur": 660350037,
+          "fromIndex": 0,
+          "toIndex": 39,
+          "lengthM": 7467.86597005261
+        },
+        {
+          "sourceId": 3008,
+          "idbutur": 905310037,
+          "fromIndex": 0,
+          "toIndex": 77,
+          "lengthM": 11427.824499321865
+        },
+        {
+          "sourceId": 2870,
+          "idbutur": 905310037,
+          "fromIndex": 0,
+          "toIndex": 66,
+          "lengthM": 9684.800793786371
+        },
+        {
+          "sourceId": 38085,
+          "idbutur": 906010037,
+          "fromIndex": 0,
+          "toIndex": 41,
+          "lengthM": 8151.87067549712
+        },
+        {
+          "sourceId": 38087,
+          "idbutur": 906720037,
+          "fromIndex": 0,
+          "toIndex": 15,
+          "lengthM": 5617.4794020532045
+        },
+        {
+          "sourceId": 38088,
+          "idbutur": 806030037,
+          "fromIndex": 0,
+          "toIndex": 18,
+          "lengthM": 4801.941259762854
+        },
+        {
+          "sourceId": 2399,
+          "idbutur": 906540037,
+          "fromIndex": 0,
+          "toIndex": 25,
+          "lengthM": 7334.243176786893
+        }
+      ]
+    },
+    {
+      "from": "thingeyri",
+      "to": "flokalundur",
+      "status": "geometry_only",
+      "lengthM": 54832.79864210596,
+      "used": [
+        {
+          "sourceId": 2399,
+          "idbutur": 906540037,
+          "fromIndex": 25,
+          "toIndex": 0,
+          "lengthM": 7334.243176786893
+        },
+        {
+          "sourceId": 38088,
+          "idbutur": 806030037,
+          "fromIndex": 18,
+          "toIndex": 0,
+          "lengthM": 4801.941259762853
+        },
+        {
+          "sourceId": 38087,
+          "idbutur": 906720037,
+          "fromIndex": 15,
+          "toIndex": 0,
+          "lengthM": 5617.479402053205
+        },
+        {
+          "sourceId": 38085,
+          "idbutur": 906010037,
+          "fromIndex": 41,
+          "toIndex": 0,
+          "lengthM": 8151.870675497121
+        },
+        {
+          "sourceId": 2870,
+          "idbutur": 905310037,
+          "fromIndex": 66,
+          "toIndex": 0,
+          "lengthM": 9684.800793786371
+        },
+        {
+          "sourceId": 3008,
+          "idbutur": 905310037,
+          "fromIndex": 77,
+          "toIndex": 0,
+          "lengthM": 11427.824499321867
+        },
+        {
+          "sourceId": 3009,
+          "idbutur": 660350037,
+          "fromIndex": 39,
+          "toIndex": 0,
+          "lengthM": 7467.8659700526105
+        },
+        {
+          "sourceId": 3648,
+          "idbutur": 905170037,
+          "fromIndex": 53,
+          "toIndex": 50,
+          "lengthM": 346.7728648450341
+        }
+      ]
+    },
+    {
+      "from": "flokalundur",
+      "to": "thingeyri",
+      "status": "geometry_only",
+      "lengthM": 54832.798642105954,
+      "used": [
+        {
+          "sourceId": 3648,
+          "idbutur": 905170037,
+          "fromIndex": 50,
+          "toIndex": 53,
+          "lengthM": 346.7728648450341
+        },
+        {
+          "sourceId": 3009,
+          "idbutur": 660350037,
+          "fromIndex": 0,
+          "toIndex": 39,
+          "lengthM": 7467.86597005261
+        },
+        {
+          "sourceId": 3008,
+          "idbutur": 905310037,
+          "fromIndex": 0,
+          "toIndex": 77,
+          "lengthM": 11427.824499321865
+        },
+        {
+          "sourceId": 2870,
+          "idbutur": 905310037,
+          "fromIndex": 0,
+          "toIndex": 66,
+          "lengthM": 9684.800793786371
+        },
+        {
+          "sourceId": 38085,
+          "idbutur": 906010037,
+          "fromIndex": 0,
+          "toIndex": 41,
+          "lengthM": 8151.87067549712
+        },
+        {
+          "sourceId": 38087,
+          "idbutur": 906720037,
+          "fromIndex": 0,
+          "toIndex": 15,
+          "lengthM": 5617.4794020532045
+        },
+        {
+          "sourceId": 38088,
+          "idbutur": 806030037,
+          "fromIndex": 0,
+          "toIndex": 18,
+          "lengthM": 4801.941259762854
+        },
+        {
+          "sourceId": 2399,
+          "idbutur": 906540037,
+          "fromIndex": 0,
+          "toIndex": 25,
+          "lengthM": 7334.243176786893
+        }
+      ]
+    },
+    {
+      "from": "thingeyri",
+      "to": "isafjordur",
+      "status": "geometry_only",
+      "lengthM": 47454.236015609495,
+      "used": [
+        {
+          "sourceId": 2399,
+          "idbutur": 906540037,
+          "fromIndex": 25,
+          "toIndex": 0,
+          "lengthM": 7334.243176786893
+        },
+        {
+          "sourceId": 2994,
+          "idbutur": 906040037,
+          "fromIndex": 0,
+          "toIndex": 11,
+          "lengthM": 1605.4730980881227
+        },
+        {
+          "sourceId": 3003,
+          "idbutur": 906040037,
+          "fromIndex": 0,
+          "toIndex": 30,
+          "lengthM": 8606.656989520625
+        },
+        {
+          "sourceId": 2767,
+          "idbutur": 906070037,
+          "fromIndex": 0,
+          "toIndex": 44,
+          "lengthM": 11128.043516572487
+        },
+        {
+          "sourceId": 2993,
+          "idbutur": 906070037,
+          "fromIndex": 0,
+          "toIndex": 9,
+          "lengthM": 2194.0118860669613
+        },
+        {
+          "sourceId": 2297,
+          "idbutur": 906080037,
+          "fromIndex": 0,
+          "toIndex": 9,
+          "lengthM": 1276.092346860159
+        },
+        {
+          "sourceId": 2890,
+          "idbutur": 906080037,
+          "fromIndex": 0,
+          "toIndex": 10,
+          "lengthM": 3111.914032838319
+        },
+        {
+          "sourceId": 2618,
+          "idbutur": 664020037,
+          "fromIndex": 0,
+          "toIndex": 5,
+          "lengthM": 4151.947448044956
+        },
+        {
+          "sourceId": 2600,
+          "idbutur": 906700037,
+          "fromIndex": 0,
+          "toIndex": 4,
+          "lengthM": 2078.7282283177624
+        },
+        {
+          "sourceId": 3835,
+          "idbutur": 806110037,
+          "fromIndex": 0,
+          "toIndex": 13,
+          "lengthM": 2836.7515187753615
+        },
+        {
+          "sourceId": 3833,
+          "idbutur": 906120037,
+          "fromIndex": 0,
+          "toIndex": 13,
+          "lengthM": 2260.265660631562
+        },
+        {
+          "sourceId": 3834,
+          "idbutur": 906120037,
+          "fromIndex": 0,
+          "toIndex": 5,
+          "lengthM": 870.1081131062895
+        }
+      ]
+    },
+    {
+      "from": "isafjordur",
+      "to": "thingeyri",
+      "status": "geometry_only",
+      "lengthM": 47454.23601560949,
+      "used": [
+        {
+          "sourceId": 3834,
+          "idbutur": 906120037,
+          "fromIndex": 5,
+          "toIndex": 0,
+          "lengthM": 870.1081131062895
+        },
+        {
+          "sourceId": 3833,
+          "idbutur": 906120037,
+          "fromIndex": 13,
+          "toIndex": 0,
+          "lengthM": 2260.265660631562
+        },
+        {
+          "sourceId": 3835,
+          "idbutur": 806110037,
+          "fromIndex": 13,
+          "toIndex": 0,
+          "lengthM": 2836.7515187753615
+        },
+        {
+          "sourceId": 2600,
+          "idbutur": 906700037,
+          "fromIndex": 4,
+          "toIndex": 0,
+          "lengthM": 2078.7282283177624
+        },
+        {
+          "sourceId": 2618,
+          "idbutur": 664020037,
+          "fromIndex": 5,
+          "toIndex": 0,
+          "lengthM": 4151.947448044956
+        },
+        {
+          "sourceId": 2890,
+          "idbutur": 906080037,
+          "fromIndex": 10,
+          "toIndex": 0,
+          "lengthM": 3111.9140328383187
+        },
+        {
+          "sourceId": 2297,
+          "idbutur": 906080037,
+          "fromIndex": 9,
+          "toIndex": 0,
+          "lengthM": 1276.092346860159
+        },
+        {
+          "sourceId": 2993,
+          "idbutur": 906070037,
+          "fromIndex": 9,
+          "toIndex": 0,
+          "lengthM": 2194.011886066962
+        },
+        {
+          "sourceId": 2767,
+          "idbutur": 906070037,
+          "fromIndex": 44,
+          "toIndex": 0,
+          "lengthM": 11128.043516572485
+        },
+        {
+          "sourceId": 3003,
+          "idbutur": 906040037,
+          "fromIndex": 30,
+          "toIndex": 0,
+          "lengthM": 8606.656989520621
+        },
+        {
+          "sourceId": 2994,
+          "idbutur": 906040037,
+          "fromIndex": 11,
+          "toIndex": 0,
+          "lengthM": 1605.4730980881227
+        },
+        {
+          "sourceId": 2399,
+          "idbutur": 906540037,
+          "fromIndex": 0,
+          "toIndex": 25,
+          "lengthM": 7334.243176786893
+        }
+      ]
+    },
+    {
+      "from": "thingeyri",
+      "to": "holmavik",
+      "status": "geometry_only",
+      "lengthM": 209719.88184741786,
+      "used": [
+        {
+          "sourceId": 2399,
+          "idbutur": 906540037,
+          "fromIndex": 25,
+          "toIndex": 0,
+          "lengthM": 7334.243176786893
+        },
+        {
+          "sourceId": 38088,
+          "idbutur": 806030037,
+          "fromIndex": 18,
+          "toIndex": 0,
+          "lengthM": 4801.941259762853
+        },
+        {
+          "sourceId": 38087,
+          "idbutur": 906720037,
+          "fromIndex": 15,
+          "toIndex": 0,
+          "lengthM": 5617.479402053205
+        },
+        {
+          "sourceId": 38085,
+          "idbutur": 906010037,
+          "fromIndex": 41,
+          "toIndex": 0,
+          "lengthM": 8151.870675497121
+        },
+        {
+          "sourceId": 2870,
+          "idbutur": 905310037,
+          "fromIndex": 66,
+          "toIndex": 0,
+          "lengthM": 9684.800793786371
+        },
+        {
+          "sourceId": 3008,
+          "idbutur": 905310037,
+          "fromIndex": 77,
+          "toIndex": 0,
+          "lengthM": 11427.824499321867
+        },
+        {
+          "sourceId": 3009,
+          "idbutur": 660350037,
+          "fromIndex": 39,
+          "toIndex": 0,
+          "lengthM": 7467.8659700526105
+        },
+        {
+          "sourceId": 3648,
+          "idbutur": 905170037,
+          "fromIndex": 53,
+          "toIndex": 0,
+          "lengthM": 11634.866755268155
+        },
+        {
+          "sourceId": 3868,
+          "idbutur": 905170037,
+          "fromIndex": 28,
+          "toIndex": 0,
+          "lengthM": 9494.92544417171
+        },
+        {
+          "sourceId": 3869,
+          "idbutur": 905170037,
+          "fromIndex": 53,
+          "toIndex": 0,
+          "lengthM": 10115.48112209819
+        },
+        {
+          "sourceId": 3651,
+          "idbutur": 905170037,
+          "fromIndex": 72,
+          "toIndex": 0,
+          "lengthM": 13131.737601226512
+        },
+        {
+          "sourceId": 3672,
+          "idbutur": 905160037,
+          "fromIndex": 66,
+          "toIndex": 0,
+          "lengthM": 11842.50461103098
+        },
+        {
+          "sourceId": 3675,
+          "idbutur": 905150037,
+          "fromIndex": 60,
+          "toIndex": 0,
+          "lengthM": 12811.995983423587
+        },
+        {
+          "sourceId": 3677,
+          "idbutur": 905150037,
+          "fromIndex": 55,
+          "toIndex": 0,
+          "lengthM": 11982.380979137855
+        },
+        {
+          "sourceId": 3678,
+          "idbutur": 805140037,
+          "fromIndex": 65,
+          "toIndex": 0,
+          "lengthM": 9203.162817831637
+        },
+        {
+          "sourceId": 50566,
+          "idbutur": 560260037,
+          "fromIndex": 36,
+          "toIndex": 0,
+          "lengthM": 6887.611026034375
+        },
+        {
+          "sourceId": -4,
+          "idbutur": null,
+          "fromIndex": 1,
+          "toIndex": 0,
+          "lengthM": 0.0050234308413424035
+        },
+        {
+          "sourceId": 49925,
+          "idbutur": 560250037,
+          "fromIndex": 48,
+          "toIndex": 0,
+          "lengthM": 10805.287312064997
+        },
+        {
+          "sourceId": 3750,
+          "idbutur": 905130037,
+          "fromIndex": 22,
+          "toIndex": 0,
+          "lengthM": 4171.81586221195
+        },
+        {
+          "sourceId": 3754,
+          "idbutur": 905110037,
+          "fromIndex": 61,
+          "toIndex": 0,
+          "lengthM": 12596.766075049592
+        },
+        {
+          "sourceId": 3321,
+          "idbutur": 907000037,
+          "fromIndex": 0,
+          "toIndex": 47,
+          "lengthM": 10052.127494780467
+        },
+        {
+          "sourceId": 3324,
+          "idbutur": 907000037,
+          "fromIndex": 0,
+          "toIndex": 63,
+          "lengthM": 14778.7220394704
+        },
+        {
+          "sourceId": 3611,
+          "idbutur": 707040037,
+          "fromIndex": 0,
+          "toIndex": 26,
+          "lengthM": 5207.042945487036
+        },
+        {
+          "sourceId": 3883,
+          "idbutur": 907040037,
+          "fromIndex": 0,
+          "toIndex": 3,
+          "lengthM": 517.4229774386502
+        }
+      ]
+    },
+    {
+      "from": "holmavik",
+      "to": "thingeyri",
+      "status": "geometry_only",
+      "lengthM": 209719.88184741786,
+      "used": [
+        {
+          "sourceId": 3883,
+          "idbutur": 907040037,
+          "fromIndex": 3,
+          "toIndex": 0,
+          "lengthM": 517.4229774386502
+        },
+        {
+          "sourceId": 3611,
+          "idbutur": 707040037,
+          "fromIndex": 26,
+          "toIndex": 0,
+          "lengthM": 5207.042945487037
+        },
+        {
+          "sourceId": 3324,
+          "idbutur": 907000037,
+          "fromIndex": 63,
+          "toIndex": 0,
+          "lengthM": 14778.722039470402
+        },
+        {
+          "sourceId": 3321,
+          "idbutur": 907000037,
+          "fromIndex": 47,
+          "toIndex": 0,
+          "lengthM": 10052.127494780467
+        },
+        {
+          "sourceId": 3754,
+          "idbutur": 905110037,
+          "fromIndex": 0,
+          "toIndex": 61,
+          "lengthM": 12596.766075049592
+        },
+        {
+          "sourceId": 3750,
+          "idbutur": 905130037,
+          "fromIndex": 0,
+          "toIndex": 22,
+          "lengthM": 4171.815862211951
+        },
+        {
+          "sourceId": 49925,
+          "idbutur": 560250037,
+          "fromIndex": 0,
+          "toIndex": 48,
+          "lengthM": 10805.287312064998
+        },
+        {
+          "sourceId": -4,
+          "idbutur": null,
+          "fromIndex": 0,
+          "toIndex": 1,
+          "lengthM": 0.0050234308413424035
+        },
+        {
+          "sourceId": 50566,
+          "idbutur": 560260037,
+          "fromIndex": 0,
+          "toIndex": 36,
+          "lengthM": 6887.6110260343785
+        },
+        {
+          "sourceId": 3678,
+          "idbutur": 805140037,
+          "fromIndex": 0,
+          "toIndex": 65,
+          "lengthM": 9203.16281783164
+        },
+        {
+          "sourceId": 3677,
+          "idbutur": 905150037,
+          "fromIndex": 0,
+          "toIndex": 55,
+          "lengthM": 11982.380979137859
+        },
+        {
+          "sourceId": 3675,
+          "idbutur": 905150037,
+          "fromIndex": 0,
+          "toIndex": 60,
+          "lengthM": 12811.99598342359
+        },
+        {
+          "sourceId": 3672,
+          "idbutur": 905160037,
+          "fromIndex": 0,
+          "toIndex": 66,
+          "lengthM": 11842.50461103098
+        },
+        {
+          "sourceId": 3651,
+          "idbutur": 905170037,
+          "fromIndex": 0,
+          "toIndex": 72,
+          "lengthM": 13131.73760122651
+        },
+        {
+          "sourceId": 3869,
+          "idbutur": 905170037,
+          "fromIndex": 0,
+          "toIndex": 53,
+          "lengthM": 10115.481122098186
+        },
+        {
+          "sourceId": 3868,
+          "idbutur": 905170037,
+          "fromIndex": 0,
+          "toIndex": 28,
+          "lengthM": 9494.925444171713
+        },
+        {
+          "sourceId": 3648,
+          "idbutur": 905170037,
+          "fromIndex": 0,
+          "toIndex": 53,
+          "lengthM": 11634.866755268158
+        },
+        {
+          "sourceId": 3009,
+          "idbutur": 660350037,
+          "fromIndex": 0,
+          "toIndex": 39,
+          "lengthM": 7467.86597005261
+        },
+        {
+          "sourceId": 3008,
+          "idbutur": 905310037,
+          "fromIndex": 0,
+          "toIndex": 77,
+          "lengthM": 11427.824499321865
+        },
+        {
+          "sourceId": 2870,
+          "idbutur": 905310037,
+          "fromIndex": 0,
+          "toIndex": 66,
+          "lengthM": 9684.800793786371
+        },
+        {
+          "sourceId": 38085,
+          "idbutur": 906010037,
+          "fromIndex": 0,
+          "toIndex": 41,
+          "lengthM": 8151.87067549712
+        },
+        {
+          "sourceId": 38087,
+          "idbutur": 906720037,
+          "fromIndex": 0,
+          "toIndex": 15,
+          "lengthM": 5617.4794020532045
+        },
+        {
+          "sourceId": 38088,
+          "idbutur": 806030037,
+          "fromIndex": 0,
+          "toIndex": 18,
+          "lengthM": 4801.941259762854
+        },
+        {
+          "sourceId": 2399,
+          "idbutur": 906540037,
+          "fromIndex": 0,
+          "toIndex": 25,
+          "lengthM": 7334.243176786893
+        }
+      ]
+    },
+    {
+      "from": "thingeyri",
+      "to": "patreksfjordur",
+      "status": "geometry_only",
+      "lengthM": 115539.35187753692,
+      "used": [
+        {
+          "sourceId": 2399,
+          "idbutur": 906540037,
+          "fromIndex": 25,
+          "toIndex": 0,
+          "lengthM": 7334.243176786893
+        },
+        {
+          "sourceId": 38088,
+          "idbutur": 806030037,
+          "fromIndex": 18,
+          "toIndex": 0,
+          "lengthM": 4801.941259762853
+        },
+        {
+          "sourceId": 38087,
+          "idbutur": 906720037,
+          "fromIndex": 15,
+          "toIndex": 0,
+          "lengthM": 5617.479402053205
+        },
+        {
+          "sourceId": 38085,
+          "idbutur": 906010037,
+          "fromIndex": 41,
+          "toIndex": 0,
+          "lengthM": 8151.870675497121
+        },
+        {
+          "sourceId": 2870,
+          "idbutur": 905310037,
+          "fromIndex": 66,
+          "toIndex": 0,
+          "lengthM": 9684.800793786371
+        },
+        {
+          "sourceId": 3008,
+          "idbutur": 905310037,
+          "fromIndex": 77,
+          "toIndex": 0,
+          "lengthM": 11427.824499321867
+        },
+        {
+          "sourceId": 3009,
+          "idbutur": 660350037,
+          "fromIndex": 39,
+          "toIndex": 0,
+          "lengthM": 7467.8659700526105
+        },
+        {
+          "sourceId": 3698,
+          "idbutur": 905180037,
+          "fromIndex": 0,
+          "toIndex": 22,
+          "lengthM": 5646.158687482471
+        },
+        {
+          "sourceId": 3339,
+          "idbutur": 905190037,
+          "fromIndex": 0,
+          "toIndex": 53,
+          "lengthM": 14640.581746523452
+        },
+        {
+          "sourceId": 3334,
+          "idbutur": 905190037,
+          "fromIndex": 0,
+          "toIndex": 49,
+          "lengthM": 15214.557263002343
+        },
+        {
+          "sourceId": 3332,
+          "idbutur": 905200037,
+          "fromIndex": 0,
+          "toIndex": 69,
+          "lengthM": 12004.248378096256
+        },
+        {
+          "sourceId": 2271,
+          "idbutur": 905250037,
+          "fromIndex": 0,
+          "toIndex": 59,
+          "lengthM": 12163.1422861522
+        },
+        {
+          "sourceId": -5,
+          "idbutur": null,
+          "fromIndex": 0,
+          "toIndex": 1,
+          "lengthM": 4.39318262751713
+        },
+        {
+          "sourceId": 53127,
+          "idbutur": 562070037,
+          "fromIndex": 0,
+          "toIndex": 7,
+          "lengthM": 1380.244556391751
+        }
+      ]
+    },
+    {
+      "from": "patreksfjordur",
+      "to": "thingeyri",
+      "status": "geometry_only",
+      "lengthM": 115539.35187753692,
+      "used": [
+        {
+          "sourceId": 53127,
+          "idbutur": 562070037,
+          "fromIndex": 7,
+          "toIndex": 0,
+          "lengthM": 1380.244556391751
+        },
+        {
+          "sourceId": -5,
+          "idbutur": null,
+          "fromIndex": 1,
+          "toIndex": 0,
+          "lengthM": 4.39318262751713
+        },
+        {
+          "sourceId": 2271,
+          "idbutur": 905250037,
+          "fromIndex": 59,
+          "toIndex": 0,
+          "lengthM": 12163.1422861522
+        },
+        {
+          "sourceId": 3332,
+          "idbutur": 905200037,
+          "fromIndex": 69,
+          "toIndex": 0,
+          "lengthM": 12004.248378096256
+        },
+        {
+          "sourceId": 3334,
+          "idbutur": 905190037,
+          "fromIndex": 49,
+          "toIndex": 0,
+          "lengthM": 15214.557263002342
+        },
+        {
+          "sourceId": 3339,
+          "idbutur": 905190037,
+          "fromIndex": 53,
+          "toIndex": 0,
+          "lengthM": 14640.581746523452
+        },
+        {
+          "sourceId": 3698,
+          "idbutur": 905180037,
+          "fromIndex": 22,
+          "toIndex": 0,
+          "lengthM": 5646.158687482472
+        },
+        {
+          "sourceId": 3009,
+          "idbutur": 660350037,
+          "fromIndex": 0,
+          "toIndex": 39,
+          "lengthM": 7467.86597005261
+        },
+        {
+          "sourceId": 3008,
+          "idbutur": 905310037,
+          "fromIndex": 0,
+          "toIndex": 77,
+          "lengthM": 11427.824499321865
+        },
+        {
+          "sourceId": 2870,
+          "idbutur": 905310037,
+          "fromIndex": 0,
+          "toIndex": 66,
+          "lengthM": 9684.800793786371
+        },
+        {
+          "sourceId": 38085,
+          "idbutur": 906010037,
+          "fromIndex": 0,
+          "toIndex": 41,
+          "lengthM": 8151.87067549712
+        },
+        {
+          "sourceId": 38087,
+          "idbutur": 906720037,
+          "fromIndex": 0,
+          "toIndex": 15,
+          "lengthM": 5617.4794020532045
+        },
+        {
+          "sourceId": 38088,
+          "idbutur": 806030037,
+          "fromIndex": 0,
+          "toIndex": 18,
+          "lengthM": 4801.941259762854
+        },
+        {
+          "sourceId": 2399,
+          "idbutur": 906540037,
+          "fromIndex": 0,
+          "toIndex": 25,
+          "lengthM": 7334.243176786893
+        }
+      ]
+    },
+    {
+      "from": "thingeyri",
+      "to": "talknafjordur",
+      "status": "geometry_only",
+      "lengthM": 129885.01981921405,
+      "used": [
+        {
+          "sourceId": 2399,
+          "idbutur": 906540037,
+          "fromIndex": 25,
+          "toIndex": 0,
+          "lengthM": 7334.243176786893
+        },
+        {
+          "sourceId": 38088,
+          "idbutur": 806030037,
+          "fromIndex": 18,
+          "toIndex": 0,
+          "lengthM": 4801.941259762853
+        },
+        {
+          "sourceId": 38087,
+          "idbutur": 906720037,
+          "fromIndex": 15,
+          "toIndex": 0,
+          "lengthM": 5617.479402053205
+        },
+        {
+          "sourceId": 38085,
+          "idbutur": 906010037,
+          "fromIndex": 41,
+          "toIndex": 0,
+          "lengthM": 8151.870675497121
+        },
+        {
+          "sourceId": 2870,
+          "idbutur": 905310037,
+          "fromIndex": 66,
+          "toIndex": 0,
+          "lengthM": 9684.800793786371
+        },
+        {
+          "sourceId": 3008,
+          "idbutur": 905310037,
+          "fromIndex": 77,
+          "toIndex": 0,
+          "lengthM": 11427.824499321867
+        },
+        {
+          "sourceId": 3009,
+          "idbutur": 660350037,
+          "fromIndex": 39,
+          "toIndex": 0,
+          "lengthM": 7467.8659700526105
+        },
+        {
+          "sourceId": 3698,
+          "idbutur": 905180037,
+          "fromIndex": 0,
+          "toIndex": 22,
+          "lengthM": 5646.158687482471
+        },
+        {
+          "sourceId": 3339,
+          "idbutur": 905190037,
+          "fromIndex": 0,
+          "toIndex": 53,
+          "lengthM": 14640.581746523452
+        },
+        {
+          "sourceId": 3334,
+          "idbutur": 905190037,
+          "fromIndex": 0,
+          "toIndex": 49,
+          "lengthM": 15214.557263002343
+        },
+        {
+          "sourceId": 3332,
+          "idbutur": 905200037,
+          "fromIndex": 0,
+          "toIndex": 69,
+          "lengthM": 12004.248378096256
+        },
+        {
+          "sourceId": 2271,
+          "idbutur": 905250037,
+          "fromIndex": 0,
+          "toIndex": 59,
+          "lengthM": 12163.1422861522
+        },
+        {
+          "sourceId": 3361,
+          "idbutur": 905260037,
+          "fromIndex": 0,
+          "toIndex": 53,
+          "lengthM": 12837.110304554233
+        },
+        {
+          "sourceId": 2889,
+          "idbutur": 506170037,
+          "fromIndex": 0,
+          "toIndex": 12,
+          "lengthM": 2893.1953761421687
+        }
+      ]
+    },
+    {
+      "from": "talknafjordur",
+      "to": "thingeyri",
+      "status": "geometry_only",
+      "lengthM": 129885.01981921404,
+      "used": [
+        {
+          "sourceId": 2889,
+          "idbutur": 506170037,
+          "fromIndex": 12,
+          "toIndex": 0,
+          "lengthM": 2893.1953761421687
+        },
+        {
+          "sourceId": 3361,
+          "idbutur": 905260037,
+          "fromIndex": 53,
+          "toIndex": 0,
+          "lengthM": 12837.110304554228
+        },
+        {
+          "sourceId": 2271,
+          "idbutur": 905250037,
+          "fromIndex": 59,
+          "toIndex": 0,
+          "lengthM": 12163.1422861522
+        },
+        {
+          "sourceId": 3332,
+          "idbutur": 905200037,
+          "fromIndex": 69,
+          "toIndex": 0,
+          "lengthM": 12004.248378096256
+        },
+        {
+          "sourceId": 3334,
+          "idbutur": 905190037,
+          "fromIndex": 49,
+          "toIndex": 0,
+          "lengthM": 15214.557263002342
+        },
+        {
+          "sourceId": 3339,
+          "idbutur": 905190037,
+          "fromIndex": 53,
+          "toIndex": 0,
+          "lengthM": 14640.581746523452
+        },
+        {
+          "sourceId": 3698,
+          "idbutur": 905180037,
+          "fromIndex": 22,
+          "toIndex": 0,
+          "lengthM": 5646.158687482472
+        },
+        {
+          "sourceId": 3009,
+          "idbutur": 660350037,
+          "fromIndex": 0,
+          "toIndex": 39,
+          "lengthM": 7467.86597005261
+        },
+        {
+          "sourceId": 3008,
+          "idbutur": 905310037,
+          "fromIndex": 0,
+          "toIndex": 77,
+          "lengthM": 11427.824499321865
+        },
+        {
+          "sourceId": 2870,
+          "idbutur": 905310037,
+          "fromIndex": 0,
+          "toIndex": 66,
+          "lengthM": 9684.800793786371
+        },
+        {
+          "sourceId": 38085,
+          "idbutur": 906010037,
+          "fromIndex": 0,
+          "toIndex": 41,
+          "lengthM": 8151.87067549712
+        },
+        {
+          "sourceId": 38087,
+          "idbutur": 906720037,
+          "fromIndex": 0,
+          "toIndex": 15,
+          "lengthM": 5617.4794020532045
+        },
+        {
+          "sourceId": 38088,
+          "idbutur": 806030037,
+          "fromIndex": 0,
+          "toIndex": 18,
+          "lengthM": 4801.941259762854
+        },
+        {
+          "sourceId": 2399,
+          "idbutur": 906540037,
+          "fromIndex": 0,
+          "toIndex": 25,
+          "lengthM": 7334.243176786893
+        }
+      ]
+    },
+    {
+      "from": "thingeyri",
+      "to": "sudavik",
+      "status": "geometry_only",
+      "lengthM": 62449.23825555631,
+      "used": [
+        {
+          "sourceId": 2399,
+          "idbutur": 906540037,
+          "fromIndex": 25,
+          "toIndex": 0,
+          "lengthM": 7334.243176786893
+        },
+        {
+          "sourceId": 2994,
+          "idbutur": 906040037,
+          "fromIndex": 0,
+          "toIndex": 11,
+          "lengthM": 1605.4730980881227
+        },
+        {
+          "sourceId": 3003,
+          "idbutur": 906040037,
+          "fromIndex": 0,
+          "toIndex": 30,
+          "lengthM": 8606.656989520625
+        },
+        {
+          "sourceId": 2767,
+          "idbutur": 906070037,
+          "fromIndex": 0,
+          "toIndex": 44,
+          "lengthM": 11128.043516572487
+        },
+        {
+          "sourceId": 2993,
+          "idbutur": 906070037,
+          "fromIndex": 0,
+          "toIndex": 9,
+          "lengthM": 2194.0118860669613
+        },
+        {
+          "sourceId": 2297,
+          "idbutur": 906080037,
+          "fromIndex": 0,
+          "toIndex": 9,
+          "lengthM": 1276.092346860159
+        },
+        {
+          "sourceId": 2890,
+          "idbutur": 906080037,
+          "fromIndex": 0,
+          "toIndex": 10,
+          "lengthM": 3111.914032838319
+        },
+        {
+          "sourceId": 2618,
+          "idbutur": 664020037,
+          "fromIndex": 0,
+          "toIndex": 5,
+          "lengthM": 4151.947448044956
+        },
+        {
+          "sourceId": 2600,
+          "idbutur": 906700037,
+          "fromIndex": 0,
+          "toIndex": 4,
+          "lengthM": 2078.7282283177624
+        },
+        {
+          "sourceId": 3835,
+          "idbutur": 806110037,
+          "fromIndex": 0,
+          "toIndex": 13,
+          "lengthM": 2836.7515187753615
+        },
+        {
+          "sourceId": 3830,
+          "idbutur": 906120037,
+          "fromIndex": 8,
+          "toIndex": 0,
+          "lengthM": 1633.1656889282926
+        },
+        {
+          "sourceId": 3392,
+          "idbutur": 906140037,
+          "fromIndex": 14,
+          "toIndex": 0,
+          "lengthM": 6296.4415877253
+        },
+        {
+          "sourceId": 3298,
+          "idbutur": 906140037,
+          "fromIndex": 41,
+          "toIndex": 0,
+          "lengthM": 8453.341277478477
+        },
+        {
+          "sourceId": 3535,
+          "idbutur": 906140037,
+          "fromIndex": 8,
+          "toIndex": 0,
+          "lengthM": 1742.4274595526094
+        }
+      ]
+    },
+    {
+      "from": "sudavik",
+      "to": "thingeyri",
+      "status": "geometry_only",
+      "lengthM": 62449.238255556316,
+      "used": [
+        {
+          "sourceId": 3535,
+          "idbutur": 906140037,
+          "fromIndex": 0,
+          "toIndex": 8,
+          "lengthM": 1742.427459552609
+        },
+        {
+          "sourceId": 3298,
+          "idbutur": 906140037,
+          "fromIndex": 0,
+          "toIndex": 41,
+          "lengthM": 8453.34127747848
+        },
+        {
+          "sourceId": 3392,
+          "idbutur": 906140037,
+          "fromIndex": 0,
+          "toIndex": 14,
+          "lengthM": 6296.4415877252995
+        },
+        {
+          "sourceId": 3830,
+          "idbutur": 906120037,
+          "fromIndex": 0,
+          "toIndex": 8,
+          "lengthM": 1633.1656889282926
+        },
+        {
+          "sourceId": 3835,
+          "idbutur": 806110037,
+          "fromIndex": 13,
+          "toIndex": 0,
+          "lengthM": 2836.7515187753615
+        },
+        {
+          "sourceId": 2600,
+          "idbutur": 906700037,
+          "fromIndex": 4,
+          "toIndex": 0,
+          "lengthM": 2078.7282283177624
+        },
+        {
+          "sourceId": 2618,
+          "idbutur": 664020037,
+          "fromIndex": 5,
+          "toIndex": 0,
+          "lengthM": 4151.947448044956
+        },
+        {
+          "sourceId": 2890,
+          "idbutur": 906080037,
+          "fromIndex": 10,
+          "toIndex": 0,
+          "lengthM": 3111.9140328383187
+        },
+        {
+          "sourceId": 2297,
+          "idbutur": 906080037,
+          "fromIndex": 9,
+          "toIndex": 0,
+          "lengthM": 1276.092346860159
+        },
+        {
+          "sourceId": 2993,
+          "idbutur": 906070037,
+          "fromIndex": 9,
+          "toIndex": 0,
+          "lengthM": 2194.011886066962
+        },
+        {
+          "sourceId": 2767,
+          "idbutur": 906070037,
+          "fromIndex": 44,
+          "toIndex": 0,
+          "lengthM": 11128.043516572485
+        },
+        {
+          "sourceId": 3003,
+          "idbutur": 906040037,
+          "fromIndex": 30,
+          "toIndex": 0,
+          "lengthM": 8606.656989520621
+        },
+        {
+          "sourceId": 2994,
+          "idbutur": 906040037,
+          "fromIndex": 11,
+          "toIndex": 0,
+          "lengthM": 1605.4730980881227
+        },
+        {
+          "sourceId": 2399,
+          "idbutur": 906540037,
+          "fromIndex": 0,
+          "toIndex": 25,
+          "lengthM": 7334.243176786893
+        }
+      ]
+    },
+    {
+      "from": "thingeyri",
+      "to": "bolungarvik",
+      "status": "geometry_only",
+      "lengthM": 57963.98857920657,
+      "used": [
+        {
+          "sourceId": 2399,
+          "idbutur": 906540037,
+          "fromIndex": 25,
+          "toIndex": 0,
+          "lengthM": 7334.243176786893
+        },
+        {
+          "sourceId": 2994,
+          "idbutur": 906040037,
+          "fromIndex": 0,
+          "toIndex": 11,
+          "lengthM": 1605.4730980881227
+        },
+        {
+          "sourceId": 3003,
+          "idbutur": 906040037,
+          "fromIndex": 0,
+          "toIndex": 30,
+          "lengthM": 8606.656989520625
+        },
+        {
+          "sourceId": 2767,
+          "idbutur": 906070037,
+          "fromIndex": 0,
+          "toIndex": 44,
+          "lengthM": 11128.043516572487
+        },
+        {
+          "sourceId": 2993,
+          "idbutur": 906070037,
+          "fromIndex": 0,
+          "toIndex": 9,
+          "lengthM": 2194.0118860669613
+        },
+        {
+          "sourceId": 2297,
+          "idbutur": 906080037,
+          "fromIndex": 0,
+          "toIndex": 9,
+          "lengthM": 1276.092346860159
+        },
+        {
+          "sourceId": 2890,
+          "idbutur": 906080037,
+          "fromIndex": 0,
+          "toIndex": 10,
+          "lengthM": 3111.914032838319
+        },
+        {
+          "sourceId": 2618,
+          "idbutur": 664020037,
+          "fromIndex": 0,
+          "toIndex": 5,
+          "lengthM": 4151.947448044956
+        },
+        {
+          "sourceId": 2600,
+          "idbutur": 906700037,
+          "fromIndex": 0,
+          "toIndex": 4,
+          "lengthM": 2078.7282283177624
+        },
+        {
+          "sourceId": 3835,
+          "idbutur": 806110037,
+          "fromIndex": 0,
+          "toIndex": 13,
+          "lengthM": 2836.7515187753615
+        },
+        {
+          "sourceId": 3833,
+          "idbutur": 906120037,
+          "fromIndex": 0,
+          "toIndex": 13,
+          "lengthM": 2260.265660631562
+        },
+        {
+          "sourceId": 3834,
+          "idbutur": 906120037,
+          "fromIndex": 0,
+          "toIndex": 2,
+          "lengthM": 782.9921704485771
+        },
+        {
+          "sourceId": 25602,
+          "idbutur": 906120037,
+          "fromIndex": 5,
+          "toIndex": 3,
+          "lengthM": 42.112903572970666
+        },
+        {
+          "sourceId": 25603,
+          "idbutur": 906120037,
+          "fromIndex": 3,
+          "toIndex": 0,
+          "lengthM": 180.03450538016153
+        },
+        {
+          "sourceId": 3834,
+          "idbutur": 906120037,
+          "fromIndex": 7,
+          "toIndex": 12,
+          "lengthM": 524.637675518516
+        },
+        {
+          "sourceId": 3846,
+          "idbutur": 906130037,
+          "fromIndex": 0,
+          "toIndex": 12,
+          "lengthM": 3065.458135473948
+        },
+        {
+          "sourceId": 3844,
+          "idbutur": 906130037,
+          "fromIndex": 0,
+          "toIndex": 11,
+          "lengthM": 1394.8231663800507
+        },
+        {
+          "sourceId": 2216,
+          "idbutur": 906710037,
+          "fromIndex": 0,
+          "toIndex": 6,
+          "lengthM": 5389.802119929135
+        }
+      ]
+    },
+    {
+      "from": "bolungarvik",
+      "to": "thingeyri",
+      "status": "geometry_only",
+      "lengthM": 57963.988579206554,
+      "used": [
+        {
+          "sourceId": 2216,
+          "idbutur": 906710037,
+          "fromIndex": 6,
+          "toIndex": 0,
+          "lengthM": 5389.802119929134
+        },
+        {
+          "sourceId": 3844,
+          "idbutur": 906130037,
+          "fromIndex": 11,
+          "toIndex": 0,
+          "lengthM": 1394.8231663800507
+        },
+        {
+          "sourceId": 3846,
+          "idbutur": 906130037,
+          "fromIndex": 12,
+          "toIndex": 0,
+          "lengthM": 3065.4581354739476
+        },
+        {
+          "sourceId": 3834,
+          "idbutur": 906120037,
+          "fromIndex": 12,
+          "toIndex": 7,
+          "lengthM": 524.637675518516
+        },
+        {
+          "sourceId": 25603,
+          "idbutur": 906120037,
+          "fromIndex": 0,
+          "toIndex": 3,
+          "lengthM": 180.03450538016153
+        },
+        {
+          "sourceId": 25602,
+          "idbutur": 906120037,
+          "fromIndex": 3,
+          "toIndex": 5,
+          "lengthM": 42.112903572970666
+        },
+        {
+          "sourceId": 3834,
+          "idbutur": 906120037,
+          "fromIndex": 2,
+          "toIndex": 0,
+          "lengthM": 782.9921704485771
+        },
+        {
+          "sourceId": 3833,
+          "idbutur": 906120037,
+          "fromIndex": 13,
+          "toIndex": 0,
+          "lengthM": 2260.265660631562
+        },
+        {
+          "sourceId": 3835,
+          "idbutur": 806110037,
+          "fromIndex": 13,
+          "toIndex": 0,
+          "lengthM": 2836.7515187753615
+        },
+        {
+          "sourceId": 2600,
+          "idbutur": 906700037,
+          "fromIndex": 4,
+          "toIndex": 0,
+          "lengthM": 2078.7282283177624
+        },
+        {
+          "sourceId": 2618,
+          "idbutur": 664020037,
+          "fromIndex": 5,
+          "toIndex": 0,
+          "lengthM": 4151.947448044956
+        },
+        {
+          "sourceId": 2890,
+          "idbutur": 906080037,
+          "fromIndex": 10,
+          "toIndex": 0,
+          "lengthM": 3111.9140328383187
+        },
+        {
+          "sourceId": 2297,
+          "idbutur": 906080037,
+          "fromIndex": 9,
+          "toIndex": 0,
+          "lengthM": 1276.092346860159
+        },
+        {
+          "sourceId": 2993,
+          "idbutur": 906070037,
+          "fromIndex": 9,
+          "toIndex": 0,
+          "lengthM": 2194.011886066962
+        },
+        {
+          "sourceId": 2767,
+          "idbutur": 906070037,
+          "fromIndex": 44,
+          "toIndex": 0,
+          "lengthM": 11128.043516572485
+        },
+        {
+          "sourceId": 3003,
+          "idbutur": 906040037,
+          "fromIndex": 30,
+          "toIndex": 0,
+          "lengthM": 8606.656989520621
+        },
+        {
+          "sourceId": 2994,
+          "idbutur": 906040037,
+          "fromIndex": 11,
+          "toIndex": 0,
+          "lengthM": 1605.4730980881227
+        },
+        {
+          "sourceId": 2399,
+          "idbutur": 906540037,
+          "fromIndex": 0,
+          "toIndex": 25,
+          "lengthM": 7334.243176786893
+        }
+      ]
+    }
+  ]
+}

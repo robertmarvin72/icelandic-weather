@@ -158,6 +158,7 @@ export function isValidAkranesOption(from, to, option) {
 // cross-tier shape, never folded into `isWinterRouteDataPair`). Used so
 // the UI can reject a malformed/blended response, not just a missing one.
 export function identityKindFor(from, to) {
+  if (isThingeyriPair(from,to)) return "thingeyri";
   if (isBolungarvikPair(from,to)) return "bolungarvik";
   if (isSudavikPair(from,to)) return "sudavik";
   if (isSnaefellsnesPair(from,to)) return "snaefellsnes";
@@ -195,3 +196,10 @@ export function isBolungarvikPair(from,to) {
   return other === "sudavik" || SNAEFELLSNES_NETWORK_IDS.has(other);
 }
 export const isValidBolungarvikOption = isValidSudavikOption;
+
+// #493: new Þingeyri family includes both newer Westfjords endpoints.
+export function isThingeyriPair(from,to) {
+  const other=from==="thingeyri"?to:to==="thingeyri"?from:null;
+  return other === "bolungarvik" || other === "sudavik" || SNAEFELLSNES_NETWORK_IDS.has(other);
+}
+export const isValidThingeyriOption = isValidBolungarvikOption;

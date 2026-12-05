@@ -1,0 +1,120 @@
+[
+  {
+    "from": "thingeyri",
+    "to": "bolungarvik",
+    "lang": "is",
+    "width": 360,
+    "pass": true,
+    "samePlace": true,
+    "options": 0,
+    "calls": [
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "thingeyri",
+          "to": "bolungarvik"
+        },
+        "status": 200
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "thingeyri",
+          "to": "bolungarvik",
+          "geometryId": "26ce3917e359f5940cc62c34c128014b",
+          "option": "direct"
+        },
+        "status": 200,
+        "available": true
+      },
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "bolungarvik",
+          "to": "thingeyri"
+        },
+        "status": 200
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "bolungarvik",
+          "to": "thingeyri",
+          "geometryId": "16694605cd164569a486c2b305d198f5",
+          "option": "direct"
+        },
+        "status": 200,
+        "available": true
+      }
+    ]
+  },
+  {
+    "from": "thingeyri",
+    "to": "stykkisholmur",
+    "lang": "en",
+    "width": 1280,
+    "pass": true,
+    "samePlace": true,
+    "options": 2,
+    "calls": [
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "thingeyri",
+          "to": "stykkisholmur"
+        },
+        "status": 200
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "thingeyri",
+          "to": "stykkisholmur",
+          "geometryId": "5bb7837502a117a50493b60196746688",
+          "option": "via-skogarstrond"
+        },
+        "status": 200,
+        "available": true
+      },
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "thingeyri",
+          "to": "stykkisholmur",
+          "option": "vegamot-baulan"
+        },
+        "status": 200
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "thingeyri",
+          "to": "stykkisholmur",
+          "geometryId": "e6f728c41ff2ce94287762a41cd488a9",
+          "option": "vegamot-baulan"
+        },
+        "status": 200,
+        "available": true
+      },
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "stykkisholmur",
+          "to": "thingeyri"
+        },
+        "status": 200
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "stykkisholmur",
+          "to": "thingeyri",
+          "geometryId": "a2c4d7c89aa426cd664cfdaf799d2462",
+          "option": "via-skogarstrond"
+        },
+        "status": 200,
+        "available": true
+      }
+    ]
+  }
+]
