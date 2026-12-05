@@ -1,5 +1,6 @@
 // #493: a retained Road 72 approach onto the existing directed Ring Road.
 import crypto from "node:crypto";
+import { blonduosEndpoint } from "./blonduosEndpoint.js";
 import { loadHvammstangiRegionDataset } from "./hvammstangiRegionDataset.js";
 import { loadBolungarvikRegionDataset } from "./bolungarvikRegionDataset.js";
 import { loadThingeyriRegionDataset } from "./thingeyriRegionDataset.js";
@@ -65,7 +66,7 @@ export function composeRetainedRingCandidates({ ds, junction, localLeg = null, f
     const g = assembleSnaefellsnesLegs(forward ? [...(localLeg ? [localLeg] : []), ...remaining] : [...remaining, ...(localLeg ? [localLeg] : [])]);
     if (g && (!candidates.has(id) || g.lengthM < candidates.get(id).lengthM)) candidates.set(id, g);
   }
-  if (RING_PLACE_IDS.has(other) || other === "akranes" || other === "hvammstangi") {
+  if (RING_PLACE_IDS.has(other) || other === "akranes" || other === "hvammstangi" || other === "blonduos") {
     for (const option of ["south", "north"]) {
       // N-cut names describe the old cut policy, not compass directions here.
       const id = option === "north" ? "via-holtavorduheidi" : "via-akureyri";
@@ -75,7 +76,7 @@ export function composeRetainedRingCandidates({ ds, junction, localLeg = null, f
       } else {
         const hv = other === "hvammstangi" ? loadHvammstangiRegionDataset() : null;
         const hvJunction = hv ? hvammstangiJunction(ds.ring) : null;
-        const target = hv ? hvJunction.ring : other === "borgarnes" ? borgarnesEndpointPoint(ds.ring) : other;
+        const target = hv ? hvJunction.ring : other === "blonduos" ? blonduosEndpoint(ds.ring) : other === "borgarnes" ? borgarnesEndpointPoint(ds.ring) : other;
         const fn = option === "south" ? composeSouthViaNCut : composeNorthViaNCut;
         const g = forward ? fn(junction.ring, target, ds.ring) : fn(target, junction.ring, ds.ring);
         if (g.status !== "geometry_only") continue;
@@ -87,7 +88,7 @@ export function composeRetainedRingCandidates({ ds, junction, localLeg = null, f
           // This short northern pair traverses neither Akureyri nor Holtavörðuheiði.
           const actualId = option === "south" ? "direct" : id;
           add(actualId, forward ? [ringLeg, hvLeg] : [hvLeg, ringLeg]);
-        } else add(id, [ringLeg]);
+        } else add(other === "blonduos" && option === "south" ? "direct" : id, [ringLeg]);
       }
     }
   } else {

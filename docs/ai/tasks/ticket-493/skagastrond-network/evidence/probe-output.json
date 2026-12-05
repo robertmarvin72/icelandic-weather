@@ -1,0 +1,414 @@
+{
+  "source": {
+    "file": "docs/ai/tasks/ticket-501/owner-packages-2026-11-19/vegagerdin-ids/Vegagerdin-faerdferlar-WGS84.geojson",
+    "sha256": "cab197ad1bdff7d020a782418bb7dfbd7f44297d1e3875d13c36a8a9f57488f2"
+  },
+  "selection": {
+    "status": "SELECTED_PRODUCT_APPROACH",
+    "selection_basis": "MAP_PRODUCT_APPROVED_VIA_PROMPT",
+    "source": {
+      "database": "acquisition-raw",
+      "idferill": 2455,
+      "stored_field": "end",
+      "file": "docs/ai/tasks/ticket-500/acquisition/samples/raw-BATCH-5.json",
+      "sha256": "51389c9224cdf898f858d639517d1240d5383738ab4229095d966b7d62fabbe6",
+      "objectid": 5451,
+      "tier": -1
+    },
+    "wgs84": {
+      "latitude": 65.82381799,
+      "longitude": -20.29628289,
+      "crs": "EPSG:4326"
+    },
+    "access_status": "EXACT_GAP",
+    "approach_is": "Punktur við Fellsbraut og austari byggð á Skagaströnd.",
+    "approach_en": "Point at Fellsbraut and the eastern part of the settlement in Skagaströnd.",
+    "map_recommendation_reason": "Vörupunktur valinn eftir Ripley kortaskoðun (MAP_PRODUCT_APPROVED_VIA_PROMPT); retained source-hnútur IDFERILL 2455 (OBJECTID 5451, tier -1, end). Kortastoð er fyrir vöruval, ekki staðfesting á ytri graph-tengingu, akstursstefnu eða bæjarmörkum. Access_status EXACT_GAP.",
+    "map_reference": "docs/ai/tasks/ticket-500/remaining-map-selection/map-review.md",
+    "map_observation": {
+      "source_role": "RIPLEY_VISUAL_CHECK",
+      "url": "https://www.openstreetmap.org/?mlat=65.82381799&mlon=-20.29628289#map=15/65.825/-20.302",
+      "observation": "Á Skagastrandarvegi74/Fellsbraut við byggðina, fremur en fjarlægri73/74-tengingu."
+    }
+  },
+  "endpoint": {
+    "placeId": "skagastrond",
+    "x": 440739.96015432,
+    "y": 592457.5621435642
+  },
+  "endpointEvidence": {
+    "approvedObjectId": 5451,
+    "approvedTier": -1,
+    "approvedVertices": 4,
+    "ownerObjectId": 4353,
+    "ownerTier": 0,
+    "ownerVertices": 2,
+    "sourceZ": 0
+  },
+  "junction": {
+    "local": {
+      "x": 441960.3011049293,
+      "y": 574607.986967138,
+      "z": 0
+    },
+    "ring": {
+      "x": 441960.3011,
+      "y": 574607.9849,
+      "z": 52.6631
+    },
+    "ringSourceId": 2423,
+    "ringVertexIndex": 1,
+    "alsoSourceId": 2456,
+    "alsoVertexIndex": 0,
+    "gapM": 0.002067143852482661
+  },
+  "localLengthM": 20620.215784138112,
+  "eastern73Gap": {
+    "fromSourceId": 2944,
+    "toSourceId": 2932,
+    "gapM": 0.06742657111244653,
+    "directBridgeFound": false
+  },
+  "additions": [
+    {
+      "sourceId": 2455,
+      "objectid": 4353,
+      "idbutur": 908740037,
+      "vertices": 2
+    },
+    {
+      "sourceId": 2422,
+      "objectid": 3740,
+      "idbutur": 908740037,
+      "vertices": 36
+    },
+    {
+      "sourceId": 2421,
+      "objectid": 3739,
+      "idbutur": 908200037,
+      "vertices": 36
+    }
+  ],
+  "rows": [
+    {
+      "from": "skagastrond",
+      "to": "reykjavik-raudavatn",
+      "default": "n-cut-policy",
+      "offered": [
+        "n-cut-policy"
+      ],
+      "candidates": [
+        {
+          "id": "n-cut-policy",
+          "lengthM": 252296.6699627572,
+          "status": "geometry_only"
+        },
+        {
+          "id": "uncut-policy",
+          "lengthM": 1070258.1447247725,
+          "status": "geometry_only"
+        }
+      ]
+    },
+    {
+      "from": "reykjavik-raudavatn",
+      "to": "skagastrond",
+      "default": "n-cut-policy",
+      "offered": [
+        "n-cut-policy"
+      ],
+      "candidates": [
+        {
+          "id": "n-cut-policy",
+          "lengthM": 252122.4185565329,
+          "status": "geometry_only"
+        },
+        {
+          "id": "uncut-policy",
+          "lengthM": 1070152.5240510632,
+          "status": "geometry_only"
+        }
+      ]
+    },
+    {
+      "from": "skagastrond",
+      "to": "selfoss",
+      "default": "n-cut-policy",
+      "offered": [
+        "n-cut-policy"
+      ],
+      "candidates": [
+        {
+          "id": "n-cut-policy",
+          "lengthM": 297278.80892279075,
+          "status": "geometry_only"
+        },
+        {
+          "id": "uncut-policy",
+          "lengthM": 1025156.3352221696,
+          "status": "geometry_only"
+        }
+      ]
+    },
+    {
+      "from": "selfoss",
+      "to": "skagastrond",
+      "default": "n-cut-policy",
+      "offered": [
+        "n-cut-policy"
+      ],
+      "candidates": [
+        {
+          "id": "n-cut-policy",
+          "lengthM": 297221.59664107714,
+          "status": "geometry_only"
+        },
+        {
+          "id": "uncut-policy",
+          "lengthM": 1025167.7536729708,
+          "status": "geometry_only"
+        }
+      ]
+    },
+    {
+      "from": "skagastrond",
+      "to": "hella",
+      "default": "n-cut-policy",
+      "offered": [
+        "n-cut-policy"
+      ],
+      "candidates": [
+        {
+          "id": "n-cut-policy",
+          "lengthM": 332975.350478239,
+          "status": "geometry_only"
+        },
+        {
+          "id": "uncut-policy",
+          "lengthM": 989512.6637780891,
+          "status": "geometry_only"
+        }
+      ]
+    },
+    {
+      "from": "hella",
+      "to": "skagastrond",
+      "default": "n-cut-policy",
+      "offered": [
+        "n-cut-policy"
+      ],
+      "candidates": [
+        {
+          "id": "n-cut-policy",
+          "lengthM": 332867.7740905686,
+          "status": "geometry_only"
+        },
+        {
+          "id": "uncut-policy",
+          "lengthM": 989477.5898424484,
+          "status": "geometry_only"
+        }
+      ]
+    },
+    {
+      "from": "skagastrond",
+      "to": "egilsstadir",
+      "default": "uncut-policy",
+      "offered": [
+        "uncut-policy"
+      ],
+      "candidates": [
+        {
+          "id": "uncut-policy",
+          "lengthM": 404488.8575936506,
+          "status": "geometry_only"
+        },
+        {
+          "id": "n-cut-policy",
+          "lengthM": 917957.7050021109,
+          "status": "geometry_only"
+        }
+      ]
+    },
+    {
+      "from": "egilsstadir",
+      "to": "skagastrond",
+      "default": "uncut-policy",
+      "offered": [
+        "uncut-policy"
+      ],
+      "candidates": [
+        {
+          "id": "uncut-policy",
+          "lengthM": 404488.8575936506,
+          "status": "geometry_only"
+        },
+        {
+          "id": "n-cut-policy",
+          "lengthM": 917889.0742695963,
+          "status": "geometry_only"
+        }
+      ]
+    },
+    {
+      "from": "skagastrond",
+      "to": "seydisfjordur",
+      "default": "uncut-policy",
+      "offered": [
+        "uncut-policy"
+      ],
+      "candidates": [
+        {
+          "id": "uncut-policy",
+          "lengthM": 428637.7184745927,
+          "status": "geometry_only"
+        },
+        {
+          "id": "n-cut-policy",
+          "lengthM": 942106.5658830531,
+          "status": "geometry_only"
+        }
+      ]
+    },
+    {
+      "from": "seydisfjordur",
+      "to": "skagastrond",
+      "default": "uncut-policy",
+      "offered": [
+        "uncut-policy"
+      ],
+      "candidates": [
+        {
+          "id": "uncut-policy",
+          "lengthM": 428637.71847459284,
+          "status": "geometry_only"
+        },
+        {
+          "id": "n-cut-policy",
+          "lengthM": 942037.9351505383,
+          "status": "geometry_only"
+        }
+      ]
+    },
+    {
+      "from": "skagastrond",
+      "to": "borgarnes",
+      "default": "n-cut-policy",
+      "offered": [
+        "n-cut-policy"
+      ],
+      "candidates": [
+        {
+          "id": "n-cut-policy",
+          "lengthM": 185685.279982018,
+          "status": "geometry_only"
+        },
+        {
+          "id": "uncut-policy",
+          "lengthM": 1136709.3664013331,
+          "status": "geometry_only"
+        }
+      ]
+    },
+    {
+      "from": "borgarnes",
+      "to": "skagastrond",
+      "default": "n-cut-policy",
+      "offered": [
+        "n-cut-policy"
+      ],
+      "candidates": [
+        {
+          "id": "n-cut-policy",
+          "lengthM": 185672.10632951366,
+          "status": "geometry_only"
+        },
+        {
+          "id": "uncut-policy",
+          "lengthM": 1136764.8234813432,
+          "status": "geometry_only"
+        }
+      ]
+    },
+    {
+      "from": "skagastrond",
+      "to": "blonduos",
+      "default": "uncut-policy",
+      "offered": [
+        "uncut-policy"
+      ],
+      "candidates": [
+        {
+          "id": "uncut-policy",
+          "lengthM": 21951.671310002304,
+          "status": "geometry_only"
+        },
+        {
+          "id": "n-cut-policy",
+          "lengthM": 1300426.2605532447,
+          "status": "geometry_only"
+        }
+      ]
+    },
+    {
+      "from": "blonduos",
+      "to": "skagastrond",
+      "default": "uncut-policy",
+      "offered": [
+        "uncut-policy"
+      ],
+      "candidates": [
+        {
+          "id": "uncut-policy",
+          "lengthM": 21951.671310002297,
+          "status": "geometry_only"
+        },
+        {
+          "id": "n-cut-policy",
+          "lengthM": 1300494.8912857587,
+          "status": "geometry_only"
+        }
+      ]
+    },
+    {
+      "from": "skagastrond",
+      "to": "hvammstangi",
+      "default": "uncut-policy",
+      "offered": [
+        "uncut-policy"
+      ],
+      "candidates": [
+        {
+          "id": "uncut-policy",
+          "lengthM": 78796.54381171467,
+          "status": "geometry_only"
+        },
+        {
+          "id": "n-cut-policy",
+          "lengthM": 1255270.9402474782,
+          "status": "geometry_only"
+        }
+      ]
+    },
+    {
+      "from": "hvammstangi",
+      "to": "skagastrond",
+      "default": "uncut-policy",
+      "offered": [
+        "uncut-policy"
+      ],
+      "candidates": [
+        {
+          "id": "uncut-policy",
+          "lengthM": 78796.54381171466,
+          "status": "geometry_only"
+        },
+        {
+          "id": "n-cut-policy",
+          "lengthM": 1255339.5709799922,
+          "status": "geometry_only"
+        }
+      ]
+    }
+  ]
+}

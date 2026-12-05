@@ -1,3 +1,4 @@
+import { isSkagastrondPair, isValidSkagastrondOption, resolveSkagastrondGeometry, skagastrondForecastPoints } from "./_lib/winterRoute/skagastrondNetworkRoute.js";
 import { isBlonduosPair, isValidBlonduosOption, resolveBlonduosGeometry, blonduosForecastPoints } from "./_lib/winterRoute/blonduosNetworkRoute.js";
 import { isHvammstangiPair, isValidHvammstangiOption, resolveHvammstangiGeometry, hvammstangiForecastPoints } from "./_lib/winterRoute/hvammstangiNetworkRoute.js";
 import { isDrangsnesPair, isValidDrangsnesOption, resolveDrangsnesGeometry, drangsnesForecastPoints } from "./_lib/winterRoute/drangsnesNetworkRoute.js";
@@ -306,6 +307,7 @@ export default async function handler(req, res) {
     }
 
     if (isBildudalurPair(from,to) && !isValidBildudalurOption(rawOption)) return res.status(400).json({error:"invalid_option",field:"option"});
+    if (isSkagastrondPair(from,to) && !isValidSkagastrondOption(rawOption)) return res.status(400).json({error:"invalid_option",field:"option"});
     if (isBlonduosPair(from,to) && !isValidBlonduosOption(rawOption)) return res.status(400).json({error:"invalid_option",field:"option"});
     if (isHvammstangiPair(from,to) && !isValidHvammstangiOption(rawOption)) return res.status(400).json({error:"invalid_option",field:"option"});
     if (isDrangsnesPair(from,to) && !isValidDrangsnesOption(rawOption)) return res.status(400).json({error:"invalid_option",field:"option"});
@@ -373,6 +375,13 @@ export default async function handler(req, res) {
       if(geo.ok) {
         cacheKey = `winter-route-data:bildudalur:${from}|${to}|${rawOption}|${geo.geometryId}`;
         displayPoints = bildudalurForecastPoints(geo.pointIds);
+        canonicalPoints = [...displayPoints].sort((a,b)=>a.id.localeCompare(b.id));
+      }
+    } else if (isSkagastrondPair(from,to)) {
+      geo = resolveSkagastrondGeometry(from,to,rawOption);
+      if(geo.ok) {
+        cacheKey = `winter-route-data:skagastrond:${from}|${to}|${rawOption}|${geo.geometryId}`;
+        displayPoints = skagastrondForecastPoints(geo.pointIds);
         canonicalPoints = [...displayPoints].sort((a,b)=>a.id.localeCompare(b.id));
       }
     } else if (isBlonduosPair(from,to)) {
@@ -553,6 +562,7 @@ export default async function handler(req, res) {
       sudavikVersion: geo.sudavikVersion,
       bolungarvikVersion: geo.bolungarvikVersion,
       bildudalurVersion: geo.bildudalurVersion,
+      skagastrondVersion: geo.skagastrondVersion,
       blonduosVersion: geo.blonduosVersion,
       hvammstangiVersion: geo.hvammstangiVersion,
       drangsnesVersion: geo.drangsnesVersion,
