@@ -1,0 +1,1036 @@
+{
+  "source": {
+    "file": "docs/ai/tasks/ticket-501/owner-packages-2026-11-19/vegagerdin-ids/Vegagerdin-faerdferlar-WGS84.geojson",
+    "sha256": "cab197ad1bdff7d020a782418bb7dfbd7f44297d1e3875d13c36a8a9f57488f2",
+    "idferill": 2477,
+    "objectid": 4395,
+    "tier": 0,
+    "endpoint": "END"
+  },
+  "selection": {
+    "status": "SELECTED_PRODUCT_APPROACH",
+    "selection_basis": "MAP_RECOMMENDATION_APPROVED_VIA_PROMPT",
+    "source": {
+      "database": "approach-analysis",
+      "idferill": 2477,
+      "stored_field": "end"
+    },
+    "wgs84": {
+      "latitude": 65.55340044,
+      "longitude": -19.44533505,
+      "crs": "EPSG:4326"
+    },
+    "access_status": "EXACT_GAP",
+    "approach_is": "Nyrðri punktur við gatnamót í byggðinni.",
+    "approach_en": "Northern point at the junction within the settlement.",
+    "map_recommendation_reason": "Nyrðri punkturinn við gatnamót í byggðinni, nær þjónustu og bæjarheitinu á korti.",
+    "map_reference": "docs/ai/tasks/ticket-500/approaches/plain-language-recommendations.md"
+  },
+  "runtime": {
+    "sourceId": 2477,
+    "objectid": 1356,
+    "evidenceRef": "wfs-vegnr1-all.json#IDFERILL=2477&OBJECTID=1356&tier=2",
+    "pilotSource": "docs/ai/tasks/ticket-483/samples/wfs-vegnr1-all.json",
+    "pilotSourceSha256": "305f60d6f1f17918c058cbd047735681e56d6f9aad99f9e16f50de9419d6983a",
+    "tier": 2,
+    "vertexIndex": 1,
+    "vertex": {
+      "x": 479427.6842,
+      "y": 561770.4759,
+      "z": 20.3519
+    },
+    "also": {
+      "sourceId": 2734,
+      "vertexIndex": 0
+    },
+    "datasetVersion": "f64c379cd8d029922c705bb14a9fa61b0f340358aa29235a7bf4cd639858f92a"
+  },
+  "projected": {
+    "x": 479427.6844367865,
+    "y": 561770.4783257172
+  },
+  "projectionGapM": 0.002437246751847579,
+  "existingPoints": [],
+  "directions": 52,
+  "compositions": 86,
+  "rows": [
+    {
+      "from": "varmahlid",
+      "to": "stykkisholmur",
+      "default": "via-skogarstrond",
+      "offered": [
+        "via-skogarstrond",
+        "via-vegamot"
+      ],
+      "candidates": [
+        {
+          "id": "via-vegamot",
+          "lengthM": 308696.2879622156
+        },
+        {
+          "id": "via-skogarstrond",
+          "lengthM": 285464.0126304892
+        }
+      ]
+    },
+    {
+      "from": "stykkisholmur",
+      "to": "varmahlid",
+      "default": "via-skogarstrond",
+      "offered": [
+        "via-skogarstrond",
+        "via-vegamot"
+      ],
+      "candidates": [
+        {
+          "id": "via-vegamot",
+          "lengthM": 308683.1143097114
+        },
+        {
+          "id": "via-skogarstrond",
+          "lengthM": 285464.0126304892
+        }
+      ]
+    },
+    {
+      "from": "varmahlid",
+      "to": "grundarfjordur",
+      "default": "via-skogarstrond",
+      "offered": [
+        "via-skogarstrond",
+        "via-vegamot"
+      ],
+      "candidates": [
+        {
+          "id": "via-vegamot",
+          "lengthM": 314948.67136439844
+        },
+        {
+          "id": "via-skogarstrond",
+          "lengthM": 306567.6752849417
+        }
+      ]
+    },
+    {
+      "from": "grundarfjordur",
+      "to": "varmahlid",
+      "default": "via-skogarstrond",
+      "offered": [
+        "via-skogarstrond",
+        "via-vegamot"
+      ],
+      "candidates": [
+        {
+          "id": "via-vegamot",
+          "lengthM": 314935.49771189416
+        },
+        {
+          "id": "via-skogarstrond",
+          "lengthM": 306567.6752849417
+        }
+      ]
+    },
+    {
+      "from": "varmahlid",
+      "to": "olafsvik",
+      "default": "via-skogarstrond",
+      "offered": [
+        "via-skogarstrond",
+        "via-vegamot"
+      ],
+      "candidates": [
+        {
+          "id": "via-vegamot",
+          "lengthM": 333136.93639547675
+        },
+        {
+          "id": "via-skogarstrond",
+          "lengthM": 332635.6807442319
+        }
+      ]
+    },
+    {
+      "from": "olafsvik",
+      "to": "varmahlid",
+      "default": "via-skogarstrond",
+      "offered": [
+        "via-skogarstrond",
+        "via-vegamot"
+      ],
+      "candidates": [
+        {
+          "id": "via-vegamot",
+          "lengthM": 333123.76274297247
+        },
+        {
+          "id": "via-skogarstrond",
+          "lengthM": 332635.6807442319
+        }
+      ]
+    },
+    {
+      "from": "varmahlid",
+      "to": "reykjavik-raudavatn",
+      "default": "via-holtavorduheidi",
+      "offered": [
+        "via-holtavorduheidi"
+      ],
+      "candidates": [
+        {
+          "id": "via-akureyri",
+          "lengthM": 1001430.2506221764
+        },
+        {
+          "id": "via-holtavorduheidi",
+          "lengthM": 279884.1324970771
+        }
+      ]
+    },
+    {
+      "from": "reykjavik-raudavatn",
+      "to": "varmahlid",
+      "default": "via-holtavorduheidi",
+      "offered": [
+        "via-holtavorduheidi"
+      ],
+      "candidates": [
+        {
+          "id": "via-akureyri",
+          "lengthM": 1001324.629948467
+        },
+        {
+          "id": "via-holtavorduheidi",
+          "lengthM": 279709.8810908529
+        }
+      ]
+    },
+    {
+      "from": "varmahlid",
+      "to": "selfoss",
+      "default": "via-holtavorduheidi",
+      "offered": [
+        "via-holtavorduheidi"
+      ],
+      "candidates": [
+        {
+          "id": "via-akureyri",
+          "lengthM": 956328.4411195737
+        },
+        {
+          "id": "via-holtavorduheidi",
+          "lengthM": 324866.27145711065
+        }
+      ]
+    },
+    {
+      "from": "selfoss",
+      "to": "varmahlid",
+      "default": "via-holtavorduheidi",
+      "offered": [
+        "via-holtavorduheidi"
+      ],
+      "candidates": [
+        {
+          "id": "via-akureyri",
+          "lengthM": 956339.8595703747
+        },
+        {
+          "id": "via-holtavorduheidi",
+          "lengthM": 324809.05917539704
+        }
+      ]
+    },
+    {
+      "from": "varmahlid",
+      "to": "hella",
+      "default": "via-holtavorduheidi",
+      "offered": [
+        "via-holtavorduheidi"
+      ],
+      "candidates": [
+        {
+          "id": "via-akureyri",
+          "lengthM": 920684.7696754931
+        },
+        {
+          "id": "via-holtavorduheidi",
+          "lengthM": 360562.8130125589
+        }
+      ]
+    },
+    {
+      "from": "hella",
+      "to": "varmahlid",
+      "default": "via-holtavorduheidi",
+      "offered": [
+        "via-holtavorduheidi"
+      ],
+      "candidates": [
+        {
+          "id": "via-akureyri",
+          "lengthM": 920649.6957398523
+        },
+        {
+          "id": "via-holtavorduheidi",
+          "lengthM": 360455.2366248885
+        }
+      ]
+    },
+    {
+      "from": "varmahlid",
+      "to": "egilsstadir",
+      "default": "via-akureyri",
+      "offered": [
+        "via-akureyri"
+      ],
+      "candidates": [
+        {
+          "id": "via-akureyri",
+          "lengthM": 335660.96349105454
+        },
+        {
+          "id": "via-holtavorduheidi",
+          "lengthM": 945545.1675364309
+        }
+      ]
+    },
+    {
+      "from": "egilsstadir",
+      "to": "varmahlid",
+      "default": "via-akureyri",
+      "offered": [
+        "via-akureyri"
+      ],
+      "candidates": [
+        {
+          "id": "via-akureyri",
+          "lengthM": 335660.9634910544
+        },
+        {
+          "id": "via-holtavorduheidi",
+          "lengthM": 945476.5368039163
+        }
+      ]
+    },
+    {
+      "from": "varmahlid",
+      "to": "seydisfjordur",
+      "default": "via-akureyri",
+      "offered": [
+        "via-akureyri"
+      ],
+      "candidates": [
+        {
+          "id": "via-akureyri",
+          "lengthM": 359809.8243719967
+        },
+        {
+          "id": "via-holtavorduheidi",
+          "lengthM": 969694.0284173731
+        }
+      ]
+    },
+    {
+      "from": "seydisfjordur",
+      "to": "varmahlid",
+      "default": "via-akureyri",
+      "offered": [
+        "via-akureyri"
+      ],
+      "candidates": [
+        {
+          "id": "via-akureyri",
+          "lengthM": 359809.8243719967
+        },
+        {
+          "id": "via-holtavorduheidi",
+          "lengthM": 969625.3976848584
+        }
+      ]
+    },
+    {
+      "from": "varmahlid",
+      "to": "borgarnes",
+      "default": "via-holtavorduheidi",
+      "offered": [
+        "via-holtavorduheidi"
+      ],
+      "candidates": [
+        {
+          "id": "via-akureyri",
+          "lengthM": 1067881.4722987365
+        },
+        {
+          "id": "via-holtavorduheidi",
+          "lengthM": 213272.7425163379
+        }
+      ]
+    },
+    {
+      "from": "borgarnes",
+      "to": "varmahlid",
+      "default": "via-holtavorduheidi",
+      "offered": [
+        "via-holtavorduheidi"
+      ],
+      "candidates": [
+        {
+          "id": "via-akureyri",
+          "lengthM": 1067936.9293787472
+        },
+        {
+          "id": "via-holtavorduheidi",
+          "lengthM": 213259.5688638336
+        }
+      ]
+    },
+    {
+      "from": "varmahlid",
+      "to": "akranes",
+      "default": "via-holtavorduheidi",
+      "offered": [
+        "via-holtavorduheidi"
+      ],
+      "candidates": [
+        {
+          "id": "via-akureyri",
+          "lengthM": 1042133.0948748557
+        },
+        {
+          "id": "via-holtavorduheidi",
+          "lengthM": 250076.84934610975
+        }
+      ]
+    },
+    {
+      "from": "akranes",
+      "to": "varmahlid",
+      "default": "via-holtavorduheidi",
+      "offered": [
+        "via-holtavorduheidi"
+      ],
+      "candidates": [
+        {
+          "id": "via-akureyri",
+          "lengthM": 1042156.2880035487
+        },
+        {
+          "id": "via-holtavorduheidi",
+          "lengthM": 250063.67569360553
+        }
+      ]
+    },
+    {
+      "from": "varmahlid",
+      "to": "budardalur",
+      "default": "via-baulan",
+      "offered": [
+        "via-baulan",
+        "via-hrutafjordur"
+      ],
+      "candidates": [
+        {
+          "id": "via-baulan",
+          "lengthM": 220939.81473282122
+        },
+        {
+          "id": "via-hrutafjordur",
+          "lengthM": 305636.69630019687
+        }
+      ]
+    },
+    {
+      "from": "budardalur",
+      "to": "varmahlid",
+      "default": "via-baulan",
+      "offered": [
+        "via-baulan",
+        "via-hrutafjordur"
+      ],
+      "candidates": [
+        {
+          "id": "via-baulan",
+          "lengthM": 220939.81473282122
+        },
+        {
+          "id": "via-hrutafjordur",
+          "lengthM": 305636.6963001968
+        }
+      ]
+    },
+    {
+      "from": "varmahlid",
+      "to": "flokalundur",
+      "default": "via-hrutafjordur",
+      "offered": [
+        "via-hrutafjordur",
+        "via-baulan"
+      ],
+      "candidates": [
+        {
+          "id": "via-baulan",
+          "lengthM": 393414.0375688368
+        },
+        {
+          "id": "via-hrutafjordur",
+          "lengthM": 381826.008960452
+        }
+      ]
+    },
+    {
+      "from": "flokalundur",
+      "to": "varmahlid",
+      "default": "via-hrutafjordur",
+      "offered": [
+        "via-hrutafjordur",
+        "via-baulan"
+      ],
+      "candidates": [
+        {
+          "id": "via-baulan",
+          "lengthM": 393414.03756883676
+        },
+        {
+          "id": "via-hrutafjordur",
+          "lengthM": 381826.00896045193
+        }
+      ]
+    },
+    {
+      "from": "varmahlid",
+      "to": "isafjordur",
+      "default": "via-hrutafjordur",
+      "offered": [
+        "via-hrutafjordur",
+        "via-baulan"
+      ],
+      "candidates": [
+        {
+          "id": "via-baulan",
+          "lengthM": 481032.58587297855
+        },
+        {
+          "id": "via-hrutafjordur",
+          "lengthM": 460490.0011375578
+        }
+      ]
+    },
+    {
+      "from": "isafjordur",
+      "to": "varmahlid",
+      "default": "via-hrutafjordur",
+      "offered": [
+        "via-hrutafjordur",
+        "via-baulan"
+      ],
+      "candidates": [
+        {
+          "id": "via-baulan",
+          "lengthM": 481032.58587297844
+        },
+        {
+          "id": "via-hrutafjordur",
+          "lengthM": 460490.0011375578
+        }
+      ]
+    },
+    {
+      "from": "varmahlid",
+      "to": "holmavik",
+      "default": "via-hrutafjordur",
+      "offered": [
+        "via-hrutafjordur",
+        "via-baulan"
+      ],
+      "candidates": [
+        {
+          "id": "via-baulan",
+          "lengthM": 299637.585277878
+        },
+        {
+          "id": "via-hrutafjordur",
+          "lengthM": 238387.85760099147
+        }
+      ]
+    },
+    {
+      "from": "holmavik",
+      "to": "varmahlid",
+      "default": "via-hrutafjordur",
+      "offered": [
+        "via-hrutafjordur",
+        "via-baulan"
+      ],
+      "candidates": [
+        {
+          "id": "via-baulan",
+          "lengthM": 299637.585277878
+        },
+        {
+          "id": "via-hrutafjordur",
+          "lengthM": 238387.85760099144
+        }
+      ]
+    },
+    {
+      "from": "varmahlid",
+      "to": "patreksfjordur",
+      "default": "via-hrutafjordur",
+      "offered": [
+        "via-hrutafjordur",
+        "via-baulan"
+      ],
+      "candidates": [
+        {
+          "id": "via-baulan",
+          "lengthM": 454814.1365339578
+        },
+        {
+          "id": "via-hrutafjordur",
+          "lengthM": 443226.1079255729
+        }
+      ]
+    },
+    {
+      "from": "patreksfjordur",
+      "to": "varmahlid",
+      "default": "via-hrutafjordur",
+      "offered": [
+        "via-hrutafjordur",
+        "via-baulan"
+      ],
+      "candidates": [
+        {
+          "id": "via-baulan",
+          "lengthM": 454814.1365339578
+        },
+        {
+          "id": "via-hrutafjordur",
+          "lengthM": 443226.107925573
+        }
+      ]
+    },
+    {
+      "from": "varmahlid",
+      "to": "talknafjordur",
+      "default": "via-hrutafjordur",
+      "offered": [
+        "via-hrutafjordur",
+        "via-baulan"
+      ],
+      "candidates": [
+        {
+          "id": "via-baulan",
+          "lengthM": 454293.8926878987
+        },
+        {
+          "id": "via-hrutafjordur",
+          "lengthM": 442705.8640795138
+        }
+      ]
+    },
+    {
+      "from": "talknafjordur",
+      "to": "varmahlid",
+      "default": "via-hrutafjordur",
+      "offered": [
+        "via-hrutafjordur",
+        "via-baulan"
+      ],
+      "candidates": [
+        {
+          "id": "via-baulan",
+          "lengthM": 454293.8926878987
+        },
+        {
+          "id": "via-hrutafjordur",
+          "lengthM": 442705.86407951394
+        }
+      ]
+    },
+    {
+      "from": "varmahlid",
+      "to": "sudavik",
+      "default": "via-hrutafjordur",
+      "offered": [
+        "via-hrutafjordur",
+        "via-baulan"
+      ],
+      "candidates": [
+        {
+          "id": "via-baulan",
+          "lengthM": 496027.5881129253
+        },
+        {
+          "id": "via-hrutafjordur",
+          "lengthM": 439234.2513501353
+        }
+      ]
+    },
+    {
+      "from": "sudavik",
+      "to": "varmahlid",
+      "default": "via-hrutafjordur",
+      "offered": [
+        "via-hrutafjordur",
+        "via-baulan"
+      ],
+      "candidates": [
+        {
+          "id": "via-baulan",
+          "lengthM": 496027.5881129252
+        },
+        {
+          "id": "via-hrutafjordur",
+          "lengthM": 439234.2513501352
+        }
+      ]
+    },
+    {
+      "from": "varmahlid",
+      "to": "bolungarvik",
+      "default": "via-hrutafjordur",
+      "offered": [
+        "via-hrutafjordur",
+        "via-baulan"
+      ],
+      "candidates": [
+        {
+          "id": "via-baulan",
+          "lengthM": 491542.3384365756
+        },
+        {
+          "id": "via-hrutafjordur",
+          "lengthM": 470999.75370115484
+        }
+      ]
+    },
+    {
+      "from": "bolungarvik",
+      "to": "varmahlid",
+      "default": "via-hrutafjordur",
+      "offered": [
+        "via-hrutafjordur",
+        "via-baulan"
+      ],
+      "candidates": [
+        {
+          "id": "via-baulan",
+          "lengthM": 491542.3384365755
+        },
+        {
+          "id": "via-hrutafjordur",
+          "lengthM": 470999.75370115484
+        }
+      ]
+    },
+    {
+      "from": "varmahlid",
+      "to": "thingeyri",
+      "default": "via-hrutafjordur",
+      "offered": [
+        "via-hrutafjordur",
+        "via-baulan"
+      ],
+      "candidates": [
+        {
+          "id": "via-baulan",
+          "lengthM": 448246.8362109427
+        },
+        {
+          "id": "via-hrutafjordur",
+          "lengthM": 436658.80760255794
+        }
+      ]
+    },
+    {
+      "from": "thingeyri",
+      "to": "varmahlid",
+      "default": "via-hrutafjordur",
+      "offered": [
+        "via-hrutafjordur",
+        "via-baulan"
+      ],
+      "candidates": [
+        {
+          "id": "via-baulan",
+          "lengthM": 448246.8362109427
+        },
+        {
+          "id": "via-hrutafjordur",
+          "lengthM": 436658.80760255794
+        }
+      ]
+    },
+    {
+      "from": "varmahlid",
+      "to": "bildudalur",
+      "default": "airport63:via-hrutafjordur",
+      "offered": [
+        "airport63:via-hrutafjordur",
+        "airport63:via-baulan",
+        "halfdan:via-hrutafjordur",
+        "halfdan:via-baulan"
+      ],
+      "candidates": [
+        {
+          "id": "halfdan:via-baulan",
+          "lengthM": 480805.67271472455
+        },
+        {
+          "id": "halfdan:via-hrutafjordur",
+          "lengthM": 469217.64410633966
+        },
+        {
+          "id": "airport63:via-baulan",
+          "lengthM": 436861.6336965249
+        },
+        {
+          "id": "airport63:via-hrutafjordur",
+          "lengthM": 425273.60508814
+        }
+      ]
+    },
+    {
+      "from": "bildudalur",
+      "to": "varmahlid",
+      "default": "airport63:via-hrutafjordur",
+      "offered": [
+        "airport63:via-hrutafjordur",
+        "airport63:via-baulan",
+        "halfdan:via-hrutafjordur",
+        "halfdan:via-baulan"
+      ],
+      "candidates": [
+        {
+          "id": "halfdan:via-baulan",
+          "lengthM": 480805.67271472444
+        },
+        {
+          "id": "halfdan:via-hrutafjordur",
+          "lengthM": 469217.64410633966
+        },
+        {
+          "id": "airport63:via-baulan",
+          "lengthM": 436861.63369652483
+        },
+        {
+          "id": "airport63:via-hrutafjordur",
+          "lengthM": 425273.60508814
+        }
+      ]
+    },
+    {
+      "from": "varmahlid",
+      "to": "reykholar",
+      "default": "via-hrutafjordur",
+      "offered": [
+        "via-hrutafjordur",
+        "via-baulan"
+      ],
+      "candidates": [
+        {
+          "id": "via-baulan",
+          "lengthM": 295743.8413475785
+        },
+        {
+          "id": "via-hrutafjordur",
+          "lengthM": 284155.81273919373
+        }
+      ]
+    },
+    {
+      "from": "reykholar",
+      "to": "varmahlid",
+      "default": "via-hrutafjordur",
+      "offered": [
+        "via-hrutafjordur",
+        "via-baulan"
+      ],
+      "candidates": [
+        {
+          "id": "via-baulan",
+          "lengthM": 295743.8413475785
+        },
+        {
+          "id": "via-hrutafjordur",
+          "lengthM": 284155.8127391937
+        }
+      ]
+    },
+    {
+      "from": "varmahlid",
+      "to": "drangsnes",
+      "default": "via-hrutafjordur",
+      "offered": [
+        "via-hrutafjordur",
+        "via-baulan"
+      ],
+      "candidates": [
+        {
+          "id": "via-baulan",
+          "lengthM": 331326.9472692159
+        },
+        {
+          "id": "via-hrutafjordur",
+          "lengthM": 270077.21959232935
+        }
+      ]
+    },
+    {
+      "from": "drangsnes",
+      "to": "varmahlid",
+      "default": "via-hrutafjordur",
+      "offered": [
+        "via-hrutafjordur",
+        "via-baulan"
+      ],
+      "candidates": [
+        {
+          "id": "via-baulan",
+          "lengthM": 331326.94726921583
+        },
+        {
+          "id": "via-hrutafjordur",
+          "lengthM": 270077.21959232935
+        }
+      ]
+    },
+    {
+      "from": "varmahlid",
+      "to": "hvammstangi",
+      "default": "direct",
+      "offered": [
+        "direct"
+      ],
+      "candidates": [
+        {
+          "id": "direct",
+          "lengthM": 106384.0063460346
+        },
+        {
+          "id": "via-holtavorduheidi",
+          "lengthM": 1186443.0461448815
+        }
+      ]
+    },
+    {
+      "from": "hvammstangi",
+      "to": "varmahlid",
+      "default": "direct",
+      "offered": [
+        "direct"
+      ],
+      "candidates": [
+        {
+          "id": "direct",
+          "lengthM": 106384.0063460346
+        },
+        {
+          "id": "via-holtavorduheidi",
+          "lengthM": 1186511.6768773962
+        }
+      ]
+    },
+    {
+      "from": "varmahlid",
+      "to": "blonduos",
+      "default": "direct",
+      "offered": [
+        "direct"
+      ],
+      "candidates": [
+        {
+          "id": "direct",
+          "lengthM": 49539.13384432225
+        },
+        {
+          "id": "via-holtavorduheidi",
+          "lengthM": 1231598.366450648
+        }
+      ]
+    },
+    {
+      "from": "blonduos",
+      "to": "varmahlid",
+      "default": "direct",
+      "offered": [
+        "direct"
+      ],
+      "candidates": [
+        {
+          "id": "direct",
+          "lengthM": 49539.133844322256
+        },
+        {
+          "id": "via-holtavorduheidi",
+          "lengthM": 1231666.9971831627
+        }
+      ]
+    },
+    {
+      "from": "varmahlid",
+      "to": "skagastrond",
+      "default": "direct",
+      "offered": [
+        "direct"
+      ],
+      "candidates": [
+        {
+          "id": "direct",
+          "lengthM": 68827.89410259615
+        },
+        {
+          "id": "via-holtavorduheidi",
+          "lengthM": 1253550.0377606505
+        }
+      ]
+    },
+    {
+      "from": "skagastrond",
+      "to": "varmahlid",
+      "default": "direct",
+      "offered": [
+        "direct"
+      ],
+      "candidates": [
+        {
+          "id": "direct",
+          "lengthM": 68827.89410259618
+        },
+        {
+          "id": "via-holtavorduheidi",
+          "lengthM": 1253618.6684931652
+        }
+      ]
+    },
+    {
+      "from": "varmahlid",
+      "to": "saudarkrokur",
+      "default": "direct",
+      "offered": [
+        "direct"
+      ],
+      "candidates": [
+        {
+          "id": "direct",
+          "lengthM": 24373.055203708358
+        }
+      ]
+    },
+    {
+      "from": "saudarkrokur",
+      "to": "varmahlid",
+      "default": "direct",
+      "offered": [
+        "direct"
+      ],
+      "candidates": [
+        {
+          "id": "direct",
+          "lengthM": 24373.05520370836
+        }
+      ]
+    }
+  ]
+}

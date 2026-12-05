@@ -1,0 +1,35 @@
+[
+  {
+    "from": "varmahlid",
+    "to": "saudarkrokur",
+    "geometryStatus": "geometry_only",
+    "option": "direct",
+    "lengthM": 24373.055203708358,
+    "componentTiers": [
+      0
+    ],
+    "forecastAvailable": true,
+    "roadAvailable": true,
+    "pointIds": [
+      "varmahlid-route",
+      "saudarkrokur-route"
+    ]
+  },
+  {
+    "from": "varmahlid",
+    "to": "blonduos",
+    "geometryStatus": "geometry_only",
+    "option": "direct",
+    "lengthM": 49539.13384432225,
+    "componentTiers": [
+      2
+    ],
+    "forecastAvailable": true,
+    "roadAvailable": true,
+    "pointIds": [
+      "varmahlid-route",
+      "langidalur-route",
+      "blonduos-route"
+    ]
+  }
+]

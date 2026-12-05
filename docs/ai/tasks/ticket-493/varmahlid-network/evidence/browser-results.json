@@ -1,0 +1,176 @@
+[
+  {
+    "from": "varmahlid",
+    "to": "saudarkrokur",
+    "lang": "is",
+    "width": 360,
+    "pass": true,
+    "samePlace": true,
+    "options": 0,
+    "calls": [
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "varmahlid",
+          "to": "saudarkrokur"
+        },
+        "status": 200,
+        "selectedOption": "direct"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "varmahlid",
+          "to": "saudarkrokur",
+          "geometryId": "425e2a19ec066d88e478fdb109cd11f4",
+          "option": "direct"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "direct",
+        "pointIds": [
+          "varmahlid-route",
+          "saudarkrokur-route"
+        ]
+      },
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "saudarkrokur",
+          "to": "varmahlid"
+        },
+        "status": 200,
+        "selectedOption": "direct"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "saudarkrokur",
+          "to": "varmahlid",
+          "geometryId": "3bc5f47e5aa1836b92e84d372a2e2032",
+          "option": "direct"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "direct",
+        "pointIds": [
+          "saudarkrokur-route",
+          "varmahlid-route"
+        ]
+      }
+    ]
+  },
+  {
+    "from": "varmahlid",
+    "to": "stykkisholmur",
+    "lang": "en",
+    "width": 1280,
+    "pass": true,
+    "samePlace": true,
+    "options": 2,
+    "calls": [
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "varmahlid",
+          "to": "stykkisholmur"
+        },
+        "status": 200,
+        "selectedOption": "via-skogarstrond"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "varmahlid",
+          "to": "stykkisholmur",
+          "geometryId": "7ebbf156925365f5572ebba6ed7b7f5f",
+          "option": "via-skogarstrond"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "via-skogarstrond",
+        "pointIds": [
+          "varmahlid-route",
+          "langidalur-route",
+          "blonduos-route",
+          "gljufura-route",
+          "holtavorduheidi-route",
+          "nordura-route",
+          "brottubrekka-route",
+          "snaefellsnes-904340037-route",
+          "snaefellsnes-904320037-route",
+          "stykkisholmur-route"
+        ]
+      },
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "varmahlid",
+          "to": "stykkisholmur",
+          "option": "via-vegamot"
+        },
+        "status": 200,
+        "selectedOption": "via-vegamot"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "varmahlid",
+          "to": "stykkisholmur",
+          "geometryId": "8532706f912f41489ba5cd546adc96de",
+          "option": "via-vegamot"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "via-vegamot",
+        "pointIds": [
+          "varmahlid-route",
+          "langidalur-route",
+          "blonduos-route",
+          "gljufura-route",
+          "holtavorduheidi-route",
+          "nordura-route",
+          "borgarnes-route",
+          "snaefellsnes-904260037-route",
+          "snaefellsnes-454040037-route",
+          "snaefellsnes-904270037-route",
+          "snaefellsnes-904330037-route",
+          "snaefellsnes-904320037-route",
+          "stykkisholmur-route"
+        ]
+      },
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "stykkisholmur",
+          "to": "varmahlid"
+        },
+        "status": 200,
+        "selectedOption": "via-skogarstrond"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "stykkisholmur",
+          "to": "varmahlid",
+          "geometryId": "9dbde5f8daa3971069f4e69b2d911aca",
+          "option": "via-skogarstrond"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "via-skogarstrond",
+        "pointIds": [
+          "stykkisholmur-route",
+          "snaefellsnes-904320037-route",
+          "snaefellsnes-904340037-route",
+          "brottubrekka-route",
+          "holtavorduheidi-route",
+          "gljufura-route",
+          "blonduos-route",
+          "langidalur-route",
+          "varmahlid-route"
+        ]
+      }
+    ]
+  }
+]

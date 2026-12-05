@@ -4,21 +4,29 @@ Task: ticket-493
 Stage: CLOSED
 
 Task directory:
-docs/ai/tasks/ticket-493/saudarkrokur-network/
+docs/ai/tasks/ticket-493/varmahlid-network/
 
 Prompt review:
-docs/ai/tasks/ticket-493/saudarkrokur-network/prompt-review.md
+docs/ai/tasks/ticket-493/varmahlid-network/prompt-review.md
 
 Approved prompt:
-docs/ai/tasks/ticket-493/saudarkrokur-network/approved-prompt-v1.md
+docs/ai/tasks/ticket-493/varmahlid-network/approved-prompt-v1.md
 
 CC report:
-docs/ai/tasks/ticket-493/saudarkrokur-network/cc-report.md
+docs/ai/tasks/ticket-493/varmahlid-network/cc-report.md
 
 Result review:
-docs/ai/tasks/ticket-493/saudarkrokur-network/result-review.md
+docs/ai/tasks/ticket-493/varmahlid-network/result-review.md
 
 ## Current handoff
+2026-12-05 (Ripley): Eigandi staðfesti Varmahlíðar-lotu: „Virkar“. Samþykki skráð í varmahlid-network/result-review.md. PASS/CLOSED undirlotu stendur; #493 áfram opið. Næst commit-ákvörðun eiganda; engin commit/stage/push/GitHub-aðgerð.
+
+2026-12-05 (Codex/Ripley): Varmahlíð CC_COMPLETE og eigin PASS/CLOSED.52áttir/86kostir,raw2477v1 ogbein75leið tilSauðárkróks24,373km/einncomponent. Sami logicalpunktur meðraunnative-tierframsetningu,ekki snap/zero-leg.47focusedpróf ogfullcoverage4417próf/270skrár PASS með4workers;lint/build/IS-ENvafrapróf græn.872eldri identity/lengdir/punktar óbreytt;raunstaðbundin75/ringgeometry/data meðveðri/færð græn.28UIstaðir/27almennir,af56eru26almennir,Víkfixed,29ekkiUI +Flókalundurutan56. Næst eigandaprófun/commit-ákvörðun;#493opið,ekkertgit/GitHub.
+
+2026-12-05 (Codex): Eigandi heimilar Varmahlíðar-framkvæmd: „Haltu áfram“. Owner-approved v1 og READY_FOR_CC staðfest með slóðum, nú CC_IN_PROGRESS;52áttir/eigin review, ekkertgit/GitHub.
+
+2026-12-05 (Ripley/Codex): Eigandi biðurum Varmahlíðar-undirbúning eftir samþykkta Sauðárkróks-lotu. PROMPT_REVIEW52áttir við26netstaði. Samþykkt2477END =pilot2477v1/2734v0XY innan2,44mm;rawsource1356/tier2 staðfest. Offline52áttir/86kostir;75localpair viðSauðárkrók þarf sína tier0native-point-framsetningu,ekkertsyntheticzero-leg. Enginruntime-innleiðing eðaAPI/forecast/UIfullyrðing. Næst yfirferð/framkvæmdarheimild samkvæmtgildandi eiganda-undantekningu;ekkertgit/GitHub.
+
 2026-12-05 (Ripley): Eigandi staðfesti Sauðárkróks-lotu: „Virkar“. Samþykki skráð í saudarkrokur-network/result-review.md. PASS/CLOSED undirlotu stendur; #493 áfram opið. Næst commit-ákvörðun eiganda; engin commit/stage/push/GitHub-aðgerð.
 
 2026-12-05 (Codex/Ripley): Sauðárkrókur CC_COMPLETE og eigin PASS/CLOSED,50áttir/84kostir um75aðkomu24,373km,mót2,44mm/einnpunktur.47focusedpróf ogfullcoverage4408próf/269skrár PASS með4workers;lint/build/IS-ENvafrapróf græn.788eldri identity/lengdir/punktar óbreytt. Raunstaðbundin geometry/data-beiðni meðveðri/færð græn. Same-place-vörn leiðrétt; prófunar-/pointer-frávik skráð ískýrslu.27UIstaðir/26almennir,af56eru25almennir,Víkfixed,30ekkiUI +Flókalundurutan56. Næst eigandaprófun/commit-ákvörðun;#493opið,ekkertgit/GitHub.
