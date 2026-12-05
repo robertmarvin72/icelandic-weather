@@ -5,6 +5,16 @@
 
 export const winterRouteTranslations = {
   en: {
+    winterRouteOptionDirect: "Direct route",
+    winterRouteOptionViaVegamot: "Via Vegamót",
+    winterRouteOptionViaSkogarstrond: "Via Skógarströnd",
+    winterRouteOptionVegamotSouth: "Via Vegamót and southern route",
+    winterRouteOptionVegamotNorth: "Via Vegamót and northern route",
+    winterRouteOptionSkogarstrondSouth: "Via Skógarströnd and southern route",
+    winterRouteOptionSkogarstrondNorth: "Via Skógarströnd and northern route",
+    winterRouteOptionVegamotBaulan: "Via Vegamót and Bröttubrekka",
+    winterRouteOptionVegamotHrutafjordur: "Via Vegamót and Hrútafjörður",
+
     footerWinterRoute: "Rauðavatn–Vík road status",
 
     winterRouteRoadSectionTitle: "Road conditions and closures",
@@ -223,6 +233,16 @@ export const winterRouteTranslations = {
   },
 
   is: {
+    winterRouteOptionDirect: "Bein leið",
+    winterRouteOptionViaVegamot: "Um Vegamót",
+    winterRouteOptionViaSkogarstrond: "Um Skógarströnd",
+    winterRouteOptionVegamotSouth: "Um Vegamót og suðurleið",
+    winterRouteOptionVegamotNorth: "Um Vegamót og norðurleið",
+    winterRouteOptionSkogarstrondSouth: "Um Skógarströnd og suðurleið",
+    winterRouteOptionSkogarstrondNorth: "Um Skógarströnd og norðurleið",
+    winterRouteOptionVegamotBaulan: "Um Vegamót og Bröttubrekku",
+    winterRouteOptionVegamotHrutafjordur: "Um Vegamót og Hrútafjörð",
+
     footerWinterRoute: "Færð Rauðavatn–Vík",
 
     winterRouteRoadSectionTitle: "Færð og lokanir",

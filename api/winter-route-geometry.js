@@ -1,3 +1,4 @@
+import { isSnaefellsnesPair, resolveSnaefellsnesOptions, resolveSnaefellsnesGeometry, SNAEFELLSNES_OPTIONS } from "./_lib/winterRoute/snaefellsnesNetworkRoute.js";
 // api/winter-route-geometry.js
 //
 // Ticket #501 geometry-api — GET /api/winter-route-geometry?from=<id>&to=<id>
@@ -266,7 +267,7 @@ function buildResponseSlices(slices, linesById) {
       // pair, unchanged value just now also surfaced); only the new
       // bridge pair's response actually spans two different values
       // across its own slices.
-      tier: line?.tier ?? null,
+      tier: s.tier ?? line?.tier ?? null,
       veghluti: line?.veghluti ?? null,
       name: line?.name ?? null,
       direction: s.direction,
@@ -1355,6 +1356,28 @@ export default async function handler(req, res) {
     // (Akranes is never a dataset.endpoints entry). Always tier:null
     // (P4) -- every Akranes pair spans at least 2 tiers (its own tier-0
     // region + tier-2 ring), 3 for Westfjords destinations.
+    if (isSnaefellsnesPair(from, to)) {
+      const queryOption = req.query?.option;
+      if (queryOption !== undefined && (typeof queryOption !== "string" || !SNAEFELLSNES_OPTIONS.includes(queryOption))) {
+        return res.status(400).json({ error: "invalid_option", field: "option" });
+      }
+      const opts = resolveSnaefellsnesOptions(from, to);
+      const envelope = { schemaVersion: SCHEMA_VERSION, from, to, crs: "EPSG:3057", tier: null,
+        compositionVersion: GEOMETRY_COMPOSITION_VERSION, drivingAccess: "UNVERIFIED",
+        datasetVersion: opts.datasetVersion, snaefellsnesRegionVersion: opts.snaefellsnesRegionVersion };
+      const options = opts.offered.map(id => ({id, label: id, lengthM: opts.candidates.get(id).lengthM,
+        via: computeVia(opts.candidates.get(id).allSlices, opts.candidates.get(id).combinedLinesById)}));
+      const selectedOption = queryOption ?? opts.default;
+      const chosen = resolveSnaefellsnesGeometry(from, to, selectedOption);
+      if (!chosen.ok) return res.status(200).json({...envelope,status:"unsupported",reason:chosen.reason,requestedOption:queryOption,options,defaultOption:opts.default});
+      return res.status(200).json({...envelope, status:"geometry_only", mode:"directed", selectedOption, options,
+        geometryId:chosen.geometryId, policyVersion:chosen.policyVersion, junctionVersion:chosen.junctionVersion,
+        lengthM:chosen.lengthM, lengthNote:"Blended-resolution planar length (EPSG:3057), not a driving-distance contract.",
+        estimatedConnectorLengthM: chosen.allSlices.filter(s=>s.sourceId<0).reduce((n,s)=>n+s.lengthM,0),
+        components:chosen.components, coordinates:chosen.coordinates,
+        slices:buildResponseSlices(chosen.allSlices,chosen.combinedLinesById)});
+    }
+
     if (isAkranesNetworkPair(from, to)) {
       const optionQuery = req.query && typeof req.query === "object" && Object.prototype.hasOwnProperty.call(req.query, "option") ? req.query.option : undefined;
       const akranesOpts = resolveAkranesNetworkOptions(from, to);

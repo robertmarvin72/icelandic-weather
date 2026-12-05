@@ -437,3 +437,11 @@ export function akranesNetworkForecastPoints(pointIds, kind) {
   const pool = kind === "mixed" ? AKRANES_MIXED_POINTS_BY_ID : AKRANES_RING_POINTS_BY_ID;
   return pointIds.map((id) => pool.get(id));
 }
+
+// #493: reuse the existing directed Akranes approach selection for a real
+// retained Ring Road junction, without changing any existing place pair.
+export function composeAkranesApproachToPoint(point, forward, option) {
+  const ds = loadDatasets();
+  return { ...composeAkranesRingOption(forward, point, option, ds),
+    akranesRegionVersion: ds.akranes.regionVersion };
+}

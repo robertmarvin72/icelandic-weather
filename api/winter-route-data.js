@@ -1,3 +1,4 @@
+import { isSnaefellsnesPair, isValidSnaefellsnesOption, resolveSnaefellsnesGeometry, snaefellsnesForecastPoints } from "./_lib/winterRoute/snaefellsnesNetworkRoute.js";
 // api/winter-route-data.js
 //
 // Ticket #503 — the first weather/road-closure binding for a new (ticket
@@ -296,6 +297,8 @@ export default async function handler(req, res) {
       return res.status(400).json({ error: "invalid_option", field: "option" });
     }
 
+    if (isSnaefellsnesPair(from,to) && !isValidSnaefellsnesOption(rawOption)) return res.status(400).json({error:"invalid_option",field:"option"});
+
     // Dispatch: B<->H keeps its own original, untouched resolver/cache
     // key; the six new westfjords-batch pairs use their own separate
     // resolver and a fixed per-unordered-pair cache key (P5b(i)). Neither
@@ -348,6 +351,13 @@ export default async function handler(req, res) {
         cacheKey = borgarnesRingCacheKey(from, to, rawOption, geo.geometryId);
         canonicalPoints = borgarnesRingForecastPoints(geo.pointIds);
         displayPoints = canonicalPoints;
+      }
+    } else if (isSnaefellsnesPair(from,to)) {
+      geo = resolveSnaefellsnesGeometry(from,to,rawOption);
+      if(geo.ok) {
+        cacheKey = `winter-route-data:snaefellsnes:${from}|${to}|${rawOption}|${geo.geometryId}`;
+        displayPoints = snaefellsnesForecastPoints(geo.pointIds);
+        canonicalPoints = [...displayPoints].sort((a,b)=>a.id.localeCompare(b.id));
       }
     } else if (isAkranesNetworkPair(from, to)) {
       // Same "no reverse-sharing" convention as the ring-options/
@@ -467,6 +477,7 @@ export default async function handler(req, res) {
       bridgeVersion: geo.bridgeVersion,
       junctionVersion: geo.junctionVersion,
       akranesRegionVersion: geo.akranesRegionVersion,
+      snaefellsnesRegionVersion: geo.snaefellsnesRegionVersion,
       routeLengthM: geo.lengthM,
       unmappedLengthM: geo.unmappedLengthM ?? 0,
       generatedAt: now.toISOString(),

@@ -1,24 +1,30 @@
 # Current AI Task
 
 Task: ticket-493
-Stage: CC_COMPLETE
+Stage: CLOSED
 
 Task directory:
-docs/ai/tasks/ticket-493/akranes-network/
+docs/ai/tasks/ticket-493/snaefellsnes-network/
 
 Prompt review:
-docs/ai/tasks/ticket-493/akranes-network/prompt-review.md
+docs/ai/tasks/ticket-493/snaefellsnes-network/prompt-review.md
 
 Approved prompt:
-docs/ai/tasks/ticket-493/akranes-network/approved-prompt-v2.md
+docs/ai/tasks/ticket-493/snaefellsnes-network/approved-prompt-v1.md
 
 CC report:
-docs/ai/tasks/ticket-493/akranes-network/cc-report.md
+docs/ai/tasks/ticket-493/snaefellsnes-network/cc-report.md
 
 Result review:
-docs/ai/tasks/ticket-493/akranes-network/result-review.md
+docs/ai/tasks/ticket-493/snaefellsnes-network/result-review.md
 
 ## Current handoff
+2026-12-05 (Codex/Ripley): CC_COMPLETE skýrsla afhent og eigin lokaúttekt PASS/CLOSED fyrir snaefellsnes-network, að heimild eiganda um framkvæmd hér (ekkert Jonesy-review fullyrt). 84 nýjar áttir/162 boðnar samsetningar, 16 nýir spápunktar, maxslice-gap2,55mm/maxforecast-gap83,64km. 456 focused próf/lint/build og3bounded Chromium-senur IS/EN standast, upstream stubbuð. Skýrslur/slóðir skráðar. Næst eigandaprófun/commitákvörðun; #493 áfram opið, engin git/GitHub-aðgerð.
+
+2026-12-05 (Codex): Eigandi segir „Gerðu það“ við innleiðingu Snæfellsness hér; owner-approved execution snapshot gefið út, engin Jonesy-samþykkt fullyrt. CC_IN_PROGRESS í framkvæmdarhlutverki; fyrst offline rauncomposition-gátt fyrir þrjú pör.
+
+2026-12-05 (Ripley/Codex): Akranes-v2 undirlotu lokað PASS/CLOSED með skýrri eigin yfirferð í akranes-network/result-review.md (ekki nýju Jonesy-review); síðan ný snaefellsnes-network lota opnuð PROMPT_REVIEW að beiðni eiganda. Prompt tilbúið fyrir84áttir/3staði, tillaga um Vegamót/Skógarströnd og afmarkað punktaval. Eigandi hefur heimilað að Codex geti annast framkvæmd/próf meðan CC/Jonesy eru í vikulás; hér aðeins undirbúningur, ekkert approved eða app-innleiðing á Snæfellsnesi. Engin git/GitHub-aðgerð, #493 áfram opið.
+
 2026-12-05 (Codex/Ripley í framkvæmdarhlutverki að beiðni eiganda): Tók við þegar CC hafði þegar lagað v4/J1v2 og byrjað próf. V2 lokið: samfellupróf styrkt, in-memory endurgerð6rauðar→34grænar,28J2samsetningar JSON-óbreyttar;411/411 focused, lint hreint, Akranes measure uppfært og Borgarnes22átta sögulegtJSON byte-identical. cc-report uppfærð með eignuðum niðurstöðum/takmörkunum. CC_COMPLETE; ekkert nýtt Jonesy-review fullyrt, engin git/GitHub-aðgerð. #493 áfram opið.
 
 2026-12-05 (CC): Stadfesti READY_FOR_CC fyrir approved-prompt-v2.md (akranes-network, J1-leidretting). Setti CC_IN_PROGRESS. Jonesy fann rauna villu (M1): tier2Vertex(42573,"last") las vertex5 (=vertex0, lokad hringtorg) i stad rett vertex4 fyrir J1 -- 32.2m bil, ekki 2.3mm. Leidretti thetta, baeti vid samfelluprofi (A1/A2), endurmael allar 24 attir (A3), uppfaeri evidence/cc-report. Engin onnur app-breyting. Engin commit/push/GitHub-adgerd enn.

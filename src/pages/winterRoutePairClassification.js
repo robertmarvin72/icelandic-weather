@@ -158,6 +158,7 @@ export function isValidAkranesOption(from, to, option) {
 // cross-tier shape, never folded into `isWinterRouteDataPair`). Used so
 // the UI can reject a malformed/blended response, not just a missing one.
 export function identityKindFor(from, to) {
+  if (isSnaefellsnesPair(from,to)) return "snaefellsnes";
   if (isBridgePair(from, to)) return "bridge";
   if (isAkranesNetworkPair(from, to)) return "akranes";
   if (isMixedRingWestfjordsPair(from, to)) return "mixed";
@@ -166,4 +167,13 @@ export function identityKindFor(from, to) {
   if (isBorgarnesRingPair(from, to)) return "option";
   if (isRingCompletionPair(from, to)) return "generic";
   return null;
+}
+
+const SNAEFELLSNES_IDS = new Set(["stykkisholmur", "grundarfjordur", "olafsvik"]);
+const SNAEFELLSNES_NETWORK_IDS = new Set([...SNAEFELLSNES_IDS, "reykjavik-raudavatn", "selfoss", "hella", "egilsstadir", "seydisfjordur", "borgarnes", "akranes", "budardalur", "flokalundur", "isafjordur", "holmavik", "patreksfjordur", "talknafjordur"]);
+export function isSnaefellsnesPair(from,to) {
+  return from !== to && SNAEFELLSNES_NETWORK_IDS.has(from) && SNAEFELLSNES_NETWORK_IDS.has(to) && (SNAEFELLSNES_IDS.has(from) || SNAEFELLSNES_IDS.has(to));
+}
+export function isValidSnaefellsnesOption(option) {
+  return ["direct", "via-vegamot", "via-skogarstrond", "vegamot-south", "vegamot-north", "skogarstrond-south", "skogarstrond-north", "vegamot-baulan", "vegamot-hrutafjordur"].includes(option);
 }

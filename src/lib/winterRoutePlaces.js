@@ -1,23 +1,10 @@
 // src/lib/winterRoutePlaces.js
 //
-// Ticket #502 — the frozen, UI-facing 11-place Frá/Til list for the new
-// Winter Route "Velja staði" search/select flow. Deliberately NOT read
-// from server_data/winter-route-places.json at runtime (no frontend
-// import of server_data JSON, per CLAUDE.md's api/<->src boundary and
-// the same convention as winterRouteRoutes.js's own routeId table) — a
-// small, separately-maintained list. Its own test file cross-checks
-// these names against that JSON via `fs`, at test time only, never
-// bundled into the frontend.
-//
-// Grouping is by NETWORK membership (which geometry surface an id
-// belongs to, ticket #501), not geographic region: ring-pilot ids never
-// connect to Westfjords ids, so the UI groups them the same way, to make
-// that non-connection visible rather than implying a search across group
-// boundaries could ever find a route. `budardalur` is geographically
-// "Vesturland og Snæfellsnes" in winter-route-places.json, but it is one
-// of the six Westfjords network ids (ticket #501 closure-implementation),
-// so it is grouped under Westfjords here, not under its places.json
-// region field.
+// UI-facing Frá/Til list: 16 general network places plus legacy Vík.
+// Maintained independently of server_data; tests cross-check canonical
+// names without bundling backend JSON into the frontend. Groups are
+// presentation only, not routing allowlists: cross-group routes are
+// supported by the pair classifiers and geometry/data handlers.
 
 export const WINTER_ROUTE_GROUP_RING = "ring";
 export const WINTER_ROUTE_GROUP_WESTFJORDS = "westfjords";
@@ -48,6 +35,10 @@ export const WINTER_ROUTE_GROUP_GENERAL = "general";
 // Rauðavatn), not the city centre, same distinction places.json's own
 // `approach` field for this id already makes.
 export const WINTER_ROUTE_PLACES = [
+  { id: "stykkisholmur", nameIs: "Stykkishólmur", nameEn: "Stykkishólmur", group: WINTER_ROUTE_GROUP_GENERAL },
+  { id: "grundarfjordur", nameIs: "Grundarfjörður", nameEn: "Grundarfjörður", group: WINTER_ROUTE_GROUP_GENERAL },
+  { id: "olafsvik", nameIs: "Ólafsvík", nameEn: "Ólafsvík", group: WINTER_ROUTE_GROUP_GENERAL },
+
   { id: "reykjavik-raudavatn", nameIs: "Reykjavík (Rauðavatn)", nameEn: "Reykjavík (Rauðavatn)", group: WINTER_ROUTE_GROUP_RING },
   { id: "selfoss", nameIs: "Selfoss", nameEn: "Selfoss", group: WINTER_ROUTE_GROUP_RING },
   { id: "hella", nameIs: "Hella", nameEn: "Hella", group: WINTER_ROUTE_GROUP_RING },

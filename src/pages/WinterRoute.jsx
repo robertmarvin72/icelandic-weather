@@ -81,6 +81,8 @@ import {
   isAkranesNetworkPair,
   akranesPairKind,
   identityKindFor,
+  isSnaefellsnesPair,
+  isValidSnaefellsnesOption,
 } from "./winterRoutePairClassification";
 
 // Ticket #502 — "Velja staði" default pre-filled pair (the existing ring-
@@ -94,7 +96,7 @@ const DEFAULT_GEOMETRY_TO = "selfoss";
 // entirely client-side (see handleSubmit). The original 11 ids are
 // deliberately NOT in this set -- they keep using the real geometry
 // endpoint's own existing `same_place` classification unchanged.
-const WINTER_ROUTE_CLIENT_SAME_PLACE_IDS = new Set(["vik", "borgarnes"]);
+const WINTER_ROUTE_CLIENT_SAME_PLACE_IDS = new Set(["vik", "borgarnes", "stykkisholmur", "grundarfjordur", "olafsvik"]);
 
 const VEGAGERDIN_LINKS = {
   is: "https://www.vegagerdin.is/upplysingar-og-utgafa/gagnaveita-vegagerdarinnar/",
@@ -602,6 +604,7 @@ function hasValidIdentityShape(data, from, to) {
   // malformed response carrying only region/dataset (missing
   // bridgeVersion) is correctly rejected rather than accepted as if it
   // were a plain Westfjords response.
+  if (kind === "snaefellsnes") return nonEmpty(data.snaefellsnesRegionVersion) && nonEmpty(data.datasetVersion) && nonEmpty(data.policyVersion) && nonEmpty(data.junctionVersion) && isValidSnaefellsnesOption(data.selectedOption) && noRegion && data.bridgeVersion === undefined && data.akranesRegionVersion === undefined;
   if (kind === "bridge") return nonEmpty(data.regionVersion) && nonEmpty(data.datasetVersion) && nonEmpty(data.bridgeVersion) && noOption;
   // Ticket #493 network-connection -- the 5th shape: datasetVersion,
   // regionVersion, policyVersion, selectedOption (via-baulan|via-
@@ -1512,13 +1515,15 @@ function WinterRouteGeometrySection({ t, lang, onAppliedChange }) {
   // at all) -- data-eligible the moment the request settles, with no
   // geometryId concept involved.
   const isFixedRoute = view?.outcome === WINTER_ROUTE_OUTCOME.FIXED_ROUTE;
+  const isSnaefellsnes = Boolean(applied) && isSnaefellsnesPair(applied.from,applied.to);
+  const snaefellsnesOption = isSnaefellsnes ? view?.payload?.selectedOption : null;
   const isDataEligible =
     Boolean(applied) &&
     draftMatchesApplied &&
     !isCurrentLoading &&
     (isFixedRoute ||
       (view?.outcome === WINTER_ROUTE_OUTCOME.GEOMETRY_ONLY &&
-        (isWinterRouteDataPair(applied.from, applied.to) ||
+        ((isSnaefellsnes && isValidSnaefellsnesOption(snaefellsnesOption)) || isWinterRouteDataPair(applied.from, applied.to) ||
           isRingCompletionPair(applied.from, applied.to) ||
           isBridgePair(applied.from, applied.to) ||
           (isRingPair && (ringSelectedOption === "south" || ringSelectedOption === "north")) ||
@@ -1526,7 +1531,7 @@ function WinterRouteGeometrySection({ t, lang, onAppliedChange }) {
           (isBorgarnesPair && (borgarnesSelectedOption === "south" || borgarnesSelectedOption === "north")) ||
           (isAkranesPair && (akranesSelectedOption === "south" || akranesSelectedOption === "north" || akranesSelectedOption === "via-baulan" || akranesSelectedOption === "via-hrutafjordur")))));
   const dataGeometryId = isDataEligible && !isFixedRoute ? view.payload.geometryId : null;
-  const dataOption = isDataEligible && !isFixedRoute ? (isRingPair ? ringSelectedOption : isMixedPair ? mixedSelectedOption : isBorgarnesPair ? borgarnesSelectedOption : isAkranesPair ? akranesSelectedOption : null) : null;
+  const dataOption = isDataEligible && !isFixedRoute ? (isSnaefellsnes ? snaefellsnesOption : isRingPair ? ringSelectedOption : isMixedPair ? mixedSelectedOption : isBorgarnesPair ? borgarnesSelectedOption : isAkranesPair ? akranesSelectedOption : null) : null;
   const currentDataKey = isDataEligible && !isFixedRoute && dataGeometryId ? `${applied.from}|${applied.to}|${dataOption ?? ""}|${dataGeometryId}` : null;
   // Ticket #492, route-map -- a stable identity string for the map's own
   // fitBounds re-trigger (never the hour/popup state): fixed routes have

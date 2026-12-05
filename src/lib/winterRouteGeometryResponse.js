@@ -8,7 +8,7 @@
 // importing from src/pages/ -- not a server/bundler boundary (both are
 // plain frontend modules bundled together), just avoiding a second
 // frontend copy of the same literal pair-key set.
-import { isBridgePair, isMixedRingWestfjordsPair, isAkranesNetworkPair, akranesPairKind } from "../pages/winterRoutePairClassification";
+import { isSnaefellsnesPair, isValidSnaefellsnesOption, isBridgePair, isMixedRingWestfjordsPair, isAkranesNetworkPair, akranesPairKind } from "../pages/winterRoutePairClassification";
 //
 // Ticket #502 — pure helpers interpreting a real /api/winter-route-geometry
 // response (ticket #501) for the new "Velja staði" Frá/Til UI. No React, no
@@ -87,7 +87,11 @@ export function classifyWinterRouteGeometryResponse({ httpStatus, payload, appli
   // shared literal `2`.
   const isAkranesApplied = isAkranesNetworkPair(applied.from, applied.to);
   const isCrossTierApplied = isBridgePair(applied.from, applied.to) || isMixedRingWestfjordsPair(applied.from, applied.to) || isAkranesApplied;
-  if (isCrossTierApplied) {
+  if (isSnaefellsnesPair(applied.from,applied.to)) {
+    if(payload.tier !== null || typeof payload.snaefellsnesRegionVersion !== "string" || !payload.snaefellsnesRegionVersion) return { outcome: WINTER_ROUTE_OUTCOME.ERROR };
+    if(payload.status === "geometry_only" && (!isValidSnaefellsnesOption(payload.selectedOption) || typeof payload.policyVersion !== "string" || typeof payload.junctionVersion !== "string")) return {outcome:WINTER_ROUTE_OUTCOME.ERROR};
+    if(payload.status === "geometry_only" && (!Array.isArray(payload.components) || payload.components.length < 1 || payload.components.length > 4)) return {outcome:WINTER_ROUTE_OUTCOME.ERROR};
+  } else if (isCrossTierApplied) {
     if (payload.tier !== null) return { outcome: WINTER_ROUTE_OUTCOME.ERROR };
     const expectedComponents = isAkranesApplied ? (akranesPairKind(applied.from, applied.to) === "mixed" ? 3 : 2) : 2;
     if (payload.status === "geometry_only" && (!Array.isArray(payload.components) || payload.components.length !== expectedComponents)) {
@@ -173,6 +177,16 @@ export function winterRouteAccessPointShortFlag(payload, placeId) {
 // options, never south/north (that pair always keeps its own ring-
 // direction meaning).
 export function winterRouteOptionLabelKey(optionId) {
+  if (optionId === "direct") return "winterRouteOptionDirect";
+  if (optionId === "via-vegamot") return "winterRouteOptionViaVegamot";
+  if (optionId === "via-skogarstrond") return "winterRouteOptionViaSkogarstrond";
+  if (optionId === "vegamot-south") return "winterRouteOptionVegamotSouth";
+  if (optionId === "vegamot-north") return "winterRouteOptionVegamotNorth";
+  if (optionId === "skogarstrond-south") return "winterRouteOptionSkogarstrondSouth";
+  if (optionId === "skogarstrond-north") return "winterRouteOptionSkogarstrondNorth";
+  if (optionId === "vegamot-baulan") return "winterRouteOptionVegamotBaulan";
+  if (optionId === "vegamot-hrutafjordur") return "winterRouteOptionVegamotHrutafjordur";
+
   if (optionId === "south") return "winterRouteOptionSouth";
   if (optionId === "north") return "winterRouteOptionNorth";
   if (optionId === "via-baulan") return "winterRouteOptionViaBaulan";

@@ -1,0 +1,186 @@
+[
+  {
+    "from": "olafsvik",
+    "to": "borgarnes",
+    "lang": "is",
+    "width": 360,
+    "pass": true,
+    "options": 2,
+    "calls": [
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "olafsvik",
+          "to": "borgarnes"
+        },
+        "status": 200
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "olafsvik",
+          "to": "borgarnes",
+          "geometryId": "11235406717da37de09833d080e6000e",
+          "option": "via-vegamot"
+        },
+        "status": 200,
+        "available": true
+      },
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "olafsvik",
+          "to": "borgarnes",
+          "option": "skogarstrond-south"
+        },
+        "status": 200
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "olafsvik",
+          "to": "borgarnes",
+          "geometryId": "d47fe8d78e0497b8a19a2d052abaa155",
+          "option": "skogarstrond-south"
+        },
+        "status": 200,
+        "available": true
+      },
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "borgarnes",
+          "to": "olafsvik"
+        },
+        "status": 200
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "borgarnes",
+          "to": "olafsvik",
+          "geometryId": "b75fe21654526f16e4a0fb6460a63f42",
+          "option": "via-vegamot"
+        },
+        "status": 200,
+        "available": true
+      }
+    ]
+  },
+  {
+    "from": "stykkisholmur",
+    "to": "budardalur",
+    "lang": "en",
+    "width": 1280,
+    "pass": true,
+    "options": 2,
+    "calls": [
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "stykkisholmur",
+          "to": "budardalur"
+        },
+        "status": 200
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "stykkisholmur",
+          "to": "budardalur",
+          "geometryId": "eb21180f2b5caf30b7f7ce2af32f58ec",
+          "option": "via-skogarstrond"
+        },
+        "status": 200,
+        "available": true
+      },
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "stykkisholmur",
+          "to": "budardalur",
+          "option": "vegamot-baulan"
+        },
+        "status": 200
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "stykkisholmur",
+          "to": "budardalur",
+          "geometryId": "bdd81a5ce6e81e23f44e9ff1a5b06b7d",
+          "option": "vegamot-baulan"
+        },
+        "status": 200,
+        "available": true
+      },
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "budardalur",
+          "to": "stykkisholmur"
+        },
+        "status": 200
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "budardalur",
+          "to": "stykkisholmur",
+          "geometryId": "283bb0a9e6bd87c33e07989e8c596577",
+          "option": "via-skogarstrond"
+        },
+        "status": 200,
+        "available": true
+      }
+    ]
+  },
+  {
+    "from": "grundarfjordur",
+    "to": "stykkisholmur",
+    "lang": "is",
+    "width": 360,
+    "pass": true,
+    "options": 0,
+    "calls": [
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "grundarfjordur",
+          "to": "stykkisholmur"
+        },
+        "status": 200
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "grundarfjordur",
+          "to": "stykkisholmur",
+          "geometryId": "e7ced7fa307d10eb96cf3f00b6ef8225",
+          "option": "direct"
+        },
+        "status": 200,
+        "available": true
+      },
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "stykkisholmur",
+          "to": "grundarfjordur"
+        },
+        "status": 200
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "stykkisholmur",
+          "to": "grundarfjordur",
+          "geometryId": "903aff7608796b3e522112afecbf1666",
+          "option": "direct"
+        },
+        "status": 200,
+        "available": true
+      }
+    ]
+  }
+]

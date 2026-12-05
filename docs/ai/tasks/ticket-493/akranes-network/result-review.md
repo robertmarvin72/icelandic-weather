@@ -102,3 +102,8 @@ Yfirferð á uppfærslu Ripley: lokaúttekt (REVISE) og `correction-prompt.md` (
 ### Næsta skref
 
 Eigandi heimilar CC að framkvæma `correction-prompt.md` með A1–A3 felldum inn (Ripley getur bætt þeim við drögin eða sent þær með). Síðan CC_COMPLETE og Ripley sannprófar.
+
+
+## Ripley — lokun afmarkaðrar J1-v2 lotu (2026-12-05)
+
+**PASS fyrir afmarkaða M1-leiðréttingu, með eigin yfirferð en ekki nýju peer-review.** Eigandi fól Codex að taka við CC og hefur óskað eftir næstu Snæfellsnes-lotu. Staðfesting og takmarkanir eru í gildandi efsta kafla cc-report.md: 34 samsetningar standast, gömul villa endurgerð í minni (6 rauðar), 28 J2-samsetningar JSON-óbreyttar, 411 focused próf/lint og byte-identical sögulegur Borgarnes-matrix. Þetta er lokaúttekt sama aðila sem lauk prófa-/skýrsluvinnu eftir CC, ekki óháð Jonesy-review. Enginn nýr blocker sýndur; eldri athugasemdir standa sem skráðar takmarkanir. CLOSED undirlotu; #493 áfram opið. Engin staðhæfing um commit eða eigandaprófun sem hefur ekki verið skráð.
