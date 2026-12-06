@@ -19,6 +19,8 @@ Result review:
 docs/ai/tasks/ticket-493/dalvik-network/result-review.md
 
 ## Current handoff
+2026-12-06 (Codex/Ripley): Afmarkað CI-timeout follow-up eftir skjámynd eiganda. Siglufjarðar 54-átta matrix og tvær Bíldudalsáttir skipt í sjálfstæð próf, sömu assertions/tímamörk. CI coverage nú maxWorkers=2. Focused coverage 62/62 PASS; full coverage 4497/4497 í 273 skrám PASS, 620,42s, fyrsta keyrsla; lint/diff-check PASS. Sjá dalvik-network/ci-timeout-followup.md. Engin runtime-breyting eða hosted-CI-fullyrðing; CLOSED stendur, ekkert git/GitHub.
+
 2026-12-06 (Codex/Ripley): Eigandi staðfesti Dalvíkur-lotuna: „Virkar“. Eigandasamþykki skráð; undirlotan helst CLOSED og er tilbúin fyrir commit-ákvörðun eiganda. #493 áfram opið fyrir frekari þekju. Ekkert commit/stage/push/deploy/GitHub framkvæmt.
 
 2026-12-06 (Codex/Ripley): Dalvík CC_COMPLETE og eigin PASS/CLOSED.58nýjaráttir/174kostir,engin nýgeómetría;3567v0/einnpunktur,nativeZ:null.DirectÓlafsfjörður18,597km/Siglufjörður35,612km án793,784mendpoint-króks.RéttIS/ENheiti/default/global100km.47focusedpróf ogloka-fullcoverage4443próf/273skrár PASS með4workers;lint/build/IS-ENvafrapróf græn.1294eldriidentity/lengdir/punktaróbreytt,raunstaðbundingeometry/data meðveðri/færðgræn.Enginprófunarbilun/endurkeyrslulykkjaílotu.Maxnýleiðapunktabil106,311km.31UIstaðir/30almennir,af56eru29almennir,Víkfixed,26ekkiUI +Flókalundurutan56. Næst eigandaprófun/commit-ákvörðun;#493opið,ekkertgit/GitHub.

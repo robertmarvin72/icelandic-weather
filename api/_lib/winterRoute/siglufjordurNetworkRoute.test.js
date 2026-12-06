@@ -33,20 +33,18 @@ describe("Siglufjordur general endpoint",()=>{
  if(other==='saudarkrokur'){const g=resolveSiglufjordurGeometry(from,to,'west76:direct');expect(g.lengthM).toBeCloseTo(92775.5107785,4);expect(g.components).toHaveLength(1);expect(g.components[0].tier).toBe(0);expect(g.allSlices.some(s=>[2656,2715,2716,2717].includes(s.sourceId))).toBe(false);expect(g.allSlices.some(s=>s.sourceId===3067)).toBe(true);expect(g.allSlices.some(s=>s.sourceId===3038)).toBe(true);}
  }
  });
- it("combines Bíldudalur approaches and excludes the eighth option only by the global minimum",()=>{
- for(const [from,to]of[['siglufjordur','bildudalur'],['bildudalur','siglufjordur']]){
+ it.each([["siglufjordur","bildudalur"],["bildudalur","siglufjordur"]])("%s → %s combines Bíldudalur approaches and excludes the eighth option only by the global minimum",(from,to)=>{
  const o=resolveSiglufjordurOptions(from,to);expect(o.offered).toHaveLength(7);const excluded='east82:halfdan:via-baulan';expect(o.candidates.has(excluded)).toBe(true);expect(o.offered).not.toContain(excluded);expect(o.candidates.get(excluded).lengthM-o.candidates.get(o.default).lengthM).toBeGreaterThan(100000);
  for(const option of o.offered){const g=resolveSiglufjordurGeometry(from,to,option);expect(g.pointIds.includes('halfdan-route')).toBe(option.includes(':halfdan:'));expect(g.pointIds.includes('bildudalsvegur-route')).toBe(option.includes(':airport63:'));}
- }
 },30000);
  it("frontend/backend match 54 new directions, not Vík, same-place or unknown",()=>{
   let count=0;for(const a of ["siglufjordur",...SNAEFELLSNES_NETWORK_IDS,"sudavik","bolungarvik","thingeyri","bildudalur","reykholar","drangsnes","varmahlid","saudarkrokur","skagastrond","blonduos","hvammstangi","vik","unknown"])for(const b of ["siglufjordur",...SNAEFELLSNES_NETWORK_IDS,"sudavik","bolungarvik","thingeyri","bildudalur","reykholar","drangsnes","varmahlid","saudarkrokur","skagastrond","blonduos","hvammstangi","vik","unknown"]){expect(clientPair(a,b)).toBe(isSiglufjordurPair(a,b));if(clientPair(a,b)){count++;expect(identityKindFor(a,b)).toBe("siglufjordur");}}
   expect(count).toBe(54);expect(isValidSiglufjordurOption("invalid")).toBe(false);
  });
- it("all54 reach the real geometry handler/frontend with correct points, seams and 100km policy",async()=>{
-  let count=0;
-  for(const other of [...SNAEFELLSNES_NETWORK_IDS,"sudavik","bolungarvik","thingeyri","bildudalur","reykholar","drangsnes","varmahlid","saudarkrokur","skagastrond","blonduos","hvammstangi"])for(const [from,to]of[["siglufjordur",other],[other,"siglufjordur"]]){
-   count++;const o=resolveSiglufjordurOptions(from,to);expect(o.offered.length,`${from}->${to}`).toBeGreaterThan(0);
+ // Each direction has its own timeout: elapsed work for the other 53 routes
+ // must not consume this route's budget on a slower coverage runner.
+ it.each([...SNAEFELLSNES_NETWORK_IDS,"sudavik","bolungarvik","thingeyri","bildudalur","reykholar","drangsnes","varmahlid","saudarkrokur","skagastrond","blonduos","hvammstangi"].flatMap(other=>[["siglufjordur",other],[other,"siglufjordur"]]))("%s → %s reaches the real geometry handler/frontend with correct points, seams and 100km policy",async(from,to)=>{
+   const o=resolveSiglufjordurOptions(from,to);expect(o.offered.length,`${from}->${to}`).toBeGreaterThan(0);
    const r=res();await geometryHandler({method:"GET",query:{from,to}},r);expect(r.statusCode).toBe(200);expect(r.body.status).toBe("geometry_only");
    expect(classifyWinterRouteGeometryResponse({httpStatus:r.statusCode,payload:r.body,applied:{from,to}}).outcome).toBe("geometry_only");
    const missing={...r.body};delete missing.siglufjordurVersion;expect(classifyWinterRouteGeometryResponse({httpStatus:200,payload:missing,applied:{from,to}}).outcome).toBe("error");
@@ -64,7 +62,7 @@ describe("Siglufjordur general endpoint",()=>{
     if(!g.idButurList.includes(907000037))expect(g.pointIds.some(id=>id.startsWith("throskuldar-"))).toBe(false);
     if(!g.idButurList.includes(907010037))expect(g.pointIds).not.toContain("road68-route-point");
    }
-  }expect(count).toBe(54);
+
  },120000);
  it("keeps all 86 recorded Varmahlíð compositions unchanged",()=>{
   const baseline=JSON.parse(fs.readFileSync("docs/ai/tasks/ticket-493/varmahlid-network/evidence/matrix.json","utf8"));

@@ -22,8 +22,8 @@ jobs:
 
       - run: npm run lint
 
-      # Run Vitest with coverage (prints summary in the Actions logs)
-      - run: npm run test:coverage
+      # Bound CPU-heavy route matrices on the shared runner.
+      - run: npm run test:coverage -- --maxWorkers=2
 
       # Optional: download the full HTML report from the Actions run
       - name: Upload coverage report
