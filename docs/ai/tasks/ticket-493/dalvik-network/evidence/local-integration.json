@@ -1,0 +1,53 @@
+[
+  {
+    "from": "dalvik",
+    "to": "siglufjordur",
+    "geometryStatus": "geometry_only",
+    "option": "mulagong-hedinsfjordur",
+    "options": [
+      "mulagong-hedinsfjordur"
+    ],
+    "lengthM": 35612.2337648595,
+    "componentTiers": [
+      0
+    ],
+    "forecastAvailable": true,
+    "roadAvailable": true,
+    "pointIds": [
+      "dalvik-route",
+      "siglufjordur-route"
+    ]
+  },
+  {
+    "from": "dalvik",
+    "to": "reykjavik-raudavatn",
+    "geometryStatus": "geometry_only",
+    "option": "dalvik:east82:via-holtavorduheidi",
+    "options": [
+      "dalvik:east82:via-holtavorduheidi",
+      "dalvik:west76:via-holtavorduheidi"
+    ],
+    "lengthM": 395734.06055992906,
+    "componentTiers": [
+      0,
+      2
+    ],
+    "forecastAvailable": true,
+    "roadAvailable": true,
+    "pointIds": [
+      "dalvik-route",
+      "oxnadalsheidi-route",
+      "kjalkavegur-route",
+      "varmahlid-route",
+      "langidalur-route",
+      "blonduos-route",
+      "gljufura-route",
+      "holtavorduheidi-route",
+      "nordura-route",
+      "borgarnes-hafnarfjall-route",
+      "grundartangi-route",
+      "borgarnes-kjalarnes-route",
+      "raudavatn-route"
+    ]
+  }
+]

@@ -1,0 +1,182 @@
+[
+  {
+    "from": "dalvik",
+    "to": "siglufjordur",
+    "lang": "is",
+    "width": 360,
+    "pass": true,
+    "samePlace": true,
+    "options": 0,
+    "calls": [
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "dalvik",
+          "to": "siglufjordur"
+        },
+        "status": 200,
+        "selectedOption": "mulagong-hedinsfjordur"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "dalvik",
+          "to": "siglufjordur",
+          "geometryId": "0b20c392f76c55704c6d022c76ebc5c6",
+          "option": "mulagong-hedinsfjordur"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "mulagong-hedinsfjordur",
+        "pointIds": [
+          "dalvik-route",
+          "siglufjordur-route"
+        ]
+      },
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "siglufjordur",
+          "to": "dalvik"
+        },
+        "status": 200,
+        "selectedOption": "mulagong-hedinsfjordur"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "siglufjordur",
+          "to": "dalvik",
+          "geometryId": "f789bf7c304429f16c8e01cc1a553ffc",
+          "option": "mulagong-hedinsfjordur"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "mulagong-hedinsfjordur",
+        "pointIds": [
+          "siglufjordur-route",
+          "dalvik-route"
+        ]
+      }
+    ]
+  },
+  {
+    "from": "dalvik",
+    "to": "reykjavik-raudavatn",
+    "lang": "en",
+    "width": 1280,
+    "pass": true,
+    "samePlace": true,
+    "options": 2,
+    "calls": [
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "dalvik",
+          "to": "reykjavik-raudavatn"
+        },
+        "status": 200,
+        "selectedOption": "dalvik:east82:via-holtavorduheidi"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "dalvik",
+          "to": "reykjavik-raudavatn",
+          "geometryId": "4605ef7227cff0b054e68fd554e94b75",
+          "option": "dalvik:east82:via-holtavorduheidi"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "dalvik:east82:via-holtavorduheidi",
+        "pointIds": [
+          "dalvik-route",
+          "oxnadalsheidi-route",
+          "kjalkavegur-route",
+          "varmahlid-route",
+          "langidalur-route",
+          "blonduos-route",
+          "gljufura-route",
+          "holtavorduheidi-route",
+          "nordura-route",
+          "borgarnes-hafnarfjall-route",
+          "grundartangi-route",
+          "borgarnes-kjalarnes-route",
+          "raudavatn-route"
+        ]
+      },
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "dalvik",
+          "to": "reykjavik-raudavatn",
+          "option": "dalvik:west76:via-holtavorduheidi"
+        },
+        "status": 200,
+        "selectedOption": "dalvik:west76:via-holtavorduheidi"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "dalvik",
+          "to": "reykjavik-raudavatn",
+          "geometryId": "d139a74aa5e684aa9c7a01a0943a94a0",
+          "option": "dalvik:west76:via-holtavorduheidi"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "dalvik:west76:via-holtavorduheidi",
+        "pointIds": [
+          "dalvik-route",
+          "siglufjordur-route",
+          "varmahlid-route",
+          "langidalur-route",
+          "blonduos-route",
+          "gljufura-route",
+          "holtavorduheidi-route",
+          "nordura-route",
+          "borgarnes-hafnarfjall-route",
+          "grundartangi-route",
+          "borgarnes-kjalarnes-route",
+          "raudavatn-route"
+        ]
+      },
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "reykjavik-raudavatn",
+          "to": "dalvik"
+        },
+        "status": 200,
+        "selectedOption": "dalvik:east82:via-holtavorduheidi"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "reykjavik-raudavatn",
+          "to": "dalvik",
+          "geometryId": "5913e1d7c5f3fd74c33ec3a49a5f2962",
+          "option": "dalvik:east82:via-holtavorduheidi"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "dalvik:east82:via-holtavorduheidi",
+        "pointIds": [
+          "raudavatn-route",
+          "borgarnes-kjalarnes-route",
+          "grundartangi-route",
+          "borgarnes-hafnarfjall-route",
+          "nordura-route",
+          "holtavorduheidi-route",
+          "gljufura-route",
+          "blonduos-route",
+          "langidalur-route",
+          "varmahlid-route",
+          "kjalkavegur-route",
+          "oxnadalsheidi-route",
+          "dalvik-route"
+        ]
+      }
+    ]
+  }
+]

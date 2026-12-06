@@ -4,21 +4,29 @@ Task: ticket-493
 Stage: CLOSED
 
 Task directory:
-docs/ai/tasks/ticket-493/olafsfjordur-network/
+docs/ai/tasks/ticket-493/dalvik-network/
 
 Prompt review:
-docs/ai/tasks/ticket-493/olafsfjordur-network/prompt-review.md
+docs/ai/tasks/ticket-493/dalvik-network/prompt-review.md
 
 Approved prompt:
-docs/ai/tasks/ticket-493/olafsfjordur-network/approved-prompt-v1.md
+docs/ai/tasks/ticket-493/dalvik-network/approved-prompt-v1.md
 
 CC report:
-docs/ai/tasks/ticket-493/olafsfjordur-network/cc-report.md
+docs/ai/tasks/ticket-493/dalvik-network/cc-report.md
 
 Result review:
-docs/ai/tasks/ticket-493/olafsfjordur-network/result-review.md
+docs/ai/tasks/ticket-493/dalvik-network/result-review.md
 
 ## Current handoff
+2026-12-06 (Codex/Ripley): Eigandi staðfesti Dalvíkur-lotuna: „Virkar“. Eigandasamþykki skráð; undirlotan helst CLOSED og er tilbúin fyrir commit-ákvörðun eiganda. #493 áfram opið fyrir frekari þekju. Ekkert commit/stage/push/deploy/GitHub framkvæmt.
+
+2026-12-06 (Codex/Ripley): Dalvík CC_COMPLETE og eigin PASS/CLOSED.58nýjaráttir/174kostir,engin nýgeómetría;3567v0/einnpunktur,nativeZ:null.DirectÓlafsfjörður18,597km/Siglufjörður35,612km án793,784mendpoint-króks.RéttIS/ENheiti/default/global100km.47focusedpróf ogloka-fullcoverage4443próf/273skrár PASS með4workers;lint/build/IS-ENvafrapróf græn.1294eldriidentity/lengdir/punktaróbreytt,raunstaðbundingeometry/data meðveðri/færðgræn.Enginprófunarbilun/endurkeyrslulykkjaílotu.Maxnýleiðapunktabil106,311km.31UIstaðir/30almennir,af56eru29almennir,Víkfixed,26ekkiUI +Flókalundurutan56. Næst eigandaprófun/commit-ákvörðun;#493opið,ekkertgit/GitHub.
+
+2026-12-05 (Codex): Eigandi heimilar Dalvíkur-framkvæmd: „Innleiddu“. Owner-approvedv1 og READY_FOR_CC meðslóðumstaðfest, nú CC_IN_PROGRESS.58áttir/engin nýgeómetría/eiginreview;ekkertgit/GitHub.
+
+2026-12-05 (Ripley/Codex): Eigandi byrjar Dalvíkur-undirbúning eftir samþykkta Ólafsfjarðar-lotu. PROMPT_REVIEW58áttir við29netstaði. Samþykkt3567START staðfest meðrawBATCH6hash/5907tier-1 ogowner4074tier0;endpointþegaríruntime3567v0=3501END,nativeZ0→null. Enginnnýrvegur. DirectÓlafsfjörður18,597km/Siglufjörður35,612km;ekki793,784mÓlafsfjarðarendpoint-krókur. Suður82ferhvorkiumMúlagöngnéHéðinsfjarðargöng,réttheiti/default þarf. Offline20sample,ekki58API/veður/UI. Næst yfirferð/framkvæmdarheimild samkvæmt eiganda-undantekningu;enginruntime-innleiðing/git/GitHub.
+
 2026-12-05 (Ripley): Eigandi staðfesti Ólafsfjarðar-lotu: „Virkar“. Samþykki skráð í olafsfjordur-network/result-review.md. PASS/CLOSED undirlotu stendur; #493 áfram opið. Næst commit-ákvörðun eiganda; engin commit/stage/push/GitHub-aðgerð.
 
 2026-12-05 (Codex/Ripley): Ólafsfjörður CC_COMPLETE og eigin PASS/CLOSED. 56 nýjar áttir/174 kostir,15361 leggur380,688m/einnpunktur;30Siglulínur endurnýttar. BeinHéðinsfjarðarleið17,809km ogbein75Sauðárkróks110,585km,réttIS/ENheiti/global100km. Loka-fullcoverage4434próf/272skrár PASS með4workers;lint/build/IS-ENvafrapróf græn.1120eldriidentity/lengdir/punktaróbreytt,raunstaðbundingeometry/data meðveðri/færðgræn. Fyrri nýja/eldraBíldudals-prófatimeout ogafmörkuðleiðrétting skráð,enginassertion-lækkun. Maxnýleiðapunktabil106,311km.30UIstaðir/29almennir,af56eru28almennir,Víkfixed,27ekkiUI +Flókalundurutan56. Næst eigandaprófun/commit-ákvörðun;#493opið,ekkertgit/GitHub.
