@@ -158,6 +158,7 @@ export function isValidAkranesOption(from, to, option) {
 // cross-tier shape, never folded into `isWinterRouteDataPair`). Used so
 // the UI can reject a malformed/blended response, not just a missing one.
 export function identityKindFor(from, to) {
+  if (isAkureyriPair(from,to)) return "akureyri";
   if (isDalvikPair(from,to)) return "dalvik";
   if (isOlafsfjordurPair(from,to)) return "olafsfjordur";
   if (isSiglufjordurPair(from,to)) return "siglufjordur";
@@ -300,4 +301,15 @@ export function isDalvikPair(from,to) {
 }
 export function isValidDalvikOption(option) {
  return option === "mulagong" || option === "mulagong-hedinsfjordur" || (typeof option === "string" && option.startsWith("dalvik:") && isValidSiglufjordurOption(option.slice(7)));
+}
+
+// #493: Akureyri C joins every existing general network place.
+export function isAkureyriPair(from,to) {
+ const other=from==="akureyri"?to:to==="akureyri"?from:null;
+ return ["dalvik","olafsfjordur","siglufjordur","varmahlid","saudarkrokur","skagastrond","blonduos","hvammstangi","sudavik","bolungarvik","thingeyri","bildudalur","reykholar","drangsnes"].includes(other) || SNAEFELLSNES_NETWORK_IDS.has(other);
+}
+export function isValidAkureyriOption(option) {
+ if(typeof option!=="string" || !option.startsWith("akureyri:"))return false;
+ const suffix=option.slice(9),parts=suffix.split(":");
+ return ["dalvik","olafsfjordur","siglufjordur"].includes(parts[0]) ? ["west76","east82"].includes(parts[1]) && parts.length===3 && ["direct","via-holtavorduheidi"].includes(parts[2]) : isValidBlonduosOption(suffix);
 }

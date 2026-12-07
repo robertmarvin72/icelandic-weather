@@ -1,0 +1,146 @@
+[
+  {
+    "from": "akureyri",
+    "to": "dalvik",
+    "lang": "is",
+    "width": 360,
+    "pass": true,
+    "samePlace": true,
+    "options": 0,
+    "calls": [
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "akureyri",
+          "to": "dalvik"
+        },
+        "status": 200,
+        "selectedOption": "akureyri:dalvik:east82:direct"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "akureyri",
+          "to": "dalvik",
+          "geometryId": "eface236ff2bf77fcb8a582978f0df13",
+          "option": "akureyri:dalvik:east82:direct"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "akureyri:dalvik:east82:direct",
+        "pointIds": [
+          "akureyri-route",
+          "dalvik-route"
+        ]
+      },
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "dalvik",
+          "to": "akureyri"
+        },
+        "status": 200,
+        "selectedOption": "akureyri:dalvik:east82:direct"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "dalvik",
+          "to": "akureyri",
+          "geometryId": "f82ec5b1e762a012d5942922a16b70b2",
+          "option": "akureyri:dalvik:east82:direct"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "akureyri:dalvik:east82:direct",
+        "pointIds": [
+          "dalvik-route",
+          "akureyri-route"
+        ]
+      }
+    ]
+  },
+  {
+    "from": "akureyri",
+    "to": "reykjavik-raudavatn",
+    "lang": "en",
+    "width": 1280,
+    "pass": true,
+    "samePlace": true,
+    "options": 0,
+    "calls": [
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "akureyri",
+          "to": "reykjavik-raudavatn"
+        },
+        "status": 200,
+        "selectedOption": "akureyri:via-holtavorduheidi"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "akureyri",
+          "to": "reykjavik-raudavatn",
+          "geometryId": "23fceedb27e2fc3765512b661aa1baff",
+          "option": "akureyri:via-holtavorduheidi"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "akureyri:via-holtavorduheidi",
+        "pointIds": [
+          "akureyri-route",
+          "oxnadalsheidi-route",
+          "kjalkavegur-route",
+          "varmahlid-route",
+          "langidalur-route",
+          "blonduos-route",
+          "gljufura-route",
+          "holtavorduheidi-route",
+          "nordura-route",
+          "borgarnes-hafnarfjall-route",
+          "grundartangi-route",
+          "borgarnes-kjalarnes-route",
+          "raudavatn-route"
+        ]
+      },
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "reykjavik-raudavatn",
+          "to": "akureyri"
+        },
+        "status": 200,
+        "selectedOption": "akureyri:via-holtavorduheidi"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "reykjavik-raudavatn",
+          "to": "akureyri",
+          "geometryId": "236434266a7dd7d328e06dbbc41c345b",
+          "option": "akureyri:via-holtavorduheidi"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "akureyri:via-holtavorduheidi",
+        "pointIds": [
+          "raudavatn-route",
+          "borgarnes-kjalarnes-route",
+          "grundartangi-route",
+          "borgarnes-hafnarfjall-route",
+          "nordura-route",
+          "holtavorduheidi-route",
+          "gljufura-route",
+          "blonduos-route",
+          "langidalur-route",
+          "varmahlid-route",
+          "kjalkavegur-route",
+          "oxnadalsheidi-route",
+          "akureyri-route"
+        ]
+      }
+    ]
+  }
+]

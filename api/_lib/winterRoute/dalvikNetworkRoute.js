@@ -53,3 +53,6 @@ export function resolveDalvikGeometry(from, to, option) {
     junctionVersion: `dalvik-3567v0:${option}:v1` };
 }
 export function dalvikForecastPoints(ids) { return snaefellsnesForecastPoints(ids, contextRegion()); }
+
+// Bounded context reuse for the selected Akureyri ring endpoint.
+export { contextRegion as loadDalvikNetworkRegion };

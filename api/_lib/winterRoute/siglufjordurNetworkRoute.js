@@ -50,15 +50,15 @@ export function resolveSiglufjordurOptions(from, to) {
 }
 
 // Bounded reuse for the retained Ólafsfjörður endpoint; old caller keeps its context/identity.
-export function composeSiglufjordurRetainedEndpoint(from, to, region, ds, contextForApproach) {
+export function composeSiglufjordurRetainedEndpoint(from, to, region, ds, contextForApproach, retainedRingTarget = null) {
   const forward = from === region.endpoint.placeId, other = forward ? to : from, candidates = new Map();
   const add = (id, g) => { if (g && (!candidates.has(id) || g.lengthM < candidates.get(id).lengthM)) candidates.set(id, g); };
   for (const approach of ["west76", "east82"]) {
     const junction = siglufjordurJunction(ds.ring, approach);
     const leg = localLeg(region, forward ? region.endpoint : junction.local, forward ? junction.local : region.endpoint);
     if (!leg) return { ok: false, reason: "approach_unavailable" };
-    if (other === "varmahlid" || other === "saudarkrokur") {
-      const target = varmahlidEndpoint(ds.ring), saud = loadSaudarkrokurRegionDataset();
+    if (retainedRingTarget || other === "varmahlid" || other === "saudarkrokur") {
+      const target = retainedRingTarget ?? varmahlidEndpoint(ds.ring), saud = loadSaudarkrokurRegionDataset();
       for (const [suffix, fn] of [["direct", composeSouthViaNCut], ["via-holtavorduheidi", composeNorthViaNCut]]) {
         const g = forward ? fn(junction.ring, target, ds.ring) : fn(target, junction.ring, ds.ring);
         if (g.status !== "geometry_only") continue;

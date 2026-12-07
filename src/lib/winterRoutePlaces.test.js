@@ -21,11 +21,11 @@ const EXPECTED_IDS = [
   // Ticket #492, direct-flow, C6 -- the two fixed-route-adapter places.
   "vik", "borgarnes",
   // Ticket #493 akranes-network -- joins borgarnes in WINTER_ROUTE_GROUP_GENERAL.
-  "dalvik", "olafsfjordur", "siglufjordur", "varmahlid", "saudarkrokur", "skagastrond", "blonduos", "hvammstangi", "drangsnes", "reykholar", "bildudalur", "thingeyri", "bolungarvik", "sudavik", "akranes", "stykkisholmur", "grundarfjordur", "olafsvik",
+  "akureyri", "dalvik", "olafsfjordur", "siglufjordur", "varmahlid", "saudarkrokur", "skagastrond", "blonduos", "hvammstangi", "drangsnes", "reykholar", "bildudalur", "thingeyri", "bolungarvik", "sudavik", "akranes", "stykkisholmur", "grundarfjordur", "olafsvik",
 ];
 
-describe("winterRoutePlaces — frozen 31-id list (P2a, extended by #492 direct-flow C6/#493)", () => {
-  it("has exactly these 31 ids, no more, no fewer", () => {
+describe("winterRoutePlaces — frozen 32-id list (P2a, extended by #492 direct-flow C6/#493)", () => {
+  it("has exactly these 32 ids, no more, no fewer", () => {
     expect(WINTER_ROUTE_PLACES.map((p) => p.id).sort()).toEqual([...EXPECTED_IDS].sort());
   });
 
@@ -41,15 +41,15 @@ describe("winterRoutePlaces — frozen 31-id list (P2a, extended by #492 direct-
   // its own new GENERAL group (vik is now the only OTHER member). Ticket
   // #493 akranes-network -- Akranes joins Borgarnes in that SAME group
   // (reused, not a new one), now 2 members.
-  it("groups are exactly 5 (ring) + 6 (westfjords) + 1 (other) + 19 (general) = 31", () => {
+  it("groups are exactly 5 (ring) + 6 (westfjords) + 1 (other) + 20 (general) = 32", () => {
     expect(winterRoutePlacesByGroup(WINTER_ROUTE_GROUP_RING)).toHaveLength(5);
     expect(winterRoutePlacesByGroup(WINTER_ROUTE_GROUP_WESTFJORDS)).toHaveLength(6);
     expect(winterRoutePlacesByGroup(WINTER_ROUTE_GROUP_OTHER)).toHaveLength(1);
-    expect(winterRoutePlacesByGroup(WINTER_ROUTE_GROUP_GENERAL)).toHaveLength(19);
+    expect(winterRoutePlacesByGroup(WINTER_ROUTE_GROUP_GENERAL)).toHaveLength(20);
   });
 
   it("junction ids and any id outside the frozen list are not known", () => {
-    for (const id of ["junction-1-60-baulan", "junction-1-68-stadarskali", "junction-60-61-throskuldar", "kopavogur", "akureyri"]) {
+    for (const id of ["junction-1-60-baulan", "junction-1-68-stadarskali", "junction-60-61-throskuldar", "kopavogur", "husavik"]) {
       expect(isKnownWinterRoutePlaceId(id)).toBe(false);
     }
   });
@@ -65,14 +65,14 @@ describe("winterRoutePlaces — frozen 31-id list (P2a, extended by #492 direct-
     expect(winterRoutePlaceName("not-a-real-id", "is")).toBe("not-a-real-id");
   });
 
-  // 30 of 31 ids exist in the real winter-route-places.json; `flokalundur`
+  // 31 of 32 ids exist in the real winter-route-places.json; `flokalundur`
   // is the one documented exception (ticket #501's own connector-insertion
   // endpoint, never added to that 56-place file). `vik`/`borgarnes` (added
   // by #492 direct-flow C6) and `akranes` (#493 akranes-network) ARE in
   // that file too, verified here the same way as the original 11. Read
   // via `fs` here, at test time only — the production module above
   // never imports this JSON.
-  it("30 of 31 ids' Icelandic display names match server_data/winter-route-places.json verbatim; flokalundur is the documented exception", () => {
+  it("31 of 32 ids' Icelandic display names match server_data/winter-route-places.json verbatim; flokalundur is the documented exception", () => {
     const placesJsonPath = path.join(process.cwd(), "server_data/winter-route-places.json");
     const placesJson = JSON.parse(fs.readFileSync(placesJsonPath, "utf8"));
     const byId = new Map(placesJson.places.map((p) => [p.id, p]));
@@ -95,7 +95,7 @@ describe("winterRoutePlaces — frozen 31-id list (P2a, extended by #492 direct-
       }
       matched += 1;
     }
-    expect(matched).toBe(30);
+    expect(matched).toBe(31);
   });
 });
 
@@ -129,7 +129,7 @@ describe("winterRoutePlaces — diacritic-insensitive search (P3a)", () => {
 
   it("a query matching no place's name returns false", () => {
     const anyPlace = WINTER_ROUTE_PLACES[0];
-    expect(winterRoutePlaceMatchesSearch(anyPlace, "is", "akureyri")).toBe(false);
+    expect(winterRoutePlaceMatchesSearch(anyPlace, "is", "no-such-place")).toBe(false);
   });
 
   it("matches a substring anywhere in the name, not only a prefix", () => {

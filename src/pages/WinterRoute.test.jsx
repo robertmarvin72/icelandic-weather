@@ -311,7 +311,7 @@ describe("WinterRoute page", () => {
       expect(fromInput.dataset.selectedPlaceId).toBe(RVK);
 
       fireEvent.focus(fromInput);
-      fireEvent.change(fromInput, { target: { value: "akureyri" } }); // matches no place in the 11-list
+      fireEvent.change(fromInput, { target: { value: "no-such-place" } }); // deliberately matches no current place
 
       // Typing alone never commits/clears the confirmed placeId (P2a).
       expect(fromInput.dataset.selectedPlaceId).toBe(RVK);

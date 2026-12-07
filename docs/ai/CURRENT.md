@@ -4,21 +4,29 @@ Task: ticket-493
 Stage: CLOSED
 
 Task directory:
-docs/ai/tasks/ticket-493/dalvik-network/
+docs/ai/tasks/ticket-493/akureyri-network/
 
 Prompt review:
-docs/ai/tasks/ticket-493/dalvik-network/prompt-review.md
+docs/ai/tasks/ticket-493/akureyri-network/prompt-review.md
 
 Approved prompt:
-docs/ai/tasks/ticket-493/dalvik-network/approved-prompt-v1.md
+docs/ai/tasks/ticket-493/akureyri-network/approved-prompt-v1.md
 
 CC report:
-docs/ai/tasks/ticket-493/dalvik-network/cc-report.md
+docs/ai/tasks/ticket-493/akureyri-network/cc-report.md
 
 Result review:
-docs/ai/tasks/ticket-493/dalvik-network/result-review.md
+docs/ai/tasks/ticket-493/akureyri-network/result-review.md
 
 ## Current handoff
+2026-12-07 (Codex/Ripley): Eigandi staðfesti Akureyrar-lotuna: „Virkar“. Samþykki skráð; undirlotan helst CLOSED og er tilbúin fyrir commit-ákvörðun eiganda. #493 áfram opið fyrir frekari þekju. Ekkert commit/stage/push/deploy/GitHub framkvæmt.
+
+2026-12-07 (Codex/Ripley): Akureyri CC_COMPLETE og eigin PASS/CLOSED.60nýjaráttir/94kostir,2940v2/einnpunktur,nativeZ:null,engin nývegagögn. 75nýpróf PASS; loka-fullcoverage4572próf/274skrár PASS með2workers,604,68s;lint/build/IS-ENvafrapróf ograunstaðbundin geometry/data meðveðri/færðgræn.1468eldriidentity/lengdir/punktaróbreytt. Fyrri leitarsentinel-bilun ogstöðvuðfyrstafullkeyrsla skráð; enginassertion-/timeout-lækkun. Maxspápunktabil106,311km.32UI/31almennir;af56eru30almennir,Víkfixed,25ekkiUI +Flókalundurutan56. Næst eigandaprófun/commit-ákvörðun;#493opið,ekkertgit/GitHub.
+
+2026-12-07 (Codex/Ripley): Eigandi heimilar framkvæmd: „haltu áfram“. Owner-approved-v1 og READY_FOR_CC staðfest, nú CC_IN_PROGRESS. Akureyri60áttir; eigin yfirferð, ekki Jonesy-samþykkt. Ekkertgit/GitHub.
+
+2026-12-07 (Ripley/Codex): Akureyrar-lota undirbúin eftir „Gerðu það“. PROMPT_REVIEW,60nýjaráttir við30netstaði. Samþykktur C-endi2940END=3876START þegar ítier2runtime; enginnnýrvegur,sourceZ0→null. OwnerWGS84/samþykkt hnit og14stefndring-sýni staðfest. Prompt/evidence íakureyri-network. Ekki full60API/forecast/UI-sönnun eða runtime-innleiðing. Eiganda-undantekning um framkvæmd/eiginreview stendur; enginJonesy-samþykkt búin til. #493opið,ekkertgit/GitHub.
+
 2026-12-06 (Codex/Ripley): Afmarkað CI-timeout follow-up eftir skjámynd eiganda. Siglufjarðar 54-átta matrix og tvær Bíldudalsáttir skipt í sjálfstæð próf, sömu assertions/tímamörk. CI coverage nú maxWorkers=2. Focused coverage 62/62 PASS; full coverage 4497/4497 í 273 skrám PASS, 620,42s, fyrsta keyrsla; lint/diff-check PASS. Sjá dalvik-network/ci-timeout-followup.md. Engin runtime-breyting eða hosted-CI-fullyrðing; CLOSED stendur, ekkert git/GitHub.
 
 2026-12-06 (Codex/Ripley): Eigandi staðfesti Dalvíkur-lotuna: „Virkar“. Eigandasamþykki skráð; undirlotan helst CLOSED og er tilbúin fyrir commit-ákvörðun eiganda. #493 áfram opið fyrir frekari þekju. Ekkert commit/stage/push/deploy/GitHub framkvæmt.

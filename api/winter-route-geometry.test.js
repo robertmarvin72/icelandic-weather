@@ -1452,11 +1452,11 @@ describe("GET /api/winter-route-geometry -- Westfjords Patreksfjörður<->Tálkn
   });
 
   it("talknafjordur/patreksfjordur keep the existing gate with every pair outside the closure-implementation round's own six supported ids -- 200 unsupported for genuinely unmapped ids, 400 for junction-* with talknafjordur; isafjordur/budardalur/holmavik/flokalundur/talknafjordur-itself and patreksfjordur-itself all became geometry_only/same_place in that later round (ticket #501 step 2, B1/B2), so this round's own pair remains additive only and unaffected", async () => {
-    const resAkureyri = makeRes();
-    await handler(makeReq("GET", { from: "talknafjordur", to: "akureyri" }), resAkureyri);
-    expect(resAkureyri.statusCode).toBe(200);
-    expect(resAkureyri.body.status).toBe("unsupported");
-    expect(resAkureyri.body.reason).toBe("endpoint_mapping_unavailable");
+    const resUnmapped = makeRes();
+    await handler(makeReq("GET", { from: "talknafjordur", to: "husavik" }), resUnmapped);
+    expect(resUnmapped.statusCode).toBe(200);
+    expect(resUnmapped.body.status).toBe("unsupported");
+    expect(resUnmapped.body.reason).toBe("endpoint_mapping_unavailable");
 
     // talknafjordur<->hella is now a real mixed ring<->Westfjords pair
     // (ticket #493 network-connection), handled by its own separate branch.

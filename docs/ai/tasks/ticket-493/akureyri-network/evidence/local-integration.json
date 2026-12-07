@@ -1,0 +1,41 @@
+[
+  {
+    "from": "akureyri",
+    "to": "dalvik",
+    "geometryStatus": 200,
+    "dataStatus": 200,
+    "option": "akureyri:dalvik:east82:direct",
+    "lengthM": 40675.264202827966,
+    "forecast": true,
+    "road": true,
+    "points": [
+      "akureyri-route",
+      "dalvik-route"
+    ]
+  },
+  {
+    "from": "akureyri",
+    "to": "reykjavik-raudavatn",
+    "geometryStatus": 200,
+    "dataStatus": 200,
+    "option": "akureyri:via-holtavorduheidi",
+    "lengthM": 370707.7764418163,
+    "forecast": true,
+    "road": true,
+    "points": [
+      "akureyri-route",
+      "oxnadalsheidi-route",
+      "kjalkavegur-route",
+      "varmahlid-route",
+      "langidalur-route",
+      "blonduos-route",
+      "gljufura-route",
+      "holtavorduheidi-route",
+      "nordura-route",
+      "borgarnes-hafnarfjall-route",
+      "grundartangi-route",
+      "borgarnes-kjalarnes-route",
+      "raudavatn-route"
+    ]
+  }
+]
