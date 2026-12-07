@@ -8,7 +8,7 @@
 // importing from src/pages/ -- not a server/bundler boundary (both are
 // plain frontend modules bundled together), just avoiding a second
 // frontend copy of the same literal pair-key set.
-import { isHusavikPair, isValidHusavikOption, isAkureyriPair, isValidAkureyriOption, isDalvikPair, isValidDalvikOption, isOlafsfjordurPair, isValidOlafsfjordurOption, isSiglufjordurPair, isValidSiglufjordurOption, isVarmahlidPair, isValidVarmahlidOption, isSaudarkrokurPair, isValidSaudarkrokurOption, isSkagastrondPair, isValidSkagastrondOption, isBlonduosPair, isValidBlonduosOption, isHvammstangiPair, isValidHvammstangiOption, isDrangsnesPair, isValidDrangsnesOption, isReykholarPair, isValidReykholarOption, isBildudalurPair, isValidBildudalurOption, isThingeyriPair, isValidThingeyriOption, isBolungarvikPair, isValidBolungarvikOption, isSudavikPair, isValidSudavikOption, isSnaefellsnesPair, isValidSnaefellsnesOption, isBridgePair, isMixedRingWestfjordsPair, isAkranesNetworkPair, akranesPairKind } from "../pages/winterRoutePairClassification";
+import { isReykjahlidPair, isValidReykjahlidOption, isHusavikPair, isValidHusavikOption, isAkureyriPair, isValidAkureyriOption, isDalvikPair, isValidDalvikOption, isOlafsfjordurPair, isValidOlafsfjordurOption, isSiglufjordurPair, isValidSiglufjordurOption, isVarmahlidPair, isValidVarmahlidOption, isSaudarkrokurPair, isValidSaudarkrokurOption, isSkagastrondPair, isValidSkagastrondOption, isBlonduosPair, isValidBlonduosOption, isHvammstangiPair, isValidHvammstangiOption, isDrangsnesPair, isValidDrangsnesOption, isReykholarPair, isValidReykholarOption, isBildudalurPair, isValidBildudalurOption, isThingeyriPair, isValidThingeyriOption, isBolungarvikPair, isValidBolungarvikOption, isSudavikPair, isValidSudavikOption, isSnaefellsnesPair, isValidSnaefellsnesOption, isBridgePair, isMixedRingWestfjordsPair, isAkranesNetworkPair, akranesPairKind } from "../pages/winterRoutePairClassification";
 //
 // Ticket #502 — pure helpers interpreting a real /api/winter-route-geometry
 // response (ticket #501) for the new "Velja staði" Frá/Til UI. No React, no
@@ -87,7 +87,10 @@ export function classifyWinterRouteGeometryResponse({ httpStatus, payload, appli
   // shared literal `2`.
   const isAkranesApplied = isAkranesNetworkPair(applied.from, applied.to);
   const isCrossTierApplied = isBridgePair(applied.from, applied.to) || isMixedRingWestfjordsPair(applied.from, applied.to) || isAkranesApplied;
-  if (isHusavikPair(applied.from,applied.to)) {
+  if (isReykjahlidPair(applied.from,applied.to)) {
+    if(payload.tier !== null || typeof payload.reykjahlidVersion !== "string" || !payload.reykjahlidVersion) return {outcome:WINTER_ROUTE_OUTCOME.ERROR};
+    if(payload.status === "geometry_only" && (!isValidReykjahlidOption(payload.selectedOption) || typeof payload.policyVersion !== "string" || typeof payload.junctionVersion !== "string" || !Array.isArray(payload.components) || payload.components.length < 1 || payload.components.length > 4)) return {outcome:WINTER_ROUTE_OUTCOME.ERROR};
+  } else if (isHusavikPair(applied.from,applied.to)) {
     if(payload.tier !== null || typeof payload.husavikVersion !== "string" || !payload.husavikVersion) return {outcome:WINTER_ROUTE_OUTCOME.ERROR};
     if(payload.status === "geometry_only" && (!isValidHusavikOption(payload.selectedOption) || typeof payload.policyVersion !== "string" || typeof payload.junctionVersion !== "string" || !Array.isArray(payload.components) || payload.components.length < 1 || payload.components.length > 4)) return {outcome:WINTER_ROUTE_OUTCOME.ERROR};
   } else if (isAkureyriPair(applied.from,applied.to)) {
@@ -344,7 +347,26 @@ const HUSAVIK_OPTION_LABEL_KEYS = {
   "husavik:kaldakinn:via-skogarstrond": "winterRouteOptionHusavikKaldViaSkogarstrond",
   "husavik:kaldakinn:via-vegamot": "winterRouteOptionHusavikKaldViaVegamot"
 };
+const REYKJAHLID_OPTION_LABEL_KEYS = {
+  "reykjahlid:direct": "winterRouteOptionReykjahlidDirect",
+  "reykjahlid:via-akureyri": "winterRouteOptionReykjahlidEast",
+  "reykjahlid:via-holtavorduheidi": "winterRouteOptionReykjahlidHolt",
+  "reykjahlid:dalvik:east82:direct": "winterRouteOptionReykjahlidDalvik",
+  "reykjahlid:olafsfjordur:east82:direct": "winterRouteOptionReykjahlidOlaf",
+  "reykjahlid:siglufjordur:east82:direct": "winterRouteOptionReykjahlidSiglu",
+  "reykjahlid:via-vegamot": "winterRouteOptionReykjahlidVegamot",
+  "reykjahlid:via-skogarstrond": "winterRouteOptionReykjahlidSkogarstrond",
+  "reykjahlid:via-baulan": "winterRouteOptionReykjahlidBaulan",
+  "reykjahlid:via-hrutafjordur": "winterRouteOptionReykjahlidHrut",
+  "reykjahlid:airport63:via-baulan": "winterRouteOptionReykjahlidAirportBaulan",
+  "reykjahlid:airport63:via-hrutafjordur": "winterRouteOptionReykjahlidAirportHrut",
+  "reykjahlid:halfdan:via-baulan": "winterRouteOptionReykjahlidHalfdanBaulan",
+  "reykjahlid:halfdan:via-hrutafjordur": "winterRouteOptionReykjahlidHalfdanHrut",
+  "reykjahlid:husavik:holasandur:direct": "winterRouteOptionReykjahlidHusavikHola",
+  "reykjahlid:husavik:kaldakinn:direct": "winterRouteOptionReykjahlidHusavikKald"
+};
 export function winterRouteOptionLabelKey(optionId) {
+  if (REYKJAHLID_OPTION_LABEL_KEYS[optionId]) return REYKJAHLID_OPTION_LABEL_KEYS[optionId];
   if (HUSAVIK_OPTION_LABEL_KEYS[optionId]) return HUSAVIK_OPTION_LABEL_KEYS[optionId];
   if (AKUREYRI_OPTION_LABEL_KEYS[optionId]) return AKUREYRI_OPTION_LABEL_KEYS[optionId];
   if (DALVIK_OPTION_LABEL_KEYS[optionId]) return DALVIK_OPTION_LABEL_KEYS[optionId];

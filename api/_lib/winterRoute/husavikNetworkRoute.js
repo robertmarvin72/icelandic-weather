@@ -2,6 +2,7 @@
 import crypto from "node:crypto";
 import {loadHusavikRegionDataset} from "./husavikRegionDataset.js";
 import {isAkureyriPair,isValidAkureyriOption,composeAkureyriRetainedRingEndpoint,loadAkureyriNetworkRegion} from "./akureyriNetworkRoute.js";
+import {composeSouthViaNCut,composeNorthViaNCut} from "./ringNCutOption.js";
 import {composeGeometryPath} from "./geometryComposition.js";
 import {loadSnaefellsnesNetworkContext,assembleSnaefellsnesLegs,finalizeRetainedNetworkGeometry,snaefellsnesForecastPoints} from "./snaefellsnesNetworkRoute.js";
 const hash=value=>crypto.createHash("sha256").update(JSON.stringify(value)).digest("hex").slice(0,32);
@@ -20,14 +21,29 @@ function contextRegion(approach) {
 }
 export function resolveHusavikOptions(from,to) {
  if(!isHusavikPair(from,to))return {ok:false,reason:"unsupported_pair"};
- const region=loadHusavikRegionDataset(),ds=loadSnaefellsnesNetworkContext(contextRegion()),forward=from==="husavik",candidates=new Map();
+ const ds=loadSnaefellsnesNetworkContext(contextRegion());
+ return composeHusavikRetainedEndpoint(from,to,ds,contextRegion);
+}
+// Bounded reuse for the selected Reykjahlíð ring endpoint; old caller unchanged.
+export function composeHusavikRetainedEndpoint(from,to,ds,contextForApproach,retainedRingTarget=null) {
+ const region=loadHusavikRegionDataset(),forward=from==="husavik",candidates=new Map();
  for(const [approach,a]of Object.entries(region.approaches)){
   const local=region.lines.find(l=>l.sourceId===a.sourceId).vertices[a.vertexIndex],ring=ds.ring.lines.find(l=>l.sourceId===a.ringSourceId).vertices[a.ringVertexIndex],also=ds.ring.lines.find(l=>l.sourceId===a.alsoRingSourceId).vertices[a.alsoRingVertexIndex];
   if(ring.x!==also.x||ring.y!==also.y||Math.hypot(ring.x-local.x,ring.y-local.y)>.005)throw new Error("husavik_junction_gap");
   const raw=composeGeometryPath({crs:"EPSG:3057",tier:0,lines:region.lines,from:forward?region.endpoint:local,to:forward?local:region.endpoint});
   if(raw.status!=="geometry_only")return {ok:false,reason:"approach_unavailable"};
   const leg={tier:0,result:{...raw,linesById:new Map(region.lines.map(l=>[l.sourceId,l]))}},endpoint={placeId:"husavik",x:ring.x,y:ring.y};
-  const base=composeAkureyriRetainedRingEndpoint(from,to,endpoint,ds,contextRegion);
+  let base;
+  if(retainedRingTarget){
+   const rawCandidates=new Map();
+   for(const [id,fn]of [["direct",composeSouthViaNCut],["via-holtavorduheidi",composeNorthViaNCut]]){
+    const path=fn(forward?endpoint:retainedRingTarget,forward?retainedRingTarget:endpoint,ds.ring);
+    if(path.status!=="geometry_only")continue;
+    const g=assembleSnaefellsnesLegs([{tier:2,result:path}]);
+    if(g)rawCandidates.set(`akureyri:${id}`,g);
+   }
+   base={ok:true,candidates:rawCandidates};
+  }else base=composeAkureyriRetainedRingEndpoint(from,to,endpoint,ds,contextForApproach);
   if(!base.ok)return base;
   for(const [id,g]of base.candidates){
    const remaining={tier:null,result:{...g,slices:g.allSlices,linesById:g.combinedLinesById}};
@@ -47,3 +63,5 @@ export function resolveHusavikGeometry(from,to,option) {
  return {...g,husavikVersion:opts.husavikVersion,geometryId:hash({base:g.geometryId,endpoint:opts.husavikVersion}),junctionVersion:`husavik-3093end:${option}:v1`};
 }
 export function husavikForecastPoints(ids){return snaefellsnesForecastPoints(ids,contextRegion());}
+
+export {contextRegion as loadHusavikNetworkRegion};

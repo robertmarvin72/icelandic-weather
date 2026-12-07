@@ -1,0 +1,44 @@
+[
+  {
+    "from": "reykjahlid-myvatn",
+    "to": "husavik",
+    "geometryStatus": 200,
+    "dataStatus": 200,
+    "option": "reykjahlid:husavik:holasandur:direct",
+    "lengthM": 53074.83009648587,
+    "forecast": true,
+    "road": true,
+    "points": [
+      "reykjahlid-route",
+      "husavik-route"
+    ]
+  },
+  {
+    "from": "reykjahlid-myvatn",
+    "to": "reykjavik-raudavatn",
+    "geometryStatus": 200,
+    "dataStatus": 200,
+    "option": "reykjahlid:via-holtavorduheidi",
+    "lengthM": 453656.9278145863,
+    "forecast": true,
+    "road": true,
+    "points": [
+      "reykjahlid-route",
+      "myvatnsheidi-route",
+      "ljosavatnsskard-route",
+      "akureyri-route",
+      "oxnadalsheidi-route",
+      "kjalkavegur-route",
+      "varmahlid-route",
+      "langidalur-route",
+      "blonduos-route",
+      "gljufura-route",
+      "holtavorduheidi-route",
+      "nordura-route",
+      "borgarnes-hafnarfjall-route",
+      "grundartangi-route",
+      "borgarnes-kjalarnes-route",
+      "raudavatn-route"
+    ]
+  }
+]

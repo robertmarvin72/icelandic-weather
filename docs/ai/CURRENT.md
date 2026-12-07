@@ -4,21 +4,29 @@ Task: ticket-493
 Stage: CLOSED
 
 Task directory:
-docs/ai/tasks/ticket-493/husavik-network/
+docs/ai/tasks/ticket-493/reykjahlid-network/
 
 Prompt review:
-docs/ai/tasks/ticket-493/husavik-network/prompt-review.md
+docs/ai/tasks/ticket-493/reykjahlid-network/prompt-review.md
 
 Approved prompt:
-docs/ai/tasks/ticket-493/husavik-network/approved-prompt-v1.md
+docs/ai/tasks/ticket-493/reykjahlid-network/approved-prompt-v1.md
 
 CC report:
-docs/ai/tasks/ticket-493/husavik-network/cc-report.md
+docs/ai/tasks/ticket-493/reykjahlid-network/cc-report.md
 
 Result review:
-docs/ai/tasks/ticket-493/husavik-network/result-review.md
+docs/ai/tasks/ticket-493/reykjahlid-network/result-review.md
 
 ## Current handoff
+2026-12-07 (Codex/Ripley): Eigandi staðfesti Reykjahlíðar-lotuna: „Virkar“. Samþykki skráð; undirlotan helst CLOSED og er tilbúin fyrir commit-ákvörðun eiganda. Fyrri prófunarniðurstaða/affiliate-athugasemd stendur. #493 áfram opið fyrir frekari þekju. Ekkert commit/stage/push/deploy/GitHub framkvæmt.
+
+2026-12-07 (Codex/Ripley): Reykjahlíð CC_COMPLETE og eigin PASS/CLOSED fyrirafmarkaðaMVP.64nýjaráttir/100kostir,3566v0=1909v2/einnpunktur,nativeZ289.604,engin nývegagögn.91nýpróf PASS;fullcoverage4749PASS/1FAIL af4750í276skrám,741,25s/exit1. Eina biluninóbreyttaffiliate-próf(observerundefined),sama4prófaskráPASSmeðcoverageeinangrað. Ekkiallgrænfullsvíta/hostedCIfullyrðing,enginaffiliatebreyting. Lint/build/IS-ENvafrapróf ograunstaðbundingeometry/data meðveðri/færðgræn.1744eldriidentity/lengdir/punktaróbreytt. Fyrri nýidentityKind-prófsvæntingleiðréttánruntime-/timeoutbreytingar. Maxspápunktabil106,311km.34UI/33almennir;af56eru32almennir,Víkfixed,23ekkiUI +Flókalundurutan56. Næst eigandaprófun/commit-ákvörðun;#493opið,ekkertgit/GitHub.
+
+2026-12-07 (Codex/Ripley): Eigandi heimilar Reykjahlíðar-framkvæmd með „Haltu áfram“. Owner-approved-v1 og READY_FOR_CC staðfest,núCC_IN_PROGRESS.64áttir/eiginreview,enginJonesy-samþykkt/git/GitHub.
+
+2026-12-07 (Ripley/Codex): Reykjahlíðar-lota undirbúin eftir „ok gerðu það“. PROMPT_REVIEW64áttir við32netstaði. Samþykktur3566START/v0tier2=1909v2 ífyrirliggjandiring,nativeZ289.604 (ekkinull/0),WGS84vörpunstaðfest. Enginnnýrvegur.24stefndgeometry-sýni;Húsavík53,075kmHólasandur/95,418kmKaldakinn,báðirinnan100km. Prompt/evidence íreykjahlid-network. Ekki ennfull64API/forecast/UI-sönnun eða runtime-innleiðing. Eiganda-undantekning umframkvæmd/eiginreview stendur;enginJonesy-samþykkt/git/GitHub. #493opið.
+
 2026-12-07 (Codex/Ripley): Eigandi staðfesti Húsavíkur-lotuna: „Virkar“. Samþykki skráð; undirlotan helst CLOSED og er tilbúin fyrir commit-ákvörðun eiganda. #493 áfram opið fyrir frekari þekju. Ekkert commit/stage/push/deploy/GitHub framkvæmt.
 
 2026-12-07 (Codex/Ripley): Húsavík CC_COMPLETE og eigin PASS/CLOSED.62nýjaráttir/182kostir,tíuretaind85/87línur/einnpunktur3093END=3092START,nativeZ:null. Kaldakinn/Hólasandur/global100km/réttdefault/heiti. Loka-fullcoverage4659próf/275skrár PASS með2workers,669,87s;lint/build/IS-ENvafrapróf ograunstaðbundingeometry/data meðveðri/færðgræn.1562eldriidentity/lengdir/punktaróbreytt. Fyrri neikvæðuprófsauðkennisvilla ogstöðvuðfullkeyrsla vegnaAkureyrarmatrix-sviðs skráð,allarassertions/tímamörkvarðveitt. Strandkostur útilokaðurúr62áttum,min139,621km yfirminimum. Maxspápunktabil106,311km.33UI/32almennir;af56eru31almennir,Víkfixed,24ekkiUI +Flókalundurutan56. Næst eigandaprófun/commit-ákvörðun;#493opið,ekkertgit/GitHub.

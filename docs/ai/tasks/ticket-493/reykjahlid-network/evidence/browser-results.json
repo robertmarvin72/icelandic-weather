@@ -1,0 +1,180 @@
+[
+  {
+    "from": "reykjahlid-myvatn",
+    "to": "husavik",
+    "lang": "is",
+    "width": 360,
+    "pass": true,
+    "samePlace": true,
+    "options": 2,
+    "calls": [
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "reykjahlid-myvatn",
+          "to": "husavik"
+        },
+        "status": 200,
+        "selectedOption": "reykjahlid:husavik:holasandur:direct"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "reykjahlid-myvatn",
+          "to": "husavik",
+          "geometryId": "3b802544dc419a8987fa0931ad329391",
+          "option": "reykjahlid:husavik:holasandur:direct"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "reykjahlid:husavik:holasandur:direct",
+        "pointIds": [
+          "reykjahlid-route",
+          "husavik-route"
+        ]
+      },
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "reykjahlid-myvatn",
+          "to": "husavik",
+          "option": "reykjahlid:husavik:kaldakinn:direct"
+        },
+        "status": 200,
+        "selectedOption": "reykjahlid:husavik:kaldakinn:direct"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "reykjahlid-myvatn",
+          "to": "husavik",
+          "geometryId": "b2393dcc3479958bab7832bc290e4ae8",
+          "option": "reykjahlid:husavik:kaldakinn:direct"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "reykjahlid:husavik:kaldakinn:direct",
+        "pointIds": [
+          "reykjahlid-route",
+          "myvatnsheidi-route",
+          "ljosavatnsskard-route",
+          "husavik-route"
+        ]
+      },
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "husavik",
+          "to": "reykjahlid-myvatn"
+        },
+        "status": 200,
+        "selectedOption": "reykjahlid:husavik:holasandur:direct"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "husavik",
+          "to": "reykjahlid-myvatn",
+          "geometryId": "953a23a897f03fef94e2e5d4b5a5808d",
+          "option": "reykjahlid:husavik:holasandur:direct"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "reykjahlid:husavik:holasandur:direct",
+        "pointIds": [
+          "husavik-route",
+          "reykjahlid-route"
+        ]
+      }
+    ]
+  },
+  {
+    "from": "reykjahlid-myvatn",
+    "to": "reykjavik-raudavatn",
+    "lang": "en",
+    "width": 1280,
+    "pass": true,
+    "samePlace": true,
+    "options": 0,
+    "calls": [
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "reykjahlid-myvatn",
+          "to": "reykjavik-raudavatn"
+        },
+        "status": 200,
+        "selectedOption": "reykjahlid:via-holtavorduheidi"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "reykjahlid-myvatn",
+          "to": "reykjavik-raudavatn",
+          "geometryId": "40a2abc133ab7e2dc18ad20b919689f1",
+          "option": "reykjahlid:via-holtavorduheidi"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "reykjahlid:via-holtavorduheidi",
+        "pointIds": [
+          "reykjahlid-route",
+          "myvatnsheidi-route",
+          "ljosavatnsskard-route",
+          "akureyri-route",
+          "oxnadalsheidi-route",
+          "kjalkavegur-route",
+          "varmahlid-route",
+          "langidalur-route",
+          "blonduos-route",
+          "gljufura-route",
+          "holtavorduheidi-route",
+          "nordura-route",
+          "borgarnes-hafnarfjall-route",
+          "grundartangi-route",
+          "borgarnes-kjalarnes-route",
+          "raudavatn-route"
+        ]
+      },
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "reykjavik-raudavatn",
+          "to": "reykjahlid-myvatn"
+        },
+        "status": 200,
+        "selectedOption": "reykjahlid:via-holtavorduheidi"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "reykjavik-raudavatn",
+          "to": "reykjahlid-myvatn",
+          "geometryId": "5c71e394126db0e2788fc415d3fa2568",
+          "option": "reykjahlid:via-holtavorduheidi"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "reykjahlid:via-holtavorduheidi",
+        "pointIds": [
+          "raudavatn-route",
+          "borgarnes-kjalarnes-route",
+          "grundartangi-route",
+          "borgarnes-hafnarfjall-route",
+          "nordura-route",
+          "holtavorduheidi-route",
+          "gljufura-route",
+          "blonduos-route",
+          "langidalur-route",
+          "varmahlid-route",
+          "kjalkavegur-route",
+          "oxnadalsheidi-route",
+          "akureyri-route",
+          "ljosavatnsskard-route",
+          "myvatnsheidi-route",
+          "reykjahlid-route"
+        ]
+      }
+    ]
+  }
+]
