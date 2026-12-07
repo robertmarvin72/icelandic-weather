@@ -21,7 +21,7 @@ export function isValidKopaskerOption(option) {
  if(!["kaldakinn","holasandur","coast85"].includes(approach))return false;
  const rest=suffix.join(":");return rest.startsWith("husavik:")?isValidHusavikOption(rest):isValidAkureyriOption("akureyri:"+rest);
 }
-function contextRegion(approach) {
+export function loadKopaskerNetworkRegion(approach) {
  const base=loadReykjahlidNetworkRegion(approach),local=loadKopaskerRegionDataset();
  return {...base,lines:[...base.lines,...local.newLines],points:[...base.points,...local.points],nameEnOverrides:{...base.nameEnOverrides,...local.nameEnOverrides},regionVersion:hash({base:base.regionVersion,local:local.regionVersion})};
 }
@@ -31,22 +31,29 @@ function localLeg(region,lines,from,to) {
 }
 export function resolveKopaskerOptions(from,to) {
  if(!isKopaskerPair(from,to))return {ok:false,reason:"unsupported_pair"};
- const region=loadKopaskerRegionDataset(),ds=loadSnaefellsnesNetworkContext(contextRegion()),forward=from==="kopasker",other=forward?to:from,candidates=new Map();
+ return composeKopaskerRetainedEndpoint(from,to,loadKopaskerRegionDataset(),loadSnaefellsnesNetworkContext(loadKopaskerNetworkRegion()),loadKopaskerNetworkRegion);
+}
+// Bounded reuse for the neighbouring Raufarhöfn endpoint; old caller/context unchanged.
+export function composeKopaskerRetainedEndpoint(from,to,region,ds,contextForApproach) {
+ const prefix=region.endpoint.placeId,forward=from===prefix,other=forward?to:from,candidates=new Map();
  for(const [departure,d]of Object.entries(region.departures)){
   const lines=region.lines.filter(l=>l.sourceId!==d.blockedSourceId);
-  if(other==="husavik"){
-   const target=loadHusavikRegionDataset().endpoint,leg=localLeg(region,lines,forward?region.endpoint:target,forward?target:region.endpoint);
-   const g=leg&&assembleSnaefellsnesLegs([leg]);if(g)candidates.set(`kopasker:${departure}:local`,g);
+  if(other==="husavik"||other==="kopasker"){
+   const target=(other==="kopasker"?loadKopaskerRegionDataset():loadHusavikRegionDataset()).endpoint,leg=localLeg(region,lines,forward?region.endpoint:target,forward?target:region.endpoint);
+   const g=leg&&assembleSnaefellsnesLegs([leg]);if(g)candidates.set(`${prefix}:${departure}:local`,g);
   }
+  // All valid ring detours exceed the direct Kópasker minimum +100km.
+  // Measured in raufarhofn-network/evidence/local-kopasker-ring-audit.json.
+  if(other==="kopasker")continue;
   for(const [approach,a]of Object.entries(region.approaches)){
    const local=region.lines.find(l=>l.sourceId===a.sourceId).vertices[a.vertexIndex],ring=ds.ring.lines.find(l=>l.sourceId===a.ringSourceId).vertices[a.ringVertexIndex],also=ds.ring.lines.find(l=>l.sourceId===a.alsoRingSourceId).vertices[a.alsoRingVertexIndex];
    if(ring.x!==also.x||ring.y!==also.y||Math.hypot(ring.x-local.x,ring.y-local.y)>.005)throw new Error("kopasker_junction_gap");
    const leg=localLeg(region,lines,forward?region.endpoint:local,forward?local:region.endpoint);if(!leg)return {ok:false,reason:"approach_unavailable"};
-   const endpoint={placeId:"kopasker",x:ring.x,y:ring.y};
-   const base=other==="husavik"?composeHusavikRetainedEndpoint(from,to,ds,contextRegion,endpoint):composeAkureyriRetainedRingEndpoint(from,to,endpoint,ds,contextRegion,other==="reykjahlid-myvatn"?reykjahlidEndpoint(ds.ring):null);
+   const endpoint={placeId:prefix,x:ring.x,y:ring.y};
+   const base=other==="husavik"?composeHusavikRetainedEndpoint(from,to,ds,contextForApproach,endpoint):composeAkureyriRetainedRingEndpoint(from,to,endpoint,ds,contextForApproach,other==="reykjahlid-myvatn"?reykjahlidEndpoint(ds.ring):null);
    if(!base.ok)return base;
    for(const [id,g]of base.candidates){const remaining={tier:null,result:{...g,slices:g.allSlices,linesById:g.combinedLinesById}},joined=assembleSnaefellsnesLegs(forward?[leg,remaining]:[remaining,leg]);
-    if(joined)candidates.set(`kopasker:${departure}:${approach}:${other==="husavik"?id:id.slice(9)}`,joined);
+    if(joined)candidates.set(`${prefix}:${departure}:${approach}:${other==="husavik"?id:id.slice(9)}`,joined);
    }
   }
  }
@@ -61,4 +68,4 @@ export function resolveKopaskerGeometry(from,to,option,opts=resolveKopaskerOptio
  const g=finalizeRetainedNetworkGeometry(from,to,option,opts);
  return {...g,kopaskerVersion:opts.kopaskerVersion,geometryId:hash({base:g.geometryId,endpoint:opts.kopaskerVersion}),junctionVersion:`kopasker-3706end:${option}:v1`};
 }
-export function kopaskerForecastPoints(ids){return snaefellsnesForecastPoints(ids,contextRegion());}
+export function kopaskerForecastPoints(ids){return snaefellsnesForecastPoints(ids,loadKopaskerNetworkRegion());}

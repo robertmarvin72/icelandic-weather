@@ -1,0 +1,27 @@
+
+ RUN  v4.1.10 C:/Users/Notandi/forritun/icelandic-weather
+      Coverage enabled with v8
+
+
+ Test Files  1 passed (1)
+      Tests  18 passed | 94 skipped (112)
+   Start at  23:25:12
+   Duration  84.52s (transform 325ms, setup 253ms, import 1.28s, tests 82.72s, environment 0ms)
+
+ % Coverage report from v8
+-------------------|---------|----------|---------|---------|-------------------
+File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+-------------------|---------|----------|---------|---------|-------------------
+All files          |       0 |        0 |       0 |       0 |                   
+ ...teForecasts.js |       0 |        0 |       0 |       0 | 6-122             
+ date.js           |       0 |        0 |       0 |       0 | 3-35              
+ distance.js       |       0 |        0 |       0 |       0 | 4-101             
+ precipitation.js  |       0 |        0 |       0 |       0 | 2-77              
+-------------------|---------|----------|---------|---------|-------------------
+
+=============================== Coverage summary ===============================
+Statements   : 0% ( 0/156 )
+Branches     : 0% ( 0/148 )
+Functions    : 0% ( 0/28 )
+Lines        : 0% ( 0/124 )
+================================================================================

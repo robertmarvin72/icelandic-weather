@@ -1,0 +1,181 @@
+[
+  {
+    "from": "raufarhofn",
+    "to": "kopasker",
+    "lang": "is",
+    "width": 360,
+    "pass": true,
+    "samePlace": true,
+    "options": 2,
+    "calls": [
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "raufarhofn",
+          "to": "kopasker"
+        },
+        "status": 200,
+        "selectedOption": "raufarhofn:south874:local"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "raufarhofn",
+          "to": "kopasker",
+          "geometryId": "9a6c2dbd7d4092c92e27690fa2f55abd",
+          "option": "raufarhofn:south874:local"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "raufarhofn:south874:local",
+        "pointIds": [
+          "raufarhofn-route",
+          "kopasker-route"
+        ]
+      },
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "raufarhofn",
+          "to": "kopasker",
+          "option": "raufarhofn:north870:local"
+        },
+        "status": 200,
+        "selectedOption": "raufarhofn:north870:local"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "raufarhofn",
+          "to": "kopasker",
+          "geometryId": "264ef8d1a2ee1c742c1d0e199276b3e9",
+          "option": "raufarhofn:north870:local"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "raufarhofn:north870:local",
+        "pointIds": [
+          "raufarhofn-route",
+          "kopasker-route"
+        ]
+      },
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "kopasker",
+          "to": "raufarhofn"
+        },
+        "status": 200,
+        "selectedOption": "raufarhofn:south874:local"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "kopasker",
+          "to": "raufarhofn",
+          "geometryId": "82ae071388c0d9ef2f720ddb1b844b94",
+          "option": "raufarhofn:south874:local"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "raufarhofn:south874:local",
+        "pointIds": [
+          "kopasker-route",
+          "raufarhofn-route"
+        ]
+      }
+    ]
+  },
+  {
+    "from": "raufarhofn",
+    "to": "egilsstadir",
+    "lang": "en",
+    "width": 1280,
+    "pass": true,
+    "samePlace": true,
+    "options": 3,
+    "calls": [
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "raufarhofn",
+          "to": "egilsstadir"
+        },
+        "status": 200,
+        "selectedOption": "raufarhofn:south874:coast85:via-akureyri"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "raufarhofn",
+          "to": "egilsstadir",
+          "geometryId": "97fb7b4f8d63e614a894c6e24ae36fd4",
+          "option": "raufarhofn:south874:coast85:via-akureyri"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "raufarhofn:south874:coast85:via-akureyri",
+        "pointIds": [
+          "raufarhofn-route",
+          "fellabaer-route",
+          "egilsstadir-route"
+        ]
+      },
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "raufarhofn",
+          "to": "egilsstadir",
+          "option": "raufarhofn:north870:coast85:via-akureyri"
+        },
+        "status": 200,
+        "selectedOption": "raufarhofn:north870:coast85:via-akureyri"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "raufarhofn",
+          "to": "egilsstadir",
+          "geometryId": "ffc9655a3a85ea4462f5dfcffa3d4e4f",
+          "option": "raufarhofn:north870:coast85:via-akureyri"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "raufarhofn:north870:coast85:via-akureyri",
+        "pointIds": [
+          "raufarhofn-route",
+          "kopasker-route",
+          "fellabaer-route",
+          "egilsstadir-route"
+        ]
+      },
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "egilsstadir",
+          "to": "raufarhofn"
+        },
+        "status": 200,
+        "selectedOption": "raufarhofn:south874:coast85:via-akureyri"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "egilsstadir",
+          "to": "raufarhofn",
+          "geometryId": "82c1860bf577d08ba67bc5082b2ec808",
+          "option": "raufarhofn:south874:coast85:via-akureyri"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "raufarhofn:south874:coast85:via-akureyri",
+        "pointIds": [
+          "egilsstadir-route",
+          "fellabaer-route",
+          "haereksstadir-route",
+          "raufarhofn-route"
+        ]
+      }
+    ]
+  }
+]

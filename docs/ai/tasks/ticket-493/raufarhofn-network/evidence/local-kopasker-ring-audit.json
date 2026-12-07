@@ -1,0 +1,78 @@
+{
+  "directMinimumM": 41639.42170551079,
+  "validRingCandidates": [
+    {
+      "sourceDeparture": "south874",
+      "sourceApproach": "coast85",
+      "targetDeparture": "south870",
+      "targetApproach": "kaldakinn",
+      "reverse": false,
+      "policy": "uncut",
+      "lengthM": 455146.00368650455
+    },
+    {
+      "sourceDeparture": "south874",
+      "sourceApproach": "coast85",
+      "targetDeparture": "south870",
+      "targetApproach": "kaldakinn",
+      "reverse": false,
+      "policy": "n-cut",
+      "lengthM": 1470570.3611297447
+    },
+    {
+      "sourceDeparture": "south874",
+      "sourceApproach": "coast85",
+      "targetDeparture": "south870",
+      "targetApproach": "holasandur",
+      "reverse": false,
+      "policy": "uncut",
+      "lengthM": 412803.063660078
+    },
+    {
+      "sourceDeparture": "south874",
+      "sourceApproach": "coast85",
+      "targetDeparture": "south870",
+      "targetApproach": "holasandur",
+      "reverse": false,
+      "policy": "n-cut",
+      "lengthM": 1523464.156356911
+    },
+    {
+      "sourceDeparture": "south874",
+      "sourceApproach": "coast85",
+      "targetDeparture": "south870",
+      "targetApproach": "kaldakinn",
+      "reverse": true,
+      "policy": "uncut",
+      "lengthM": 455146.00368650455
+    },
+    {
+      "sourceDeparture": "south874",
+      "sourceApproach": "coast85",
+      "targetDeparture": "south870",
+      "targetApproach": "kaldakinn",
+      "reverse": true,
+      "policy": "n-cut",
+      "lengthM": 1470638.9918622593
+    },
+    {
+      "sourceDeparture": "south874",
+      "sourceApproach": "coast85",
+      "targetDeparture": "south870",
+      "targetApproach": "holasandur",
+      "reverse": true,
+      "policy": "uncut",
+      "lengthM": 412803.063660078
+    },
+    {
+      "sourceDeparture": "south874",
+      "sourceApproach": "coast85",
+      "targetDeparture": "south870",
+      "targetApproach": "holasandur",
+      "reverse": true,
+      "policy": "n-cut",
+      "lengthM": 1523532.7870894254
+    }
+  ],
+  "eligible": []
+}

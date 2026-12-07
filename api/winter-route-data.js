@@ -1,3 +1,4 @@
+import { isRaufarhofnPair, isValidRaufarhofnOption, resolveRaufarhofnGeometry, raufarhofnForecastPoints } from "./_lib/winterRoute/raufarhofnNetworkRoute.js";
 import { isKopaskerPair, isValidKopaskerOption, resolveKopaskerGeometry, kopaskerForecastPoints } from "./_lib/winterRoute/kopaskerNetworkRoute.js";
 import { isReykjahlidPair, isValidReykjahlidOption, resolveReykjahlidGeometry, reykjahlidForecastPoints } from "./_lib/winterRoute/reykjahlidNetworkRoute.js";
 import { isHusavikPair, isValidHusavikOption, resolveHusavikGeometry, husavikForecastPoints } from "./_lib/winterRoute/husavikNetworkRoute.js";
@@ -316,6 +317,7 @@ export default async function handler(req, res) {
     }
 
     if (isBildudalurPair(from,to) && !isValidBildudalurOption(rawOption)) return res.status(400).json({error:"invalid_option",field:"option"});
+    if (isRaufarhofnPair(from,to) && !isValidRaufarhofnOption(rawOption)) return res.status(400).json({error:"invalid_option",field:"option"});
     if (isKopaskerPair(from,to) && !isValidKopaskerOption(rawOption)) return res.status(400).json({error:"invalid_option",field:"option"});
     if (isReykjahlidPair(from,to) && !isValidReykjahlidOption(rawOption)) return res.status(400).json({error:"invalid_option",field:"option"});
     if (isHusavikPair(from,to) && !isValidHusavikOption(rawOption)) return res.status(400).json({error:"invalid_option",field:"option"});
@@ -393,6 +395,13 @@ export default async function handler(req, res) {
       if(geo.ok) {
         cacheKey = `winter-route-data:bildudalur:${from}|${to}|${rawOption}|${geo.geometryId}`;
         displayPoints = bildudalurForecastPoints(geo.pointIds);
+        canonicalPoints = [...displayPoints].sort((a,b)=>a.id.localeCompare(b.id));
+      }
+    } else if (isRaufarhofnPair(from,to)) {
+      geo = resolveRaufarhofnGeometry(from,to,rawOption);
+      if(geo.ok) {
+        cacheKey = `winter-route-data:raufarhofn:${from}|${to}|${rawOption}|${geo.geometryId}`;
+        displayPoints = raufarhofnForecastPoints(geo.pointIds);
         canonicalPoints = [...displayPoints].sort((a,b)=>a.id.localeCompare(b.id));
       }
     } else if (isKopaskerPair(from,to)) {
@@ -643,6 +652,7 @@ export default async function handler(req, res) {
       sudavikVersion: geo.sudavikVersion,
       bolungarvikVersion: geo.bolungarvikVersion,
       bildudalurVersion: geo.bildudalurVersion,
+      raufarhofnVersion: geo.raufarhofnVersion,
       kopaskerVersion: geo.kopaskerVersion,
       reykjahlidVersion: geo.reykjahlidVersion,
       husavikVersion: geo.husavikVersion,

@@ -1,3 +1,4 @@
+import { isRaufarhofnPair, isValidRaufarhofnOption, resolveRaufarhofnOptions, resolveRaufarhofnGeometry } from "./_lib/winterRoute/raufarhofnNetworkRoute.js";
 import { isKopaskerPair, isValidKopaskerOption, resolveKopaskerOptions, resolveKopaskerGeometry } from "./_lib/winterRoute/kopaskerNetworkRoute.js";
 import { isReykjahlidPair, isValidReykjahlidOption, resolveReykjahlidOptions, resolveReykjahlidGeometry } from "./_lib/winterRoute/reykjahlidNetworkRoute.js";
 import { isHusavikPair, isValidHusavikOption, resolveHusavikOptions, resolveHusavikGeometry } from "./_lib/winterRoute/husavikNetworkRoute.js";
@@ -1396,6 +1397,27 @@ export default async function handler(req, res) {
         slices:buildResponseSlices(chosen.allSlices,chosen.combinedLinesById)});
     }
 
+    if (isRaufarhofnPair(from, to)) {
+      const queryOption = req.query?.option;
+      if (queryOption !== undefined && (typeof queryOption !== "string" || !isValidRaufarhofnOption(queryOption))) {
+        return res.status(400).json({ error: "invalid_option", field: "option" });
+      }
+      const opts = resolveRaufarhofnOptions(from, to);
+      const envelope = { schemaVersion: SCHEMA_VERSION, from, to, crs: "EPSG:3057", tier: null,
+        compositionVersion: GEOMETRY_COMPOSITION_VERSION, drivingAccess: "UNVERIFIED",
+        datasetVersion: opts.datasetVersion, snaefellsnesRegionVersion: opts.snaefellsnesRegionVersion, raufarhofnVersion: opts.raufarhofnVersion };
+      const options = opts.offered.map(id => ({id, label: id, lengthM: opts.candidates.get(id).lengthM,
+        via: computeVia(opts.candidates.get(id).allSlices, opts.candidates.get(id).combinedLinesById)}));
+      const selectedOption = queryOption ?? opts.default;
+      const chosen = resolveRaufarhofnGeometry(from, to, selectedOption, opts);
+      if (!chosen.ok) return res.status(200).json({...envelope,status:"unsupported",reason:chosen.reason,requestedOption:queryOption,options,defaultOption:opts.default});
+      return res.status(200).json({...envelope, status:"geometry_only", mode:"directed", selectedOption, options,
+        geometryId:chosen.geometryId, policyVersion:chosen.policyVersion, junctionVersion:chosen.junctionVersion,
+        lengthM:chosen.lengthM, lengthNote:"Blended-resolution planar length (EPSG:3057), not a driving-distance contract.",
+        estimatedConnectorLengthM: chosen.allSlices.filter(s=>s.sourceId<0).reduce((n,s)=>n+s.lengthM,0),
+        components:chosen.components, coordinates:chosen.coordinates,
+        slices:buildResponseSlices(chosen.allSlices,chosen.combinedLinesById)});
+    }
     if (isKopaskerPair(from, to)) {
       const queryOption = req.query?.option;
       if (queryOption !== undefined && (typeof queryOption !== "string" || !isValidKopaskerOption(queryOption))) {

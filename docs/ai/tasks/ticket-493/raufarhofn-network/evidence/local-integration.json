@@ -1,0 +1,31 @@
+[
+  {
+    "from": "raufarhofn",
+    "to": "kopasker",
+    "geometryStatus": 200,
+    "dataStatus": 200,
+    "option": "raufarhofn:south874:local",
+    "lengthM": 41639.42170551079,
+    "forecast": true,
+    "road": true,
+    "points": [
+      "raufarhofn-route",
+      "kopasker-route"
+    ]
+  },
+  {
+    "from": "raufarhofn",
+    "to": "egilsstadir",
+    "geometryStatus": 200,
+    "dataStatus": 200,
+    "option": "raufarhofn:south874:coast85:via-akureyri",
+    "lengthM": 261463.8117203639,
+    "forecast": true,
+    "road": true,
+    "points": [
+      "raufarhofn-route",
+      "fellabaer-route",
+      "egilsstadir-route"
+    ]
+  }
+]

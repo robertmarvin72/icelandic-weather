@@ -1,0 +1,36 @@
+
+> iceland-weather@0.0.0 test:coverage
+> vitest run --coverage --maxWorkers=2
+
+
+ RUN  v4.1.10 C:/Users/Notandi/forritun/icelandic-weather
+      Coverage enabled with v8
+
+ ❯ api/_lib/winterRoute/kopaskerNetworkRoute.test.js (96 tests | 2 failed) 285361ms
+     × bildudalur reverse-first=false: marked weather, cache and display 36815ms
+     × bildudalur reverse-first=true: marked weather, cache and display 37446ms
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  api/_lib/winterRoute/kopaskerNetworkRoute.test.js > Kópasker approved endpoint > bildudalur reverse-first=false: marked weather, cache and display
+ FAIL  api/_lib/winterRoute/kopaskerNetworkRoute.test.js > Kópasker approved endpoint > bildudalur reverse-first=true: marked weather, cache and display
+Error: Test timed out in 30000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ api/_lib/winterRoute/kopaskerNetworkRoute.test.js:63:241
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+
+ Test Files  1 failed | 277 passed (278)
+      Tests  2 failed | 4969 passed (4971)
+   Start at  23:05:36
+   Duration  1161.72s (transform 5.38s, setup 66.96s, import 55.20s, tests 1792.15s, environment 334.51s)
+

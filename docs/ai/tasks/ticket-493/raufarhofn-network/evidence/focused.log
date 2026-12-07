@@ -1,0 +1,40 @@
+
+ RUN  v4.1.10 C:/Users/Notandi/forritun/icelandic-weather
+
+ ❯ api/_lib/winterRoute/raufarhofnNetworkRoute.test.js (101 tests | 4 failed) 262488ms
+     × akureyri: correct departure choices and global minimum 84ms
+     × reykjahlid-myvatn: correct departure choices and global minimum 82ms
+     × bildudalur reverse-first=false: marked weather, cache and display 38436ms
+     × bildudalur reverse-first=true: marked weather, cache and display 38144ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  api/_lib/winterRoute/raufarhofnNetworkRoute.test.js > Raufarhöfn approved endpoint > akureyri: correct departure choices and global minimum
+AssertionError: expected 206020.66978417183 to be close to 206021.4223456, received difference is 0.7525614281767048, but expected 0.00005
+ ❯ api/_lib/winterRoute/raufarhofnNetworkRoute.test.js:53:137
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  api/_lib/winterRoute/raufarhofnNetworkRoute.test.js > Raufarhöfn approved endpoint > reykjahlid-myvatn: correct departure choices and global minimum
+AssertionError: expected 183714.29232151518 to be close to 183714.4052685, received difference is 0.11294698482379317, but expected 0.00005
+ ❯ api/_lib/winterRoute/raufarhofnNetworkRoute.test.js:53:137
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  api/_lib/winterRoute/raufarhofnNetworkRoute.test.js > Raufarhöfn approved endpoint > bildudalur reverse-first=false: marked weather, cache and display
+ FAIL  api/_lib/winterRoute/raufarhofnNetworkRoute.test.js > Raufarhöfn approved endpoint > bildudalur reverse-first=true: marked weather, cache and display
+Error: Test timed out in 30000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ api/_lib/winterRoute/raufarhofnNetworkRoute.test.js:63:252
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+
+ Test Files  1 failed | 2 passed (3)
+      Tests  4 failed | 135 passed (139)
+   Start at  22:52:33
+   Duration  263.72s (transform 498ms, setup 878ms, import 667ms, tests 262.51s, environment 2.42s)
+

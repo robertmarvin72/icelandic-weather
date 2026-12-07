@@ -4,21 +4,33 @@ Task: ticket-493
 Stage: CLOSED
 
 Task directory:
-docs/ai/tasks/ticket-493/kopasker-network/
+docs/ai/tasks/ticket-493/raufarhofn-network/
 
 Prompt review:
-docs/ai/tasks/ticket-493/kopasker-network/prompt-review.md
+docs/ai/tasks/ticket-493/raufarhofn-network/prompt-review.md
 
 Approved prompt:
-docs/ai/tasks/ticket-493/kopasker-network/approved-prompt-v1.md
+docs/ai/tasks/ticket-493/raufarhofn-network/approved-prompt-v1.md
 
 CC report:
-docs/ai/tasks/ticket-493/kopasker-network/cc-report.md
+docs/ai/tasks/ticket-493/raufarhofn-network/cc-report.md
 
 Result review:
-docs/ai/tasks/ticket-493/kopasker-network/result-review.md
+docs/ai/tasks/ticket-493/raufarhofn-network/result-review.md
 
 ## Current handoff
+2026-12-07 (Codex/Ripley): Eigandi staðfesti Raufarhafnar-lotuna: „Þetta virkar“. Samþykki skráð; undirlotan helst CLOSED og er tilbúin fyrir commit-ákvörðun eiganda. Skráð prófunarniðurstaða og takmörkun um gisna punktspá standa. #493 áfram opið fyrir frekari þekju. Ekkert commit/stage/push/deploy/GitHub framkvæmt.
+
+2026-12-07 (Codex/Ripley): Raufarhöfn eigin PASS/CLOSED samkvæmt eiganda-undantekningu. 68 nýjar áttir/374 kostir, enginn nýr vegur, einn punktur við3169START=3168END/nativeZ:null. 163focusedpróf,2118eldri samsetningar,lint/build/IS-ENvafri og raunstaðbundin geometry/data græn. Ein fullcoverage:4969PASS/2FAIL af4971, aðeins tvö gömul Kópaskers/Bíldudals-safnpróf yfir30s; skipt eftir valkosti með sömu assertions/tímamörkum og18/18PASS með coverage einangrað. Engin ný allgræn fullkeyrsla fullyrt. 36UI/35almennir;af56eru34almennir,Víkfixed,21ekkiUI +Flókalundurutan56. Maxnýttspápunktabil251,105km sýnt íUI;eldri Kópaskers301,626km stendur. Næst eigandaprófun Raufarhöfn↔Kópasker(2kostir)/Egilsstaðir(3kostir) og commit-ákvörðun. #493opið; ekkert git/GitHub.
+
+2026-12-07 (Codex/Ripley): Raufarhöfn CC_COMPLETE. 68 nýjar áttir/374 kostir,163focusedpróf og2118eldri samsetningar græn, lint/build/vafri/raunstaðbundin gögn græn. Heildarcoverage4969PASS/2FAIL af4971, aðeins gömul Kópaskers/Bíldudals-safnpróf yfir30s. Þeim skipt eftir valkosti með sömu assertions/tímamörkum;18/18 PASS með coverage einangrað. Engin önnur fullkeyrsla; fyrri niðurstaða varðveitt. Skýrsla tilbúin fyrir eigin lokaúttekt; ekkert git/GitHub.
+
+2026-12-07 (Codex/Ripley): Raufarhöfn innleidd, 68 áttir/374 kostir og engin ný vegagögn. Focused163/163, regression2118 eldri identities/lengdir/punktar, lint/build, IS/EN vafri og raunstaðbundið geometry/data græn. Heildarcoverage enn í gangi; hún sýndi tvö gömul Kópaskers/Bíldudals safnpróf yfir30s. Þau skipt niður eftir valkosti, sömu assertions/tímamörk. BÍÐA eftir full-coverage.log og keyra síðan breyttu Kópaskers/Bíldudalsprófin með coverage einangrað; engin samhliða coverage. Skýrslur í vinnslu, enginn loka-PASS enn. Ekkert git/GitHub.
+
+2026-12-07 (Codex/Ripley): Eigandi heimilar Raufarhafnar-framkvæmd með „Gerðu það“. Owner-approved-v1 og READY_FOR_CC staðfest,núCC_IN_PROGRESS.68áttir/eiginreview,enginJonesy-samþykkt/git/GitHub.
+
+2026-12-07 (Ripley/Codex): Raufarhafnar-lota undirbúin eftir „Gerðu það“. PROMPT_REVIEW68áttir við34netstaði. Samþykkt3169START/raw6009tier-1 ogowner4028tier0staðfest,3169v0=3168END/v19 ínúverandi49línuKópaskersgögnum,nativeZ0→null. Enginnnýrvegur.16stefndringsýni+8localKópaskers/Húsavíkursýni,báðar874/870brottfarir og3ringaðkomur. Prompt/evidence íraufarhofn-network;enginruntime-innleiðing/git/GitHub. Gildandieiganda-undantekning umframkvæmd/eiginreview stendur;enginJonesy-samþykkt. #493opið.
+
 2026-12-07 (Codex/Ripley): Eigandi staðfesti Kópaskers-lotuna: „Virkar“. Samþykki skráð; undirlotan helst CLOSED og er tilbúin fyrir commit-ákvörðun eiganda. Takmörkun um gisna punktspá stendur. #493 áfram opið fyrir frekari þekju. Ekkert commit/stage/push/deploy/GitHub framkvæmt.
 
 2026-12-07 (Codex/Ripley): Kópasker CC_COMPLETE og eigin PASS/CLOSED.66nýjaráttir/274kostir,39nýjarretainedlínur+10Húsavíkendurnýttar/einnpunktur3706END=8674START=2443START,nativeZ:null. Báðar870brottfarir/Melrakkaslétta/3ringaðkomur/global100km. Loka-fullcoverage4846próf/277skrár PASS með2workers,725,05s;fyrraaffiliateprófmeðgrænt,enginbreytingáþví.134focusedpróf(96ný),lint/build/IS-ENvafrapróf ograunstaðbundingeometry/data meðveðri/færðgræn.1844eldriidentity/lengdir/punktaróbreytt. Fyrri focusedkeyrsla stöðvuðtilaðendurnýtaoptsinnanbeiðni,enginpersistentcache/timeout/assertionbreyting. **Maxspápunktabil301,626km ánýjustrandleiðum,sýntíUI;gisinpunktspá.**35UI/34almennir;af56eru33almennir,Víkfixed,22ekkiUI +Flókalundurutan56. Næst eigandaprófun/commit-ákvörðun;#493opið,ekkertgit/GitHub.
