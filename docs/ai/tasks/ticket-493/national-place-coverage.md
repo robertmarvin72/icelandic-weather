@@ -4,11 +4,13 @@
 
 Þessi uppfærsla gengur framar eldri vinnulista neðar. Heildarmarkmið er 56 eigandasamþykktir staðir úr server_data/winter-route-places.json. Gamli listinn frá 6. nóvember er rannsóknarsaga, ekki viðbótarumfang.
 
-**32 af 56 eru almennir netstaðir**, tengdir í báðar áttir. **Vík** er 33. eigandastaðurinn í UI en hefur aðeins eldri Reykjavík→Vík stuðning. **23 af 56 eru enn ekki í Frá/Til-listanum.** Flókalundur er viðbótarstaður utan 56-listans: samtals eru því 34 UI-staðir og almenna netið 33 staðir. Sýnileiki staðar, veðurpunktur á leið og almennur Frá/Til-staður eru aðskilin hugtök.
+**33 af 56 eru almennir netstaðir**, tengdir í báðar áttir. **Vík** er 34. eigandastaðurinn í UI en hefur aðeins eldri Reykjavík→Vík stuðning. **22 af 56 eru enn ekki í Frá/Til-listanum.** Flókalundur er viðbótarstaður utan 56-listans: samtals eru því 35 UI-staðir og almenna netið 34 staðir. Sýnileiki staðar, veðurpunktur á leið og almennur Frá/Til-staður eru aðskilin hugtök.
 
 Fyrri afhendingar: [Snæfellsnes](snaefellsnes-network/cc-report.md), 84 nýjar áttir/162 boðnar samsetningar, 456 focused próf og bounded stubbuð vafrapróf. [Akranes](akranes-network/cc-report.md) J1-v2 og [Borgarnes](borgarnes-network/cc-report.md) standa. Þessi tafla er stöðuyfirlit út frá núverandi kóða/skýrslum, ekki ný lifandi veður-/færðarprófun. DrivingAccess er áfram UNVERIFIED þar sem svo er skráð.
 
-Nýjast: [Reykjahlíð (Mývatn)](reykjahlid-network/cc-report.md),64nýjaráttir/100kostir. Fyrirliggjandi3566START=1909v2,tier2,nativeZ289.604;engin nývegagögn. Einnpunktur,enginendapunktstvítekning. Húsavík53,075kmHólasandurdefault/95,418kmKaldakinn,global100km/réttIS-ENheiti.1744eldriidentity/lengdir/punktaróbreytt,lint/build/IS-ENvafrapróf ograunstaðbundingeometry/data meðveðri/færðgræn. Maxspápunktabil106,311kmífyrirliggjandiDjúp. Loka-fullcoverage4749PASS/1óbreyttaffiliateFAILaf4750prófum;affiliate-skrá4/4PASSmeðcoverageeinangrað,ekki allgrænfullsvíta.91nýpróf PASS,eiginPASS/CLOSEDafmarkaðrarundirlotu; eigandi staðfesti „Virkar“ 2026-12-07.
+Nýjast: [Kópasker](kopasker-network/cc-report.md),66nýjaráttir/274kostir.39nýjarretainedtier0línur+10Húsavíkendurnýttar,einnpunktur3706END=8674START=2443START,nativeZ:null. Báðar870brottfarir/Melrakkaslétta,3ringaðkomur/global100km. Strandaðkoma85stysttilEgilsstaða.1844eldriidentity/lengdir/punktaróbreytt,134focusedpróf/lint/build/IS-ENvafrapróf ograunstaðbundingeometry/data meðveðri/færðgræn. **Stærstaspápunktabil301,626km**,ástrand-/Melrakkasléttuleið;raungagnagat sýntíUI,ekkiþéttveðurþekja. Loka-fullcoverage4846próf/277skrár PASS með2workers og eiginPASS/CLOSEDundirlotu; eigandi staðfesti „Virkar“ 2026-12-07.
+
+Fyrri lota: [Reykjahlíð (Mývatn)](reykjahlid-network/cc-report.md),64nýjaráttir/100kostir. Fyrirliggjandi3566START=1909v2,tier2,nativeZ289.604;engin nývegagögn. Einnpunktur,enginendapunktstvítekning. Húsavík53,075kmHólasandurdefault/95,418kmKaldakinn,global100km/réttIS-ENheiti.1744eldriidentity/lengdir/punktaróbreytt,lint/build/IS-ENvafrapróf ograunstaðbundingeometry/data meðveðri/færðgræn. Maxspápunktabil106,311kmífyrirliggjandiDjúp. Loka-fullcoverage4749PASS/1óbreyttaffiliateFAILaf4750prófum;affiliate-skrá4/4PASSmeðcoverageeinangrað,ekki allgrænfullsvíta.91nýpróf PASS,eiginPASS/CLOSEDafmarkaðrarundirlotu; eigandi staðfesti „Virkar“ 2026-12-07.
 
 Fyrri lota: [Húsavík](husavik-network/cc-report.md),62nýjaráttir/182kostir,tíunýjarretainedtier0línur85/87 ogeinnpunktur viðsamþykktan3092START=3093END,nativeZ:null. Kaldakinn/Hólasandur,báðirvalkostir/global100km,réttraunheiti/default. Strand85 útilokað fyrirallar62áttir,min139,621km yfirminimum.1562eldriidentity/lengdir/punktaróbreytt,lint/build/IS-ENvafrapróf ograunstaðbundingeometry/data meðveðri/færðgræn. Maxspápunktabil106,311kmífyrirliggjandiDjúp. Loka-fullcoverage4659próf/275skrár PASS með2workers og eiginPASS/CLOSED undirlotu; eigandi staðfesti „Virkar“ 2026-12-07.
 
@@ -28,46 +30,46 @@ Fyrri lota: [Skagaströnd](skagastrond-network/cc-report.md),48nýjaráttir/82ko
 
 | Staður | Auðkenni | Núverandi staða |
 |---|---|---|
-| Reykjavík | reykjavik-raudavatn | Almennur netstaður, báðar áttir við hina 32 |
+| Reykjavík | reykjavik-raudavatn | Almennur netstaður, báðar áttir við hina 33 |
 | Kópavogur | kopavogur | Óinnleitt í Frá/Til |
 | Hafnarfjörður | hafnarfjordur | Óinnleitt í Frá/Til |
 | Mosfellsbær | mosfellsbaer | Óinnleitt í Frá/Til |
 | Keflavík | keflavik | Óinnleitt í Frá/Til |
 | Keflavíkurflugvöllur (KEF) | keflavikurflugvollur-kef | Óinnleitt í Frá/Til |
 | Grindavík | grindavik | Óinnleitt í Frá/Til |
-| Akranes | akranes | Almennur netstaður, báðar áttir við hina 32 |
-| Borgarnes | borgarnes | Almennur netstaður, báðar áttir við hina 32 |
-| Stykkishólmur | stykkisholmur | Almennur netstaður, báðar áttir við hina 32 |
-| Grundarfjörður | grundarfjordur | Almennur netstaður, báðar áttir við hina 32 |
-| Ólafsvík | olafsvik | Almennur netstaður, báðar áttir við hina 32 |
-| Búðardalur | budardalur | Almennur netstaður, báðar áttir við hina 32 |
-| Reykhólar | reykholar | Almennur netstaður, báðar áttir við hina 32 |
-| Patreksfjörður | patreksfjordur | Almennur netstaður, báðar áttir við hina 32 |
-| Tálknafjörður | talknafjordur | Almennur netstaður, báðar áttir við hina 32 |
-| Bíldudalur | bildudalur | Almennur netstaður, báðar áttir við hina 32 |
-| Þingeyri | thingeyri | Almennur netstaður, báðar áttir við hina 32 |
-| Ísafjörður | isafjordur | Almennur netstaður, báðar áttir við hina 32 |
-| Bolungarvík | bolungarvik | Almennur netstaður, báðar áttir við hina 32 |
-| Súðavík | sudavik | Almennur netstaður, báðar áttir við hina 32 |
-| Hólmavík | holmavik | Almennur netstaður, báðar áttir við hina 32 |
-| Drangsnes | drangsnes | Almennur netstaður, báðar áttir við hina 32 |
-| Hvammstangi | hvammstangi | Almennur netstaður, báðar áttir við hina 32 |
-| Blönduós | blonduos | Almennur netstaður, báðar áttir við hina 32 |
-| Skagaströnd | skagastrond | Almennur netstaður, báðar áttir við hina 32 um vestari74/73aðkomu; austari73gagnabil óleyst |
-| Sauðárkrókur | saudarkrokur | Almennur netstaður, báðar áttir við hina 32 um suður75aðkomu |
-| Varmahlíð | varmahlid | Almennur netstaður, báðar áttir við hina 32; raw Hringvegsendpoint og bein75leið til Sauðárkróks |
-| Siglufjörður | siglufjordur | Almennur netstaður, báðar áttir við hina 32; Strákagöng/Hofsós ogHéðinsfjarðargöng/Dalvík,global100km |
-| Ólafsfjörður | olafsfjordur | Almennur netstaður, báðar áttir við hina 32; bein Héðinsfjarðarleið tilSiglufjarðar,báðar aðkomur/global100km |
-| Dalvík | dalvik | Almennur netstaður, báðar áttir við hina 32; beinMúlaganga-/Héðinsfjarðarleið,global100km ogsuður82aðkoma |
-| Akureyri | akureyri | Almennur netstaður, báðar áttir við hina 32; samþykktur C-endi,82/göng ogglobal100km |
-| Húsavík | husavik | Almennur netstaður, báðar áttir við hina 32; Kaldakinn85/Hólasandur87,global100km |
-| Reykjahlíð (Mývatn) | reykjahlid-myvatn | Almennur netstaður, báðar áttir við hina 32; samþykkt3566START,Húsavík85/87,global100km |
-| Kópasker | kopasker | Óinnleitt í Frá/Til |
+| Akranes | akranes | Almennur netstaður, báðar áttir við hina 33 |
+| Borgarnes | borgarnes | Almennur netstaður, báðar áttir við hina 33 |
+| Stykkishólmur | stykkisholmur | Almennur netstaður, báðar áttir við hina 33 |
+| Grundarfjörður | grundarfjordur | Almennur netstaður, báðar áttir við hina 33 |
+| Ólafsvík | olafsvik | Almennur netstaður, báðar áttir við hina 33 |
+| Búðardalur | budardalur | Almennur netstaður, báðar áttir við hina 33 |
+| Reykhólar | reykholar | Almennur netstaður, báðar áttir við hina 33 |
+| Patreksfjörður | patreksfjordur | Almennur netstaður, báðar áttir við hina 33 |
+| Tálknafjörður | talknafjordur | Almennur netstaður, báðar áttir við hina 33 |
+| Bíldudalur | bildudalur | Almennur netstaður, báðar áttir við hina 33 |
+| Þingeyri | thingeyri | Almennur netstaður, báðar áttir við hina 33 |
+| Ísafjörður | isafjordur | Almennur netstaður, báðar áttir við hina 33 |
+| Bolungarvík | bolungarvik | Almennur netstaður, báðar áttir við hina 33 |
+| Súðavík | sudavik | Almennur netstaður, báðar áttir við hina 33 |
+| Hólmavík | holmavik | Almennur netstaður, báðar áttir við hina 33 |
+| Drangsnes | drangsnes | Almennur netstaður, báðar áttir við hina 33 |
+| Hvammstangi | hvammstangi | Almennur netstaður, báðar áttir við hina 33 |
+| Blönduós | blonduos | Almennur netstaður, báðar áttir við hina 33 |
+| Skagaströnd | skagastrond | Almennur netstaður, báðar áttir við hina 33 um vestari74/73aðkomu; austari73gagnabil óleyst |
+| Sauðárkrókur | saudarkrokur | Almennur netstaður, báðar áttir við hina 33 um suður75aðkomu |
+| Varmahlíð | varmahlid | Almennur netstaður, báðar áttir við hina 33; raw Hringvegsendpoint og bein75leið til Sauðárkróks |
+| Siglufjörður | siglufjordur | Almennur netstaður, báðar áttir við hina 33; Strákagöng/Hofsós ogHéðinsfjarðargöng/Dalvík,global100km |
+| Ólafsfjörður | olafsfjordur | Almennur netstaður, báðar áttir við hina 33; bein Héðinsfjarðarleið tilSiglufjarðar,báðar aðkomur/global100km |
+| Dalvík | dalvik | Almennur netstaður, báðar áttir við hina 33; beinMúlaganga-/Héðinsfjarðarleið,global100km ogsuður82aðkoma |
+| Akureyri | akureyri | Almennur netstaður, báðar áttir við hina 33; samþykktur C-endi,82/göng ogglobal100km |
+| Húsavík | husavik | Almennur netstaður, báðar áttir við hina 33; Kaldakinn85/Hólasandur87,global100km |
+| Reykjahlíð (Mývatn) | reykjahlid-myvatn | Almennur netstaður, báðar áttir við hina 33; samþykkt3566START,Húsavík85/87,global100km |
+| Kópasker | kopasker | Almennur netstaður, báðar áttir við hina 33;870suður/Melrakkaslétta,3ringaðkomur/global100km;gisinpunktspá |
 | Raufarhöfn | raufarhofn | Óinnleitt í Frá/Til |
 | Þórshöfn | thorshofn | Óinnleitt í Frá/Til |
 | Vopnafjörður | vopnafjordur | Óinnleitt í Frá/Til |
-| Egilsstaðir | egilsstadir | Almennur netstaður, báðar áttir við hina 32 |
-| Seyðisfjörður | seydisfjordur | Almennur netstaður, báðar áttir við hina 32 |
+| Egilsstaðir | egilsstadir | Almennur netstaður, báðar áttir við hina 33 |
+| Seyðisfjörður | seydisfjordur | Almennur netstaður, báðar áttir við hina 33 |
 | Neskaupstaður | neskaupstadur | Óinnleitt í Frá/Til |
 | Eskifjörður | eskifjordur | Óinnleitt í Frá/Til |
 | Reyðarfjörður | reydarfjordur | Óinnleitt í Frá/Til |
@@ -78,14 +80,14 @@ Fyrri lota: [Skagaströnd](skagastrond-network/cc-report.md),48nýjaráttir/82ko
 | Kirkjubæjarklaustur | kirkjubaejarklaustur | Óinnleitt í Frá/Til |
 | Vík | vik | Aðeins eldri Reykjavík→Vík |
 | Hvolsvöllur | hvolsvollur | Óinnleitt í Frá/Til |
-| Hella | hella | Almennur netstaður, báðar áttir við hina 32 |
-| Selfoss | selfoss | Almennur netstaður, báðar áttir við hina 32 |
+| Hella | hella | Almennur netstaður, báðar áttir við hina 33 |
+| Selfoss | selfoss | Almennur netstaður, báðar áttir við hina 33 |
 | Hveragerði | hveragerdi | Óinnleitt í Frá/Til |
 | Þorlákshöfn | thorlakshofn | Óinnleitt í Frá/Til |
 | Flúðir | fludir | Óinnleitt í Frá/Til |
 | Laugarvatn | laugarvatn | Óinnleitt í Frá/Til |
 
-Ekki loka #493 með þessari töflu eða afmörkuðu svæðis-PASS. Vík og staðirnir 23 halda áfram sem ólokin netþekja; eigandi ræður lokun miðans.
+Ekki loka #493 með þessari töflu eða afmörkuðu svæðis-PASS. Vík og staðirnir 22 halda áfram sem ólokin netþekja; eigandi ræður lokun miðans.
 
 ---
 

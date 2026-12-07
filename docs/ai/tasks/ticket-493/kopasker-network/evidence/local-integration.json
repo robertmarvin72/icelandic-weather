@@ -1,0 +1,31 @@
+[
+  {
+    "from": "kopasker",
+    "to": "husavik",
+    "geometryStatus": 200,
+    "dataStatus": 200,
+    "option": "kopasker:south870:local",
+    "lengthM": 97425.1611015831,
+    "forecast": true,
+    "road": true,
+    "points": [
+      "kopasker-route",
+      "husavik-route"
+    ]
+  },
+  {
+    "from": "kopasker",
+    "to": "egilsstadir",
+    "geometryStatus": 200,
+    "dataStatus": 200,
+    "option": "kopasker:south870:coast85:via-akureyri",
+    "lengthM": 265583.5449513372,
+    "forecast": true,
+    "road": true,
+    "points": [
+      "kopasker-route",
+      "fellabaer-route",
+      "egilsstadir-route"
+    ]
+  }
+]

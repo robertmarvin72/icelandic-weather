@@ -34,3 +34,5 @@ export function resolveReykjahlidGeometry(from,to,option) {
  return {...g,reykjahlidVersion:opts.reykjahlidVersion,geometryId:hash({base:g.geometryId,endpoint:opts.reykjahlidVersion}),junctionVersion:`reykjahlid-3566v0:${option}:v1`};
 }
 export function reykjahlidForecastPoints(ids){return snaefellsnesForecastPoints(ids,contextRegion());}
+
+export {contextRegion as loadReykjahlidNetworkRegion};

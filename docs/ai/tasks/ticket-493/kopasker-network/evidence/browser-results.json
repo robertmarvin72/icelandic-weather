@@ -1,0 +1,180 @@
+[
+  {
+    "from": "kopasker",
+    "to": "husavik",
+    "lang": "is",
+    "width": 360,
+    "pass": true,
+    "samePlace": true,
+    "options": 2,
+    "calls": [
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "kopasker",
+          "to": "husavik"
+        },
+        "status": 200,
+        "selectedOption": "kopasker:south870:local"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "kopasker",
+          "to": "husavik",
+          "geometryId": "32df96c79fdf2c4643e27147a65adb51",
+          "option": "kopasker:south870:local"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "kopasker:south870:local",
+        "pointIds": [
+          "kopasker-route",
+          "husavik-route"
+        ]
+      },
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "kopasker",
+          "to": "husavik",
+          "option": "kopasker:north870:local"
+        },
+        "status": 200,
+        "selectedOption": "kopasker:north870:local"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "kopasker",
+          "to": "husavik",
+          "geometryId": "9ab2a7a3a211207d695a9c7e0c7e112f",
+          "option": "kopasker:north870:local"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "kopasker:north870:local",
+        "pointIds": [
+          "kopasker-route",
+          "husavik-route"
+        ]
+      },
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "husavik",
+          "to": "kopasker"
+        },
+        "status": 200,
+        "selectedOption": "kopasker:south870:local"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "husavik",
+          "to": "kopasker",
+          "geometryId": "5e81c79da7ca0e65925ad6443888c344",
+          "option": "kopasker:south870:local"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "kopasker:south870:local",
+        "pointIds": [
+          "husavik-route",
+          "kopasker-route"
+        ]
+      }
+    ]
+  },
+  {
+    "from": "kopasker",
+    "to": "egilsstadir",
+    "lang": "en",
+    "width": 1280,
+    "pass": true,
+    "samePlace": true,
+    "options": 4,
+    "calls": [
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "kopasker",
+          "to": "egilsstadir"
+        },
+        "status": 200,
+        "selectedOption": "kopasker:south870:coast85:via-akureyri"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "kopasker",
+          "to": "egilsstadir",
+          "geometryId": "b55a713b962279bbc27f7d25e07d8bc8",
+          "option": "kopasker:south870:coast85:via-akureyri"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "kopasker:south870:coast85:via-akureyri",
+        "pointIds": [
+          "kopasker-route",
+          "fellabaer-route",
+          "egilsstadir-route"
+        ]
+      },
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "kopasker",
+          "to": "egilsstadir",
+          "option": "kopasker:north870:coast85:via-akureyri"
+        },
+        "status": 200,
+        "selectedOption": "kopasker:north870:coast85:via-akureyri"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "kopasker",
+          "to": "egilsstadir",
+          "geometryId": "f5c6fbd1709a9bec316a48d7b3e32977",
+          "option": "kopasker:north870:coast85:via-akureyri"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "kopasker:north870:coast85:via-akureyri",
+        "pointIds": [
+          "kopasker-route",
+          "fellabaer-route",
+          "egilsstadir-route"
+        ]
+      },
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "egilsstadir",
+          "to": "kopasker"
+        },
+        "status": 200,
+        "selectedOption": "kopasker:south870:coast85:via-akureyri"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "egilsstadir",
+          "to": "kopasker",
+          "geometryId": "2b9de7563ef61a181653f2302a829133",
+          "option": "kopasker:south870:coast85:via-akureyri"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "kopasker:south870:coast85:via-akureyri",
+        "pointIds": [
+          "egilsstadir-route",
+          "fellabaer-route",
+          "haereksstadir-route",
+          "kopasker-route"
+        ]
+      }
+    ]
+  }
+]

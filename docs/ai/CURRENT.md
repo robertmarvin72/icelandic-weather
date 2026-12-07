@@ -4,21 +4,29 @@ Task: ticket-493
 Stage: CLOSED
 
 Task directory:
-docs/ai/tasks/ticket-493/reykjahlid-network/
+docs/ai/tasks/ticket-493/kopasker-network/
 
 Prompt review:
-docs/ai/tasks/ticket-493/reykjahlid-network/prompt-review.md
+docs/ai/tasks/ticket-493/kopasker-network/prompt-review.md
 
 Approved prompt:
-docs/ai/tasks/ticket-493/reykjahlid-network/approved-prompt-v1.md
+docs/ai/tasks/ticket-493/kopasker-network/approved-prompt-v1.md
 
 CC report:
-docs/ai/tasks/ticket-493/reykjahlid-network/cc-report.md
+docs/ai/tasks/ticket-493/kopasker-network/cc-report.md
 
 Result review:
-docs/ai/tasks/ticket-493/reykjahlid-network/result-review.md
+docs/ai/tasks/ticket-493/kopasker-network/result-review.md
 
 ## Current handoff
+2026-12-07 (Codex/Ripley): Eigandi staðfesti Kópaskers-lotuna: „Virkar“. Samþykki skráð; undirlotan helst CLOSED og er tilbúin fyrir commit-ákvörðun eiganda. Takmörkun um gisna punktspá stendur. #493 áfram opið fyrir frekari þekju. Ekkert commit/stage/push/deploy/GitHub framkvæmt.
+
+2026-12-07 (Codex/Ripley): Kópasker CC_COMPLETE og eigin PASS/CLOSED.66nýjaráttir/274kostir,39nýjarretainedlínur+10Húsavíkendurnýttar/einnpunktur3706END=8674START=2443START,nativeZ:null. Báðar870brottfarir/Melrakkaslétta/3ringaðkomur/global100km. Loka-fullcoverage4846próf/277skrár PASS með2workers,725,05s;fyrraaffiliateprófmeðgrænt,enginbreytingáþví.134focusedpróf(96ný),lint/build/IS-ENvafrapróf ograunstaðbundingeometry/data meðveðri/færðgræn.1844eldriidentity/lengdir/punktaróbreytt. Fyrri focusedkeyrsla stöðvuðtilaðendurnýtaoptsinnanbeiðni,enginpersistentcache/timeout/assertionbreyting. **Maxspápunktabil301,626km ánýjustrandleiðum,sýntíUI;gisinpunktspá.**35UI/34almennir;af56eru33almennir,Víkfixed,22ekkiUI +Flókalundurutan56. Næst eigandaprófun/commit-ákvörðun;#493opið,ekkertgit/GitHub.
+
+2026-12-07 (Codex/Ripley): Eigandi heimilar Kópaskers-framkvæmd með „Haltu áfram“. Owner-approved-v1 og READY_FOR_CC staðfest,núCC_IN_PROGRESS.66áttir/eiginreview,enginJonesy-samþykkt/git/GitHub.
+
+2026-12-07 (Ripley/Codex): Kópaskers-lota undirbúin eftir „Gerðu það“. PROMPT_REVIEW66áttir við33netstaði. Samþykkt8674START/raw5335tier-1 ogowner3759tier0staðfest,3706END=2443STARTsaminativeendi,nativeZ0→null. Báðar870brottfarir meðraun874tengingu,3ringaðkomur;49retainedlínur/39nýjar+10Húsavíkendurnýttar.16stefndringsýni og2localHúsavíkurleiðir:strand85stysttilEgilsstaðaogMelrakkasléttukostirí100km. Prompt/evidence íkopasker-network;enginruntime-innleiðing/git/GitHub. Gildandieiganda-undantekning umframkvæmd/eiginreview stendur;enginJonesy-samþykkt. #493opið.
+
 2026-12-07 (Codex/Ripley): Eigandi staðfesti Reykjahlíðar-lotuna: „Virkar“. Samþykki skráð; undirlotan helst CLOSED og er tilbúin fyrir commit-ákvörðun eiganda. Fyrri prófunarniðurstaða/affiliate-athugasemd stendur. #493 áfram opið fyrir frekari þekju. Ekkert commit/stage/push/deploy/GitHub framkvæmt.
 
 2026-12-07 (Codex/Ripley): Reykjahlíð CC_COMPLETE og eigin PASS/CLOSED fyrirafmarkaðaMVP.64nýjaráttir/100kostir,3566v0=1909v2/einnpunktur,nativeZ289.604,engin nývegagögn.91nýpróf PASS;fullcoverage4749PASS/1FAIL af4750í276skrám,741,25s/exit1. Eina biluninóbreyttaffiliate-próf(observerundefined),sama4prófaskráPASSmeðcoverageeinangrað. Ekkiallgrænfullsvíta/hostedCIfullyrðing,enginaffiliatebreyting. Lint/build/IS-ENvafrapróf ograunstaðbundingeometry/data meðveðri/færðgræn.1744eldriidentity/lengdir/punktaróbreytt. Fyrri nýidentityKind-prófsvæntingleiðréttánruntime-/timeoutbreytingar. Maxspápunktabil106,311km.34UI/33almennir;af56eru32almennir,Víkfixed,23ekkiUI +Flókalundurutan56. Næst eigandaprófun/commit-ákvörðun;#493opið,ekkertgit/GitHub.
