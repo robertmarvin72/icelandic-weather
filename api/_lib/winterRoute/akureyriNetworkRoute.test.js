@@ -12,7 +12,7 @@ import geometryHandler from "../../winter-route-geometry.js";
 import dataHandler from "../../winter-route-data.js";
 import {__resetWinterRouteCacheForTests} from "./cache.js";
 import {computeForecastWindow} from "./forecastFetch.js";
-const others=WINTER_ROUTE_PLACES.filter(p=>!['akureyri','vik'].includes(p.id)).map(p=>p.id);
+const others=WINTER_ROUTE_PLACES.filter(p=>isAkureyriPair('akureyri',p.id)).map(p=>p.id);
 const pairs=others.flatMap(id=>[['akureyri',id],[id,'akureyri']]);
 function res(){return {statusCode:200,setHeader(){},status(n){this.statusCode=n;return this;},json(b){this.body=b;return this;},end(){}};}
 afterEach(()=>{vi.unstubAllGlobals();__resetWinterRouteCacheForTests();});

@@ -4,21 +4,29 @@ Task: ticket-493
 Stage: CLOSED
 
 Task directory:
-docs/ai/tasks/ticket-493/akureyri-network/
+docs/ai/tasks/ticket-493/husavik-network/
 
 Prompt review:
-docs/ai/tasks/ticket-493/akureyri-network/prompt-review.md
+docs/ai/tasks/ticket-493/husavik-network/prompt-review.md
 
 Approved prompt:
-docs/ai/tasks/ticket-493/akureyri-network/approved-prompt-v1.md
+docs/ai/tasks/ticket-493/husavik-network/approved-prompt-v1.md
 
 CC report:
-docs/ai/tasks/ticket-493/akureyri-network/cc-report.md
+docs/ai/tasks/ticket-493/husavik-network/cc-report.md
 
 Result review:
-docs/ai/tasks/ticket-493/akureyri-network/result-review.md
+docs/ai/tasks/ticket-493/husavik-network/result-review.md
 
 ## Current handoff
+2026-12-07 (Codex/Ripley): Eigandi staðfesti Húsavíkur-lotuna: „Virkar“. Samþykki skráð; undirlotan helst CLOSED og er tilbúin fyrir commit-ákvörðun eiganda. #493 áfram opið fyrir frekari þekju. Ekkert commit/stage/push/deploy/GitHub framkvæmt.
+
+2026-12-07 (Codex/Ripley): Húsavík CC_COMPLETE og eigin PASS/CLOSED.62nýjaráttir/182kostir,tíuretaind85/87línur/einnpunktur3093END=3092START,nativeZ:null. Kaldakinn/Hólasandur/global100km/réttdefault/heiti. Loka-fullcoverage4659próf/275skrár PASS með2workers,669,87s;lint/build/IS-ENvafrapróf ograunstaðbundingeometry/data meðveðri/færðgræn.1562eldriidentity/lengdir/punktaróbreytt. Fyrri neikvæðuprófsauðkennisvilla ogstöðvuðfullkeyrsla vegnaAkureyrarmatrix-sviðs skráð,allarassertions/tímamörkvarðveitt. Strandkostur útilokaðurúr62áttum,min139,621km yfirminimum. Maxspápunktabil106,311km.33UI/32almennir;af56eru31almennir,Víkfixed,24ekkiUI +Flókalundurutan56. Næst eigandaprófun/commit-ákvörðun;#493opið,ekkertgit/GitHub.
+
+2026-12-07 (Codex/Ripley): Eigandi heimilar Húsavíkur-framkvæmd með „Gerðu það“. Owner-approved-v1 og READY_FOR_CC staðfest, nú CC_IN_PROGRESS.62áttir/eiginreview,enginJonesy-samþykkt/git/GitHub.
+
+2026-12-07 (Ripley/Codex): Húsavíkur-lota undirbúin eftir „Gerðu það“. PROMPT_REVIEW62áttir við31netstað. Samþykkt3092START/raw5058tier-1 staðfest,owner3419tier0;nativeendinnsamiog3093END. Nýrtíulínu85/87pakki þarfúrretainedownerJSON,Kaldakinn/Hólasandur43,925/49,200km aðringmótum2,10/2,31mm. Báðar aðkomur innan100km í14stefndumsýnum,defaultfer eftiráfangastað.85strandkostur139,621km eðameira yfirminimum ísýnum; útilokun viðalla núverandiendana staðfest íframkvæmdáðurpakki frystur. Prompt/evidence íhusavik-network,enginruntime-innleiðing/git/GitHub. Gildandieiganda-undantekning umframkvæmd/eiginreview stendur;enginJonesy-samþykktbúintil. #493opið.
+
 2026-12-07 (Codex/Ripley): Eigandi staðfesti Akureyrar-lotuna: „Virkar“. Samþykki skráð; undirlotan helst CLOSED og er tilbúin fyrir commit-ákvörðun eiganda. #493 áfram opið fyrir frekari þekju. Ekkert commit/stage/push/deploy/GitHub framkvæmt.
 
 2026-12-07 (Codex/Ripley): Akureyri CC_COMPLETE og eigin PASS/CLOSED.60nýjaráttir/94kostir,2940v2/einnpunktur,nativeZ:null,engin nývegagögn. 75nýpróf PASS; loka-fullcoverage4572próf/274skrár PASS með2workers,604,68s;lint/build/IS-ENvafrapróf ograunstaðbundin geometry/data meðveðri/færðgræn.1468eldriidentity/lengdir/punktaróbreytt. Fyrri leitarsentinel-bilun ogstöðvuðfyrstafullkeyrsla skráð; enginassertion-/timeout-lækkun. Maxspápunktabil106,311km.32UI/31almennir;af56eru30almennir,Víkfixed,25ekkiUI +Flókalundurutan56. Næst eigandaprófun/commit-ákvörðun;#493opið,ekkertgit/GitHub.

@@ -158,6 +158,7 @@ export function isValidAkranesOption(from, to, option) {
 // cross-tier shape, never folded into `isWinterRouteDataPair`). Used so
 // the UI can reject a malformed/blended response, not just a missing one.
 export function identityKindFor(from, to) {
+  if (isHusavikPair(from,to)) return "husavik";
   if (isAkureyriPair(from,to)) return "akureyri";
   if (isDalvikPair(from,to)) return "dalvik";
   if (isOlafsfjordurPair(from,to)) return "olafsfjordur";
@@ -312,4 +313,14 @@ export function isValidAkureyriOption(option) {
  if(typeof option!=="string" || !option.startsWith("akureyri:"))return false;
  const suffix=option.slice(9),parts=suffix.split(":");
  return ["dalvik","olafsfjordur","siglufjordur"].includes(parts[0]) ? ["west76","east82"].includes(parts[1]) && parts.length===3 && ["direct","via-holtavorduheidi"].includes(parts[2]) : isValidBlonduosOption(suffix);
+}
+
+export function isHusavikPair(from,to) {
+ const other=from==="husavik"?to:to==="husavik"?from:null;
+ return other==="akureyri"||isAkureyriPair("akureyri",other);
+}
+export function isValidHusavikOption(option) {
+ if(typeof option!=="string"||!option.startsWith("husavik:"))return false;
+ const [,approach,...suffix]=option.split(":");
+ return ["kaldakinn","holasandur"].includes(approach)&&isValidAkureyriOption("akureyri:"+suffix.join(":"));
 }

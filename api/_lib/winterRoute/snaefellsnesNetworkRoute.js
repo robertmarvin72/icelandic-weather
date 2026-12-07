@@ -61,7 +61,7 @@ function assemble(legs) {
     if (coordinates.length && Math.hypot(coordinates.at(-1).x-vs[0].x,coordinates.at(-1).y-vs[0].y)>.005) return null;
     coordinates.push(...(coordinates.length ? vs.slice(1) : vs));
     for(const [id,line]of leg.result.linesById)combinedLinesById.set(id,line);
-    allSlices.push(...leg.result.slices.map(s=>({...s,tier:leg.tier,lineName:leg.result.linesById.get(s.sourceId)?.name})));
+    allSlices.push(...leg.result.slices.map(s=>({...s,tier:s.tier??leg.tier,lineName:s.lineName??leg.result.linesById.get(s.sourceId)?.name})));
     lengthM+=leg.result.lengthM;
   }
   // A directed ring loop may pass the same physical edge twice. Never offer it.

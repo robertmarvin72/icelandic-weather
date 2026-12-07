@@ -1,0 +1,1668 @@
+{
+  "source": {
+    "file": "docs/ai/tasks/ticket-501/owner-packages-2026-11-19/vegagerdin-ids/Vegagerdin-faerdferlar-WGS84.geojson",
+    "sha256": "cab197ad1bdff7d020a782418bb7dfbd7f44297d1e3875d13c36a8a9f57488f2",
+    "objectid": 3419,
+    "tier": 0,
+    "vertices": 9
+  },
+  "approvedSource": {
+    "objectid": 5058,
+    "tier": -1,
+    "vertices": 25
+  },
+  "selected": {
+    "status": "SELECTED_PRODUCT_APPROACH",
+    "selection_basis": "MAP_PRODUCT_APPROVED_VIA_PROMPT",
+    "source": {
+      "database": "acquisition-raw",
+      "idferill": 3092,
+      "stored_field": "start",
+      "file": "docs/ai/tasks/ticket-500/acquisition/samples/raw-BATCH-6.json",
+      "sha256": "ae33e4644b94abc363514507522af5feaf3b4f9a829dce05db16f75c34800c7e",
+      "objectid": 5058,
+      "tier": -1
+    },
+    "wgs84": {
+      "latitude": 66.03234853,
+      "longitude": -17.34984614,
+      "crs": "EPSG:4326"
+    },
+    "access_status": "EXACT_GAP",
+    "approach_is": "Punktur á Norðausturvegi við Kringlumýri á Húsavík.",
+    "approach_en": "Point on Norðausturvegur at Kringlumýri in Húsavík.",
+    "map_recommendation_reason": "Vörupunktur valinn eftir Ripley kortaskoðun (MAP_PRODUCT_APPROVED_VIA_PROMPT); retained source-hnútur IDFERILL 3092 (OBJECTID 5058, tier -1, start). Kortastoð er fyrir vöruval, ekki staðfesting á ytri graph-tengingu, akstursstefnu eða bæjarmörkum. Access_status EXACT_GAP.",
+    "map_reference": "docs/ai/tasks/ticket-500/remaining-map-selection/map-review.md",
+    "map_observation": {
+      "source_role": "RIPLEY_VISUAL_CHECK",
+      "url": "https://www.openstreetmap.org/?mlat=66.03234853&mlon=-17.34984614#map=15/66.036/-17.35",
+      "observation": "Pinninn á vegi85 við Kringlumýri, sunnan samfelldrar meginbyggðar."
+    }
+  },
+  "endpoint": {
+    "x": 574827.1801499414,
+    "y": 616080.2014150918,
+    "z": 0
+  },
+  "junctions": [
+    {
+      "sourceId": 3091,
+      "vertexIndex": 0,
+      "local": {
+        "x": 563285.5865843965,
+        "y": 579146.1279872251,
+        "z": 0
+      },
+      "ring": [
+        {
+          "sourceId": 3391,
+          "vertexIndex": 2,
+          "vertex": {
+            "x": 563285.5868,
+            "y": 579146.1259,
+            "z": 119.6414
+          },
+          "gapM": 0.0020983311098324276
+        },
+        {
+          "sourceId": 2607,
+          "vertexIndex": 0,
+          "vertex": {
+            "x": 563285.5868,
+            "y": 579146.1259,
+            "z": 119.6414
+          },
+          "gapM": 0.0020983311098324276
+        }
+      ],
+      "status": "geometry_only",
+      "lengthM": 43924.91315464248,
+      "slices": [
+        {
+          "sourceId": 3093,
+          "idbutur": 910120037,
+          "tier": 0,
+          "fromIndex": 18,
+          "toIndex": 0,
+          "direction": "reverse",
+          "evidenceRef": null,
+          "lengthM": 7131.12083391703,
+          "fromXY": {
+            "x": 574827.1801499414,
+            "y": 616080.2014150918,
+            "z": 0
+          },
+          "toXY": {
+            "x": 573460.6899547905,
+            "y": 609217.5523624024,
+            "z": 0
+          }
+        },
+        {
+          "sourceId": 2586,
+          "idbutur": 910120037,
+          "tier": 0,
+          "fromIndex": 4,
+          "toIndex": 0,
+          "direction": "reverse",
+          "evidenceRef": null,
+          "lengthM": 1478.4730176243406,
+          "fromXY": {
+            "x": 573460.6899547905,
+            "y": 609217.5523624024,
+            "z": 0
+          },
+          "toXY": {
+            "x": 572147.7943510751,
+            "y": 608568.082981958,
+            "z": 0
+          }
+        },
+        {
+          "sourceId": 2587,
+          "idbutur": 1085030037,
+          "tier": 0,
+          "fromIndex": 17,
+          "toIndex": 0,
+          "direction": "reverse",
+          "evidenceRef": null,
+          "lengthM": 9633.268295403064,
+          "fromXY": {
+            "x": 572147.7943510751,
+            "y": 608568.082981958,
+            "z": 0
+          },
+          "toXY": {
+            "x": 571216.63794991,
+            "y": 599663.0669958973,
+            "z": 0
+          }
+        },
+        {
+          "sourceId": 2588,
+          "idbutur": 910110037,
+          "tier": 0,
+          "fromIndex": 32,
+          "toIndex": 0,
+          "direction": "reverse",
+          "evidenceRef": null,
+          "lengthM": 12961.036132007941,
+          "fromXY": {
+            "x": 571216.63794991,
+            "y": 599663.0669958973,
+            "z": 0
+          },
+          "toXY": {
+            "x": 566009.6998321638,
+            "y": 591277.8220111383,
+            "z": 0
+          }
+        },
+        {
+          "sourceId": 3091,
+          "idbutur": 910110037,
+          "tier": 0,
+          "fromIndex": 27,
+          "toIndex": 0,
+          "direction": "reverse",
+          "evidenceRef": null,
+          "lengthM": 12721.014875690113,
+          "fromXY": {
+            "x": 566009.6998321638,
+            "y": 591277.8220111383,
+            "z": 0
+          },
+          "toXY": {
+            "x": 563285.5865843965,
+            "y": 579146.1279872251,
+            "z": 0
+          }
+        }
+      ]
+    },
+    {
+      "sourceId": 2483,
+      "vertexIndex": 0,
+      "local": {
+        "x": 593147.5152367243,
+        "y": 575143.9713084414,
+        "z": 307.758
+      },
+      "ring": [
+        {
+          "sourceId": 1909,
+          "vertexIndex": 0,
+          "vertex": {
+            "x": 593147.5151,
+            "y": 575143.969,
+            "z": 307.758
+          },
+          "gapM": 0.0023124867343296794
+        },
+        {
+          "sourceId": 3079,
+          "vertexIndex": 3,
+          "vertex": {
+            "x": 593147.5151,
+            "y": 575143.969,
+            "z": 307.7578
+          },
+          "gapM": 0.0023124867343296794
+        }
+      ],
+      "status": "geometry_only",
+      "lengthM": 49200.340755012105,
+      "slices": [
+        {
+          "sourceId": 3093,
+          "idbutur": 910120037,
+          "tier": 0,
+          "fromIndex": 18,
+          "toIndex": 0,
+          "direction": "reverse",
+          "evidenceRef": null,
+          "lengthM": 7131.12083391703,
+          "fromXY": {
+            "x": 574827.1801499414,
+            "y": 616080.2014150918,
+            "z": 0
+          },
+          "toXY": {
+            "x": 573460.6899547905,
+            "y": 609217.5523624024,
+            "z": 0
+          }
+        },
+        {
+          "sourceId": 2620,
+          "idbutur": 910100037,
+          "tier": 0,
+          "fromIndex": 16,
+          "toIndex": 0,
+          "direction": "reverse",
+          "evidenceRef": null,
+          "lengthM": 8593.87956391829,
+          "fromXY": {
+            "x": 573460.6899547905,
+            "y": 609217.5523624024,
+            "z": 28.5655
+          },
+          "toXY": {
+            "x": 576938.962323089,
+            "y": 602509.9756686534,
+            "z": 112.0058
+          }
+        },
+        {
+          "sourceId": 2603,
+          "idbutur": 910100037,
+          "tier": 0,
+          "fromIndex": 14,
+          "toIndex": 0,
+          "direction": "reverse",
+          "evidenceRef": null,
+          "lengthM": 8904.967043881643,
+          "fromXY": {
+            "x": 576938.962323089,
+            "y": 602509.9756686534,
+            "z": 112.0781
+          },
+          "toXY": {
+            "x": 578101.8148985301,
+            "y": 593863.7131008334,
+            "z": 180.8298
+          }
+        },
+        {
+          "sourceId": 2622,
+          "idbutur": 910050037,
+          "tier": 0,
+          "fromIndex": 13,
+          "toIndex": 0,
+          "direction": "reverse",
+          "evidenceRef": null,
+          "lengthM": 5385.754582900196,
+          "fromXY": {
+            "x": 578101.8148985301,
+            "y": 593863.7131008334,
+            "z": 180.8298
+          },
+          "toXY": {
+            "x": 580861.8159702839,
+            "y": 589426.3727991837,
+            "z": 196.5425
+          }
+        },
+        {
+          "sourceId": 2641,
+          "idbutur": 910050037,
+          "tier": 0,
+          "fromIndex": 12,
+          "toIndex": 0,
+          "direction": "reverse",
+          "evidenceRef": null,
+          "lengthM": 8455.758794769918,
+          "fromXY": {
+            "x": 580861.8159702839,
+            "y": 589426.3727991837,
+            "z": 196.5425
+          },
+          "toXY": {
+            "x": 586787.1055454875,
+            "y": 583518.6644299007,
+            "z": 352.9784
+          }
+        },
+        {
+          "sourceId": 2483,
+          "idbutur": 910050037,
+          "tier": 0,
+          "fromIndex": 15,
+          "toIndex": 0,
+          "direction": "reverse",
+          "evidenceRef": null,
+          "lengthM": 10728.85993562503,
+          "fromXY": {
+            "x": 586787.1055454875,
+            "y": 583518.6644299007,
+            "z": 352.9784
+          },
+          "toXY": {
+            "x": 593147.5152367243,
+            "y": 575143.9713084414,
+            "z": 307.758
+          }
+        }
+      ]
+    },
+    {
+      "sourceId": 3147,
+      "vertexIndex": 21,
+      "local": {
+        "x": 661829.8422766635,
+        "y": 555666.8280177927,
+        "z": 463.1281
+      },
+      "ring": [
+        {
+          "sourceId": 3264,
+          "vertexIndex": 3,
+          "vertex": {
+            "x": 661829.8422,
+            "y": 555666.8264,
+            "z": 463.1281
+          },
+          "gapM": 0.001619608083074467
+        },
+        {
+          "sourceId": 3190,
+          "vertexIndex": 0,
+          "vertex": {
+            "x": 661829.8422,
+            "y": 555666.8264,
+            "z": 463.1281
+          },
+          "gapM": 0.001619608083074467
+        }
+      ],
+      "status": "geometry_only",
+      "lengthM": 274059.1317549057,
+      "slices": [
+        {
+          "sourceId": 3092,
+          "idbutur": 910120037,
+          "tier": 0,
+          "fromIndex": 0,
+          "toIndex": 8,
+          "direction": "forward",
+          "evidenceRef": null,
+          "lengthM": 2132.792570068619,
+          "fromXY": {
+            "x": 574827.1801499414,
+            "y": 616080.2014150918,
+            "z": 0
+          },
+          "toXY": {
+            "x": 574961.0397934776,
+            "y": 618126.9923439128,
+            "z": 0
+          }
+        },
+        {
+          "sourceId": 3683,
+          "idbutur": 910130037,
+          "tier": 0,
+          "fromIndex": 0,
+          "toIndex": 33,
+          "direction": "forward",
+          "evidenceRef": null,
+          "lengthM": 12865.809958884396,
+          "fromXY": {
+            "x": 574961.0397934776,
+            "y": 618126.9923439128,
+            "z": 0
+          },
+          "toXY": {
+            "x": 579303.3300188715,
+            "y": 629208.2413430861,
+            "z": 0
+          }
+        },
+        {
+          "sourceId": 3684,
+          "idbutur": 910130037,
+          "tier": 0,
+          "fromIndex": 0,
+          "toIndex": 35,
+          "direction": "forward",
+          "evidenceRef": null,
+          "lengthM": 9172.910094224453,
+          "fromXY": {
+            "x": 579303.3300188715,
+            "y": 629208.2413430861,
+            "z": 0
+          },
+          "toXY": {
+            "x": 585334.9898324178,
+            "y": 634880.9812935945,
+            "z": 0
+          }
+        },
+        {
+          "sourceId": 3680,
+          "idbutur": 1085080037,
+          "tier": 0,
+          "fromIndex": 0,
+          "toIndex": 34,
+          "direction": "forward",
+          "evidenceRef": null,
+          "lengthM": 6942.933886961476,
+          "fromXY": {
+            "x": 585334.9898324178,
+            "y": 634880.9812935945,
+            "z": 0
+          },
+          "toXY": {
+            "x": 590553.9098297877,
+            "y": 632677.0617811377,
+            "z": 0
+          }
+        },
+        {
+          "sourceId": 3686,
+          "idbutur": 1085080037,
+          "tier": 0,
+          "fromIndex": 0,
+          "toIndex": 41,
+          "direction": "forward",
+          "evidenceRef": null,
+          "lengthM": 10372.84199122107,
+          "fromXY": {
+            "x": 590553.9098297877,
+            "y": 632677.0617811377,
+            "z": 0
+          },
+          "toXY": {
+            "x": 595329.8997625337,
+            "y": 624337.78129688,
+            "z": 0
+          }
+        },
+        {
+          "sourceId": 3132,
+          "idbutur": 910140037,
+          "tier": 0,
+          "fromIndex": 0,
+          "toIndex": 23,
+          "direction": "forward",
+          "evidenceRef": null,
+          "lengthM": 9850.761838675708,
+          "fromXY": {
+            "x": 595329.8997625337,
+            "y": 624337.78129688,
+            "z": 0
+          },
+          "toXY": {
+            "x": 604687.3400284377,
+            "y": 621602.732150977,
+            "z": 0
+          }
+        },
+        {
+          "sourceId": 3129,
+          "idbutur": 910140037,
+          "tier": 0,
+          "fromIndex": 0,
+          "toIndex": 32,
+          "direction": "forward",
+          "evidenceRef": null,
+          "lengthM": 13033.887010695009,
+          "fromXY": {
+            "x": 604687.3400284377,
+            "y": 621602.732150977,
+            "z": 0
+          },
+          "toXY": {
+            "x": 616114.1000410554,
+            "y": 617861.4015460303,
+            "z": 0
+          }
+        },
+        {
+          "sourceId": 3107,
+          "idbutur": 910150037,
+          "tier": 0,
+          "fromIndex": 0,
+          "toIndex": 26,
+          "direction": "forward",
+          "evidenceRef": null,
+          "lengthM": 9488.56906160995,
+          "fromXY": {
+            "x": 616114.1000410554,
+            "y": 617861.4015460303,
+            "z": 0
+          },
+          "toXY": {
+            "x": 615863.8398262473,
+            "y": 626948.672255395,
+            "z": 0
+          }
+        },
+        {
+          "sourceId": 3108,
+          "idbutur": 910150037,
+          "tier": 0,
+          "fromIndex": 0,
+          "toIndex": 23,
+          "direction": "forward",
+          "evidenceRef": null,
+          "lengthM": 11516.126907228418,
+          "fromXY": {
+            "x": 615863.8398262473,
+            "y": 626948.672255395,
+            "z": 0
+          },
+          "toXY": {
+            "x": 614285.4209307369,
+            "y": 637160.0143082645,
+            "z": 0
+          }
+        },
+        {
+          "sourceId": 3719,
+          "idbutur": 910150037,
+          "tier": 0,
+          "fromIndex": 0,
+          "toIndex": 18,
+          "direction": "forward",
+          "evidenceRef": null,
+          "lengthM": 7835.967490981739,
+          "fromXY": {
+            "x": 614285.4209307369,
+            "y": 637160.0143082645,
+            "z": 0
+          },
+          "toXY": {
+            "x": 616303.0909655264,
+            "y": 644479.0838411311,
+            "z": 0
+          }
+        },
+        {
+          "sourceId": 3260,
+          "idbutur": 910160037,
+          "tier": 0,
+          "fromIndex": 0,
+          "toIndex": 72,
+          "direction": "forward",
+          "evidenceRef": null,
+          "lengthM": 18667.017177209797,
+          "fromXY": {
+            "x": 616303.0909655264,
+            "y": 644479.0838411311,
+            "z": 0
+          },
+          "toXY": {
+            "x": 633902.5843699147,
+            "y": 647597.5531476336,
+            "z": 0
+          }
+        },
+        {
+          "sourceId": 3198,
+          "idbutur": 910170037,
+          "tier": 0,
+          "fromIndex": 0,
+          "toIndex": 76,
+          "direction": "forward",
+          "evidenceRef": null,
+          "lengthM": 15021.572337986727,
+          "fromXY": {
+            "x": 633902.5843699147,
+            "y": 647597.5531476336,
+            "z": 0
+          },
+          "toXY": {
+            "x": 644090.8598515592,
+            "y": 641032.2219703221,
+            "z": 0
+          }
+        },
+        {
+          "sourceId": 3545,
+          "idbutur": 910170037,
+          "tier": 0,
+          "fromIndex": 0,
+          "toIndex": 25,
+          "direction": "forward",
+          "evidenceRef": null,
+          "lengthM": 4559.591219687278,
+          "fromXY": {
+            "x": 644090.8598515592,
+            "y": 641032.2219703221,
+            "z": 0
+          },
+          "toXY": {
+            "x": 647935.4085037654,
+            "y": 640600.053881018,
+            "z": 0
+          }
+        },
+        {
+          "sourceId": 3127,
+          "idbutur": 910180037,
+          "tier": 0,
+          "fromIndex": 0,
+          "toIndex": 38,
+          "direction": "forward",
+          "evidenceRef": null,
+          "lengthM": 9351.986328701414,
+          "fromXY": {
+            "x": 647935.4085037654,
+            "y": 640600.053881018,
+            "z": 0
+          },
+          "toXY": {
+            "x": 655147.239977168,
+            "y": 637108.6319491589,
+            "z": 0
+          }
+        },
+        {
+          "sourceId": 3262,
+          "idbutur": 910180037,
+          "tier": 0,
+          "fromIndex": 0,
+          "toIndex": 6,
+          "direction": "forward",
+          "evidenceRef": null,
+          "lengthM": 4079.3428689137872,
+          "fromXY": {
+            "x": 655147.239977168,
+            "y": 637108.6319491589,
+            "z": 0
+          },
+          "toXY": {
+            "x": 659035.6587513373,
+            "y": 635986.1713194665,
+            "z": 0
+          }
+        },
+        {
+          "sourceId": 3303,
+          "idbutur": 910180037,
+          "tier": 0,
+          "fromIndex": 0,
+          "toIndex": 17,
+          "direction": "forward",
+          "evidenceRef": null,
+          "lengthM": 6407.954765926644,
+          "fromXY": {
+            "x": 659035.6587513373,
+            "y": 635986.1713194665,
+            "z": 0
+          },
+          "toXY": {
+            "x": 662771.3199524239,
+            "y": 631235.8616407881,
+            "z": 0
+          }
+        },
+        {
+          "sourceId": 3508,
+          "idbutur": 910180037,
+          "tier": 0,
+          "fromIndex": 0,
+          "toIndex": 23,
+          "direction": "forward",
+          "evidenceRef": null,
+          "lengthM": 7521.892320953623,
+          "fromXY": {
+            "x": 662771.3199524239,
+            "y": 631235.8616407881,
+            "z": 0
+          },
+          "toXY": {
+            "x": 665452.7800059647,
+            "y": 637750.8617147706,
+            "z": 0
+          }
+        },
+        {
+          "sourceId": 3259,
+          "idbutur": 910190037,
+          "tier": 0,
+          "fromIndex": 0,
+          "toIndex": 18,
+          "direction": "forward",
+          "evidenceRef": null,
+          "lengthM": 7358.871783606813,
+          "fromXY": {
+            "x": 665452.7800059647,
+            "y": 637750.8617147706,
+            "z": 0
+          },
+          "toXY": {
+            "x": 672011.1299406312,
+            "y": 635222.3220302016,
+            "z": 0
+          }
+        },
+        {
+          "sourceId": 3214,
+          "idbutur": 910190037,
+          "tier": 0,
+          "fromIndex": 0,
+          "toIndex": 19,
+          "direction": "forward",
+          "evidenceRef": null,
+          "lengthM": 4182.018389791405,
+          "fromXY": {
+            "x": 672011.1299406312,
+            "y": 635222.3220302016,
+            "z": 0
+          },
+          "toXY": {
+            "x": 673498.3938672463,
+            "y": 631502.4794366532,
+            "z": 0
+          }
+        },
+        {
+          "sourceId": 3165,
+          "idbutur": 1085320037,
+          "tier": 0,
+          "fromIndex": 0,
+          "toIndex": 15,
+          "direction": "forward",
+          "evidenceRef": null,
+          "lengthM": 3802.7918983502996,
+          "fromXY": {
+            "x": 673498.3938672463,
+            "y": 631502.4794366532,
+            "z": 0
+          },
+          "toXY": {
+            "x": 672435.1998691375,
+            "y": 628170.5023744688,
+            "z": 0
+          }
+        },
+        {
+          "sourceId": 3484,
+          "idbutur": 1085320037,
+          "tier": 0,
+          "fromIndex": 0,
+          "toIndex": 29,
+          "direction": "forward",
+          "evidenceRef": null,
+          "lengthM": 9466.058620710757,
+          "fromXY": {
+            "x": 672435.1998691375,
+            "y": 628170.5023744688,
+            "z": 0
+          },
+          "toXY": {
+            "x": 676686.26976475,
+            "y": 621436.0317635341,
+            "z": 0
+          }
+        },
+        {
+          "sourceId": 3249,
+          "idbutur": 910200037,
+          "tier": 0,
+          "fromIndex": 0,
+          "toIndex": 44,
+          "direction": "forward",
+          "evidenceRef": null,
+          "lengthM": 13951.302546894156,
+          "fromXY": {
+            "x": 676686.26976475,
+            "y": 621436.0317635341,
+            "z": 0
+          },
+          "toXY": {
+            "x": 688084.7780679459,
+            "y": 617923.1937742033,
+            "z": 0
+          }
+        },
+        {
+          "sourceId": 3485,
+          "idbutur": 910210037,
+          "tier": 0,
+          "fromIndex": 0,
+          "toIndex": 20,
+          "direction": "forward",
+          "evidenceRef": null,
+          "lengthM": 7522.0660291584045,
+          "fromXY": {
+            "x": 688084.7780679459,
+            "y": 617923.1937742033,
+            "z": 16.4279
+          },
+          "toXY": {
+            "x": 689457.9767505163,
+            "y": 610712.8174318415,
+            "z": 208.1698
+          }
+        },
+        {
+          "sourceId": 3417,
+          "idbutur": 910210037,
+          "tier": 0,
+          "fromIndex": 0,
+          "toIndex": 47,
+          "direction": "forward",
+          "evidenceRef": null,
+          "lengthM": 12235.845682423847,
+          "fromXY": {
+            "x": 689457.9767505163,
+            "y": 610712.8174318415,
+            "z": 208.1698
+          },
+          "toXY": {
+            "x": 690100.4069969365,
+            "y": 599317.9405596303,
+            "z": 51.8763
+          }
+        },
+        {
+          "sourceId": 3671,
+          "idbutur": 910220037,
+          "tier": 0,
+          "fromIndex": 0,
+          "toIndex": 34,
+          "direction": "forward",
+          "evidenceRef": null,
+          "lengthM": 8206.336557609096,
+          "fromXY": {
+            "x": 690100.4069969365,
+            "y": 599317.9405596303,
+            "z": 51.8763
+          },
+          "toXY": {
+            "x": 691221.5066115115,
+            "y": 591511.5452545662,
+            "z": 32.8899
+          }
+        },
+        {
+          "sourceId": 3182,
+          "idbutur": 910410037,
+          "tier": 0,
+          "fromIndex": 0,
+          "toIndex": 20,
+          "direction": "forward",
+          "evidenceRef": null,
+          "lengthM": 4140.795339253506,
+          "fromXY": {
+            "x": 691221.5066115115,
+            "y": 591511.5452545662,
+            "z": 32.8899
+          },
+          "toXY": {
+            "x": 688155.1800822039,
+            "y": 588885.7412809543,
+            "z": 2.6293
+          }
+        },
+        {
+          "sourceId": 3421,
+          "idbutur": 910420037,
+          "tier": 0,
+          "fromIndex": 0,
+          "toIndex": 41,
+          "direction": "forward",
+          "evidenceRef": null,
+          "lengthM": 13182.299433036895,
+          "fromXY": {
+            "x": 688155.1800822039,
+            "y": 588885.7412809543,
+            "z": 2.6293
+          },
+          "toXY": {
+            "x": 679186.9922420536,
+            "y": 579647.1909240498,
+            "z": 156.8293
+          }
+        },
+        {
+          "sourceId": 3128,
+          "idbutur": 910420037,
+          "tier": 0,
+          "fromIndex": 0,
+          "toIndex": 8,
+          "direction": "forward",
+          "evidenceRef": null,
+          "lengthM": 2557.9537575955533,
+          "fromXY": {
+            "x": 679186.9922420536,
+            "y": 579647.1909240498,
+            "z": 156.8293
+          },
+          "toXY": {
+            "x": 676847.4420368886,
+            "y": 578741.0729860286,
+            "z": 185.9074
+          }
+        },
+        {
+          "sourceId": 3423,
+          "idbutur": 910430037,
+          "tier": 0,
+          "fromIndex": 0,
+          "toIndex": 42,
+          "direction": "forward",
+          "evidenceRef": null,
+          "lengthM": 11202.620520174829,
+          "fromXY": {
+            "x": 676847.4420368886,
+            "y": 578741.0729860286,
+            "z": 185.9074
+          },
+          "toXY": {
+            "x": 669459.0013654637,
+            "y": 570761.2865145011,
+            "z": 429.911
+          }
+        },
+        {
+          "sourceId": 3131,
+          "idbutur": 910240037,
+          "tier": 0,
+          "fromIndex": 0,
+          "toIndex": 34,
+          "direction": "forward",
+          "evidenceRef": null,
+          "lengthM": 11532.191339259249,
+          "fromXY": {
+            "x": 669459.0013654637,
+            "y": 570761.2865145011,
+            "z": 429.911
+          },
+          "toXY": {
+            "x": 663781.1959186997,
+            "y": 560951.0125680687,
+            "z": 411.4694
+          }
+        },
+        {
+          "sourceId": 3147,
+          "idbutur": 910240037,
+          "tier": 0,
+          "fromIndex": 0,
+          "toIndex": 21,
+          "direction": "forward",
+          "evidenceRef": null,
+          "lengthM": 5896.022027110811,
+          "fromXY": {
+            "x": 663781.1959186997,
+            "y": 560951.0125680687,
+            "z": 411.4694
+          },
+          "toXY": {
+            "x": 661829.8422766635,
+            "y": 555666.8280177927,
+            "z": 463.1281
+          }
+        }
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "from": "husavik",
+      "to": "reykjavik-raudavatn",
+      "candidates": [
+        {
+          "junctionSourceId": 3091,
+          "policy": "n-cut",
+          "lengthM": 446088.9840009588
+        },
+        {
+          "junctionSourceId": 2483,
+          "policy": "n-cut",
+          "lengthM": 498982.77922812477
+        },
+        {
+          "junctionSourceId": 3147,
+          "policy": "n-cut",
+          "lengthM": 809079.774027087
+        },
+        {
+          "junctionSourceId": 2483,
+          "policy": "uncut",
+          "lengthM": 880732.2854011531
+        },
+        {
+          "junctionSourceId": 3091,
+          "policy": "uncut",
+          "lengthM": 923075.2254275797
+        },
+        {
+          "junctionSourceId": 3147,
+          "policy": "uncut",
+          "lengthM": 1020352.8726019778
+        }
+      ],
+      "offered": [
+        {
+          "junctionSourceId": 3091,
+          "policy": "n-cut",
+          "lengthM": 446088.9840009588
+        },
+        {
+          "junctionSourceId": 2483,
+          "policy": "n-cut",
+          "lengthM": 498982.77922812477
+        }
+      ]
+    },
+    {
+      "from": "reykjavik-raudavatn",
+      "to": "husavik",
+      "candidates": [
+        {
+          "junctionSourceId": 3091,
+          "policy": "n-cut",
+          "lengthM": 445914.73259473447
+        },
+        {
+          "junctionSourceId": 2483,
+          "policy": "n-cut",
+          "lengthM": 498808.52782190044
+        },
+        {
+          "junctionSourceId": 3147,
+          "policy": "n-cut",
+          "lengthM": 808905.522620863
+        },
+        {
+          "junctionSourceId": 2483,
+          "policy": "uncut",
+          "lengthM": 880626.6647274435
+        },
+        {
+          "junctionSourceId": 3091,
+          "policy": "uncut",
+          "lengthM": 922969.6047538702
+        },
+        {
+          "junctionSourceId": 3147,
+          "policy": "uncut",
+          "lengthM": 1020247.2519282682
+        }
+      ],
+      "offered": [
+        {
+          "junctionSourceId": 3091,
+          "policy": "n-cut",
+          "lengthM": 445914.73259473447
+        },
+        {
+          "junctionSourceId": 2483,
+          "policy": "n-cut",
+          "lengthM": 498808.52782190044
+        }
+      ]
+    },
+    {
+      "from": "husavik",
+      "to": "selfoss",
+      "candidates": [
+        {
+          "junctionSourceId": 3091,
+          "policy": "n-cut",
+          "lengthM": 491071.1229609924
+        },
+        {
+          "junctionSourceId": 2483,
+          "policy": "n-cut",
+          "lengthM": 543964.9181881583
+        },
+        {
+          "junctionSourceId": 2483,
+          "policy": "uncut",
+          "lengthM": 835630.4758985504
+        },
+        {
+          "junctionSourceId": 3147,
+          "policy": "n-cut",
+          "lengthM": 854061.9129871207
+        },
+        {
+          "junctionSourceId": 3091,
+          "policy": "uncut",
+          "lengthM": 877973.4159249769
+        },
+        {
+          "junctionSourceId": 3147,
+          "policy": "uncut",
+          "lengthM": 975251.063099375
+        }
+      ],
+      "offered": [
+        {
+          "junctionSourceId": 3091,
+          "policy": "n-cut",
+          "lengthM": 491071.1229609924
+        },
+        {
+          "junctionSourceId": 2483,
+          "policy": "n-cut",
+          "lengthM": 543964.9181881583
+        }
+      ]
+    },
+    {
+      "from": "selfoss",
+      "to": "husavik",
+      "candidates": [
+        {
+          "junctionSourceId": 3091,
+          "policy": "n-cut",
+          "lengthM": 491013.9106792787
+        },
+        {
+          "junctionSourceId": 2483,
+          "policy": "n-cut",
+          "lengthM": 543907.7059064446
+        },
+        {
+          "junctionSourceId": 2483,
+          "policy": "uncut",
+          "lengthM": 835641.8943493513
+        },
+        {
+          "junctionSourceId": 3147,
+          "policy": "n-cut",
+          "lengthM": 854004.7007054072
+        },
+        {
+          "junctionSourceId": 3091,
+          "policy": "uncut",
+          "lengthM": 877984.834375778
+        },
+        {
+          "junctionSourceId": 3147,
+          "policy": "uncut",
+          "lengthM": 975262.4815501762
+        }
+      ],
+      "offered": [
+        {
+          "junctionSourceId": 3091,
+          "policy": "n-cut",
+          "lengthM": 491013.9106792787
+        },
+        {
+          "junctionSourceId": 2483,
+          "policy": "n-cut",
+          "lengthM": 543907.7059064446
+        }
+      ]
+    },
+    {
+      "from": "husavik",
+      "to": "hella",
+      "candidates": [
+        {
+          "junctionSourceId": 3091,
+          "policy": "n-cut",
+          "lengthM": 526767.6645164406
+        },
+        {
+          "junctionSourceId": 2483,
+          "policy": "n-cut",
+          "lengthM": 579661.4597436065
+        },
+        {
+          "junctionSourceId": 2483,
+          "policy": "uncut",
+          "lengthM": 799986.8044544698
+        },
+        {
+          "junctionSourceId": 3091,
+          "policy": "uncut",
+          "lengthM": 842329.7444808964
+        },
+        {
+          "junctionSourceId": 3147,
+          "policy": "n-cut",
+          "lengthM": 889758.4545425689
+        },
+        {
+          "junctionSourceId": 3147,
+          "policy": "uncut",
+          "lengthM": 939607.3916552945
+        }
+      ],
+      "offered": [
+        {
+          "junctionSourceId": 3091,
+          "policy": "n-cut",
+          "lengthM": 526767.6645164406
+        },
+        {
+          "junctionSourceId": 2483,
+          "policy": "n-cut",
+          "lengthM": 579661.4597436065
+        }
+      ]
+    },
+    {
+      "from": "hella",
+      "to": "husavik",
+      "candidates": [
+        {
+          "junctionSourceId": 3091,
+          "policy": "n-cut",
+          "lengthM": 526660.0881287701
+        },
+        {
+          "junctionSourceId": 2483,
+          "policy": "n-cut",
+          "lengthM": 579553.883355936
+        },
+        {
+          "junctionSourceId": 2483,
+          "policy": "uncut",
+          "lengthM": 799951.7305188287
+        },
+        {
+          "junctionSourceId": 3091,
+          "policy": "uncut",
+          "lengthM": 842294.6705452554
+        },
+        {
+          "junctionSourceId": 3147,
+          "policy": "n-cut",
+          "lengthM": 889650.8781548985
+        },
+        {
+          "junctionSourceId": 3147,
+          "policy": "uncut",
+          "lengthM": 939572.3177196535
+        }
+      ],
+      "offered": [
+        {
+          "junctionSourceId": 3091,
+          "policy": "n-cut",
+          "lengthM": 526660.0881287701
+        },
+        {
+          "junctionSourceId": 2483,
+          "policy": "n-cut",
+          "lengthM": 579553.883355936
+        }
+      ]
+    },
+    {
+      "from": "husavik",
+      "to": "egilsstadir",
+      "candidates": [
+        {
+          "junctionSourceId": 2483,
+          "policy": "uncut",
+          "lengthM": 214962.99827003112
+        },
+        {
+          "junctionSourceId": 3091,
+          "policy": "uncut",
+          "lengthM": 257305.93829645775
+        },
+        {
+          "junctionSourceId": 3147,
+          "policy": "uncut",
+          "lengthM": 354583.58547085576
+        },
+        {
+          "junctionSourceId": 3091,
+          "policy": "n-cut",
+          "lengthM": 1111750.0190403126
+        },
+        {
+          "junctionSourceId": 2483,
+          "policy": "n-cut",
+          "lengthM": 1164643.8142674787
+        },
+        {
+          "junctionSourceId": 3147,
+          "policy": "n-cut",
+          "lengthM": 1474740.809066441
+        }
+      ],
+      "offered": [
+        {
+          "junctionSourceId": 2483,
+          "policy": "uncut",
+          "lengthM": 214962.99827003112
+        },
+        {
+          "junctionSourceId": 3091,
+          "policy": "uncut",
+          "lengthM": 257305.93829645775
+        }
+      ]
+    },
+    {
+      "from": "egilsstadir",
+      "to": "husavik",
+      "candidates": [
+        {
+          "junctionSourceId": 2483,
+          "policy": "uncut",
+          "lengthM": 214962.99827003112
+        },
+        {
+          "junctionSourceId": 3091,
+          "policy": "uncut",
+          "lengthM": 257305.93829645775
+        },
+        {
+          "junctionSourceId": 3147,
+          "policy": "uncut",
+          "lengthM": 354583.5854708558
+        },
+        {
+          "junctionSourceId": 3091,
+          "policy": "n-cut",
+          "lengthM": 1111681.388307798
+        },
+        {
+          "junctionSourceId": 2483,
+          "policy": "n-cut",
+          "lengthM": 1164575.1835349638
+        },
+        {
+          "junctionSourceId": 3147,
+          "policy": "n-cut",
+          "lengthM": 1474672.1783339262
+        }
+      ],
+      "offered": [
+        {
+          "junctionSourceId": 2483,
+          "policy": "uncut",
+          "lengthM": 214962.99827003112
+        },
+        {
+          "junctionSourceId": 3091,
+          "policy": "uncut",
+          "lengthM": 257305.93829645775
+        }
+      ]
+    },
+    {
+      "from": "husavik",
+      "to": "seydisfjordur",
+      "candidates": [
+        {
+          "junctionSourceId": 2483,
+          "policy": "uncut",
+          "lengthM": 239111.85915097327
+        },
+        {
+          "junctionSourceId": 3091,
+          "policy": "uncut",
+          "lengthM": 281454.7991773999
+        },
+        {
+          "junctionSourceId": 3147,
+          "policy": "uncut",
+          "lengthM": 378732.4463517979
+        },
+        {
+          "junctionSourceId": 3091,
+          "policy": "n-cut",
+          "lengthM": 1135898.879921255
+        },
+        {
+          "junctionSourceId": 2483,
+          "policy": "n-cut",
+          "lengthM": 1188792.6751484207
+        },
+        {
+          "junctionSourceId": 3147,
+          "policy": "n-cut",
+          "lengthM": 1498889.669947383
+        }
+      ],
+      "offered": [
+        {
+          "junctionSourceId": 2483,
+          "policy": "uncut",
+          "lengthM": 239111.85915097327
+        },
+        {
+          "junctionSourceId": 3091,
+          "policy": "uncut",
+          "lengthM": 281454.7991773999
+        }
+      ]
+    },
+    {
+      "from": "seydisfjordur",
+      "to": "husavik",
+      "candidates": [
+        {
+          "junctionSourceId": 2483,
+          "policy": "uncut",
+          "lengthM": 239111.85915097332
+        },
+        {
+          "junctionSourceId": 3091,
+          "policy": "uncut",
+          "lengthM": 281454.79917739995
+        },
+        {
+          "junctionSourceId": 3147,
+          "policy": "uncut",
+          "lengthM": 378732.44635179796
+        },
+        {
+          "junctionSourceId": 3091,
+          "policy": "n-cut",
+          "lengthM": 1135830.24918874
+        },
+        {
+          "junctionSourceId": 2483,
+          "policy": "n-cut",
+          "lengthM": 1188724.0444159058
+        },
+        {
+          "junctionSourceId": 3147,
+          "policy": "n-cut",
+          "lengthM": 1498821.0392148683
+        }
+      ],
+      "offered": [
+        {
+          "junctionSourceId": 2483,
+          "policy": "uncut",
+          "lengthM": 239111.85915097332
+        },
+        {
+          "junctionSourceId": 3091,
+          "policy": "uncut",
+          "lengthM": 281454.79917739995
+        }
+      ]
+    },
+    {
+      "from": "husavik",
+      "to": "akureyri",
+      "candidates": [
+        {
+          "junctionSourceId": 3091,
+          "policy": "uncut",
+          "lengthM": 75381.20755914248
+        },
+        {
+          "junctionSourceId": 2483,
+          "policy": "uncut",
+          "lengthM": 128275.00278630838
+        },
+        {
+          "junctionSourceId": 3147,
+          "policy": "uncut",
+          "lengthM": 438371.9975852708
+        },
+        {
+          "junctionSourceId": 2483,
+          "policy": "n-cut",
+          "lengthM": 1251263.1790186868
+        },
+        {
+          "junctionSourceId": 3091,
+          "policy": "n-cut",
+          "lengthM": 1293606.1190451132
+        },
+        {
+          "junctionSourceId": 3147,
+          "policy": "n-cut",
+          "lengthM": 1390883.7662195114
+        }
+      ],
+      "offered": [
+        {
+          "junctionSourceId": 3091,
+          "policy": "uncut",
+          "lengthM": 75381.20755914248
+        },
+        {
+          "junctionSourceId": 2483,
+          "policy": "uncut",
+          "lengthM": 128275.00278630838
+        }
+      ]
+    },
+    {
+      "from": "akureyri",
+      "to": "husavik",
+      "candidates": [
+        {
+          "junctionSourceId": 3091,
+          "policy": "uncut",
+          "lengthM": 75381.20755914248
+        },
+        {
+          "junctionSourceId": 2483,
+          "policy": "uncut",
+          "lengthM": 128275.00278630837
+        },
+        {
+          "junctionSourceId": 3147,
+          "policy": "uncut",
+          "lengthM": 438371.9975852709
+        },
+        {
+          "junctionSourceId": 2483,
+          "policy": "n-cut",
+          "lengthM": 1251331.809751201
+        },
+        {
+          "junctionSourceId": 3091,
+          "policy": "n-cut",
+          "lengthM": 1293674.7497776279
+        },
+        {
+          "junctionSourceId": 3147,
+          "policy": "n-cut",
+          "lengthM": 1390952.3969520258
+        }
+      ],
+      "offered": [
+        {
+          "junctionSourceId": 3091,
+          "policy": "uncut",
+          "lengthM": 75381.20755914248
+        },
+        {
+          "junctionSourceId": 2483,
+          "policy": "uncut",
+          "lengthM": 128275.00278630837
+        }
+      ]
+    },
+    {
+      "from": "husavik",
+      "to": "varmahlid",
+      "candidates": [
+        {
+          "junctionSourceId": 3091,
+          "policy": "uncut",
+          "lengthM": 166204.85150388168
+        },
+        {
+          "junctionSourceId": 2483,
+          "policy": "uncut",
+          "lengthM": 219098.6467310476
+        },
+        {
+          "junctionSourceId": 3147,
+          "policy": "uncut",
+          "lengthM": 529195.64153001
+        },
+        {
+          "junctionSourceId": 2483,
+          "policy": "n-cut",
+          "lengthM": 1160439.5350739474
+        },
+        {
+          "junctionSourceId": 3091,
+          "policy": "n-cut",
+          "lengthM": 1202782.475100374
+        },
+        {
+          "junctionSourceId": 3147,
+          "policy": "n-cut",
+          "lengthM": 1300060.122274772
+        }
+      ],
+      "offered": [
+        {
+          "junctionSourceId": 3091,
+          "policy": "uncut",
+          "lengthM": 166204.85150388168
+        },
+        {
+          "junctionSourceId": 2483,
+          "policy": "uncut",
+          "lengthM": 219098.6467310476
+        }
+      ]
+    },
+    {
+      "from": "varmahlid",
+      "to": "husavik",
+      "candidates": [
+        {
+          "junctionSourceId": 3091,
+          "policy": "uncut",
+          "lengthM": 166204.85150388168
+        },
+        {
+          "junctionSourceId": 2483,
+          "policy": "uncut",
+          "lengthM": 219098.6467310476
+        },
+        {
+          "junctionSourceId": 3147,
+          "policy": "uncut",
+          "lengthM": 529195.6415300102
+        },
+        {
+          "junctionSourceId": 2483,
+          "policy": "n-cut",
+          "lengthM": 1160508.1658064618
+        },
+        {
+          "junctionSourceId": 3091,
+          "policy": "n-cut",
+          "lengthM": 1202851.1058328887
+        },
+        {
+          "junctionSourceId": 3147,
+          "policy": "n-cut",
+          "lengthM": 1300128.7530072867
+        }
+      ],
+      "offered": [
+        {
+          "junctionSourceId": 3091,
+          "policy": "uncut",
+          "lengthM": 166204.85150388168
+        },
+        {
+          "junctionSourceId": 2483,
+          "policy": "uncut",
+          "lengthM": 219098.6467310476
+        }
+      ]
+    }
+  ]
+}

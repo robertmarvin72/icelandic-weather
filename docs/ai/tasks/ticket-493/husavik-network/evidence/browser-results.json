@@ -1,0 +1,192 @@
+[
+  {
+    "from": "husavik",
+    "to": "akureyri",
+    "lang": "is",
+    "width": 360,
+    "pass": true,
+    "samePlace": true,
+    "options": 2,
+    "calls": [
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "husavik",
+          "to": "akureyri"
+        },
+        "status": 200,
+        "selectedOption": "husavik:kaldakinn:direct"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "husavik",
+          "to": "akureyri",
+          "geometryId": "48992c7c71bfed6fbb9b434f59369614",
+          "option": "husavik:kaldakinn:direct"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "husavik:kaldakinn:direct",
+        "pointIds": [
+          "husavik-route",
+          "akureyri-route"
+        ]
+      },
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "husavik",
+          "to": "akureyri",
+          "option": "husavik:holasandur:direct"
+        },
+        "status": 200,
+        "selectedOption": "husavik:holasandur:direct"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "husavik",
+          "to": "akureyri",
+          "geometryId": "34b3ba55182f9d7773fbad247a6934dc",
+          "option": "husavik:holasandur:direct"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "husavik:holasandur:direct",
+        "pointIds": [
+          "husavik-route",
+          "myvatnsheidi-route",
+          "ljosavatnsskard-route",
+          "akureyri-route"
+        ]
+      },
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "akureyri",
+          "to": "husavik"
+        },
+        "status": 200,
+        "selectedOption": "husavik:kaldakinn:direct"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "akureyri",
+          "to": "husavik",
+          "geometryId": "711611dee0fe2e5625f1d70c9a57435b",
+          "option": "husavik:kaldakinn:direct"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "husavik:kaldakinn:direct",
+        "pointIds": [
+          "akureyri-route",
+          "ljosavatnsskard-route",
+          "husavik-route"
+        ]
+      }
+    ]
+  },
+  {
+    "from": "husavik",
+    "to": "egilsstadir",
+    "lang": "en",
+    "width": 1280,
+    "pass": true,
+    "samePlace": true,
+    "options": 2,
+    "calls": [
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "husavik",
+          "to": "egilsstadir"
+        },
+        "status": 200,
+        "selectedOption": "husavik:holasandur:via-akureyri"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "husavik",
+          "to": "egilsstadir",
+          "geometryId": "ca619abdd5d480f30b351b1036b396bf",
+          "option": "husavik:holasandur:via-akureyri"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "husavik:holasandur:via-akureyri",
+        "pointIds": [
+          "husavik-route",
+          "myvatnsoraefi-route",
+          "biskupshals-route",
+          "haereksstadir-route",
+          "fellabaer-route",
+          "egilsstadir-route"
+        ]
+      },
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "husavik",
+          "to": "egilsstadir",
+          "option": "husavik:kaldakinn:via-akureyri"
+        },
+        "status": 200,
+        "selectedOption": "husavik:kaldakinn:via-akureyri"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "husavik",
+          "to": "egilsstadir",
+          "geometryId": "e6c011fad5b999ce8388134a26344f6c",
+          "option": "husavik:kaldakinn:via-akureyri"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "husavik:kaldakinn:via-akureyri",
+        "pointIds": [
+          "husavik-route",
+          "myvatnsheidi-route",
+          "myvatnsoraefi-route",
+          "biskupshals-route",
+          "haereksstadir-route",
+          "fellabaer-route",
+          "egilsstadir-route"
+        ]
+      },
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "egilsstadir",
+          "to": "husavik"
+        },
+        "status": 200,
+        "selectedOption": "husavik:holasandur:via-akureyri"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "egilsstadir",
+          "to": "husavik",
+          "geometryId": "38e758f0752c6dc24cc39bc1b73956a7",
+          "option": "husavik:holasandur:via-akureyri"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "husavik:holasandur:via-akureyri",
+        "pointIds": [
+          "egilsstadir-route",
+          "fellabaer-route",
+          "haereksstadir-route",
+          "biskupshals-route",
+          "myvatnsoraefi-route",
+          "husavik-route"
+        ]
+      }
+    ]
+  }
+]

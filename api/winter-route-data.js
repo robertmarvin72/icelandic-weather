@@ -1,3 +1,4 @@
+import { isHusavikPair, isValidHusavikOption, resolveHusavikGeometry, husavikForecastPoints } from "./_lib/winterRoute/husavikNetworkRoute.js";
 import { isAkureyriPair, isValidAkureyriOption, resolveAkureyriGeometry, akureyriForecastPoints } from "./_lib/winterRoute/akureyriNetworkRoute.js";
 import { isDalvikPair, isValidDalvikOption, resolveDalvikGeometry, dalvikForecastPoints } from "./_lib/winterRoute/dalvikNetworkRoute.js";
 import { isOlafsfjordurPair, isValidOlafsfjordurOption, resolveOlafsfjordurGeometry, olafsfjordurForecastPoints } from "./_lib/winterRoute/olafsfjordurNetworkRoute.js";
@@ -313,6 +314,7 @@ export default async function handler(req, res) {
     }
 
     if (isBildudalurPair(from,to) && !isValidBildudalurOption(rawOption)) return res.status(400).json({error:"invalid_option",field:"option"});
+    if (isHusavikPair(from,to) && !isValidHusavikOption(rawOption)) return res.status(400).json({error:"invalid_option",field:"option"});
     if (isAkureyriPair(from,to) && !isValidAkureyriOption(rawOption)) return res.status(400).json({error:"invalid_option",field:"option"});
     if (isDalvikPair(from,to) && !isValidDalvikOption(rawOption)) return res.status(400).json({error:"invalid_option",field:"option"});
     if (isOlafsfjordurPair(from,to) && !isValidOlafsfjordurOption(rawOption)) return res.status(400).json({error:"invalid_option",field:"option"});
@@ -387,6 +389,13 @@ export default async function handler(req, res) {
       if(geo.ok) {
         cacheKey = `winter-route-data:bildudalur:${from}|${to}|${rawOption}|${geo.geometryId}`;
         displayPoints = bildudalurForecastPoints(geo.pointIds);
+        canonicalPoints = [...displayPoints].sort((a,b)=>a.id.localeCompare(b.id));
+      }
+    } else if (isHusavikPair(from,to)) {
+      geo = resolveHusavikGeometry(from,to,rawOption);
+      if(geo.ok) {
+        cacheKey = `winter-route-data:husavik:${from}|${to}|${rawOption}|${geo.geometryId}`;
+        displayPoints = husavikForecastPoints(geo.pointIds);
         canonicalPoints = [...displayPoints].sort((a,b)=>a.id.localeCompare(b.id));
       }
     } else if (isAkureyriPair(from,to)) {
@@ -616,6 +625,7 @@ export default async function handler(req, res) {
       sudavikVersion: geo.sudavikVersion,
       bolungarvikVersion: geo.bolungarvikVersion,
       bildudalurVersion: geo.bildudalurVersion,
+      husavikVersion: geo.husavikVersion,
       akureyriVersion: geo.akureyriVersion,
       dalvikVersion: geo.dalvikVersion,
       olafsfjordurVersion: geo.olafsfjordurVersion,

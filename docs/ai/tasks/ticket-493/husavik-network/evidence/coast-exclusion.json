@@ -1,0 +1,1201 @@
+{
+  "rows": [
+    {
+      "from": "husavik",
+      "to": "akureyri",
+      "minimum": 75381.20755914248,
+      "minCoastExtraM": 362990.7900261283,
+      "coastCandidates": [
+        {
+          "junctionSourceId": 3147,
+          "option": "akureyri:direct",
+          "lengthM": 438371.9975852708
+        },
+        {
+          "junctionSourceId": 3147,
+          "option": "akureyri:via-holtavorduheidi",
+          "lengthM": 1390883.7662195114
+        }
+      ]
+    },
+    {
+      "from": "akureyri",
+      "to": "husavik",
+      "minimum": 75381.20755914248,
+      "minCoastExtraM": 362990.7900261284,
+      "coastCandidates": [
+        {
+          "junctionSourceId": 3147,
+          "option": "akureyri:direct",
+          "lengthM": 438371.9975852709
+        },
+        {
+          "junctionSourceId": 3147,
+          "option": "akureyri:via-holtavorduheidi",
+          "lengthM": 1390952.3969520258
+        }
+      ]
+    },
+    {
+      "from": "husavik",
+      "to": "skagastrond",
+      "minimum": 235032.74560647784,
+      "minCoastExtraM": 362990.7900261283,
+      "coastCandidates": [
+        {
+          "junctionSourceId": 3147,
+          "option": "akureyri:direct",
+          "lengthM": 598023.5356326061
+        },
+        {
+          "junctionSourceId": 3147,
+          "option": "akureyri:via-holtavorduheidi",
+          "lengthM": 1272472.6597404522
+        }
+      ]
+    },
+    {
+      "from": "skagastrond",
+      "to": "husavik",
+      "minimum": 235032.74560647775,
+      "minCoastExtraM": 362990.7900261284,
+      "coastCandidates": [
+        {
+          "junctionSourceId": 3147,
+          "option": "akureyri:direct",
+          "lengthM": 598023.5356326061
+        },
+        {
+          "junctionSourceId": 3147,
+          "option": "akureyri:via-holtavorduheidi",
+          "lengthM": 1272541.2904729666
+        }
+      ]
+    },
+    {
+      "from": "husavik",
+      "to": "saudarkrokur",
+      "minimum": 190577.90670759004,
+      "minCoastExtraM": 362990.79002612835,
+      "coastCandidates": [
+        {
+          "junctionSourceId": 3147,
+          "option": "akureyri:direct",
+          "lengthM": 553568.6967337184
+        },
+        {
+          "junctionSourceId": 3147,
+          "option": "akureyri:via-holtavorduheidi",
+          "lengthM": 1324433.1774784804
+        }
+      ]
+    },
+    {
+      "from": "saudarkrokur",
+      "to": "husavik",
+      "minimum": 190577.90670759004,
+      "minCoastExtraM": 362990.79002612847,
+      "coastCandidates": [
+        {
+          "junctionSourceId": 3147,
+          "option": "akureyri:direct",
+          "lengthM": 553568.6967337185
+        },
+        {
+          "junctionSourceId": 3147,
+          "option": "akureyri:via-holtavorduheidi",
+          "lengthM": 1324501.808210995
+        }
+      ]
+    },
+    {
+      "from": "husavik",
+      "to": "varmahlid",
+      "minimum": 166204.85150388168,
+      "minCoastExtraM": 362990.79002612835,
+      "coastCandidates": [
+        {
+          "junctionSourceId": 3147,
+          "option": "akureyri:direct",
+          "lengthM": 529195.64153001
+        },
+        {
+          "junctionSourceId": 3147,
+          "option": "akureyri:via-holtavorduheidi",
+          "lengthM": 1300060.122274772
+        }
+      ]
+    },
+    {
+      "from": "varmahlid",
+      "to": "husavik",
+      "minimum": 166204.85150388168,
+      "minCoastExtraM": 362990.79002612847,
+      "coastCandidates": [
+        {
+          "junctionSourceId": 3147,
+          "option": "akureyri:direct",
+          "lengthM": 529195.6415300102
+        },
+        {
+          "junctionSourceId": 3147,
+          "option": "akureyri:via-holtavorduheidi",
+          "lengthM": 1300128.7530072867
+        }
+      ]
+    },
+    {
+      "from": "husavik",
+      "to": "siglufjordur",
+      "minimum": 151668.70552682993,
+      "minCoastExtraM": 362990.79002612835,
+      "coastCandidates": [
+        {
+          "junctionSourceId": 3147,
+          "option": "akureyri:siglufjordur:east82:direct",
+          "lengthM": 514659.4955529583
+        },
+        {
+          "junctionSourceId": 3147,
+          "option": "akureyri:siglufjordur:west76:direct",
+          "lengthM": 625301.0980086096
+        },
+        {
+          "junctionSourceId": 3147,
+          "option": "akureyri:siglufjordur:west76:via-holtavorduheidi",
+          "lengthM": 1405449.0173781426
+        },
+        {
+          "junctionSourceId": 3147,
+          "option": "akureyri:siglufjordur:east82:via-holtavorduheidi",
+          "lengthM": 1451522.2841024837
+        }
+      ]
+    },
+    {
+      "from": "siglufjordur",
+      "to": "husavik",
+      "minimum": 151668.70552682996,
+      "minCoastExtraM": 362990.7900261284,
+      "coastCandidates": [
+        {
+          "junctionSourceId": 3147,
+          "option": "akureyri:siglufjordur:east82:direct",
+          "lengthM": 514659.4955529584
+        },
+        {
+          "junctionSourceId": 3147,
+          "option": "akureyri:siglufjordur:west76:direct",
+          "lengthM": 625301.0980086098
+        },
+        {
+          "junctionSourceId": 3147,
+          "option": "akureyri:siglufjordur:west76:via-holtavorduheidi",
+          "lengthM": 1405517.648110657
+        },
+        {
+          "junctionSourceId": 3147,
+          "option": "akureyri:siglufjordur:east82:via-holtavorduheidi",
+          "lengthM": 1451590.914834998
+        }
+      ]
+    },
+    {
+      "from": "husavik",
+      "to": "olafsfjordur",
+      "minimum": 134653.13365807355,
+      "minCoastExtraM": 362990.79002612835,
+      "coastCandidates": [
+        {
+          "junctionSourceId": 3147,
+          "option": "akureyri:olafsfjordur:east82:direct",
+          "lengthM": 497643.9236842019
+        },
+        {
+          "junctionSourceId": 3147,
+          "option": "akureyri:olafsfjordur:west76:direct",
+          "lengthM": 643110.4538251121
+        },
+        {
+          "junctionSourceId": 3147,
+          "option": "akureyri:olafsfjordur:west76:via-holtavorduheidi",
+          "lengthM": 1423258.373194645
+        },
+        {
+          "junctionSourceId": 3147,
+          "option": "akureyri:olafsfjordur:east82:via-holtavorduheidi",
+          "lengthM": 1434506.712233727
+        }
+      ]
+    },
+    {
+      "from": "olafsfjordur",
+      "to": "husavik",
+      "minimum": 134653.13365807355,
+      "minCoastExtraM": 362990.79002612847,
+      "coastCandidates": [
+        {
+          "junctionSourceId": 3147,
+          "option": "akureyri:olafsfjordur:east82:direct",
+          "lengthM": 497643.923684202
+        },
+        {
+          "junctionSourceId": 3147,
+          "option": "akureyri:olafsfjordur:west76:direct",
+          "lengthM": 643110.4538251122
+        },
+        {
+          "junctionSourceId": 3147,
+          "option": "akureyri:olafsfjordur:west76:via-holtavorduheidi",
+          "lengthM": 1423327.0039271596
+        },
+        {
+          "junctionSourceId": 3147,
+          "option": "akureyri:olafsfjordur:east82:via-holtavorduheidi",
+          "lengthM": 1434575.3429662415
+        }
+      ]
+    },
+    {
+      "from": "husavik",
+      "to": "dalvik",
+      "minimum": 116056.47176197043,
+      "minCoastExtraM": 362990.79002612835,
+      "coastCandidates": [
+        {
+          "junctionSourceId": 3147,
+          "option": "akureyri:dalvik:east82:direct",
+          "lengthM": 479047.2617880988
+        },
+        {
+          "junctionSourceId": 3147,
+          "option": "akureyri:dalvik:west76:direct",
+          "lengthM": 660913.3317734691
+        },
+        {
+          "junctionSourceId": 3147,
+          "option": "akureyri:dalvik:east82:via-holtavorduheidi",
+          "lengthM": 1415910.050337624
+        },
+        {
+          "junctionSourceId": 3147,
+          "option": "akureyri:dalvik:west76:via-holtavorduheidi",
+          "lengthM": 1441061.251143002
+        }
+      ]
+    },
+    {
+      "from": "dalvik",
+      "to": "husavik",
+      "minimum": 116056.47176197043,
+      "minCoastExtraM": 362990.79002612847,
+      "coastCandidates": [
+        {
+          "junctionSourceId": 3147,
+          "option": "akureyri:dalvik:east82:direct",
+          "lengthM": 479047.2617880989
+        },
+        {
+          "junctionSourceId": 3147,
+          "option": "akureyri:dalvik:west76:direct",
+          "lengthM": 660913.3317734692
+        },
+        {
+          "junctionSourceId": 3147,
+          "option": "akureyri:dalvik:east82:via-holtavorduheidi",
+          "lengthM": 1415978.6810701385
+        },
+        {
+          "junctionSourceId": 3147,
+          "option": "akureyri:dalvik:west76:via-holtavorduheidi",
+          "lengthM": 1441129.8818755166
+        }
+      ]
+    },
+    {
+      "from": "husavik",
+      "to": "blonduos",
+      "minimum": 215743.98534820392,
+      "minCoastExtraM": 362990.7900261283,
+      "coastCandidates": [
+        {
+          "junctionSourceId": 3147,
+          "option": "akureyri:direct",
+          "lengthM": 578734.7753743322
+        },
+        {
+          "junctionSourceId": 3147,
+          "option": "akureyri:via-holtavorduheidi",
+          "lengthM": 1250520.9884304497
+        }
+      ]
+    },
+    {
+      "from": "blonduos",
+      "to": "husavik",
+      "minimum": 215743.98534820386,
+      "minCoastExtraM": 362990.79002612835,
+      "coastCandidates": [
+        {
+          "junctionSourceId": 3147,
+          "option": "akureyri:direct",
+          "lengthM": 578734.7753743322
+        },
+        {
+          "junctionSourceId": 3147,
+          "option": "akureyri:via-holtavorduheidi",
+          "lengthM": 1250589.6191629644
+        }
+      ]
+    },
+    {
+      "from": "husavik",
+      "to": "hvammstangi",
+      "minimum": 272588.8578499163,
+      "minCoastExtraM": 362990.7900261282,
+      "coastCandidates": [
+        {
+          "junctionSourceId": 3147,
+          "option": "akureyri:direct",
+          "lengthM": 635579.6478760445
+        },
+        {
+          "junctionSourceId": 3147,
+          "option": "akureyri:via-holtavorduheidi",
+          "lengthM": 1205365.6681246832
+        }
+      ]
+    },
+    {
+      "from": "hvammstangi",
+      "to": "husavik",
+      "minimum": 272588.8578499162,
+      "minCoastExtraM": 362990.7900261284,
+      "coastCandidates": [
+        {
+          "junctionSourceId": 3147,
+          "option": "akureyri:direct",
+          "lengthM": 635579.6478760446
+        },
+        {
+          "junctionSourceId": 3147,
+          "option": "akureyri:via-holtavorduheidi",
+          "lengthM": 1205434.2988571976
+        }
+      ]
+    },
+    {
+      "from": "husavik",
+      "to": "drangsnes",
+      "minimum": 436282.0710962111,
+      "minCoastExtraM": 362990.7900261283,
+      "coastCandidates": [
+        {
+          "junctionSourceId": 3147,
+          "option": "akureyri:via-hrutafjordur",
+          "lengthM": 799272.8611223394
+        },
+        {
+          "junctionSourceId": 3147,
+          "option": "akureyri:via-baulan",
+          "lengthM": 860522.5887992259
+        }
+      ]
+    },
+    {
+      "from": "drangsnes",
+      "to": "husavik",
+      "minimum": 436282.0710962109,
+      "minCoastExtraM": 362990.79002612835,
+      "coastCandidates": [
+        {
+          "junctionSourceId": 3147,
+          "option": "akureyri:via-hrutafjordur",
+          "lengthM": 799272.8611223393
+        },
+        {
+          "junctionSourceId": 3147,
+          "option": "akureyri:via-baulan",
+          "lengthM": 860522.5887992261
+        }
+      ]
+    },
+    {
+      "from": "husavik",
+      "to": "reykholar",
+      "minimum": 450360.6642430755,
+      "minCoastExtraM": 362990.79002612823,
+      "coastCandidates": [
+        {
+          "junctionSourceId": 3147,
+          "option": "akureyri:via-hrutafjordur",
+          "lengthM": 813351.4542692037
+        },
+        {
+          "junctionSourceId": 3147,
+          "option": "akureyri:via-baulan",
+          "lengthM": 824939.4828775885
+        }
+      ]
+    },
+    {
+      "from": "reykholar",
+      "to": "husavik",
+      "minimum": 450360.6642430753,
+      "minCoastExtraM": 362990.7900261285,
+      "coastCandidates": [
+        {
+          "junctionSourceId": 3147,
+          "option": "akureyri:via-hrutafjordur",
+          "lengthM": 813351.4542692038
+        },
+        {
+          "junctionSourceId": 3147,
+          "option": "akureyri:via-baulan",
+          "lengthM": 824939.4828775886
+        }
+      ]
+    },
+    {
+      "from": "husavik",
+      "to": "bildudalur",
+      "minimum": 591478.4565920216,
+      "minCoastExtraM": 362990.7900261284,
+      "coastCandidates": [
+        {
+          "junctionSourceId": 3147,
+          "option": "akureyri:airport63:via-hrutafjordur",
+          "lengthM": 954469.24661815
+        },
+        {
+          "junctionSourceId": 3147,
+          "option": "akureyri:airport63:via-baulan",
+          "lengthM": 966057.2752265348
+        },
+        {
+          "junctionSourceId": 3147,
+          "option": "akureyri:halfdan:via-hrutafjordur",
+          "lengthM": 998413.2856363496
+        },
+        {
+          "junctionSourceId": 3147,
+          "option": "akureyri:halfdan:via-baulan",
+          "lengthM": 1010001.3142447345
+        }
+      ]
+    },
+    {
+      "from": "bildudalur",
+      "to": "husavik",
+      "minimum": 591478.4565920216,
+      "minCoastExtraM": 362990.7900261284,
+      "coastCandidates": [
+        {
+          "junctionSourceId": 3147,
+          "option": "akureyri:airport63:via-hrutafjordur",
+          "lengthM": 954469.24661815
+        },
+        {
+          "junctionSourceId": 3147,
+          "option": "akureyri:airport63:via-baulan",
+          "lengthM": 966057.275226535
+        },
+        {
+          "junctionSourceId": 3147,
+          "option": "akureyri:halfdan:via-hrutafjordur",
+          "lengthM": 998413.2856363496
+        },
+        {
+          "junctionSourceId": 3147,
+          "option": "akureyri:halfdan:via-baulan",
+          "lengthM": 1010001.3142447346
+        }
+      ]
+    },
+    {
+      "from": "husavik",
+      "to": "thingeyri",
+      "minimum": 602863.6591064396,
+      "minCoastExtraM": 362990.7900261284,
+      "coastCandidates": [
+        {
+          "junctionSourceId": 3147,
+          "option": "akureyri:via-hrutafjordur",
+          "lengthM": 965854.449132568
+        },
+        {
+          "junctionSourceId": 3147,
+          "option": "akureyri:via-baulan",
+          "lengthM": 977442.4777409527
+        }
+      ]
+    },
+    {
+      "from": "thingeyri",
+      "to": "husavik",
+      "minimum": 602863.6591064396,
+      "minCoastExtraM": 362990.7900261284,
+      "coastCandidates": [
+        {
+          "junctionSourceId": 3147,
+          "option": "akureyri:via-hrutafjordur",
+          "lengthM": 965854.449132568
+        },
+        {
+          "junctionSourceId": 3147,
+          "option": "akureyri:via-baulan",
+          "lengthM": 977442.477740953
+        }
+      ]
+    },
+    {
+      "from": "husavik",
+      "to": "bolungarvik",
+      "minimum": 637204.6052050366,
+      "minCoastExtraM": 362990.7900261283,
+      "coastCandidates": [
+        {
+          "junctionSourceId": 3147,
+          "option": "akureyri:via-hrutafjordur",
+          "lengthM": 1000195.3952311649
+        },
+        {
+          "junctionSourceId": 3147,
+          "option": "akureyri:via-baulan",
+          "lengthM": 1020737.9799665855
+        }
+      ]
+    },
+    {
+      "from": "bolungarvik",
+      "to": "husavik",
+      "minimum": 637204.6052050365,
+      "minCoastExtraM": 362990.7900261285,
+      "coastCandidates": [
+        {
+          "junctionSourceId": 3147,
+          "option": "akureyri:via-hrutafjordur",
+          "lengthM": 1000195.395231165
+        },
+        {
+          "junctionSourceId": 3147,
+          "option": "akureyri:via-baulan",
+          "lengthM": 1020737.9799665855
+        }
+      ]
+    },
+    {
+      "from": "husavik",
+      "to": "sudavik",
+      "minimum": 605439.1028540169,
+      "minCoastExtraM": 362990.7900261283,
+      "coastCandidates": [
+        {
+          "junctionSourceId": 3147,
+          "option": "akureyri:via-hrutafjordur",
+          "lengthM": 968429.8928801452
+        },
+        {
+          "junctionSourceId": 3147,
+          "option": "akureyri:via-baulan",
+          "lengthM": 1025223.2296429353
+        }
+      ]
+    },
+    {
+      "from": "sudavik",
+      "to": "husavik",
+      "minimum": 605439.1028540168,
+      "minCoastExtraM": 362990.7900261284,
+      "coastCandidates": [
+        {
+          "junctionSourceId": 3147,
+          "option": "akureyri:via-hrutafjordur",
+          "lengthM": 968429.8928801452
+        },
+        {
+          "junctionSourceId": 3147,
+          "option": "akureyri:via-baulan",
+          "lengthM": 1025223.2296429353
+        }
+      ]
+    },
+    {
+      "from": "husavik",
+      "to": "stykkisholmur",
+      "minimum": 451668.8641343709,
+      "minCoastExtraM": 362990.79002612823,
+      "coastCandidates": [
+        {
+          "junctionSourceId": 3147,
+          "option": "akureyri:via-skogarstrond",
+          "lengthM": 814659.6541604991
+        },
+        {
+          "junctionSourceId": 3147,
+          "option": "akureyri:via-vegamot",
+          "lengthM": 837891.9294922256
+        }
+      ]
+    },
+    {
+      "from": "stykkisholmur",
+      "to": "husavik",
+      "minimum": 451668.8641343709,
+      "minCoastExtraM": 362990.79002612847,
+      "coastCandidates": [
+        {
+          "junctionSourceId": 3147,
+          "option": "akureyri:via-skogarstrond",
+          "lengthM": 814659.6541604993
+        },
+        {
+          "junctionSourceId": 3147,
+          "option": "akureyri:via-vegamot",
+          "lengthM": 837878.7558397215
+        }
+      ]
+    },
+    {
+      "from": "husavik",
+      "to": "grundarfjordur",
+      "minimum": 472772.52678882336,
+      "minCoastExtraM": 362990.79002612823,
+      "coastCandidates": [
+        {
+          "junctionSourceId": 3147,
+          "option": "akureyri:via-skogarstrond",
+          "lengthM": 835763.3168149516
+        },
+        {
+          "junctionSourceId": 3147,
+          "option": "akureyri:via-vegamot",
+          "lengthM": 844144.3128944085
+        }
+      ]
+    },
+    {
+      "from": "grundarfjordur",
+      "to": "husavik",
+      "minimum": 472772.52678882336,
+      "minCoastExtraM": 362990.79002612847,
+      "coastCandidates": [
+        {
+          "junctionSourceId": 3147,
+          "option": "akureyri:via-skogarstrond",
+          "lengthM": 835763.3168149518
+        },
+        {
+          "junctionSourceId": 3147,
+          "option": "akureyri:via-vegamot",
+          "lengthM": 844131.1392419045
+        }
+      ]
+    },
+    {
+      "from": "husavik",
+      "to": "olafsvik",
+      "minimum": 498840.5322481136,
+      "minCoastExtraM": 362990.79002612823,
+      "coastCandidates": [
+        {
+          "junctionSourceId": 3147,
+          "option": "akureyri:via-skogarstrond",
+          "lengthM": 861831.3222742418
+        },
+        {
+          "junctionSourceId": 3147,
+          "option": "akureyri:via-vegamot",
+          "lengthM": 862332.5779254867
+        }
+      ]
+    },
+    {
+      "from": "olafsvik",
+      "to": "husavik",
+      "minimum": 498840.5322481136,
+      "minCoastExtraM": 362990.79002612847,
+      "coastCandidates": [
+        {
+          "junctionSourceId": 3147,
+          "option": "akureyri:via-skogarstrond",
+          "lengthM": 861831.3222742421
+        },
+        {
+          "junctionSourceId": 3147,
+          "option": "akureyri:via-vegamot",
+          "lengthM": 862319.4042729826
+        }
+      ]
+    },
+    {
+      "from": "husavik",
+      "to": "reykjavik-raudavatn",
+      "minimum": 446088.9840009588,
+      "minCoastExtraM": 362990.79002612823,
+      "coastCandidates": [
+        {
+          "junctionSourceId": 3147,
+          "option": "akureyri:via-holtavorduheidi",
+          "lengthM": 809079.774027087
+        },
+        {
+          "junctionSourceId": 3147,
+          "option": "akureyri:via-akureyri",
+          "lengthM": 1020352.8726019778
+        }
+      ]
+    },
+    {
+      "from": "reykjavik-raudavatn",
+      "to": "husavik",
+      "minimum": 445914.73259473447,
+      "minCoastExtraM": 362990.7900261286,
+      "coastCandidates": [
+        {
+          "junctionSourceId": 3147,
+          "option": "akureyri:via-holtavorduheidi",
+          "lengthM": 808905.522620863
+        },
+        {
+          "junctionSourceId": 3147,
+          "option": "akureyri:via-akureyri",
+          "lengthM": 1020247.2519282682
+        }
+      ]
+    },
+    {
+      "from": "husavik",
+      "to": "selfoss",
+      "minimum": 491071.1229609924,
+      "minCoastExtraM": 362990.7900261283,
+      "coastCandidates": [
+        {
+          "junctionSourceId": 3147,
+          "option": "akureyri:via-holtavorduheidi",
+          "lengthM": 854061.9129871207
+        },
+        {
+          "junctionSourceId": 3147,
+          "option": "akureyri:via-akureyri",
+          "lengthM": 975251.063099375
+        }
+      ]
+    },
+    {
+      "from": "selfoss",
+      "to": "husavik",
+      "minimum": 491013.9106792787,
+      "minCoastExtraM": 362990.79002612847,
+      "coastCandidates": [
+        {
+          "junctionSourceId": 3147,
+          "option": "akureyri:via-holtavorduheidi",
+          "lengthM": 854004.7007054072
+        },
+        {
+          "junctionSourceId": 3147,
+          "option": "akureyri:via-akureyri",
+          "lengthM": 975262.4815501762
+        }
+      ]
+    },
+    {
+      "from": "husavik",
+      "to": "hella",
+      "minimum": 526767.6645164406,
+      "minCoastExtraM": 362990.7900261283,
+      "coastCandidates": [
+        {
+          "junctionSourceId": 3147,
+          "option": "akureyri:via-holtavorduheidi",
+          "lengthM": 889758.4545425689
+        },
+        {
+          "junctionSourceId": 3147,
+          "option": "akureyri:via-akureyri",
+          "lengthM": 939607.3916552945
+        }
+      ]
+    },
+    {
+      "from": "hella",
+      "to": "husavik",
+      "minimum": 526660.0881287701,
+      "minCoastExtraM": 362990.7900261284,
+      "coastCandidates": [
+        {
+          "junctionSourceId": 3147,
+          "option": "akureyri:via-holtavorduheidi",
+          "lengthM": 889650.8781548985
+        },
+        {
+          "junctionSourceId": 3147,
+          "option": "akureyri:via-akureyri",
+          "lengthM": 939572.3177196535
+        }
+      ]
+    },
+    {
+      "from": "husavik",
+      "to": "egilsstadir",
+      "minimum": 214962.99827003112,
+      "minCoastExtraM": 139620.58720082464,
+      "coastCandidates": [
+        {
+          "junctionSourceId": 3147,
+          "option": "akureyri:via-akureyri",
+          "lengthM": 354583.58547085576
+        },
+        {
+          "junctionSourceId": 3147,
+          "option": "akureyri:via-holtavorduheidi",
+          "lengthM": 1474740.809066441
+        }
+      ]
+    },
+    {
+      "from": "egilsstadir",
+      "to": "husavik",
+      "minimum": 214962.99827003112,
+      "minCoastExtraM": 139620.5872008247,
+      "coastCandidates": [
+        {
+          "junctionSourceId": 3147,
+          "option": "akureyri:via-akureyri",
+          "lengthM": 354583.5854708558
+        },
+        {
+          "junctionSourceId": 3147,
+          "option": "akureyri:via-holtavorduheidi",
+          "lengthM": 1474672.1783339262
+        }
+      ]
+    },
+    {
+      "from": "husavik",
+      "to": "seydisfjordur",
+      "minimum": 239111.85915097327,
+      "minCoastExtraM": 139620.58720082464,
+      "coastCandidates": [
+        {
+          "junctionSourceId": 3147,
+          "option": "akureyri:via-akureyri",
+          "lengthM": 378732.4463517979
+        },
+        {
+          "junctionSourceId": 3147,
+          "option": "akureyri:via-holtavorduheidi",
+          "lengthM": 1498889.669947383
+        }
+      ]
+    },
+    {
+      "from": "seydisfjordur",
+      "to": "husavik",
+      "minimum": 239111.85915097332,
+      "minCoastExtraM": 139620.58720082464,
+      "coastCandidates": [
+        {
+          "junctionSourceId": 3147,
+          "option": "akureyri:via-akureyri",
+          "lengthM": 378732.44635179796
+        },
+        {
+          "junctionSourceId": 3147,
+          "option": "akureyri:via-holtavorduheidi",
+          "lengthM": 1498821.0392148683
+        }
+      ]
+    },
+    {
+      "from": "husavik",
+      "to": "budardalur",
+      "minimum": 387144.66623670293,
+      "minCoastExtraM": 362990.7900261282,
+      "coastCandidates": [
+        {
+          "junctionSourceId": 3147,
+          "option": "akureyri:via-baulan",
+          "lengthM": 750135.4562628311
+        },
+        {
+          "junctionSourceId": 3147,
+          "option": "akureyri:via-hrutafjordur",
+          "lengthM": 834832.3378302068
+        }
+      ]
+    },
+    {
+      "from": "budardalur",
+      "to": "husavik",
+      "minimum": 387144.66623670293,
+      "minCoastExtraM": 362990.7900261284,
+      "coastCandidates": [
+        {
+          "junctionSourceId": 3147,
+          "option": "akureyri:via-baulan",
+          "lengthM": 750135.4562628313
+        },
+        {
+          "junctionSourceId": 3147,
+          "option": "akureyri:via-hrutafjordur",
+          "lengthM": 834832.3378302068
+        }
+      ]
+    },
+    {
+      "from": "husavik",
+      "to": "flokalundur",
+      "minimum": 548030.8604643337,
+      "minCoastExtraM": 362990.7900261283,
+      "coastCandidates": [
+        {
+          "junctionSourceId": 3147,
+          "option": "akureyri:via-hrutafjordur",
+          "lengthM": 911021.650490462
+        },
+        {
+          "junctionSourceId": 3147,
+          "option": "akureyri:via-baulan",
+          "lengthM": 922609.6790988467
+        }
+      ]
+    },
+    {
+      "from": "flokalundur",
+      "to": "husavik",
+      "minimum": 548030.8604643336,
+      "minCoastExtraM": 362990.7900261285,
+      "coastCandidates": [
+        {
+          "junctionSourceId": 3147,
+          "option": "akureyri:via-hrutafjordur",
+          "lengthM": 911021.6504904621
+        },
+        {
+          "junctionSourceId": 3147,
+          "option": "akureyri:via-baulan",
+          "lengthM": 922609.6790988469
+        }
+      ]
+    },
+    {
+      "from": "husavik",
+      "to": "isafjordur",
+      "minimum": 626694.8526414395,
+      "minCoastExtraM": 362990.7900261283,
+      "coastCandidates": [
+        {
+          "junctionSourceId": 3147,
+          "option": "akureyri:via-hrutafjordur",
+          "lengthM": 989685.6426675678
+        },
+        {
+          "junctionSourceId": 3147,
+          "option": "akureyri:via-baulan",
+          "lengthM": 1010228.2274029885
+        }
+      ]
+    },
+    {
+      "from": "isafjordur",
+      "to": "husavik",
+      "minimum": 626694.8526414394,
+      "minCoastExtraM": 362990.7900261284,
+      "coastCandidates": [
+        {
+          "junctionSourceId": 3147,
+          "option": "akureyri:via-hrutafjordur",
+          "lengthM": 989685.6426675678
+        },
+        {
+          "junctionSourceId": 3147,
+          "option": "akureyri:via-baulan",
+          "lengthM": 1010228.2274029886
+        }
+      ]
+    },
+    {
+      "from": "husavik",
+      "to": "holmavik",
+      "minimum": 404592.7091048732,
+      "minCoastExtraM": 362990.79002612835,
+      "coastCandidates": [
+        {
+          "junctionSourceId": 3147,
+          "option": "akureyri:via-hrutafjordur",
+          "lengthM": 767583.4991310015
+        },
+        {
+          "junctionSourceId": 3147,
+          "option": "akureyri:via-baulan",
+          "lengthM": 828833.2268078879
+        }
+      ]
+    },
+    {
+      "from": "holmavik",
+      "to": "husavik",
+      "minimum": 404592.70910487307,
+      "minCoastExtraM": 362990.79002612847,
+      "coastCandidates": [
+        {
+          "junctionSourceId": 3147,
+          "option": "akureyri:via-hrutafjordur",
+          "lengthM": 767583.4991310015
+        },
+        {
+          "junctionSourceId": 3147,
+          "option": "akureyri:via-baulan",
+          "lengthM": 828833.2268078881
+        }
+      ]
+    },
+    {
+      "from": "husavik",
+      "to": "patreksfjordur",
+      "minimum": 609430.9594294546,
+      "minCoastExtraM": 362990.7900261283,
+      "coastCandidates": [
+        {
+          "junctionSourceId": 3147,
+          "option": "akureyri:via-hrutafjordur",
+          "lengthM": 972421.7494555829
+        },
+        {
+          "junctionSourceId": 3147,
+          "option": "akureyri:via-baulan",
+          "lengthM": 984009.7780639678
+        }
+      ]
+    },
+    {
+      "from": "patreksfjordur",
+      "to": "husavik",
+      "minimum": 609430.9594294545,
+      "minCoastExtraM": 362990.7900261285,
+      "coastCandidates": [
+        {
+          "junctionSourceId": 3147,
+          "option": "akureyri:via-hrutafjordur",
+          "lengthM": 972421.749455583
+        },
+        {
+          "junctionSourceId": 3147,
+          "option": "akureyri:via-baulan",
+          "lengthM": 984009.778063968
+        }
+      ]
+    },
+    {
+      "from": "husavik",
+      "to": "talknafjordur",
+      "minimum": 608910.7155833956,
+      "minCoastExtraM": 362990.7900261283,
+      "coastCandidates": [
+        {
+          "junctionSourceId": 3147,
+          "option": "akureyri:via-hrutafjordur",
+          "lengthM": 971901.5056095239
+        },
+        {
+          "junctionSourceId": 3147,
+          "option": "akureyri:via-baulan",
+          "lengthM": 983489.5342179087
+        }
+      ]
+    },
+    {
+      "from": "talknafjordur",
+      "to": "husavik",
+      "minimum": 608910.7155833954,
+      "minCoastExtraM": 362990.7900261285,
+      "coastCandidates": [
+        {
+          "junctionSourceId": 3147,
+          "option": "akureyri:via-hrutafjordur",
+          "lengthM": 971901.505609524
+        },
+        {
+          "junctionSourceId": 3147,
+          "option": "akureyri:via-baulan",
+          "lengthM": 983489.5342179087
+        }
+      ]
+    },
+    {
+      "from": "husavik",
+      "to": "borgarnes",
+      "minimum": 379477.5940202196,
+      "minCoastExtraM": 362990.79002612823,
+      "coastCandidates": [
+        {
+          "junctionSourceId": 3147,
+          "option": "akureyri:via-holtavorduheidi",
+          "lengthM": 742468.3840463478
+        },
+        {
+          "junctionSourceId": 3147,
+          "option": "akureyri:via-akureyri",
+          "lengthM": 1086804.0942785381
+        }
+      ]
+    },
+    {
+      "from": "borgarnes",
+      "to": "husavik",
+      "minimum": 379464.42036771524,
+      "minCoastExtraM": 362990.79002612847,
+      "coastCandidates": [
+        {
+          "junctionSourceId": 3147,
+          "option": "akureyri:via-holtavorduheidi",
+          "lengthM": 742455.2103938437
+        },
+        {
+          "junctionSourceId": 3147,
+          "option": "akureyri:via-akureyri",
+          "lengthM": 1086859.5513585487
+        }
+      ]
+    },
+    {
+      "from": "husavik",
+      "to": "akranes",
+      "minimum": 416281.70084999147,
+      "minCoastExtraM": 362990.79002612823,
+      "coastCandidates": [
+        {
+          "junctionSourceId": 3147,
+          "option": "akureyri:via-holtavorduheidi",
+          "lengthM": 779272.4908761197
+        },
+        {
+          "junctionSourceId": 3147,
+          "option": "akureyri:via-akureyri",
+          "lengthM": 1061055.716854657
+        }
+      ]
+    },
+    {
+      "from": "akranes",
+      "to": "husavik",
+      "minimum": 416268.5271974871,
+      "minCoastExtraM": 362990.79002612847,
+      "coastCandidates": [
+        {
+          "junctionSourceId": 3147,
+          "option": "akureyri:via-holtavorduheidi",
+          "lengthM": 779259.3172236156
+        },
+        {
+          "junctionSourceId": 3147,
+          "option": "akureyri:via-akureyri",
+          "lengthM": 1061078.9099833502
+        }
+      ]
+    }
+  ],
+  "minExtraM": 139620.58720082464
+}

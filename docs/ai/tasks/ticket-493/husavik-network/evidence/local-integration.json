@@ -1,0 +1,34 @@
+[
+  {
+    "from": "husavik",
+    "to": "akureyri",
+    "geometryStatus": 200,
+    "dataStatus": 200,
+    "option": "husavik:kaldakinn:direct",
+    "lengthM": 75381.20755914248,
+    "forecast": true,
+    "road": true,
+    "points": [
+      "husavik-route",
+      "akureyri-route"
+    ]
+  },
+  {
+    "from": "husavik",
+    "to": "egilsstadir",
+    "geometryStatus": 200,
+    "dataStatus": 200,
+    "option": "husavik:holasandur:via-akureyri",
+    "lengthM": 214962.99827003112,
+    "forecast": true,
+    "road": true,
+    "points": [
+      "husavik-route",
+      "myvatnsoraefi-route",
+      "biskupshals-route",
+      "haereksstadir-route",
+      "fellabaer-route",
+      "egilsstadir-route"
+    ]
+  }
+]
