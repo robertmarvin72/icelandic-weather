@@ -53,19 +53,19 @@ function junctions(region,ring) {
  return {name,local,ring:r};
  });
 }
-function composeThorshofn(from,to,region,ds) {
- const forward=from==="thorshofn",other=forward?to:from,candidates=new Map(),js=junctions(region,ds.ring);
- const target=other==="raufarhofn"?loadRaufarhofnRegionDataset():other==="kopasker"?loadKopaskerRegionDataset():other==="husavik"?loadHusavikRegionDataset():null;
+export function composeThorshofnRetainedEndpoint(from,to,region,ds,contextForApproach) {
+ const prefix=region.endpoint.placeId,forward=from===prefix,other=forward?to:from,candidates=new Map(),js=junctions(region,ds.ring);
+ const target=other==="thorshofn"?loadThorshofnRegionDataset():other==="raufarhofn"?loadRaufarhofnRegionDataset():other==="kopasker"?loadKopaskerRegionDataset():other==="husavik"?loadHusavikRegionDataset():null;
  for(const [departure,d]of Object.entries(region.departures)){
   if(target){
    for(const l of localLegs(region,[d.blockedSourceId],forward?region.endpoint:target.endpoint,forward?target.endpoint:region.endpoint)){
-    const g=assembleSnaefellsnesLegs([l]);if(g)candidates.set(`thorshofn:${departure}:local:${g.allSlices.some(s=>s.sourceId===2443)?"north870":"south85"}`,g);
+    const g=assembleSnaefellsnesLegs([l]);if(g)candidates.set(`${prefix}:${departure}:local:${g.allSlices.some(s=>s.sourceId===2443)?"north870":"south85"}`,g);
    }
   }
   for(const j of js){
    for(const l of localLegs(region,[d.blockedSourceId],forward?region.endpoint:j.local,forward?j.local:region.endpoint)){
-   const sourceSlices=l.result.slices,north=sourceSlices.some(s=>s.sourceId===3169)&&sourceSlices.some(s=>s.sourceId===2443),optionPrefix=`thorshofn:${departure}:${north?"melrakkasletta:":""}${j.name}`;
-   if(other==="kopasker"||other==="raufarhofn"){
+   const sourceSlices=l.result.slices,north=sourceSlices.some(s=>s.sourceId===3169)&&sourceSlices.some(s=>s.sourceId===2443),optionPrefix=`${prefix}:${departure}:${north?"melrakkasletta:":""}${j.name}`;
+   if(other==="kopasker"||other==="raufarhofn"||other==="thorshofn"){
     // Measure all ring detours as well as the direct local chains.
     for(const [td,tRule]of Object.entries(target.departures))for(const tj of js){
      const tl=leg(region,[tRule.blockedSourceId],forward?tj.local:target.endpoint,forward?target.endpoint:tj.local);if(!tl)continue;
@@ -77,8 +77,8 @@ function composeThorshofn(from,to,region,ds) {
     }
     continue;
    }
-   const endpoint={placeId:"thorshofn",x:j.ring.x,y:j.ring.y};
-   const base=other==="husavik"?composeHusavikRetainedEndpoint(from,to,ds,contextRegion,endpoint):composeAkureyriRetainedRingEndpoint(from,to,endpoint,ds,contextRegion,other==="reykjahlid-myvatn"?reykjahlidEndpoint(ds.ring):null);
+   const endpoint={placeId:prefix,x:j.ring.x,y:j.ring.y};
+   const base=other==="husavik"?composeHusavikRetainedEndpoint(from,to,ds,contextForApproach,endpoint):composeAkureyriRetainedRingEndpoint(from,to,endpoint,ds,contextForApproach,other==="reykjahlid-myvatn"?reykjahlidEndpoint(ds.ring):null);
    if(!base.ok)return base;
    for(const [id,g]of base.candidates){const remaining={tier:null,result:{...g,slices:g.allSlices,linesById:g.combinedLinesById}},joined=assembleSnaefellsnesLegs(forward?[l,remaining]:[remaining,l]);
     if(joined)candidates.set(`${optionPrefix}:${other==="husavik"?id:id.slice(9)}`,joined);
@@ -92,7 +92,7 @@ function composeThorshofn(from,to,region,ds) {
 }
 export function resolveThorshofnOptions(from,to) {
  if(!isThorshofnPair(from,to))return {ok:false,reason:"unsupported_pair"};
- const region=loadThorshofnRegionDataset(),ds=loadSnaefellsnesNetworkContext(contextRegion()),opts=composeThorshofn(from,to,region,ds);
+ const region=loadThorshofnRegionDataset(),ds=loadSnaefellsnesNetworkContext(contextRegion()),opts=composeThorshofnRetainedEndpoint(from,to,region,ds,contextRegion);
  return {...opts,thorshofnVersion:hash({version:ds.version,endpoint:region.endpoint})};
 }
 export function resolveThorshofnGeometry(from,to,option,opts=resolveThorshofnOptions(from,to)) {
@@ -103,3 +103,5 @@ export function resolveThorshofnGeometry(from,to,option,opts=resolveThorshofnOpt
  return {...g,thorshofnVersion:opts.thorshofnVersion,geometryId:hash({base:g.geometryId,endpoint:opts.thorshofnVersion}),junctionVersion:`thorshofn-3508end:${option}:v1`};
 }
 export function thorshofnForecastPoints(ids){return snaefellsnesForecastPoints(ids,contextRegion());}
+
+export {contextRegion as loadThorshofnNetworkRegion};

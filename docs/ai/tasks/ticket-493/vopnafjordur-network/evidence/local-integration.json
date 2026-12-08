@@ -1,0 +1,31 @@
+[
+  {
+    "from": "vopnafjordur",
+    "to": "thorshofn",
+    "geometryStatus": 200,
+    "dataStatus": 200,
+    "option": "vopnafjordur:north85:local:south85",
+    "lengthM": 66725.29150854479,
+    "forecast": true,
+    "road": true,
+    "points": [
+      "vopnafjordur-route",
+      "thorshofn-route"
+    ]
+  },
+  {
+    "from": "vopnafjordur",
+    "to": "egilsstadir",
+    "geometryStatus": 200,
+    "dataStatus": 200,
+    "option": "vopnafjordur:south85:coast85:via-akureyri",
+    "lengthM": 129036.33613238094,
+    "forecast": true,
+    "road": true,
+    "points": [
+      "vopnafjordur-route",
+      "fellabaer-route",
+      "egilsstadir-route"
+    ]
+  }
+]

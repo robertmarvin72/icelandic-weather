@@ -1,0 +1,50 @@
+PASS 28 bounded/all49cut comparisons [
+  {
+    from: 'vopnafjordur',
+    to: 'thorshofn',
+    minimumM: 66725.29150854479,
+    ringCandidates: 4,
+    shortestRingM: 341772.3848004419,
+    eligibleRing: 0
+  },
+  {
+    from: 'thorshofn',
+    to: 'vopnafjordur',
+    minimumM: 66725.29150854477,
+    ringCandidates: 4,
+    shortestRingM: 341772.38480044197,
+    eligibleRing: 0
+  },
+  {
+    from: 'vopnafjordur',
+    to: 'kopasker',
+    minimumM: 136547.2088189563,
+    ringCandidates: 8,
+    shortestRingM: 280375.58807209495,
+    eligibleRing: 0
+  },
+  {
+    from: 'kopasker',
+    to: 'vopnafjordur',
+    minimumM: 136547.20881895634,
+    ringCandidates: 8,
+    shortestRingM: 280375.588072095,
+    eligibleRing: 0
+  },
+  {
+    from: 'vopnafjordur',
+    to: 'raufarhofn',
+    minimumM: 132427.47558798295,
+    ringCandidates: 8,
+    shortestRingM: 313589.88919554115,
+    eligibleRing: 0
+  },
+  {
+    from: 'raufarhofn',
+    to: 'vopnafjordur',
+    minimumM: 132427.475587983,
+    ringCandidates: 8,
+    shortestRingM: 313589.8891955412,
+    eligibleRing: 0
+  }
+]

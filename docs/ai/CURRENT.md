@@ -4,21 +4,33 @@ Task: ticket-493
 Stage: CLOSED
 
 Task directory:
-docs/ai/tasks/ticket-493/thorshofn-network/
+docs/ai/tasks/ticket-493/vopnafjordur-network/
 
 Prompt review:
-docs/ai/tasks/ticket-493/thorshofn-network/prompt-review.md
+docs/ai/tasks/ticket-493/vopnafjordur-network/prompt-review.md
 
 Approved prompt:
-docs/ai/tasks/ticket-493/thorshofn-network/approved-prompt-v1.md
+docs/ai/tasks/ticket-493/vopnafjordur-network/approved-prompt-v1.md
 
 CC report:
-docs/ai/tasks/ticket-493/thorshofn-network/cc-report.md
+docs/ai/tasks/ticket-493/vopnafjordur-network/cc-report.md
 
 Result review:
-docs/ai/tasks/ticket-493/thorshofn-network/result-review.md
+docs/ai/tasks/ticket-493/vopnafjordur-network/result-review.md
 
 ## Current handoff
+2026-12-08 (Codex/Ripley): Eigandi staðfesti Vopnafjarðar-lotuna: „Virkar“ og bað um commit message. Samþykki skráð; undirlotan helst CLOSED og er tilbúin fyrir commit hjá eiganda. Skráðar takmarkanir standa; #493 áfram opið. Ekkert commit/stage/push/deploy/GitHub framkvæmt.
+
+2026-12-08 (Codex/Ripley): Vopnafjörður eiginPASS/CLOSED samkvæmt eiganda-undantekningu.72áttir/190kostir/29IS-ENheiti,einnpunktur viðsamþykktan3707END=3182START=3671END,nativeZ32.8899,engin nývegagögn.162focusedpróf (124ný) og2856eldri identity/lengdir/pointIds græn. Ein loka-fullcoverage5242/5242próf í280/280skrám PASS,1436,51s,exit0. Lint/build/IS-ENvafri ograunstaðbundiðgeometry/data meðveðri/færð græn. Valsskrá/staðaskrá/package-skrár óbreyttar,51selections/55af56meðhnit.38UI/37almennir;af56eru36almennir,Víkfixed,19ekkiUI +Flókalundurutan56. Maxnýttspápunktabil158,822km sýntíUI;eldrigötstanda. Næst eigandaprófun Vopnafjörður↔Raufarhöfn(2kostir)/Reykjavík(2kostir) ogcommit-ákvörðun. #493opið;ekkertgit/GitHub.
+
+2026-12-08 (Codex/Ripley): Vopnafjörður CC_COMPLETE.72áttir/190kostir/29IS-ENheiti,engin nývegagögn/nativeZ32.8899.162focusedpróf og2856eldri samsetningar græn. Ein loka-fullcoverage5242/5242próf í280/280skrám PASS,1436,51s,exit0. Lint/build/IS-ENvafri ograunstaðbundin geometry/data meðveðri/færð græn. Valsskrá/staðaskrá/package-fílar óbreyttir staðfest meðdiff. Skýrsla tilbúin fyrir eigin lokaúttekt;ekkertgit/GitHub.
+
+2026-12-08 (Codex/Ripley): Vopnafjörður innleiddur,72áttir/190kostir/29IS-ENheiti. Samþykktur3707END=3182START=3671END,nativeZ32.8899,engin nývegagögn/einnpunktur,51selections/55af56hnitóbreytt.162/162focusedpróf í3skrám PASS (124ný),198,23s;fyrstafocusedkeyrslagræn. Lint/build/IS-ENvafri ograunstaðbundiðgeometry/data meðveðri/færðgræn.28bounded/all49cuttilvik og6stefndlocalringkrókatilvik staðfest.Allar2856eldri geometryId/lengdir/pointIds óbreytt. Nú einfullcoverage með2workers ígangi,engin samhliða coverage. Skýrslur/yfirferð ívinnslu;enginnPASSenn/ekkertgit/GitHub.
+
+2026-12-08 (Codex/Ripley): Eigandi heimilar framkvæmd með „Haltu áfram“. Owner-approved-v1 varðveitt, READY_FOR_CC staðfest og núCC_IN_PROGRESS.72áttir/samþykktur3707END=3182START=3671END/nativeZ32.8899,eiginyfirferð,enginJonesy-samþykkt/git/GitHub.
+
+2026-12-08 (Ripley/Codex): Vopnafjarðar-prompt tilbúið íPROMPT_REVIEW eftir „Gerðu það“.72áttir við36netstaði. Fyrirliggjandi samþykkt3707END/raw5587tier-1=owner4456tier0=runtime3182v0/3871=3671ENDv34/4454, nativegap0 og nativeZ32.8899 (ekki null).49núverandilínur duga;engin nýöflun/917/920-þekja.16stefndlocaltilvik/6junctiontilvik/8ring-sýni íevidence. Aðkomur umÞórshöfn85 ogVopnafjarðarheiði85,þrjúringsambönd/Melrakkaslétta/global100km. Reykjavík-sýni583,533kmcoastdefault/671,636kmumÞórshöfn-Kaldakinn;ekki erfaÞórshafnardefault. Engin runtime-innleiðing,approvedsnapshot,Jonesy-samþykkt,git/GitHub. Gildandi eiganda-undantekning stendur við áframhaldsbeiðni.
+
 2026-12-08 (Codex/Ripley): Eigandi staðfesti Þórshafnar-lotuna: „Virkar“ og bað um commit message. Samþykki skráð; undirlotan helst CLOSED og er tilbúin fyrir commit hjá eiganda. Skráðar takmarkanir standa, #493 áfram opið. Ekkert commit/stage/push/deploy/GitHub framkvæmt.
 
 2026-12-08 (Codex/Ripley): Þórshöfn eiginPASS/CLOSED samkvæmt eiganda-undantekningu.70nýjaráttir/364kostir,53IS/ENheiti,engin nývegagögn/einnpunktur3508END=3259START,nativeZ:null. Allar2492eldri identity/lengdir/pointIds óbreytt. Ein lokafullcoverage5118/5118próf í279/279skrám PASS,1149,35s,exit0;fyrriKópaskers/Raufarhafnarprófgræn. Fyrri focusedmetadataflokksFAIL varðveitt/lagað meðnákvæmri eigandasamþykktri undantekningu,50/50PASS einangrað og lokasvítagræn. Lint/build/IS-ENvafri og raunstaðbundiðgeometry/data meðveðri/færð græn.37UI/36almennir;af56eru35almennir,Víkfixed,20ekkiUI +Flókalundurutan56.51selections/55af56meðvaliðhnit. Maxnýttspápunktabil181,283km sýntíUI;eldrigötstanda. Næst eigandaprófun Þórshöfn↔Raufarhöfn(2kostir)/Reykjavík(4kostir) ogcommit-ákvörðun. #493opið;ekkertgit/GitHub.

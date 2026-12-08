@@ -1,0 +1,237 @@
+{
+  "components": 1,
+  "vertices": 1400,
+  "uniqueEdges": 1400,
+  "cycles": 1,
+  "cycleIds": [
+    2443,
+    2444,
+    2515,
+    2710,
+    3133,
+    3168,
+    3169,
+    3260,
+    3706
+  ],
+  "checks": [
+    {
+      "departure": "north85",
+      "target": "thorshofn",
+      "reverse": false,
+      "paths": 1
+    },
+    {
+      "departure": "north85",
+      "target": "thorshofn",
+      "reverse": true,
+      "paths": 1
+    },
+    {
+      "departure": "north85",
+      "target": "kopasker",
+      "reverse": false,
+      "paths": 2
+    },
+    {
+      "departure": "north85",
+      "target": "kopasker",
+      "reverse": true,
+      "paths": 2
+    },
+    {
+      "departure": "north85",
+      "target": "raufarhofn",
+      "reverse": false,
+      "paths": 2
+    },
+    {
+      "departure": "north85",
+      "target": "raufarhofn",
+      "reverse": true,
+      "paths": 2
+    },
+    {
+      "departure": "north85",
+      "target": "husavik",
+      "reverse": false,
+      "paths": 2
+    },
+    {
+      "departure": "north85",
+      "target": "husavik",
+      "reverse": true,
+      "paths": 2
+    },
+    {
+      "departure": "north85",
+      "target": "kaldakinn",
+      "reverse": false,
+      "paths": 2
+    },
+    {
+      "departure": "north85",
+      "target": "kaldakinn",
+      "reverse": true,
+      "paths": 2
+    },
+    {
+      "departure": "north85",
+      "target": "holasandur",
+      "reverse": false,
+      "paths": 2
+    },
+    {
+      "departure": "north85",
+      "target": "holasandur",
+      "reverse": true,
+      "paths": 2
+    },
+    {
+      "departure": "north85",
+      "target": "coast85",
+      "reverse": false,
+      "paths": 0
+    },
+    {
+      "departure": "north85",
+      "target": "coast85",
+      "reverse": true,
+      "paths": 0
+    },
+    {
+      "departure": "south85",
+      "target": "thorshofn",
+      "reverse": false,
+      "paths": 0
+    },
+    {
+      "departure": "south85",
+      "target": "thorshofn",
+      "reverse": true,
+      "paths": 0
+    },
+    {
+      "departure": "south85",
+      "target": "kopasker",
+      "reverse": false,
+      "paths": 0
+    },
+    {
+      "departure": "south85",
+      "target": "kopasker",
+      "reverse": true,
+      "paths": 0
+    },
+    {
+      "departure": "south85",
+      "target": "raufarhofn",
+      "reverse": false,
+      "paths": 0
+    },
+    {
+      "departure": "south85",
+      "target": "raufarhofn",
+      "reverse": true,
+      "paths": 0
+    },
+    {
+      "departure": "south85",
+      "target": "husavik",
+      "reverse": false,
+      "paths": 0
+    },
+    {
+      "departure": "south85",
+      "target": "husavik",
+      "reverse": true,
+      "paths": 0
+    },
+    {
+      "departure": "south85",
+      "target": "kaldakinn",
+      "reverse": false,
+      "paths": 0
+    },
+    {
+      "departure": "south85",
+      "target": "kaldakinn",
+      "reverse": true,
+      "paths": 0
+    },
+    {
+      "departure": "south85",
+      "target": "holasandur",
+      "reverse": false,
+      "paths": 0
+    },
+    {
+      "departure": "south85",
+      "target": "holasandur",
+      "reverse": true,
+      "paths": 0
+    },
+    {
+      "departure": "south85",
+      "target": "coast85",
+      "reverse": false,
+      "paths": 1
+    },
+    {
+      "departure": "south85",
+      "target": "coast85",
+      "reverse": true,
+      "paths": 1
+    }
+  ],
+  "detours": [
+    {
+      "from": "vopnafjordur",
+      "to": "thorshofn",
+      "minimumM": 66725.29150854479,
+      "ringCandidates": 4,
+      "shortestRingM": 341772.3848004419,
+      "eligibleRing": 0
+    },
+    {
+      "from": "thorshofn",
+      "to": "vopnafjordur",
+      "minimumM": 66725.29150854477,
+      "ringCandidates": 4,
+      "shortestRingM": 341772.38480044197,
+      "eligibleRing": 0
+    },
+    {
+      "from": "vopnafjordur",
+      "to": "kopasker",
+      "minimumM": 136547.2088189563,
+      "ringCandidates": 8,
+      "shortestRingM": 280375.58807209495,
+      "eligibleRing": 0
+    },
+    {
+      "from": "kopasker",
+      "to": "vopnafjordur",
+      "minimumM": 136547.20881895634,
+      "ringCandidates": 8,
+      "shortestRingM": 280375.588072095,
+      "eligibleRing": 0
+    },
+    {
+      "from": "vopnafjordur",
+      "to": "raufarhofn",
+      "minimumM": 132427.47558798295,
+      "ringCandidates": 8,
+      "shortestRingM": 313589.88919554115,
+      "eligibleRing": 0
+    },
+    {
+      "from": "raufarhofn",
+      "to": "vopnafjordur",
+      "minimumM": 132427.475587983,
+      "ringCandidates": 8,
+      "shortestRingM": 313589.8891955412,
+      "eligibleRing": 0
+    }
+  ]
+}

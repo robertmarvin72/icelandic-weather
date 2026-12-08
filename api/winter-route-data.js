@@ -1,3 +1,4 @@
+import { isVopnafjordurPair, isValidVopnafjordurOption, resolveVopnafjordurGeometry, vopnafjordurForecastPoints } from "./_lib/winterRoute/vopnafjordurNetworkRoute.js";
 import { isThorshofnPair, isValidThorshofnOption, resolveThorshofnGeometry, thorshofnForecastPoints } from "./_lib/winterRoute/thorshofnNetworkRoute.js";
 import { isRaufarhofnPair, isValidRaufarhofnOption, resolveRaufarhofnGeometry, raufarhofnForecastPoints } from "./_lib/winterRoute/raufarhofnNetworkRoute.js";
 import { isKopaskerPair, isValidKopaskerOption, resolveKopaskerGeometry, kopaskerForecastPoints } from "./_lib/winterRoute/kopaskerNetworkRoute.js";
@@ -318,6 +319,7 @@ export default async function handler(req, res) {
     }
 
     if (isBildudalurPair(from,to) && !isValidBildudalurOption(rawOption)) return res.status(400).json({error:"invalid_option",field:"option"});
+    if (isVopnafjordurPair(from,to) && !isValidVopnafjordurOption(rawOption)) return res.status(400).json({error:"invalid_option",field:"option"});
     if (isThorshofnPair(from,to) && !isValidThorshofnOption(rawOption)) return res.status(400).json({error:"invalid_option",field:"option"});
     if (isRaufarhofnPair(from,to) && !isValidRaufarhofnOption(rawOption)) return res.status(400).json({error:"invalid_option",field:"option"});
     if (isKopaskerPair(from,to) && !isValidKopaskerOption(rawOption)) return res.status(400).json({error:"invalid_option",field:"option"});
@@ -397,6 +399,13 @@ export default async function handler(req, res) {
       if(geo.ok) {
         cacheKey = `winter-route-data:bildudalur:${from}|${to}|${rawOption}|${geo.geometryId}`;
         displayPoints = bildudalurForecastPoints(geo.pointIds);
+        canonicalPoints = [...displayPoints].sort((a,b)=>a.id.localeCompare(b.id));
+      }
+    } else if (isVopnafjordurPair(from,to)) {
+      geo = resolveVopnafjordurGeometry(from,to,rawOption);
+      if(geo.ok) {
+        cacheKey = `winter-route-data:vopnafjordur:${from}|${to}|${rawOption}|${geo.geometryId}`;
+        displayPoints = vopnafjordurForecastPoints(geo.pointIds);
         canonicalPoints = [...displayPoints].sort((a,b)=>a.id.localeCompare(b.id));
       }
     } else if (isThorshofnPair(from,to)) {
@@ -661,6 +670,7 @@ export default async function handler(req, res) {
       sudavikVersion: geo.sudavikVersion,
       bolungarvikVersion: geo.bolungarvikVersion,
       bildudalurVersion: geo.bildudalurVersion,
+      vopnafjordurVersion: geo.vopnafjordurVersion,
       thorshofnVersion: geo.thorshofnVersion,
       raufarhofnVersion: geo.raufarhofnVersion,
       kopaskerVersion: geo.kopaskerVersion,

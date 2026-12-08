@@ -158,6 +158,7 @@ export function isValidAkranesOption(from, to, option) {
 // cross-tier shape, never folded into `isWinterRouteDataPair`). Used so
 // the UI can reject a malformed/blended response, not just a missing one.
 export function identityKindFor(from, to) {
+  if (isVopnafjordurPair(from,to)) return "vopnafjordur";
   if (isThorshofnPair(from,to)) return "thorshofn";
   if (isRaufarhofnPair(from,to)) return "raufarhofn";
   if (isKopaskerPair(from,to)) return "kopasker";
@@ -377,5 +378,20 @@ export function isValidThorshofnOption(option) {
  if(approach==="local")return suffix.length===1&&["south85","north870"].includes(suffix[0]);
  if(!["kaldakinn","holasandur","coast85"].includes(approach))return false;
  if(suffix[0]==="local-ring")return suffix.length===4&&["south874","north870","south870"].includes(suffix[1])&&["kaldakinn","holasandur","coast85"].includes(suffix[2])&&["uncut","n-cut"].includes(suffix[3]);
+ const rest=suffix.join(":");return rest.startsWith("husavik:")?isValidHusavikOption(rest):isValidAkureyriOption("akureyri:"+rest);
+}
+
+export function isVopnafjordurPair(from,to) {
+ const other=from==="vopnafjordur"?to:to==="vopnafjordur"?from:null;
+ return other==="thorshofn"||isThorshofnPair("thorshofn",other);
+}
+export function isValidVopnafjordurOption(option) {
+ if(typeof option!=="string")return false;
+ let [prefix,departure,approach,...suffix]=option.split(":");
+ if(prefix!=="vopnafjordur"||!["north85","south85"].includes(departure))return false;
+ if(approach==="melrakkasletta"){if(departure!=="north85")return false;approach=suffix.shift();}
+ if(approach==="local")return suffix.length===1&&["south85","north870"].includes(suffix[0]);
+ if(!["kaldakinn","holasandur","coast85"].includes(approach))return false;
+ if(suffix[0]==="local-ring")return suffix.length===4&&["south874","north870","south870","west85","east85"].includes(suffix[1])&&["kaldakinn","holasandur","coast85"].includes(suffix[2])&&["uncut","n-cut"].includes(suffix[3]);
  const rest=suffix.join(":");return rest.startsWith("husavik:")?isValidHusavikOption(rest):isValidAkureyriOption("akureyri:"+rest);
 }

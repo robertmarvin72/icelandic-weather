@@ -1,0 +1,141 @@
+{
+  "runtime": {
+    "endpoint": {
+      "placeId": "vopnafjordur",
+      "x": 691221.5066115115,
+      "y": 591511.5452545662
+    },
+    "sourceId": 3182,
+    "objectid": 3871,
+    "vertexIndex": 0,
+    "tier": 0,
+    "nativeZ": 32.8899,
+    "alias": {
+      "sourceId": 3671,
+      "objectid": 4454,
+      "vertexIndex": 34,
+      "gapM": 0
+    },
+    "lines": 49,
+    "datasetVersion": "f64c379cd8d029922c705bb14a9fa61b0f340358aa29235a7bf4cd639858f92a"
+  },
+  "local": [
+    {
+      "departure": "via-thorshofn85",
+      "routes": [
+        {
+          "to": "thorshofn",
+          "km": [
+            66.72529150854479
+          ]
+        },
+        {
+          "to": "raufarhofn",
+          "km": [
+            132.42747558798294,
+            191.188318741504
+          ]
+        },
+        {
+          "to": "kopasker",
+          "km": [
+            136.5472088189563,
+            187.06858551053062
+          ]
+        },
+        {
+          "to": "husavik",
+          "km": [
+            225.54724933847484,
+            284.49374661211374
+          ]
+        }
+      ]
+    },
+    {
+      "departure": "via-vopnafjardarheidi85",
+      "routes": [
+        {
+          "to": "thorshofn",
+          "km": []
+        },
+        {
+          "to": "raufarhofn",
+          "km": []
+        },
+        {
+          "to": "kopasker",
+          "km": []
+        },
+        {
+          "to": "husavik",
+          "km": []
+        }
+      ]
+    }
+  ],
+  "ring": [
+    {
+      "to": "egilsstadir",
+      "offered": [
+        {
+          "departure": "via-vopnafjardarheidi85",
+          "approach": "coast85",
+          "melrakkasletta": false,
+          "policy": "uncut",
+          "km": 129.03633613238094
+        }
+      ]
+    },
+    {
+      "to": "seydisfjordur",
+      "offered": [
+        {
+          "departure": "via-vopnafjardarheidi85",
+          "approach": "coast85",
+          "melrakkasletta": false,
+          "policy": "uncut",
+          "km": 153.1851970133231
+        }
+      ]
+    },
+    {
+      "to": "reykjavik-raudavatn",
+      "offered": [
+        {
+          "departure": "via-vopnafjardarheidi85",
+          "approach": "coast85",
+          "melrakkasletta": false,
+          "policy": "n-cut",
+          "km": 583.5325246886122
+        },
+        {
+          "departure": "via-thorshofn85",
+          "approach": "kaldakinn",
+          "melrakkasletta": false,
+          "policy": "n-cut",
+          "km": 671.6362333394337
+        }
+      ]
+    },
+    {
+      "to": "selfoss",
+      "offered": [
+        {
+          "departure": "via-vopnafjardarheidi85",
+          "approach": "coast85",
+          "melrakkasletta": false,
+          "policy": "n-cut",
+          "km": 628.5146636486459
+        },
+        {
+          "departure": "via-thorshofn85",
+          "approach": "kaldakinn",
+          "melrakkasletta": false,
+          "policy": "n-cut",
+          "km": 716.6183722994672
+        }
+      ]
+    }
+  ]
+}

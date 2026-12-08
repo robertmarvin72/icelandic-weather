@@ -1,0 +1,1326 @@
+{
+  "selected": {
+    "status": "SELECTED_PRODUCT_APPROACH",
+    "selection_basis": "RETAINED_CANDIDATE_APPROVED_VIA_PROMPT",
+    "source": {
+      "database": "approach-analysis",
+      "idferill": 3707,
+      "stored_field": "end"
+    },
+    "wgs84": {
+      "latitude": 65.7641206,
+      "longitude": -14.82399559,
+      "crs": "EPSG:4326"
+    },
+    "access_status": "EXACT_GAP",
+    "approach_is": "Punktur við tengingu Vopnafjörður–Skógavegur.",
+    "approach_en": "Point at the connection to Vopnafjörður–Skógavegur.",
+    "map_recommendation_reason": "Source lýsir Leiðarhafnarvegur-Norðausturvegur. END snertir bæði samnefnt stykki 3671 og Vopnafjörður-Skógavegur (3182); seam_with_name er 3182 (OI2), ekki fyrsta snertistykki eftir röðun.",
+    "map_reference": "docs/ai/tasks/ticket-500/retained-selection/approved-prompt-v1.md"
+  },
+  "source": {
+    "file": "docs/ai/tasks/ticket-501/owner-packages-2026-11-19/vegagerdin-ids/Vegagerdin-faerdferlar-WGS84.geojson",
+    "sha256": "cab197ad1bdff7d020a782418bb7dfbd7f44297d1e3875d13c36a8a9f57488f2"
+  },
+  "rawSelected": {
+    "file": "docs/ai/tasks/ticket-500/acquisition/samples/raw-BATCH-6.json",
+    "sha256": "ae33e4644b94abc363514507522af5feaf3b4f9a829dce05db16f75c34800c7e",
+    "sourceId": 3707,
+    "objectid": 5587,
+    "tier": -1,
+    "vertices": 16
+  },
+  "ownerSelected": {
+    "sourceId": 3707,
+    "objectid": 4456,
+    "tier": 0,
+    "vertices": 5
+  },
+  "runtime": {
+    "endpoint": {
+      "placeId": "vopnafjordur",
+      "x": 691221.5066115115,
+      "y": 591511.5452545662
+    },
+    "sourceId": 3182,
+    "objectid": 3871,
+    "vertexIndex": 0,
+    "tier": 0,
+    "nativeZ": 32.8899,
+    "alias": {
+      "sourceId": 3671,
+      "objectid": 4454,
+      "vertexIndex": 34,
+      "gapM": 0
+    },
+    "lines": 49,
+    "datasetVersion": "f64c379cd8d029922c705bb14a9fa61b0f340358aa29235a7bf4cd639858f92a"
+  },
+  "departures": [
+    {
+      "name": "via-thorshofn85",
+      "blockedSourceId": 3182,
+      "localSamples": [
+        {
+          "from": "vopnafjordur",
+          "to": "thorshofn",
+          "paths": [
+            {
+              "lengthM": 66725.29150854479,
+              "sourceIds": [
+                3671,
+                3417,
+                3485,
+                3249,
+                3484,
+                3165,
+                3214,
+                3259
+              ]
+            }
+          ]
+        },
+        {
+          "from": "thorshofn",
+          "to": "vopnafjordur",
+          "paths": [
+            {
+              "lengthM": 66725.29150854477,
+              "sourceIds": [
+                3259,
+                3214,
+                3165,
+                3484,
+                3249,
+                3485,
+                3417,
+                3671
+              ]
+            }
+          ]
+        },
+        {
+          "from": "vopnafjordur",
+          "to": "raufarhofn",
+          "paths": [
+            {
+              "lengthM": 132427.47558798295,
+              "sourceIds": [
+                3671,
+                3417,
+                3485,
+                3249,
+                3484,
+                3165,
+                3214,
+                3259,
+                3508,
+                3303,
+                3262,
+                3127,
+                3545,
+                3198,
+                3133,
+                3168
+              ]
+            },
+            {
+              "lengthM": 191188.318741504,
+              "sourceIds": [
+                3671,
+                3417,
+                3485,
+                3249,
+                3484,
+                3165,
+                3214,
+                3259,
+                3508,
+                3303,
+                3262,
+                3127,
+                3545,
+                3198,
+                3260,
+                3706,
+                2443,
+                2710,
+                2515,
+                2444,
+                3169
+              ]
+            }
+          ]
+        },
+        {
+          "from": "raufarhofn",
+          "to": "vopnafjordur",
+          "paths": [
+            {
+              "lengthM": 132427.475587983,
+              "sourceIds": [
+                3168,
+                3133,
+                3198,
+                3545,
+                3127,
+                3262,
+                3303,
+                3508,
+                3259,
+                3214,
+                3165,
+                3484,
+                3249,
+                3485,
+                3417,
+                3671
+              ]
+            },
+            {
+              "lengthM": 191188.318741504,
+              "sourceIds": [
+                3169,
+                2444,
+                2515,
+                2710,
+                2443,
+                3706,
+                3260,
+                3198,
+                3545,
+                3127,
+                3262,
+                3303,
+                3508,
+                3259,
+                3214,
+                3165,
+                3484,
+                3249,
+                3485,
+                3417,
+                3671
+              ]
+            }
+          ]
+        },
+        {
+          "from": "vopnafjordur",
+          "to": "kopasker",
+          "paths": [
+            {
+              "lengthM": 136547.2088189563,
+              "sourceIds": [
+                3671,
+                3417,
+                3485,
+                3249,
+                3484,
+                3165,
+                3214,
+                3259,
+                3508,
+                3303,
+                3262,
+                3127,
+                3545,
+                3198,
+                3260,
+                3706
+              ]
+            },
+            {
+              "lengthM": 187068.58551053063,
+              "sourceIds": [
+                3671,
+                3417,
+                3485,
+                3249,
+                3484,
+                3165,
+                3214,
+                3259,
+                3508,
+                3303,
+                3262,
+                3127,
+                3545,
+                3198,
+                3133,
+                3168,
+                3169,
+                2444,
+                2515,
+                2710,
+                2443
+              ]
+            }
+          ]
+        },
+        {
+          "from": "kopasker",
+          "to": "vopnafjordur",
+          "paths": [
+            {
+              "lengthM": 136547.20881895634,
+              "sourceIds": [
+                3706,
+                3260,
+                3198,
+                3545,
+                3127,
+                3262,
+                3303,
+                3508,
+                3259,
+                3214,
+                3165,
+                3484,
+                3249,
+                3485,
+                3417,
+                3671
+              ]
+            },
+            {
+              "lengthM": 187068.58551053063,
+              "sourceIds": [
+                2443,
+                2710,
+                2515,
+                2444,
+                3169,
+                3168,
+                3133,
+                3198,
+                3545,
+                3127,
+                3262,
+                3303,
+                3508,
+                3259,
+                3214,
+                3165,
+                3484,
+                3249,
+                3485,
+                3417,
+                3671
+              ]
+            }
+          ]
+        },
+        {
+          "from": "vopnafjordur",
+          "to": "husavik",
+          "paths": [
+            {
+              "lengthM": 225547.24933847485,
+              "sourceIds": [
+                3671,
+                3417,
+                3485,
+                3249,
+                3484,
+                3165,
+                3214,
+                3259,
+                3508,
+                3303,
+                3262,
+                3127,
+                3545,
+                3198,
+                3260,
+                3719,
+                3108,
+                3107,
+                3129,
+                3132,
+                3686,
+                3680,
+                3684,
+                3683,
+                3092
+              ]
+            },
+            {
+              "lengthM": 284493.7466121137,
+              "sourceIds": [
+                3671,
+                3417,
+                3485,
+                3249,
+                3484,
+                3165,
+                3214,
+                3259,
+                3508,
+                3303,
+                3262,
+                3127,
+                3545,
+                3198,
+                3133,
+                3168,
+                3169,
+                2444,
+                2515,
+                2710,
+                2443,
+                3706,
+                3719,
+                3108,
+                3107,
+                3129,
+                3132,
+                3686,
+                3680,
+                3684,
+                3683,
+                3092
+              ]
+            }
+          ]
+        },
+        {
+          "from": "husavik",
+          "to": "vopnafjordur",
+          "paths": [
+            {
+              "lengthM": 225547.24933847485,
+              "sourceIds": [
+                3092,
+                3683,
+                3684,
+                3680,
+                3686,
+                3132,
+                3129,
+                3107,
+                3108,
+                3719,
+                3260,
+                3198,
+                3545,
+                3127,
+                3262,
+                3303,
+                3508,
+                3259,
+                3214,
+                3165,
+                3484,
+                3249,
+                3485,
+                3417,
+                3671
+              ]
+            },
+            {
+              "lengthM": 284493.7466121137,
+              "sourceIds": [
+                3092,
+                3683,
+                3684,
+                3680,
+                3686,
+                3132,
+                3129,
+                3107,
+                3108,
+                3719,
+                3706,
+                2443,
+                2710,
+                2515,
+                2444,
+                3169,
+                3168,
+                3133,
+                3198,
+                3545,
+                3127,
+                3262,
+                3303,
+                3508,
+                3259,
+                3214,
+                3165,
+                3484,
+                3249,
+                3485,
+                3417,
+                3671
+              ]
+            }
+          ]
+        }
+      ],
+      "junctions": [
+        {
+          "approach": "kaldakinn",
+          "local": {
+            "x": 563285.5865843965,
+            "y": 579146.1279872251,
+            "z": 0
+          },
+          "ring": {
+            "x": 563285.5868,
+            "y": 579146.1259,
+            "z": 119.6414
+          },
+          "gapM": 0.0020983311098324276,
+          "lengthsM": [
+            269472.1624931174,
+            328418.65976675623
+          ]
+        },
+        {
+          "approach": "holasandur",
+          "local": {
+            "x": 593147.5152367243,
+            "y": 575143.9713084414,
+            "z": 307.758
+          },
+          "ring": {
+            "x": 593147.5151,
+            "y": 575143.969,
+            "z": 307.758
+          },
+          "gapM": 0.0023124867343296794,
+          "lengthsM": [
+            274747.590093487,
+            333694.0873671259
+          ]
+        },
+        {
+          "approach": "coast85",
+          "local": {
+            "x": 661829.8422766635,
+            "y": 555666.8280177927,
+            "z": 463.1281
+          },
+          "ring": {
+            "x": 661829.8422,
+            "y": 555666.8264,
+            "z": 463.1281
+          },
+          "gapM": 0.001619608083074467,
+          "lengthsM": []
+        }
+      ]
+    },
+    {
+      "name": "via-vopnafjardarheidi85",
+      "blockedSourceId": 3671,
+      "localSamples": [
+        {
+          "from": "vopnafjordur",
+          "to": "thorshofn",
+          "paths": []
+        },
+        {
+          "from": "thorshofn",
+          "to": "vopnafjordur",
+          "paths": []
+        },
+        {
+          "from": "vopnafjordur",
+          "to": "raufarhofn",
+          "paths": []
+        },
+        {
+          "from": "raufarhofn",
+          "to": "vopnafjordur",
+          "paths": []
+        },
+        {
+          "from": "vopnafjordur",
+          "to": "kopasker",
+          "paths": []
+        },
+        {
+          "from": "kopasker",
+          "to": "vopnafjordur",
+          "paths": []
+        },
+        {
+          "from": "vopnafjordur",
+          "to": "husavik",
+          "paths": []
+        },
+        {
+          "from": "husavik",
+          "to": "vopnafjordur",
+          "paths": []
+        }
+      ],
+      "junctions": [
+        {
+          "approach": "kaldakinn",
+          "local": {
+            "x": 563285.5865843965,
+            "y": 579146.1279872251,
+            "z": 0
+          },
+          "ring": {
+            "x": 563285.5868,
+            "y": 579146.1259,
+            "z": 119.6414
+          },
+          "gapM": 0.0020983311098324276,
+          "lengthsM": []
+        },
+        {
+          "approach": "holasandur",
+          "local": {
+            "x": 593147.5152367243,
+            "y": 575143.9713084414,
+            "z": 307.758
+          },
+          "ring": {
+            "x": 593147.5151,
+            "y": 575143.969,
+            "z": 307.758
+          },
+          "gapM": 0.0023124867343296794,
+          "lengthsM": []
+        },
+        {
+          "approach": "coast85",
+          "local": {
+            "x": 661829.8422766635,
+            "y": 555666.8280177927,
+            "z": 463.1281
+          },
+          "ring": {
+            "x": 661829.8422,
+            "y": 555666.8264,
+            "z": 463.1281
+          },
+          "gapM": 0.001619608083074467,
+          "lengthsM": [
+            48511.882416430846
+          ]
+        }
+      ]
+    }
+  ],
+  "samples": [
+    {
+      "from": "vopnafjordur",
+      "to": "egilsstadir",
+      "candidates": [
+        {
+          "departure": "via-vopnafjardarheidi85",
+          "approach": "coast85",
+          "melrakkasletta": false,
+          "policy": "uncut",
+          "lengthM": 129036.33613238094
+        },
+        {
+          "departure": "via-thorshofn85",
+          "approach": "holasandur",
+          "melrakkasletta": false,
+          "policy": "uncut",
+          "lengthM": 440510.247608506
+        },
+        {
+          "departure": "via-thorshofn85",
+          "approach": "kaldakinn",
+          "melrakkasletta": false,
+          "policy": "uncut",
+          "lengthM": 482853.1876349327
+        },
+        {
+          "departure": "via-thorshofn85",
+          "approach": "holasandur",
+          "melrakkasletta": true,
+          "policy": "uncut",
+          "lengthM": 499456.7448821449
+        },
+        {
+          "departure": "via-thorshofn85",
+          "approach": "kaldakinn",
+          "melrakkasletta": true,
+          "policy": "uncut",
+          "lengthM": 541799.6849085715
+        },
+        {
+          "departure": "via-vopnafjardarheidi85",
+          "approach": "coast85",
+          "melrakkasletta": false,
+          "policy": "n-cut",
+          "lengthM": 1249193.559727966
+        },
+        {
+          "departure": "via-thorshofn85",
+          "approach": "kaldakinn",
+          "melrakkasletta": false,
+          "policy": "n-cut",
+          "lengthM": 1337297.2683787874
+        },
+        {
+          "departure": "via-thorshofn85",
+          "approach": "holasandur",
+          "melrakkasletta": false,
+          "policy": "n-cut",
+          "lengthM": 1390191.0636059535
+        },
+        {
+          "departure": "via-thorshofn85",
+          "approach": "kaldakinn",
+          "melrakkasletta": true,
+          "policy": "n-cut",
+          "lengthM": 1396243.7656524263
+        },
+        {
+          "departure": "via-thorshofn85",
+          "approach": "holasandur",
+          "melrakkasletta": true,
+          "policy": "n-cut",
+          "lengthM": 1449137.5608795923
+        }
+      ],
+      "offered": [
+        {
+          "departure": "via-vopnafjardarheidi85",
+          "approach": "coast85",
+          "melrakkasletta": false,
+          "policy": "uncut",
+          "lengthM": 129036.33613238094
+        }
+      ]
+    },
+    {
+      "from": "egilsstadir",
+      "to": "vopnafjordur",
+      "candidates": [
+        {
+          "departure": "via-vopnafjardarheidi85",
+          "approach": "coast85",
+          "melrakkasletta": false,
+          "policy": "uncut",
+          "lengthM": 129036.33613238092
+        },
+        {
+          "departure": "via-thorshofn85",
+          "approach": "holasandur",
+          "melrakkasletta": false,
+          "policy": "uncut",
+          "lengthM": 440510.2476085059
+        },
+        {
+          "departure": "via-thorshofn85",
+          "approach": "kaldakinn",
+          "melrakkasletta": false,
+          "policy": "uncut",
+          "lengthM": 482853.1876349326
+        },
+        {
+          "departure": "via-thorshofn85",
+          "approach": "holasandur",
+          "melrakkasletta": true,
+          "policy": "uncut",
+          "lengthM": 499456.74488214485
+        },
+        {
+          "departure": "via-thorshofn85",
+          "approach": "kaldakinn",
+          "melrakkasletta": true,
+          "policy": "uncut",
+          "lengthM": 541799.6849085715
+        },
+        {
+          "departure": "via-vopnafjardarheidi85",
+          "approach": "coast85",
+          "melrakkasletta": false,
+          "policy": "n-cut",
+          "lengthM": 1249124.9289954514
+        },
+        {
+          "departure": "via-thorshofn85",
+          "approach": "kaldakinn",
+          "melrakkasletta": false,
+          "policy": "n-cut",
+          "lengthM": 1337228.6376462728
+        },
+        {
+          "departure": "via-thorshofn85",
+          "approach": "holasandur",
+          "melrakkasletta": false,
+          "policy": "n-cut",
+          "lengthM": 1390122.4328734386
+        },
+        {
+          "departure": "via-thorshofn85",
+          "approach": "kaldakinn",
+          "melrakkasletta": true,
+          "policy": "n-cut",
+          "lengthM": 1396175.1349199116
+        },
+        {
+          "departure": "via-thorshofn85",
+          "approach": "holasandur",
+          "melrakkasletta": true,
+          "policy": "n-cut",
+          "lengthM": 1449068.9301470774
+        }
+      ],
+      "offered": [
+        {
+          "departure": "via-vopnafjardarheidi85",
+          "approach": "coast85",
+          "melrakkasletta": false,
+          "policy": "uncut",
+          "lengthM": 129036.33613238092
+        }
+      ]
+    },
+    {
+      "from": "vopnafjordur",
+      "to": "seydisfjordur",
+      "candidates": [
+        {
+          "departure": "via-vopnafjardarheidi85",
+          "approach": "coast85",
+          "melrakkasletta": false,
+          "policy": "uncut",
+          "lengthM": 153185.19701332308
+        },
+        {
+          "departure": "via-thorshofn85",
+          "approach": "holasandur",
+          "melrakkasletta": false,
+          "policy": "uncut",
+          "lengthM": 464659.1084894482
+        },
+        {
+          "departure": "via-thorshofn85",
+          "approach": "kaldakinn",
+          "melrakkasletta": false,
+          "policy": "uncut",
+          "lengthM": 507002.0485158748
+        },
+        {
+          "departure": "via-thorshofn85",
+          "approach": "holasandur",
+          "melrakkasletta": true,
+          "policy": "uncut",
+          "lengthM": 523605.60576308705
+        },
+        {
+          "departure": "via-thorshofn85",
+          "approach": "kaldakinn",
+          "melrakkasletta": true,
+          "policy": "uncut",
+          "lengthM": 565948.5457895136
+        },
+        {
+          "departure": "via-vopnafjardarheidi85",
+          "approach": "coast85",
+          "melrakkasletta": false,
+          "policy": "n-cut",
+          "lengthM": 1273342.4206089082
+        },
+        {
+          "departure": "via-thorshofn85",
+          "approach": "kaldakinn",
+          "melrakkasletta": false,
+          "policy": "n-cut",
+          "lengthM": 1361446.1292597298
+        },
+        {
+          "departure": "via-thorshofn85",
+          "approach": "holasandur",
+          "melrakkasletta": false,
+          "policy": "n-cut",
+          "lengthM": 1414339.9244868956
+        },
+        {
+          "departure": "via-thorshofn85",
+          "approach": "kaldakinn",
+          "melrakkasletta": true,
+          "policy": "n-cut",
+          "lengthM": 1420392.6265333686
+        },
+        {
+          "departure": "via-thorshofn85",
+          "approach": "holasandur",
+          "melrakkasletta": true,
+          "policy": "n-cut",
+          "lengthM": 1473286.4217605344
+        }
+      ],
+      "offered": [
+        {
+          "departure": "via-vopnafjardarheidi85",
+          "approach": "coast85",
+          "melrakkasletta": false,
+          "policy": "uncut",
+          "lengthM": 153185.19701332308
+        }
+      ]
+    },
+    {
+      "from": "seydisfjordur",
+      "to": "vopnafjordur",
+      "candidates": [
+        {
+          "departure": "via-vopnafjardarheidi85",
+          "approach": "coast85",
+          "melrakkasletta": false,
+          "policy": "uncut",
+          "lengthM": 153185.19701332308
+        },
+        {
+          "departure": "via-thorshofn85",
+          "approach": "holasandur",
+          "melrakkasletta": false,
+          "policy": "uncut",
+          "lengthM": 464659.1084894481
+        },
+        {
+          "departure": "via-thorshofn85",
+          "approach": "kaldakinn",
+          "melrakkasletta": false,
+          "policy": "uncut",
+          "lengthM": 507002.0485158748
+        },
+        {
+          "departure": "via-thorshofn85",
+          "approach": "holasandur",
+          "melrakkasletta": true,
+          "policy": "uncut",
+          "lengthM": 523605.60576308705
+        },
+        {
+          "departure": "via-thorshofn85",
+          "approach": "kaldakinn",
+          "melrakkasletta": true,
+          "policy": "uncut",
+          "lengthM": 565948.5457895137
+        },
+        {
+          "departure": "via-vopnafjardarheidi85",
+          "approach": "coast85",
+          "melrakkasletta": false,
+          "policy": "n-cut",
+          "lengthM": 1273273.7898763935
+        },
+        {
+          "departure": "via-thorshofn85",
+          "approach": "kaldakinn",
+          "melrakkasletta": false,
+          "policy": "n-cut",
+          "lengthM": 1361377.4985272149
+        },
+        {
+          "departure": "via-thorshofn85",
+          "approach": "holasandur",
+          "melrakkasletta": false,
+          "policy": "n-cut",
+          "lengthM": 1414271.2937543807
+        },
+        {
+          "departure": "via-thorshofn85",
+          "approach": "kaldakinn",
+          "melrakkasletta": true,
+          "policy": "n-cut",
+          "lengthM": 1420323.9958008537
+        },
+        {
+          "departure": "via-thorshofn85",
+          "approach": "holasandur",
+          "melrakkasletta": true,
+          "policy": "n-cut",
+          "lengthM": 1473217.7910280195
+        }
+      ],
+      "offered": [
+        {
+          "departure": "via-vopnafjardarheidi85",
+          "approach": "coast85",
+          "melrakkasletta": false,
+          "policy": "uncut",
+          "lengthM": 153185.19701332308
+        }
+      ]
+    },
+    {
+      "from": "vopnafjordur",
+      "to": "reykjavik-raudavatn",
+      "candidates": [
+        {
+          "departure": "via-vopnafjardarheidi85",
+          "approach": "coast85",
+          "melrakkasletta": false,
+          "policy": "n-cut",
+          "lengthM": 583532.5246886122
+        },
+        {
+          "departure": "via-thorshofn85",
+          "approach": "kaldakinn",
+          "melrakkasletta": false,
+          "policy": "n-cut",
+          "lengthM": 671636.2333394337
+        },
+        {
+          "departure": "via-thorshofn85",
+          "approach": "holasandur",
+          "melrakkasletta": false,
+          "policy": "n-cut",
+          "lengthM": 724530.0285665996
+        },
+        {
+          "departure": "via-thorshofn85",
+          "approach": "kaldakinn",
+          "melrakkasletta": true,
+          "policy": "n-cut",
+          "lengthM": 730582.7306130725
+        },
+        {
+          "departure": "via-thorshofn85",
+          "approach": "holasandur",
+          "melrakkasletta": true,
+          "policy": "n-cut",
+          "lengthM": 783476.5258402386
+        },
+        {
+          "departure": "via-vopnafjardarheidi85",
+          "approach": "coast85",
+          "melrakkasletta": false,
+          "policy": "uncut",
+          "lengthM": 794805.623263503
+        },
+        {
+          "departure": "via-thorshofn85",
+          "approach": "holasandur",
+          "melrakkasletta": false,
+          "policy": "uncut",
+          "lengthM": 1106279.534739628
+        },
+        {
+          "departure": "via-thorshofn85",
+          "approach": "kaldakinn",
+          "melrakkasletta": false,
+          "policy": "uncut",
+          "lengthM": 1148622.4747660547
+        },
+        {
+          "departure": "via-thorshofn85",
+          "approach": "holasandur",
+          "melrakkasletta": true,
+          "policy": "uncut",
+          "lengthM": 1165226.0320132668
+        },
+        {
+          "departure": "via-thorshofn85",
+          "approach": "kaldakinn",
+          "melrakkasletta": true,
+          "policy": "uncut",
+          "lengthM": 1207568.9720396935
+        }
+      ],
+      "offered": [
+        {
+          "departure": "via-vopnafjardarheidi85",
+          "approach": "coast85",
+          "melrakkasletta": false,
+          "policy": "n-cut",
+          "lengthM": 583532.5246886122
+        },
+        {
+          "departure": "via-thorshofn85",
+          "approach": "kaldakinn",
+          "melrakkasletta": false,
+          "policy": "n-cut",
+          "lengthM": 671636.2333394337
+        }
+      ]
+    },
+    {
+      "from": "reykjavik-raudavatn",
+      "to": "vopnafjordur",
+      "candidates": [
+        {
+          "departure": "via-vopnafjardarheidi85",
+          "approach": "coast85",
+          "melrakkasletta": false,
+          "policy": "n-cut",
+          "lengthM": 583358.2732823881
+        },
+        {
+          "departure": "via-thorshofn85",
+          "approach": "kaldakinn",
+          "melrakkasletta": false,
+          "policy": "n-cut",
+          "lengthM": 671461.9819332093
+        },
+        {
+          "departure": "via-thorshofn85",
+          "approach": "holasandur",
+          "melrakkasletta": false,
+          "policy": "n-cut",
+          "lengthM": 724355.7771603751
+        },
+        {
+          "departure": "via-thorshofn85",
+          "approach": "kaldakinn",
+          "melrakkasletta": true,
+          "policy": "n-cut",
+          "lengthM": 730408.4792068482
+        },
+        {
+          "departure": "via-thorshofn85",
+          "approach": "holasandur",
+          "melrakkasletta": true,
+          "policy": "n-cut",
+          "lengthM": 783302.2744340142
+        },
+        {
+          "departure": "via-vopnafjardarheidi85",
+          "approach": "coast85",
+          "melrakkasletta": false,
+          "policy": "uncut",
+          "lengthM": 794700.0025897934
+        },
+        {
+          "departure": "via-thorshofn85",
+          "approach": "holasandur",
+          "melrakkasletta": false,
+          "policy": "uncut",
+          "lengthM": 1106173.9140659182
+        },
+        {
+          "departure": "via-thorshofn85",
+          "approach": "kaldakinn",
+          "melrakkasletta": false,
+          "policy": "uncut",
+          "lengthM": 1148516.854092345
+        },
+        {
+          "departure": "via-thorshofn85",
+          "approach": "holasandur",
+          "melrakkasletta": true,
+          "policy": "uncut",
+          "lengthM": 1165120.4113395573
+        },
+        {
+          "departure": "via-thorshofn85",
+          "approach": "kaldakinn",
+          "melrakkasletta": true,
+          "policy": "uncut",
+          "lengthM": 1207463.351365984
+        }
+      ],
+      "offered": [
+        {
+          "departure": "via-vopnafjardarheidi85",
+          "approach": "coast85",
+          "melrakkasletta": false,
+          "policy": "n-cut",
+          "lengthM": 583358.2732823881
+        },
+        {
+          "departure": "via-thorshofn85",
+          "approach": "kaldakinn",
+          "melrakkasletta": false,
+          "policy": "n-cut",
+          "lengthM": 671461.9819332093
+        }
+      ]
+    },
+    {
+      "from": "vopnafjordur",
+      "to": "selfoss",
+      "candidates": [
+        {
+          "departure": "via-vopnafjardarheidi85",
+          "approach": "coast85",
+          "melrakkasletta": false,
+          "policy": "n-cut",
+          "lengthM": 628514.6636486459
+        },
+        {
+          "departure": "via-thorshofn85",
+          "approach": "kaldakinn",
+          "melrakkasletta": false,
+          "policy": "n-cut",
+          "lengthM": 716618.3722994672
+        },
+        {
+          "departure": "via-vopnafjardarheidi85",
+          "approach": "coast85",
+          "melrakkasletta": false,
+          "policy": "uncut",
+          "lengthM": 749703.8137609002
+        },
+        {
+          "departure": "via-thorshofn85",
+          "approach": "holasandur",
+          "melrakkasletta": false,
+          "policy": "n-cut",
+          "lengthM": 769512.1675266332
+        },
+        {
+          "departure": "via-thorshofn85",
+          "approach": "kaldakinn",
+          "melrakkasletta": true,
+          "policy": "n-cut",
+          "lengthM": 775564.869573106
+        },
+        {
+          "departure": "via-thorshofn85",
+          "approach": "holasandur",
+          "melrakkasletta": true,
+          "policy": "n-cut",
+          "lengthM": 828458.6648002721
+        },
+        {
+          "departure": "via-thorshofn85",
+          "approach": "holasandur",
+          "melrakkasletta": false,
+          "policy": "uncut",
+          "lengthM": 1061177.7252370252
+        },
+        {
+          "departure": "via-thorshofn85",
+          "approach": "kaldakinn",
+          "melrakkasletta": false,
+          "policy": "uncut",
+          "lengthM": 1103520.6652634519
+        },
+        {
+          "departure": "via-thorshofn85",
+          "approach": "holasandur",
+          "melrakkasletta": true,
+          "policy": "uncut",
+          "lengthM": 1120124.2225106643
+        },
+        {
+          "departure": "via-thorshofn85",
+          "approach": "kaldakinn",
+          "melrakkasletta": true,
+          "policy": "uncut",
+          "lengthM": 1162467.1625370907
+        }
+      ],
+      "offered": [
+        {
+          "departure": "via-vopnafjardarheidi85",
+          "approach": "coast85",
+          "melrakkasletta": false,
+          "policy": "n-cut",
+          "lengthM": 628514.6636486459
+        },
+        {
+          "departure": "via-thorshofn85",
+          "approach": "kaldakinn",
+          "melrakkasletta": false,
+          "policy": "n-cut",
+          "lengthM": 716618.3722994672
+        }
+      ]
+    },
+    {
+      "from": "selfoss",
+      "to": "vopnafjordur",
+      "candidates": [
+        {
+          "departure": "via-vopnafjardarheidi85",
+          "approach": "coast85",
+          "melrakkasletta": false,
+          "policy": "n-cut",
+          "lengthM": 628457.4513669322
+        },
+        {
+          "departure": "via-thorshofn85",
+          "approach": "kaldakinn",
+          "melrakkasletta": false,
+          "policy": "n-cut",
+          "lengthM": 716561.1600177535
+        },
+        {
+          "departure": "via-vopnafjardarheidi85",
+          "approach": "coast85",
+          "melrakkasletta": false,
+          "policy": "uncut",
+          "lengthM": 749715.2322117012
+        },
+        {
+          "departure": "via-thorshofn85",
+          "approach": "holasandur",
+          "melrakkasletta": false,
+          "policy": "n-cut",
+          "lengthM": 769454.9552449193
+        },
+        {
+          "departure": "via-thorshofn85",
+          "approach": "kaldakinn",
+          "melrakkasletta": true,
+          "policy": "n-cut",
+          "lengthM": 775507.6572913924
+        },
+        {
+          "departure": "via-thorshofn85",
+          "approach": "holasandur",
+          "melrakkasletta": true,
+          "policy": "n-cut",
+          "lengthM": 828401.4525185584
+        },
+        {
+          "departure": "via-thorshofn85",
+          "approach": "holasandur",
+          "melrakkasletta": false,
+          "policy": "uncut",
+          "lengthM": 1061189.143687826
+        },
+        {
+          "departure": "via-thorshofn85",
+          "approach": "kaldakinn",
+          "melrakkasletta": false,
+          "policy": "uncut",
+          "lengthM": 1103532.0837142528
+        },
+        {
+          "departure": "via-thorshofn85",
+          "approach": "holasandur",
+          "melrakkasletta": true,
+          "policy": "uncut",
+          "lengthM": 1120135.640961465
+        },
+        {
+          "departure": "via-thorshofn85",
+          "approach": "kaldakinn",
+          "melrakkasletta": true,
+          "policy": "uncut",
+          "lengthM": 1162478.5809878916
+        }
+      ],
+      "offered": [
+        {
+          "departure": "via-vopnafjardarheidi85",
+          "approach": "coast85",
+          "melrakkasletta": false,
+          "policy": "n-cut",
+          "lengthM": 628457.4513669322
+        },
+        {
+          "departure": "via-thorshofn85",
+          "approach": "kaldakinn",
+          "melrakkasletta": false,
+          "policy": "n-cut",
+          "lengthM": 716561.1600177535
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Not a72-pair API/forecast/UI/cache matrix",
+    "Ring samples exclude remaining corridor/Bildudalur compositions",
+    "No new road917/920 data or access confirmation"
+  ]
+}

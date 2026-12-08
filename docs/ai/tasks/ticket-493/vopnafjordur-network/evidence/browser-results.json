@@ -1,0 +1,229 @@
+[
+  {
+    "from": "vopnafjordur",
+    "to": "raufarhofn",
+    "lang": "is",
+    "width": 360,
+    "pass": true,
+    "samePlace": true,
+    "options": 2,
+    "calls": [
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "vopnafjordur",
+          "to": "raufarhofn"
+        },
+        "status": 200,
+        "selectedOption": "vopnafjordur:north85:local:south85"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "vopnafjordur",
+          "to": "raufarhofn",
+          "geometryId": "f0d854cae14f3a5007241364c7f68fd7",
+          "option": "vopnafjordur:north85:local:south85"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "vopnafjordur:north85:local:south85",
+        "pointIds": [
+          "vopnafjordur-route",
+          "thorshofn-route",
+          "raufarhofn-route"
+        ]
+      },
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "vopnafjordur",
+          "to": "raufarhofn",
+          "option": "vopnafjordur:north85:local:north870"
+        },
+        "status": 200,
+        "selectedOption": "vopnafjordur:north85:local:north870"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "vopnafjordur",
+          "to": "raufarhofn",
+          "geometryId": "b04a1286e24acee56a6b00919655ae3e",
+          "option": "vopnafjordur:north85:local:north870"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "vopnafjordur:north85:local:north870",
+        "pointIds": [
+          "vopnafjordur-route",
+          "thorshofn-route",
+          "kopasker-route",
+          "raufarhofn-route"
+        ]
+      },
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "raufarhofn",
+          "to": "vopnafjordur"
+        },
+        "status": 200,
+        "selectedOption": "vopnafjordur:north85:local:south85"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "raufarhofn",
+          "to": "vopnafjordur",
+          "geometryId": "c57033e2d40e0c14493a39e01595e5c6",
+          "option": "vopnafjordur:north85:local:south85"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "vopnafjordur:north85:local:south85",
+        "pointIds": [
+          "raufarhofn-route",
+          "thorshofn-route",
+          "vopnafjordur-route"
+        ]
+      }
+    ]
+  },
+  {
+    "from": "vopnafjordur",
+    "to": "reykjavik-raudavatn",
+    "lang": "en",
+    "width": 1280,
+    "pass": true,
+    "samePlace": true,
+    "options": 2,
+    "calls": [
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "vopnafjordur",
+          "to": "reykjavik-raudavatn"
+        },
+        "status": 200,
+        "selectedOption": "vopnafjordur:south85:coast85:via-holtavorduheidi"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "vopnafjordur",
+          "to": "reykjavik-raudavatn",
+          "geometryId": "137d616b45b9c084dd32bbb4289a0753",
+          "option": "vopnafjordur:south85:coast85:via-holtavorduheidi"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "vopnafjordur:south85:coast85:via-holtavorduheidi",
+        "pointIds": [
+          "vopnafjordur-route",
+          "biskupshals-route",
+          "myvatnsoraefi-route",
+          "reykjahlid-route",
+          "myvatnsheidi-route",
+          "ljosavatnsskard-route",
+          "akureyri-route",
+          "oxnadalsheidi-route",
+          "kjalkavegur-route",
+          "varmahlid-route",
+          "langidalur-route",
+          "blonduos-route",
+          "gljufura-route",
+          "holtavorduheidi-route",
+          "nordura-route",
+          "borgarnes-hafnarfjall-route",
+          "grundartangi-route",
+          "borgarnes-kjalarnes-route",
+          "raudavatn-route"
+        ]
+      },
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "vopnafjordur",
+          "to": "reykjavik-raudavatn",
+          "option": "vopnafjordur:north85:kaldakinn:via-holtavorduheidi"
+        },
+        "status": 200,
+        "selectedOption": "vopnafjordur:north85:kaldakinn:via-holtavorduheidi"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "vopnafjordur",
+          "to": "reykjavik-raudavatn",
+          "geometryId": "ed900d1daea58ee011797a0425633e08",
+          "option": "vopnafjordur:north85:kaldakinn:via-holtavorduheidi"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "vopnafjordur:north85:kaldakinn:via-holtavorduheidi",
+        "pointIds": [
+          "vopnafjordur-route",
+          "thorshofn-route",
+          "husavik-route",
+          "akureyri-route",
+          "oxnadalsheidi-route",
+          "kjalkavegur-route",
+          "varmahlid-route",
+          "langidalur-route",
+          "blonduos-route",
+          "gljufura-route",
+          "holtavorduheidi-route",
+          "nordura-route",
+          "borgarnes-hafnarfjall-route",
+          "grundartangi-route",
+          "borgarnes-kjalarnes-route",
+          "raudavatn-route"
+        ]
+      },
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "reykjavik-raudavatn",
+          "to": "vopnafjordur"
+        },
+        "status": 200,
+        "selectedOption": "vopnafjordur:south85:coast85:via-holtavorduheidi"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "reykjavik-raudavatn",
+          "to": "vopnafjordur",
+          "geometryId": "3728a2c9e843af61cf54c7547215c030",
+          "option": "vopnafjordur:south85:coast85:via-holtavorduheidi"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "vopnafjordur:south85:coast85:via-holtavorduheidi",
+        "pointIds": [
+          "raudavatn-route",
+          "borgarnes-kjalarnes-route",
+          "grundartangi-route",
+          "borgarnes-hafnarfjall-route",
+          "nordura-route",
+          "holtavorduheidi-route",
+          "gljufura-route",
+          "blonduos-route",
+          "langidalur-route",
+          "varmahlid-route",
+          "kjalkavegur-route",
+          "oxnadalsheidi-route",
+          "akureyri-route",
+          "ljosavatnsskard-route",
+          "myvatnsheidi-route",
+          "reykjahlid-route",
+          "myvatnsoraefi-route",
+          "biskupshals-route",
+          "haereksstadir-route",
+          "vopnafjordur-route"
+        ]
+      }
+    ]
+  }
+]
