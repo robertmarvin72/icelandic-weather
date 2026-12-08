@@ -1,0 +1,31 @@
+[
+  {
+    "from": "thorshofn",
+    "to": "raufarhofn",
+    "geometryStatus": 200,
+    "dataStatus": 200,
+    "option": "thorshofn:west85:local:south85",
+    "lengthM": 65702.18407943817,
+    "forecast": true,
+    "road": true,
+    "points": [
+      "thorshofn-route",
+      "raufarhofn-route"
+    ]
+  },
+  {
+    "from": "thorshofn",
+    "to": "egilsstadir",
+    "geometryStatus": 200,
+    "dataStatus": 200,
+    "option": "thorshofn:east85:coast85:via-akureyri",
+    "lengthM": 195761.6276409257,
+    "forecast": true,
+    "road": true,
+    "points": [
+      "thorshofn-route",
+      "fellabaer-route",
+      "egilsstadir-route"
+    ]
+  }
+]

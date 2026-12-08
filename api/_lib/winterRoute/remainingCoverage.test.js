@@ -144,7 +144,8 @@ describe("winter-route-remaining-coverage.json — exactly the 47 reviewed place
     "hvammstangi", "blonduos", "skagastrond", "dalvik", "husavik", "kopasker",
     "raufarhofn", "neskaupstadur", "eskifjordur", "djupivogur", "hofn",
     "skaftafell", "kirkjubaejarklaustur", "thorlakshofn", "fludir", "laugarvatn",
-  ]);
+    "thorshofn", // #493: owner-approved retained3508END=3259START
+]);
 
   it("no coverage entry and no corresponding place is ever SUPPORTED/ROUTABLE, even after a review result was found; coordinates stay null except for the 7 now-selected places", () => {
     for (const [id, entry] of Object.entries(cov.coverage)) {

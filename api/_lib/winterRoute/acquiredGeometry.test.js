@@ -68,7 +68,8 @@ describe("winter-route-acquired-geometry.json — real acquisition run (8/8 call
     "hvammstangi", "blonduos", "skagastrond", "dalvik", "husavik", "kopasker",
     "raufarhofn", "neskaupstadur", "eskifjordur", "djupivogur", "hofn",
     "thorlakshofn", "fludir", "laugarvatn",
-  ]);
+    "thorshofn", // #493: owner-approved retained3508END=3259START
+]);
 
   it("every emitted piece, candidate and reference matches the raw tier-minus-one source", () => {
     const rawFeatures = Object.entries(acq.acquisition_run.raw_response_files).flatMap(([file, sha]) =>

@@ -170,15 +170,15 @@ function isWronglyPromoted(connectionStatus) {
   return /supported|routable/i.test(value);
 }
 
-describe("winter-route-approach-selections.json -- exactly 50 dispositions, all now SELECTED_PRODUCT_APPROACH", () => {
-  it("has exactly 50 SELECTED_PRODUCT_APPROACH entries (11 MAP + 10 RETAINED + 2 MAP_JUNCTION + 27 MAP_PRODUCT); none CURRENT_CANDIDATE_NOT_SELECTED any more", () => {
+describe("winter-route-approach-selections.json -- exactly 51 dispositions, all now SELECTED_PRODUCT_APPROACH", () => {
+  it("has exactly 51 SELECTED_PRODUCT_APPROACH entries (50 prior + owner-approved Þórshöfn); none CURRENT_CANDIDATE_NOT_SELECTED any more", () => {
     const ids = Object.keys(selections);
-    expect(ids.length).toBe(50);
+    expect(ids.length).toBe(51);
     const selected = ids.filter((id) => selections[id].status === "SELECTED_PRODUCT_APPROACH");
     const notSelected = ids.filter((id) => selections[id].status === "CURRENT_CANDIDATE_NOT_SELECTED");
-    expect(selected.length).toBe(50);
+    expect(selected.length).toBe(51);
     expect(new Set(selected)).toEqual(
-      new Set([...Object.keys(EXPECTED_SELECTED), ...Object.keys(EXPECTED_RETAINED), ...Object.keys(EXPECTED_JUNCTION), ...EXPECTED_PRODUCT_ALL_IDS]),
+      new Set([...Object.keys(EXPECTED_SELECTED), ...Object.keys(EXPECTED_RETAINED), ...Object.keys(EXPECTED_JUNCTION), ...EXPECTED_PRODUCT_ALL_IDS, "thorshofn"]),
     );
     expect(notSelected.length).toBe(0);
     expect(EXPECTED_NOT_SELECTED.length).toBe(0);
@@ -550,8 +550,8 @@ describe("remaining-map-selection round -- 27 new MAP_PRODUCT_APPROVED_VIA_PROMP
     expect(mutatedLat).not.toBe(vertex[1]);
   });
 
-  it("no unauthorized change was made to Keflavík (town) or Þórshöfn, and none of the prior 23 dispositions were touched by this round", () => {
-    for (const id of ["keflavik", "thorshofn"]) {
+  it("no unauthorized change was made to Keflavík (town), and none of the prior 23 dispositions were touched by this round", () => {
+    for (const id of ["keflavik"]) {
       expect(selections[id]).toBeUndefined();
     }
     for (const id of Object.keys(EXPECTED_SELECTED)) {
@@ -623,7 +623,7 @@ describe("selection provenance and unresolved source gaps", () => {
     expect(places.find((p) => p.id === "reykjahlid-myvatn").coordinateDerivationReference).toBe("server_data/winter-route-approach-selections.json#selections.reykjahlid-myvatn.wgs84_derivation");
   });
 
-  it("distinguishes prompt-approved map selections, retained-approved selections, map-junction selections, and the earlier owner-selected places (five categories, not a binary)", () => {
+  it("distinguishes prompt-approved map selections, retained-approved selections, map-junction selections, and the earlier owner-selected places (including owner-approved Þórshöfn)", () => {
     for (const p of places) {
       if (EXPECTED_SELECTED[p.id]) {
         expect(p.selection_basis).toBe("MAP_RECOMMENDATION_APPROVED_VIA_PROMPT");
@@ -638,6 +638,8 @@ describe("selection provenance and unresolved source gaps", () => {
         expect(p.coordinateDerivationReference).toBe(`server_data/winter-route-approach-selections.json#selections.${p.id}.wgs84_derivation`);
       } else if (EXPECTED_PRODUCT[p.id] || EXPECTED_PRODUCT_NATIVE[p.id]) {
         expect(p.selection_basis).toBe("MAP_PRODUCT_APPROVED_VIA_PROMPT");
+      } else if (p.id === "thorshofn") {
+        expect(p.selection_basis).toBe("OWNER_APPROVED_RETAINED_APPROACH");
       } else {
         expect(p.selection_basis).toBeUndefined();
       }
@@ -688,7 +690,7 @@ describe("east-junction source attribution and projection metadata", () => {
   });
 });
 
-describe("winter-route-places.json -- exactly 50 places have a selectionReference, 6 do not", () => {
+describe("winter-route-places.json -- exactly 51 places have a selectionReference, 5 do not", () => {
   it("exactly the 11 MAP-selected places still have real coordinates/approach text, unchanged by this round", () => {
     for (const id of Object.keys(EXPECTED_SELECTED)) {
       const place = places.find((p) => p.id === id);
@@ -725,8 +727,8 @@ describe("winter-route-places.json -- exactly 50 places have a selectionReferenc
     }
   });
 
-  it("Keflavík (town) and Þórshöfn -- the only 2 places with no source geometry -- are completely unaffected by this round", () => {
-    for (const id of ["keflavik", "thorshofn"]) {
+  it("Keflavík (town) -- the remaining place without a selected source point -- are completely unaffected by this round", () => {
+    for (const id of ["keflavik"]) {
       const place = places.find((p) => p.id === id);
       expect(place.coordinates).toBeNull();
       expect(place.approach).toBeNull();
@@ -735,20 +737,20 @@ describe("winter-route-places.json -- exactly 50 places have a selectionReferenc
     }
   });
 
-  it("all 56 places/ids/names/regions/order/aliases are unchanged; exactly 50 have a selectionReference, 6 do not", () => {
+  it("all 56 places/ids/names/regions/order/aliases are unchanged; exactly 51 have a selectionReference, 5 do not", () => {
     expect(places.length).toBe(56);
     const withSelection = places.filter((p) => p.selectionReference);
-    expect(withSelection.length).toBe(50);
+    expect(withSelection.length).toBe(51);
     const withoutSelection = places.filter((p) => !p.selectionReference);
-    expect(withoutSelection.length).toBe(6);
+    expect(withoutSelection.length).toBe(5);
   });
 
-  it("exactly 54 of 56 places have real coordinates (4 earlier owner-selected + 11 MAP + 10 RETAINED + 2 MAP_JUNCTION + 27 MAP_PRODUCT); only Keflavík (town) and Þórshöfn remain null", () => {
+  it("exactly 55 of 56 places have real coordinates (4 earlier owner-selected + 11 MAP + 10 RETAINED + 2 MAP_JUNCTION + 27 MAP_PRODUCT); only Keflavík (town) remains null", () => {
     const withCoords = places.filter((p) => p.coordinates !== null);
-    expect(withCoords.length).toBe(54);
+    expect(withCoords.length).toBe(55);
     const withoutCoords = places.filter((p) => p.coordinates === null);
-    expect(withoutCoords.length).toBe(2);
-    expect(new Set(withoutCoords.map((p) => p.id))).toEqual(new Set(["keflavik", "thorshofn"]));
+    expect(withoutCoords.length).toBe(1);
+    expect(new Set(withoutCoords.map((p) => p.id))).toEqual(new Set(["keflavik"]));
   });
 
   it("the four earlier owner-selected points (R1/E1/S2/C) are untouched and keep their own prior coordinates", () => {

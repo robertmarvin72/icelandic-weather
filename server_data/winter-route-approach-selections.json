@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "note": "Simple disposition list -- not a general selection framework. 50 SELECTED_PRODUCT_APPROACH entries fix a real existing/retained candidate as the chosen product approach point, each tagged with its own selection_basis (MAP_RECOMMENDATION_APPROVED_VIA_PROMPT for 11 map-reviewed picks, RETAINED_CANDIDATE_APPROVED_VIA_PROMPT for 10 retained-data picks, MAP_JUNCTION_APPROVED_VIA_PROMPT for 2 junction picks, MAP_PRODUCT_APPROVED_VIA_PROMPT for 27 further Ripley-map-reviewed product points added in the remaining-map-selection round). The 2 MAP_JUNCTION entries (Reyðarfjörður, Fáskrúðsfjörður) each retain their original CURRENT_CANDIDATE_NOT_SELECTED disposition verbatim under previous_disposition, about a DIFFERENT source endpoint (2520 START / 2536 START, both still correctly rejected) -- this round's new points (2553 START / 2536 END) were never previously rejected. Map review supports product selection only -- never official town boundaries, external graph connectivity, legal driving direction, or current road access. access_status EXACT_GAP on every entry; no place here is SUPPORTED/ROUTABLE.",
+  "note": "Simple disposition list -- not a general selection framework. 51 SELECTED_PRODUCT_APPROACH entries fix a real existing/retained candidate as the chosen product approach point, each tagged with its own selection_basis (MAP_RECOMMENDATION_APPROVED_VIA_PROMPT for 11 map-reviewed picks, RETAINED_CANDIDATE_APPROVED_VIA_PROMPT for 10 retained-data picks, MAP_JUNCTION_APPROVED_VIA_PROMPT for 2 junction picks, MAP_PRODUCT_APPROVED_VIA_PROMPT for 27 further Ripley-map-reviewed product points added in the remaining-map-selection round, plus OWNER_APPROVED_RETAINED_APPROACH for one additional owner-selected retained point). The 2 MAP_JUNCTION entries (Reyðarfjörður, Fáskrúðsfjörður) each retain their original CURRENT_CANDIDATE_NOT_SELECTED disposition verbatim under previous_disposition, about a DIFFERENT source endpoint (2520 START / 2536 START, both still correctly rejected) -- this round's new points (2553 START / 2536 END) were never previously rejected. Map review supports product selection only -- never official town boundaries, external graph connectivity, legal driving direction, or current road access. access_status EXACT_GAP on every entry; no place here is SUPPORTED/ROUTABLE. #493 (2026-12-08): one additional owner-approved retained approach for thorshofn; 51 selections total. Historical acquisition gaps remain unchanged.",
   "selections": {
     "thingeyri": {
       "status": "SELECTED_PRODUCT_APPROACH",
@@ -1330,6 +1330,39 @@
         "source_role": "RIPLEY_VISUAL_CHECK",
         "url": "https://www.openstreetmap.org/?mlat=64.21194753&mlon=-20.74278069#map=15/64.216/-20.738",
         "observation": "Pinninn við hringtorg37/365 við suðvestari byggð; ekki fjarlæga35/37-tengingu."
+      }
+    },
+    "thorshofn": {
+      "status": "SELECTED_PRODUCT_APPROACH",
+      "selection_basis": "OWNER_APPROVED_RETAINED_APPROACH",
+      "source": {
+        "database": "owner-retained-geojson",
+        "file": "docs/ai/tasks/ticket-501/owner-packages-2026-11-19/vegagerdin-ids/Vegagerdin-faerdferlar-WGS84.geojson",
+        "sha256": "cab197ad1bdff7d020a782418bb7dfbd7f44297d1e3875d13c36a8a9f57488f2",
+        "idferill": 3508,
+        "objectid": 4030,
+        "tier": 0,
+        "stored_field": "end",
+        "vertex_index": 23
+      },
+      "wgs84": {
+        "latitude": 66.19231148,
+        "longitude": -15.32679644,
+        "crs": "EPSG:4326"
+      },
+      "access_status": "EXACT_GAP",
+      "approach_is": "Aðkomupunktur á Norðausturvegi (85) sunnan Þórshafnar.",
+      "approach_en": "Approach on Norðausturvegur (85) south of Þórshöfn.",
+      "owner_approval": {
+        "date": "2026-12-08",
+        "reply": "Það er fínt",
+        "reference": "docs/ai/tasks/ticket-493/thorshofn-network/approved-prompt-v1.md"
+      },
+      "shared_endpoint": {
+        "idferill": 3259,
+        "objectid": 4320,
+        "stored_field": "start",
+        "vertex_index": 0
       }
     }
   }

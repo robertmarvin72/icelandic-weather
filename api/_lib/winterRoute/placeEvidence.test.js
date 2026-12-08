@@ -99,7 +99,8 @@ describe("winter-route-place-evidence.json -- exactly the 29 target places", () 
     "hvammstangi", "blonduos", "skagastrond", "dalvik", "husavik", "kopasker",
     "raufarhofn", "neskaupstadur", "eskifjordur", "djupivogur", "hofn",
     "skaftafell", "kirkjubaejarklaustur", "thorlakshofn", "fludir", "laugarvatn",
-  ]);
+    "thorshofn", // #493: owner-approved retained3508END=3259START
+]);
 
   it("no place anywhere is SUPPORTED/ROUTABLE/OWNER_SELECTED as a result of this round; coordinates/approach stay null only for Keflavík (town) and Þórshöfn, the 2 of 29 with no source geometry", () => {
     expect(isWronglyPromoted({ status: evidence.driving_access_and_direction.status })).toBe(false);

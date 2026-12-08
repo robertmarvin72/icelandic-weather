@@ -1,0 +1,86 @@
+{
+  "candidate": {
+    "sourceId": 3508,
+    "objectid": 4030,
+    "vertexIndex": 23,
+    "tier": 0,
+    "idbutur": 910180037,
+    "wgs84": [
+      -15.32679644,
+      66.19231148,
+      0
+    ],
+    "nativeXY": {
+      "placeId": "thorshofn",
+      "x": 665452.7800059647,
+      "y": 637750.8617147706
+    },
+    "nativeZ": null,
+    "also": {
+      "sourceId": 3259,
+      "objectid": 4320,
+      "vertexIndex": 0,
+      "gapM": 0
+    }
+  },
+  "departures": [
+    {
+      "name": "west85",
+      "routes": [
+        {
+          "to": "raufarhofn",
+          "km": 65.70218407943817
+        },
+        {
+          "to": "kopasker",
+          "km": 69.82191731041152
+        },
+        {
+          "to": "husavik",
+          "km": 158.82195782993008
+        },
+        {
+          "to": "kaldakinn",
+          "km": 202.7468709845726
+        },
+        {
+          "to": "holasandur",
+          "km": 208.02229858494218
+        },
+        {
+          "to": "coast85",
+          "km": null
+        }
+      ]
+    },
+    {
+      "name": "east85",
+      "routes": [
+        {
+          "to": "raufarhofn",
+          "km": null
+        },
+        {
+          "to": "kopasker",
+          "km": null
+        },
+        {
+          "to": "husavik",
+          "km": null
+        },
+        {
+          "to": "kaldakinn",
+          "km": null
+        },
+        {
+          "to": "holasandur",
+          "km": null
+        },
+        {
+          "to": "coast85",
+          "km": 115.23717392497562
+        }
+      ]
+    }
+  ]
+}

@@ -8,7 +8,7 @@
 // importing from src/pages/ -- not a server/bundler boundary (both are
 // plain frontend modules bundled together), just avoiding a second
 // frontend copy of the same literal pair-key set.
-import { isRaufarhofnPair, isValidRaufarhofnOption, isKopaskerPair, isValidKopaskerOption, isReykjahlidPair, isValidReykjahlidOption, isHusavikPair, isValidHusavikOption, isAkureyriPair, isValidAkureyriOption, isDalvikPair, isValidDalvikOption, isOlafsfjordurPair, isValidOlafsfjordurOption, isSiglufjordurPair, isValidSiglufjordurOption, isVarmahlidPair, isValidVarmahlidOption, isSaudarkrokurPair, isValidSaudarkrokurOption, isSkagastrondPair, isValidSkagastrondOption, isBlonduosPair, isValidBlonduosOption, isHvammstangiPair, isValidHvammstangiOption, isDrangsnesPair, isValidDrangsnesOption, isReykholarPair, isValidReykholarOption, isBildudalurPair, isValidBildudalurOption, isThingeyriPair, isValidThingeyriOption, isBolungarvikPair, isValidBolungarvikOption, isSudavikPair, isValidSudavikOption, isSnaefellsnesPair, isValidSnaefellsnesOption, isBridgePair, isMixedRingWestfjordsPair, isAkranesNetworkPair, akranesPairKind } from "../pages/winterRoutePairClassification";
+import { isThorshofnPair, isValidThorshofnOption, isRaufarhofnPair, isValidRaufarhofnOption, isKopaskerPair, isValidKopaskerOption, isReykjahlidPair, isValidReykjahlidOption, isHusavikPair, isValidHusavikOption, isAkureyriPair, isValidAkureyriOption, isDalvikPair, isValidDalvikOption, isOlafsfjordurPair, isValidOlafsfjordurOption, isSiglufjordurPair, isValidSiglufjordurOption, isVarmahlidPair, isValidVarmahlidOption, isSaudarkrokurPair, isValidSaudarkrokurOption, isSkagastrondPair, isValidSkagastrondOption, isBlonduosPair, isValidBlonduosOption, isHvammstangiPair, isValidHvammstangiOption, isDrangsnesPair, isValidDrangsnesOption, isReykholarPair, isValidReykholarOption, isBildudalurPair, isValidBildudalurOption, isThingeyriPair, isValidThingeyriOption, isBolungarvikPair, isValidBolungarvikOption, isSudavikPair, isValidSudavikOption, isSnaefellsnesPair, isValidSnaefellsnesOption, isBridgePair, isMixedRingWestfjordsPair, isAkranesNetworkPair, akranesPairKind } from "../pages/winterRoutePairClassification";
 //
 // Ticket #502 — pure helpers interpreting a real /api/winter-route-geometry
 // response (ticket #501) for the new "Velja staði" Frá/Til UI. No React, no
@@ -87,7 +87,10 @@ export function classifyWinterRouteGeometryResponse({ httpStatus, payload, appli
   // shared literal `2`.
   const isAkranesApplied = isAkranesNetworkPair(applied.from, applied.to);
   const isCrossTierApplied = isBridgePair(applied.from, applied.to) || isMixedRingWestfjordsPair(applied.from, applied.to) || isAkranesApplied;
-  if (isRaufarhofnPair(applied.from,applied.to)) {
+  if (isThorshofnPair(applied.from,applied.to)) {
+    if(payload.tier !== null || typeof payload.thorshofnVersion !== "string" || !payload.thorshofnVersion) return {outcome:WINTER_ROUTE_OUTCOME.ERROR};
+    if(payload.status === "geometry_only" && (!isValidThorshofnOption(payload.selectedOption) || typeof payload.policyVersion !== "string" || typeof payload.junctionVersion !== "string" || !Array.isArray(payload.components) || payload.components.length < 1 || payload.components.length > 4)) return {outcome:WINTER_ROUTE_OUTCOME.ERROR};
+  } else if (isRaufarhofnPair(applied.from,applied.to)) {
     if(payload.tier !== null || typeof payload.raufarhofnVersion !== "string" || !payload.raufarhofnVersion) return {outcome:WINTER_ROUTE_OUTCOME.ERROR};
     if(payload.status === "geometry_only" && (!isValidRaufarhofnOption(payload.selectedOption) || typeof payload.policyVersion !== "string" || typeof payload.junctionVersion !== "string" || !Array.isArray(payload.components) || payload.components.length < 1 || payload.components.length > 4)) return {outcome:WINTER_ROUTE_OUTCOME.ERROR};
   } else if (isKopaskerPair(applied.from,applied.to)) {
@@ -372,6 +375,59 @@ const REYKJAHLID_OPTION_LABEL_KEYS = {
   "reykjahlid:husavik:kaldakinn:direct": "winterRouteOptionReykjahlidHusavikKald"
 };
 const KOPASKER_OPTION_LABEL_KEYS = {
+  "thorshofn:east85:coast85:airport63:via-baulan": "winterRouteOptionThorshofnEast85Coast85Airport63ViaBaulan",
+  "thorshofn:east85:coast85:airport63:via-hrutafjordur": "winterRouteOptionThorshofnEast85Coast85Airport63ViaHrutafjordur",
+  "thorshofn:east85:coast85:dalvik:east82:direct": "winterRouteOptionThorshofnEast85Coast85DalvikEast82Direct",
+  "thorshofn:east85:coast85:direct": "winterRouteOptionThorshofnEast85Coast85Direct",
+  "thorshofn:east85:coast85:halfdan:via-hrutafjordur": "winterRouteOptionThorshofnEast85Coast85HalfdanViaHrutafjordur",
+  "thorshofn:east85:coast85:husavik:holasandur:direct": "winterRouteOptionThorshofnEast85Coast85HusavikHolasandurDirect",
+  "thorshofn:east85:coast85:olafsfjordur:east82:direct": "winterRouteOptionThorshofnEast85Coast85OlafsfjordurEast82Direct",
+  "thorshofn:east85:coast85:siglufjordur:east82:direct": "winterRouteOptionThorshofnEast85Coast85SiglufjordurEast82Direct",
+  "thorshofn:east85:coast85:via-akureyri": "winterRouteOptionThorshofnEast85Coast85ViaAkureyri",
+  "thorshofn:east85:coast85:via-baulan": "winterRouteOptionThorshofnEast85Coast85ViaBaulan",
+  "thorshofn:east85:coast85:via-holtavorduheidi": "winterRouteOptionThorshofnEast85Coast85ViaHoltavorduheidi",
+  "thorshofn:east85:coast85:via-hrutafjordur": "winterRouteOptionThorshofnEast85Coast85ViaHrutafjordur",
+  "thorshofn:east85:coast85:via-skogarstrond": "winterRouteOptionThorshofnEast85Coast85ViaSkogarstrond",
+  "thorshofn:east85:coast85:via-vegamot": "winterRouteOptionThorshofnEast85Coast85ViaVegamot",
+  "thorshofn:west85:holasandur:airport63:via-baulan": "winterRouteOptionThorshofnWest85HolasandurAirport63ViaBaulan",
+  "thorshofn:west85:holasandur:airport63:via-hrutafjordur": "winterRouteOptionThorshofnWest85HolasandurAirport63ViaHrutafjordur",
+  "thorshofn:west85:holasandur:dalvik:east82:direct": "winterRouteOptionThorshofnWest85HolasandurDalvikEast82Direct",
+  "thorshofn:west85:holasandur:direct": "winterRouteOptionThorshofnWest85HolasandurDirect",
+  "thorshofn:west85:holasandur:halfdan:via-hrutafjordur": "winterRouteOptionThorshofnWest85HolasandurHalfdanViaHrutafjordur",
+  "thorshofn:west85:holasandur:olafsfjordur:east82:direct": "winterRouteOptionThorshofnWest85HolasandurOlafsfjordurEast82Direct",
+  "thorshofn:west85:holasandur:siglufjordur:east82:direct": "winterRouteOptionThorshofnWest85HolasandurSiglufjordurEast82Direct",
+  "thorshofn:west85:holasandur:via-baulan": "winterRouteOptionThorshofnWest85HolasandurViaBaulan",
+  "thorshofn:west85:holasandur:via-holtavorduheidi": "winterRouteOptionThorshofnWest85HolasandurViaHoltavorduheidi",
+  "thorshofn:west85:holasandur:via-hrutafjordur": "winterRouteOptionThorshofnWest85HolasandurViaHrutafjordur",
+  "thorshofn:west85:holasandur:via-skogarstrond": "winterRouteOptionThorshofnWest85HolasandurViaSkogarstrond",
+  "thorshofn:west85:holasandur:via-vegamot": "winterRouteOptionThorshofnWest85HolasandurViaVegamot",
+  "thorshofn:west85:kaldakinn:airport63:via-baulan": "winterRouteOptionThorshofnWest85KaldakinnAirport63ViaBaulan",
+  "thorshofn:west85:kaldakinn:airport63:via-hrutafjordur": "winterRouteOptionThorshofnWest85KaldakinnAirport63ViaHrutafjordur",
+  "thorshofn:west85:kaldakinn:dalvik:east82:direct": "winterRouteOptionThorshofnWest85KaldakinnDalvikEast82Direct",
+  "thorshofn:west85:kaldakinn:direct": "winterRouteOptionThorshofnWest85KaldakinnDirect",
+  "thorshofn:west85:kaldakinn:halfdan:via-baulan": "winterRouteOptionThorshofnWest85KaldakinnHalfdanViaBaulan",
+  "thorshofn:west85:kaldakinn:halfdan:via-hrutafjordur": "winterRouteOptionThorshofnWest85KaldakinnHalfdanViaHrutafjordur",
+  "thorshofn:west85:kaldakinn:olafsfjordur:east82:direct": "winterRouteOptionThorshofnWest85KaldakinnOlafsfjordurEast82Direct",
+  "thorshofn:west85:kaldakinn:siglufjordur:east82:direct": "winterRouteOptionThorshofnWest85KaldakinnSiglufjordurEast82Direct",
+  "thorshofn:west85:kaldakinn:via-baulan": "winterRouteOptionThorshofnWest85KaldakinnViaBaulan",
+  "thorshofn:west85:kaldakinn:via-holtavorduheidi": "winterRouteOptionThorshofnWest85KaldakinnViaHoltavorduheidi",
+  "thorshofn:west85:kaldakinn:via-hrutafjordur": "winterRouteOptionThorshofnWest85KaldakinnViaHrutafjordur",
+  "thorshofn:west85:kaldakinn:via-skogarstrond": "winterRouteOptionThorshofnWest85KaldakinnViaSkogarstrond",
+  "thorshofn:west85:kaldakinn:via-vegamot": "winterRouteOptionThorshofnWest85KaldakinnViaVegamot",
+  "thorshofn:west85:local:north870": "winterRouteOptionThorshofnWest85LocalNorth870",
+  "thorshofn:west85:local:south85": "winterRouteOptionThorshofnWest85LocalSouth85",
+  "thorshofn:west85:melrakkasletta:holasandur:direct": "winterRouteOptionThorshofnWest85MelrakkaslettaHolasandurDirect",
+  "thorshofn:west85:melrakkasletta:kaldakinn:airport63:via-baulan": "winterRouteOptionThorshofnWest85MelrakkaslettaKaldakinnAirport63ViaBaulan",
+  "thorshofn:west85:melrakkasletta:kaldakinn:airport63:via-hrutafjordur": "winterRouteOptionThorshofnWest85MelrakkaslettaKaldakinnAirport63ViaHrutafjordur",
+  "thorshofn:west85:melrakkasletta:kaldakinn:dalvik:east82:direct": "winterRouteOptionThorshofnWest85MelrakkaslettaKaldakinnDalvikEast82Direct",
+  "thorshofn:west85:melrakkasletta:kaldakinn:direct": "winterRouteOptionThorshofnWest85MelrakkaslettaKaldakinnDirect",
+  "thorshofn:west85:melrakkasletta:kaldakinn:olafsfjordur:east82:direct": "winterRouteOptionThorshofnWest85MelrakkaslettaKaldakinnOlafsfjordurEast82Direct",
+  "thorshofn:west85:melrakkasletta:kaldakinn:siglufjordur:east82:direct": "winterRouteOptionThorshofnWest85MelrakkaslettaKaldakinnSiglufjordurEast82Direct",
+  "thorshofn:west85:melrakkasletta:kaldakinn:via-baulan": "winterRouteOptionThorshofnWest85MelrakkaslettaKaldakinnViaBaulan",
+  "thorshofn:west85:melrakkasletta:kaldakinn:via-holtavorduheidi": "winterRouteOptionThorshofnWest85MelrakkaslettaKaldakinnViaHoltavorduheidi",
+  "thorshofn:west85:melrakkasletta:kaldakinn:via-hrutafjordur": "winterRouteOptionThorshofnWest85MelrakkaslettaKaldakinnViaHrutafjordur",
+  "thorshofn:west85:melrakkasletta:kaldakinn:via-skogarstrond": "winterRouteOptionThorshofnWest85MelrakkaslettaKaldakinnViaSkogarstrond",
+  "thorshofn:west85:melrakkasletta:kaldakinn:via-vegamot": "winterRouteOptionThorshofnWest85MelrakkaslettaKaldakinnViaVegamot",
   "raufarhofn:north870:coast85:via-akureyri": "winterRouteOptionRaufarhofnNorth870Coast85ViaAkureyri",
   "raufarhofn:north870:holasandur:airport63:via-baulan": "winterRouteOptionRaufarhofnNorth870HolasandurAirport63ViaBaulan",
   "raufarhofn:north870:holasandur:airport63:via-hrutafjordur": "winterRouteOptionRaufarhofnNorth870HolasandurAirport63ViaHrutafjordur",

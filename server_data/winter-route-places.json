@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "note": "Shared Winter Route place list (Frá/Til data source). Exactly the 56 owner-approved places from docs/ai/tasks/ticket-500/nationwide-owner-scope.md, 'Lokaður listi veljanlegra staða', same order/region grouping. This file is a place-selection contract only — no route engine, UI, or API wiring in this round. No place is routable/supported yet; connectionStatus records that honestly per place. Coordinates/approach are null (not invented) for places not yet reviewed for this contract. Uppfært 2026-11-16: 54 staðir hafa nú valinn vöruaðkomupunkt (4 eldri eigandavalin + 11 kortaráðlagðir + 10 retained-samþykktir + 2 kortastaðfestir bæjartengingar + 27 kortaafgreiddir vörupunktar úr remaining-map-selection, sjá winter-route-approach-selections.json), 2 óvalin (Keflavík bær, Þórshöfn -- engin retained source-geometry, engin ný öflun heimiluð hér).",
+  "note": "Shared Winter Route place list (Frá/Til data source). Exactly the 56 owner-approved places from docs/ai/tasks/ticket-500/nationwide-owner-scope.md, 'Lokaður listi veljanlegra staða', same order/region grouping. This file is a place-selection contract only — no route engine, UI, or API wiring in this round. No place is routable/supported yet; connectionStatus records that honestly per place. Coordinates/approach are null (not invented) for places not yet reviewed for this contract. Uppfært 2026-11-16: 54 staðir hafa nú valinn vöruaðkomupunkt (4 eldri eigandavalin + 11 kortaráðlagðir + 10 retained-samþykktir + 2 kortastaðfestir bæjartengingar + 27 kortaafgreiddir vörupunktar úr remaining-map-selection, sjá winter-route-approach-selections.json), 2 óvalin (Keflavík bær, Þórshöfn -- engin retained source-geometry, engin ný öflun heimiluð hér). Uppfært 2026-12-08 (#493): Þórshöfn hefur eigandasamþykktan aðkomupunkt3508END=3259START úr varðveittum ownerGeoJSON-pakka; 55 af56hafa núvalinnpunkt, aðeinsKeflavíkbær óvalinn. Þetta er val ávörupunkti, ekki staðfestakstursheimild; núverandileiðaþekja er skráðí docs/ai/tasks/ticket-493/national-place-coverage.md.",
   "places": [
     {
       "id": "reykjavik-raudavatn",
@@ -769,14 +769,20 @@
       "name": "Þórshöfn",
       "region": "Norðurland eystra",
       "aliases": [],
-      "coordinates": null,
-      "approach": null,
+      "coordinates": {
+        "latitude": 66.19231148,
+        "longitude": -15.32679644,
+        "crs": "EPSG:4326"
+      },
+      "approach": "Aðkomupunktur á Norðausturvegi (85) sunnan Þórshafnar.",
       "connectionStatus": {
-        "state": "NO_RETAINED_MATCH_CHECKED",
-        "reason": "Ekkert fannst í neinni athugaðri retained heimild (v3, stem-hints, færðarauðkenni, place-inventory) — yfirfarið, ekki óskoðað. Sjá server_data/winter-route-remaining-coverage.json#coverage.thorshofn."
+        "state": "ACCESS_POINT_SELECTED_ACCESS_UNCONFIRMED",
+        "reason": "Eigandi samþykkti retained3508END=3259START 2026-12-08; ekki bæjarmiðja eða staðfest akstursheimild/stefna. access_status EXACT_GAP."
       },
       "coverageReference": "server_data/winter-route-remaining-coverage.json#coverage.thorshofn",
-      "placeEvidenceReference": "server_data/winter-route-place-evidence.json#place_results.thorshofn"
+      "placeEvidenceReference": "server_data/winter-route-place-evidence.json#place_results.thorshofn",
+      "selectionReference": "server_data/winter-route-approach-selections.json#selections.thorshofn",
+      "selection_basis": "OWNER_APPROVED_RETAINED_APPROACH"
     },
     {
       "id": "vopnafjordur",

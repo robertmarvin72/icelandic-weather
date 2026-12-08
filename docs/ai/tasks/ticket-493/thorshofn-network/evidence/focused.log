@@ -1,0 +1,33 @@
+
+ RUN  v4.1.10 C:/Users/Notandi/forritun/icelandic-weather
+
+ ❯ api/_lib/winterRoute/approachSelections.test.js (50 tests | 1 failed) 469ms
+     × distinguishes prompt-approved map selections, retained-approved selections, map-junction selections, and the earlier owner-selected places (five categories, not a binary) 5ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  api/_lib/winterRoute/approachSelections.test.js > selection provenance and unresolved source gaps > distinguishes prompt-approved map selections, retained-approved selections, map-junction selections, and the earlier owner-selected places (five categories, not a binary)
+AssertionError: expected 'OWNER_APPROVED_RETAINED_APPROACH' to be undefined
+
+- Expected:
+undefined
+
++ Received:
+"OWNER_APPROVED_RETAINED_APPROACH"
+
+ ❯ api/_lib/winterRoute/approachSelections.test.js:642:35
+    640|         expect(p.selection_basis).toBe("MAP_PRODUCT_APPROVED_VIA_PROMP…
+    641|       } else if (p.id === "thorshofn") {
+    642|         expect(p.selection_basis).toBe("OWNER_APPROVED_RETAINED_APPROA…
+       |                                   ^
+    643|       } else {
+    644|         expect(p.selection_basis).toBeUndefined();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 8 passed (9)
+      Tests  1 failed | 277 passed (278)
+   Start at  16:46:13
+   Duration  329.68s (transform 534ms, setup 1.95s, import 1.50s, tests 327.43s, environment 2.25s)
+

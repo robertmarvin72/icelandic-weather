@@ -1,0 +1,853 @@
+{
+  "status": "OWNER_APPROVED_RETAINED_APPROACH",
+  "source": {
+    "file": "docs/ai/tasks/ticket-501/owner-packages-2026-11-19/vegagerdin-ids/Vegagerdin-faerdferlar-WGS84.geojson",
+    "sha256": "cab197ad1bdff7d020a782418bb7dfbd7f44297d1e3875d13c36a8a9f57488f2"
+  },
+  "candidate": {
+    "sourceId": 3508,
+    "objectid": 4030,
+    "vertexIndex": 23,
+    "tier": 0,
+    "idbutur": 910180037,
+    "wgs84": [
+      -15.32679644,
+      66.19231148,
+      0
+    ],
+    "nativeXY": {
+      "placeId": "thorshofn",
+      "x": 665452.7800059647,
+      "y": 637750.8617147706
+    },
+    "nativeZ": null,
+    "also": {
+      "sourceId": 3259,
+      "objectid": 4320,
+      "vertexIndex": 0,
+      "gapM": 0
+    }
+  },
+  "departures": [
+    {
+      "name": "west85",
+      "blockedSourceId": 3259,
+      "routes": [
+        {
+          "from": "thorshofn",
+          "to": "raufarhofn",
+          "status": "geometry_only",
+          "lengthM": 65702.18407943817,
+          "sourceIds": [
+            3508,
+            3303,
+            3262,
+            3127,
+            3545,
+            3198,
+            3133,
+            3168
+          ]
+        },
+        {
+          "from": "raufarhofn",
+          "to": "thorshofn",
+          "status": "geometry_only",
+          "lengthM": 65702.1840794382,
+          "sourceIds": [
+            3168,
+            3133,
+            3198,
+            3545,
+            3127,
+            3262,
+            3303,
+            3508
+          ]
+        },
+        {
+          "from": "thorshofn",
+          "to": "kopasker",
+          "status": "geometry_only",
+          "lengthM": 69821.91731041152,
+          "sourceIds": [
+            3508,
+            3303,
+            3262,
+            3127,
+            3545,
+            3198,
+            3260,
+            3706
+          ]
+        },
+        {
+          "from": "kopasker",
+          "to": "thorshofn",
+          "status": "geometry_only",
+          "lengthM": 69821.91731041155,
+          "sourceIds": [
+            3706,
+            3260,
+            3198,
+            3545,
+            3127,
+            3262,
+            3303,
+            3508
+          ]
+        },
+        {
+          "from": "thorshofn",
+          "to": "husavik",
+          "status": "geometry_only",
+          "lengthM": 158821.9578299301,
+          "sourceIds": [
+            3508,
+            3303,
+            3262,
+            3127,
+            3545,
+            3198,
+            3260,
+            3719,
+            3108,
+            3107,
+            3129,
+            3132,
+            3686,
+            3680,
+            3684,
+            3683,
+            3092
+          ]
+        },
+        {
+          "from": "husavik",
+          "to": "thorshofn",
+          "status": "geometry_only",
+          "lengthM": 158821.9578299301,
+          "sourceIds": [
+            3092,
+            3683,
+            3684,
+            3680,
+            3686,
+            3132,
+            3129,
+            3107,
+            3108,
+            3719,
+            3260,
+            3198,
+            3545,
+            3127,
+            3262,
+            3303,
+            3508
+          ]
+        },
+        {
+          "from": "thorshofn",
+          "to": "kaldakinn",
+          "status": "geometry_only",
+          "lengthM": 202746.8709845726,
+          "sourceIds": [
+            3508,
+            3303,
+            3262,
+            3127,
+            3545,
+            3198,
+            3260,
+            3719,
+            3108,
+            3107,
+            3129,
+            3132,
+            3686,
+            3680,
+            3684,
+            3683,
+            3092,
+            3093,
+            2586,
+            2587,
+            2588,
+            3091
+          ]
+        },
+        {
+          "from": "kaldakinn",
+          "to": "thorshofn",
+          "status": "geometry_only",
+          "lengthM": 202746.87098457254,
+          "sourceIds": [
+            3091,
+            2588,
+            2587,
+            2586,
+            3093,
+            3092,
+            3683,
+            3684,
+            3680,
+            3686,
+            3132,
+            3129,
+            3107,
+            3108,
+            3719,
+            3260,
+            3198,
+            3545,
+            3127,
+            3262,
+            3303,
+            3508
+          ]
+        },
+        {
+          "from": "thorshofn",
+          "to": "holasandur",
+          "status": "geometry_only",
+          "lengthM": 208022.29858494218,
+          "sourceIds": [
+            3508,
+            3303,
+            3262,
+            3127,
+            3545,
+            3198,
+            3260,
+            3719,
+            3108,
+            3107,
+            3129,
+            3132,
+            3686,
+            3680,
+            3684,
+            3683,
+            3092,
+            3093,
+            2620,
+            2603,
+            2622,
+            2641,
+            2483
+          ]
+        },
+        {
+          "from": "holasandur",
+          "to": "thorshofn",
+          "status": "geometry_only",
+          "lengthM": 208022.29858494215,
+          "sourceIds": [
+            2483,
+            2641,
+            2622,
+            2603,
+            2620,
+            3093,
+            3092,
+            3683,
+            3684,
+            3680,
+            3686,
+            3132,
+            3129,
+            3107,
+            3108,
+            3719,
+            3260,
+            3198,
+            3545,
+            3127,
+            3262,
+            3303,
+            3508
+          ]
+        },
+        {
+          "from": "thorshofn",
+          "to": "coast85",
+          "status": "unsupported",
+          "reason": "disconnected_graph"
+        },
+        {
+          "from": "coast85",
+          "to": "thorshofn",
+          "status": "unsupported",
+          "reason": "disconnected_graph"
+        }
+      ]
+    },
+    {
+      "name": "east85",
+      "blockedSourceId": 3508,
+      "routes": [
+        {
+          "from": "thorshofn",
+          "to": "raufarhofn",
+          "status": "unsupported",
+          "reason": "disconnected_graph"
+        },
+        {
+          "from": "raufarhofn",
+          "to": "thorshofn",
+          "status": "unsupported",
+          "reason": "disconnected_graph"
+        },
+        {
+          "from": "thorshofn",
+          "to": "kopasker",
+          "status": "unsupported",
+          "reason": "disconnected_graph"
+        },
+        {
+          "from": "kopasker",
+          "to": "thorshofn",
+          "status": "unsupported",
+          "reason": "disconnected_graph"
+        },
+        {
+          "from": "thorshofn",
+          "to": "husavik",
+          "status": "unsupported",
+          "reason": "disconnected_graph"
+        },
+        {
+          "from": "husavik",
+          "to": "thorshofn",
+          "status": "unsupported",
+          "reason": "disconnected_graph"
+        },
+        {
+          "from": "thorshofn",
+          "to": "kaldakinn",
+          "status": "unsupported",
+          "reason": "disconnected_graph"
+        },
+        {
+          "from": "kaldakinn",
+          "to": "thorshofn",
+          "status": "unsupported",
+          "reason": "disconnected_graph"
+        },
+        {
+          "from": "thorshofn",
+          "to": "holasandur",
+          "status": "unsupported",
+          "reason": "disconnected_graph"
+        },
+        {
+          "from": "holasandur",
+          "to": "thorshofn",
+          "status": "unsupported",
+          "reason": "disconnected_graph"
+        },
+        {
+          "from": "thorshofn",
+          "to": "coast85",
+          "status": "geometry_only",
+          "lengthM": 115237.17392497562,
+          "sourceIds": [
+            3259,
+            3214,
+            3165,
+            3484,
+            3249,
+            3485,
+            3417,
+            3671,
+            3182,
+            3421,
+            3128,
+            3423,
+            3131,
+            3147
+          ]
+        },
+        {
+          "from": "coast85",
+          "to": "thorshofn",
+          "status": "geometry_only",
+          "lengthM": 115237.17392497565,
+          "sourceIds": [
+            3147,
+            3131,
+            3423,
+            3128,
+            3421,
+            3182,
+            3671,
+            3417,
+            3485,
+            3249,
+            3484,
+            3165,
+            3214,
+            3259
+          ]
+        }
+      ]
+    }
+  ],
+  "ringSamples": [
+    {
+      "from": "thorshofn",
+      "to": "egilsstadir",
+      "candidates": [
+        {
+          "departure": "east85",
+          "approach": "coast85",
+          "policy": "uncut",
+          "lengthM": 195761.6276409257
+        },
+        {
+          "departure": "west85",
+          "approach": "holasandur",
+          "policy": "uncut",
+          "lengthM": 373784.9560999612
+        },
+        {
+          "departure": "west85",
+          "approach": "kaldakinn",
+          "policy": "uncut",
+          "lengthM": 416127.8961263879
+        },
+        {
+          "departure": "west85",
+          "approach": "kaldakinn",
+          "policy": "n-cut",
+          "lengthM": 1270571.9768702427
+        },
+        {
+          "departure": "east85",
+          "approach": "coast85",
+          "policy": "n-cut",
+          "lengthM": 1315918.8512365108
+        },
+        {
+          "departure": "west85",
+          "approach": "holasandur",
+          "policy": "n-cut",
+          "lengthM": 1323465.7720974088
+        }
+      ],
+      "offered": [
+        {
+          "departure": "east85",
+          "approach": "coast85",
+          "policy": "uncut",
+          "lengthM": 195761.6276409257
+        }
+      ]
+    },
+    {
+      "from": "egilsstadir",
+      "to": "thorshofn",
+      "candidates": [
+        {
+          "departure": "east85",
+          "approach": "coast85",
+          "policy": "uncut",
+          "lengthM": 195761.62764092573
+        },
+        {
+          "departure": "west85",
+          "approach": "holasandur",
+          "policy": "uncut",
+          "lengthM": 373784.9560999612
+        },
+        {
+          "departure": "west85",
+          "approach": "kaldakinn",
+          "policy": "uncut",
+          "lengthM": 416127.8961263878
+        },
+        {
+          "departure": "west85",
+          "approach": "kaldakinn",
+          "policy": "n-cut",
+          "lengthM": 1270503.3461377278
+        },
+        {
+          "departure": "east85",
+          "approach": "coast85",
+          "policy": "n-cut",
+          "lengthM": 1315850.2205039961
+        },
+        {
+          "departure": "west85",
+          "approach": "holasandur",
+          "policy": "n-cut",
+          "lengthM": 1323397.1413648939
+        }
+      ],
+      "offered": [
+        {
+          "departure": "east85",
+          "approach": "coast85",
+          "policy": "uncut",
+          "lengthM": 195761.62764092573
+        }
+      ]
+    },
+    {
+      "from": "thorshofn",
+      "to": "seydisfjordur",
+      "candidates": [
+        {
+          "departure": "east85",
+          "approach": "coast85",
+          "policy": "uncut",
+          "lengthM": 219910.48852186784
+        },
+        {
+          "departure": "west85",
+          "approach": "holasandur",
+          "policy": "uncut",
+          "lengthM": 397933.8169809034
+        },
+        {
+          "departure": "west85",
+          "approach": "kaldakinn",
+          "policy": "uncut",
+          "lengthM": 440276.75700733
+        },
+        {
+          "departure": "west85",
+          "approach": "kaldakinn",
+          "policy": "n-cut",
+          "lengthM": 1294720.837751185
+        },
+        {
+          "departure": "east85",
+          "approach": "coast85",
+          "policy": "n-cut",
+          "lengthM": 1340067.7121174529
+        },
+        {
+          "departure": "west85",
+          "approach": "holasandur",
+          "policy": "n-cut",
+          "lengthM": 1347614.6329783509
+        }
+      ],
+      "offered": [
+        {
+          "departure": "east85",
+          "approach": "coast85",
+          "policy": "uncut",
+          "lengthM": 219910.48852186784
+        }
+      ]
+    },
+    {
+      "from": "seydisfjordur",
+      "to": "thorshofn",
+      "candidates": [
+        {
+          "departure": "east85",
+          "approach": "coast85",
+          "policy": "uncut",
+          "lengthM": 219910.4885218679
+        },
+        {
+          "departure": "west85",
+          "approach": "holasandur",
+          "policy": "uncut",
+          "lengthM": 397933.8169809034
+        },
+        {
+          "departure": "west85",
+          "approach": "kaldakinn",
+          "policy": "uncut",
+          "lengthM": 440276.75700733
+        },
+        {
+          "departure": "west85",
+          "approach": "kaldakinn",
+          "policy": "n-cut",
+          "lengthM": 1294652.20701867
+        },
+        {
+          "departure": "east85",
+          "approach": "coast85",
+          "policy": "n-cut",
+          "lengthM": 1339999.0813849382
+        },
+        {
+          "departure": "west85",
+          "approach": "holasandur",
+          "policy": "n-cut",
+          "lengthM": 1347546.002245836
+        }
+      ],
+      "offered": [
+        {
+          "departure": "east85",
+          "approach": "coast85",
+          "policy": "uncut",
+          "lengthM": 219910.4885218679
+        }
+      ]
+    },
+    {
+      "from": "thorshofn",
+      "to": "reykjavik-raudavatn",
+      "candidates": [
+        {
+          "departure": "west85",
+          "approach": "kaldakinn",
+          "policy": "n-cut",
+          "lengthM": 604910.9418308889
+        },
+        {
+          "departure": "east85",
+          "approach": "coast85",
+          "policy": "n-cut",
+          "lengthM": 650257.8161971569
+        },
+        {
+          "departure": "west85",
+          "approach": "holasandur",
+          "policy": "n-cut",
+          "lengthM": 657804.7370580549
+        },
+        {
+          "departure": "east85",
+          "approach": "coast85",
+          "policy": "uncut",
+          "lengthM": 861530.9147720477
+        },
+        {
+          "departure": "west85",
+          "approach": "holasandur",
+          "policy": "uncut",
+          "lengthM": 1039554.2432310833
+        },
+        {
+          "departure": "west85",
+          "approach": "kaldakinn",
+          "policy": "uncut",
+          "lengthM": 1081897.18325751
+        }
+      ],
+      "offered": [
+        {
+          "departure": "west85",
+          "approach": "kaldakinn",
+          "policy": "n-cut",
+          "lengthM": 604910.9418308889
+        },
+        {
+          "departure": "east85",
+          "approach": "coast85",
+          "policy": "n-cut",
+          "lengthM": 650257.8161971569
+        },
+        {
+          "departure": "west85",
+          "approach": "holasandur",
+          "policy": "n-cut",
+          "lengthM": 657804.7370580549
+        }
+      ]
+    },
+    {
+      "from": "reykjavik-raudavatn",
+      "to": "thorshofn",
+      "candidates": [
+        {
+          "departure": "west85",
+          "approach": "kaldakinn",
+          "policy": "n-cut",
+          "lengthM": 604736.6904246645
+        },
+        {
+          "departure": "east85",
+          "approach": "coast85",
+          "policy": "n-cut",
+          "lengthM": 650083.5647909329
+        },
+        {
+          "departure": "west85",
+          "approach": "holasandur",
+          "policy": "n-cut",
+          "lengthM": 657630.4856518304
+        },
+        {
+          "departure": "east85",
+          "approach": "coast85",
+          "policy": "uncut",
+          "lengthM": 861425.2940983382
+        },
+        {
+          "departure": "west85",
+          "approach": "holasandur",
+          "policy": "uncut",
+          "lengthM": 1039448.6225573735
+        },
+        {
+          "departure": "west85",
+          "approach": "kaldakinn",
+          "policy": "uncut",
+          "lengthM": 1081791.5625838002
+        }
+      ],
+      "offered": [
+        {
+          "departure": "west85",
+          "approach": "kaldakinn",
+          "policy": "n-cut",
+          "lengthM": 604736.6904246645
+        },
+        {
+          "departure": "east85",
+          "approach": "coast85",
+          "policy": "n-cut",
+          "lengthM": 650083.5647909329
+        },
+        {
+          "departure": "west85",
+          "approach": "holasandur",
+          "policy": "n-cut",
+          "lengthM": 657630.4856518304
+        }
+      ]
+    },
+    {
+      "from": "thorshofn",
+      "to": "selfoss",
+      "candidates": [
+        {
+          "departure": "west85",
+          "approach": "kaldakinn",
+          "policy": "n-cut",
+          "lengthM": 649893.0807909225
+        },
+        {
+          "departure": "east85",
+          "approach": "coast85",
+          "policy": "n-cut",
+          "lengthM": 695239.9551571906
+        },
+        {
+          "departure": "west85",
+          "approach": "holasandur",
+          "policy": "n-cut",
+          "lengthM": 702786.8760180883
+        },
+        {
+          "departure": "east85",
+          "approach": "coast85",
+          "policy": "uncut",
+          "lengthM": 816429.1052694449
+        },
+        {
+          "departure": "west85",
+          "approach": "holasandur",
+          "policy": "uncut",
+          "lengthM": 994452.4337284805
+        },
+        {
+          "departure": "west85",
+          "approach": "kaldakinn",
+          "policy": "uncut",
+          "lengthM": 1036795.373754907
+        }
+      ],
+      "offered": [
+        {
+          "departure": "west85",
+          "approach": "kaldakinn",
+          "policy": "n-cut",
+          "lengthM": 649893.0807909225
+        },
+        {
+          "departure": "east85",
+          "approach": "coast85",
+          "policy": "n-cut",
+          "lengthM": 695239.9551571906
+        },
+        {
+          "departure": "west85",
+          "approach": "holasandur",
+          "policy": "n-cut",
+          "lengthM": 702786.8760180883
+        }
+      ]
+    },
+    {
+      "from": "selfoss",
+      "to": "thorshofn",
+      "candidates": [
+        {
+          "departure": "west85",
+          "approach": "kaldakinn",
+          "policy": "n-cut",
+          "lengthM": 649835.8685092088
+        },
+        {
+          "departure": "east85",
+          "approach": "coast85",
+          "policy": "n-cut",
+          "lengthM": 695182.7428754771
+        },
+        {
+          "departure": "west85",
+          "approach": "holasandur",
+          "policy": "n-cut",
+          "lengthM": 702729.6637363746
+        },
+        {
+          "departure": "east85",
+          "approach": "coast85",
+          "policy": "uncut",
+          "lengthM": 816440.523720246
+        },
+        {
+          "departure": "west85",
+          "approach": "holasandur",
+          "policy": "uncut",
+          "lengthM": 994463.8521792813
+        },
+        {
+          "departure": "west85",
+          "approach": "kaldakinn",
+          "policy": "uncut",
+          "lengthM": 1036806.7922057081
+        }
+      ],
+      "offered": [
+        {
+          "departure": "west85",
+          "approach": "kaldakinn",
+          "policy": "n-cut",
+          "lengthM": 649835.8685092088
+        },
+        {
+          "departure": "east85",
+          "approach": "coast85",
+          "policy": "n-cut",
+          "lengthM": 695182.7428754771
+        },
+        {
+          "departure": "west85",
+          "approach": "holasandur",
+          "policy": "n-cut",
+          "lengthM": 702729.6637363746
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Owner selection stored separately in selections.thorshofn; initial probe preceded that approval",
+    "Selected candidate is a native road85 junction south of town; no claim to town centre or869 junction",
+    "Local sample paths only, not70 API pairs or global100km alternatives",
+    "No new external acquisition or runtime change"
+  ]
+}

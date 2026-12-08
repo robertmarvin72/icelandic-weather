@@ -163,7 +163,8 @@ describe("Retained four access points reused exactly; the other 52 are honestly 
     "hvammstangi", "blonduos", "skagastrond", "dalvik", "husavik", "kopasker",
     "raufarhofn", "neskaupstadur", "eskifjordur", "djupivogur", "hofn",
     "skaftafell", "kirkjubaejarklaustur", "thorlakshofn", "fludir", "laugarvatn",
-  ]);
+    "thorshofn", // #493: owner-approved retained3508END=3259START
+]);
 
   it("the 52 non-retained places have null coordinates and approach, with an explicit non-'no data'/'closed' reason -- except the 11 now SELECTED_PRODUCT_APPROACH places, which must have real coordinates/approach instead", () => {
     const retained = new Set(Object.keys(RETAINED_IDS));

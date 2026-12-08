@@ -186,7 +186,8 @@ describe("winter-route-approach-analysis.json -- exactly the 39 acquired places"
     "hvammstangi", "blonduos", "skagastrond", "dalvik", "husavik", "kopasker",
     "raufarhofn", "neskaupstadur", "eskifjordur", "djupivogur", "hofn",
     "thorlakshofn", "fludir", "laugarvatn",
-  ]);
+    "thorshofn", // #493: owner-approved retained3508END=3259START
+]);
 
   it("new analysis never promotes a place to SUPPORTED/ROUTABLE; coordinates/approach stay null for all 39 except the 7 now-selected", () => {
     expect(isWronglyPromoted({ status: analysis.driving_access_and_direction.status })).toBe(false);

@@ -1,0 +1,34 @@
+PASS 24 bounded/all49cut comparisons [
+  {
+    from: 'thorshofn',
+    to: 'kopasker',
+    minimumM: 69821.91731041152,
+    ringCandidates: 8,
+    shortestRingM: 347100.87958063977,
+    eligibleRing: 0
+  },
+  {
+    from: 'kopasker',
+    to: 'thorshofn',
+    minimumM: 69821.91731041155,
+    ringCandidates: 8,
+    shortestRingM: 347100.87958063977,
+    eligibleRing: 0
+  },
+  {
+    from: 'thorshofn',
+    to: 'raufarhofn',
+    minimumM: 65702.18407943817,
+    ringCandidates: 8,
+    shortestRingM: 380315.180704086,
+    eligibleRing: 0
+  },
+  {
+    from: 'raufarhofn',
+    to: 'thorshofn',
+    minimumM: 65702.1840794382,
+    ringCandidates: 8,
+    shortestRingM: 380315.180704086,
+    eligibleRing: 0
+  }
+]

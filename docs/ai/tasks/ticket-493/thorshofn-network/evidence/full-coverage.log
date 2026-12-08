@@ -1,0 +1,38 @@
+
+> iceland-weather@0.0.0 test:coverage
+> vitest run --coverage --maxWorkers=2
+
+
+ RUN  v4.1.10 C:/Users/Notandi/forritun/icelandic-weather
+      Coverage enabled with v8
+
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+
+ Test Files  279 passed (279)
+      Tests  5118 passed (5118)
+   Start at  16:57:04
+   Duration  1149.35s (transform 4.09s, setup 56.75s, import 46.14s, tests 1850.57s, environment 278.75s)
+
+ % Coverage report from v8
+-------------------|---------|----------|---------|---------|-------------------
+File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+-------------------|---------|----------|---------|---------|-------------------
+All files          |   76.92 |    66.21 |   92.85 |   81.45 |                   
+ ...teForecasts.js |     100 |    96.87 |     100 |     100 | 118               
+ date.js           |   64.28 |       80 |      50 |   64.28 | 8-11,32           
+ distance.js       |   91.83 |    88.23 |   93.33 |     100 | 43-44,65,92       
+ precipitation.js  |      46 |    42.85 |     100 |   53.84 | ...57,62-65,71-72 
+-------------------|---------|----------|---------|---------|-------------------
+
+=============================== Coverage summary ===============================
+Statements   : 76.92% ( 120/156 )
+Branches     : 66.21% ( 98/148 )
+Functions    : 92.85% ( 26/28 )
+Lines        : 81.45% ( 101/124 )
+================================================================================

@@ -1,0 +1,221 @@
+[
+  {
+    "from": "thorshofn",
+    "to": "raufarhofn",
+    "lang": "is",
+    "width": 360,
+    "pass": true,
+    "samePlace": true,
+    "options": 2,
+    "calls": [
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "thorshofn",
+          "to": "raufarhofn"
+        },
+        "status": 200,
+        "selectedOption": "thorshofn:west85:local:south85"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "thorshofn",
+          "to": "raufarhofn",
+          "geometryId": "f6d7eaaa25ea8523d2510ebf0bb0d4d8",
+          "option": "thorshofn:west85:local:south85"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "thorshofn:west85:local:south85",
+        "pointIds": [
+          "thorshofn-route",
+          "raufarhofn-route"
+        ]
+      },
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "thorshofn",
+          "to": "raufarhofn",
+          "option": "thorshofn:west85:local:north870"
+        },
+        "status": 200,
+        "selectedOption": "thorshofn:west85:local:north870"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "thorshofn",
+          "to": "raufarhofn",
+          "geometryId": "91672bbb9dcefb868e3138db80d9163b",
+          "option": "thorshofn:west85:local:north870"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "thorshofn:west85:local:north870",
+        "pointIds": [
+          "thorshofn-route",
+          "kopasker-route",
+          "raufarhofn-route"
+        ]
+      },
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "raufarhofn",
+          "to": "thorshofn"
+        },
+        "status": 200,
+        "selectedOption": "thorshofn:west85:local:south85"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "raufarhofn",
+          "to": "thorshofn",
+          "geometryId": "39e5a6ccafb2abfa29ad5d809d31293e",
+          "option": "thorshofn:west85:local:south85"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "thorshofn:west85:local:south85",
+        "pointIds": [
+          "raufarhofn-route",
+          "thorshofn-route"
+        ]
+      }
+    ]
+  },
+  {
+    "from": "thorshofn",
+    "to": "reykjavik-raudavatn",
+    "lang": "en",
+    "width": 1280,
+    "pass": true,
+    "samePlace": true,
+    "options": 4,
+    "calls": [
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "thorshofn",
+          "to": "reykjavik-raudavatn"
+        },
+        "status": 200,
+        "selectedOption": "thorshofn:west85:kaldakinn:via-holtavorduheidi"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "thorshofn",
+          "to": "reykjavik-raudavatn",
+          "geometryId": "d7a8cfe90b4d345bab4e249b7871aed5",
+          "option": "thorshofn:west85:kaldakinn:via-holtavorduheidi"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "thorshofn:west85:kaldakinn:via-holtavorduheidi",
+        "pointIds": [
+          "thorshofn-route",
+          "husavik-route",
+          "akureyri-route",
+          "oxnadalsheidi-route",
+          "kjalkavegur-route",
+          "varmahlid-route",
+          "langidalur-route",
+          "blonduos-route",
+          "gljufura-route",
+          "holtavorduheidi-route",
+          "nordura-route",
+          "borgarnes-hafnarfjall-route",
+          "grundartangi-route",
+          "borgarnes-kjalarnes-route",
+          "raudavatn-route"
+        ]
+      },
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "thorshofn",
+          "to": "reykjavik-raudavatn",
+          "option": "thorshofn:east85:coast85:via-holtavorduheidi"
+        },
+        "status": 200,
+        "selectedOption": "thorshofn:east85:coast85:via-holtavorduheidi"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "thorshofn",
+          "to": "reykjavik-raudavatn",
+          "geometryId": "3e95802006cd99a0e20013fb4591223b",
+          "option": "thorshofn:east85:coast85:via-holtavorduheidi"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "thorshofn:east85:coast85:via-holtavorduheidi",
+        "pointIds": [
+          "thorshofn-route",
+          "biskupshals-route",
+          "myvatnsoraefi-route",
+          "reykjahlid-route",
+          "myvatnsheidi-route",
+          "ljosavatnsskard-route",
+          "akureyri-route",
+          "oxnadalsheidi-route",
+          "kjalkavegur-route",
+          "varmahlid-route",
+          "langidalur-route",
+          "blonduos-route",
+          "gljufura-route",
+          "holtavorduheidi-route",
+          "nordura-route",
+          "borgarnes-hafnarfjall-route",
+          "grundartangi-route",
+          "borgarnes-kjalarnes-route",
+          "raudavatn-route"
+        ]
+      },
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "reykjavik-raudavatn",
+          "to": "thorshofn"
+        },
+        "status": 200,
+        "selectedOption": "thorshofn:west85:kaldakinn:via-holtavorduheidi"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "reykjavik-raudavatn",
+          "to": "thorshofn",
+          "geometryId": "6469cea73918755ea9a3ce9463d2d20e",
+          "option": "thorshofn:west85:kaldakinn:via-holtavorduheidi"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "thorshofn:west85:kaldakinn:via-holtavorduheidi",
+        "pointIds": [
+          "raudavatn-route",
+          "borgarnes-kjalarnes-route",
+          "grundartangi-route",
+          "borgarnes-hafnarfjall-route",
+          "nordura-route",
+          "holtavorduheidi-route",
+          "gljufura-route",
+          "blonduos-route",
+          "langidalur-route",
+          "varmahlid-route",
+          "kjalkavegur-route",
+          "oxnadalsheidi-route",
+          "akureyri-route",
+          "ljosavatnsskard-route",
+          "husavik-route",
+          "thorshofn-route"
+        ]
+      }
+    ]
+  }
+]

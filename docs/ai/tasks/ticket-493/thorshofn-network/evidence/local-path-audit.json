@@ -1,0 +1,197 @@
+{
+  "components": 1,
+  "vertices": 1400,
+  "uniqueEdges": 1400,
+  "cycles": 1,
+  "cycleIds": [
+    2443,
+    2444,
+    2515,
+    2710,
+    3133,
+    3168,
+    3169,
+    3260,
+    3706
+  ],
+  "checks": [
+    {
+      "departure": "west85",
+      "target": "kopasker",
+      "reverse": false,
+      "paths": 2
+    },
+    {
+      "departure": "west85",
+      "target": "kopasker",
+      "reverse": true,
+      "paths": 2
+    },
+    {
+      "departure": "west85",
+      "target": "raufarhofn",
+      "reverse": false,
+      "paths": 2
+    },
+    {
+      "departure": "west85",
+      "target": "raufarhofn",
+      "reverse": true,
+      "paths": 2
+    },
+    {
+      "departure": "west85",
+      "target": "husavik",
+      "reverse": false,
+      "paths": 2
+    },
+    {
+      "departure": "west85",
+      "target": "husavik",
+      "reverse": true,
+      "paths": 2
+    },
+    {
+      "departure": "west85",
+      "target": "kaldakinn",
+      "reverse": false,
+      "paths": 2
+    },
+    {
+      "departure": "west85",
+      "target": "kaldakinn",
+      "reverse": true,
+      "paths": 2
+    },
+    {
+      "departure": "west85",
+      "target": "holasandur",
+      "reverse": false,
+      "paths": 2
+    },
+    {
+      "departure": "west85",
+      "target": "holasandur",
+      "reverse": true,
+      "paths": 2
+    },
+    {
+      "departure": "west85",
+      "target": "coast85",
+      "reverse": false,
+      "paths": 0
+    },
+    {
+      "departure": "west85",
+      "target": "coast85",
+      "reverse": true,
+      "paths": 0
+    },
+    {
+      "departure": "east85",
+      "target": "kopasker",
+      "reverse": false,
+      "paths": 0
+    },
+    {
+      "departure": "east85",
+      "target": "kopasker",
+      "reverse": true,
+      "paths": 0
+    },
+    {
+      "departure": "east85",
+      "target": "raufarhofn",
+      "reverse": false,
+      "paths": 0
+    },
+    {
+      "departure": "east85",
+      "target": "raufarhofn",
+      "reverse": true,
+      "paths": 0
+    },
+    {
+      "departure": "east85",
+      "target": "husavik",
+      "reverse": false,
+      "paths": 0
+    },
+    {
+      "departure": "east85",
+      "target": "husavik",
+      "reverse": true,
+      "paths": 0
+    },
+    {
+      "departure": "east85",
+      "target": "kaldakinn",
+      "reverse": false,
+      "paths": 0
+    },
+    {
+      "departure": "east85",
+      "target": "kaldakinn",
+      "reverse": true,
+      "paths": 0
+    },
+    {
+      "departure": "east85",
+      "target": "holasandur",
+      "reverse": false,
+      "paths": 0
+    },
+    {
+      "departure": "east85",
+      "target": "holasandur",
+      "reverse": true,
+      "paths": 0
+    },
+    {
+      "departure": "east85",
+      "target": "coast85",
+      "reverse": false,
+      "paths": 1
+    },
+    {
+      "departure": "east85",
+      "target": "coast85",
+      "reverse": true,
+      "paths": 1
+    }
+  ],
+  "detours": [
+    {
+      "from": "thorshofn",
+      "to": "kopasker",
+      "minimumM": 69821.91731041152,
+      "ringCandidates": 8,
+      "shortestRingM": 347100.87958063977,
+      "eligibleRing": 0
+    },
+    {
+      "from": "kopasker",
+      "to": "thorshofn",
+      "minimumM": 69821.91731041155,
+      "ringCandidates": 8,
+      "shortestRingM": 347100.87958063977,
+      "eligibleRing": 0
+    },
+    {
+      "from": "thorshofn",
+      "to": "raufarhofn",
+      "minimumM": 65702.18407943817,
+      "ringCandidates": 8,
+      "shortestRingM": 380315.180704086,
+      "eligibleRing": 0
+    },
+    {
+      "from": "raufarhofn",
+      "to": "thorshofn",
+      "minimumM": 65702.1840794382,
+      "ringCandidates": 8,
+      "shortestRingM": 380315.180704086,
+      "eligibleRing": 0
+    }
+  ]
+}
