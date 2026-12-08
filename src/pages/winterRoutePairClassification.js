@@ -158,6 +158,7 @@ export function isValidAkranesOption(from, to, option) {
 // cross-tier shape, never folded into `isWinterRouteDataPair`). Used so
 // the UI can reject a malformed/blended response, not just a missing one.
 export function identityKindFor(from, to) {
+  if (isNeskaupstadurPair(from,to)) return "neskaupstadur";
   if (isVopnafjordurPair(from,to)) return "vopnafjordur";
   if (isThorshofnPair(from,to)) return "thorshofn";
   if (isRaufarhofnPair(from,to)) return "raufarhofn";
@@ -395,3 +396,6 @@ export function isValidVopnafjordurOption(option) {
  if(suffix[0]==="local-ring")return suffix.length===4&&["south874","north870","south870","west85","east85"].includes(suffix[1])&&["kaldakinn","holasandur","coast85"].includes(suffix[2])&&["uncut","n-cut"].includes(suffix[3]);
  const rest=suffix.join(":");return rest.startsWith("husavik:")?isValidHusavikOption(rest):isValidAkureyriOption("akureyri:"+rest);
 }
+
+export function isNeskaupstadurPair(from,to){const other=from==="neskaupstadur"?to:to==="neskaupstadur"?from:null;return other==="vopnafjordur"||isVopnafjordurPair("vopnafjordur",other);}
+export function isValidNeskaupstadurOption(option){return typeof option==="string"&&/^neskaupstadur:[a-z0-9-]+(?::[a-z0-9-]+)*$/.test(option);}

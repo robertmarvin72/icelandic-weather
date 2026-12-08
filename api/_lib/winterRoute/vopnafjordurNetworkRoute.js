@@ -43,3 +43,5 @@ export function resolveVopnafjordurGeometry(from,to,option,opts=resolveVopnafjor
  return {...g,vopnafjordurVersion:opts.vopnafjordurVersion,geometryId:hash({base:g.geometryId,endpoint:opts.vopnafjordurVersion}),junctionVersion:`vopnafjordur-3182start:${option}:v1`};
 }
 export function vopnafjordurForecastPoints(ids){return snaefellsnesForecastPoints(ids,contextRegion());}
+
+export {contextRegion as loadVopnafjordurNetworkRegion};

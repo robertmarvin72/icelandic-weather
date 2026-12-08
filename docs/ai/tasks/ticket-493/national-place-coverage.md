@@ -1,14 +1,16 @@
 # #493 — Valstaðir og tengingar um landið
 
-## Gildandi framkvæmdarstaða — 2026-12-07
+## Gildandi framkvæmdarstaða — 2026-12-08
 
 Þessi uppfærsla gengur framar eldri vinnulista neðar. Heildarmarkmið er 56 eigandasamþykktir staðir úr server_data/winter-route-places.json. Gamli listinn frá 6. nóvember er rannsóknarsaga, ekki viðbótarumfang.
 
-**36 af56 eru almennir netstaðir**, tengdir íbáðaráttir. **Vík** er37.eigandastaðurinn íUI en hefur aðeins eldri Reykjavík→Vík stuðning. **19 af56 eru enn ekki íFrá/Til-listanum.** Flókalundur er viðbótarstaður utan56-listans: samtals38UI-staðir og37almennir netstaðir. Staðarval, veðurpunktur áleið og almenn Frá/Til-tenging eru aðskilin hugtök.
+**37 af56 eru almennir netstaðir**, tengdir íbáðaráttir. **Vík** er38.eigandastaðurinn íUI en hefur aðeins eldri Reykjavík→Vík stuðning. **18 af56 eru enn ekki íFrá/Til-listanum.** Flókalundur er viðbótarstaður utan56-listans: samtals39UI-staðir og38almennir netstaðir. Staðarval, veðurpunktur áleið og almenn Frá/Til-tenging eru aðskilin hugtök.
 
 Fyrri afhendingar: [Snæfellsnes](snaefellsnes-network/cc-report.md), 84 nýjar áttir/162 boðnar samsetningar, 456 focused próf og bounded stubbuð vafrapróf. [Akranes](akranes-network/cc-report.md) J1-v2 og [Borgarnes](borgarnes-network/cc-report.md) standa. Þessi tafla er stöðuyfirlit út frá núverandi kóða/skýrslum, ekki ný lifandi veður-/færðarprófun. DrivingAccess er áfram UNVERIFIED þar sem svo er skráð.
 
-Nýjast: [Vopnafjörður](vopnafjordur-network/cc-report.md),72nýjaráttir/190kostir og29IS/ENheiti. Samþykktur3707END=3182START=3671END,nativeZ32.8899,engin nývegagögn. Aðkomur umÞórshöfn ogVopnafjarðarheiði,báðar870/874localleiðir ogeittglobal100km. Reykjavík583,533kmcoastdefault/671,636kmumÞórshöfn-Kaldakinn.162focusedpróf,lint/build/IS-ENvafri ogstaðbundiðgeometry/data meðveðri/færð græn. Maxnýttspápunktabil158,822km sýntíUI;eldrigötstanda. 2856eldri identity/lengdir/pointIds óbreytt. Ein loka-fullcoverage5242/5242próf í280/280skrám PASS með2workers,1436,51s. EiginPASS/CLOSED undirlotu; eigandi staðfesti „Virkar“ 2026-12-08.51selections/55af56meðvaliðhnitóbreytt.
+Nýjast: [Neskaupstaður](neskaupstadur-network/cc-report.md),74nýjaráttir/126kostir/einnpunktur. Selected2832START=3320END,nativeZ:null;8retained-tier0línur umNorðfjarðargöng,afmörkuð local-MVP-stefnuforsenda1both/5forward. Innrijoints0m/R1mót2,543mm.137focusedpróf,3046eldri identities/lengdir/punktar,lint/build/IS-ENvafri ograunstaðbundin veður/færð græn. Ein fullcoverage5339PASS/2eldriFAILaf5341; sömu2skrár18/18PASS meðcoverageeinangrað,óbreyttpróf/tímamörk. Ekki allgrænfullkeyrsla. Eigin PASS/CLOSED undirlotu; eigandi staðfesti „Þetta virkar“ 2026-12-08. Maxnýttspápunktabil130,639km sýntíUI;eldrigötstanda.51selections/55af56hnitóbreytt.
+
+Fyrri lota: [Vopnafjörður](vopnafjordur-network/cc-report.md),72nýjaráttir/190kostir og29IS/ENheiti. Samþykktur3707END=3182START=3671END,nativeZ32.8899,engin nývegagögn. Aðkomur umÞórshöfn ogVopnafjarðarheiði,báðar870/874localleiðir ogeittglobal100km. Reykjavík583,533kmcoastdefault/671,636kmumÞórshöfn-Kaldakinn.162focusedpróf,lint/build/IS-ENvafri ogstaðbundiðgeometry/data meðveðri/færð græn. Maxnýttspápunktabil158,822km sýntíUI;eldrigötstanda. 2856eldri identity/lengdir/pointIds óbreytt. Ein loka-fullcoverage5242/5242próf í280/280skrám PASS með2workers,1436,51s. EiginPASS/CLOSED undirlotu; eigandi staðfesti „Virkar“ 2026-12-08.51selections/55af56meðvaliðhnitóbreytt.
 
 Fyrri lota: [Þórshöfn](thorshofn-network/cc-report.md),70nýjaráttir/364kostir. Eigandasamþykktur3508END=3259START áNorðausturvegi85 sunnanbæjarins,nativeZ:null; enginnnýrvegur. Vestur/Þistilfjörður og austur/Brekknaheiði,3ringaðkomur og Melrakkasléttukostir innan einsglobal100km.53IS/ENleiðarheiti,raunhandlers/vafrapróf og staðbundiðgeometry/data meðveðri/færð græn. Maxnýttspápunktabil181,283km sýntíUI;eldriKópaskers/Raufarhafnargöt standa. 2492eldri identity/lengdir/pointIds óbreytt. Loka-fullcoverage5118/5118próf í279/279skrám PASS með2workers,1149,35s,einfullkeyrsla;fyrriKópaskersprófgræn. EiginPASS/CLOSED undirlotu; eigandi staðfesti „Virkar“ 2026-12-08.51skráðstaðarvöl,55af56meðvaliðhnit;aðeinsKeflavíkbæróvalinn.
 
@@ -76,7 +78,7 @@ Fyrri lota: [Skagaströnd](skagastrond-network/cc-report.md),48nýjaráttir/82ko
 | Vopnafjörður | vopnafjordur | Almennur netstaður, báðar áttir við hina36;aðkomur umÞórshöfn/Vopnafjarðarheiði/global100km;gisinpunktspá |
 | Egilsstaðir | egilsstadir | Almennur netstaður, báðar áttir við hina36 |
 | Seyðisfjörður | seydisfjordur | Almennur netstaður, báðar áttir við hina36 |
-| Neskaupstaður | neskaupstadur | Óinnleitt í Frá/Til |
+| Neskaupstaður | neskaupstadur | Almennur netstaður við hina37 íbáðaráttir um Norðfjarðargöng; eigin PASS og samþykki eiganda 2026-12-08 |
 | Eskifjörður | eskifjordur | Óinnleitt í Frá/Til |
 | Reyðarfjörður | reydarfjordur | Óinnleitt í Frá/Til |
 | Fáskrúðsfjörður | faskrudsfjordur | Óinnleitt í Frá/Til |
@@ -93,7 +95,7 @@ Fyrri lota: [Skagaströnd](skagastrond-network/cc-report.md),48nýjaráttir/82ko
 | Flúðir | fludir | Óinnleitt í Frá/Til |
 | Laugarvatn | laugarvatn | Óinnleitt í Frá/Til |
 
-Ekki loka #493 með þessari töflu eða afmörkuðu svæðis-PASS. Vík og staðirnir 19 halda áfram sem ólokin netþekja; eigandi ræður lokun miðans.
+Ekki loka #493 með þessari töflu eða afmörkuðu svæðis-PASS. Vík og staðirnir 18 halda áfram sem ólokin netþekja; eigandi ræður lokun miðans.
 
 ---
 

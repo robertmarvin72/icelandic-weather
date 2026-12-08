@@ -1,0 +1,44 @@
+[
+  {
+    "from": "neskaupstadur",
+    "to": "egilsstadir",
+    "geometryStatus": 200,
+    "dataStatus": 200,
+    "option": "neskaupstadur:akureyri:via-akureyri",
+    "lengthM": 65131.71014121641,
+    "forecast": true,
+    "road": true,
+    "points": [
+      "neskaupstadur-route",
+      "fagridalur-route",
+      "egilsstadir-route"
+    ]
+  },
+  {
+    "from": "neskaupstadur",
+    "to": "reykjavik-raudavatn",
+    "geometryStatus": 200,
+    "dataStatus": 200,
+    "option": "neskaupstadur:akureyri:via-akureyri",
+    "lengthM": 671965.9482100985,
+    "forecast": true,
+    "road": true,
+    "points": [
+      "neskaupstadur-route",
+      "breiddalsvik-route",
+      "djupivogur-route",
+      "thvotta-route",
+      "hvalnes-route",
+      "hofn-route",
+      "fagurholsmyri-route",
+      "kirkjubaejarklaustur-route",
+      "nupsstadur-route",
+      "myrdalssandur-route",
+      "steinar-route",
+      "hvolsvollur-route",
+      "selfoss-route",
+      "hellisheidi-west-route",
+      "raudavatn-route"
+    ]
+  }
+]

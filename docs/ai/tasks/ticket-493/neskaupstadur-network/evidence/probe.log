@@ -1,0 +1,346 @@
+{
+  "anchor": {
+    "sourceId": 3320,
+    "vertexIndex": 19,
+    "objectid": 4329,
+    "nativeXY": {
+      "placeId": "neskaupstadur",
+      "x": 747614.5396229285,
+      "y": 526765.0622534915,
+      "z": 0
+    },
+    "nativeZ": null
+  },
+  "ringJunction": {
+    "regionSourceId": 2812,
+    "vertexIndex": 0,
+    "ringSourceId": 2553,
+    "alsoRingSourceId": 2813,
+    "gapM": 0.0025429254605042646
+  },
+  "roundabout": {
+    "sourceId": 2831,
+    "objectid": 3519,
+    "actualLiteralJoins": [
+      {
+        "fromSource": 2864,
+        "fromIndex": 2,
+        "toSource": 2831,
+        "toIndex": 2,
+        "gapM": 0
+      },
+      {
+        "fromSource": 2831,
+        "fromIndex": 4,
+        "toSource": 2812,
+        "toIndex": 3,
+        "gapM": 0
+      }
+    ],
+    "endpointDiagnosticsNotUsedForConnectivity": {
+      "west2812End": {
+        "nearestStoredVertex": {
+          "index": 6,
+          "distanceM": 0.5257239323279977
+        },
+        "nearestSegmentDiagnostic": {
+          "fromIndex": 5,
+          "toIndex": 6,
+          "t": 0.7044034675974856,
+          "distanceM": 0.000020654731796636132
+        }
+      },
+      "east2864Start": {
+        "nearestStoredVertex": {
+          "index": 1,
+          "distanceM": 1.331268255056103
+        },
+        "nearestSegmentDiagnostic": {
+          "fromIndex": 0,
+          "toIndex": 1,
+          "t": 0.9441414696260552,
+          "distanceM": 0.7253849804191653
+        }
+      }
+    }
+  },
+  "fullLocal": {
+    "status": "geometry_only",
+    "lengthM": 35664.185610096414,
+    "slices": [
+      {
+        "sourceId": 3320,
+        "idbutur": 911420037,
+        "tier": 0,
+        "fromIndex": 19,
+        "toIndex": 0,
+        "direction": "reverse",
+        "evidenceRef": "docs/ai/tasks/ticket-501/owner-packages-2026-11-19/vegagerdin-ids/Vegagerdin-faerdferlar-WGS84.geojson#IDFERILL=3320&OBJECTID=4329&tier=0",
+        "lengthM": 6001.360476586998,
+        "fromXY": {
+          "x": 747614.5396229285,
+          "y": 526765.0622534915,
+          "z": 0
+        },
+        "toXY": {
+          "x": 742856.6290817633,
+          "y": 523385.9889681656,
+          "z": 0
+        }
+      },
+      {
+        "sourceId": 3319,
+        "idbutur": 911420037,
+        "tier": 0,
+        "fromIndex": 14,
+        "toIndex": 0,
+        "direction": "reverse",
+        "evidenceRef": "docs/ai/tasks/ticket-501/owner-packages-2026-11-19/vegagerdin-ids/Vegagerdin-faerdferlar-WGS84.geojson#IDFERILL=3319&OBJECTID=4247&tier=0",
+        "lengthM": 4685.676297582603,
+        "fromXY": {
+          "x": 742856.6290817633,
+          "y": 523385.9889681656,
+          "z": 23.5235
+        },
+        "toXY": {
+          "x": 738261.4836931485,
+          "y": 523520.09197652247,
+          "z": 125.942
+        }
+      },
+      {
+        "sourceId": 2722,
+        "idbutur": 911240037,
+        "tier": 0,
+        "fromIndex": 18,
+        "toIndex": 0,
+        "direction": "reverse",
+        "evidenceRef": "docs/ai/tasks/ticket-501/owner-packages-2026-11-19/vegagerdin-ids/Vegagerdin-faerdferlar-WGS84.geojson#IDFERILL=2722&OBJECTID=3480&tier=0",
+        "lengthM": 7908.199102806565,
+        "fromXY": {
+          "x": 738261.4836931485,
+          "y": 523520.09197652247,
+          "z": 125.942
+        },
+        "toXY": {
+          "x": 732397.9739737976,
+          "y": 518329.457906852,
+          "z": 14.483
+        }
+      },
+      {
+        "sourceId": 19522,
+        "idbutur": 911420037,
+        "tier": 0,
+        "fromIndex": 8,
+        "toIndex": 0,
+        "direction": "reverse",
+        "evidenceRef": "docs/ai/tasks/ticket-501/owner-packages-2026-11-19/vegagerdin-ids/Vegagerdin-faerdferlar-WGS84.geojson#IDFERILL=19522&OBJECTID=4210&tier=0",
+        "lengthM": 1258.5730798570094,
+        "fromXY": {
+          "x": 732397.9739737976,
+          "y": 518329.457906852,
+          "z": 14.483
+        },
+        "toXY": {
+          "x": 732991.1650049526,
+          "y": 517315.83733011456,
+          "z": 4.145
+        }
+      },
+      {
+        "sourceId": 2799,
+        "idbutur": 911230037,
+        "tier": 0,
+        "fromIndex": 51,
+        "toIndex": 0,
+        "direction": "reverse",
+        "evidenceRef": "docs/ai/tasks/ticket-501/owner-packages-2026-11-19/vegagerdin-ids/Vegagerdin-faerdferlar-WGS84.geojson#IDFERILL=2799&OBJECTID=3453&tier=0",
+        "lengthM": 12223.626023321007,
+        "fromXY": {
+          "x": 732991.1650049526,
+          "y": 517315.83733011456,
+          "z": 0
+        },
+        "toXY": {
+          "x": 726259.72996738,
+          "y": 512115.1924814959,
+          "z": 0
+        }
+      },
+      {
+        "sourceId": 2864,
+        "idbutur": 911430037,
+        "tier": 0,
+        "fromIndex": 14,
+        "toIndex": 2,
+        "direction": "reverse",
+        "evidenceRef": "docs/ai/tasks/ticket-501/owner-packages-2026-11-19/vegagerdin-ids/Vegagerdin-faerdferlar-WGS84.geojson#IDFERILL=2864&OBJECTID=4458&tier=0",
+        "lengthM": 2317.9647991952934,
+        "fromXY": {
+          "x": 726259.72996738,
+          "y": 512115.1924814959,
+          "z": 0
+        },
+        "toXY": {
+          "x": 724030.8343603995,
+          "y": 512067.6603597603,
+          "z": 0
+        }
+      },
+      {
+        "sourceId": 2831,
+        "idbutur": 911430037,
+        "tier": 0,
+        "fromIndex": 2,
+        "toIndex": 4,
+        "direction": "forward",
+        "evidenceRef": "docs/ai/tasks/ticket-501/owner-packages-2026-11-19/vegagerdin-ids/Vegagerdin-faerdferlar-WGS84.geojson#IDFERILL=2831&OBJECTID=3519&tier=0",
+        "lengthM": 48.082590758136746,
+        "fromXY": {
+          "x": 724030.8343603995,
+          "y": 512067.6603597603,
+          "z": 0
+        },
+        "toXY": {
+          "x": 723997.0203341091,
+          "y": 512071.21418953966,
+          "z": 0
+        }
+      },
+      {
+        "sourceId": 2812,
+        "idbutur": 911430037,
+        "tier": 0,
+        "fromIndex": 3,
+        "toIndex": 0,
+        "direction": "reverse",
+        "evidenceRef": "docs/ai/tasks/ticket-501/owner-packages-2026-11-19/vegagerdin-ids/Vegagerdin-faerdferlar-WGS84.geojson#IDFERILL=2812&OBJECTID=3563&tier=0",
+        "lengthM": 1220.703239988795,
+        "fromXY": {
+          "x": 723997.0203341091,
+          "y": 512071.21418953966,
+          "z": 0
+        },
+        "toXY": {
+          "x": 722850.6187235832,
+          "y": 511691.7725428161,
+          "z": 0
+        }
+      }
+    ],
+    "usedJoins": [
+      {
+        "fromSource": 3320,
+        "fromIndex": 0,
+        "toSource": 3319,
+        "toIndex": 14,
+        "gapM": 0
+      },
+      {
+        "fromSource": 3319,
+        "fromIndex": 0,
+        "toSource": 2722,
+        "toIndex": 18,
+        "gapM": 0
+      },
+      {
+        "fromSource": 2722,
+        "fromIndex": 0,
+        "toSource": 19522,
+        "toIndex": 8,
+        "gapM": 0
+      },
+      {
+        "fromSource": 19522,
+        "fromIndex": 0,
+        "toSource": 2799,
+        "toIndex": 51,
+        "gapM": 0
+      },
+      {
+        "fromSource": 2799,
+        "fromIndex": 0,
+        "toSource": 2864,
+        "toIndex": 14,
+        "gapM": 0
+      },
+      {
+        "fromSource": 2864,
+        "fromIndex": 2,
+        "toSource": 2831,
+        "toIndex": 2,
+        "gapM": 0
+      },
+      {
+        "fromSource": 2831,
+        "fromIndex": 4,
+        "toSource": 2812,
+        "toIndex": 3,
+        "gapM": 0
+      }
+    ]
+  },
+  "connectedEastPart": {
+    "status": "geometry_only",
+    "lengthM": 34403.80024773875,
+    "sourceIds": [
+      3320,
+      3319,
+      2722,
+      19522,
+      2799,
+      2864,
+      2831,
+      2864
+    ]
+  }
+}
+{
+  "ringSamples": [
+    {
+      "to": "egilsstadir",
+      "offered": [
+        {
+          "policy": "uncut",
+          "km": 65.13171014121642
+        }
+      ]
+    },
+    {
+      "to": "seydisfjordur",
+      "offered": [
+        {
+          "policy": "uncut",
+          "km": 89.28057102215857
+        }
+      ]
+    },
+    {
+      "to": "reykjavik-raudavatn",
+      "offered": [
+        {
+          "policy": "uncut",
+          "km": 671.9659482100985
+        },
+        {
+          "policy": "n-cut",
+          "km": 680.6768061293482
+        }
+      ]
+    },
+    {
+      "to": "selfoss",
+      "offered": [
+        {
+          "policy": "uncut",
+          "km": 626.8641387074957
+        },
+        {
+          "policy": "n-cut",
+          "km": 725.6589450893816
+        }
+      ]
+    }
+  ]
+}

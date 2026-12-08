@@ -53,7 +53,7 @@ function junctions(region,ring) {
  return {name,local,ring:r};
  });
 }
-export function composeThorshofnRetainedEndpoint(from,to,region,ds,contextForApproach) {
+export function composeThorshofnRetainedEndpoint(from,to,region,ds,contextForApproach,retainedRingTarget=null) {
  const prefix=region.endpoint.placeId,forward=from===prefix,other=forward?to:from,candidates=new Map(),js=junctions(region,ds.ring);
  const target=other==="thorshofn"?loadThorshofnRegionDataset():other==="raufarhofn"?loadRaufarhofnRegionDataset():other==="kopasker"?loadKopaskerRegionDataset():other==="husavik"?loadHusavikRegionDataset():null;
  for(const [departure,d]of Object.entries(region.departures)){
@@ -74,6 +74,15 @@ export function composeThorshofnRetainedEndpoint(from,to,region,ds,contextForApp
       const rl={tier:2,result:rg},g=assembleSnaefellsnesLegs(forward?[l,rl,tl]:[tl,rl,l]);
       if(g)candidates.set(`${optionPrefix}:local-ring:${td}:${tj.name}:${policy}`,g);
      }
+    }
+    continue;
+   }
+   if(retainedRingTarget){
+    for(const [policy,fn]of [["uncut",composeSouthViaNCut],["n-cut",composeNorthViaNCut]]){
+     const raw=fn(forward?j.ring:retainedRingTarget,forward?retainedRingTarget:j.ring,ds.ring);
+     if(raw.status!=="geometry_only")continue;
+     const ringLeg={tier:2,result:raw},g=assembleSnaefellsnesLegs(forward?[l,ringLeg]:[ringLeg,l]);
+     if(g)candidates.set(`${optionPrefix}:${policy}`,g);
     }
     continue;
    }

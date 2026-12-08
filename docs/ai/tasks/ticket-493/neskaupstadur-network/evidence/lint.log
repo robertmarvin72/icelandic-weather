@@ -1,0 +1,14 @@
+
+> iceland-weather@0.0.0 lint
+> eslint .
+
+
+C:\Users\Notandi\forritun\icelandic-weather\api\_lib\winterRoute\neskaupstadurNetworkRoute.test.js
+  3:8   error  'fs' is defined but never used. Allowed unused vars must match /^[A-Z_]/u                   no-unused-vars
+  4:8   error  'crypto' is defined but never used. Allowed unused vars must match /^[A-Z_]/u               no-unused-vars
+  7:9   error  'loadGeometryDataset' is defined but never used. Allowed unused vars must match /^[A-Z_]/u  no-unused-vars
+  9:32  error  'clientPair' is defined but never used. Allowed unused vars must match /^[A-Z_]/u           no-unused-vars
+  9:43  error  'identityKindFor' is defined but never used. Allowed unused vars must match /^[A-Z_]/u      no-unused-vars
+
+✖ 5 problems (5 errors, 0 warnings)
+

@@ -1,0 +1,50 @@
+
+> iceland-weather@0.0.0 test:coverage
+> vitest run --coverage --maxWorkers=2
+
+
+ RUN  v4.1.10 C:/Users/Notandi/forritun/icelandic-weather
+      Coverage enabled with v8
+
+ ❯ api/_lib/winterRoute/saudarkrokurNetworkRoute.test.js (9 tests | 1 failed) 10195623ms
+     × marked cache-hit/both request orders retain correct lat/lon/elevation/series for ring and Snæfellsnes 10172574ms
+ ❯ api/_lib/winterRoute/varmahlidNetworkRoute.test.js (9 tests | 1 failed) 10199694ms
+     × all52 reach the real geometry handler/frontend with correct points, seams and 100km policy 10183698ms
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  api/_lib/winterRoute/saudarkrokurNetworkRoute.test.js > Saudarkrokur general endpoint > marked cache-hit/both request orders retain correct lat/lon/elevation/series for ring and Snæfellsnes
+AssertionError: expected 135 to be 132 // Object.is equality
+
+- Expected
++ Received
+
+- 132
++ 135
+
+ ❯ api/_lib/winterRoute/saudarkrokurNetworkRoute.test.js:109:354
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  api/_lib/winterRoute/varmahlidNetworkRoute.test.js > Varmahlid general endpoint > all52 reach the real geometry handler/frontend with correct points, seams and 100km policy
+Error: Test timed out in 60000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ api/_lib/winterRoute/varmahlidNetworkRoute.test.js:55:4
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed | 279 passed (281)
+      Tests  2 failed | 5339 passed (5341)
+   Start at  19:26:12
+   Duration  11453.85s (transform 5.50s, setup 58.68s, import 52.88s, tests 22437.78s, environment 289.21s)
+

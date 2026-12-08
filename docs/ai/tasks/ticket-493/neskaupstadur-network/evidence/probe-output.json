@@ -1,0 +1,816 @@
+{
+  "status": "RETAINED_NATIVE_CHAIN_FOUND",
+  "source": {
+    "file": "docs/ai/tasks/ticket-501/owner-packages-2026-11-19/vegagerdin-ids/Vegagerdin-faerdferlar-WGS84.geojson",
+    "sha256": "cab197ad1bdff7d020a782418bb7dfbd7f44297d1e3875d13c36a8a9f57488f2"
+  },
+  "selected": {
+    "status": "SELECTED_PRODUCT_APPROACH",
+    "selection_basis": "MAP_PRODUCT_APPROVED_VIA_PROMPT",
+    "source": {
+      "database": "acquisition-raw",
+      "idferill": 2832,
+      "stored_field": "start",
+      "file": "docs/ai/tasks/ticket-500/acquisition/samples/raw-BATCH-6.json",
+      "sha256": "ae33e4644b94abc363514507522af5feaf3b4f9a829dce05db16f75c34800c7e",
+      "objectid": 5114,
+      "tier": -1
+    },
+    "wgs84": {
+      "latitude": 65.14719331,
+      "longitude": -13.71556128,
+      "crs": "EPSG:4326"
+    },
+    "access_status": "EXACT_GAP",
+    "approach_is": "Punktur á Strandgötu við vestari byggð í Neskaupstað.",
+    "approach_en": "Point on Strandgata at the western part of the settlement in Neskaupstaður.",
+    "map_recommendation_reason": "Vörupunktur valinn eftir Ripley kortaskoðun (MAP_PRODUCT_APPROVED_VIA_PROMPT); retained source-hnútur IDFERILL 2832 (OBJECTID 5114, tier -1, start). Kortastoð er fyrir vöruval, ekki staðfesting á ytri graph-tengingu, akstursstefnu eða bæjarmörkum. Access_status EXACT_GAP.",
+    "map_reference": "docs/ai/tasks/ticket-500/remaining-map-selection/map-review.md",
+    "map_observation": {
+      "source_role": "RIPLEY_VISUAL_CHECK",
+      "url": "https://www.openstreetmap.org/?mlat=65.14719331&mlon=-13.71556128#map=15/65.148/-13.709",
+      "observation": "Við Strandgötu92 og Urðarteigsbyggð; ekki ferjubryggjuendi hinum megin."
+    }
+  },
+  "rawSelected": {
+    "objectid": 5114,
+    "tier": -1,
+    "vertices": 22
+  },
+  "ownerSelected": {
+    "objectid": 3520,
+    "tier": 0,
+    "vertices": 9
+  },
+  "candidateRuntimeAnchor": {
+    "sourceId": 3320,
+    "vertexIndex": 19,
+    "objectid": 4329,
+    "nativeXY": {
+      "placeId": "neskaupstadur",
+      "x": 747614.5396229285,
+      "y": 526765.0622534915,
+      "z": 0
+    },
+    "nativeZ": null
+  },
+  "lineSummary": [
+    {
+      "sourceId": 3320,
+      "objectid": 4329,
+      "tier": 0,
+      "vertices": 20,
+      "idbutur": 911420037,
+      "veghluti": 1
+    },
+    {
+      "sourceId": 3319,
+      "objectid": 4247,
+      "tier": 0,
+      "vertices": 15,
+      "idbutur": 911420037,
+      "veghluti": 1
+    },
+    {
+      "sourceId": 2722,
+      "objectid": 3480,
+      "tier": 0,
+      "vertices": 19,
+      "idbutur": 911240037,
+      "veghluti": 1
+    },
+    {
+      "sourceId": 19522,
+      "objectid": 4210,
+      "tier": 0,
+      "vertices": 9,
+      "idbutur": 911420037,
+      "veghluti": 1
+    },
+    {
+      "sourceId": 2799,
+      "objectid": 3453,
+      "tier": 0,
+      "vertices": 52,
+      "idbutur": 911230037,
+      "veghluti": 1
+    },
+    {
+      "sourceId": 2864,
+      "objectid": 4458,
+      "tier": 0,
+      "vertices": 15,
+      "idbutur": 911430037,
+      "veghluti": 1
+    },
+    {
+      "sourceId": 2831,
+      "objectid": 3519,
+      "tier": 0,
+      "vertices": 8,
+      "idbutur": 911430037,
+      "veghluti": 5
+    },
+    {
+      "sourceId": 2812,
+      "objectid": 3563,
+      "tier": 0,
+      "vertices": 6,
+      "idbutur": 911430037,
+      "veghluti": 1
+    }
+  ],
+  "seams": [
+    {
+      "a": 3320,
+      "ai": 0,
+      "b": 3319,
+      "bi": -1,
+      "gapM": 0,
+      "sourceZ": [
+        0,
+        23.5235
+      ]
+    },
+    {
+      "a": 3319,
+      "ai": 0,
+      "b": 2722,
+      "bi": -1,
+      "gapM": 0,
+      "sourceZ": [
+        125.942,
+        125.942
+      ]
+    },
+    {
+      "a": 2722,
+      "ai": 0,
+      "b": 19522,
+      "bi": -1,
+      "gapM": 0,
+      "sourceZ": [
+        14.483,
+        14.483
+      ]
+    },
+    {
+      "a": 19522,
+      "ai": 0,
+      "b": 2799,
+      "bi": -1,
+      "gapM": 0,
+      "sourceZ": [
+        4.145,
+        0
+      ]
+    },
+    {
+      "a": 2799,
+      "ai": 0,
+      "b": 2864,
+      "bi": -1,
+      "gapM": 0,
+      "sourceZ": [
+        0,
+        0
+      ]
+    }
+  ],
+  "ringJunction": {
+    "regionSourceId": 2812,
+    "vertexIndex": 0,
+    "ringSourceId": 2553,
+    "alsoRingSourceId": 2813,
+    "gapM": 0.0025429254605042646
+  },
+  "roundabout": {
+    "sourceId": 2831,
+    "objectid": 3519,
+    "actualLiteralJoins": [
+      {
+        "fromSource": 2864,
+        "fromIndex": 2,
+        "toSource": 2831,
+        "toIndex": 2,
+        "gapM": 0
+      },
+      {
+        "fromSource": 2831,
+        "fromIndex": 4,
+        "toSource": 2812,
+        "toIndex": 3,
+        "gapM": 0
+      }
+    ],
+    "endpointDiagnosticsNotUsedForConnectivity": {
+      "west2812End": {
+        "nearestStoredVertex": {
+          "index": 6,
+          "distanceM": 0.5257239323279977
+        },
+        "nearestSegmentDiagnostic": {
+          "fromIndex": 5,
+          "toIndex": 6,
+          "t": 0.7044034675974856,
+          "distanceM": 0.000020654731796636132
+        }
+      },
+      "east2864Start": {
+        "nearestStoredVertex": {
+          "index": 1,
+          "distanceM": 1.331268255056103
+        },
+        "nearestSegmentDiagnostic": {
+          "fromIndex": 0,
+          "toIndex": 1,
+          "t": 0.9441414696260552,
+          "distanceM": 0.7253849804191653
+        }
+      }
+    }
+  },
+  "fullLocal": {
+    "status": "geometry_only",
+    "lengthM": 35664.185610096414,
+    "slices": [
+      {
+        "sourceId": 3320,
+        "idbutur": 911420037,
+        "tier": 0,
+        "fromIndex": 19,
+        "toIndex": 0,
+        "direction": "reverse",
+        "evidenceRef": "docs/ai/tasks/ticket-501/owner-packages-2026-11-19/vegagerdin-ids/Vegagerdin-faerdferlar-WGS84.geojson#IDFERILL=3320&OBJECTID=4329&tier=0",
+        "lengthM": 6001.360476586998,
+        "fromXY": {
+          "x": 747614.5396229285,
+          "y": 526765.0622534915,
+          "z": 0
+        },
+        "toXY": {
+          "x": 742856.6290817633,
+          "y": 523385.9889681656,
+          "z": 0
+        }
+      },
+      {
+        "sourceId": 3319,
+        "idbutur": 911420037,
+        "tier": 0,
+        "fromIndex": 14,
+        "toIndex": 0,
+        "direction": "reverse",
+        "evidenceRef": "docs/ai/tasks/ticket-501/owner-packages-2026-11-19/vegagerdin-ids/Vegagerdin-faerdferlar-WGS84.geojson#IDFERILL=3319&OBJECTID=4247&tier=0",
+        "lengthM": 4685.676297582603,
+        "fromXY": {
+          "x": 742856.6290817633,
+          "y": 523385.9889681656,
+          "z": 23.5235
+        },
+        "toXY": {
+          "x": 738261.4836931485,
+          "y": 523520.09197652247,
+          "z": 125.942
+        }
+      },
+      {
+        "sourceId": 2722,
+        "idbutur": 911240037,
+        "tier": 0,
+        "fromIndex": 18,
+        "toIndex": 0,
+        "direction": "reverse",
+        "evidenceRef": "docs/ai/tasks/ticket-501/owner-packages-2026-11-19/vegagerdin-ids/Vegagerdin-faerdferlar-WGS84.geojson#IDFERILL=2722&OBJECTID=3480&tier=0",
+        "lengthM": 7908.199102806565,
+        "fromXY": {
+          "x": 738261.4836931485,
+          "y": 523520.09197652247,
+          "z": 125.942
+        },
+        "toXY": {
+          "x": 732397.9739737976,
+          "y": 518329.457906852,
+          "z": 14.483
+        }
+      },
+      {
+        "sourceId": 19522,
+        "idbutur": 911420037,
+        "tier": 0,
+        "fromIndex": 8,
+        "toIndex": 0,
+        "direction": "reverse",
+        "evidenceRef": "docs/ai/tasks/ticket-501/owner-packages-2026-11-19/vegagerdin-ids/Vegagerdin-faerdferlar-WGS84.geojson#IDFERILL=19522&OBJECTID=4210&tier=0",
+        "lengthM": 1258.5730798570094,
+        "fromXY": {
+          "x": 732397.9739737976,
+          "y": 518329.457906852,
+          "z": 14.483
+        },
+        "toXY": {
+          "x": 732991.1650049526,
+          "y": 517315.83733011456,
+          "z": 4.145
+        }
+      },
+      {
+        "sourceId": 2799,
+        "idbutur": 911230037,
+        "tier": 0,
+        "fromIndex": 51,
+        "toIndex": 0,
+        "direction": "reverse",
+        "evidenceRef": "docs/ai/tasks/ticket-501/owner-packages-2026-11-19/vegagerdin-ids/Vegagerdin-faerdferlar-WGS84.geojson#IDFERILL=2799&OBJECTID=3453&tier=0",
+        "lengthM": 12223.626023321007,
+        "fromXY": {
+          "x": 732991.1650049526,
+          "y": 517315.83733011456,
+          "z": 0
+        },
+        "toXY": {
+          "x": 726259.72996738,
+          "y": 512115.1924814959,
+          "z": 0
+        }
+      },
+      {
+        "sourceId": 2864,
+        "idbutur": 911430037,
+        "tier": 0,
+        "fromIndex": 14,
+        "toIndex": 2,
+        "direction": "reverse",
+        "evidenceRef": "docs/ai/tasks/ticket-501/owner-packages-2026-11-19/vegagerdin-ids/Vegagerdin-faerdferlar-WGS84.geojson#IDFERILL=2864&OBJECTID=4458&tier=0",
+        "lengthM": 2317.9647991952934,
+        "fromXY": {
+          "x": 726259.72996738,
+          "y": 512115.1924814959,
+          "z": 0
+        },
+        "toXY": {
+          "x": 724030.8343603995,
+          "y": 512067.6603597603,
+          "z": 0
+        }
+      },
+      {
+        "sourceId": 2831,
+        "idbutur": 911430037,
+        "tier": 0,
+        "fromIndex": 2,
+        "toIndex": 4,
+        "direction": "forward",
+        "evidenceRef": "docs/ai/tasks/ticket-501/owner-packages-2026-11-19/vegagerdin-ids/Vegagerdin-faerdferlar-WGS84.geojson#IDFERILL=2831&OBJECTID=3519&tier=0",
+        "lengthM": 48.082590758136746,
+        "fromXY": {
+          "x": 724030.8343603995,
+          "y": 512067.6603597603,
+          "z": 0
+        },
+        "toXY": {
+          "x": 723997.0203341091,
+          "y": 512071.21418953966,
+          "z": 0
+        }
+      },
+      {
+        "sourceId": 2812,
+        "idbutur": 911430037,
+        "tier": 0,
+        "fromIndex": 3,
+        "toIndex": 0,
+        "direction": "reverse",
+        "evidenceRef": "docs/ai/tasks/ticket-501/owner-packages-2026-11-19/vegagerdin-ids/Vegagerdin-faerdferlar-WGS84.geojson#IDFERILL=2812&OBJECTID=3563&tier=0",
+        "lengthM": 1220.703239988795,
+        "fromXY": {
+          "x": 723997.0203341091,
+          "y": 512071.21418953966,
+          "z": 0
+        },
+        "toXY": {
+          "x": 722850.6187235832,
+          "y": 511691.7725428161,
+          "z": 0
+        }
+      }
+    ],
+    "usedJoins": [
+      {
+        "fromSource": 3320,
+        "fromIndex": 0,
+        "toSource": 3319,
+        "toIndex": 14,
+        "gapM": 0
+      },
+      {
+        "fromSource": 3319,
+        "fromIndex": 0,
+        "toSource": 2722,
+        "toIndex": 18,
+        "gapM": 0
+      },
+      {
+        "fromSource": 2722,
+        "fromIndex": 0,
+        "toSource": 19522,
+        "toIndex": 8,
+        "gapM": 0
+      },
+      {
+        "fromSource": 19522,
+        "fromIndex": 0,
+        "toSource": 2799,
+        "toIndex": 51,
+        "gapM": 0
+      },
+      {
+        "fromSource": 2799,
+        "fromIndex": 0,
+        "toSource": 2864,
+        "toIndex": 14,
+        "gapM": 0
+      },
+      {
+        "fromSource": 2864,
+        "fromIndex": 2,
+        "toSource": 2831,
+        "toIndex": 2,
+        "gapM": 0
+      },
+      {
+        "fromSource": 2831,
+        "fromIndex": 4,
+        "toSource": 2812,
+        "toIndex": 3,
+        "gapM": 0
+      }
+    ]
+  },
+  "connectedEastPart": {
+    "status": "geometry_only",
+    "lengthM": 34403.80024773875,
+    "sourceIds": [
+      3320,
+      3319,
+      2722,
+      19522,
+      2799,
+      2864,
+      2831,
+      2864
+    ]
+  },
+  "proposedPolicy": {
+    "policyVersion": "PROPOSED_NESKAUPSTADUR_92_ROLE_POLICY_v1",
+    "rules": [
+      {
+        "sourceId": 3320,
+        "tier": 0,
+        "direction": "both",
+        "directionBasis": "PROPOSED_LOCAL_MVP_ASSUMPTION_FROM_RETAINED_VEGHLUTI"
+      },
+      {
+        "sourceId": 3319,
+        "tier": 0,
+        "direction": "both",
+        "directionBasis": "PROPOSED_LOCAL_MVP_ASSUMPTION_FROM_RETAINED_VEGHLUTI"
+      },
+      {
+        "sourceId": 2722,
+        "tier": 0,
+        "direction": "both",
+        "directionBasis": "PROPOSED_LOCAL_MVP_ASSUMPTION_FROM_RETAINED_VEGHLUTI"
+      },
+      {
+        "sourceId": 19522,
+        "tier": 0,
+        "direction": "both",
+        "directionBasis": "PROPOSED_LOCAL_MVP_ASSUMPTION_FROM_RETAINED_VEGHLUTI"
+      },
+      {
+        "sourceId": 2799,
+        "tier": 0,
+        "direction": "both",
+        "directionBasis": "PROPOSED_LOCAL_MVP_ASSUMPTION_FROM_RETAINED_VEGHLUTI"
+      },
+      {
+        "sourceId": 2864,
+        "tier": 0,
+        "direction": "both",
+        "directionBasis": "PROPOSED_LOCAL_MVP_ASSUMPTION_FROM_RETAINED_VEGHLUTI"
+      },
+      {
+        "sourceId": 2831,
+        "tier": 0,
+        "direction": "forward",
+        "directionBasis": "PROPOSED_LOCAL_MVP_ASSUMPTION_FROM_RETAINED_VEGHLUTI"
+      },
+      {
+        "sourceId": 2812,
+        "tier": 0,
+        "direction": "both",
+        "directionBasis": "PROPOSED_LOCAL_MVP_ASSUMPTION_FROM_RETAINED_VEGHLUTI"
+      }
+    ]
+  },
+  "directedLocal": [
+    {
+      "reverse": false,
+      "lengthM": 35664.185610096414,
+      "slices": [
+        {
+          "sourceId": 3320,
+          "fromIndex": 19,
+          "toIndex": 0,
+          "direction": "reverse"
+        },
+        {
+          "sourceId": 3319,
+          "fromIndex": 14,
+          "toIndex": 0,
+          "direction": "reverse"
+        },
+        {
+          "sourceId": 2722,
+          "fromIndex": 18,
+          "toIndex": 0,
+          "direction": "reverse"
+        },
+        {
+          "sourceId": 19522,
+          "fromIndex": 8,
+          "toIndex": 0,
+          "direction": "reverse"
+        },
+        {
+          "sourceId": 2799,
+          "fromIndex": 51,
+          "toIndex": 0,
+          "direction": "reverse"
+        },
+        {
+          "sourceId": 2864,
+          "fromIndex": 14,
+          "toIndex": 2,
+          "direction": "reverse"
+        },
+        {
+          "sourceId": 2831,
+          "fromIndex": 2,
+          "toIndex": 4,
+          "direction": "forward"
+        },
+        {
+          "sourceId": 2812,
+          "fromIndex": 3,
+          "toIndex": 0,
+          "direction": "reverse"
+        }
+      ]
+    },
+    {
+      "reverse": true,
+      "lengthM": 35667.008709840055,
+      "slices": [
+        {
+          "sourceId": 2812,
+          "fromIndex": 0,
+          "toIndex": 4,
+          "direction": "forward"
+        },
+        {
+          "sourceId": 2831,
+          "fromIndex": 5,
+          "toIndex": 7,
+          "direction": "forward"
+        },
+        {
+          "sourceId": 2831,
+          "fromIndex": 0,
+          "toIndex": 2,
+          "direction": "forward"
+        },
+        {
+          "sourceId": 2864,
+          "fromIndex": 2,
+          "toIndex": 14,
+          "direction": "forward"
+        },
+        {
+          "sourceId": 2799,
+          "fromIndex": 0,
+          "toIndex": 51,
+          "direction": "forward"
+        },
+        {
+          "sourceId": 19522,
+          "fromIndex": 0,
+          "toIndex": 8,
+          "direction": "forward"
+        },
+        {
+          "sourceId": 2722,
+          "fromIndex": 0,
+          "toIndex": 18,
+          "direction": "forward"
+        },
+        {
+          "sourceId": 3319,
+          "fromIndex": 0,
+          "toIndex": 14,
+          "direction": "forward"
+        },
+        {
+          "sourceId": 3320,
+          "fromIndex": 0,
+          "toIndex": 19,
+          "direction": "forward"
+        }
+      ]
+    }
+  ],
+  "ringSamples": [
+    {
+      "from": "neskaupstadur",
+      "to": "egilsstadir",
+      "candidates": [
+        {
+          "policy": "uncut",
+          "lengthM": 65131.71014121641
+        },
+        {
+          "policy": "n-cut",
+          "lengthM": 1287334.1613739473
+        }
+      ],
+      "offered": [
+        {
+          "policy": "uncut",
+          "lengthM": 65131.71014121641
+        }
+      ]
+    },
+    {
+      "from": "egilsstadir",
+      "to": "neskaupstadur",
+      "candidates": [
+        {
+          "policy": "uncut",
+          "lengthM": 65134.53324096005
+        },
+        {
+          "policy": "n-cut",
+          "lengthM": 1287405.6152062053
+        }
+      ],
+      "offered": [
+        {
+          "policy": "uncut",
+          "lengthM": 65134.53324096005
+        }
+      ]
+    },
+    {
+      "from": "neskaupstadur",
+      "to": "seydisfjordur",
+      "candidates": [
+        {
+          "policy": "uncut",
+          "lengthM": 89280.57102215856
+        },
+        {
+          "policy": "n-cut",
+          "lengthM": 1311483.0222548894
+        }
+      ],
+      "offered": [
+        {
+          "policy": "uncut",
+          "lengthM": 89280.57102215856
+        }
+      ]
+    },
+    {
+      "from": "seydisfjordur",
+      "to": "neskaupstadur",
+      "candidates": [
+        {
+          "policy": "uncut",
+          "lengthM": 89283.39412190221
+        },
+        {
+          "policy": "n-cut",
+          "lengthM": 1311554.4760871476
+        }
+      ],
+      "offered": [
+        {
+          "policy": "uncut",
+          "lengthM": 89283.39412190221
+        }
+      ]
+    },
+    {
+      "from": "neskaupstadur",
+      "to": "reykjavik-raudavatn",
+      "candidates": [
+        {
+          "policy": "uncut",
+          "lengthM": 671965.9482100985
+        },
+        {
+          "policy": "n-cut",
+          "lengthM": 680676.8061293481
+        }
+      ],
+      "offered": [
+        {
+          "policy": "uncut",
+          "lengthM": 671965.9482100985
+        },
+        {
+          "policy": "n-cut",
+          "lengthM": 680676.8061293481
+        }
+      ]
+    },
+    {
+      "from": "reykjavik-raudavatn",
+      "to": "neskaupstadur",
+      "candidates": [
+        {
+          "policy": "uncut",
+          "lengthM": 671863.1506361326
+        },
+        {
+          "policy": "n-cut",
+          "lengthM": 680505.3778228674
+        }
+      ],
+      "offered": [
+        {
+          "policy": "uncut",
+          "lengthM": 671863.1506361326
+        },
+        {
+          "policy": "n-cut",
+          "lengthM": 680505.3778228674
+        }
+      ]
+    },
+    {
+      "from": "neskaupstadur",
+      "to": "selfoss",
+      "candidates": [
+        {
+          "policy": "uncut",
+          "lengthM": 626864.1387074958
+        },
+        {
+          "policy": "n-cut",
+          "lengthM": 725658.9450893817
+        }
+      ],
+      "offered": [
+        {
+          "policy": "uncut",
+          "lengthM": 626864.1387074958
+        },
+        {
+          "policy": "n-cut",
+          "lengthM": 725658.9450893817
+        }
+      ]
+    },
+    {
+      "from": "selfoss",
+      "to": "neskaupstadur",
+      "candidates": [
+        {
+          "policy": "uncut",
+          "lengthM": 626878.3802580404
+        },
+        {
+          "policy": "n-cut",
+          "lengthM": 725604.5559074115
+        }
+      ],
+      "offered": [
+        {
+          "policy": "uncut",
+          "lengthM": 626878.3802580404
+        },
+        {
+          "policy": "n-cut",
+          "lengthM": 725604.5559074115
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "No runtime edits or external acquisition; local directed policy is proposed for this prompt, not yet owner-approved",
+    "Nearest-segment positions are diagnostic only; no source vertex insertion/snap/bridge authorized",
+    "74 API/forecast/cache/UI directions and all existing network targets are not tested in this preparation probe"
+  ]
+}

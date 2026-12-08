@@ -1,3 +1,4 @@
+import {isNeskaupstadurPair} from "./winterRoutePairClassification";
 import { isVopnafjordurPair, isThorshofnPair, isRaufarhofnPair, isKopaskerPair, isReykjahlidPair, isHusavikPair, isAkureyriPair, isDalvikPair, isOlafsfjordurPair, isSiglufjordurPair, isVarmahlidPair, isSaudarkrokurPair, isSkagastrondPair, isBlonduosPair, isHvammstangiPair, isDrangsnesPair, isReykholarPair, isBildudalurPair, isThingeyriPair, isBolungarvikPair, isSudavikPair, isSnaefellsnesPair } from "./winterRoutePairClassification.js";
 // src/pages/winterRoutePairParity.test.js
 // Ticket #503 ring-completion, P7 -- "Paritetspróf í repo (lokar S1 úr
@@ -93,6 +94,7 @@ function frontendEligible(from, to) {
 // `frontendEligible` itself never recognized this exact pair before
 // #493).
 function supportedAnyLayer(from, to) {
+  if(isNeskaupstadurPair(from,to)) return true;
   return (
     frontendEligible(from, to) ||
     resolveDirectPairRouteId(from, to) != null ||
@@ -446,12 +448,12 @@ describe("Ticket #493, akranes-network -- the 24 Akranes directions, a separate 
 // places, computed FROM WINTER_ROUTE_PLACES (not a hardcoded constant),
 // so this test documents the real current numbers rather than asserting
 // an unrelated fixed figure.
-describe("Ticket #492, direct-flow -- combined total across all 38 places (derived, not hardcoded)", () => {
-  it("has exactly 38 places", () => {
-    expect(ALL_PLACES).toHaveLength(38);
+describe("Ticket #492, direct-flow -- combined total across all 39 places (derived, not hardcoded)", () => {
+  it("has exactly 39 places", () => {
+    expect(ALL_PLACES).toHaveLength(39);
   });
 
-  it("1406 directional pairs total, 1333 supported including 72 Vopnafjörður directions, 73 unsupported", () => {
+  it("1482 directional pairs total, 1407 supported including 74 Neskaupstaður directions, 75 unsupported", () => {
     // Ticket #493 akranes-network -- adding the 14th place (Akranes)
     // adds 26 new ordered pairs (13 other places x 2 directions); 24 of
     // them are newly supported (12 ring/Borgarnes + 12 Westfjords
@@ -466,8 +468,8 @@ describe("Ticket #492, direct-flow -- combined total across all 38 places (deriv
         if (supportedAnyLayer(from, to)) supported += 1;
       }
     }
-    expect(total).toBe(1406);
-    expect(supported).toBe(1333);
-    expect(total - supported).toBe(73);
+    expect(total).toBe(1482);
+    expect(supported).toBe(1407);
+    expect(total - supported).toBe(75);
   });
 });

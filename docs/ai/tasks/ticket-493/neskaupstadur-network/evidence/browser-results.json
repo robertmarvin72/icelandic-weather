@@ -1,0 +1,199 @@
+[
+  {
+    "from": "neskaupstadur",
+    "to": "egilsstadir",
+    "lang": "is",
+    "width": 360,
+    "pass": true,
+    "samePlace": true,
+    "options": 0,
+    "calls": [
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "neskaupstadur",
+          "to": "egilsstadir"
+        },
+        "status": 200,
+        "selectedOption": "neskaupstadur:akureyri:via-akureyri"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "neskaupstadur",
+          "to": "egilsstadir",
+          "geometryId": "bb73fe121723b6d40ddf884078a5bb44",
+          "option": "neskaupstadur:akureyri:via-akureyri"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "neskaupstadur:akureyri:via-akureyri",
+        "pointIds": [
+          "neskaupstadur-route",
+          "fagridalur-route",
+          "egilsstadir-route"
+        ]
+      },
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "egilsstadir",
+          "to": "neskaupstadur"
+        },
+        "status": 200,
+        "selectedOption": "neskaupstadur:akureyri:via-akureyri"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "egilsstadir",
+          "to": "neskaupstadur",
+          "geometryId": "32595d8262806a62afbe67b978375d4f",
+          "option": "neskaupstadur:akureyri:via-akureyri"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "neskaupstadur:akureyri:via-akureyri",
+        "pointIds": [
+          "egilsstadir-route",
+          "fagridalur-route",
+          "neskaupstadur-route"
+        ]
+      }
+    ]
+  },
+  {
+    "from": "neskaupstadur",
+    "to": "reykjavik-raudavatn",
+    "lang": "en",
+    "width": 1280,
+    "pass": true,
+    "samePlace": true,
+    "options": 2,
+    "calls": [
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "neskaupstadur",
+          "to": "reykjavik-raudavatn"
+        },
+        "status": 200,
+        "selectedOption": "neskaupstadur:akureyri:via-akureyri"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "neskaupstadur",
+          "to": "reykjavik-raudavatn",
+          "geometryId": "a7e72d1e39480099ce0bc40f3c61a2ff",
+          "option": "neskaupstadur:akureyri:via-akureyri"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "neskaupstadur:akureyri:via-akureyri",
+        "pointIds": [
+          "neskaupstadur-route",
+          "breiddalsvik-route",
+          "djupivogur-route",
+          "thvotta-route",
+          "hvalnes-route",
+          "hofn-route",
+          "fagurholsmyri-route",
+          "kirkjubaejarklaustur-route",
+          "nupsstadur-route",
+          "myrdalssandur-route",
+          "steinar-route",
+          "hvolsvollur-route",
+          "selfoss-route",
+          "hellisheidi-west-route",
+          "raudavatn-route"
+        ]
+      },
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "neskaupstadur",
+          "to": "reykjavik-raudavatn",
+          "option": "neskaupstadur:akureyri:via-holtavorduheidi"
+        },
+        "status": 200,
+        "selectedOption": "neskaupstadur:akureyri:via-holtavorduheidi"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "neskaupstadur",
+          "to": "reykjavik-raudavatn",
+          "geometryId": "17a03849ce000b780f6fc119cc267c6f",
+          "option": "neskaupstadur:akureyri:via-holtavorduheidi"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "neskaupstadur:akureyri:via-holtavorduheidi",
+        "pointIds": [
+          "neskaupstadur-route",
+          "fagridalur-route",
+          "egilsstadir-route",
+          "fellabaer-route",
+          "haereksstadir-route",
+          "biskupshals-route",
+          "myvatnsoraefi-route",
+          "reykjahlid-route",
+          "myvatnsheidi-route",
+          "ljosavatnsskard-route",
+          "akureyri-route",
+          "oxnadalsheidi-route",
+          "kjalkavegur-route",
+          "varmahlid-route",
+          "langidalur-route",
+          "blonduos-route",
+          "gljufura-route",
+          "holtavorduheidi-route",
+          "nordura-route",
+          "borgarnes-hafnarfjall-route",
+          "grundartangi-route",
+          "borgarnes-kjalarnes-route",
+          "raudavatn-route"
+        ]
+      },
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "reykjavik-raudavatn",
+          "to": "neskaupstadur"
+        },
+        "status": 200,
+        "selectedOption": "neskaupstadur:akureyri:via-akureyri"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "reykjavik-raudavatn",
+          "to": "neskaupstadur",
+          "geometryId": "380d972853b769c7848a8401ed0bd864",
+          "option": "neskaupstadur:akureyri:via-akureyri"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "neskaupstadur:akureyri:via-akureyri",
+        "pointIds": [
+          "raudavatn-route",
+          "hellisheidi-east-route",
+          "selfoss-route",
+          "hvolsvollur-route",
+          "steinar-route",
+          "myrdalssandur-route",
+          "nupsstadur-route",
+          "kirkjubaejarklaustur-route",
+          "fagurholsmyri-route",
+          "hofn-route",
+          "hvalnes-route",
+          "thvotta-route",
+          "djupivogur-route",
+          "breiddalsvik-route",
+          "neskaupstadur-route"
+        ]
+      }
+    ]
+  }
+]

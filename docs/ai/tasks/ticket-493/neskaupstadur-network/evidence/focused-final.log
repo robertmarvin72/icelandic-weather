@@ -1,0 +1,51 @@
+
+ RUN  v4.1.10 C:/Users/Notandi/forritun/icelandic-weather
+
+ ❯ api/_lib/winterRoute/neskaupstadurNetworkRoute.test.js (99 tests | 2 failed) 47656ms
+     × reverse=false: source-direction roundabout, actual inner joins and Selfoss under100km 49ms
+     × reverse=true: source-direction roundabout, actual inner joins and Selfoss under100km 40ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  api/_lib/winterRoute/neskaupstadurNetworkRoute.test.js > Neskaupstaður network > reverse=false: source-direction roundabout, actual inner joins and Selfoss under100km
+AssertionError: expected { x: 742856.6290817633, …(2) } to deeply equal { x: 742856.6290817633, …(2) }
+
+- Expected
++ Received
+
+  {
+    "x": 742856.6290817633,
+    "y": 523385.9889681656,
+-   "z": 23.5235,
++   "z": 0,
+  }
+
+ ❯ api/_lib/winterRoute/neskaupstadurNetworkRoute.test.js:41:156
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  api/_lib/winterRoute/neskaupstadurNetworkRoute.test.js > Neskaupstaður network > reverse=true: source-direction roundabout, actual inner joins and Selfoss under100km
+AssertionError: expected { x: 732991.1650049526, …(2) } to deeply equal { x: 732991.1650049526, …(2) }
+
+- Expected
++ Received
+
+  {
+    "x": 732991.1650049526,
+    "y": 517315.83733011456,
+-   "z": 4.145,
++   "z": 0,
+  }
+
+ ❯ api/_lib/winterRoute/neskaupstadurNetworkRoute.test.js:41:156
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 2 passed (3)
+      Tests  2 failed | 135 passed (137)
+   Start at  19:23:43
+   Duration  49.72s (transform 720ms, setup 1.96s, import 1.22s, tests 47.68s, environment 4.74s)
+

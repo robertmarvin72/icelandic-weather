@@ -4,21 +4,35 @@ Task: ticket-493
 Stage: CLOSED
 
 Task directory:
-docs/ai/tasks/ticket-493/vopnafjordur-network/
+docs/ai/tasks/ticket-493/neskaupstadur-network/
 
 Prompt review:
-docs/ai/tasks/ticket-493/vopnafjordur-network/prompt-review.md
+docs/ai/tasks/ticket-493/neskaupstadur-network/prompt-review.md
 
 Approved prompt:
-docs/ai/tasks/ticket-493/vopnafjordur-network/approved-prompt-v1.md
+docs/ai/tasks/ticket-493/neskaupstadur-network/approved-prompt-v1.md
 
 CC report:
-docs/ai/tasks/ticket-493/vopnafjordur-network/cc-report.md
+docs/ai/tasks/ticket-493/neskaupstadur-network/cc-report.md
 
 Result review:
-docs/ai/tasks/ticket-493/vopnafjordur-network/result-review.md
+docs/ai/tasks/ticket-493/neskaupstadur-network/result-review.md
 
 ## Current handoff
+2026-12-08: Eigandi staðfesti Neskaupstaðar-lotuna: „Þetta virkar“. Samþykki skráð; undirlotan helst CLOSED og er tilbúin fyrir commit hjá eiganda. Skráðar prófunarniðurstöður og takmarkanir standa. #493 áfram opið. Ekkert commit/stage/push/deploy/GitHub framkvæmt.
+
+2026-12-08: Neskaupstaður eigin PASS/CLOSED samkvæmt eiganda-undantekningu.74áttir/126kostir/25IS-ENheiti,8retainedlínur/einnpunktur/nativeZ:null.137focused og3046eldri identities/lengdir/pointIds græn,lint/build/IS-ENvafri/localhostmeðveðri-færðgræn. Einfullcoverage5339PASS/2eldriFAILaf5341; sömu2skrár18/18PASS meðcoverageeinangrað,32,88s,óbreyttassertions/tímamörk. Enginallgrænfullkeyrslufullyrt.39UI/38almennir;af56eru37almennir,Víkfixed,18ekkiUI+Flókalundurutan56;51selections/55af56hnitóbreytt.Maxnýttspápunktabil130,639kmsýntíUI. Næst eigandaprófun Neskaupstaður↔Egilsstaðir/Reykjavík(báðir kostir),valfrjálstSelfoss98,8km. #493opið. Ekkertcommit/stage/push/deploy/GitHub.
+
+2026-12-08: Neskaupstaður CC_COMPLETE. 74 áttir/126 kostir/25 IS-EN-heiti.137 focused-próf og3046eldri samsetningar græn; lint/build/vafri og raunstaðbundið geometry/data græn. Ein fullcoverage5339PASS/2eldriFAILaf5341 í281skrám (11453,85s); Sauðárkróks-cache/Varmahlíðar-timeout eftir óvenjulega langan veggklukkutíma. Sömu tvær skrár18/18PASS meðcoverage einangrað,32,88s,sömuassertions/tímamörk/engarbreytingar. Ekki allgrænfullsvítafullyrt. Skýrsla tilbúin fyrir eigin lokaúttekt; ekkert Git/GitHub.
+
+2026-12-08: Neskaupstaðar-fullcoverage enn ígangi(session56647),sýnir tvö eldri föll ísaudarkrokurNetworkRoute/varmahlidNetworkRoute meðóvenjulegum10,17milljónms veggklukkutíma. BÍÐAeftirlokaniðurstöðu/full-coverage.log,síðangreina ogendurkeyraviðkomandiprófafmarkað,enginönnurfullsvíta/samhliða coverage/tímamarkahækkun.137focused/3046eldri regression/lint/build/vafri/localhostgræn. EnginnlokaPASSenn.
+
+2026-12-08: Neskaupstaður innleiddur74áttir/126kostir/25IS-ENheiti.137focusedpróf græn eftir XY-prófaleiðréttingu; lint/build/vafri ograunstaðbundiðgeometry/data græn.3046eldri regression og einfullcoverage með2workers ígangi;enginnlokaPASSenn. Skýrslaíneskaupstadur-network. Ekkertgit/GitHub.
+
+2026-12-08: Eigandi heimilar Neskaupstaðar-framkvæmd með „Haltu áfram“. Approved-v1 varðveitt, READY_FOR_CC staðfest og nú CC_IN_PROGRESS. Eigin yfirferð, engin Jonesy-samþykkt eða git/GitHub.
+
+2026-12-08 (Ripley/Codex): Neskaupstaðar-prompt tilbúið íPROMPT_REVIEW eftir „Gerðu það“.74áttir við37netstaði. Fyrirliggjandi samþykkt2832START/raw5114tier-1=owner3520tier0=3320ENDv19/4329,nativeZ:null.8nýjarruntime-tier0línur úrretainedownerGeoJSON umNorðfjarðargöng/92 aðReyðarfirði;engin nýöflun. Rauninnri hringtorgshnútar2864v2=2831v2 og2831v4=2812v3,gap0;ekki snap viðnæstuendapunkta. EinR1aðkoma2812START→2553START=2813END,mót2,542925mm. Tillagaaðafmarkaðrilocalpolicy1both/5forward á8nýjulínurnar,ekkibreytingáR1pilot. Directedlocal35,664/35,667km;8stefndring-sýni m.a.Reykjavík671,966suður/680,677norður ogSelfoss626,864/725,659 (munur98,795km). Prompt/evidence íneskaupstadur-network;enginruntime-innleiðing/approvedsnapshot/Jonesy-samþykkt/git/GitHub. Gildandi eiganda-undantekning stendur viðframhaldsbeiðni.
+
 2026-12-08 (Codex/Ripley): Eigandi staðfesti Vopnafjarðar-lotuna: „Virkar“ og bað um commit message. Samþykki skráð; undirlotan helst CLOSED og er tilbúin fyrir commit hjá eiganda. Skráðar takmarkanir standa; #493 áfram opið. Ekkert commit/stage/push/deploy/GitHub framkvæmt.
 
 2026-12-08 (Codex/Ripley): Vopnafjörður eiginPASS/CLOSED samkvæmt eiganda-undantekningu.72áttir/190kostir/29IS-ENheiti,einnpunktur viðsamþykktan3707END=3182START=3671END,nativeZ32.8899,engin nývegagögn.162focusedpróf (124ný) og2856eldri identity/lengdir/pointIds græn. Ein loka-fullcoverage5242/5242próf í280/280skrám PASS,1436,51s,exit0. Lint/build/IS-ENvafri ograunstaðbundiðgeometry/data meðveðri/færð græn. Valsskrá/staðaskrá/package-skrár óbreyttar,51selections/55af56meðhnit.38UI/37almennir;af56eru36almennir,Víkfixed,19ekkiUI +Flókalundurutan56. Maxnýttspápunktabil158,822km sýntíUI;eldrigötstanda. Næst eigandaprófun Vopnafjörður↔Raufarhöfn(2kostir)/Reykjavík(2kostir) ogcommit-ákvörðun. #493opið;ekkertgit/GitHub.

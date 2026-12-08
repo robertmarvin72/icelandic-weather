@@ -1,0 +1,56 @@
+[
+  {
+    "anchor": "vegamot",
+    "reverse": false,
+    "lengths": [
+      702752.9842765626,
+      578401.2305385125
+    ],
+    "differenceM": 124351.75373805012
+  },
+  {
+    "anchor": "vegamot",
+    "reverse": true,
+    "lengths": [
+      702808.4413565729,
+      578388.056886008
+    ],
+    "differenceM": 124420.3844705649
+  },
+  {
+    "anchor": "skogarstrond",
+    "reverse": false,
+    "lengths": [
+      737224.4003869938,
+      543913.0999079772
+    ],
+    "differenceM": 193311.30047901662
+  },
+  {
+    "anchor": "skogarstrond",
+    "reverse": true,
+    "lengths": [
+      737293.0311195083,
+      543913.099907977
+    ],
+    "differenceM": 193379.93121153128
+  },
+  {
+    "anchor": "skogarstrond",
+    "reverse": false,
+    "lengths": [
+      493442.37078262493,
+      787695.129512346
+    ],
+    "differenceM": 294252.75872972107
+  },
+  {
+    "anchor": "skogarstrond",
+    "reverse": true,
+    "lengths": [
+      493442.37078262476,
+      787763.7602448605
+    ],
+    "differenceM": 294321.3894622358
+  }
+]
