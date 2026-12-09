@@ -1,0 +1,206 @@
+[
+  {
+    "from": "hofn",
+    "to": "djupivogur",
+    "lang": "is",
+    "width": 360,
+    "pass": true,
+    "samePlace": true,
+    "options": 0,
+    "calls": [
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "hofn",
+          "to": "djupivogur"
+        },
+        "status": 200,
+        "selectedOption": "hofn:djupivogur:uncut"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "hofn",
+          "to": "djupivogur",
+          "geometryId": "aaf8477325f2df6b8d7749d333cbca06",
+          "option": "hofn:djupivogur:uncut"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "hofn:djupivogur:uncut",
+        "pointIds": [
+          "hofn-town-route",
+          "hvalnes-route",
+          "thvotta-route",
+          "djupivogur-town-route"
+        ]
+      },
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "djupivogur",
+          "to": "hofn"
+        },
+        "status": 200,
+        "selectedOption": "hofn:djupivogur:uncut"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "djupivogur",
+          "to": "hofn",
+          "geometryId": "330b65bfd38334ac4aa082b9cf42c952",
+          "option": "hofn:djupivogur:uncut"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "hofn:djupivogur:uncut",
+        "pointIds": [
+          "djupivogur-town-route",
+          "thvotta-route",
+          "hvalnes-route",
+          "hofn-town-route"
+        ]
+      }
+    ]
+  },
+  {
+    "from": "hofn",
+    "to": "stykkisholmur",
+    "lang": "en",
+    "width": 1280,
+    "pass": true,
+    "samePlace": true,
+    "options": 2,
+    "calls": [
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "hofn",
+          "to": "stykkisholmur"
+        },
+        "status": 200,
+        "selectedOption": "hofn:akureyri:via-vegamot:uncut"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "hofn",
+          "to": "stykkisholmur",
+          "geometryId": "39a09e847bccc4b14b70a1c6075a9ad8",
+          "option": "hofn:akureyri:via-vegamot:uncut"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "hofn:akureyri:via-vegamot:uncut",
+        "pointIds": [
+          "hofn-town-route",
+          "hofn-route",
+          "fagurholsmyri-route",
+          "kirkjubaejarklaustur-route",
+          "nupsstadur-route",
+          "myrdalssandur-route",
+          "steinar-route",
+          "hvolsvollur-route",
+          "selfoss-route",
+          "hellisheidi-west-route",
+          "borgarnes-kjalarnes-route",
+          "grundartangi-route",
+          "borgarnes-hafnarfjall-route",
+          "borgarnes-route",
+          "snaefellsnes-904260037-route",
+          "snaefellsnes-454040037-route",
+          "snaefellsnes-904270037-route",
+          "snaefellsnes-904330037-route",
+          "snaefellsnes-904320037-route",
+          "stykkisholmur-route"
+        ]
+      },
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "hofn",
+          "to": "stykkisholmur",
+          "option": "hofn:akureyri:via-skogarstrond:uncut"
+        },
+        "status": 200,
+        "selectedOption": "hofn:akureyri:via-skogarstrond:uncut"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "hofn",
+          "to": "stykkisholmur",
+          "geometryId": "5f45ad9de8bf9fcfce82d9398155c0e3",
+          "option": "hofn:akureyri:via-skogarstrond:uncut"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "hofn:akureyri:via-skogarstrond:uncut",
+        "pointIds": [
+          "hofn-town-route",
+          "hofn-route",
+          "fagurholsmyri-route",
+          "kirkjubaejarklaustur-route",
+          "nupsstadur-route",
+          "myrdalssandur-route",
+          "steinar-route",
+          "hvolsvollur-route",
+          "selfoss-route",
+          "hellisheidi-west-route",
+          "borgarnes-kjalarnes-route",
+          "grundartangi-route",
+          "borgarnes-hafnarfjall-route",
+          "nordura-route",
+          "brottubrekka-route",
+          "snaefellsnes-904340037-route",
+          "snaefellsnes-904320037-route",
+          "stykkisholmur-route"
+        ]
+      },
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "stykkisholmur",
+          "to": "hofn"
+        },
+        "status": 200,
+        "selectedOption": "hofn:akureyri:via-vegamot:uncut"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "stykkisholmur",
+          "to": "hofn",
+          "geometryId": "ed65b4ef0d7c085e860ac1e73c4dbac5",
+          "option": "hofn:akureyri:via-vegamot:uncut"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "hofn:akureyri:via-vegamot:uncut",
+        "pointIds": [
+          "stykkisholmur-route",
+          "snaefellsnes-904320037-route",
+          "snaefellsnes-904330037-route",
+          "snaefellsnes-904270037-route",
+          "snaefellsnes-454040037-route",
+          "snaefellsnes-904260037-route",
+          "borgarnes-route",
+          "borgarnes-hafnarfjall-route",
+          "grundartangi-route",
+          "borgarnes-kjalarnes-route",
+          "hellisheidi-east-route",
+          "selfoss-route",
+          "hvolsvollur-route",
+          "steinar-route",
+          "myrdalssandur-route",
+          "nupsstadur-route",
+          "kirkjubaejarklaustur-route",
+          "fagurholsmyri-route",
+          "hofn-route",
+          "hofn-town-route"
+        ]
+      }
+    ]
+  }
+]

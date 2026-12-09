@@ -1,0 +1,265 @@
+{
+ "ringNode": {
+  "sourceId": 3652,
+  "tier": 2,
+  "vertexIndex": 2,
+  "vertices": 3,
+  "nativeX": 684051.542,
+  "nativeY": 425099.504,
+  "nativeZ": 4.209,
+  "literalEqualRing55362Vertex0": true,
+  "touching": [
+   {
+    "sourceId": 3652,
+    "vertexIndex": 2,
+    "of": 3,
+    "idbutur": 912040037,
+    "name": "Hvalnes-Höfn",
+    "tier": 2
+   },
+   {
+    "sourceId": 55362,
+    "vertexIndex": 0,
+    "of": 6,
+    "idbutur": 812050037,
+    "name": "Hornafjarðarfljót",
+    "tier": 2
+   }
+  ],
+  "idbutur": 912040037,
+  "name": "Hvalnes-Höfn",
+  "evidenceRef": "wfs-vegnr1-all.json#IDFERILL=3652&OBJECTID=1138&tier=2"
+ },
+ "projGapMm": 1.7620494218395515,
+ "oldDistKm": 38.47103881564551,
+ "old": {
+  "id": "hofn-route",
+  "labelIs": "Leiðarpunktur nærri Höfn",
+  "labelEn": "Route point near Höfn",
+  "lat": 64.157141,
+  "lon": -15.94023451,
+  "sourceId": 3187,
+  "vertexIndex": 1,
+  "nativeX": 648823.46,
+  "nativeY": 409639.78,
+  "nativeZ": 16.0042
+ },
+ "samples": [
+  {
+   "from": "hofn",
+   "to": "djupivogur-junction",
+   "policies": [
+    {
+     "policy": "uncut",
+     "status": "geometry_only",
+     "lengthM": 95568.11025354419,
+     "reason": null
+    },
+    {
+     "policy": "n-cut",
+     "status": "geometry_only",
+     "lengthM": 1185569.3900414265,
+     "reason": null
+    }
+   ]
+  },
+  {
+   "from": "djupivogur-junction",
+   "to": "hofn",
+   "policies": [
+    {
+     "policy": "uncut",
+     "status": "geometry_only",
+     "lengthM": 95568.1102535442,
+     "reason": null
+    },
+    {
+     "policy": "n-cut",
+     "status": "geometry_only",
+     "lengthM": 1185638.0207739417,
+     "reason": null
+    }
+   ]
+  },
+  {
+   "from": "hofn",
+   "to": "egilsstadir",
+   "policies": [
+    {
+     "policy": "uncut",
+     "status": "geometry_only",
+     "lengthM": 241175.0783489625,
+     "reason": null
+    },
+    {
+     "policy": "n-cut",
+     "status": "geometry_only",
+     "lengthM": 1039962.4219460085,
+     "reason": null
+    }
+   ]
+  },
+  {
+   "from": "egilsstadir",
+   "to": "hofn",
+   "policies": [
+    {
+     "policy": "uncut",
+     "status": "geometry_only",
+     "lengthM": 241175.07834896247,
+     "reason": null
+    },
+    {
+     "policy": "n-cut",
+     "status": "geometry_only",
+     "lengthM": 1040031.052678523,
+     "reason": null
+    }
+   ]
+  },
+  {
+   "from": "hofn",
+   "to": "seydisfjordur",
+   "policies": [
+    {
+     "policy": "uncut",
+     "status": "geometry_only",
+     "lengthM": 265323.9392299046,
+     "reason": null
+    },
+    {
+     "policy": "n-cut",
+     "status": "geometry_only",
+     "lengthM": 1064111.2828269505,
+     "reason": null
+    }
+   ]
+  },
+  {
+   "from": "seydisfjordur",
+   "to": "hofn",
+   "policies": [
+    {
+     "policy": "uncut",
+     "status": "geometry_only",
+     "lengthM": 265323.9392299046,
+     "reason": null
+    },
+    {
+     "policy": "n-cut",
+     "status": "geometry_only",
+     "lengthM": 1064179.9135594652,
+     "reason": null
+    }
+   ]
+  },
+  {
+   "from": "hofn",
+   "to": "reykjavik-raudavatn",
+   "policies": [
+    {
+     "policy": "uncut",
+     "status": "geometry_only",
+     "lengthM": 424594.20878215984,
+     "reason": null
+    },
+    {
+     "policy": "n-cut",
+     "status": "geometry_only",
+     "lengthM": 856720.1743370942,
+     "reason": null
+    }
+   ]
+  },
+  {
+   "from": "reykjavik-raudavatn",
+   "to": "hofn",
+   "policies": [
+    {
+     "policy": "uncut",
+     "status": "geometry_only",
+     "lengthM": 424488.58810845035,
+     "reason": null
+    },
+    {
+     "policy": "n-cut",
+     "status": "geometry_only",
+     "lengthM": 856545.9229308696,
+     "reason": null
+    }
+   ]
+  },
+  {
+   "from": "hofn",
+   "to": "selfoss",
+   "policies": [
+    {
+     "policy": "uncut",
+     "status": "geometry_only",
+     "lengthM": 379492.3992795568,
+     "reason": null
+    },
+    {
+     "policy": "n-cut",
+     "status": "geometry_only",
+     "lengthM": 901702.3132971277,
+     "reason": null
+    }
+   ]
+  },
+  {
+   "from": "selfoss",
+   "to": "hofn",
+   "policies": [
+    {
+     "policy": "uncut",
+     "status": "geometry_only",
+     "lengthM": 379503.817730358,
+     "reason": null
+    },
+    {
+     "policy": "n-cut",
+     "status": "geometry_only",
+     "lengthM": 901645.1010154139,
+     "reason": null
+    }
+   ]
+  },
+  {
+   "from": "hofn",
+   "to": "hella",
+   "policies": [
+    {
+     "policy": "uncut",
+     "status": "geometry_only",
+     "lengthM": 343848.7278354763,
+     "reason": null
+    },
+    {
+     "policy": "n-cut",
+     "status": "geometry_only",
+     "lengthM": 937398.8548525759,
+     "reason": null
+    }
+   ]
+  },
+  {
+   "from": "hella",
+   "to": "hofn",
+   "policies": [
+    {
+     "policy": "uncut",
+     "status": "geometry_only",
+     "lengthM": 343813.65389983536,
+     "reason": null
+    },
+    {
+     "policy": "n-cut",
+     "status": "geometry_only",
+     "lengthM": 937291.2784649053,
+     "reason": null
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,323 @@
+{
+  "status": "RING_ENDPOINT_FOUND",
+  "selected": {
+    "status": "SELECTED_PRODUCT_APPROACH",
+    "selection_basis": "MAP_PRODUCT_APPROVED_VIA_PROMPT",
+    "source": {
+      "database": "acquisition-raw",
+      "idferill": 3652,
+      "stored_field": "end",
+      "file": "docs/ai/tasks/ticket-500/acquisition/samples/raw-BATCH-7.json",
+      "sha256": "35ea82930bf346e67f88da4dfeab5318cfb2228379d00787d7adf4dd02984c6c",
+      "objectid": 5584,
+      "tier": -1
+    },
+    "wgs84": {
+      "latitude": 64.2784739,
+      "longitude": -15.19843537,
+      "crs": "EPSG:4326"
+    },
+    "access_status": "EXACT_GAP",
+    "approach_is": "Punktur við Hringveg og Hafnarveg áleiðis til Hafnar.",
+    "approach_en": "Point at Hringvegur and Hafnarvegur on the way to Höfn.",
+    "map_recommendation_reason": "Vörupunktur valinn eftir Ripley kortaskoðun (MAP_PRODUCT_APPROVED_VIA_PROMPT); retained source-hnútur IDFERILL 3652 (OBJECTID 5584, tier -1, end). Kortastoð er fyrir vöruval, ekki staðfesting á ytri graph-tengingu, akstursstefnu eða bæjarmörkum. Access_status EXACT_GAP. Flugvallarvegur (982/3170) var EKKI notaður sem bæjarpunktur; engin ný eða fullstaðfest Hornafjarðarleið er sýnd hér.",
+    "map_reference": "docs/ai/tasks/ticket-500/remaining-map-selection/map-review.md",
+    "map_observation": {
+      "source_role": "RIPLEY_VISUAL_CHECK",
+      "url": "https://www.openstreetmap.org/?mlat=64.27847390&mlon=-15.19843537#map=14/64.278/-15.2",
+      "observation": "Pinninn við veg1/99/987-tengingu, Hafnarvegur99 heldur suður. Núverandi kortastoð; ekki Flugvallarvegur982 eða full staðfesting á nýrri Hornafjarðarleið."
+    }
+  },
+  "rawSource": {
+    "file": "docs/ai/tasks/ticket-500/acquisition/samples/raw-BATCH-7.json",
+    "sha256": "35ea82930bf346e67f88da4dfeab5318cfb2228379d00787d7adf4dd02984c6c",
+    "objectid": 5584,
+    "tier": -1,
+    "vertices": 84,
+    "endLonLatZ": [
+      -15.19843537,
+      64.2784739,
+      4.209
+    ]
+  },
+  "ownerSource": {
+    "file": "docs/ai/tasks/ticket-501/owner-packages-2026-11-19/vegagerdin-ids/Vegagerdin-faerdferlar-WGS84.geojson",
+    "sha256": "cab197ad1bdff7d020a782418bb7dfbd7f44297d1e3875d13c36a8a9f57488f2",
+    "objectid": 4648,
+    "tier": 0,
+    "vertices": 28,
+    "endEqualsRawEnd": true,
+    "idbutur": 912040037,
+    "road": "1",
+    "veghluti": 1,
+    "name": "Hvalnes-Höfn"
+  },
+  "ringNode": {
+    "sourceId": 3652,
+    "tier": 2,
+    "vertexIndex": 2,
+    "vertices": 3,
+    "nativeX": 684051.542,
+    "nativeY": 425099.504,
+    "nativeZ": 4.209,
+    "literalEqualRing55362Vertex0": true,
+    "touching": [
+      {
+        "sourceId": 3652,
+        "vertexIndex": 2,
+        "of": 3,
+        "idbutur": 912040037,
+        "name": "Hvalnes-Höfn",
+        "tier": 2
+      },
+      {
+        "sourceId": 55362,
+        "vertexIndex": 0,
+        "of": 6,
+        "idbutur": 812050037,
+        "name": "Hornafjarðarfljót",
+        "tier": 2
+      }
+    ],
+    "idbutur": 912040037,
+    "name": "Hvalnes-Höfn",
+    "evidenceRef": "wfs-vegnr1-all.json#IDFERILL=3652&OBJECTID=1138&tier=2"
+  },
+  "forwardProjectionGapMm": 1.7620494218395515,
+  "existingForecastPoint": {
+    "id": "hofn-route",
+    "labelIs": "Leiðarpunktur nærri Höfn",
+    "labelEn": "Route point near Höfn",
+    "lat": 64.157141,
+    "lon": -15.94023451,
+    "sourceId": 3187,
+    "vertexIndex": 1,
+    "nativeX": 648823.46,
+    "nativeY": 409639.78,
+    "nativeZ": 16.0042
+  },
+  "existingToNewPlanarKm": 38.47103881564551,
+  "samples": [
+    {
+      "from": "hofn",
+      "to": "djupivogur-junction",
+      "policies": [
+        {
+          "policy": "uncut",
+          "status": "geometry_only",
+          "lengthM": 95568.11025354419,
+          "reason": null
+        },
+        {
+          "policy": "n-cut",
+          "status": "geometry_only",
+          "lengthM": 1185569.3900414265,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "from": "djupivogur-junction",
+      "to": "hofn",
+      "policies": [
+        {
+          "policy": "uncut",
+          "status": "geometry_only",
+          "lengthM": 95568.1102535442,
+          "reason": null
+        },
+        {
+          "policy": "n-cut",
+          "status": "geometry_only",
+          "lengthM": 1185638.0207739417,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "from": "hofn",
+      "to": "egilsstadir",
+      "policies": [
+        {
+          "policy": "uncut",
+          "status": "geometry_only",
+          "lengthM": 241175.0783489625,
+          "reason": null
+        },
+        {
+          "policy": "n-cut",
+          "status": "geometry_only",
+          "lengthM": 1039962.4219460085,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "from": "egilsstadir",
+      "to": "hofn",
+      "policies": [
+        {
+          "policy": "uncut",
+          "status": "geometry_only",
+          "lengthM": 241175.07834896247,
+          "reason": null
+        },
+        {
+          "policy": "n-cut",
+          "status": "geometry_only",
+          "lengthM": 1040031.052678523,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "from": "hofn",
+      "to": "seydisfjordur",
+      "policies": [
+        {
+          "policy": "uncut",
+          "status": "geometry_only",
+          "lengthM": 265323.9392299046,
+          "reason": null
+        },
+        {
+          "policy": "n-cut",
+          "status": "geometry_only",
+          "lengthM": 1064111.2828269505,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "from": "seydisfjordur",
+      "to": "hofn",
+      "policies": [
+        {
+          "policy": "uncut",
+          "status": "geometry_only",
+          "lengthM": 265323.9392299046,
+          "reason": null
+        },
+        {
+          "policy": "n-cut",
+          "status": "geometry_only",
+          "lengthM": 1064179.9135594652,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "from": "hofn",
+      "to": "reykjavik-raudavatn",
+      "policies": [
+        {
+          "policy": "uncut",
+          "status": "geometry_only",
+          "lengthM": 424594.20878215984,
+          "reason": null
+        },
+        {
+          "policy": "n-cut",
+          "status": "geometry_only",
+          "lengthM": 856720.1743370942,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "from": "reykjavik-raudavatn",
+      "to": "hofn",
+      "policies": [
+        {
+          "policy": "uncut",
+          "status": "geometry_only",
+          "lengthM": 424488.58810845035,
+          "reason": null
+        },
+        {
+          "policy": "n-cut",
+          "status": "geometry_only",
+          "lengthM": 856545.9229308696,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "from": "hofn",
+      "to": "selfoss",
+      "policies": [
+        {
+          "policy": "uncut",
+          "status": "geometry_only",
+          "lengthM": 379492.3992795568,
+          "reason": null
+        },
+        {
+          "policy": "n-cut",
+          "status": "geometry_only",
+          "lengthM": 901702.3132971277,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "from": "selfoss",
+      "to": "hofn",
+      "policies": [
+        {
+          "policy": "uncut",
+          "status": "geometry_only",
+          "lengthM": 379503.817730358,
+          "reason": null
+        },
+        {
+          "policy": "n-cut",
+          "status": "geometry_only",
+          "lengthM": 901645.1010154139,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "from": "hofn",
+      "to": "hella",
+      "policies": [
+        {
+          "policy": "uncut",
+          "status": "geometry_only",
+          "lengthM": 343848.7278354763,
+          "reason": null
+        },
+        {
+          "policy": "n-cut",
+          "status": "geometry_only",
+          "lengthM": 937398.8548525759,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "from": "hella",
+      "to": "hofn",
+      "policies": [
+        {
+          "policy": "uncut",
+          "status": "geometry_only",
+          "lengthM": 343813.65389983536,
+          "reason": null
+        },
+        {
+          "policy": "n-cut",
+          "status": "geometry_only",
+          "lengthM": 937291.2784649053,
+          "reason": null
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Preparation only; no runtime edits",
+    "No 99/987 town road leg is used: the approved point is the Hringvegur node itself",
+    "nativeZ 4.209 is real source Z shared by raw/tier0/tier2, never a Z0 placeholder"
+  ]
+}

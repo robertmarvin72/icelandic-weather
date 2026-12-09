@@ -4,21 +4,29 @@ Task: ticket-493
 Stage: CLOSED
 
 Task directory:
-docs/ai/tasks/ticket-493/djupivogur-network/
+docs/ai/tasks/ticket-493/hofn-network/
 
 Prompt review:
-docs/ai/tasks/ticket-493/djupivogur-network/prompt-review.md
+docs/ai/tasks/ticket-493/hofn-network/prompt-review.md
 
 Approved prompt:
-docs/ai/tasks/ticket-493/djupivogur-network/approved-prompt-v1.md
+docs/ai/tasks/ticket-493/hofn-network/approved-prompt-v1.md
 
 CC report:
-docs/ai/tasks/ticket-493/djupivogur-network/cc-report.md
+docs/ai/tasks/ticket-493/hofn-network/cc-report.md
 
 Result review:
-docs/ai/tasks/ticket-493/djupivogur-network/result-review.md
+docs/ai/tasks/ticket-493/hofn-network/result-review.md
 
 ## Current handoff
+2026-12-09: Höfn eigin lokaúttekt (Jonesy, eiganda-úthlutað hlutverk; **ekki óháð**): PASS/CLOSED undirlotu, eigandaprófun bíður og samþykki er **óskráð**. 84 áttir/132 kostir/29 IS-EN-heiti, enginn nýr vegleggur/policy; punktur 3652END=55362START (0mm, Z4.209 raunverulegt), nýr hofn-town-route, eldri hofn-route (38.47km) óbreyttur. 139 ný próf PASS; fókuseruð keyrsla 109 skrár/2525 próf PASS; 3742/3742 eldri geometryId/lengdir/pointIds óbreytt, 852 default/boðnir óbreyttir; lint/build PASS; Chromium IS360/EN1280 PASS (skjámyndir skoðaðar, upstream stubbað). winterRoutePairParity.test.js var þegar bilað á HEAD 40b78efd og er leiðrétt (44/1892/1807/85). Raunlocalhost/production og fullsvíta ekki keyrð. 44UI/43almennir; af56: 42almennir,Víkfixed,13ekkiUI+Flókalundurutan56. #493opið. Ekkert stage/commit/push/deploy/GitHub.
+
+2026-12-09: Höfn CC_COMPLETE (Jonesy í eiganda-úthlutuðu hlutverki). Sjá hofn-network/cc-report.md. Skýrsla tilbúin í eigin lokaúttekt (hofn-network/result-review.md).
+
+2026-12-09: Höfn CC_IN_PROGRESS. Read-only sannprófun lokið (probe): valinn 3652END er tier-2 Hringvegarhnútur =55362START; framkvæmd samkvæmt hofn-network/approved-prompt-v1.md.
+
+2026-12-09: Höfn READY_FOR_CC. Eigandi úthlutaði Jonesy að taka við af Ripley/Codex fyrir þessa undirlotu (framkvæmd+eigin úttekt, ekki óháð yfirferð). approved-prompt-v1.md skrifað með heimildartexta; Djúpivogur lokaður (commit 40b78efd, eigandi „Virkar“).
+
 
 2026-12-09: Eigandi staðfesti Djúpavogs-lotuna: „Virkar“. Samþykki skráð; undirlotan helst CLOSED og er tilbúin fyrir commit hjá eiganda. Skráðar prófanir og takmarkanir standa. #493 áfram opið. Ekkert commit/stage/push/deploy/GitHub framkvæmt.
 

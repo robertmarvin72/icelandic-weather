@@ -35,3 +35,5 @@ export function resolveDjupivogurGeometry(from,to,option,opts=resolveDjupivogurO
  return {...g,djupivogurVersion:opts.djupivogurVersion,geometryId:hash({base:g.geometryId,endpoint:opts.djupivogurVersion}),junctionVersion:`djupivogur-3761end:${option}:v1`};
 }
 export function djupivogurForecastPoints(ids,from){return snaefellsnesForecastPoints(ids,contextRegion(undefined,from));}
+
+export {contextRegion as loadDjupivogurNetworkRegion};

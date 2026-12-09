@@ -1,0 +1,12 @@
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 11.12s
+
+PWA v1.3.0
+mode      generateSW
+precache  11 entries (1876.50 KiB)
+files generated
+  dist/sw.js.map
+  dist/sw.js
+  dist/workbox-e5cff4b9.js.map
+  dist/workbox-e5cff4b9.js

@@ -1,0 +1,9 @@
+import fs from 'node:fs';import assert from 'node:assert/strict';
+const families=[['djupivogur','Djupivogur'],['faskrudsfjordur','Faskrudsfjordur'],['reydarfjordur','Reydarfjordur'],['eskifjordur','Eskifjordur'],['neskaupstadur','Neskaupstadur'],['vopnafjordur','Vopnafjordur'],['thorshofn','Thorshofn'],['raufarhofn','Raufarhofn'],['kopasker','Kopasker'],['reykjahlid','Reykjahlid'],['husavik','Husavik'],['akureyri','Akureyri'],['dalvik','Dalvik'],['olafsfjordur','Olafsfjordur'],['siglufjordur','Siglufjordur'],['varmahlid','Varmahlid'],['saudarkrokur','Saudarkrokur'],['skagastrond','Skagastrond'],['blonduos','Blonduos'],['hvammstangi','Hvammstangi'],['drangsnes','Drangsnes'],['reykholar','Reykholar'],['bildudalur','Bildudalur'],['thingeyri','Thingeyri'],['bolungarvik','Bolungarvik'],['sudavik','Sudavik'],['snaefellsnes','Snaefellsnes']];
+const requested=process.argv[2],entry=families.find(([slug])=>slug===requested);assert(entry,'known baseline family required');
+const [slug,name]=entry,baseline=JSON.parse(fs.readFileSync('docs/ai/tasks/ticket-493/'+slug+'-network/evidence/matrix.json')),mod=await import('../../../../../../api/_lib/winterRoute/'+slug+'NetworkRoute.js');
+const acceptsOpts=new Set(['djupivogur','faskrudsfjordur','reydarfjordur','eskifjordur','neskaupstadur','vopnafjordur','thorshofn','raufarhofn','kopasker']);
+let n=0,previousPair=null,opts;
+for(const row of baseline.rows){const pair=row.from+'|'+row.to;if(pair!==previousPair){opts=acceptsOpts.has(slug)?mod['resolve'+name+'Options'](row.from,row.to):undefined;previousPair=pair;}
+const g=mod['resolve'+name+'Geometry'](row.from,row.to,row.option,opts);assert.equal(g.geometryId,row.geometryId);assert.equal(g.lengthM,row.lengthM);assert.deepEqual(g.pointIds,row.pointIds);assert(!g.pointIds.includes('hofn-town-route'));n++;}
+fs.writeFileSync(new URL('./regression-'+slug+'.json',import.meta.url),JSON.stringify({[slug]:n}));console.log('PASS',slug,n);

@@ -1,0 +1,16 @@
+
+ RUN  v4.1.10 /tmp/claude-0/jonesy-gc/hofn/repo
+
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+
+ Test Files  109 passed (109)
+      Tests  2525 passed (2525)
+   Start at  19:50:57
+   Duration  474.29s (transform 4.96s, setup 4.40s, import 15.84s, tests 396.95s, environment 42.66s)
+
