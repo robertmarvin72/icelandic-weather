@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "crs": "EPSG:3057",
+  "tier": 0,
+  "source": {
+    "file": "docs/ai/tasks/ticket-501/owner-packages-2026-11-19/vegagerdin-ids/Vegagerdin-faerdferlar-WGS84.geojson",
+    "sha256": "cab197ad1bdff7d020a782418bb7dfbd7f44297d1e3875d13c36a8a9f57488f2",
+    "selectionRef": "winter-route-approach-selections.json#selections.eskifjordur",
+    "selectedSourceId": 2834,
+    "selectedVertexIndex": 6,
+    "endpointAlias": "2834 END; 2834 START = 2799 END = 19522 START; source Z 0 is unknown"
+  },
+  "lines": [
+    {
+      "sourceId": 2834,
+      "objectid": 3643,
+      "tier": 0,
+      "idbutur": 911230037,
+      "veghluti": 1,
+      "name": "Reyðarfjörður-Eskifjörður",
+      "evidenceRef": "docs/ai/tasks/ticket-501/owner-packages-2026-11-19/vegagerdin-ids/Vegagerdin-faerdferlar-WGS84.geojson#IDFERILL=2834&OBJECTID=3643&tier=0",
+      "vertices": [
+        {
+          "x": 732991.1650049526,
+          "y": 517315.83733011456,
+          "z": 0
+        },
+        {
+          "x": 733069.1850022757,
+          "y": 517406.5790189514,
+          "z": 0
+        },
+        {
+          "x": 733348.4400206286,
+          "y": 517872.97217203677,
+          "z": 0
+        },
+        {
+          "x": 733430.9098221243,
+          "y": 517830.48204255523,
+          "z": 0
+        },
+        {
+          "x": 733565.1198691903,
+          "y": 517818.4018393676,
+          "z": 0
+        },
+        {
+          "x": 733644.3497843129,
+          "y": 517796.91193255037,
+          "z": 0
+        },
+        {
+          "x": 733950.989355535,
+          "y": 517639.10150612565,
+          "z": 0
+        }
+      ]
+    }
+  ],
+  "points": [
+    {
+      "id": "eskifjordur-route",
+      "labelIs": "Eskifjörður",
+      "labelEn": "Eskifjörður",
+      "sourceId": 2834,
+      "vertexIndex": 6,
+      "objectid": 3643,
+      "tier": 0,
+      "nativeX": 733950.989355535,
+      "nativeY": 517639.10150612565,
+      "nativeZ": null,
+      "lat": 65.07554219,
+      "lon": -14.02122438,
+      "idbutur": 911230037,
+      "selectionRef": "winter-route-approach-selections.json#selections.eskifjordur"
+    }
+  ],
+  "nameEnOverrides": {
+    "eskifjordur-route": "Eskifjörður"
+  }
+}

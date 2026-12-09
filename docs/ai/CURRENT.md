@@ -4,21 +4,34 @@ Task: ticket-493
 Stage: CLOSED
 
 Task directory:
-docs/ai/tasks/ticket-493/neskaupstadur-network/
+docs/ai/tasks/ticket-493/eskifjordur-network/
 
 Prompt review:
-docs/ai/tasks/ticket-493/neskaupstadur-network/prompt-review.md
+docs/ai/tasks/ticket-493/eskifjordur-network/prompt-review.md
 
 Approved prompt:
-docs/ai/tasks/ticket-493/neskaupstadur-network/approved-prompt-v1.md
+docs/ai/tasks/ticket-493/eskifjordur-network/approved-prompt-v1.md
 
 CC report:
-docs/ai/tasks/ticket-493/neskaupstadur-network/cc-report.md
+docs/ai/tasks/ticket-493/eskifjordur-network/cc-report.md
 
 Result review:
-docs/ai/tasks/ticket-493/neskaupstadur-network/result-review.md
+docs/ai/tasks/ticket-493/eskifjordur-network/result-review.md
 
 ## Current handoff
+2026-12-09: Eigandi staðfesti Eskifjarðar-lotuna: „Virkar“. Samþykki skráð; undirlotan helst CLOSED og er tilbúin fyrir commit hjá eiganda. Skráðar prófanir og takmarkanir standa. #493 áfram opið. Ekkert commit/stage/push/deploy/GitHub framkvæmt.
+
+2026-12-09: Eskifjörður eigin PASS/CLOSED samkvæmt eiganda-undantekningu.76áttir/128kostir/26IS-ENheiti,einnretained2834leggur/einnpunktur/nativeZ:null.384afmörkuðpróf og3172eldri identities/lengdir/pointIds græn,lint/build/IS-ENvafri/raunlocalhostmeðveðri-færðgræn. Engin nýfullcoverage samkvæmtplani/enginfullsuitePASSfullyrðing.40UI/39almennir;af56eru38almennir,Víkfixed,17ekkiUI+Flókalundurutan56;51selections/55af56hnitóbreytt. Maxnýttspápunktabil130,639kmsýntíUI. Næst eigandaprófun Eskifjörður↔Neskaupstaður/Reykjavík(báðir kostir),einnigEgilsstaðir. #493opið. Ekkertcommit/stage/push/deploy/GitHub.
+
+2026-12-09: Eskifjörður CC_COMPLETE.76áttir/128kostir/26IS-ENheiti.384/384afmörkuðpróf(242í4skrám+142geometryAPI),3172eldri geometryId/lengdir/pointIds græn. Lint/build/IS360-EN1280vafri ograunlocalhostgeometry/data meðveðri-færðgræn. Einnnýr950leggur2834/einnpunktur/nativeZ:null;bein21,172kmNeskaupstaðarleið. Enginfullcoverage samkvæmtplani,enginfullsuitePASSfullyrðing. Skýrsla tilbúin fyrir eigin lokaúttekt;ekkertgit/GitHub.
+
+2026-12-09: Eskifjörður innleiddur76áttir/128kostir/26IS-ENheiti,einnretained2834leggur/einnpunktur/nativeZ:null.242focusedpróf í4skrám og142geometry-API-próf græn,lint/build/IS-ENvafri/raunlocalhostmeðveðri-færðgræn.3172eldri identityregression enn ígangi(session85966);BÍÐA eftirregression.json/log. Enginfullcoverage samkvæmtafmörkuðuplani. Skýrslaíeskifjordur-network,enginnlokaPASSenn/ekkertgit-GitHub.
+
+2026-12-09: Eigandi heimilar Eskifjarðar-framkvæmd með „Haltu áfram“. Approved-v1 varðveitt, READY_FOR_CC staðfest og nú CC_IN_PROGRESS.76áttir/eigin yfirferð; engin Jonesy-samþykkt eða Git/GitHub.
+
+
+2026-12-09: Eskifjarðar-prompt tilbúið eftir „Ok byrjaðu á því“.76áttir við38netstaði. Samþykktur2834END/raw5163tier-1=owner3643tier0/v6,nativeZ:null. Einn nýr retained950leggur2834;2834START=2799END=19522START,gap0. Bein Neskaupstaðarleið21,172km ánR1króks,Egilsstaðir46,596km ánNorðfjarðarganga. Reykjavík653,430/662,141km,Selfoss608,328/707,123km(globalmunur98,795km). Scoped2834role1both er tillaga íprompti;fyrri8línuregluróbreyttar. Probe/sourcehash/native- og8ring-sýni íevidence. Enginruntime-innleiðing/approvedsnapshot/Jonesy-samþykkt/git/GitHub. Gildandi eiganda-undantekning stendur. Focused/regressionprófun afmörkuð,engin sjálfvirk fullcoverage-krafa.
+
 2026-12-08: Eigandi staðfesti Neskaupstaðar-lotuna: „Þetta virkar“. Samþykki skráð; undirlotan helst CLOSED og er tilbúin fyrir commit hjá eiganda. Skráðar prófunarniðurstöður og takmarkanir standa. #493 áfram opið. Ekkert commit/stage/push/deploy/GitHub framkvæmt.
 
 2026-12-08: Neskaupstaður eigin PASS/CLOSED samkvæmt eiganda-undantekningu.74áttir/126kostir/25IS-ENheiti,8retainedlínur/einnpunktur/nativeZ:null.137focused og3046eldri identities/lengdir/pointIds græn,lint/build/IS-ENvafri/localhostmeðveðri-færðgræn. Einfullcoverage5339PASS/2eldriFAILaf5341; sömu2skrár18/18PASS meðcoverageeinangrað,32,88s,óbreyttassertions/tímamörk. Enginallgrænfullkeyrslufullyrt.39UI/38almennir;af56eru37almennir,Víkfixed,18ekkiUI+Flókalundurutan56;51selections/55af56hnitóbreytt.Maxnýttspápunktabil130,639kmsýntíUI. Næst eigandaprófun Neskaupstaður↔Egilsstaðir/Reykjavík(báðir kostir),valfrjálstSelfoss98,8km. #493opið. Ekkertcommit/stage/push/deploy/GitHub.

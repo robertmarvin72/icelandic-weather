@@ -22,18 +22,24 @@ export function neskaupstadurLocalPolicy(lines){return {policyVersion:"neskaupst
 function contextRegion(approach){const base=loadVopnafjordurNetworkRegion(approach),local=loadNeskaupstadurRegionDataset();return {...base,lines:[...base.lines,...local.lines],points:[...base.points,...local.points],nameEnOverrides:{...base.nameEnOverrides,...local.nameEnOverrides},regionVersion:hash({base:base.regionVersion,local:local.regionVersion})};}
 export function resolveNeskaupstadurOptions(from,to){
  if(!isNeskaupstadurPair(from,to))return {ok:false,reason:"unsupported_pair"};
- const region=loadNeskaupstadurRegionDataset(),ds=loadSnaefellsnesNetworkContext(contextRegion()),forward=from==="neskaupstadur",other=forward?to:from,r=ds.ring.lines.find(l=>l.sourceId===2553).vertices[0],alias=ds.ring.lines.find(l=>l.sourceId===2813).vertices.at(-1);
+ const region=loadNeskaupstadurRegionDataset(),policy=neskaupstadurLocalPolicy(region.lines),opts=composeNeskaupstadurRetainedEndpoint(from,to,region,contextRegion,policy);
+ if(!opts.ok)return opts;
+ return {...opts,neskaupstadurVersion:hash({version:opts.ds.version,endpoint:region.endpoint,policy})};
+}
+// Bounded reuse for the Eskifjörður source endpoint; original caller unchanged.
+export function composeNeskaupstadurRetainedEndpoint(from,to,region,contextForApproach,policy){
+ const ds=loadSnaefellsnesNetworkContext(contextForApproach()),forward=from===region.endpoint.placeId,other=forward?to:from,r=ds.ring.lines.find(l=>l.sourceId===2553).vertices[0],alias=ds.ring.lines.find(l=>l.sourceId===2813).vertices.at(-1);
  if(r.x!==alias.x||r.y!==alias.y||Math.hypot(r.x-region.junction.x,r.y-region.junction.y)>.005)throw new Error("neskaupstadur_junction_gap");
- const endpoint={placeId:"neskaupstadur",x:r.x,y:r.y},path=composeGeometryPath({crs:"EPSG:3057",tier:0,lines:region.lines,from:forward?region.endpoint:region.junction,to:forward?region.junction:region.endpoint,mode:"directed",policy:neskaupstadurLocalPolicy(region.lines)});
+ const endpoint={placeId:region.endpoint.placeId,x:r.x,y:r.y},path=composeGeometryPath({crs:"EPSG:3057",tier:0,lines:region.lines,from:forward?region.endpoint:region.junction,to:forward?region.junction:region.endpoint,mode:"directed",policy});
  if(path.status!=="geometry_only")return {ok:false,reason:"approach_unavailable"};
  const local={tier:0,result:{...path,linesById:new Map(region.lines.map(l=>[l.sourceId,l]))}},north={kopasker:loadKopaskerRegionDataset,raufarhofn:loadRaufarhofnRegionDataset,thorshofn:loadThorshofnRegionDataset,vopnafjordur:loadVopnafjordurRegionDataset};
- const base=north[other]?composeThorshofnRetainedEndpoint(from,to,north[other](),ds,contextRegion,endpoint):other==="husavik"?composeHusavikRetainedEndpoint(from,to,ds,contextRegion,endpoint):composeAkureyriRetainedRingEndpoint(from,to,endpoint,ds,contextRegion,other==="reykjahlid-myvatn"?reykjahlidEndpoint(ds.ring):null);
+ const base=north[other]?composeThorshofnRetainedEndpoint(from,to,north[other](),ds,contextForApproach,endpoint):other==="husavik"?composeHusavikRetainedEndpoint(from,to,ds,contextForApproach,endpoint):composeAkureyriRetainedRingEndpoint(from,to,endpoint,ds,contextForApproach,other==="reykjahlid-myvatn"?reykjahlidEndpoint(ds.ring):null);
  if(!base.ok)return base;
  const candidates=new Map();
- for(const [id,g]of base.candidates){const rest={tier:null,result:{...g,slices:g.allSlices,linesById:g.combinedLinesById}},joined=assembleSnaefellsnesLegs(forward?[local,rest]:[rest,local]);if(joined)candidates.set(`neskaupstadur:${id}`,joined);}
+ for(const [id,g]of base.candidates){const rest={tier:null,result:{...g,slices:g.allSlices,linesById:g.combinedLinesById}},joined=assembleSnaefellsnesLegs(forward?[local,rest]:[rest,local]);if(joined)candidates.set(`${region.endpoint.placeId}:${id}`,joined);}
  const sorted=[...candidates].sort((a,b)=>a[1].lengthM-b[1].lengthM||a[0].localeCompare(b[0])),offered=[],seen=new Set();
  for(const [id,g]of sorted){if(g.lengthM>sorted[0][1].lengthM+100000)continue;const key=hash(g.coordinates.map(v=>[v.x,v.y]));if(!seen.has(key)){seen.add(key);offered.push(id);}}
- return {ok:true,ds,candidates,offered,default:offered[0]??null,datasetVersion:ds.ring.datasetVersion,snaefellsnesRegionVersion:ds.version,neskaupstadurVersion:hash({version:ds.version,endpoint:region.endpoint,policy:neskaupstadurLocalPolicy(region.lines)})};
+ return {ok:true,ds,candidates,offered,default:offered[0]??null,datasetVersion:ds.ring.datasetVersion,snaefellsnesRegionVersion:ds.version};
 }
 export function resolveNeskaupstadurGeometry(from,to,option,opts=resolveNeskaupstadurOptions(from,to)){
  if(!opts.ok)return opts;
@@ -43,3 +49,5 @@ export function resolveNeskaupstadurGeometry(from,to,option,opts=resolveNeskaups
  return {...g,neskaupstadurVersion:opts.neskaupstadurVersion,geometryId:hash({base:g.geometryId,endpoint:opts.neskaupstadurVersion}),junctionVersion:`neskaupstadur-3320end:${option}:v1`};
 }
 export function neskaupstadurForecastPoints(ids){return snaefellsnesForecastPoints(ids,contextRegion());}
+
+export {contextRegion as loadNeskaupstadurNetworkRegion};

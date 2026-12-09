@@ -1,3 +1,4 @@
+import { isEskifjordurPair, isValidEskifjordurOption, resolveEskifjordurGeometry, eskifjordurForecastPoints } from "./_lib/winterRoute/eskifjordurNetworkRoute.js";
 import { isNeskaupstadurPair, isValidNeskaupstadurOption, resolveNeskaupstadurGeometry, neskaupstadurForecastPoints } from "./_lib/winterRoute/neskaupstadurNetworkRoute.js";
 import { isVopnafjordurPair, isValidVopnafjordurOption, resolveVopnafjordurGeometry, vopnafjordurForecastPoints } from "./_lib/winterRoute/vopnafjordurNetworkRoute.js";
 import { isThorshofnPair, isValidThorshofnOption, resolveThorshofnGeometry, thorshofnForecastPoints } from "./_lib/winterRoute/thorshofnNetworkRoute.js";
@@ -320,6 +321,7 @@ export default async function handler(req, res) {
     }
 
     if (isBildudalurPair(from,to) && !isValidBildudalurOption(rawOption)) return res.status(400).json({error:"invalid_option",field:"option"});
+    if (isEskifjordurPair(from,to) && !isValidEskifjordurOption(rawOption)) return res.status(400).json({error:"invalid_option",field:"option"});
     if (isNeskaupstadurPair(from,to) && !isValidNeskaupstadurOption(rawOption)) return res.status(400).json({error:"invalid_option",field:"option"});
     if (isVopnafjordurPair(from,to) && !isValidVopnafjordurOption(rawOption)) return res.status(400).json({error:"invalid_option",field:"option"});
     if (isThorshofnPair(from,to) && !isValidThorshofnOption(rawOption)) return res.status(400).json({error:"invalid_option",field:"option"});
@@ -401,6 +403,13 @@ export default async function handler(req, res) {
       if(geo.ok) {
         cacheKey = `winter-route-data:bildudalur:${from}|${to}|${rawOption}|${geo.geometryId}`;
         displayPoints = bildudalurForecastPoints(geo.pointIds);
+        canonicalPoints = [...displayPoints].sort((a,b)=>a.id.localeCompare(b.id));
+      }
+    } else if (isEskifjordurPair(from,to)) {
+      geo = resolveEskifjordurGeometry(from,to,rawOption);
+      if(geo.ok) {
+        cacheKey = `winter-route-data:eskifjordur:${from}|${to}|${rawOption}|${geo.geometryId}`;
+        displayPoints = eskifjordurForecastPoints(geo.pointIds);
         canonicalPoints = [...displayPoints].sort((a,b)=>a.id.localeCompare(b.id));
       }
     } else if (isNeskaupstadurPair(from,to)) {
@@ -679,6 +688,7 @@ export default async function handler(req, res) {
       sudavikVersion: geo.sudavikVersion,
       bolungarvikVersion: geo.bolungarvikVersion,
       bildudalurVersion: geo.bildudalurVersion,
+      eskifjordurVersion: geo.eskifjordurVersion,
       neskaupstadurVersion: geo.neskaupstadurVersion,
       vopnafjordurVersion: geo.vopnafjordurVersion,
       thorshofnVersion: geo.thorshofnVersion,

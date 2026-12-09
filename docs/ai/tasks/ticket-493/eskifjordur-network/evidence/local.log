@@ -1,0 +1,49 @@
+{
+  from: 'eskifjordur',
+  to: 'neskaupstadur',
+  geometryStatus: 200,
+  dataStatus: 200,
+  option: 'eskifjordur:neskaupstadur:direct',
+  lengthM: 21171.567184701606,
+  forecast: true,
+  road: true,
+  points: [ 'eskifjordur-route', 'neskaupstadur-route' ]
+}
+{
+  from: 'eskifjordur',
+  to: 'egilsstadir',
+  geometryStatus: 200,
+  dataStatus: 200,
+  option: 'eskifjordur:akureyri:via-akureyri',
+  lengthM: 46595.659412251654,
+  forecast: true,
+  road: true,
+  points: [ 'eskifjordur-route', 'fagridalur-route', 'egilsstadir-route' ]
+}
+{
+  from: 'eskifjordur',
+  to: 'reykjavik-raudavatn',
+  geometryStatus: 200,
+  dataStatus: 200,
+  option: 'eskifjordur:akureyri:via-akureyri',
+  lengthM: 653429.8974811338,
+  forecast: true,
+  road: true,
+  points: [
+    'eskifjordur-route',
+    'breiddalsvik-route',
+    'djupivogur-route',
+    'thvotta-route',
+    'hvalnes-route',
+    'hofn-route',
+    'fagurholsmyri-route',
+    'kirkjubaejarklaustur-route',
+    'nupsstadur-route',
+    'myrdalssandur-route',
+    'steinar-route',
+    'hvolsvollur-route',
+    'selfoss-route',
+    'hellisheidi-west-route',
+    'raudavatn-route'
+  ]
+}

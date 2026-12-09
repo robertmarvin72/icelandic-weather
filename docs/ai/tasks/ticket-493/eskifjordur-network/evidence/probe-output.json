@@ -1,0 +1,607 @@
+{
+  "status": "RETAINED_NATIVE_CONNECTION_FOUND",
+  "source": {
+    "file": "docs/ai/tasks/ticket-501/owner-packages-2026-11-19/vegagerdin-ids/Vegagerdin-faerdferlar-WGS84.geojson",
+    "sha256": "cab197ad1bdff7d020a782418bb7dfbd7f44297d1e3875d13c36a8a9f57488f2"
+  },
+  "selected": {
+    "status": "SELECTED_PRODUCT_APPROACH",
+    "selection_basis": "MAP_PRODUCT_APPROVED_VIA_PROMPT",
+    "source": {
+      "database": "acquisition-raw",
+      "idferill": 2834,
+      "stored_field": "end",
+      "file": "docs/ai/tasks/ticket-500/acquisition/samples/raw-BATCH-6.json",
+      "sha256": "ae33e4644b94abc363514507522af5feaf3b4f9a829dce05db16f75c34800c7e",
+      "objectid": 5163,
+      "tier": -1
+    },
+    "wgs84": {
+      "latitude": 65.07554219,
+      "longitude": -14.02122438,
+      "crs": "EPSG:4326"
+    },
+    "access_status": "EXACT_GAP",
+    "approach_is": "Punktur á Strandgötu við vestari byggð á Eskifirði.",
+    "approach_en": "Point on Strandgata at the western part of the settlement in Eskifjörður.",
+    "map_recommendation_reason": "Vörupunktur valinn eftir Ripley kortaskoðun (MAP_PRODUCT_APPROVED_VIA_PROMPT); retained source-hnútur IDFERILL 2834 (OBJECTID 5163, tier -1, end). Kortastoð er fyrir vöruval, ekki staðfesting á ytri graph-tengingu, akstursstefnu eða bæjarmörkum. Access_status EXACT_GAP.",
+    "map_reference": "docs/ai/tasks/ticket-500/remaining-map-selection/map-review.md",
+    "map_observation": {
+      "source_role": "RIPLEY_VISUAL_CHECK",
+      "url": "https://www.openstreetmap.org/?mlat=65.07554219&mlon=-14.02122438#map=15/65.075/-14.016",
+      "observation": "Pinninn á vegi950/Strandgötu við höfn/íbúðabyggð; ekki suðurmunna Norðfjarðarganga."
+    }
+  },
+  "rawSelected": {
+    "objectid": 5163,
+    "tier": -1,
+    "vertices": 14
+  },
+  "newRuntimeLine": {
+    "sourceId": 2834,
+    "objectid": 3643,
+    "tier": 0,
+    "idbutur": 911230037,
+    "veghluti": 1,
+    "name": "Reyðarfjörður-Eskifjörður",
+    "evidenceRef": "docs/ai/tasks/ticket-501/owner-packages-2026-11-19/vegagerdin-ids/Vegagerdin-faerdferlar-WGS84.geojson#IDFERILL=2834&OBJECTID=3643&tier=0",
+    "vertices": [
+      {
+        "x": 732991.1650049526,
+        "y": 517315.83733011456,
+        "z": 0
+      },
+      {
+        "x": 733069.1850022757,
+        "y": 517406.5790189514,
+        "z": 0
+      },
+      {
+        "x": 733348.4400206286,
+        "y": 517872.97217203677,
+        "z": 0
+      },
+      {
+        "x": 733430.9098221243,
+        "y": 517830.48204255523,
+        "z": 0
+      },
+      {
+        "x": 733565.1198691903,
+        "y": 517818.4018393676,
+        "z": 0
+      },
+      {
+        "x": 733644.3497843129,
+        "y": 517796.91193255037,
+        "z": 0
+      },
+      {
+        "x": 733950.989355535,
+        "y": 517639.10150612565,
+        "z": 0
+      }
+    ]
+  },
+  "anchor": {
+    "sourceId": 2834,
+    "vertexIndex": 6,
+    "objectid": 3643,
+    "nativeX": 733950.989355535,
+    "nativeY": 517639.10150612565,
+    "nativeZ": null
+  },
+  "junction": {
+    "sourceId": 2834,
+    "vertexIndex": 0,
+    "also": [
+      {
+        "sourceId": 2799,
+        "vertexIndex": 51
+      },
+      {
+        "sourceId": 19522,
+        "vertexIndex": 0
+      }
+    ],
+    "gapM": 0
+  },
+  "ringJunction": {
+    "sourceId": 2812,
+    "vertexIndex": 0,
+    "ringSourceId": 2553,
+    "alsoRingSourceId": 2813,
+    "gapM": 0.0025429254605042646
+  },
+  "proposedPolicy": {
+    "policyVersion": "PROPOSED_ESKIFJORDUR_950_LOCAL_ROLE_v1",
+    "rules": [
+      {
+        "sourceId": 3320,
+        "tier": 0,
+        "direction": "both",
+        "directionBasis": "PROPOSED_LOCAL_MVP_ASSUMPTION_2834_WITH_EXISTING_NESKAUPSTADUR_POLICY"
+      },
+      {
+        "sourceId": 3319,
+        "tier": 0,
+        "direction": "both",
+        "directionBasis": "PROPOSED_LOCAL_MVP_ASSUMPTION_2834_WITH_EXISTING_NESKAUPSTADUR_POLICY"
+      },
+      {
+        "sourceId": 2722,
+        "tier": 0,
+        "direction": "both",
+        "directionBasis": "PROPOSED_LOCAL_MVP_ASSUMPTION_2834_WITH_EXISTING_NESKAUPSTADUR_POLICY"
+      },
+      {
+        "sourceId": 19522,
+        "tier": 0,
+        "direction": "both",
+        "directionBasis": "PROPOSED_LOCAL_MVP_ASSUMPTION_2834_WITH_EXISTING_NESKAUPSTADUR_POLICY"
+      },
+      {
+        "sourceId": 2799,
+        "tier": 0,
+        "direction": "both",
+        "directionBasis": "PROPOSED_LOCAL_MVP_ASSUMPTION_2834_WITH_EXISTING_NESKAUPSTADUR_POLICY"
+      },
+      {
+        "sourceId": 2864,
+        "tier": 0,
+        "direction": "both",
+        "directionBasis": "PROPOSED_LOCAL_MVP_ASSUMPTION_2834_WITH_EXISTING_NESKAUPSTADUR_POLICY"
+      },
+      {
+        "sourceId": 2831,
+        "tier": 0,
+        "direction": "forward",
+        "directionBasis": "PROPOSED_LOCAL_MVP_ASSUMPTION_2834_WITH_EXISTING_NESKAUPSTADUR_POLICY"
+      },
+      {
+        "sourceId": 2812,
+        "tier": 0,
+        "direction": "both",
+        "directionBasis": "PROPOSED_LOCAL_MVP_ASSUMPTION_2834_WITH_EXISTING_NESKAUPSTADUR_POLICY"
+      },
+      {
+        "sourceId": 2834,
+        "tier": 0,
+        "direction": "both",
+        "directionBasis": "PROPOSED_LOCAL_MVP_ASSUMPTION_2834_WITH_EXISTING_NESKAUPSTADUR_POLICY"
+      }
+    ]
+  },
+  "localSamples": [
+    {
+      "reverse": false,
+      "target": "ring",
+      "lengthM": 17128.13488113166,
+      "slices": [
+        {
+          "sourceId": 2834,
+          "fromIndex": 6,
+          "toIndex": 0,
+          "direction": "reverse"
+        },
+        {
+          "sourceId": 2799,
+          "fromIndex": 51,
+          "toIndex": 0,
+          "direction": "reverse"
+        },
+        {
+          "sourceId": 2864,
+          "fromIndex": 14,
+          "toIndex": 2,
+          "direction": "reverse"
+        },
+        {
+          "sourceId": 2831,
+          "fromIndex": 2,
+          "toIndex": 4,
+          "direction": "forward"
+        },
+        {
+          "sourceId": 2812,
+          "fromIndex": 3,
+          "toIndex": 0,
+          "direction": "reverse"
+        }
+      ],
+      "joins": [
+        {
+          "from": 2834,
+          "to": 2799,
+          "gapM": 0
+        },
+        {
+          "from": 2799,
+          "to": 2864,
+          "gapM": 0
+        },
+        {
+          "from": 2864,
+          "to": 2831,
+          "gapM": 0
+        },
+        {
+          "from": 2831,
+          "to": 2812,
+          "gapM": 0
+        }
+      ]
+    },
+    {
+      "reverse": false,
+      "target": "neskaupstadur",
+      "lengthM": 21171.567184701606,
+      "slices": [
+        {
+          "sourceId": 2834,
+          "fromIndex": 6,
+          "toIndex": 0,
+          "direction": "reverse"
+        },
+        {
+          "sourceId": 19522,
+          "fromIndex": 0,
+          "toIndex": 8,
+          "direction": "forward"
+        },
+        {
+          "sourceId": 2722,
+          "fromIndex": 0,
+          "toIndex": 18,
+          "direction": "forward"
+        },
+        {
+          "sourceId": 3319,
+          "fromIndex": 0,
+          "toIndex": 14,
+          "direction": "forward"
+        },
+        {
+          "sourceId": 3320,
+          "fromIndex": 0,
+          "toIndex": 19,
+          "direction": "forward"
+        }
+      ],
+      "joins": [
+        {
+          "from": 2834,
+          "to": 19522,
+          "gapM": 0
+        },
+        {
+          "from": 19522,
+          "to": 2722,
+          "gapM": 0
+        },
+        {
+          "from": 2722,
+          "to": 3319,
+          "gapM": 0
+        },
+        {
+          "from": 3319,
+          "to": 3320,
+          "gapM": 0
+        }
+      ]
+    },
+    {
+      "reverse": true,
+      "target": "ring",
+      "lengthM": 17130.95798087531,
+      "slices": [
+        {
+          "sourceId": 2812,
+          "fromIndex": 0,
+          "toIndex": 4,
+          "direction": "forward"
+        },
+        {
+          "sourceId": 2831,
+          "fromIndex": 5,
+          "toIndex": 7,
+          "direction": "forward"
+        },
+        {
+          "sourceId": 2831,
+          "fromIndex": 0,
+          "toIndex": 2,
+          "direction": "forward"
+        },
+        {
+          "sourceId": 2864,
+          "fromIndex": 2,
+          "toIndex": 14,
+          "direction": "forward"
+        },
+        {
+          "sourceId": 2799,
+          "fromIndex": 0,
+          "toIndex": 51,
+          "direction": "forward"
+        },
+        {
+          "sourceId": 2834,
+          "fromIndex": 0,
+          "toIndex": 6,
+          "direction": "forward"
+        }
+      ],
+      "joins": [
+        {
+          "from": 2812,
+          "to": 2831,
+          "gapM": 0
+        },
+        {
+          "from": 2831,
+          "to": 2831,
+          "gapM": 0
+        },
+        {
+          "from": 2831,
+          "to": 2864,
+          "gapM": 0
+        },
+        {
+          "from": 2864,
+          "to": 2799,
+          "gapM": 0
+        },
+        {
+          "from": 2799,
+          "to": 2834,
+          "gapM": 0
+        }
+      ]
+    },
+    {
+      "reverse": true,
+      "target": "neskaupstadur",
+      "lengthM": 21171.56718470161,
+      "slices": [
+        {
+          "sourceId": 3320,
+          "fromIndex": 19,
+          "toIndex": 0,
+          "direction": "reverse"
+        },
+        {
+          "sourceId": 3319,
+          "fromIndex": 14,
+          "toIndex": 0,
+          "direction": "reverse"
+        },
+        {
+          "sourceId": 2722,
+          "fromIndex": 18,
+          "toIndex": 0,
+          "direction": "reverse"
+        },
+        {
+          "sourceId": 19522,
+          "fromIndex": 8,
+          "toIndex": 0,
+          "direction": "reverse"
+        },
+        {
+          "sourceId": 2834,
+          "fromIndex": 0,
+          "toIndex": 6,
+          "direction": "forward"
+        }
+      ],
+      "joins": [
+        {
+          "from": 3320,
+          "to": 3319,
+          "gapM": 0
+        },
+        {
+          "from": 3319,
+          "to": 2722,
+          "gapM": 0
+        },
+        {
+          "from": 2722,
+          "to": 19522,
+          "gapM": 0
+        },
+        {
+          "from": 19522,
+          "to": 2834,
+          "gapM": 0
+        }
+      ]
+    }
+  ],
+  "ringSamples": [
+    {
+      "from": "eskifjordur",
+      "to": "egilsstadir",
+      "candidates": [
+        {
+          "policy": "uncut",
+          "lengthM": 46595.659412251654
+        },
+        {
+          "policy": "n-cut",
+          "lengthM": 1268798.1106449824
+        }
+      ],
+      "offered": [
+        {
+          "policy": "uncut",
+          "lengthM": 46595.659412251654
+        }
+      ]
+    },
+    {
+      "from": "egilsstadir",
+      "to": "eskifjordur",
+      "candidates": [
+        {
+          "policy": "uncut",
+          "lengthM": 46598.48251199532
+        },
+        {
+          "policy": "n-cut",
+          "lengthM": 1268869.5644772407
+        }
+      ],
+      "offered": [
+        {
+          "policy": "uncut",
+          "lengthM": 46598.48251199532
+        }
+      ]
+    },
+    {
+      "from": "eskifjordur",
+      "to": "seydisfjordur",
+      "candidates": [
+        {
+          "policy": "uncut",
+          "lengthM": 70744.52029319381
+        },
+        {
+          "policy": "n-cut",
+          "lengthM": 1292946.9715259245
+        }
+      ],
+      "offered": [
+        {
+          "policy": "uncut",
+          "lengthM": 70744.52029319381
+        }
+      ]
+    },
+    {
+      "from": "seydisfjordur",
+      "to": "eskifjordur",
+      "candidates": [
+        {
+          "policy": "uncut",
+          "lengthM": 70747.34339293746
+        },
+        {
+          "policy": "n-cut",
+          "lengthM": 1293018.425358183
+        }
+      ],
+      "offered": [
+        {
+          "policy": "uncut",
+          "lengthM": 70747.34339293746
+        }
+      ]
+    },
+    {
+      "from": "eskifjordur",
+      "to": "reykjavik-raudavatn",
+      "candidates": [
+        {
+          "policy": "uncut",
+          "lengthM": 653429.8974811338
+        },
+        {
+          "policy": "n-cut",
+          "lengthM": 662140.7554003834
+        }
+      ],
+      "offered": [
+        {
+          "policy": "uncut",
+          "lengthM": 653429.8974811338
+        },
+        {
+          "policy": "n-cut",
+          "lengthM": 662140.7554003834
+        }
+      ]
+    },
+    {
+      "from": "reykjavik-raudavatn",
+      "to": "eskifjordur",
+      "candidates": [
+        {
+          "policy": "uncut",
+          "lengthM": 653327.0999071678
+        },
+        {
+          "policy": "n-cut",
+          "lengthM": 661969.3270939026
+        }
+      ],
+      "offered": [
+        {
+          "policy": "uncut",
+          "lengthM": 653327.0999071678
+        },
+        {
+          "policy": "n-cut",
+          "lengthM": 661969.3270939026
+        }
+      ]
+    },
+    {
+      "from": "eskifjordur",
+      "to": "selfoss",
+      "candidates": [
+        {
+          "policy": "uncut",
+          "lengthM": 608328.087978531
+        },
+        {
+          "policy": "n-cut",
+          "lengthM": 707122.8943604169
+        }
+      ],
+      "offered": [
+        {
+          "policy": "uncut",
+          "lengthM": 608328.087978531
+        },
+        {
+          "policy": "n-cut",
+          "lengthM": 707122.8943604169
+        }
+      ]
+    },
+    {
+      "from": "selfoss",
+      "to": "eskifjordur",
+      "candidates": [
+        {
+          "policy": "uncut",
+          "lengthM": 608342.3295290757
+        },
+        {
+          "policy": "n-cut",
+          "lengthM": 707068.5051784468
+        }
+      ],
+      "offered": [
+        {
+          "policy": "uncut",
+          "lengthM": 608342.3295290757
+        },
+        {
+          "policy": "n-cut",
+          "lengthM": 707068.5051784468
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Preparation only; no runtime edits or new acquisition",
+    "Role1 both on2834 is proposed here; existing eight-line policy remains unchanged",
+    "76 API/forecast/UI directions not implemented or validated in this probe"
+  ]
+}

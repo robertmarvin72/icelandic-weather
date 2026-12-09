@@ -1,0 +1,166 @@
+{
+  "anchor": {
+    "sourceId": 2834,
+    "vertexIndex": 6,
+    "objectid": 3643,
+    "nativeX": 733950.989355535,
+    "nativeY": 517639.10150612565,
+    "nativeZ": null
+  },
+  "junction": {
+    "sourceId": 2834,
+    "vertexIndex": 0,
+    "also": [
+      {
+        "sourceId": 2799,
+        "vertexIndex": 51
+      },
+      {
+        "sourceId": 19522,
+        "vertexIndex": 0
+      }
+    ],
+    "gapM": 0
+  },
+  "localSamples": [
+    {
+      "reverse": false,
+      "target": "ring",
+      "lengthM": 17128.13488113166,
+      "sourceIds": [
+        2834,
+        2799,
+        2864,
+        2831,
+        2812
+      ]
+    },
+    {
+      "reverse": false,
+      "target": "neskaupstadur",
+      "lengthM": 21171.567184701606,
+      "sourceIds": [
+        2834,
+        19522,
+        2722,
+        3319,
+        3320
+      ]
+    },
+    {
+      "reverse": true,
+      "target": "ring",
+      "lengthM": 17130.95798087531,
+      "sourceIds": [
+        2812,
+        2831,
+        2831,
+        2864,
+        2799,
+        2834
+      ]
+    },
+    {
+      "reverse": true,
+      "target": "neskaupstadur",
+      "lengthM": 21171.56718470161,
+      "sourceIds": [
+        3320,
+        3319,
+        2722,
+        19522,
+        2834
+      ]
+    }
+  ],
+  "ringSamples": [
+    {
+      "from": "eskifjordur",
+      "to": "egilsstadir",
+      "candidates": [
+        {
+          "policy": "uncut",
+          "lengthM": 46595.659412251654
+        },
+        {
+          "policy": "n-cut",
+          "lengthM": 1268798.1106449824
+        }
+      ],
+      "offered": [
+        {
+          "policy": "uncut",
+          "lengthM": 46595.659412251654
+        }
+      ]
+    },
+    {
+      "from": "eskifjordur",
+      "to": "seydisfjordur",
+      "candidates": [
+        {
+          "policy": "uncut",
+          "lengthM": 70744.52029319381
+        },
+        {
+          "policy": "n-cut",
+          "lengthM": 1292946.9715259245
+        }
+      ],
+      "offered": [
+        {
+          "policy": "uncut",
+          "lengthM": 70744.52029319381
+        }
+      ]
+    },
+    {
+      "from": "eskifjordur",
+      "to": "reykjavik-raudavatn",
+      "candidates": [
+        {
+          "policy": "uncut",
+          "lengthM": 653429.8974811338
+        },
+        {
+          "policy": "n-cut",
+          "lengthM": 662140.7554003834
+        }
+      ],
+      "offered": [
+        {
+          "policy": "uncut",
+          "lengthM": 653429.8974811338
+        },
+        {
+          "policy": "n-cut",
+          "lengthM": 662140.7554003834
+        }
+      ]
+    },
+    {
+      "from": "eskifjordur",
+      "to": "selfoss",
+      "candidates": [
+        {
+          "policy": "uncut",
+          "lengthM": 608328.087978531
+        },
+        {
+          "policy": "n-cut",
+          "lengthM": 707122.8943604169
+        }
+      ],
+      "offered": [
+        {
+          "policy": "uncut",
+          "lengthM": 608328.087978531
+        },
+        {
+          "policy": "n-cut",
+          "lengthM": 707122.8943604169
+        }
+      ]
+    }
+  ]
+}
