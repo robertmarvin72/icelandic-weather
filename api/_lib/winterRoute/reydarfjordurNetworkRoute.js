@@ -34,3 +34,5 @@ export function resolveReydarfjordurGeometry(from,to,option,opts=resolveReydarfj
  return {...g,reydarfjordurVersion:opts.reydarfjordurVersion,geometryId:hash({base:g.geometryId,endpoint:opts.reydarfjordurVersion}),junctionVersion:`reydarfjordur-2553start:${option}:v1`};
 }
 export function reydarfjordurForecastPoints(ids,from,to){return snaefellsnesForecastPoints(ids,contextRegion(undefined,localPair(from,to)));}
+
+export {contextRegion as loadReydarfjordurNetworkRegion};

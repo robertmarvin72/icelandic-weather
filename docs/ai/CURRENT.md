@@ -4,21 +4,32 @@ Task: ticket-493
 Stage: CLOSED
 
 Task directory:
-docs/ai/tasks/ticket-493/reydarfjordur-network/
+docs/ai/tasks/ticket-493/faskrudsfjordur-network/
 
 Prompt review:
-docs/ai/tasks/ticket-493/reydarfjordur-network/prompt-review.md
+docs/ai/tasks/ticket-493/faskrudsfjordur-network/prompt-review.md
 
 Approved prompt:
-docs/ai/tasks/ticket-493/reydarfjordur-network/approved-prompt-v1.md
+docs/ai/tasks/ticket-493/faskrudsfjordur-network/approved-prompt-v1.md
 
 CC report:
-docs/ai/tasks/ticket-493/reydarfjordur-network/cc-report.md
+docs/ai/tasks/ticket-493/faskrudsfjordur-network/cc-report.md
 
 Result review:
-docs/ai/tasks/ticket-493/reydarfjordur-network/result-review.md
+docs/ai/tasks/ticket-493/faskrudsfjordur-network/result-review.md
 
 ## Current handoff
+2026-12-09: Fáskrúðsfjörður eigin PASS/CLOSED samkvæmt eiganda-undantekningu.80áttir/134kostir/29IS-ENheiti,einnpunktur/nativeZ:null,engin nývegagögn/policy. Ólafsvík3kostir/Selfoss1kostur,réttReyðarfjarðar-intermediateframsetningeftirátt.711aðskilinpróf í9skrám PASS(622+6+83) og3430eldri geometryId/lengdir/pointIds í25fjölskyldumóbreytt,batchedNodeexit0eftirtværfyrri exit1ánvillutexta,sömuassertions/requestlocalopts. Lint/build/IS-ENvafri/raunlocalhostveður-færðgræn. Engin nýfullcoverage samkvæmtplani/enginfullsuitePASSfullyrðing.42UI/41almennir;af56eru40almennir,Víkfixed,15ekkiUI+Flókalundurutan56;51selections/55af56hnitóbreytt. Maxnýttspápunktabil130,639kmsýntíUI. Næst eigandaprófun Fáskrúðsfjörður↔Eskifjörður/Ólafsvík(allir3kostir),Selfoss1kostur. #493opið. Ekkertcommit/stage/push/deploy/GitHub.
+
+2026-12-09: Fáskrúðsfjörður CC_COMPLETE.80áttir/134kostir/29IS-ENheiti.711aðskilinpróf í9skrám PASS(622+6+83),3430eldri geometryId/lengdir/pointIds í25fjölskyldumóbreytt;batchedregressionexit0eftirtværNode-keyrslurexit1ánvillutexta. Sömuassertions/requestlocalopts ogNodeperfamily,enginruntimebreytingvegnaþess. Lint/build/IS-ENvafri(allir3Ólafsvíkurkostir)/raunlocalhostveður-færðgræn. Enginfullcoverage samkvæmtplani/enginfullsuitePASSfullyrðing. Skýrsla tilbúin fyrir eigin lokaúttekt;ekkertgit/GitHub.
+
+2026-12-09: Fáskrúðsfjörður innleiddur80áttir/134kostir/29IS-ENheiti,engin nývegagögn/policy,einnpunktur/nativeZ:null.622focusedpróf í7skrám PASS +6nýÓlafsvíkur-weatherpróf PASS(628aðskilinpróf,131ný);lint/build/IS-ENvafri/raunlocalhostmeðveðri-færðgræn.3430eldri identityregression tværfyrriNode-keyrslur exit1ánvillutexta,orsökóþekkt;núbatchedNodeperfamily/session95799,sömuassertions/requestlocalopts,framvindaíregression-batched.log. Akureyri/Hvammstangi sharedhelperpróf session74027ígangi. BÍÐAeftirþeim ogregression.json áður enPASS. Enginfullcoverage samkvæmtplani. Skýrslaí faskrudsfjordur-network;ekkertgit/GitHub.
+
+2026-12-09: Eigandi heimilar Fáskrúðsfjarðar-framkvæmd með „Halt áfram“. Approved-v1 varðveitt, READY_FOR_CC staðfest og núCC_IN_PROGRESS.80áttir/eigin úttekt; engin Jonesy-samþykkt eða Git/GitHub.
+
+
+2026-12-09: Fáskrúðsfjarðar-prompt tilbúið eftir „Ok haltu áfram“.80áttir við40netstaði. Samþykktur2536END/raw5271tier-1=runtime627tier2/v2=3843START/v0/1099,literalXY733763.5297/501861.908. Valda2536Z0→nativeZ:null þóttalias3843Z3.845;engin nývegagögn/policy. Reyðarfjörður16,185km/Eskifjörður33,316/Neskaupstaður51,852;Reykjavík620,117/661,198;Selfoss575,015,annar706,180útilokaður(131,165km). Nýrsourcepunktur krefst scopedboth-ring-candidates viðVegamót:munur91,982km;Ólafsvík3kostir713,949/714,451/806,432innan100km. Gömuldefaulthelperhegðun/identitiesóbreyttar. IntermediateReyðarfjarðarpunktur:canonicalR1fráFask,localaliasíbakleiðfráEsk/Nesk;probe staðfestirréttnativeframsetningu. Sourcehash/8ring/4local/6anchor/6Snæf-sýni íevidence. Enginruntime-innleiðing/approvedsnapshot/Jonesy-samþykkt/Git/GitHub. Gildandieiganda-undantekning stendur;afmörkuðpróf/3430eldriidentityregression,enginsjálfvirkfullcoverage.
+
 2026-12-09: Reyðarfjörður eigin PASS/CLOSED samkvæmt eiganda-undantekningu.78áttir/130kostir/27IS-ENheiti,engin nývegagögn/policy,einnlogicalpunktur meðréttumR1/localalias.497próf í6skrám og3300eldri identities/lengdir/pointIds græn;lint/build/IS-ENvafri/raunlocalhostmeðveðri-færðgræn. Engin nýfullcoverage samkvæmtplani/enginfullsuitePASSfullyrðing.41UI/40almennir;af56eru39almennir,Víkfixed,16ekkiUI+Flókalundurutan56;51selections/55af56hnitóbreytt. Maxnýttspápunktabil130,639kmsýntíUI. Næst eigandaprófun Reyðarfjörður↔Eskifjörður/Reykjavík(báðir kostir),einnigNeskaupstaður/Egilsstaðir. #493opið. Ekkertcommit/stage/push/deploy/GitHub.
 
 2026-12-09: Reyðarfjörður CC_COMPLETE.78áttir/130kostir/27IS-ENheiti.497/497próf í6skrám PASS,3300eldri geometryId/lengdir/pointIds óbreytt. Lint/build/IS360-EN1280vafri ograunlocalhostgeometry/data meðveðri-færðgræn. Einnlogicalpunktur meðréttumR1/localalias eftirpari,engin nývegagögn/policy. Enginfullcoverage samkvæmtplani/enginfullsuitePASSfullyrðing. Skýrsla tilbúin fyrir eigin lokaúttekt;ekkertgit/GitHub.

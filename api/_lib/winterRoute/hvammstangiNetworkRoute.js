@@ -60,7 +60,7 @@ export function resolveHvammstangiOptions(from, to) {
 }
 
 // Small raw-ring-point reuse surface. Existing caller retains its own versions/identity.
-export function composeRetainedRingCandidates({ ds, junction, localLeg = null, forward, other, contextForApproach }) {
+export function composeRetainedRingCandidates({ ds, junction, localLeg = null, forward, other, contextForApproach, bothRingDirections = false }) {
   const candidates = new Map();
   function add(id, remaining) {
     if (remaining.some(l => !l)) return;
@@ -103,11 +103,15 @@ export function composeRetainedRingCandidates({ ds, junction, localLeg = null, f
       for (const [index, anchor] of ds.anchors.entries()) {
         if (!isSnaef && index === 0) continue;
         const corridor = isSnaef ? index === 0 ? "via-vegamot" : "via-skogarstrond" : index === 1 ? "via-baulan" : "via-hrutafjordur";
-        const ring = forward ? composeRingLegToPoint(junction.ring, anchor.ring, ds.ring) : composeRingLegToPoint(anchor.ring, junction.ring, ds.ring);
-        if (ring.status !== "geometry_only") continue;
-        const leg = composeSnaefellsnesLocalLeg(branch, forward ? anchor.local : target, forward ? target : anchor.local);
-        const ringLeg = { tier: 2, result: ring };
-        add(approach ? `${approach}:${corridor}` : corridor, forward ? [ringLeg, leg] : [leg, ringLeg]);
+        // Opt-in for the new Fáskrúðsfjörður source: retain both complete corridors.
+        for (const [policy,fn] of bothRingDirections ? [["uncut",composeSouthViaNCut],["n-cut",composeNorthViaNCut]] : [[null,composeRingLegToPoint]]) {
+          const ring = forward ? fn(junction.ring, anchor.ring, ds.ring) : fn(anchor.ring, junction.ring, ds.ring);
+          if (ring.status !== "geometry_only") continue;
+          const leg = composeSnaefellsnesLocalLeg(branch, forward ? anchor.local : target, forward ? target : anchor.local);
+          const ringLeg = { tier: 2, result: ring };
+          const id = approach ? `${approach}:${corridor}` : corridor;
+          add(policy ? `${id}:${policy}` : id, forward ? [ringLeg, leg] : [leg, ringLeg]);
+        }
       }
     }
   }

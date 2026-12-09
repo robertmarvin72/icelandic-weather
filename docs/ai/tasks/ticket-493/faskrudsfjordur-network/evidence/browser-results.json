@@ -1,0 +1,272 @@
+[
+  {
+    "from": "faskrudsfjordur",
+    "to": "eskifjordur",
+    "lang": "is",
+    "width": 360,
+    "pass": true,
+    "samePlace": true,
+    "options": 0,
+    "calls": [
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "faskrudsfjordur",
+          "to": "eskifjordur"
+        },
+        "status": 200,
+        "selectedOption": "faskrudsfjordur:eskifjordur:uncut"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "faskrudsfjordur",
+          "to": "eskifjordur",
+          "geometryId": "90262314ff04b12eaa30b1ea1f41ea3f",
+          "option": "faskrudsfjordur:eskifjordur:uncut"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "faskrudsfjordur:eskifjordur:uncut",
+        "pointIds": [
+          "faskrudsfjordur-route",
+          "reydarfjordur-route",
+          "eskifjordur-route"
+        ]
+      },
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "eskifjordur",
+          "to": "faskrudsfjordur"
+        },
+        "status": 200,
+        "selectedOption": "faskrudsfjordur:eskifjordur:uncut"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "eskifjordur",
+          "to": "faskrudsfjordur",
+          "geometryId": "28164b2e0d7d3c9ac77c6c7346e2a3c2",
+          "option": "faskrudsfjordur:eskifjordur:uncut"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "faskrudsfjordur:eskifjordur:uncut",
+        "pointIds": [
+          "eskifjordur-route",
+          "reydarfjordur-route",
+          "faskrudsfjordur-route"
+        ]
+      }
+    ]
+  },
+  {
+    "from": "faskrudsfjordur",
+    "to": "olafsvik",
+    "lang": "en",
+    "width": 1280,
+    "pass": true,
+    "samePlace": true,
+    "options": 3,
+    "calls": [
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "faskrudsfjordur",
+          "to": "olafsvik"
+        },
+        "status": 200,
+        "selectedOption": "faskrudsfjordur:akureyri:via-skogarstrond:n-cut"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "faskrudsfjordur",
+          "to": "olafsvik",
+          "geometryId": "5154ad9e738c22ae932190eb7c4542e4",
+          "option": "faskrudsfjordur:akureyri:via-skogarstrond:n-cut"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "faskrudsfjordur:akureyri:via-skogarstrond:n-cut",
+        "pointIds": [
+          "faskrudsfjordur-route",
+          "reydarfjordur-route",
+          "fagridalur-route",
+          "egilsstadir-route",
+          "fellabaer-route",
+          "haereksstadir-route",
+          "biskupshals-route",
+          "myvatnsoraefi-route",
+          "reykjahlid-route",
+          "myvatnsheidi-route",
+          "ljosavatnsskard-route",
+          "akureyri-route",
+          "oxnadalsheidi-route",
+          "kjalkavegur-route",
+          "varmahlid-route",
+          "langidalur-route",
+          "blonduos-route",
+          "gljufura-route",
+          "holtavorduheidi-route",
+          "nordura-route",
+          "brottubrekka-route",
+          "snaefellsnes-904340037-route",
+          "snaefellsnes-904310037-route",
+          "grundarfjordur-route",
+          "snaefellsnes-904300037-route",
+          "olafsvik-route"
+        ]
+      },
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "faskrudsfjordur",
+          "to": "olafsvik",
+          "option": "faskrudsfjordur:akureyri:via-vegamot:n-cut"
+        },
+        "status": 200,
+        "selectedOption": "faskrudsfjordur:akureyri:via-vegamot:n-cut"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "faskrudsfjordur",
+          "to": "olafsvik",
+          "geometryId": "5577d0cc763256032dd8658999a617de",
+          "option": "faskrudsfjordur:akureyri:via-vegamot:n-cut"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "faskrudsfjordur:akureyri:via-vegamot:n-cut",
+        "pointIds": [
+          "faskrudsfjordur-route",
+          "reydarfjordur-route",
+          "fagridalur-route",
+          "egilsstadir-route",
+          "fellabaer-route",
+          "haereksstadir-route",
+          "biskupshals-route",
+          "myvatnsoraefi-route",
+          "reykjahlid-route",
+          "myvatnsheidi-route",
+          "ljosavatnsskard-route",
+          "akureyri-route",
+          "oxnadalsheidi-route",
+          "kjalkavegur-route",
+          "varmahlid-route",
+          "langidalur-route",
+          "blonduos-route",
+          "gljufura-route",
+          "holtavorduheidi-route",
+          "nordura-route",
+          "borgarnes-route",
+          "snaefellsnes-904260037-route",
+          "snaefellsnes-454040037-route",
+          "snaefellsnes-904270037-route",
+          "snaefellsnes-904280037-route",
+          "snaefellsnes-904290037-route",
+          "olafsvik-route"
+        ]
+      },
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "faskrudsfjordur",
+          "to": "olafsvik",
+          "option": "faskrudsfjordur:akureyri:via-vegamot:uncut"
+        },
+        "status": 200,
+        "selectedOption": "faskrudsfjordur:akureyri:via-vegamot:uncut"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "faskrudsfjordur",
+          "to": "olafsvik",
+          "geometryId": "af74b56938add48b4ac077b5738dba99",
+          "option": "faskrudsfjordur:akureyri:via-vegamot:uncut"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "faskrudsfjordur:akureyri:via-vegamot:uncut",
+        "pointIds": [
+          "faskrudsfjordur-route",
+          "breiddalsvik-route",
+          "djupivogur-route",
+          "thvotta-route",
+          "hvalnes-route",
+          "hofn-route",
+          "fagurholsmyri-route",
+          "kirkjubaejarklaustur-route",
+          "nupsstadur-route",
+          "myrdalssandur-route",
+          "steinar-route",
+          "hvolsvollur-route",
+          "selfoss-route",
+          "hellisheidi-west-route",
+          "borgarnes-kjalarnes-route",
+          "grundartangi-route",
+          "borgarnes-hafnarfjall-route",
+          "borgarnes-route",
+          "snaefellsnes-904260037-route",
+          "snaefellsnes-454040037-route",
+          "snaefellsnes-904270037-route",
+          "snaefellsnes-904280037-route",
+          "snaefellsnes-904290037-route",
+          "olafsvik-route"
+        ]
+      },
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "olafsvik",
+          "to": "faskrudsfjordur"
+        },
+        "status": 200,
+        "selectedOption": "faskrudsfjordur:akureyri:via-skogarstrond:n-cut"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "olafsvik",
+          "to": "faskrudsfjordur",
+          "geometryId": "df4351cffa5c408eac363f69dc50475f",
+          "option": "faskrudsfjordur:akureyri:via-skogarstrond:n-cut"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "faskrudsfjordur:akureyri:via-skogarstrond:n-cut",
+        "pointIds": [
+          "olafsvik-route",
+          "snaefellsnes-904300037-route",
+          "grundarfjordur-route",
+          "snaefellsnes-904310037-route",
+          "snaefellsnes-904340037-route",
+          "brottubrekka-route",
+          "holtavorduheidi-route",
+          "gljufura-route",
+          "blonduos-route",
+          "langidalur-route",
+          "varmahlid-route",
+          "kjalkavegur-route",
+          "oxnadalsheidi-route",
+          "akureyri-route",
+          "ljosavatnsskard-route",
+          "myvatnsheidi-route",
+          "reykjahlid-route",
+          "myvatnsoraefi-route",
+          "biskupshals-route",
+          "haereksstadir-route",
+          "fellabaer-route",
+          "egilsstadir-route",
+          "fagridalur-route",
+          "reydarfjordur-route",
+          "faskrudsfjordur-route"
+        ]
+      }
+    ]
+  }
+]

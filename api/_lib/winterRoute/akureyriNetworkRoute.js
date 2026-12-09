@@ -44,7 +44,7 @@ export function resolveAkureyriOptions(from,to) {
   return composeAkureyriRetainedRingEndpoint(from,to,akureyriEndpoint(ds.ring),ds,contextRegion);
 }
 // Bounded raw-ring reuse for the retained Húsavík approach junctions.
-export function composeAkureyriRetainedRingEndpoint(from,to,endpoint,ds,contextForApproach,retainedRingTarget=null) {
+export function composeAkureyriRetainedRingEndpoint(from,to,endpoint,ds,contextForApproach,retainedRingTarget=null,bothRingDirections=false) {
   const forward=from===endpoint.placeId,other=forward?to:from;
   let candidates;
   if (NORTH_IDS.includes(other)) {
@@ -70,7 +70,7 @@ export function composeAkureyriRetainedRingEndpoint(from,to,endpoint,ds,contextF
       const g=assembleSnaefellsnesLegs(legs);if(g)candidates.set(`akureyri:${id}`,g);
     }
   } else {
-    const base=composeRetainedRingCandidates({ds,junction:{ring:endpoint},forward,other,contextForApproach});
+    const base=composeRetainedRingCandidates({ds,junction:{ring:endpoint},forward,other,contextForApproach,bothRingDirections});
     candidates=new Map([...base.candidates].map(([id,g])=>[`akureyri:${id}`,g]));
   }
   const offered=select(candidates);

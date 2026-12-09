@@ -53,7 +53,7 @@ export function neskaupstadurForecastPoints(ids){return snaefellsnesForecastPoin
 export {contextRegion as loadNeskaupstadurNetworkRegion};
 
 // Existing ring-target dispatch, shared with the Reyðarfjörður R1 endpoint.
-export function composeNeskaupstadurRingCandidates(from,to,endpoint,ds,contextForApproach){
+export function composeNeskaupstadurRingCandidates(from,to,endpoint,ds,contextForApproach,bothRingDirections=false){
  const other=from===endpoint.placeId?to:from,north={kopasker:loadKopaskerRegionDataset,raufarhofn:loadRaufarhofnRegionDataset,thorshofn:loadThorshofnRegionDataset,vopnafjordur:loadVopnafjordurRegionDataset};
- return north[other]?composeThorshofnRetainedEndpoint(from,to,north[other](),ds,contextForApproach,endpoint):other==="husavik"?composeHusavikRetainedEndpoint(from,to,ds,contextForApproach,endpoint):composeAkureyriRetainedRingEndpoint(from,to,endpoint,ds,contextForApproach,other==="reykjahlid-myvatn"?reykjahlidEndpoint(ds.ring):null);
+ return north[other]?composeThorshofnRetainedEndpoint(from,to,north[other](),ds,contextForApproach,endpoint):other==="husavik"?composeHusavikRetainedEndpoint(from,to,ds,contextForApproach,endpoint):composeAkureyriRetainedRingEndpoint(from,to,endpoint,ds,contextForApproach,other==="reykjahlid-myvatn"?reykjahlidEndpoint(ds.ring):null,bothRingDirections);
 }

@@ -1,0 +1,89 @@
+{
+  from: 'faskrudsfjordur',
+  to: 'reydarfjordur',
+  geometryStatus: 200,
+  dataStatus: 200,
+  option: 'faskrudsfjordur:reydarfjordur:uncut',
+  lengthM: 16185.096512584698,
+  forecast: true,
+  road: true,
+  points: [ 'faskrudsfjordur-route', 'reydarfjordur-route' ]
+}
+{
+  from: 'faskrudsfjordur',
+  to: 'eskifjordur',
+  geometryStatus: 200,
+  dataStatus: 200,
+  option: 'faskrudsfjordur:eskifjordur:uncut',
+  lengthM: 33316.05449346001,
+  forecast: true,
+  road: true,
+  points: [
+    'faskrudsfjordur-route',
+    'reydarfjordur-route',
+    'eskifjordur-route'
+  ]
+}
+{
+  from: 'faskrudsfjordur',
+  to: 'selfoss',
+  geometryStatus: 200,
+  dataStatus: 200,
+  option: 'faskrudsfjordur:akureyri:via-akureyri',
+  lengthM: 575014.8565848147,
+  forecast: true,
+  road: true,
+  points: [
+    'faskrudsfjordur-route',
+    'breiddalsvik-route',
+    'djupivogur-route',
+    'thvotta-route',
+    'hvalnes-route',
+    'hofn-route',
+    'fagurholsmyri-route',
+    'kirkjubaejarklaustur-route',
+    'nupsstadur-route',
+    'myrdalssandur-route',
+    'steinar-route',
+    'hvolsvollur-route',
+    'selfoss-route'
+  ]
+}
+{
+  from: 'faskrudsfjordur',
+  to: 'olafsvik',
+  geometryStatus: 200,
+  dataStatus: 200,
+  option: 'faskrudsfjordur:akureyri:via-skogarstrond:n-cut',
+  lengthM: 713949.2652789911,
+  forecast: true,
+  road: true,
+  points: [
+    'faskrudsfjordur-route',
+    'reydarfjordur-route',
+    'fagridalur-route',
+    'egilsstadir-route',
+    'fellabaer-route',
+    'haereksstadir-route',
+    'biskupshals-route',
+    'myvatnsoraefi-route',
+    'reykjahlid-route',
+    'myvatnsheidi-route',
+    'ljosavatnsskard-route',
+    'akureyri-route',
+    'oxnadalsheidi-route',
+    'kjalkavegur-route',
+    'varmahlid-route',
+    'langidalur-route',
+    'blonduos-route',
+    'gljufura-route',
+    'holtavorduheidi-route',
+    'nordura-route',
+    'brottubrekka-route',
+    'snaefellsnes-904340037-route',
+    'snaefellsnes-904310037-route',
+    'grundarfjordur-route',
+    'snaefellsnes-904300037-route',
+    'olafsvik-route'
+  ]
+}
