@@ -1,6 +1,6 @@
 # #493 — Höfn: eigin lokaúttekt
 
-2026-12-09 · Jonesy (Claude) í sérstöku eiganda-úthlutuðu hlutverki (framkvæmd + eigin úttekt). **Þetta er ekki óháð yfirferð** og ekkert samþykki Ripley/Codex eða annars óháðs aðila er fullyrt. Eigandasamþykki er **óskráð** þar til eigandi staðfestir.
+2026-12-09 · Jonesy (Claude) í sérstöku eiganda-úthlutuðu hlutverki (framkvæmd + eigin úttekt). **Þetta er ekki óháð yfirferð** og ekkert samþykki Ripley/Codex eða annars óháðs aðila er fullyrt. Eigandi staðfesti „Þetta virkar“ 2026-12-09; samþykki skráð.
 
 ## Niðurstaða: PASS (eigin), undirlota CLOSED — að því gefnu að eigandaprófun staðfesti
 
