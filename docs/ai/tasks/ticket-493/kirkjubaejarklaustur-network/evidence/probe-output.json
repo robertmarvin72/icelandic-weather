@@ -1,0 +1,320 @@
+{
+  "status": "RING_ENDPOINT_FOUND",
+  "selected": {
+    "status": "SELECTED_PRODUCT_APPROACH",
+    "selection_basis": "MAP_PRODUCT_APPROVED_VIA_PROMPT",
+    "source": {
+      "database": "road-links",
+      "idferill": 2313,
+      "stored_field": "end",
+      "file": "docs/ai/tasks/ticket-483/samples/wfs-vegnr1-all.json",
+      "sha256": "305f60d6f1f17918c058cbd047735681e56d6f9aad99f9e16f50de9419d6983a",
+      "objectid": 5747,
+      "tier": -1
+    },
+    "native_xy": [
+      547336.4823,
+      365988.029
+    ],
+    "native_crs": "EPSG:3057",
+    "wgs84": {
+      "latitude": 63.79468083177732,
+      "longitude": -18.039733574570896,
+      "crs": "EPSG:4326"
+    },
+    "wgs84_derivation": {
+      "method": "Inverse Lambert Conformal Conic (2 standard parallels)",
+      "ellipsoid": "GRS80",
+      "parameters": {
+        "lat_1": 64.25,
+        "lat_2": 65.75,
+        "lat_0": 65,
+        "lon_0": -19,
+        "x_0": 500000,
+        "y_0": 500000
+      },
+      "native_source": "docs/ai/tasks/ticket-493-place-network/samples/road-links.csv#idferill=2313;stored_field=end",
+      "validation": "Recomputed independently this round with the same inverse-Lambert implementation verified in prior rounds against 5 retained native/WGS84 pairs (max deviation 2.3e-8 degrees); matches the approved prompt's own table value and the real retained wfs-vegnr1-all.json feature."
+    },
+    "access_status": "EXACT_GAP",
+    "approach_is": "Punktur við Hringveg og Klausturveg áleiðis í Kirkjubæjarklaustur.",
+    "approach_en": "Point at Hringvegur and Klausturvegur on the way to Kirkjubæjarklaustur.",
+    "map_recommendation_reason": "Vörupunktur valinn eftir Ripley kortaskoðun (MAP_PRODUCT_APPROVED_VIA_PROMPT); retained source-hnútur IDFERILL 2313 (OBJECTID 5747, tier -1, end). Kortastoð er fyrir vöruval, ekki staðfesting á ytri graph-tengingu, akstursstefnu eða bæjarmörkum. Access_status EXACT_GAP. Native-endi er ekki færður í miðju hringtorgs 1/205; source-bil að IDFERILL 2409 START er áfram óleyst.",
+    "map_reference": "docs/ai/tasks/ticket-500/remaining-map-selection/map-review.md",
+    "map_observation": {
+      "source_role": "RIPLEY_VISUAL_CHECK",
+      "url": "https://www.openstreetmap.org/?mlat=63.79468083&mlon=-18.03973357#map=15/63.792/-18.045",
+      "observation": "Við hringtorg1/205 með203 til norðvesturs. Native-endi ekki færður í miðju hringtorgs; bil að2409 START er áfram source-bil."
+    }
+  },
+  "rawSource": {
+    "file": "docs/ai/tasks/ticket-483/samples/wfs-vegnr1-all.json",
+    "sha256": "305f60d6f1f17918c058cbd047735681e56d6f9aad99f9e16f50de9419d6983a",
+    "objectid": 5747,
+    "tier": -1,
+    "vertices": 80,
+    "endXYZ": [
+      547336.4823,
+      365988.029,
+      24.2
+    ]
+  },
+  "ownerSource": {
+    "file": "docs/ai/tasks/ticket-501/owner-packages-2026-11-19/vegagerdin-ids/Vegagerdin-faerdferlar-WGS84.geojson",
+    "sha256": "cab197ad1bdff7d020a782418bb7dfbd7f44297d1e3875d13c36a8a9f57488f2",
+    "objectid": 4229,
+    "tier": 0,
+    "vertices": 31,
+    "endLonLatZ": [
+      -18.03973357,
+      63.79468085,
+      24.2
+    ],
+    "idbutur": 901010037,
+    "road": "1"
+  },
+  "ringNode": {
+    "sourceId": 2313,
+    "tier": 2,
+    "vertexIndex": 6,
+    "vertices": 7,
+    "nativeX": 547336.4823,
+    "nativeY": 365988.029,
+    "nativeZ": 24.2,
+    "touching": [
+      {
+        "sourceId": 2313,
+        "vertexIndex": 6,
+        "of": 7,
+        "idbutur": 901010037,
+        "name": "Klaustur-Núpsstaður",
+        "tier": 2
+      }
+    ],
+    "idbutur": 901010037,
+    "name": "Klaustur-Núpsstaður"
+  },
+  "roundaboutBridge": {
+    "loopSourceId": 8675,
+    "loopTier": 2,
+    "loopVertices": 5,
+    "nextSourceId": 2409,
+    "literalJoins": "2313 v4/v5 = 8675 v0/v1; 8675 v2/v3 = 2409 v0/v1"
+  },
+  "forwardProjectionGapMm": 3.4924596548080444e-7,
+  "existingForecastPoints": {
+    "kirkjubaejarklausturRoute": {
+      "id": "kirkjubaejarklaustur-route",
+      "labelIs": "Leiðarpunktur nærri Kirkjubæjarklaustri",
+      "labelEn": "Route point near Kirkjubæjarklaustur",
+      "lat": 63.95659416,
+      "lon": -17.45932652,
+      "sourceId": 1964,
+      "vertexIndex": 1,
+      "nativeX": 575503.254,
+      "nativeY": 384599.86,
+      "nativeZ": 55.244
+    },
+    "nupsstadurRoute": {
+      "id": "nupsstadur-route",
+      "labelIs": "Leiðarpunktur nærri Núpsstað",
+      "labelEn": "Route point near Núpsstaður",
+      "lat": 63.79467017,
+      "lon": -18.03969197,
+      "sourceId": 8675,
+      "vertexIndex": 4,
+      "nativeX": 547338.551,
+      "nativeY": 365986.872,
+      "nativeZ": 0
+    }
+  },
+  "nupsstadurDistanceM": 2.3702676409613566,
+  "kirkjubaejarklausturRouteDistanceKm": 33.76043958796267,
+  "samples": [
+    {
+      "from": "kirkjubaejarklaustur",
+      "to": "hofn-3652END",
+      "policies": [
+        {
+          "policy": "uncut",
+          "status": "geometry_only",
+          "lengthM": 180872.05342277113,
+          "reason": null
+        },
+        {
+          "policy": "n-cut",
+          "status": "geometry_only",
+          "lengthM": 1100268.426646211,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "from": "hofn-3652END",
+      "to": "kirkjubaejarklaustur",
+      "policies": [
+        {
+          "policy": "uncut",
+          "status": "geometry_only",
+          "lengthM": 180872.05342277116,
+          "reason": null
+        },
+        {
+          "policy": "n-cut",
+          "status": "geometry_only",
+          "lengthM": 1100338.824231295,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "from": "kirkjubaejarklaustur",
+      "to": "egilsstadir",
+      "policies": [
+        {
+          "policy": "uncut",
+          "status": "geometry_only",
+          "lengthM": 422047.1317717336,
+          "reason": null
+        },
+        {
+          "policy": "n-cut",
+          "status": "geometry_only",
+          "lengthM": 859093.3482972487,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "from": "egilsstadir",
+      "to": "kirkjubaejarklaustur",
+      "policies": [
+        {
+          "policy": "uncut",
+          "status": "geometry_only",
+          "lengthM": 422047.13177173364,
+          "reason": null
+        },
+        {
+          "policy": "n-cut",
+          "status": "geometry_only",
+          "lengthM": 859163.7458823321,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "from": "kirkjubaejarklaustur",
+      "to": "reykjavik-raudavatn",
+      "policies": [
+        {
+          "policy": "uncut",
+          "status": "geometry_only",
+          "lengthM": 243725.13513340012,
+          "reason": null
+        },
+        {
+          "policy": "n-cut",
+          "status": "geometry_only",
+          "lengthM": 1037592.2277598651,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "from": "reykjavik-raudavatn",
+      "to": "kirkjubaejarklaustur",
+      "policies": [
+        {
+          "policy": "uncut",
+          "status": "geometry_only",
+          "lengthM": 243621.2813122595,
+          "reason": null
+        },
+        {
+          "policy": "n-cut",
+          "status": "geometry_only",
+          "lengthM": 1037417.9763536409,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "from": "kirkjubaejarklaustur",
+      "to": "selfoss",
+      "policies": [
+        {
+          "policy": "uncut",
+          "status": "geometry_only",
+          "lengthM": 198623.32563079722,
+          "reason": null
+        },
+        {
+          "policy": "n-cut",
+          "status": "geometry_only",
+          "lengthM": 1082574.3667198988,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "from": "selfoss",
+      "to": "kirkjubaejarklaustur",
+      "policies": [
+        {
+          "policy": "uncut",
+          "status": "geometry_only",
+          "lengthM": 198636.51093416713,
+          "reason": null
+        },
+        {
+          "policy": "n-cut",
+          "status": "geometry_only",
+          "lengthM": 1082517.154438185,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "from": "kirkjubaejarklaustur",
+      "to": "hella",
+      "policies": [
+        {
+          "policy": "uncut",
+          "status": "geometry_only",
+          "lengthM": 162979.6541867167,
+          "reason": null
+        },
+        {
+          "policy": "n-cut",
+          "status": "geometry_only",
+          "lengthM": 1118270.908275347,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "from": "hella",
+      "to": "kirkjubaejarklaustur",
+      "policies": [
+        {
+          "policy": "uncut",
+          "status": "geometry_only",
+          "lengthM": 162946.34710364457,
+          "reason": null
+        },
+        {
+          "policy": "n-cut",
+          "status": "geometry_only",
+          "lengthM": 1118163.3318876766,
+          "reason": null
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Preparation only; no runtime edits",
+    "No new road leg, data or policy: the approved point is a real tier-2 ring vertex and the roundabout gap is bridged by retained line 8675",
+    "nativeZ 24.2 is real source Z shared by raw/tier0/tier2, never a Z0 placeholder"
+  ]
+}

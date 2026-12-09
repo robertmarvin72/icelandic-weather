@@ -13,20 +13,22 @@ function contextRegion(approach,from){
  const base=loadDjupivogurNetworkRegion(approach,from),point=hofnForecastPoint();
  return {...base,points:[...base.points,point],nameEnOverrides:{...base.nameEnOverrides,"hofn-town-route":"Höfn"},regionVersion:hash({base:base.regionVersion,point})};
 }
-// Höfn<->Djúpivogur: raw R1 leg to the existing Djúpivogur R1 junction 3106END, plus the retained 3761 town leg.
-function composeHofnDjupivogurCandidates(from,endpoint,ds){
- const region=loadDjupivogurRegionDataset(),r=ds.ring.lines.find(l=>l.sourceId===3106).vertices.at(-1),alias=ds.ring.lines.find(l=>l.sourceId===3589).vertices[0],fromHofn=from==="hofn";
+// <place><->Djúpivogur: raw R1 leg to the existing Djúpivogur R1 junction 3106END, plus the retained 3761 town leg.
+// Shared by Höfn and the places connected after it (they pass their own raw ring endpoint + placeId).
+export function composeRingPlusDjupivogurCandidates(placeId,from,endpoint,ds){
+ const region=loadDjupivogurRegionDataset(),r=ds.ring.lines.find(l=>l.sourceId===3106).vertices.at(-1),alias=ds.ring.lines.find(l=>l.sourceId===3589).vertices[0],fromPlace=from===placeId;
  if(r.x!==alias.x||r.y!==alias.y||Math.hypot(r.x-region.junction.x,r.y-region.junction.y)>.005)throw new Error("hofn_djupivogur_junction_gap");
- const path=composeGeometryPath({crs:"EPSG:3057",tier:0,lines:region.lines,from:fromHofn?region.junction:region.endpoint,to:fromHofn?region.endpoint:region.junction,mode:"directed",policy:djupivogurLocalPolicy()});
+ const path=composeGeometryPath({crs:"EPSG:3057",tier:0,lines:region.lines,from:fromPlace?region.junction:region.endpoint,to:fromPlace?region.endpoint:region.junction,mode:"directed",policy:djupivogurLocalPolicy()});
  if(path.status!=="geometry_only")return {ok:false,reason:"approach_unavailable"};
  const local={tier:0,result:{...path,linesById:new Map(region.lines.map(l=>[l.sourceId,l]))}},target={placeId:"djupivogur",x:r.x,y:r.y},candidates=new Map();
  for(const [policy,fn]of [["uncut",composeSouthViaNCut],["n-cut",composeNorthViaNCut]]){
-  const raw=fn(fromHofn?endpoint:target,fromHofn?target:endpoint,ds.ring);if(raw.status!=="geometry_only")continue;
-  const ringLeg={tier:2,result:raw},g=assembleSnaefellsnesLegs(fromHofn?[ringLeg,local]:[local,ringLeg]);
-  if(g)candidates.set(`hofn:djupivogur:${policy}`,g);
+  const raw=fn(fromPlace?endpoint:target,fromPlace?target:endpoint,ds.ring);if(raw.status!=="geometry_only")continue;
+  const ringLeg={tier:2,result:raw},g=assembleSnaefellsnesLegs(fromPlace?[ringLeg,local]:[local,ringLeg]);
+  if(g)candidates.set(`${placeId}:djupivogur:${policy}`,g);
  }
  return {ok:true,candidates};
 }
+const composeHofnDjupivogurCandidates=(from,endpoint,ds)=>composeRingPlusDjupivogurCandidates("hofn",from,endpoint,ds);
 export function resolveHofnOptions(from,to){
  if(!isHofnPair(from,to))return {ok:false,reason:"unsupported_pair"};
  const context=approach=>contextRegion(approach,from),ds=loadSnaefellsnesNetworkContext(context()),endpoint=hofnEndpoint(ds.ring),other=from==="hofn"?to:from;

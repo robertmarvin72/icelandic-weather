@@ -1,4 +1,5 @@
 import { isHofnPair, isValidHofnOption, resolveHofnOptions, resolveHofnGeometry } from "./_lib/winterRoute/hofnNetworkRoute.js";
+import { isKirkjubaejarklausturPair, isValidKirkjubaejarklausturOption, resolveKirkjubaejarklausturOptions, resolveKirkjubaejarklausturGeometry } from "./_lib/winterRoute/kirkjubaejarklausturNetworkRoute.js";
 import { isDjupivogurPair, isValidDjupivogurOption, resolveDjupivogurOptions, resolveDjupivogurGeometry } from "./_lib/winterRoute/djupivogurNetworkRoute.js";
 import { isFaskrudsfjordurPair, isValidFaskrudsfjordurOption, resolveFaskrudsfjordurOptions, resolveFaskrudsfjordurGeometry } from "./_lib/winterRoute/faskrudsfjordurNetworkRoute.js";
 import { isReydarfjordurPair, isValidReydarfjordurOption, resolveReydarfjordurOptions, resolveReydarfjordurGeometry } from "./_lib/winterRoute/reydarfjordurNetworkRoute.js";
@@ -1405,6 +1406,27 @@ export default async function handler(req, res) {
         slices:buildResponseSlices(chosen.allSlices,chosen.combinedLinesById)});
     }
 
+    if (isKirkjubaejarklausturPair(from, to)) {
+      const queryOption = req.query?.option;
+      if (queryOption !== undefined && (typeof queryOption !== "string" || !isValidKirkjubaejarklausturOption(queryOption))) {
+        return res.status(400).json({ error: "invalid_option", field: "option" });
+      }
+      const opts = resolveKirkjubaejarklausturOptions(from, to);
+      const envelope = { schemaVersion: SCHEMA_VERSION, from, to, crs: "EPSG:3057", tier: null,
+        compositionVersion: GEOMETRY_COMPOSITION_VERSION, drivingAccess: "UNVERIFIED",
+        datasetVersion: opts.datasetVersion, snaefellsnesRegionVersion: opts.snaefellsnesRegionVersion, kirkjubaejarklausturVersion: opts.kirkjubaejarklausturVersion };
+      const options = opts.offered.map(id => ({id, label: id, lengthM: opts.candidates.get(id).lengthM,
+        via: computeVia(opts.candidates.get(id).allSlices, opts.candidates.get(id).combinedLinesById)}));
+      const selectedOption = queryOption ?? opts.default;
+      const chosen = resolveKirkjubaejarklausturGeometry(from, to, selectedOption, opts);
+      if (!chosen.ok) return res.status(200).json({...envelope,status:"unsupported",reason:chosen.reason,requestedOption:queryOption,options,defaultOption:opts.default});
+      return res.status(200).json({...envelope, status:"geometry_only", mode:"directed", selectedOption, options,
+        geometryId:chosen.geometryId, policyVersion:chosen.policyVersion, junctionVersion:chosen.junctionVersion,
+        lengthM:chosen.lengthM, lengthNote:"Blended-resolution planar length (EPSG:3057), not a driving-distance contract.",
+        estimatedConnectorLengthM: chosen.allSlices.filter(s=>s.sourceId<0).reduce((n,s)=>n+s.lengthM,0),
+        components:chosen.components, coordinates:chosen.coordinates,
+        slices:buildResponseSlices(chosen.allSlices,chosen.combinedLinesById)});
+    }
     if (isHofnPair(from, to)) {
       const queryOption = req.query?.option;
       if (queryOption !== undefined && (typeof queryOption !== "string" || !isValidHofnOption(queryOption))) {

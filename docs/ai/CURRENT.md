@@ -4,21 +4,29 @@ Task: ticket-493
 Stage: CLOSED
 
 Task directory:
-docs/ai/tasks/ticket-493/hofn-network/
+docs/ai/tasks/ticket-493/kirkjubaejarklaustur-network/
 
 Prompt review:
-docs/ai/tasks/ticket-493/hofn-network/prompt-review.md
+docs/ai/tasks/ticket-493/kirkjubaejarklaustur-network/prompt-review.md
 
 Approved prompt:
-docs/ai/tasks/ticket-493/hofn-network/approved-prompt-v1.md
+docs/ai/tasks/ticket-493/kirkjubaejarklaustur-network/approved-prompt-v1.md
 
 CC report:
-docs/ai/tasks/ticket-493/hofn-network/cc-report.md
+docs/ai/tasks/ticket-493/kirkjubaejarklaustur-network/cc-report.md
 
 Result review:
-docs/ai/tasks/ticket-493/hofn-network/result-review.md
+docs/ai/tasks/ticket-493/kirkjubaejarklaustur-network/result-review.md
 
 ## Current handoff
+2026-12-09: Kirkjubæjarklaustur eigin lokaúttekt (Jonesy, eiganda-úthlutað hlutverk; **ekki óháð**): PASS/CLOSED undirlotu, eigandaprófun bíður og samþykki er **óskráð**. 86 áttir/144 kostir/37 IS-EN-heiti, enginn nýr vegleggur/policy/gögn; punktur 2313END=tier-2 hnútur v6 (Z24.2 raunverulegt, WFS-staðfest), hringtorg brúað af retained 8675 (bókstafleg mót), nýr kirkjubaejarklaustur-town-route, eldri kirkjubaejarklaustur-route (33.76km) og nupsstadur-route óbreyttir í eldri leiðum; nupsstadur-route (2.37m frá nýja punktinum) falinn aðeins á K-pörum samkvæmt ákvörðun eiganda. 152 ný próf PASS; fókuseruð keyrsla 183 skrár/4710 próf PASS (api/winter-route*, api/_lib/winterRoute, src/pages, src/lib, src/i18n; 3819 s); 3874/3874 eldri geometryId/lengdir/pointIds óbreytt (3742+132 Hafnar), 936 default/boðnir óbreyttir; lint/build PASS; Chromium IS360/EN1280 PASS (skjámyndir skoðaðar, upstream stubbað). Parity: 45 staðir/1980 pör/1893 studd/87 óstudd. Raunlocalhost/production og fullsvíta ekki keyrð. 45UI/44almennir; af56: 43almennir,Víkfixed,12ekkiUI+Flókalundurutan56. #493opið. Ekkert stage/commit/push/deploy/GitHub.
+
+2026-12-09: Kirkjubæjarklaustur CC_COMPLETE (Jonesy í eiganda-úthlutuðu hlutverki). Sjá kirkjubaejarklaustur-network/cc-report.md. Skýrsla tilbúin í eigin lokaúttekt (kirkjubaejarklaustur-network/result-review.md).
+
+2026-12-09: Kirkjubæjarklaustur CC_IN_PROGRESS. Read-only sannprófun lokið (probe): valinn 2313END er tier-2 Hringvegarhnútur, hringtorg brúað af retained 8675; framkvæmd samkvæmt kirkjubaejarklaustur-network/approved-prompt-v1.md. Eigandi ákvað: nupsstadur-route falinn aðeins á K-pörum.
+
+2026-12-09: Kirkjubæjarklaustur READY_FOR_CC. Eigandi sagði „Já byrjaðu á Kirkjubæjarklaustri“ (Höfn lokuð, commit effede19); Jonesy heldur eiganda-úthlutuðu hlutverki (framkvæmd+eigin úttekt, ekki óháð yfirferð). approved-prompt-v1.md skrifað með heimildartexta.
+
 2026-12-09: Eigandi staðfesti Hafnarlotuna: „Þetta virkar“. Samþykki skráð; undirlotan helst CLOSED og er tilbúin fyrir commit hjá eiganda. Skráðar prófanir og takmarkanir standa (raunlocalhost/production og fullsvíta ekki keyrð; eigin úttekt var ekki óháð). #493 áfram opið. Ekkert commit/stage/push/deploy/GitHub framkvæmt.
 
 2026-12-09: Höfn eigin lokaúttekt (Jonesy, eiganda-úthlutað hlutverk; **ekki óháð**): PASS/CLOSED undirlotu, eigandaprófun bíður og samþykki er **óskráð**. 84 áttir/132 kostir/29 IS-EN-heiti, enginn nýr vegleggur/policy; punktur 3652END=55362START (0mm, Z4.209 raunverulegt), nýr hofn-town-route, eldri hofn-route (38.47km) óbreyttur. 139 ný próf PASS; fókuseruð keyrsla 109 skrár/2525 próf PASS; 3742/3742 eldri geometryId/lengdir/pointIds óbreytt, 852 default/boðnir óbreyttir; lint/build PASS; Chromium IS360/EN1280 PASS (skjámyndir skoðaðar, upstream stubbað). winterRoutePairParity.test.js var þegar bilað á HEAD 40b78efd og er leiðrétt (44/1892/1807/85). Raunlocalhost/production og fullsvíta ekki keyrð. 44UI/43almennir; af56: 42almennir,Víkfixed,13ekkiUI+Flókalundurutan56. #493opið. Ekkert stage/commit/push/deploy/GitHub.

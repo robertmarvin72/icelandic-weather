@@ -1,0 +1,27 @@
+vite v7.3.6 building client environment for production...
+transforming...
+✓ 3051 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                      1.98 kB │ gzip:   0.90 kB
+dist/assets/index-CZH8jSK-.css                     152.92 kB │ gzip:  27.76 kB
+dist/assets/workbox-window.prod.es5-BBnX5xw4.js      5.81 kB │ gzip:   2.40 kB │ map:    13.54 kB
+dist/assets/WinterRouteMapInner-BIUVuQ-y.js          8.25 kB │ gzip:   3.28 kB │ map:    34.04 kB
+dist/assets/MapView-BDzHHAJk.js                     46.41 kB │ gzip:  12.98 kB │ map:   170.58 kB
+dist/assets/TileLayer-y1dDDd7g.js                  154.78 kB │ gzip:  45.19 kB │ map:   707.80 kB
+dist/assets/index-tNIcFIxn.js                    1,559.55 kB │ gzip: 416.70 kB │ map: 6,046.90 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 14.55s
+
+PWA v1.3.0
+mode      generateSW
+precache  11 entries (1886.23 KiB)
+files generated
+  dist/sw.js.map
+  dist/sw.js
+  dist/workbox-e5cff4b9.js.map
+  dist/workbox-e5cff4b9.js

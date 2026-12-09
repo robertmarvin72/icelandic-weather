@@ -1,0 +1,6 @@
+ RUN  v4.1.10 /tmp/claude-0/jonesy-gc/kir/repo
+ Test Files  183 passed (183)
+      Tests  4710 passed (4710)
+   Start at  21:07:23
+   Duration  3818.82s (transform 5.70s, setup 7.21s, import 28.18s, tests 3716.24s, environment 44.06s)
+EXIT 0

@@ -1,4 +1,5 @@
 import { isHofnPair, isValidHofnOption, resolveHofnGeometry, hofnForecastPoints } from "./_lib/winterRoute/hofnNetworkRoute.js";
+import { isKirkjubaejarklausturPair, isValidKirkjubaejarklausturOption, resolveKirkjubaejarklausturGeometry, kirkjubaejarklausturForecastPoints } from "./_lib/winterRoute/kirkjubaejarklausturNetworkRoute.js";
 import { isDjupivogurPair, isValidDjupivogurOption, resolveDjupivogurGeometry, djupivogurForecastPoints } from "./_lib/winterRoute/djupivogurNetworkRoute.js";
 import { isFaskrudsfjordurPair, isValidFaskrudsfjordurOption, resolveFaskrudsfjordurGeometry, faskrudsfjordurForecastPoints } from "./_lib/winterRoute/faskrudsfjordurNetworkRoute.js";
 import { isReydarfjordurPair, isValidReydarfjordurOption, resolveReydarfjordurGeometry, reydarfjordurForecastPoints } from "./_lib/winterRoute/reydarfjordurNetworkRoute.js";
@@ -325,6 +326,7 @@ export default async function handler(req, res) {
     }
 
     if (isBildudalurPair(from,to) && !isValidBildudalurOption(rawOption)) return res.status(400).json({error:"invalid_option",field:"option"});
+    if (isKirkjubaejarklausturPair(from,to) && !isValidKirkjubaejarklausturOption(rawOption)) return res.status(400).json({error:"invalid_option",field:"option"});
     if (isHofnPair(from,to) && !isValidHofnOption(rawOption)) return res.status(400).json({error:"invalid_option",field:"option"});
     if (isDjupivogurPair(from,to) && !isValidDjupivogurOption(rawOption)) return res.status(400).json({error:"invalid_option",field:"option"});
     if (isFaskrudsfjordurPair(from,to) && !isValidFaskrudsfjordurOption(rawOption)) return res.status(400).json({error:"invalid_option",field:"option"});
@@ -411,6 +413,13 @@ export default async function handler(req, res) {
       if(geo.ok) {
         cacheKey = `winter-route-data:bildudalur:${from}|${to}|${rawOption}|${geo.geometryId}`;
         displayPoints = bildudalurForecastPoints(geo.pointIds);
+        canonicalPoints = [...displayPoints].sort((a,b)=>a.id.localeCompare(b.id));
+      }
+    } else if (isKirkjubaejarklausturPair(from,to)) {
+      geo = resolveKirkjubaejarklausturGeometry(from,to,rawOption);
+      if(geo.ok) {
+        cacheKey = `winter-route-data:kirkjubaejarklaustur:${from}|${to}|${rawOption}|${geo.geometryId}`;
+        displayPoints = kirkjubaejarklausturForecastPoints(geo.pointIds,from,to);
         canonicalPoints = [...displayPoints].sort((a,b)=>a.id.localeCompare(b.id));
       }
     } else if (isHofnPair(from,to)) {
@@ -724,6 +733,7 @@ export default async function handler(req, res) {
       sudavikVersion: geo.sudavikVersion,
       bolungarvikVersion: geo.bolungarvikVersion,
       bildudalurVersion: geo.bildudalurVersion,
+      kirkjubaejarklausturVersion: geo.kirkjubaejarklausturVersion,
       hofnVersion: geo.hofnVersion,
       djupivogurVersion: geo.djupivogurVersion,
       faskrudsfjordurVersion: geo.faskrudsfjordurVersion,

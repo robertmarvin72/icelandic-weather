@@ -1,0 +1,220 @@
+{
+ "ringNode": {
+  "sourceId": 2313,
+  "tier": 2,
+  "vertexIndex": 6,
+  "vertices": 7,
+  "nativeX": 547336.4823,
+  "nativeY": 365988.029,
+  "nativeZ": 24.2,
+  "touching": [
+   {
+    "sourceId": 2313,
+    "vertexIndex": 6,
+    "of": 7,
+    "idbutur": 901010037,
+    "name": "Klaustur-Núpsstaður",
+    "tier": 2
+   }
+  ],
+  "idbutur": 901010037,
+  "name": "Klaustur-Núpsstaður"
+ },
+ "roundaboutBridge": {
+  "loopSourceId": 8675,
+  "loopTier": 2,
+  "loopVertices": 5,
+  "nextSourceId": 2409,
+  "literalJoins": "2313 v4/v5 = 8675 v0/v1; 8675 v2/v3 = 2409 v0/v1"
+ },
+ "projGapMm": 3.4924596548080444e-7,
+ "nupDistM": 2.3702676409613566,
+ "oldDistKm": 33.76043958796267,
+ "ownerEnd": [
+  -18.03973357,
+  63.79468085,
+  24.2
+ ],
+ "samples": [
+  {
+   "from": "kirkjubaejarklaustur",
+   "to": "hofn-3652END",
+   "policies": [
+    {
+     "policy": "uncut",
+     "status": "geometry_only",
+     "lengthM": 180872.05342277113,
+     "reason": null
+    },
+    {
+     "policy": "n-cut",
+     "status": "geometry_only",
+     "lengthM": 1100268.426646211,
+     "reason": null
+    }
+   ]
+  },
+  {
+   "from": "hofn-3652END",
+   "to": "kirkjubaejarklaustur",
+   "policies": [
+    {
+     "policy": "uncut",
+     "status": "geometry_only",
+     "lengthM": 180872.05342277116,
+     "reason": null
+    },
+    {
+     "policy": "n-cut",
+     "status": "geometry_only",
+     "lengthM": 1100338.824231295,
+     "reason": null
+    }
+   ]
+  },
+  {
+   "from": "kirkjubaejarklaustur",
+   "to": "egilsstadir",
+   "policies": [
+    {
+     "policy": "uncut",
+     "status": "geometry_only",
+     "lengthM": 422047.1317717336,
+     "reason": null
+    },
+    {
+     "policy": "n-cut",
+     "status": "geometry_only",
+     "lengthM": 859093.3482972487,
+     "reason": null
+    }
+   ]
+  },
+  {
+   "from": "egilsstadir",
+   "to": "kirkjubaejarklaustur",
+   "policies": [
+    {
+     "policy": "uncut",
+     "status": "geometry_only",
+     "lengthM": 422047.13177173364,
+     "reason": null
+    },
+    {
+     "policy": "n-cut",
+     "status": "geometry_only",
+     "lengthM": 859163.7458823321,
+     "reason": null
+    }
+   ]
+  },
+  {
+   "from": "kirkjubaejarklaustur",
+   "to": "reykjavik-raudavatn",
+   "policies": [
+    {
+     "policy": "uncut",
+     "status": "geometry_only",
+     "lengthM": 243725.13513340012,
+     "reason": null
+    },
+    {
+     "policy": "n-cut",
+     "status": "geometry_only",
+     "lengthM": 1037592.2277598651,
+     "reason": null
+    }
+   ]
+  },
+  {
+   "from": "reykjavik-raudavatn",
+   "to": "kirkjubaejarklaustur",
+   "policies": [
+    {
+     "policy": "uncut",
+     "status": "geometry_only",
+     "lengthM": 243621.2813122595,
+     "reason": null
+    },
+    {
+     "policy": "n-cut",
+     "status": "geometry_only",
+     "lengthM": 1037417.9763536409,
+     "reason": null
+    }
+   ]
+  },
+  {
+   "from": "kirkjubaejarklaustur",
+   "to": "selfoss",
+   "policies": [
+    {
+     "policy": "uncut",
+     "status": "geometry_only",
+     "lengthM": 198623.32563079722,
+     "reason": null
+    },
+    {
+     "policy": "n-cut",
+     "status": "geometry_only",
+     "lengthM": 1082574.3667198988,
+     "reason": null
+    }
+   ]
+  },
+  {
+   "from": "selfoss",
+   "to": "kirkjubaejarklaustur",
+   "policies": [
+    {
+     "policy": "uncut",
+     "status": "geometry_only",
+     "lengthM": 198636.51093416713,
+     "reason": null
+    },
+    {
+     "policy": "n-cut",
+     "status": "geometry_only",
+     "lengthM": 1082517.154438185,
+     "reason": null
+    }
+   ]
+  },
+  {
+   "from": "kirkjubaejarklaustur",
+   "to": "hella",
+   "policies": [
+    {
+     "policy": "uncut",
+     "status": "geometry_only",
+     "lengthM": 162979.6541867167,
+     "reason": null
+    },
+    {
+     "policy": "n-cut",
+     "status": "geometry_only",
+     "lengthM": 1118270.908275347,
+     "reason": null
+    }
+   ]
+  },
+  {
+   "from": "hella",
+   "to": "kirkjubaejarklaustur",
+   "policies": [
+    {
+     "policy": "uncut",
+     "status": "geometry_only",
+     "lengthM": 162946.34710364457,
+     "reason": null
+    },
+    {
+     "policy": "n-cut",
+     "status": "geometry_only",
+     "lengthM": 1118163.3318876766,
+     "reason": null
+    }
+   ]
+  }
+ ]
+}

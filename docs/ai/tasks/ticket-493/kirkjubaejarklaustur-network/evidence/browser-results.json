@@ -1,0 +1,196 @@
+[
+  {
+    "from": "kirkjubaejarklaustur",
+    "to": "hofn",
+    "lang": "is",
+    "width": 360,
+    "pass": true,
+    "samePlace": true,
+    "options": 0,
+    "calls": [
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "kirkjubaejarklaustur",
+          "to": "hofn"
+        },
+        "status": 200,
+        "selectedOption": "kirkjubaejarklaustur:hofn:uncut"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "kirkjubaejarklaustur",
+          "to": "hofn",
+          "geometryId": "6331b60bad9ce37adfca184f322ec472",
+          "option": "kirkjubaejarklaustur:hofn:uncut"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "kirkjubaejarklaustur:hofn:uncut",
+        "pointIds": [
+          "kirkjubaejarklaustur-town-route",
+          "kirkjubaejarklaustur-route",
+          "fagurholsmyri-route",
+          "hofn-route",
+          "hofn-town-route"
+        ]
+      },
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "hofn",
+          "to": "kirkjubaejarklaustur"
+        },
+        "status": 200,
+        "selectedOption": "kirkjubaejarklaustur:hofn:uncut"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "hofn",
+          "to": "kirkjubaejarklaustur",
+          "geometryId": "8c97aac1e8d35a19206e417680e9cfc5",
+          "option": "kirkjubaejarklaustur:hofn:uncut"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "kirkjubaejarklaustur:hofn:uncut",
+        "pointIds": [
+          "hofn-town-route",
+          "hofn-route",
+          "fagurholsmyri-route",
+          "kirkjubaejarklaustur-route",
+          "kirkjubaejarklaustur-town-route"
+        ]
+      }
+    ]
+  },
+  {
+    "from": "kirkjubaejarklaustur",
+    "to": "stykkisholmur",
+    "lang": "en",
+    "width": 1280,
+    "pass": true,
+    "samePlace": true,
+    "options": 2,
+    "calls": [
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "kirkjubaejarklaustur",
+          "to": "stykkisholmur"
+        },
+        "status": 200,
+        "selectedOption": "kirkjubaejarklaustur:akureyri:via-vegamot:uncut"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "kirkjubaejarklaustur",
+          "to": "stykkisholmur",
+          "geometryId": "13ec7a5a1506d08f6fe85cf7c56d6c0a",
+          "option": "kirkjubaejarklaustur:akureyri:via-vegamot:uncut"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "kirkjubaejarklaustur:akureyri:via-vegamot:uncut",
+        "pointIds": [
+          "kirkjubaejarklaustur-town-route",
+          "myrdalssandur-route",
+          "steinar-route",
+          "hvolsvollur-route",
+          "selfoss-route",
+          "hellisheidi-west-route",
+          "borgarnes-kjalarnes-route",
+          "grundartangi-route",
+          "borgarnes-hafnarfjall-route",
+          "borgarnes-route",
+          "snaefellsnes-904260037-route",
+          "snaefellsnes-454040037-route",
+          "snaefellsnes-904270037-route",
+          "snaefellsnes-904330037-route",
+          "snaefellsnes-904320037-route",
+          "stykkisholmur-route"
+        ]
+      },
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "kirkjubaejarklaustur",
+          "to": "stykkisholmur",
+          "option": "kirkjubaejarklaustur:akureyri:via-skogarstrond:uncut"
+        },
+        "status": 200,
+        "selectedOption": "kirkjubaejarklaustur:akureyri:via-skogarstrond:uncut"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "kirkjubaejarklaustur",
+          "to": "stykkisholmur",
+          "geometryId": "77eb7d81e5d54bd61091a4c0a423f5d2",
+          "option": "kirkjubaejarklaustur:akureyri:via-skogarstrond:uncut"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "kirkjubaejarklaustur:akureyri:via-skogarstrond:uncut",
+        "pointIds": [
+          "kirkjubaejarklaustur-town-route",
+          "myrdalssandur-route",
+          "steinar-route",
+          "hvolsvollur-route",
+          "selfoss-route",
+          "hellisheidi-west-route",
+          "borgarnes-kjalarnes-route",
+          "grundartangi-route",
+          "borgarnes-hafnarfjall-route",
+          "nordura-route",
+          "brottubrekka-route",
+          "snaefellsnes-904340037-route",
+          "snaefellsnes-904320037-route",
+          "stykkisholmur-route"
+        ]
+      },
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "stykkisholmur",
+          "to": "kirkjubaejarklaustur"
+        },
+        "status": 200,
+        "selectedOption": "kirkjubaejarklaustur:akureyri:via-vegamot:uncut"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "stykkisholmur",
+          "to": "kirkjubaejarklaustur",
+          "geometryId": "640849e2e758f96e2034fdefd8e0997b",
+          "option": "kirkjubaejarklaustur:akureyri:via-vegamot:uncut"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "kirkjubaejarklaustur:akureyri:via-vegamot:uncut",
+        "pointIds": [
+          "stykkisholmur-route",
+          "snaefellsnes-904320037-route",
+          "snaefellsnes-904330037-route",
+          "snaefellsnes-904270037-route",
+          "snaefellsnes-454040037-route",
+          "snaefellsnes-904260037-route",
+          "borgarnes-route",
+          "borgarnes-hafnarfjall-route",
+          "grundartangi-route",
+          "borgarnes-kjalarnes-route",
+          "hellisheidi-east-route",
+          "selfoss-route",
+          "hvolsvollur-route",
+          "steinar-route",
+          "myrdalssandur-route",
+          "kirkjubaejarklaustur-town-route"
+        ]
+      }
+    ]
+  }
+]
