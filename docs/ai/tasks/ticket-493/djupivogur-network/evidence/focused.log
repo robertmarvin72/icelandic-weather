@@ -1,0 +1,53 @@
+
+ RUN  v4.1.10 C:/Users/Notandi/forritun/icelandic-weather
+
+ ❯ src/lib/winterRoutePlaces.test.js (13 tests | 2 failed) 11ms
+     × junction ids and any id outside the frozen list are not known 3ms
+     × 41 of 42 ids' Icelandic display names match server_data/winter-route-places.json verbatim; flokalundur is the documented exception 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/winterRoutePlaces.test.js > winterRoutePlaces — frozen 43-id list (P2a, extended by #492 direct-flow C6/#493) > junction ids and any id outside the frozen list are not known
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ src/lib/winterRoutePlaces.test.js:53:45
+     51|   it("junction ids and any id outside the frozen list are not known", …
+     52|     for (const id of ["junction-1-60-baulan", "junction-1-68-stadarska…
+     53|       expect(isKnownWinterRoutePlaceId(id)).toBe(false);
+       |                                             ^
+     54|     }
+     55|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/lib/winterRoutePlaces.test.js > winterRoutePlaces — frozen 43-id list (P2a, extended by #492 direct-flow C6/#493) > 41 of 42 ids' Icelandic display names match server_data/winter-route-places.json verbatim; flokalundur is the documented exception
+AssertionError: expected 42 to be 41 // Object.is equality
+
+- Expected
++ Received
+
+- 41
++ 42
+
+ ❯ src/lib/winterRoutePlaces.test.js:98:21
+     96|       matched += 1;
+     97|     }
+     98|     expect(matched).toBe(42);
+       |                     ^
+     99|   });
+    100| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  2 failed | 148 passed (150)
+   Start at  18:54:25
+   Duration  77.74s (transform 361ms, setup 400ms, import 842ms, tests 76.53s, environment 1.38s)
+

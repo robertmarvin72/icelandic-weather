@@ -1,0 +1,41 @@
+import fs from 'node:fs';import crypto from 'node:crypto';import assert from 'node:assert/strict';
+import {loadGeometryDataset} from '../../../../../../api/_lib/winterRoute/geometryDataset.js';
+import {composeSouthViaNCut,composeNorthViaNCut} from '../../../../../../api/_lib/winterRoute/ringNCutOption.js';
+import {assembleSnaefellsnesLegs,loadSnaefellsnesNetworkContext,composeSnaefellsnesLocalLeg} from '../../../../../../api/_lib/winterRoute/snaefellsnesNetworkRoute.js';
+import {composeGeometryPath} from '../../../../../../api/_lib/winterRoute/geometryComposition.js';
+const A_ELL = 6378137.0, F_ELL = 1 / 298.257222101, E2_ELL = F_ELL * (2 - F_ELL), E_ELL = Math.sqrt(E2_ELL);
+const LAT0 = (65 * Math.PI) / 180, LON0 = (-19 * Math.PI) / 180, LAT1 = (64.25 * Math.PI) / 180, LAT2 = (65.75 * Math.PI) / 180;
+const X0 = 500000, Y0 = 500000;
+function mFunc(phi) { return Math.cos(phi) / Math.sqrt(1 - E2_ELL * Math.sin(phi) ** 2); }
+function tFunc(phi) { const s = Math.sin(phi); return Math.tan(Math.PI / 4 - phi / 2) / ((1 - E_ELL * s) / (1 + E_ELL * s)) ** (E_ELL / 2); }
+const m1 = mFunc(LAT1), m2 = mFunc(LAT2), t0 = tFunc(LAT0), t1 = tFunc(LAT1), t2 = tFunc(LAT2);
+const N_LCC = (Math.log(m1) - Math.log(m2)) / (Math.log(t1) - Math.log(t2));
+const FF = m1 / (N_LCC * t1 ** N_LCC);
+const RHO0 = A_ELL * FF * t0 ** N_LCC;
+function forward3057(lat, lon) {
+  const phi = (lat * Math.PI) / 180, lambda = (lon * Math.PI) / 180;
+  const r = A_ELL * FF * tFunc(phi) ** N_LCC;
+  const theta = N_LCC * (lambda - LON0);
+  return { x: X0 + r * Math.sin(theta), y: Y0 + RHO0 - r * Math.cos(theta) };
+}
+
+
+
+
+
+
+
+const file='docs/ai/tasks/ticket-501/owner-packages-2026-11-19/vegagerdin-ids/Vegagerdin-faerdferlar-WGS84.geojson',raw=fs.readFileSync(file),sha256=crypto.createHash('sha256').update(raw).digest('hex');assert.equal(sha256,'cab197ad1bdff7d020a782418bb7dfbd7f44297d1e3875d13c36a8a9f57488f2');
+const selected=JSON.parse(fs.readFileSync('server_data/winter-route-approach-selections.json')).selections.djupivogur,acquired=fs.readFileSync(selected.source.file);assert.equal(crypto.createHash('sha256').update(acquired).digest('hex'),selected.source.sha256);const rawSelected=JSON.parse(acquired).features.find(f=>f.properties.IDFERILL===3761&&f.properties.OBJECTID===5568&&f.properties.NAKVAEMNIFERLIS===-1),owner=JSON.parse(raw),f=owner.features.find(f=>f.properties.IDFERILL===3761),p=f.properties;
+assert.equal(rawSelected.geometry.coordinates.length,10);assert.equal(p.OBJECTID,4238);assert.equal(p.NAKVAEMNIFERLIS,0);assert.equal(f.geometry.coordinates.length,4);assert.deepEqual(f.geometry.coordinates.at(-1),rawSelected.geometry.coordinates.at(-1));assert.deepEqual(f.geometry.coordinates.at(-1).slice(0,2),[selected.wgs84.longitude,selected.wgs84.latitude]);
+const line={sourceId:3761,objectid:p.OBJECTID,tier:0,idbutur:p.IDBUTUR,veghluti:p.VEGHLUTI,name:p.STUTTNAFNLEIDAR,evidenceRef:file+'#IDFERILL=3761&OBJECTID=4238&tier=0',vertices:f.geometry.coordinates.map(([lon,lat,z])=>({...forward3057(lat,lon),z}))},ring=loadGeometryDataset(),localJunction=line.vertices[0],r=ring.lines.find(l=>l.sourceId===3106).vertices.at(-1),also=ring.lines.find(l=>l.sourceId===3589).vertices[0],gapM=Math.hypot(r.x-localJunction.x,r.y-localJunction.y);assert.deepEqual([r.x,r.y],[also.x,also.y]);assert(gapM<=.005);const endpoint={placeId:'djupivogur',...line.vertices.at(-1)},point={placeId:'djupivogur',x:r.x,y:r.y};assert.equal(endpoint.z,0);
+const policy={policyVersion:'PROPOSED_DJUPAVOGUR_98_ROLE_v1',rules:[{sourceId:3761,tier:0,direction:'both',directionBasis:'PROPOSED_LOCAL_MVP_ASSUMPTION'}]},policies=[['uncut',composeSouthViaNCut],['n-cut',composeNorthViaNCut]],localSamples=[],ringSamples=[],snaefellsnesSamples=[];
+function townLeg(reverse){const g=composeGeometryPath({crs:'EPSG:3057',tier:0,lines:[line],from:reverse?localJunction:endpoint,to:reverse?endpoint:localJunction,mode:'directed',policy});assert.equal(g.status,'geometry_only');return {tier:0,result:{...g,linesById:new Map([[3761,line]])}};}
+for(const reverse of [false,true]){const l=townLeg(reverse);localSamples.push({reverse,lengthM:l.result.lengthM,slices:l.result.slices.map(s=>({sourceId:s.sourceId,fromIndex:s.fromIndex,toIndex:s.toIndex,direction:s.direction}))});}
+const {faskrudsfjordurEndpoint}=await import('../../../../../../api/_lib/winterRoute/faskrudsfjordurEndpoint.js'),{reydarfjordurEndpoint}=await import('../../../../../../api/_lib/winterRoute/reydarfjordurEndpoint.js');
+for(const other of ['faskrudsfjordur','reydarfjordur','egilsstadir','reykjavik-raudavatn','selfoss'])for(const reverse of [false,true]){const target=other==='faskrudsfjordur'?faskrudsfjordurEndpoint(ring):other==='reydarfjordur'?reydarfjordurEndpoint(ring):other,candidates=[];for(const [policy,fn]of policies){const path=fn(reverse?target:point,reverse?point:target,ring);if(path.status!=='geometry_only')continue;const rl={tier:2,result:path},l=townLeg(reverse),g=assembleSnaefellsnesLegs(reverse?[rl,l]:[l,rl]);if(g)candidates.push({policy,lengthM:g.lengthM});}assert(candidates.length);candidates.sort((a,b)=>a.lengthM-b.lengthM);ringSamples.push({from:reverse?other:'djupivogur',to:reverse?'djupivogur':other,candidates,offered:candidates.filter(g=>g.lengthM<=candidates[0].lengthM+100000)});}
+const {loadEskifjordurNetworkRegion}=await import('../../../../../../api/_lib/winterRoute/eskifjordurNetworkRoute.js'),ds=loadSnaefellsnesNetworkContext(loadEskifjordurNetworkRegion());
+for(const other of ['stykkisholmur','grundarfjordur','olafsvik'])for(const reverse of [false,true]){const candidates=[];for(const [i,a]of ds.anchors.entries())for(const [policy,fn]of policies){const path=fn(reverse?a.ring:point,reverse?point:a.ring,ring),local=composeSnaefellsnesLocalLeg(ds,reverse?ds.region.endpoints[other]:a.local,reverse?a.local:ds.region.endpoints[other]);if(path.status!=='geometry_only'||!local)continue;const rl={tier:2,result:path},l=townLeg(reverse),g=assembleSnaefellsnesLegs(reverse?[local,rl,l]:[l,rl,local]);if(g)candidates.push({anchorIndex:i,anchor:a.id,policy,lengthM:g.lengthM});}assert(candidates.length);candidates.sort((a,b)=>a.lengthM-b.lengthM);snaefellsnesSamples.push({from:reverse?other:'djupivogur',to:reverse?'djupivogur':other,candidates,offered:candidates.filter(g=>g.lengthM<=candidates[0].lengthM+100000)});}
+const {RING_OPTION_POINTS}=await import('../../../../../../api/_lib/winterRoute/ringOptionsRoute.js'),existing=RING_OPTION_POINTS.find(p=>p.id==='djupivogur-route');assert(existing);assert(existing.nativeX!==endpoint.x||existing.nativeY!==endpoint.y);assert.equal(existing.nativeZ,20.6113);
+const extra=owner.features.find(f=>f.properties.IDFERILL===3762),q=extra.geometry.coordinates.at(-1),extraEndMatches=owner.features.filter(g=>g.geometry.coordinates.some(v=>v[0]===q[0]&&v[1]===q[1])).map(f=>({sourceId:f.properties.IDFERILL,road:f.properties.VEGNR}));assert.deepEqual(extraEndMatches.map(m=>m.sourceId),[3762]);
+const report={status:'RETAINED_98_APPROACH_FOUND',source:{file,sha256},selected,rawSelected:{objectid:5568,tier:-1,vertices:10},newRuntimeLine:line,anchor:{sourceId:3761,vertexIndex:3,objectid:4238,nativeX:endpoint.x,nativeY:endpoint.y,nativeZ:null},ringJunction:{localSourceId:3761,localVertexIndex:0,localNativeXY:localJunction,ringSourceId:3106,ringVertexIndex:3,alsoRingSourceId:3589,alsoRingVertexIndex:0,ringNativeXY:r,gapM},proposedPolicy:policy,localSamples,ringSamples,snaefellsnesSamples,existingForecastPoint:existing,proposedNewPointId:'djupivogur-town-route',unusedContinuation3762:{objectid:extra.properties.OBJECTID,vertices:extra.geometry.coordinates.length,endLiteralMatches:extraEndMatches},limitations:['Preparation only; no runtime or selection edits','Local3761role1both is proposed here, not yet approved for execution','No second retained R1 connection proved via3762; no need to extend beyond selected endpoint','82fullAPI/data/cache/UI directions not implemented or tested']};fs.writeFileSync(new URL('./probe-output.json',import.meta.url),JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify({anchor:report.anchor,ringJunction:report.ringJunction,localSamples,ringSamples:ringSamples.filter(r=>r.from==='djupivogur'),snaefellsnesSamples:snaefellsnesSamples.map(r=>({from:r.from,to:r.to,offered:r.offered})),existingForecastPoint:existing},null,2));

@@ -1,0 +1,728 @@
+{
+  "status": "RETAINED_98_APPROACH_FOUND",
+  "source": {
+    "file": "docs/ai/tasks/ticket-501/owner-packages-2026-11-19/vegagerdin-ids/Vegagerdin-faerdferlar-WGS84.geojson",
+    "sha256": "cab197ad1bdff7d020a782418bb7dfbd7f44297d1e3875d13c36a8a9f57488f2"
+  },
+  "selected": {
+    "status": "SELECTED_PRODUCT_APPROACH",
+    "selection_basis": "MAP_PRODUCT_APPROVED_VIA_PROMPT",
+    "source": {
+      "database": "acquisition-raw",
+      "idferill": 3761,
+      "stored_field": "end",
+      "file": "docs/ai/tasks/ticket-500/acquisition/samples/raw-BATCH-6.json",
+      "sha256": "ae33e4644b94abc363514507522af5feaf3b4f9a829dce05db16f75c34800c7e",
+      "objectid": 5568,
+      "tier": -1
+    },
+    "wgs84": {
+      "latitude": 64.65406062,
+      "longitude": -14.29799027,
+      "crs": "EPSG:4326"
+    },
+    "access_status": "EXACT_GAP",
+    "approach_is": "Punktur á Djúpavogsvegi við byggðina á Djúpavogi.",
+    "approach_en": "Point on Djúpavogsvegur at the settlement in Djúpivogur.",
+    "map_recommendation_reason": "Vörupunktur valinn eftir Ripley kortaskoðun (MAP_PRODUCT_APPROVED_VIA_PROMPT); retained source-hnútur IDFERILL 3761 (OBJECTID 5568, tier -1, end). Kortastoð er fyrir vöruval, ekki staðfesting á ytri graph-tengingu, akstursstefnu eða bæjarmörkum. Access_status EXACT_GAP.",
+    "map_reference": "docs/ai/tasks/ticket-500/remaining-map-selection/map-review.md",
+    "map_observation": {
+      "source_role": "RIPLEY_VISUAL_CHECK",
+      "url": "https://www.openstreetmap.org/?mlat=64.65406062&mlon=-14.29799027#map=15/64.655/-14.29",
+      "observation": "Á vegi98 þar sem hann liggur inn í byggð, nálægt Borgarlandi og íþróttasvæði."
+    }
+  },
+  "rawSelected": {
+    "objectid": 5568,
+    "tier": -1,
+    "vertices": 10
+  },
+  "newRuntimeLine": {
+    "sourceId": 3761,
+    "objectid": 4238,
+    "tier": 0,
+    "idbutur": 912010037,
+    "veghluti": 1,
+    "name": "Streiti - Djúpivogur",
+    "evidenceRef": "docs/ai/tasks/ticket-501/owner-packages-2026-11-19/vegagerdin-ids/Vegagerdin-faerdferlar-WGS84.geojson#IDFERILL=3761&OBJECTID=4238&tier=0",
+    "vertices": [
+      {
+        "x": 723780.6093966363,
+        "y": 470117.51325105364,
+        "z": 0
+      },
+      {
+        "x": 724261.2900696562,
+        "y": 469817.52224788396,
+        "z": 0
+      },
+      {
+        "x": 724343.5899802945,
+        "y": 469790.9915785324,
+        "z": 0
+      },
+      {
+        "x": 724462.1998132801,
+        "y": 469785.7422200404,
+        "z": 0
+      }
+    ]
+  },
+  "anchor": {
+    "sourceId": 3761,
+    "vertexIndex": 3,
+    "objectid": 4238,
+    "nativeX": 724462.1998132801,
+    "nativeY": 469785.7422200404,
+    "nativeZ": null
+  },
+  "ringJunction": {
+    "localSourceId": 3761,
+    "localVertexIndex": 0,
+    "localNativeXY": {
+      "x": 723780.6093966363,
+      "y": 470117.51325105364,
+      "z": 0
+    },
+    "ringSourceId": 3106,
+    "ringVertexIndex": 3,
+    "alsoRingSourceId": 3589,
+    "alsoRingVertexIndex": 0,
+    "ringNativeXY": {
+      "x": 723780.6097,
+      "y": 470117.5108,
+      "z": 28.2776
+    },
+    "gapM": 0.002469755768546331
+  },
+  "proposedPolicy": {
+    "policyVersion": "PROPOSED_DJUPAVOGUR_98_ROLE_v1",
+    "rules": [
+      {
+        "sourceId": 3761,
+        "tier": 0,
+        "direction": "both",
+        "directionBasis": "PROPOSED_LOCAL_MVP_ASSUMPTION"
+      }
+    ]
+  },
+  "localSamples": [
+    {
+      "reverse": false,
+      "lengthM": 771.8078915544055,
+      "slices": [
+        {
+          "sourceId": 3761,
+          "fromIndex": 3,
+          "toIndex": 0,
+          "direction": "reverse"
+        }
+      ]
+    },
+    {
+      "reverse": true,
+      "lengthM": 771.8078915544055,
+      "slices": [
+        {
+          "sourceId": 3761,
+          "fromIndex": 0,
+          "toIndex": 3,
+          "direction": "forward"
+        }
+      ]
+    }
+  ],
+  "ringSamples": [
+    {
+      "from": "djupivogur",
+      "to": "faskrudsfjordur",
+      "candidates": [
+        {
+          "policy": "uncut",
+          "lengthM": 100726.154943268
+        },
+        {
+          "policy": "n-cut",
+          "lengthM": 1181954.9611348119
+        }
+      ],
+      "offered": [
+        {
+          "policy": "uncut",
+          "lengthM": 100726.154943268
+        }
+      ]
+    },
+    {
+      "from": "faskrudsfjordur",
+      "to": "djupivogur",
+      "candidates": [
+        {
+          "policy": "uncut",
+          "lengthM": 100726.15494326799
+        },
+        {
+          "policy": "n-cut",
+          "lengthM": 1182023.5918673265
+        }
+      ],
+      "offered": [
+        {
+          "policy": "uncut",
+          "lengthM": 100726.15494326799
+        }
+      ]
+    },
+    {
+      "from": "djupivogur",
+      "to": "reydarfjordur",
+      "candidates": [
+        {
+          "policy": "uncut",
+          "lengthM": 116911.25145585269
+        },
+        {
+          "policy": "n-cut",
+          "lengthM": 1165769.8646222271
+        }
+      ],
+      "offered": [
+        {
+          "policy": "uncut",
+          "lengthM": 116911.25145585269
+        }
+      ]
+    },
+    {
+      "from": "reydarfjordur",
+      "to": "djupivogur",
+      "candidates": [
+        {
+          "policy": "uncut",
+          "lengthM": 116911.25145585267
+        },
+        {
+          "policy": "n-cut",
+          "lengthM": 1165838.4953547418
+        }
+      ],
+      "offered": [
+        {
+          "policy": "uncut",
+          "lengthM": 116911.25145585267
+        }
+      ]
+    },
+    {
+      "from": "djupivogur",
+      "to": "egilsstadir",
+      "candidates": [
+        {
+          "policy": "uncut",
+          "lengthM": 146378.7759869727
+        },
+        {
+          "policy": "n-cut",
+          "lengthM": 1136302.3400911072
+        }
+      ],
+      "offered": [
+        {
+          "policy": "uncut",
+          "lengthM": 146378.7759869727
+        }
+      ]
+    },
+    {
+      "from": "egilsstadir",
+      "to": "djupivogur",
+      "candidates": [
+        {
+          "policy": "uncut",
+          "lengthM": 146378.77598697267
+        },
+        {
+          "policy": "n-cut",
+          "lengthM": 1136370.9708236216
+        }
+      ],
+      "offered": [
+        {
+          "policy": "uncut",
+          "lengthM": 146378.77598697267
+        }
+      ]
+    },
+    {
+      "from": "djupivogur",
+      "to": "reykjavik-raudavatn",
+      "candidates": [
+        {
+          "policy": "uncut",
+          "lengthM": 520934.12692725845
+        },
+        {
+          "policy": "n-cut",
+          "lengthM": 761923.8719751046
+        }
+      ],
+      "offered": [
+        {
+          "policy": "uncut",
+          "lengthM": 520934.12692725845
+        }
+      ]
+    },
+    {
+      "from": "reykjavik-raudavatn",
+      "to": "djupivogur",
+      "candidates": [
+        {
+          "policy": "uncut",
+          "lengthM": 520828.50625354896
+        },
+        {
+          "policy": "n-cut",
+          "lengthM": 761749.6205688799
+        }
+      ],
+      "offered": [
+        {
+          "policy": "uncut",
+          "lengthM": 520828.50625354896
+        }
+      ]
+    },
+    {
+      "from": "djupivogur",
+      "to": "selfoss",
+      "candidates": [
+        {
+          "policy": "uncut",
+          "lengthM": 475832.3174246554
+        },
+        {
+          "policy": "n-cut",
+          "lengthM": 806906.0109351381
+        }
+      ],
+      "offered": [
+        {
+          "policy": "uncut",
+          "lengthM": 475832.3174246554
+        }
+      ]
+    },
+    {
+      "from": "selfoss",
+      "to": "djupivogur",
+      "candidates": [
+        {
+          "policy": "uncut",
+          "lengthM": 475843.7358754566
+        },
+        {
+          "policy": "n-cut",
+          "lengthM": 806848.7986534241
+        }
+      ],
+      "offered": [
+        {
+          "policy": "uncut",
+          "lengthM": 475843.7358754566
+        }
+      ]
+    }
+  ],
+  "snaefellsnesSamples": [
+    {
+      "from": "djupivogur",
+      "to": "stykkisholmur",
+      "candidates": [
+        {
+          "anchorIndex": 0,
+          "anchor": "vegamot",
+          "policy": "uncut",
+          "lengthM": 682808.8940496967
+        },
+        {
+          "anchorIndex": 1,
+          "anchor": "skogarstrond",
+          "policy": "uncut",
+          "lengthM": 728536.1654589367
+        },
+        {
+          "anchorIndex": 1,
+          "anchor": "skogarstrond",
+          "policy": "n-cut",
+          "lengthM": 767503.7521085166
+        },
+        {
+          "anchorIndex": 0,
+          "anchor": "vegamot",
+          "policy": "n-cut",
+          "lengthM": 790736.0274402432
+        },
+        {
+          "anchorIndex": 2,
+          "anchor": "skogarstrond",
+          "policy": "uncut",
+          "lengthM": 872974.970431985
+        },
+        {
+          "anchorIndex": 2,
+          "anchor": "skogarstrond",
+          "policy": "n-cut",
+          "lengthM": 934948.8420331095
+        }
+      ],
+      "offered": [
+        {
+          "anchorIndex": 0,
+          "anchor": "vegamot",
+          "policy": "uncut",
+          "lengthM": 682808.8940496967
+        },
+        {
+          "anchorIndex": 1,
+          "anchor": "skogarstrond",
+          "policy": "uncut",
+          "lengthM": 728536.1654589367
+        },
+        {
+          "anchorIndex": 1,
+          "anchor": "skogarstrond",
+          "policy": "n-cut",
+          "lengthM": 767503.7521085166
+        }
+      ]
+    },
+    {
+      "from": "stykkisholmur",
+      "to": "djupivogur",
+      "candidates": [
+        {
+          "anchorIndex": 0,
+          "anchor": "vegamot",
+          "policy": "uncut",
+          "lengthM": 682864.3511297071
+        },
+        {
+          "anchorIndex": 1,
+          "anchor": "skogarstrond",
+          "policy": "uncut",
+          "lengthM": 728604.7961914511
+        },
+        {
+          "anchorIndex": 1,
+          "anchor": "skogarstrond",
+          "policy": "n-cut",
+          "lengthM": 767503.7521085162
+        },
+        {
+          "anchorIndex": 0,
+          "anchor": "vegamot",
+          "policy": "n-cut",
+          "lengthM": 790722.8537877385
+        },
+        {
+          "anchorIndex": 2,
+          "anchor": "skogarstrond",
+          "policy": "uncut",
+          "lengthM": 872974.9704319844
+        },
+        {
+          "anchorIndex": 2,
+          "anchor": "skogarstrond",
+          "policy": "n-cut",
+          "lengthM": 935017.472765624
+        }
+      ],
+      "offered": [
+        {
+          "anchorIndex": 0,
+          "anchor": "vegamot",
+          "policy": "uncut",
+          "lengthM": 682864.3511297071
+        },
+        {
+          "anchorIndex": 1,
+          "anchor": "skogarstrond",
+          "policy": "uncut",
+          "lengthM": 728604.7961914511
+        },
+        {
+          "anchorIndex": 1,
+          "anchor": "skogarstrond",
+          "policy": "n-cut",
+          "lengthM": 767503.7521085162
+        }
+      ]
+    },
+    {
+      "from": "djupivogur",
+      "to": "grundarfjordur",
+      "candidates": [
+        {
+          "anchorIndex": 0,
+          "anchor": "vegamot",
+          "policy": "uncut",
+          "lengthM": 689061.2774518795
+        },
+        {
+          "anchorIndex": 1,
+          "anchor": "skogarstrond",
+          "policy": "uncut",
+          "lengthM": 749639.8281133892
+        },
+        {
+          "anchorIndex": 1,
+          "anchor": "skogarstrond",
+          "policy": "n-cut",
+          "lengthM": 788607.4147629691
+        },
+        {
+          "anchorIndex": 0,
+          "anchor": "vegamot",
+          "policy": "n-cut",
+          "lengthM": 796988.4108424259
+        },
+        {
+          "anchorIndex": 2,
+          "anchor": "skogarstrond",
+          "policy": "uncut",
+          "lengthM": 894078.6330864375
+        },
+        {
+          "anchorIndex": 2,
+          "anchor": "skogarstrond",
+          "policy": "n-cut",
+          "lengthM": 956052.504687562
+        }
+      ],
+      "offered": [
+        {
+          "anchorIndex": 0,
+          "anchor": "vegamot",
+          "policy": "uncut",
+          "lengthM": 689061.2774518795
+        },
+        {
+          "anchorIndex": 1,
+          "anchor": "skogarstrond",
+          "policy": "uncut",
+          "lengthM": 749639.8281133892
+        },
+        {
+          "anchorIndex": 1,
+          "anchor": "skogarstrond",
+          "policy": "n-cut",
+          "lengthM": 788607.4147629691
+        }
+      ]
+    },
+    {
+      "from": "grundarfjordur",
+      "to": "djupivogur",
+      "candidates": [
+        {
+          "anchorIndex": 0,
+          "anchor": "vegamot",
+          "policy": "uncut",
+          "lengthM": 689116.7345318898
+        },
+        {
+          "anchorIndex": 1,
+          "anchor": "skogarstrond",
+          "policy": "uncut",
+          "lengthM": 749708.4588459037
+        },
+        {
+          "anchorIndex": 1,
+          "anchor": "skogarstrond",
+          "policy": "n-cut",
+          "lengthM": 788607.4147629688
+        },
+        {
+          "anchorIndex": 0,
+          "anchor": "vegamot",
+          "policy": "n-cut",
+          "lengthM": 796975.2371899212
+        },
+        {
+          "anchorIndex": 2,
+          "anchor": "skogarstrond",
+          "policy": "uncut",
+          "lengthM": 894078.6330864371
+        },
+        {
+          "anchorIndex": 2,
+          "anchor": "skogarstrond",
+          "policy": "n-cut",
+          "lengthM": 956121.1354200765
+        }
+      ],
+      "offered": [
+        {
+          "anchorIndex": 0,
+          "anchor": "vegamot",
+          "policy": "uncut",
+          "lengthM": 689116.7345318898
+        },
+        {
+          "anchorIndex": 1,
+          "anchor": "skogarstrond",
+          "policy": "uncut",
+          "lengthM": 749708.4588459037
+        },
+        {
+          "anchorIndex": 1,
+          "anchor": "skogarstrond",
+          "policy": "n-cut",
+          "lengthM": 788607.4147629688
+        }
+      ]
+    },
+    {
+      "from": "djupivogur",
+      "to": "olafsvik",
+      "candidates": [
+        {
+          "anchorIndex": 0,
+          "anchor": "vegamot",
+          "policy": "uncut",
+          "lengthM": 707249.5424829578
+        },
+        {
+          "anchorIndex": 1,
+          "anchor": "skogarstrond",
+          "policy": "uncut",
+          "lengthM": 775707.8335726794
+        },
+        {
+          "anchorIndex": 1,
+          "anchor": "skogarstrond",
+          "policy": "n-cut",
+          "lengthM": 814675.4202222594
+        },
+        {
+          "anchorIndex": 0,
+          "anchor": "vegamot",
+          "policy": "n-cut",
+          "lengthM": 815176.6758735043
+        },
+        {
+          "anchorIndex": 2,
+          "anchor": "skogarstrond",
+          "policy": "uncut",
+          "lengthM": 920146.6385457278
+        },
+        {
+          "anchorIndex": 2,
+          "anchor": "skogarstrond",
+          "policy": "n-cut",
+          "lengthM": 982120.5101468523
+        }
+      ],
+      "offered": [
+        {
+          "anchorIndex": 0,
+          "anchor": "vegamot",
+          "policy": "uncut",
+          "lengthM": 707249.5424829578
+        },
+        {
+          "anchorIndex": 1,
+          "anchor": "skogarstrond",
+          "policy": "uncut",
+          "lengthM": 775707.8335726794
+        }
+      ]
+    },
+    {
+      "from": "olafsvik",
+      "to": "djupivogur",
+      "candidates": [
+        {
+          "anchorIndex": 0,
+          "anchor": "vegamot",
+          "policy": "uncut",
+          "lengthM": 707304.9995629682
+        },
+        {
+          "anchorIndex": 1,
+          "anchor": "skogarstrond",
+          "policy": "uncut",
+          "lengthM": 775776.4643051939
+        },
+        {
+          "anchorIndex": 1,
+          "anchor": "skogarstrond",
+          "policy": "n-cut",
+          "lengthM": 814675.4202222589
+        },
+        {
+          "anchorIndex": 0,
+          "anchor": "vegamot",
+          "policy": "n-cut",
+          "lengthM": 815163.5022209996
+        },
+        {
+          "anchorIndex": 2,
+          "anchor": "skogarstrond",
+          "policy": "uncut",
+          "lengthM": 920146.6385457274
+        },
+        {
+          "anchorIndex": 2,
+          "anchor": "skogarstrond",
+          "policy": "n-cut",
+          "lengthM": 982189.1408793668
+        }
+      ],
+      "offered": [
+        {
+          "anchorIndex": 0,
+          "anchor": "vegamot",
+          "policy": "uncut",
+          "lengthM": 707304.9995629682
+        },
+        {
+          "anchorIndex": 1,
+          "anchor": "skogarstrond",
+          "policy": "uncut",
+          "lengthM": 775776.4643051939
+        }
+      ]
+    }
+  ],
+  "existingForecastPoint": {
+    "id": "djupivogur-route",
+    "labelIs": "Leiðarpunktur nærri Djúpavogi",
+    "labelEn": "Route point near Djúpivogur",
+    "lat": 64.73397433,
+    "lon": -14.3387266,
+    "sourceId": 3265,
+    "vertexIndex": 0,
+    "nativeX": 721864.801,
+    "nativeY": 478526.3063,
+    "nativeZ": 20.6113
+  },
+  "proposedNewPointId": "djupivogur-town-route",
+  "unusedContinuation3762": {
+    "objectid": 4239,
+    "vertices": 4,
+    "endLiteralMatches": [
+      {
+        "sourceId": 3762,
+        "road": "98"
+      }
+    ]
+  },
+  "limitations": [
+    "Preparation only; no runtime or selection edits",
+    "Local3761role1both is proposed here, not yet approved for execution",
+    "No second retained R1 connection proved via3762; no need to extend beyond selected endpoint",
+    "82fullAPI/data/cache/UI directions not implemented or tested"
+  ]
+}

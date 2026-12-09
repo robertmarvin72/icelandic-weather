@@ -1,0 +1,30 @@
+
+ RUN  v4.1.10 C:/Users/Notandi/forritun/icelandic-weather
+
+ ❯ api/winter-route-geometry.test.js (142 tests | 1 failed) 1585ms
+     × talknafjordur/patreksfjordur keep the existing gate with every pair outside the closure-implementation round's own six supported ids -- 200 unsupported for genuinely unmapped ids, 400 for junction-* with talknafjordur; isafjordur/budardalur/holmavik/flokalundur/talknafjordur-itself and patreksfjordur-itself all became geometry_only/same_place in that later round (ticket #501 step 2, B1/B2), so this round's own pair remains additive only and unaffected 121ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  api/winter-route-geometry.test.js > GET /api/winter-route-geometry -- Westfjords Patreksfjörður<->Tálknafjörður (westfjords-talknafjordur-mvp, real handler/real region dataset) > talknafjordur/patreksfjordur keep the existing gate with every pair outside the closure-implementation round's own six supported ids -- 200 unsupported for genuinely unmapped ids, 400 for junction-* with talknafjordur; isafjordur/budardalur/holmavik/flokalundur/talknafjordur-itself and patreksfjordur-itself all became geometry_only/same_place in that later round (ticket #501 step 2, B1/B2), so this round's own pair remains additive only and unaffected
+AssertionError: expected 'geometry_only' to be 'unsupported' // Object.is equality
+
+Expected: "unsupported"
+Received: "geometry_only"
+
+ ❯ api/winter-route-geometry.test.js:1458:37
+    1456|     await handler(makeReq("GET", { from: "talknafjordur", to: "hofn" }…
+    1457|     expect(resUnmapped.statusCode).toBe(200);
+    1458|     expect(resUnmapped.body.status).toBe("unsupported");
+       |                                     ^
+    1459|     expect(resUnmapped.body.reason).toBe("endpoint_mapping_unavailable…
+    1460|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 5 passed (6)
+      Tests  1 failed | 528 passed (529)
+   Start at  18:56:35
+   Duration  110.41s (transform 630ms, setup 1.38s, import 1.94s, tests 156.42s, environment 3.44s)
+

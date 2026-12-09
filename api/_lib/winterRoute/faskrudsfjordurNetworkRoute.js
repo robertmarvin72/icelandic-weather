@@ -15,10 +15,17 @@ function contextRegion(approach,from){
 }
 export function resolveFaskrudsfjordurOptions(from,to){
  if(!isFaskrudsfjordurPair(from,to))return {ok:false,reason:"unsupported_pair"};
- const forward=from==="faskrudsfjordur",other=forward?to:from,context=approach=>contextRegion(approach,from),ds=loadSnaefellsnesNetworkContext(context()),endpoint=faskrudsfjordurEndpoint(ds.ring),candidates=new Map();
- if(["reydarfjordur","eskifjordur","neskaupstadur"].includes(other)){
-  const target=reydarfjordurEndpoint(ds.ring);let local=null;
-  if(other!=="reydarfjordur"){
+ const context=approach=>contextRegion(approach,from),ds=loadSnaefellsnesNetworkContext(context()),endpoint=faskrudsfjordurEndpoint(ds.ring);
+ const base=composeFaskrudsfjordurRingCandidates(from,to,endpoint,ds,context);if(!base.ok)return base;const {candidates}=base;
+ const sorted=[...candidates].sort((a,b)=>a[1].lengthM-b[1].lengthM||a[0].localeCompare(b[0])),offered=[],seen=new Set();
+ for(const [id,g]of sorted){if(g.lengthM>sorted[0][1].lengthM+100000)continue;const key=hash(g.coordinates.map(v=>[v.x,v.y]));if(!seen.has(key)){seen.add(key);offered.push(id);}}
+ return {ok:true,ds,candidates,offered,default:offered[0]??null,datasetVersion:ds.ring.datasetVersion,snaefellsnesRegionVersion:ds.version,faskrudsfjordurVersion:hash({version:ds.version,endpoint})};
+}
+export function composeFaskrudsfjordurRingCandidates(from,to,endpoint,ds,context){
+ const forward=from===endpoint.placeId,other=forward?to:from,candidates=new Map();
+ if(["faskrudsfjordur","reydarfjordur","eskifjordur","neskaupstadur"].includes(other)){
+  const target=other==="faskrudsfjordur"?faskrudsfjordurEndpoint(ds.ring):reydarfjordurEndpoint(ds.ring);let local=null;
+  if(!["faskrudsfjordur","reydarfjordur"].includes(other)){
    const f=forward?"reydarfjordur":other,t=forward?other:"reydarfjordur",o=resolveReydarfjordurOptions(f,t),g=resolveReydarfjordurGeometry(f,t,o.default,o);
    if(!g.ok)return g;local={tier:null,result:{...g,slices:g.allSlices,linesById:g.combinedLinesById}};
   }
@@ -31,9 +38,7 @@ export function resolveFaskrudsfjordurOptions(from,to){
   const base=composeNeskaupstadurRingCandidates(from,to,endpoint,ds,context,true);if(!base.ok)return base;
   for(const [id,g]of base.candidates)candidates.set(`faskrudsfjordur:${id}`,g);
  }
- const sorted=[...candidates].sort((a,b)=>a[1].lengthM-b[1].lengthM||a[0].localeCompare(b[0])),offered=[],seen=new Set();
- for(const [id,g]of sorted){if(g.lengthM>sorted[0][1].lengthM+100000)continue;const key=hash(g.coordinates.map(v=>[v.x,v.y]));if(!seen.has(key)){seen.add(key);offered.push(id);}}
- return {ok:true,ds,candidates,offered,default:offered[0]??null,datasetVersion:ds.ring.datasetVersion,snaefellsnesRegionVersion:ds.version,faskrudsfjordurVersion:hash({version:ds.version,endpoint})};
+ return {ok:true,candidates};
 }
 export function resolveFaskrudsfjordurGeometry(from,to,option,opts=resolveFaskrudsfjordurOptions(from,to)){
  if(!opts.ok)return opts;
@@ -43,3 +48,5 @@ export function resolveFaskrudsfjordurGeometry(from,to,option,opts=resolveFaskru
  return {...g,faskrudsfjordurVersion:opts.faskrudsfjordurVersion,geometryId:hash({base:g.geometryId,endpoint:opts.faskrudsfjordurVersion}),junctionVersion:`faskrudsfjordur-2536end:${option}:v1`};
 }
 export function faskrudsfjordurForecastPoints(ids,from){return snaefellsnesForecastPoints(ids,contextRegion(undefined,from));}
+
+export {contextRegion as loadFaskrudsfjordurNetworkRegion};

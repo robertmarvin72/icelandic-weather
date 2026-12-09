@@ -4,21 +4,32 @@ Task: ticket-493
 Stage: CLOSED
 
 Task directory:
-docs/ai/tasks/ticket-493/faskrudsfjordur-network/
+docs/ai/tasks/ticket-493/djupivogur-network/
 
 Prompt review:
-docs/ai/tasks/ticket-493/faskrudsfjordur-network/prompt-review.md
+docs/ai/tasks/ticket-493/djupivogur-network/prompt-review.md
 
 Approved prompt:
-docs/ai/tasks/ticket-493/faskrudsfjordur-network/approved-prompt-v1.md
+docs/ai/tasks/ticket-493/djupivogur-network/approved-prompt-v1.md
 
 CC report:
-docs/ai/tasks/ticket-493/faskrudsfjordur-network/cc-report.md
+docs/ai/tasks/ticket-493/djupivogur-network/cc-report.md
 
 Result review:
-docs/ai/tasks/ticket-493/faskrudsfjordur-network/result-review.md
+docs/ai/tasks/ticket-493/djupivogur-network/result-review.md
 
 ## Current handoff
+
+2026-12-09: Eigandi staðfesti Djúpavogs-lotuna: „Virkar“. Samþykki skráð; undirlotan helst CLOSED og er tilbúin fyrir commit hjá eiganda. Skráðar prófanir og takmarkanir standa. #493 áfram opið. Ekkert commit/stage/push/deploy/GitHub framkvæmt.
+
+2026-12-09: Djúpivogur eigin PASS/CLOSED samkvæmt eiganda-undantekningu.82áttir/178kostir/34IS-ENheiti,einn3761leggur/eiginlocalMVP-policy/einnnýrbæjarpunktur;eldridjupivogur-routevarðveittur.666aðskilinpróf í7skrám PASS yfirafmarkaðarkeyrslur,12áhættuprófendurkeyrðPASS;fyrri3úreltprófavæntingaföllskráð.3564eldriidentities/lengdir/pointIdsóbreytt í26fjölskyldum,exit0. Lint/build/IS360-EN1280vafri(allir3Grundarfjarðarkostir)/raunlocalhostveður-færðgræn. Enginfullcoverage/enginfullsuitePASSfullyrðing.43UI/42almennir;af56eru41almennir,Víkfixed,14ekkiUI+Flókalundurutan56;51selections/55af56hnitóbreytt. Maxnýspápunktabil130.639kmsýntíUI. Eigandaprófunbíður Djúpivogur↔Eskifjörður/Grundarfjörður(allir3),valfrjálstÓlafsvík2/Selfoss1. #493opið. Ekkertcommit/stage/push/deploy/GitHub.
+
+2026-12-09: Djúpivogur CC_COMPLETE.82áttir/178kostir/34IS-ENheiti.666aðskilinVitestpróf í7skrám PASS yfirafmarkaðarkeyrslur;fyrri3sentinel/fjöldaföllleiðrétt meðsömuassertions,enginruntimebreytingvegnaþeirra.3564eldri identities/lengdir/pointIds óbreytt í26fjölskyldum,exit0. Lint/build/IS-ENvafri/raunlocalhostveður-færðgræn. Skýrsla tilbúin íeiginlokaúttekt;enginfullcoverage/ekkertGit-GitHub.
+
+2026-12-09: Djúpivogur innleiddur82áttir/178kostir/34IS-ENheiti. Einn3761leggur/eiginlocal-MVP-policy/einnnýrbæjarpunktur,eldridjupivogur-routevarðveittur.137nýpróf PASS;fyrri2staðalistavæntingaruppfærðar,endurkeyrslabíður. Lint/build/IS-ENvafri(allir3Grundarfjarðarkostir)/raunlocalhostveður-færðgræn.3564eldriidentityregression ogsameiginlegfocusedprófígangi;BÍÐAeftirniðurstöðum. EnginnlokaPASSenn/enginfullcoverage/ekkertGit-GitHub.
+
+2026-12-09: Djúpavogs-prompt tilbúið eftir „Ok haltu áfram“.82áttir við41netstaði. Samþykktur3761END, einn retained98leggur771.807892m, ný scoped localpolicy1→both til yfirferðar.3761START→3106END/3589START XY2.469756mm, selectedZ0→nativeZ:null. Nýr bæjarpunktur djupivogur-town-route; eldri djupivogur-route áR1 varðveittur. Probe/hash/native/10R1- og6Snæf-sýni íevidence; Stykkishólmur/Grundarfjörður3kostir,Ólafsvík2,stystumVegamót. Enginruntime-innleiðing/approvedsnapshot/Jonesy-samþykkt/Git/GitHub. Eiginframkvæmdar-/review-undantekning stendur; focused3564eldriidentityregression,engin sjálfvirkfullcoverage. Fyrri Fáskrúðsfjarðarniðurstaða varðveitt,commit46304191.
+
 2026-12-09: Fáskrúðsfjörður eigin PASS/CLOSED samkvæmt eiganda-undantekningu.80áttir/134kostir/29IS-ENheiti,einnpunktur/nativeZ:null,engin nývegagögn/policy. Ólafsvík3kostir/Selfoss1kostur,réttReyðarfjarðar-intermediateframsetningeftirátt.711aðskilinpróf í9skrám PASS(622+6+83) og3430eldri geometryId/lengdir/pointIds í25fjölskyldumóbreytt,batchedNodeexit0eftirtværfyrri exit1ánvillutexta,sömuassertions/requestlocalopts. Lint/build/IS-ENvafri/raunlocalhostveður-færðgræn. Engin nýfullcoverage samkvæmtplani/enginfullsuitePASSfullyrðing.42UI/41almennir;af56eru40almennir,Víkfixed,15ekkiUI+Flókalundurutan56;51selections/55af56hnitóbreytt. Maxnýttspápunktabil130,639kmsýntíUI. Næst eigandaprófun Fáskrúðsfjörður↔Eskifjörður/Ólafsvík(allir3kostir),Selfoss1kostur. #493opið. Ekkertcommit/stage/push/deploy/GitHub.
 
 2026-12-09: Fáskrúðsfjörður CC_COMPLETE.80áttir/134kostir/29IS-ENheiti.711aðskilinpróf í9skrám PASS(622+6+83),3430eldri geometryId/lengdir/pointIds í25fjölskyldumóbreytt;batchedregressionexit0eftirtværNode-keyrslurexit1ánvillutexta. Sömuassertions/requestlocalopts ogNodeperfamily,enginruntimebreytingvegnaþess. Lint/build/IS-ENvafri(allir3Ólafsvíkurkostir)/raunlocalhostveður-færðgræn. Enginfullcoverage samkvæmtplani/enginfullsuitePASSfullyrðing. Skýrsla tilbúin fyrir eigin lokaúttekt;ekkertgit/GitHub.

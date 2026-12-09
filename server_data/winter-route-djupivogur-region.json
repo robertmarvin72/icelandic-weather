@@ -1,0 +1,62 @@
+{
+  "crs": "EPSG:3057",
+  "tier": 0,
+  "sources": [
+    {
+      "file": "docs/ai/tasks/ticket-501/owner-packages-2026-11-19/vegagerdin-ids/Vegagerdin-faerdferlar-WGS84.geojson",
+      "sha256": "cab197ad1bdff7d020a782418bb7dfbd7f44297d1e3875d13c36a8a9f57488f2"
+    }
+  ],
+  "lines": [
+    {
+      "sourceId": 3761,
+      "objectid": 4238,
+      "tier": 0,
+      "idbutur": 912010037,
+      "veghluti": 1,
+      "name": "Streiti - Djúpivogur",
+      "evidenceRef": "docs/ai/tasks/ticket-501/owner-packages-2026-11-19/vegagerdin-ids/Vegagerdin-faerdferlar-WGS84.geojson#IDFERILL=3761&OBJECTID=4238&tier=0",
+      "vertices": [
+        {
+          "x": 723780.6093966363,
+          "y": 470117.51325105364,
+          "z": 0
+        },
+        {
+          "x": 724261.2900696562,
+          "y": 469817.52224788396,
+          "z": 0
+        },
+        {
+          "x": 724343.5899802945,
+          "y": 469790.9915785324,
+          "z": 0
+        },
+        {
+          "x": 724462.1998132801,
+          "y": 469785.7422200404,
+          "z": 0
+        }
+      ]
+    }
+  ],
+  "points": [
+    {
+      "id": "djupivogur-town-route",
+      "labelIs": "Djúpivogur",
+      "labelEn": "Djúpivogur",
+      "lat": 64.65406062,
+      "lon": -14.29799027,
+      "sourceId": 3761,
+      "vertexIndex": 3,
+      "objectid": 4238,
+      "nativeX": 724462.1998132801,
+      "nativeY": 469785.7422200404,
+      "nativeZ": null,
+      "tier": 0
+    }
+  ],
+  "nameEnOverrides": {
+    "djupivogur-town-route": "Djúpivogur"
+  }
+}

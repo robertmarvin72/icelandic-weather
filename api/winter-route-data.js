@@ -1,3 +1,4 @@
+import { isDjupivogurPair, isValidDjupivogurOption, resolveDjupivogurGeometry, djupivogurForecastPoints } from "./_lib/winterRoute/djupivogurNetworkRoute.js";
 import { isFaskrudsfjordurPair, isValidFaskrudsfjordurOption, resolveFaskrudsfjordurGeometry, faskrudsfjordurForecastPoints } from "./_lib/winterRoute/faskrudsfjordurNetworkRoute.js";
 import { isReydarfjordurPair, isValidReydarfjordurOption, resolveReydarfjordurGeometry, reydarfjordurForecastPoints } from "./_lib/winterRoute/reydarfjordurNetworkRoute.js";
 import { isEskifjordurPair, isValidEskifjordurOption, resolveEskifjordurGeometry, eskifjordurForecastPoints } from "./_lib/winterRoute/eskifjordurNetworkRoute.js";
@@ -323,6 +324,7 @@ export default async function handler(req, res) {
     }
 
     if (isBildudalurPair(from,to) && !isValidBildudalurOption(rawOption)) return res.status(400).json({error:"invalid_option",field:"option"});
+    if (isDjupivogurPair(from,to) && !isValidDjupivogurOption(rawOption)) return res.status(400).json({error:"invalid_option",field:"option"});
     if (isFaskrudsfjordurPair(from,to) && !isValidFaskrudsfjordurOption(rawOption)) return res.status(400).json({error:"invalid_option",field:"option"});
     if (isReydarfjordurPair(from,to) && !isValidReydarfjordurOption(rawOption)) return res.status(400).json({error:"invalid_option",field:"option"});
     if (isEskifjordurPair(from,to) && !isValidEskifjordurOption(rawOption)) return res.status(400).json({error:"invalid_option",field:"option"});
@@ -407,6 +409,13 @@ export default async function handler(req, res) {
       if(geo.ok) {
         cacheKey = `winter-route-data:bildudalur:${from}|${to}|${rawOption}|${geo.geometryId}`;
         displayPoints = bildudalurForecastPoints(geo.pointIds);
+        canonicalPoints = [...displayPoints].sort((a,b)=>a.id.localeCompare(b.id));
+      }
+    } else if (isDjupivogurPair(from,to)) {
+      geo = resolveDjupivogurGeometry(from,to,rawOption);
+      if(geo.ok) {
+        cacheKey = `winter-route-data:djupivogur:${from}|${to}|${rawOption}|${geo.geometryId}`;
+        displayPoints = djupivogurForecastPoints(geo.pointIds,from);
         canonicalPoints = [...displayPoints].sort((a,b)=>a.id.localeCompare(b.id));
       }
     } else if (isFaskrudsfjordurPair(from,to)) {
@@ -706,6 +715,7 @@ export default async function handler(req, res) {
       sudavikVersion: geo.sudavikVersion,
       bolungarvikVersion: geo.bolungarvikVersion,
       bildudalurVersion: geo.bildudalurVersion,
+      djupivogurVersion: geo.djupivogurVersion,
       faskrudsfjordurVersion: geo.faskrudsfjordurVersion,
       reydarfjordurVersion: geo.reydarfjordurVersion,
       eskifjordurVersion: geo.eskifjordurVersion,

@@ -1,0 +1,94 @@
+[
+  {
+    "from": "djupivogur",
+    "to": "reydarfjordur",
+    "geometryStatus": 200,
+    "dataStatus": 200,
+    "option": "djupivogur:reydarfjordur:uncut",
+    "lengthM": 116911.25145585269,
+    "forecast": true,
+    "road": true,
+    "points": [
+      "djupivogur-town-route",
+      "djupivogur-route",
+      "breiddalsvik-route",
+      "faskrudsfjordur-route",
+      "reydarfjordur-route"
+    ]
+  },
+  {
+    "from": "djupivogur",
+    "to": "eskifjordur",
+    "geometryStatus": 200,
+    "dataStatus": 200,
+    "option": "djupivogur:eskifjordur:uncut",
+    "lengthM": 134042.209436728,
+    "forecast": true,
+    "road": true,
+    "points": [
+      "djupivogur-town-route",
+      "djupivogur-route",
+      "breiddalsvik-route",
+      "faskrudsfjordur-route",
+      "reydarfjordur-route",
+      "eskifjordur-route"
+    ]
+  },
+  {
+    "from": "djupivogur",
+    "to": "selfoss",
+    "geometryStatus": 200,
+    "dataStatus": 200,
+    "option": "djupivogur:akureyri:via-akureyri",
+    "lengthM": 475832.3174246554,
+    "forecast": true,
+    "road": true,
+    "points": [
+      "djupivogur-town-route",
+      "thvotta-route",
+      "hvalnes-route",
+      "hofn-route",
+      "fagurholsmyri-route",
+      "kirkjubaejarklaustur-route",
+      "nupsstadur-route",
+      "myrdalssandur-route",
+      "steinar-route",
+      "hvolsvollur-route",
+      "selfoss-route"
+    ]
+  },
+  {
+    "from": "djupivogur",
+    "to": "grundarfjordur",
+    "geometryStatus": 200,
+    "dataStatus": 200,
+    "option": "djupivogur:akureyri:via-vegamot:uncut",
+    "lengthM": 689061.2774518795,
+    "forecast": true,
+    "road": true,
+    "points": [
+      "djupivogur-town-route",
+      "thvotta-route",
+      "hvalnes-route",
+      "hofn-route",
+      "fagurholsmyri-route",
+      "kirkjubaejarklaustur-route",
+      "nupsstadur-route",
+      "myrdalssandur-route",
+      "steinar-route",
+      "hvolsvollur-route",
+      "selfoss-route",
+      "hellisheidi-west-route",
+      "borgarnes-kjalarnes-route",
+      "grundartangi-route",
+      "borgarnes-hafnarfjall-route",
+      "borgarnes-route",
+      "snaefellsnes-904260037-route",
+      "snaefellsnes-454040037-route",
+      "snaefellsnes-904270037-route",
+      "snaefellsnes-904330037-route",
+      "snaefellsnes-904310037-route",
+      "grundarfjordur-route"
+    ]
+  }
+]

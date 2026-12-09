@@ -1,0 +1,267 @@
+[
+  {
+    "from": "djupivogur",
+    "to": "eskifjordur",
+    "lang": "is",
+    "width": 360,
+    "pass": true,
+    "samePlace": true,
+    "options": 0,
+    "calls": [
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "djupivogur",
+          "to": "eskifjordur"
+        },
+        "status": 200,
+        "selectedOption": "djupivogur:eskifjordur:uncut"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "djupivogur",
+          "to": "eskifjordur",
+          "geometryId": "8d731562b7e31b19c95081090d248c43",
+          "option": "djupivogur:eskifjordur:uncut"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "djupivogur:eskifjordur:uncut",
+        "pointIds": [
+          "djupivogur-town-route",
+          "djupivogur-route",
+          "breiddalsvik-route",
+          "faskrudsfjordur-route",
+          "reydarfjordur-route",
+          "eskifjordur-route"
+        ]
+      },
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "eskifjordur",
+          "to": "djupivogur"
+        },
+        "status": 200,
+        "selectedOption": "djupivogur:eskifjordur:uncut"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "eskifjordur",
+          "to": "djupivogur",
+          "geometryId": "34ec5d66447174f66351636b568b9e3b",
+          "option": "djupivogur:eskifjordur:uncut"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "djupivogur:eskifjordur:uncut",
+        "pointIds": [
+          "eskifjordur-route",
+          "reydarfjordur-route",
+          "faskrudsfjordur-route",
+          "breiddalsvik-route",
+          "djupivogur-route",
+          "djupivogur-town-route"
+        ]
+      }
+    ]
+  },
+  {
+    "from": "djupivogur",
+    "to": "grundarfjordur",
+    "lang": "en",
+    "width": 1280,
+    "pass": true,
+    "samePlace": true,
+    "options": 3,
+    "calls": [
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "djupivogur",
+          "to": "grundarfjordur"
+        },
+        "status": 200,
+        "selectedOption": "djupivogur:akureyri:via-vegamot:uncut"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "djupivogur",
+          "to": "grundarfjordur",
+          "geometryId": "f0b7f746fd5d4a671343ffe89fae9eb3",
+          "option": "djupivogur:akureyri:via-vegamot:uncut"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "djupivogur:akureyri:via-vegamot:uncut",
+        "pointIds": [
+          "djupivogur-town-route",
+          "thvotta-route",
+          "hvalnes-route",
+          "hofn-route",
+          "fagurholsmyri-route",
+          "kirkjubaejarklaustur-route",
+          "nupsstadur-route",
+          "myrdalssandur-route",
+          "steinar-route",
+          "hvolsvollur-route",
+          "selfoss-route",
+          "hellisheidi-west-route",
+          "borgarnes-kjalarnes-route",
+          "grundartangi-route",
+          "borgarnes-hafnarfjall-route",
+          "borgarnes-route",
+          "snaefellsnes-904260037-route",
+          "snaefellsnes-454040037-route",
+          "snaefellsnes-904270037-route",
+          "snaefellsnes-904330037-route",
+          "snaefellsnes-904310037-route",
+          "grundarfjordur-route"
+        ]
+      },
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "djupivogur",
+          "to": "grundarfjordur",
+          "option": "djupivogur:akureyri:via-skogarstrond:uncut"
+        },
+        "status": 200,
+        "selectedOption": "djupivogur:akureyri:via-skogarstrond:uncut"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "djupivogur",
+          "to": "grundarfjordur",
+          "geometryId": "0a37a57c73d0a832abea75bbcf21eaee",
+          "option": "djupivogur:akureyri:via-skogarstrond:uncut"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "djupivogur:akureyri:via-skogarstrond:uncut",
+        "pointIds": [
+          "djupivogur-town-route",
+          "thvotta-route",
+          "hvalnes-route",
+          "hofn-route",
+          "fagurholsmyri-route",
+          "kirkjubaejarklaustur-route",
+          "nupsstadur-route",
+          "myrdalssandur-route",
+          "steinar-route",
+          "hvolsvollur-route",
+          "selfoss-route",
+          "hellisheidi-west-route",
+          "borgarnes-kjalarnes-route",
+          "grundartangi-route",
+          "borgarnes-hafnarfjall-route",
+          "nordura-route",
+          "brottubrekka-route",
+          "snaefellsnes-904340037-route",
+          "snaefellsnes-904310037-route",
+          "grundarfjordur-route"
+        ]
+      },
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "djupivogur",
+          "to": "grundarfjordur",
+          "option": "djupivogur:akureyri:via-skogarstrond:n-cut"
+        },
+        "status": 200,
+        "selectedOption": "djupivogur:akureyri:via-skogarstrond:n-cut"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "djupivogur",
+          "to": "grundarfjordur",
+          "geometryId": "ed52736af6dbd4bb9d894608be2cd24b",
+          "option": "djupivogur:akureyri:via-skogarstrond:n-cut"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "djupivogur:akureyri:via-skogarstrond:n-cut",
+        "pointIds": [
+          "djupivogur-town-route",
+          "djupivogur-route",
+          "breiddalsvik-route",
+          "faskrudsfjordur-route",
+          "reydarfjordur-route",
+          "fagridalur-route",
+          "egilsstadir-route",
+          "fellabaer-route",
+          "haereksstadir-route",
+          "biskupshals-route",
+          "myvatnsoraefi-route",
+          "reykjahlid-route",
+          "myvatnsheidi-route",
+          "ljosavatnsskard-route",
+          "akureyri-route",
+          "oxnadalsheidi-route",
+          "kjalkavegur-route",
+          "varmahlid-route",
+          "langidalur-route",
+          "blonduos-route",
+          "gljufura-route",
+          "holtavorduheidi-route",
+          "nordura-route",
+          "brottubrekka-route",
+          "snaefellsnes-904340037-route",
+          "snaefellsnes-904310037-route",
+          "grundarfjordur-route"
+        ]
+      },
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "grundarfjordur",
+          "to": "djupivogur"
+        },
+        "status": 200,
+        "selectedOption": "djupivogur:akureyri:via-vegamot:uncut"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "grundarfjordur",
+          "to": "djupivogur",
+          "geometryId": "033e35b82051c37f218131e38d22d113",
+          "option": "djupivogur:akureyri:via-vegamot:uncut"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "djupivogur:akureyri:via-vegamot:uncut",
+        "pointIds": [
+          "grundarfjordur-route",
+          "snaefellsnes-904310037-route",
+          "snaefellsnes-904330037-route",
+          "snaefellsnes-904270037-route",
+          "snaefellsnes-454040037-route",
+          "snaefellsnes-904260037-route",
+          "borgarnes-route",
+          "borgarnes-hafnarfjall-route",
+          "grundartangi-route",
+          "borgarnes-kjalarnes-route",
+          "hellisheidi-east-route",
+          "selfoss-route",
+          "hvolsvollur-route",
+          "steinar-route",
+          "myrdalssandur-route",
+          "nupsstadur-route",
+          "kirkjubaejarklaustur-route",
+          "fagurholsmyri-route",
+          "hofn-route",
+          "hvalnes-route",
+          "thvotta-route",
+          "djupivogur-town-route"
+        ]
+      }
+    ]
+  }
+]
