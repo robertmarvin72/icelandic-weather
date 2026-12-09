@@ -4,21 +4,32 @@ Task: ticket-493
 Stage: CLOSED
 
 Task directory:
-docs/ai/tasks/ticket-493/eskifjordur-network/
+docs/ai/tasks/ticket-493/reydarfjordur-network/
 
 Prompt review:
-docs/ai/tasks/ticket-493/eskifjordur-network/prompt-review.md
+docs/ai/tasks/ticket-493/reydarfjordur-network/prompt-review.md
 
 Approved prompt:
-docs/ai/tasks/ticket-493/eskifjordur-network/approved-prompt-v1.md
+docs/ai/tasks/ticket-493/reydarfjordur-network/approved-prompt-v1.md
 
 CC report:
-docs/ai/tasks/ticket-493/eskifjordur-network/cc-report.md
+docs/ai/tasks/ticket-493/reydarfjordur-network/cc-report.md
 
 Result review:
-docs/ai/tasks/ticket-493/eskifjordur-network/result-review.md
+docs/ai/tasks/ticket-493/reydarfjordur-network/result-review.md
 
 ## Current handoff
+2026-12-09: Reyðarfjörður eigin PASS/CLOSED samkvæmt eiganda-undantekningu.78áttir/130kostir/27IS-ENheiti,engin nývegagögn/policy,einnlogicalpunktur meðréttumR1/localalias.497próf í6skrám og3300eldri identities/lengdir/pointIds græn;lint/build/IS-ENvafri/raunlocalhostmeðveðri-færðgræn. Engin nýfullcoverage samkvæmtplani/enginfullsuitePASSfullyrðing.41UI/40almennir;af56eru39almennir,Víkfixed,16ekkiUI+Flókalundurutan56;51selections/55af56hnitóbreytt. Maxnýttspápunktabil130,639kmsýntíUI. Næst eigandaprófun Reyðarfjörður↔Eskifjörður/Reykjavík(báðir kostir),einnigNeskaupstaður/Egilsstaðir. #493opið. Ekkertcommit/stage/push/deploy/GitHub.
+
+2026-12-09: Reyðarfjörður CC_COMPLETE.78áttir/130kostir/27IS-ENheiti.497/497próf í6skrám PASS,3300eldri geometryId/lengdir/pointIds óbreytt. Lint/build/IS360-EN1280vafri ograunlocalhostgeometry/data meðveðri-færðgræn. Einnlogicalpunktur meðréttumR1/localalias eftirpari,engin nývegagögn/policy. Enginfullcoverage samkvæmtplani/enginfullsuitePASSfullyrðing. Skýrsla tilbúin fyrir eigin lokaúttekt;ekkertgit/GitHub.
+
+2026-12-09: Reyðarfjörður innleiddur78áttir/130kostir/27IS-ENheiti,einnlogicalpunktur meðréttumR1/localnativeframsetningum,engin nývegagögn/policy.497focusedpróf í6skrám PASS,97,36s;lint/build/IS-ENvafri/raunlocalhostmeðveðri-færðgræn.3300eldri identityregression enn ígangi(session83582);BÍÐA eftirregression.json/log. Enginfullcoverage samkvæmtplani/enginnlokaPASSenn. Skýrslaíreydarfjordur-network;ekkertgit/GitHub.
+
+2026-12-09: Eigandi heimilar Reyðarfjarðar-framkvæmd með „Haltu áfram“. Approved-v1 varðveitt, READY_FOR_CC staðfest og núCC_IN_PROGRESS.78áttir/eigin yfirferð; engin Jonesy-samþykkt eða Git/GitHub.
+
+
+2026-12-09: Reyðarfjarðar-prompt tilbúið eftir „Gerðu það“.78áttir við39netstaði. Samþykktur2553START/722850.6187,511691.77/raw5331tier-1=runtime556tier2=2813ENDv3/322,nativeZ:null. Engirnýirvegleggir/policy. Local2812START/v0/3563tier0alias er2,542925mmfráR1;nota rétta nativeframsetningu sama logicalpunkts eftirpari,ekkisnap/zero-leg/tvítekning. LocalEskifjörður17,131km/Neskaupstaður35,667km;Egilsstaðir29,468km;Reykjavík636,302/645,013km;Selfoss591,200/689,995km,munur98,795km. Sourcehash/nativealias/4local/8R1sýni íevidence. Enginruntime-innleiðing/approvedsnapshot/Jonesy-samþykkt/Git/GitHub. Gildandieiganda-undantekning stendur. Afmörkuðpróf/3300eldri identityregression,enginsjálfvirkfullcoverage.
+
 2026-12-09: Eigandi staðfesti Eskifjarðar-lotuna: „Virkar“. Samþykki skráð; undirlotan helst CLOSED og er tilbúin fyrir commit hjá eiganda. Skráðar prófanir og takmarkanir standa. #493 áfram opið. Ekkert commit/stage/push/deploy/GitHub framkvæmt.
 
 2026-12-09: Eskifjörður eigin PASS/CLOSED samkvæmt eiganda-undantekningu.76áttir/128kostir/26IS-ENheiti,einnretained2834leggur/einnpunktur/nativeZ:null.384afmörkuðpróf og3172eldri identities/lengdir/pointIds græn,lint/build/IS-ENvafri/raunlocalhostmeðveðri-færðgræn. Engin nýfullcoverage samkvæmtplani/enginfullsuitePASSfullyrðing.40UI/39almennir;af56eru38almennir,Víkfixed,17ekkiUI+Flókalundurutan56;51selections/55af56hnitóbreytt. Maxnýttspápunktabil130,639kmsýntíUI. Næst eigandaprófun Eskifjörður↔Neskaupstaður/Reykjavík(báðir kostir),einnigEgilsstaðir. #493opið. Ekkertcommit/stage/push/deploy/GitHub.

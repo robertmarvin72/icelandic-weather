@@ -36,3 +36,5 @@ export function resolveEskifjordurGeometry(from,to,option,opts=resolveEskifjordu
  return {...g,eskifjordurVersion:opts.eskifjordurVersion,geometryId:hash({base:g.geometryId,endpoint:opts.eskifjordurVersion}),junctionVersion:`eskifjordur-2834end:${option}:v1`};
 }
 export function eskifjordurForecastPoints(ids){return snaefellsnesForecastPoints(ids,contextRegion());}
+
+export {contextRegion as loadEskifjordurNetworkRegion};

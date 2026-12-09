@@ -1,0 +1,4187 @@
+{
+  "directions": [
+    {
+      "from": "reydarfjordur",
+      "to": "eskifjordur",
+      "default": "reydarfjordur:eskifjordur:direct",
+      "offered": [
+        "reydarfjordur:eskifjordur:direct"
+      ]
+    },
+    {
+      "from": "eskifjordur",
+      "to": "reydarfjordur",
+      "default": "reydarfjordur:eskifjordur:direct",
+      "offered": [
+        "reydarfjordur:eskifjordur:direct"
+      ]
+    },
+    {
+      "from": "reydarfjordur",
+      "to": "neskaupstadur",
+      "default": "reydarfjordur:neskaupstadur:direct",
+      "offered": [
+        "reydarfjordur:neskaupstadur:direct"
+      ]
+    },
+    {
+      "from": "neskaupstadur",
+      "to": "reydarfjordur",
+      "default": "reydarfjordur:neskaupstadur:direct",
+      "offered": [
+        "reydarfjordur:neskaupstadur:direct"
+      ]
+    },
+    {
+      "from": "reydarfjordur",
+      "to": "kopasker",
+      "default": "reydarfjordur:kopasker:south870:coast85:uncut",
+      "offered": [
+        "reydarfjordur:kopasker:south870:coast85:uncut",
+        "reydarfjordur:kopasker:south870:holasandur:uncut",
+        "reydarfjordur:kopasker:north870:melrakkasletta:coast85:uncut",
+        "reydarfjordur:kopasker:south870:kaldakinn:uncut"
+      ]
+    },
+    {
+      "from": "kopasker",
+      "to": "reydarfjordur",
+      "default": "reydarfjordur:kopasker:south870:coast85:uncut",
+      "offered": [
+        "reydarfjordur:kopasker:south870:coast85:uncut",
+        "reydarfjordur:kopasker:south870:holasandur:uncut",
+        "reydarfjordur:kopasker:north870:melrakkasletta:coast85:uncut",
+        "reydarfjordur:kopasker:south870:kaldakinn:uncut"
+      ]
+    },
+    {
+      "from": "reydarfjordur",
+      "to": "raufarhofn",
+      "default": "reydarfjordur:raufarhofn:south874:coast85:uncut",
+      "offered": [
+        "reydarfjordur:raufarhofn:south874:coast85:uncut",
+        "reydarfjordur:raufarhofn:north870:melrakkasletta:coast85:uncut",
+        "reydarfjordur:raufarhofn:south874:holasandur:uncut"
+      ]
+    },
+    {
+      "from": "raufarhofn",
+      "to": "reydarfjordur",
+      "default": "reydarfjordur:raufarhofn:south874:coast85:uncut",
+      "offered": [
+        "reydarfjordur:raufarhofn:south874:coast85:uncut",
+        "reydarfjordur:raufarhofn:north870:melrakkasletta:coast85:uncut",
+        "reydarfjordur:raufarhofn:south874:holasandur:uncut"
+      ]
+    },
+    {
+      "from": "reydarfjordur",
+      "to": "thorshofn",
+      "default": "reydarfjordur:thorshofn:east85:coast85:uncut",
+      "offered": [
+        "reydarfjordur:thorshofn:east85:coast85:uncut"
+      ]
+    },
+    {
+      "from": "thorshofn",
+      "to": "reydarfjordur",
+      "default": "reydarfjordur:thorshofn:east85:coast85:uncut",
+      "offered": [
+        "reydarfjordur:thorshofn:east85:coast85:uncut"
+      ]
+    },
+    {
+      "from": "reydarfjordur",
+      "to": "vopnafjordur",
+      "default": "reydarfjordur:vopnafjordur:south85:coast85:uncut",
+      "offered": [
+        "reydarfjordur:vopnafjordur:south85:coast85:uncut"
+      ]
+    },
+    {
+      "from": "vopnafjordur",
+      "to": "reydarfjordur",
+      "default": "reydarfjordur:vopnafjordur:south85:coast85:uncut",
+      "offered": [
+        "reydarfjordur:vopnafjordur:south85:coast85:uncut"
+      ]
+    },
+    {
+      "from": "reydarfjordur",
+      "to": "reykjahlid-myvatn",
+      "default": "reydarfjordur:akureyri:direct",
+      "offered": [
+        "reydarfjordur:akureyri:direct"
+      ]
+    },
+    {
+      "from": "reykjahlid-myvatn",
+      "to": "reydarfjordur",
+      "default": "reydarfjordur:akureyri:direct",
+      "offered": [
+        "reydarfjordur:akureyri:direct"
+      ]
+    },
+    {
+      "from": "reydarfjordur",
+      "to": "husavik",
+      "default": "reydarfjordur:husavik:holasandur:direct",
+      "offered": [
+        "reydarfjordur:husavik:holasandur:direct",
+        "reydarfjordur:husavik:kaldakinn:direct"
+      ]
+    },
+    {
+      "from": "husavik",
+      "to": "reydarfjordur",
+      "default": "reydarfjordur:husavik:holasandur:direct",
+      "offered": [
+        "reydarfjordur:husavik:holasandur:direct",
+        "reydarfjordur:husavik:kaldakinn:direct"
+      ]
+    },
+    {
+      "from": "reydarfjordur",
+      "to": "akureyri",
+      "default": "reydarfjordur:akureyri:direct",
+      "offered": [
+        "reydarfjordur:akureyri:direct"
+      ]
+    },
+    {
+      "from": "akureyri",
+      "to": "reydarfjordur",
+      "default": "reydarfjordur:akureyri:direct",
+      "offered": [
+        "reydarfjordur:akureyri:direct"
+      ]
+    },
+    {
+      "from": "reydarfjordur",
+      "to": "skagastrond",
+      "default": "reydarfjordur:akureyri:direct",
+      "offered": [
+        "reydarfjordur:akureyri:direct"
+      ]
+    },
+    {
+      "from": "skagastrond",
+      "to": "reydarfjordur",
+      "default": "reydarfjordur:akureyri:direct",
+      "offered": [
+        "reydarfjordur:akureyri:direct"
+      ]
+    },
+    {
+      "from": "reydarfjordur",
+      "to": "saudarkrokur",
+      "default": "reydarfjordur:akureyri:direct",
+      "offered": [
+        "reydarfjordur:akureyri:direct"
+      ]
+    },
+    {
+      "from": "saudarkrokur",
+      "to": "reydarfjordur",
+      "default": "reydarfjordur:akureyri:direct",
+      "offered": [
+        "reydarfjordur:akureyri:direct"
+      ]
+    },
+    {
+      "from": "reydarfjordur",
+      "to": "varmahlid",
+      "default": "reydarfjordur:akureyri:direct",
+      "offered": [
+        "reydarfjordur:akureyri:direct"
+      ]
+    },
+    {
+      "from": "varmahlid",
+      "to": "reydarfjordur",
+      "default": "reydarfjordur:akureyri:direct",
+      "offered": [
+        "reydarfjordur:akureyri:direct"
+      ]
+    },
+    {
+      "from": "reydarfjordur",
+      "to": "siglufjordur",
+      "default": "reydarfjordur:akureyri:siglufjordur:east82:direct",
+      "offered": [
+        "reydarfjordur:akureyri:siglufjordur:east82:direct"
+      ]
+    },
+    {
+      "from": "siglufjordur",
+      "to": "reydarfjordur",
+      "default": "reydarfjordur:akureyri:siglufjordur:east82:direct",
+      "offered": [
+        "reydarfjordur:akureyri:siglufjordur:east82:direct"
+      ]
+    },
+    {
+      "from": "reydarfjordur",
+      "to": "olafsfjordur",
+      "default": "reydarfjordur:akureyri:olafsfjordur:east82:direct",
+      "offered": [
+        "reydarfjordur:akureyri:olafsfjordur:east82:direct"
+      ]
+    },
+    {
+      "from": "olafsfjordur",
+      "to": "reydarfjordur",
+      "default": "reydarfjordur:akureyri:olafsfjordur:east82:direct",
+      "offered": [
+        "reydarfjordur:akureyri:olafsfjordur:east82:direct"
+      ]
+    },
+    {
+      "from": "reydarfjordur",
+      "to": "dalvik",
+      "default": "reydarfjordur:akureyri:dalvik:east82:direct",
+      "offered": [
+        "reydarfjordur:akureyri:dalvik:east82:direct"
+      ]
+    },
+    {
+      "from": "dalvik",
+      "to": "reydarfjordur",
+      "default": "reydarfjordur:akureyri:dalvik:east82:direct",
+      "offered": [
+        "reydarfjordur:akureyri:dalvik:east82:direct"
+      ]
+    },
+    {
+      "from": "reydarfjordur",
+      "to": "blonduos",
+      "default": "reydarfjordur:akureyri:direct",
+      "offered": [
+        "reydarfjordur:akureyri:direct"
+      ]
+    },
+    {
+      "from": "blonduos",
+      "to": "reydarfjordur",
+      "default": "reydarfjordur:akureyri:direct",
+      "offered": [
+        "reydarfjordur:akureyri:direct"
+      ]
+    },
+    {
+      "from": "reydarfjordur",
+      "to": "hvammstangi",
+      "default": "reydarfjordur:akureyri:direct",
+      "offered": [
+        "reydarfjordur:akureyri:direct"
+      ]
+    },
+    {
+      "from": "hvammstangi",
+      "to": "reydarfjordur",
+      "default": "reydarfjordur:akureyri:direct",
+      "offered": [
+        "reydarfjordur:akureyri:direct"
+      ]
+    },
+    {
+      "from": "reydarfjordur",
+      "to": "drangsnes",
+      "default": "reydarfjordur:akureyri:via-hrutafjordur",
+      "offered": [
+        "reydarfjordur:akureyri:via-hrutafjordur",
+        "reydarfjordur:akureyri:via-baulan"
+      ]
+    },
+    {
+      "from": "drangsnes",
+      "to": "reydarfjordur",
+      "default": "reydarfjordur:akureyri:via-hrutafjordur",
+      "offered": [
+        "reydarfjordur:akureyri:via-hrutafjordur",
+        "reydarfjordur:akureyri:via-baulan"
+      ]
+    },
+    {
+      "from": "reydarfjordur",
+      "to": "reykholar",
+      "default": "reydarfjordur:akureyri:via-hrutafjordur",
+      "offered": [
+        "reydarfjordur:akureyri:via-hrutafjordur",
+        "reydarfjordur:akureyri:via-baulan"
+      ]
+    },
+    {
+      "from": "reykholar",
+      "to": "reydarfjordur",
+      "default": "reydarfjordur:akureyri:via-hrutafjordur",
+      "offered": [
+        "reydarfjordur:akureyri:via-hrutafjordur",
+        "reydarfjordur:akureyri:via-baulan"
+      ]
+    },
+    {
+      "from": "reydarfjordur",
+      "to": "bildudalur",
+      "default": "reydarfjordur:akureyri:airport63:via-hrutafjordur",
+      "offered": [
+        "reydarfjordur:akureyri:airport63:via-hrutafjordur",
+        "reydarfjordur:akureyri:airport63:via-baulan",
+        "reydarfjordur:akureyri:halfdan:via-hrutafjordur",
+        "reydarfjordur:akureyri:halfdan:via-baulan"
+      ]
+    },
+    {
+      "from": "bildudalur",
+      "to": "reydarfjordur",
+      "default": "reydarfjordur:akureyri:airport63:via-hrutafjordur",
+      "offered": [
+        "reydarfjordur:akureyri:airport63:via-hrutafjordur",
+        "reydarfjordur:akureyri:airport63:via-baulan",
+        "reydarfjordur:akureyri:halfdan:via-hrutafjordur",
+        "reydarfjordur:akureyri:halfdan:via-baulan"
+      ]
+    },
+    {
+      "from": "reydarfjordur",
+      "to": "thingeyri",
+      "default": "reydarfjordur:akureyri:via-hrutafjordur",
+      "offered": [
+        "reydarfjordur:akureyri:via-hrutafjordur",
+        "reydarfjordur:akureyri:via-baulan"
+      ]
+    },
+    {
+      "from": "thingeyri",
+      "to": "reydarfjordur",
+      "default": "reydarfjordur:akureyri:via-hrutafjordur",
+      "offered": [
+        "reydarfjordur:akureyri:via-hrutafjordur",
+        "reydarfjordur:akureyri:via-baulan"
+      ]
+    },
+    {
+      "from": "reydarfjordur",
+      "to": "bolungarvik",
+      "default": "reydarfjordur:akureyri:via-hrutafjordur",
+      "offered": [
+        "reydarfjordur:akureyri:via-hrutafjordur",
+        "reydarfjordur:akureyri:via-baulan"
+      ]
+    },
+    {
+      "from": "bolungarvik",
+      "to": "reydarfjordur",
+      "default": "reydarfjordur:akureyri:via-hrutafjordur",
+      "offered": [
+        "reydarfjordur:akureyri:via-hrutafjordur",
+        "reydarfjordur:akureyri:via-baulan"
+      ]
+    },
+    {
+      "from": "reydarfjordur",
+      "to": "sudavik",
+      "default": "reydarfjordur:akureyri:via-hrutafjordur",
+      "offered": [
+        "reydarfjordur:akureyri:via-hrutafjordur",
+        "reydarfjordur:akureyri:via-baulan"
+      ]
+    },
+    {
+      "from": "sudavik",
+      "to": "reydarfjordur",
+      "default": "reydarfjordur:akureyri:via-hrutafjordur",
+      "offered": [
+        "reydarfjordur:akureyri:via-hrutafjordur",
+        "reydarfjordur:akureyri:via-baulan"
+      ]
+    },
+    {
+      "from": "reydarfjordur",
+      "to": "stykkisholmur",
+      "default": "reydarfjordur:akureyri:via-skogarstrond",
+      "offered": [
+        "reydarfjordur:akureyri:via-skogarstrond",
+        "reydarfjordur:akureyri:via-vegamot"
+      ]
+    },
+    {
+      "from": "stykkisholmur",
+      "to": "reydarfjordur",
+      "default": "reydarfjordur:akureyri:via-skogarstrond",
+      "offered": [
+        "reydarfjordur:akureyri:via-skogarstrond",
+        "reydarfjordur:akureyri:via-vegamot"
+      ]
+    },
+    {
+      "from": "reydarfjordur",
+      "to": "grundarfjordur",
+      "default": "reydarfjordur:akureyri:via-skogarstrond",
+      "offered": [
+        "reydarfjordur:akureyri:via-skogarstrond",
+        "reydarfjordur:akureyri:via-vegamot"
+      ]
+    },
+    {
+      "from": "grundarfjordur",
+      "to": "reydarfjordur",
+      "default": "reydarfjordur:akureyri:via-skogarstrond",
+      "offered": [
+        "reydarfjordur:akureyri:via-skogarstrond",
+        "reydarfjordur:akureyri:via-vegamot"
+      ]
+    },
+    {
+      "from": "reydarfjordur",
+      "to": "olafsvik",
+      "default": "reydarfjordur:akureyri:via-skogarstrond",
+      "offered": [
+        "reydarfjordur:akureyri:via-skogarstrond",
+        "reydarfjordur:akureyri:via-vegamot"
+      ]
+    },
+    {
+      "from": "olafsvik",
+      "to": "reydarfjordur",
+      "default": "reydarfjordur:akureyri:via-skogarstrond",
+      "offered": [
+        "reydarfjordur:akureyri:via-skogarstrond",
+        "reydarfjordur:akureyri:via-vegamot"
+      ]
+    },
+    {
+      "from": "reydarfjordur",
+      "to": "reykjavik-raudavatn",
+      "default": "reydarfjordur:akureyri:via-akureyri",
+      "offered": [
+        "reydarfjordur:akureyri:via-akureyri",
+        "reydarfjordur:akureyri:via-holtavorduheidi"
+      ]
+    },
+    {
+      "from": "reykjavik-raudavatn",
+      "to": "reydarfjordur",
+      "default": "reydarfjordur:akureyri:via-akureyri",
+      "offered": [
+        "reydarfjordur:akureyri:via-akureyri",
+        "reydarfjordur:akureyri:via-holtavorduheidi"
+      ]
+    },
+    {
+      "from": "reydarfjordur",
+      "to": "selfoss",
+      "default": "reydarfjordur:akureyri:via-akureyri",
+      "offered": [
+        "reydarfjordur:akureyri:via-akureyri",
+        "reydarfjordur:akureyri:via-holtavorduheidi"
+      ]
+    },
+    {
+      "from": "selfoss",
+      "to": "reydarfjordur",
+      "default": "reydarfjordur:akureyri:via-akureyri",
+      "offered": [
+        "reydarfjordur:akureyri:via-akureyri",
+        "reydarfjordur:akureyri:via-holtavorduheidi"
+      ]
+    },
+    {
+      "from": "reydarfjordur",
+      "to": "hella",
+      "default": "reydarfjordur:akureyri:via-akureyri",
+      "offered": [
+        "reydarfjordur:akureyri:via-akureyri"
+      ]
+    },
+    {
+      "from": "hella",
+      "to": "reydarfjordur",
+      "default": "reydarfjordur:akureyri:via-akureyri",
+      "offered": [
+        "reydarfjordur:akureyri:via-akureyri"
+      ]
+    },
+    {
+      "from": "reydarfjordur",
+      "to": "egilsstadir",
+      "default": "reydarfjordur:akureyri:via-akureyri",
+      "offered": [
+        "reydarfjordur:akureyri:via-akureyri"
+      ]
+    },
+    {
+      "from": "egilsstadir",
+      "to": "reydarfjordur",
+      "default": "reydarfjordur:akureyri:via-akureyri",
+      "offered": [
+        "reydarfjordur:akureyri:via-akureyri"
+      ]
+    },
+    {
+      "from": "reydarfjordur",
+      "to": "seydisfjordur",
+      "default": "reydarfjordur:akureyri:via-akureyri",
+      "offered": [
+        "reydarfjordur:akureyri:via-akureyri"
+      ]
+    },
+    {
+      "from": "seydisfjordur",
+      "to": "reydarfjordur",
+      "default": "reydarfjordur:akureyri:via-akureyri",
+      "offered": [
+        "reydarfjordur:akureyri:via-akureyri"
+      ]
+    },
+    {
+      "from": "reydarfjordur",
+      "to": "budardalur",
+      "default": "reydarfjordur:akureyri:via-baulan",
+      "offered": [
+        "reydarfjordur:akureyri:via-baulan",
+        "reydarfjordur:akureyri:via-hrutafjordur"
+      ]
+    },
+    {
+      "from": "budardalur",
+      "to": "reydarfjordur",
+      "default": "reydarfjordur:akureyri:via-baulan",
+      "offered": [
+        "reydarfjordur:akureyri:via-baulan",
+        "reydarfjordur:akureyri:via-hrutafjordur"
+      ]
+    },
+    {
+      "from": "reydarfjordur",
+      "to": "flokalundur",
+      "default": "reydarfjordur:akureyri:via-hrutafjordur",
+      "offered": [
+        "reydarfjordur:akureyri:via-hrutafjordur",
+        "reydarfjordur:akureyri:via-baulan"
+      ]
+    },
+    {
+      "from": "flokalundur",
+      "to": "reydarfjordur",
+      "default": "reydarfjordur:akureyri:via-hrutafjordur",
+      "offered": [
+        "reydarfjordur:akureyri:via-hrutafjordur",
+        "reydarfjordur:akureyri:via-baulan"
+      ]
+    },
+    {
+      "from": "reydarfjordur",
+      "to": "isafjordur",
+      "default": "reydarfjordur:akureyri:via-hrutafjordur",
+      "offered": [
+        "reydarfjordur:akureyri:via-hrutafjordur",
+        "reydarfjordur:akureyri:via-baulan"
+      ]
+    },
+    {
+      "from": "isafjordur",
+      "to": "reydarfjordur",
+      "default": "reydarfjordur:akureyri:via-hrutafjordur",
+      "offered": [
+        "reydarfjordur:akureyri:via-hrutafjordur",
+        "reydarfjordur:akureyri:via-baulan"
+      ]
+    },
+    {
+      "from": "reydarfjordur",
+      "to": "holmavik",
+      "default": "reydarfjordur:akureyri:via-hrutafjordur",
+      "offered": [
+        "reydarfjordur:akureyri:via-hrutafjordur",
+        "reydarfjordur:akureyri:via-baulan"
+      ]
+    },
+    {
+      "from": "holmavik",
+      "to": "reydarfjordur",
+      "default": "reydarfjordur:akureyri:via-hrutafjordur",
+      "offered": [
+        "reydarfjordur:akureyri:via-hrutafjordur",
+        "reydarfjordur:akureyri:via-baulan"
+      ]
+    },
+    {
+      "from": "reydarfjordur",
+      "to": "patreksfjordur",
+      "default": "reydarfjordur:akureyri:via-hrutafjordur",
+      "offered": [
+        "reydarfjordur:akureyri:via-hrutafjordur",
+        "reydarfjordur:akureyri:via-baulan"
+      ]
+    },
+    {
+      "from": "patreksfjordur",
+      "to": "reydarfjordur",
+      "default": "reydarfjordur:akureyri:via-hrutafjordur",
+      "offered": [
+        "reydarfjordur:akureyri:via-hrutafjordur",
+        "reydarfjordur:akureyri:via-baulan"
+      ]
+    },
+    {
+      "from": "reydarfjordur",
+      "to": "talknafjordur",
+      "default": "reydarfjordur:akureyri:via-hrutafjordur",
+      "offered": [
+        "reydarfjordur:akureyri:via-hrutafjordur",
+        "reydarfjordur:akureyri:via-baulan"
+      ]
+    },
+    {
+      "from": "talknafjordur",
+      "to": "reydarfjordur",
+      "default": "reydarfjordur:akureyri:via-hrutafjordur",
+      "offered": [
+        "reydarfjordur:akureyri:via-hrutafjordur",
+        "reydarfjordur:akureyri:via-baulan"
+      ]
+    },
+    {
+      "from": "reydarfjordur",
+      "to": "borgarnes",
+      "default": "reydarfjordur:akureyri:via-holtavorduheidi",
+      "offered": [
+        "reydarfjordur:akureyri:via-holtavorduheidi"
+      ]
+    },
+    {
+      "from": "borgarnes",
+      "to": "reydarfjordur",
+      "default": "reydarfjordur:akureyri:via-holtavorduheidi",
+      "offered": [
+        "reydarfjordur:akureyri:via-holtavorduheidi"
+      ]
+    },
+    {
+      "from": "reydarfjordur",
+      "to": "akranes",
+      "default": "reydarfjordur:akureyri:via-holtavorduheidi",
+      "offered": [
+        "reydarfjordur:akureyri:via-holtavorduheidi",
+        "reydarfjordur:akureyri:via-akureyri"
+      ]
+    },
+    {
+      "from": "akranes",
+      "to": "reydarfjordur",
+      "default": "reydarfjordur:akureyri:via-holtavorduheidi",
+      "offered": [
+        "reydarfjordur:akureyri:via-holtavorduheidi",
+        "reydarfjordur:akureyri:via-akureyri"
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "from": "reydarfjordur",
+      "to": "eskifjordur",
+      "option": "reydarfjordur:eskifjordur:direct",
+      "geometryId": "afbb821d28b51480a1862977ea4da9b1",
+      "lengthM": 17130.95798087531,
+      "pointIds": [
+        "reydarfjordur-route",
+        "eskifjordur-route"
+      ]
+    },
+    {
+      "from": "eskifjordur",
+      "to": "reydarfjordur",
+      "option": "reydarfjordur:eskifjordur:direct",
+      "geometryId": "308084586bc25457107e5a33a490defd",
+      "lengthM": 17128.13488113166,
+      "pointIds": [
+        "eskifjordur-route",
+        "reydarfjordur-route"
+      ]
+    },
+    {
+      "from": "reydarfjordur",
+      "to": "neskaupstadur",
+      "option": "reydarfjordur:neskaupstadur:direct",
+      "geometryId": "57925f1519030cb1183b9aa8705234eb",
+      "lengthM": 35667.008709840055,
+      "pointIds": [
+        "reydarfjordur-route",
+        "neskaupstadur-route"
+      ]
+    },
+    {
+      "from": "neskaupstadur",
+      "to": "reydarfjordur",
+      "option": "reydarfjordur:neskaupstadur:direct",
+      "geometryId": "153d21d4e5f69a494c1be8bee8e36873",
+      "lengthM": 35664.185610096414,
+      "pointIds": [
+        "neskaupstadur-route",
+        "reydarfjordur-route"
+      ]
+    },
+    {
+      "from": "reydarfjordur",
+      "to": "kopasker",
+      "option": "reydarfjordur:kopasker:south870:coast85:uncut",
+      "geometryId": "e33e8af7c2bd7d2e4b9a592d3eb9d7e9",
+      "lengthM": 295051.0694824573,
+      "pointIds": [
+        "reydarfjordur-route",
+        "fagridalur-route",
+        "egilsstadir-route",
+        "fellabaer-route",
+        "haereksstadir-route",
+        "vopnafjordur-route",
+        "thorshofn-route",
+        "kopasker-route"
+      ]
+    },
+    {
+      "from": "reydarfjordur",
+      "to": "kopasker",
+      "option": "reydarfjordur:kopasker:south870:holasandur:uncut",
+      "geometryId": "0337e8e2627862f15bb7428e847792fb",
+      "lengthM": 341855.68390273425,
+      "pointIds": [
+        "reydarfjordur-route",
+        "fagridalur-route",
+        "egilsstadir-route",
+        "fellabaer-route",
+        "haereksstadir-route",
+        "biskupshals-route",
+        "myvatnsoraefi-route",
+        "reykjahlid-route",
+        "husavik-route",
+        "kopasker-route"
+      ]
+    },
+    {
+      "from": "reydarfjordur",
+      "to": "kopasker",
+      "option": "reydarfjordur:kopasker:north870:melrakkasletta:coast85:uncut",
+      "geometryId": "a9f233f2251a12ccf8047c264ac71199",
+      "lengthM": 345572.4461740316,
+      "pointIds": [
+        "reydarfjordur-route",
+        "fagridalur-route",
+        "egilsstadir-route",
+        "fellabaer-route",
+        "haereksstadir-route",
+        "vopnafjordur-route",
+        "thorshofn-route",
+        "raufarhofn-route",
+        "kopasker-route"
+      ]
+    },
+    {
+      "from": "reydarfjordur",
+      "to": "kopasker",
+      "option": "reydarfjordur:kopasker:south870:kaldakinn:uncut",
+      "geometryId": "178040e84e5af6ec9540cd1ac557bfff",
+      "lengthM": 384198.6239291609,
+      "pointIds": [
+        "reydarfjordur-route",
+        "fagridalur-route",
+        "egilsstadir-route",
+        "fellabaer-route",
+        "haereksstadir-route",
+        "biskupshals-route",
+        "myvatnsoraefi-route",
+        "reykjahlid-route",
+        "myvatnsheidi-route",
+        "ljosavatnsskard-route",
+        "husavik-route",
+        "kopasker-route"
+      ]
+    },
+    {
+      "from": "kopasker",
+      "to": "reydarfjordur",
+      "option": "reydarfjordur:kopasker:south870:coast85:uncut",
+      "geometryId": "ff8e37416e6b3bf971a02394f72e266b",
+      "lengthM": 295051.06948245724,
+      "pointIds": [
+        "kopasker-route",
+        "thorshofn-route",
+        "vopnafjordur-route",
+        "fellabaer-route",
+        "egilsstadir-route",
+        "fagridalur-route",
+        "reydarfjordur-route"
+      ]
+    },
+    {
+      "from": "kopasker",
+      "to": "reydarfjordur",
+      "option": "reydarfjordur:kopasker:south870:holasandur:uncut",
+      "geometryId": "32da632d42b67a1d72772d6f5634d98b",
+      "lengthM": 341855.6839027342,
+      "pointIds": [
+        "kopasker-route",
+        "husavik-route",
+        "reykjahlid-route",
+        "myvatnsoraefi-route",
+        "biskupshals-route",
+        "haereksstadir-route",
+        "fellabaer-route",
+        "egilsstadir-route",
+        "fagridalur-route",
+        "reydarfjordur-route"
+      ]
+    },
+    {
+      "from": "kopasker",
+      "to": "reydarfjordur",
+      "option": "reydarfjordur:kopasker:north870:melrakkasletta:coast85:uncut",
+      "geometryId": "1121b000dedb0fcd9c07f1abc0a737a5",
+      "lengthM": 345572.44617403153,
+      "pointIds": [
+        "kopasker-route",
+        "raufarhofn-route",
+        "thorshofn-route",
+        "vopnafjordur-route",
+        "fellabaer-route",
+        "egilsstadir-route",
+        "fagridalur-route",
+        "reydarfjordur-route"
+      ]
+    },
+    {
+      "from": "kopasker",
+      "to": "reydarfjordur",
+      "option": "reydarfjordur:kopasker:south870:kaldakinn:uncut",
+      "geometryId": "d7ec29bb598edfd50f2501783596c002",
+      "lengthM": 384198.6239291609,
+      "pointIds": [
+        "kopasker-route",
+        "husavik-route",
+        "myvatnsheidi-route",
+        "reykjahlid-route",
+        "myvatnsoraefi-route",
+        "biskupshals-route",
+        "haereksstadir-route",
+        "fellabaer-route",
+        "egilsstadir-route",
+        "fagridalur-route",
+        "reydarfjordur-route"
+      ]
+    },
+    {
+      "from": "reydarfjordur",
+      "to": "raufarhofn",
+      "option": "reydarfjordur:raufarhofn:south874:coast85:uncut",
+      "geometryId": "cbe3559e6d322280f15b54a0650fa684",
+      "lengthM": 290931.3362514839,
+      "pointIds": [
+        "reydarfjordur-route",
+        "fagridalur-route",
+        "egilsstadir-route",
+        "fellabaer-route",
+        "haereksstadir-route",
+        "vopnafjordur-route",
+        "thorshofn-route",
+        "raufarhofn-route"
+      ]
+    },
+    {
+      "from": "reydarfjordur",
+      "to": "raufarhofn",
+      "option": "reydarfjordur:raufarhofn:north870:melrakkasletta:coast85:uncut",
+      "geometryId": "350c2d37f51ccd68deaad1c41bc2584d",
+      "lengthM": 349692.179405005,
+      "pointIds": [
+        "reydarfjordur-route",
+        "fagridalur-route",
+        "egilsstadir-route",
+        "fellabaer-route",
+        "haereksstadir-route",
+        "vopnafjordur-route",
+        "thorshofn-route",
+        "kopasker-route",
+        "raufarhofn-route"
+      ]
+    },
+    {
+      "from": "reydarfjordur",
+      "to": "raufarhofn",
+      "option": "reydarfjordur:raufarhofn:south874:holasandur:uncut",
+      "geometryId": "6a39088fbcf0c8109d8938fa39f93743",
+      "lengthM": 375069.98502618045,
+      "pointIds": [
+        "reydarfjordur-route",
+        "fagridalur-route",
+        "egilsstadir-route",
+        "fellabaer-route",
+        "haereksstadir-route",
+        "biskupshals-route",
+        "myvatnsoraefi-route",
+        "reykjahlid-route",
+        "husavik-route",
+        "raufarhofn-route"
+      ]
+    },
+    {
+      "from": "raufarhofn",
+      "to": "reydarfjordur",
+      "option": "reydarfjordur:raufarhofn:south874:coast85:uncut",
+      "geometryId": "7d82c2208d7dac0402893934fbab827c",
+      "lengthM": 290931.3362514839,
+      "pointIds": [
+        "raufarhofn-route",
+        "thorshofn-route",
+        "vopnafjordur-route",
+        "fellabaer-route",
+        "egilsstadir-route",
+        "fagridalur-route",
+        "reydarfjordur-route"
+      ]
+    },
+    {
+      "from": "raufarhofn",
+      "to": "reydarfjordur",
+      "option": "reydarfjordur:raufarhofn:north870:melrakkasletta:coast85:uncut",
+      "geometryId": "d292d9bbb51ab48f9e1110aa97855b2a",
+      "lengthM": 349692.1794050049,
+      "pointIds": [
+        "raufarhofn-route",
+        "kopasker-route",
+        "thorshofn-route",
+        "vopnafjordur-route",
+        "fellabaer-route",
+        "egilsstadir-route",
+        "fagridalur-route",
+        "reydarfjordur-route"
+      ]
+    },
+    {
+      "from": "raufarhofn",
+      "to": "reydarfjordur",
+      "option": "reydarfjordur:raufarhofn:south874:holasandur:uncut",
+      "geometryId": "712319ca0ea1b0b04ca30757b59dad1c",
+      "lengthM": 375069.98502618045,
+      "pointIds": [
+        "raufarhofn-route",
+        "husavik-route",
+        "reykjahlid-route",
+        "myvatnsoraefi-route",
+        "biskupshals-route",
+        "haereksstadir-route",
+        "fellabaer-route",
+        "egilsstadir-route",
+        "fagridalur-route",
+        "reydarfjordur-route"
+      ]
+    },
+    {
+      "from": "reydarfjordur",
+      "to": "thorshofn",
+      "option": "reydarfjordur:thorshofn:east85:coast85:uncut",
+      "geometryId": "390d13b882cd85a648958436fe664239",
+      "lengthM": 225229.15217204572,
+      "pointIds": [
+        "reydarfjordur-route",
+        "fagridalur-route",
+        "egilsstadir-route",
+        "fellabaer-route",
+        "haereksstadir-route",
+        "vopnafjordur-route",
+        "thorshofn-route"
+      ]
+    },
+    {
+      "from": "thorshofn",
+      "to": "reydarfjordur",
+      "option": "reydarfjordur:thorshofn:east85:coast85:uncut",
+      "geometryId": "37d8f5e8beed2ef1e7a5c70073de1d15",
+      "lengthM": 225229.15217204572,
+      "pointIds": [
+        "thorshofn-route",
+        "vopnafjordur-route",
+        "fellabaer-route",
+        "egilsstadir-route",
+        "fagridalur-route",
+        "reydarfjordur-route"
+      ]
+    },
+    {
+      "from": "reydarfjordur",
+      "to": "vopnafjordur",
+      "option": "reydarfjordur:vopnafjordur:south85:coast85:uncut",
+      "geometryId": "d232246c8e7d66263525908990e30b0e",
+      "lengthM": 158503.86066350093,
+      "pointIds": [
+        "reydarfjordur-route",
+        "fagridalur-route",
+        "egilsstadir-route",
+        "fellabaer-route",
+        "haereksstadir-route",
+        "vopnafjordur-route"
+      ]
+    },
+    {
+      "from": "vopnafjordur",
+      "to": "reydarfjordur",
+      "option": "reydarfjordur:vopnafjordur:south85:coast85:uncut",
+      "geometryId": "66375035d7592f313f16f188df4f02f9",
+      "lengthM": 158503.86066350096,
+      "pointIds": [
+        "vopnafjordur-route",
+        "fellabaer-route",
+        "egilsstadir-route",
+        "fagridalur-route",
+        "reydarfjordur-route"
+      ]
+    },
+    {
+      "from": "reydarfjordur",
+      "to": "reykjahlid-myvatn",
+      "option": "reydarfjordur:akureyri:direct",
+      "geometryId": "2768a1134a22109e798446b1b8106111",
+      "lengthM": 191355.6927046653,
+      "pointIds": [
+        "reydarfjordur-route",
+        "fagridalur-route",
+        "egilsstadir-route",
+        "fellabaer-route",
+        "haereksstadir-route",
+        "biskupshals-route",
+        "myvatnsoraefi-route",
+        "reykjahlid-route"
+      ]
+    },
+    {
+      "from": "reykjahlid-myvatn",
+      "to": "reydarfjordur",
+      "option": "reydarfjordur:akureyri:direct",
+      "geometryId": "c6c0ece5d6f831b094d6bc1f64050da2",
+      "lengthM": 191355.69270466527,
+      "pointIds": [
+        "reykjahlid-route",
+        "myvatnsoraefi-route",
+        "biskupshals-route",
+        "haereksstadir-route",
+        "fellabaer-route",
+        "egilsstadir-route",
+        "fagridalur-route",
+        "reydarfjordur-route"
+      ]
+    },
+    {
+      "from": "reydarfjordur",
+      "to": "husavik",
+      "option": "reydarfjordur:husavik:holasandur:direct",
+      "geometryId": "5f1303bf505904b659a1eac9b120196f",
+      "lengthM": 244430.52280115115,
+      "pointIds": [
+        "reydarfjordur-route",
+        "fagridalur-route",
+        "egilsstadir-route",
+        "fellabaer-route",
+        "haereksstadir-route",
+        "biskupshals-route",
+        "myvatnsoraefi-route",
+        "reykjahlid-route",
+        "husavik-route"
+      ]
+    },
+    {
+      "from": "reydarfjordur",
+      "to": "husavik",
+      "option": "reydarfjordur:husavik:kaldakinn:direct",
+      "geometryId": "413e1ac5176defdf0f9a2aabb69bc82c",
+      "lengthM": 286773.46282757784,
+      "pointIds": [
+        "reydarfjordur-route",
+        "fagridalur-route",
+        "egilsstadir-route",
+        "fellabaer-route",
+        "haereksstadir-route",
+        "biskupshals-route",
+        "myvatnsoraefi-route",
+        "reykjahlid-route",
+        "myvatnsheidi-route",
+        "ljosavatnsskard-route",
+        "husavik-route"
+      ]
+    },
+    {
+      "from": "husavik",
+      "to": "reydarfjordur",
+      "option": "reydarfjordur:husavik:holasandur:direct",
+      "geometryId": "298d03766345978dc4416a0a0b043c00",
+      "lengthM": 244430.52280115115,
+      "pointIds": [
+        "husavik-route",
+        "reykjahlid-route",
+        "myvatnsoraefi-route",
+        "biskupshals-route",
+        "haereksstadir-route",
+        "fellabaer-route",
+        "egilsstadir-route",
+        "fagridalur-route",
+        "reydarfjordur-route"
+      ]
+    },
+    {
+      "from": "husavik",
+      "to": "reydarfjordur",
+      "option": "reydarfjordur:husavik:kaldakinn:direct",
+      "geometryId": "21fbd1224a068fe2567ee1c818916432",
+      "lengthM": 286773.4628275778,
+      "pointIds": [
+        "husavik-route",
+        "myvatnsheidi-route",
+        "reykjahlid-route",
+        "myvatnsoraefi-route",
+        "biskupshals-route",
+        "haereksstadir-route",
+        "fellabaer-route",
+        "egilsstadir-route",
+        "fagridalur-route",
+        "reydarfjordur-route"
+      ]
+    },
+    {
+      "from": "reydarfjordur",
+      "to": "akureyri",
+      "option": "reydarfjordur:akureyri:direct",
+      "geometryId": "722d5d717836a8d830d9431c654dfaec",
+      "lengthM": 274304.8440774354,
+      "pointIds": [
+        "reydarfjordur-route",
+        "fagridalur-route",
+        "egilsstadir-route",
+        "fellabaer-route",
+        "haereksstadir-route",
+        "biskupshals-route",
+        "myvatnsoraefi-route",
+        "reykjahlid-route",
+        "myvatnsheidi-route",
+        "ljosavatnsskard-route",
+        "akureyri-route"
+      ]
+    },
+    {
+      "from": "akureyri",
+      "to": "reydarfjordur",
+      "option": "reydarfjordur:akureyri:direct",
+      "geometryId": "a81a60c66de8ad6af3ed90c29da696e8",
+      "lengthM": 274304.84407743526,
+      "pointIds": [
+        "akureyri-route",
+        "ljosavatnsskard-route",
+        "myvatnsheidi-route",
+        "reykjahlid-route",
+        "myvatnsoraefi-route",
+        "biskupshals-route",
+        "haereksstadir-route",
+        "fellabaer-route",
+        "egilsstadir-route",
+        "fagridalur-route",
+        "reydarfjordur-route"
+      ]
+    },
+    {
+      "from": "reydarfjordur",
+      "to": "skagastrond",
+      "option": "reydarfjordur:akureyri:direct",
+      "geometryId": "f45884b2a892f182b5f6feae57dc2449",
+      "lengthM": 433956.3821247707,
+      "pointIds": [
+        "reydarfjordur-route",
+        "fagridalur-route",
+        "egilsstadir-route",
+        "fellabaer-route",
+        "haereksstadir-route",
+        "biskupshals-route",
+        "myvatnsoraefi-route",
+        "reykjahlid-route",
+        "myvatnsheidi-route",
+        "ljosavatnsskard-route",
+        "akureyri-route",
+        "oxnadalsheidi-route",
+        "kjalkavegur-route",
+        "varmahlid-route",
+        "langidalur-route",
+        "skagastrond-route"
+      ]
+    },
+    {
+      "from": "skagastrond",
+      "to": "reydarfjordur",
+      "option": "reydarfjordur:akureyri:direct",
+      "geometryId": "1e23b7cb3098d4b43711beef8c88621c",
+      "lengthM": 433956.38212477055,
+      "pointIds": [
+        "skagastrond-route",
+        "langidalur-route",
+        "varmahlid-route",
+        "kjalkavegur-route",
+        "oxnadalsheidi-route",
+        "akureyri-route",
+        "ljosavatnsskard-route",
+        "myvatnsheidi-route",
+        "reykjahlid-route",
+        "myvatnsoraefi-route",
+        "biskupshals-route",
+        "haereksstadir-route",
+        "fellabaer-route",
+        "egilsstadir-route",
+        "fagridalur-route",
+        "reydarfjordur-route"
+      ]
+    },
+    {
+      "from": "reydarfjordur",
+      "to": "saudarkrokur",
+      "option": "reydarfjordur:akureyri:direct",
+      "geometryId": "04eb85b87ce502b76046eef285606c90",
+      "lengthM": 389501.5432258829,
+      "pointIds": [
+        "reydarfjordur-route",
+        "fagridalur-route",
+        "egilsstadir-route",
+        "fellabaer-route",
+        "haereksstadir-route",
+        "biskupshals-route",
+        "myvatnsoraefi-route",
+        "reykjahlid-route",
+        "myvatnsheidi-route",
+        "ljosavatnsskard-route",
+        "akureyri-route",
+        "oxnadalsheidi-route",
+        "kjalkavegur-route",
+        "varmahlid-route",
+        "saudarkrokur-route"
+      ]
+    },
+    {
+      "from": "saudarkrokur",
+      "to": "reydarfjordur",
+      "option": "reydarfjordur:akureyri:direct",
+      "geometryId": "4d57b63e35c29e4d6a0883b0004bc271",
+      "lengthM": 389501.54322588287,
+      "pointIds": [
+        "saudarkrokur-route",
+        "kjalkavegur-route",
+        "oxnadalsheidi-route",
+        "akureyri-route",
+        "ljosavatnsskard-route",
+        "myvatnsheidi-route",
+        "reykjahlid-route",
+        "myvatnsoraefi-route",
+        "biskupshals-route",
+        "haereksstadir-route",
+        "fellabaer-route",
+        "egilsstadir-route",
+        "fagridalur-route",
+        "reydarfjordur-route"
+      ]
+    },
+    {
+      "from": "reydarfjordur",
+      "to": "varmahlid",
+      "option": "reydarfjordur:akureyri:direct",
+      "geometryId": "781dba44610221017495ae143ec4f810",
+      "lengthM": 365128.48802217457,
+      "pointIds": [
+        "reydarfjordur-route",
+        "fagridalur-route",
+        "egilsstadir-route",
+        "fellabaer-route",
+        "haereksstadir-route",
+        "biskupshals-route",
+        "myvatnsoraefi-route",
+        "reykjahlid-route",
+        "myvatnsheidi-route",
+        "ljosavatnsskard-route",
+        "akureyri-route",
+        "oxnadalsheidi-route",
+        "kjalkavegur-route",
+        "varmahlid-route"
+      ]
+    },
+    {
+      "from": "varmahlid",
+      "to": "reydarfjordur",
+      "option": "reydarfjordur:akureyri:direct",
+      "geometryId": "0d2bfd10eafef347c9fe0f722b5897a7",
+      "lengthM": 365128.4880221745,
+      "pointIds": [
+        "varmahlid-route",
+        "kjalkavegur-route",
+        "oxnadalsheidi-route",
+        "akureyri-route",
+        "ljosavatnsskard-route",
+        "myvatnsheidi-route",
+        "reykjahlid-route",
+        "myvatnsoraefi-route",
+        "biskupshals-route",
+        "haereksstadir-route",
+        "fellabaer-route",
+        "egilsstadir-route",
+        "fagridalur-route",
+        "reydarfjordur-route"
+      ]
+    },
+    {
+      "from": "reydarfjordur",
+      "to": "siglufjordur",
+      "option": "reydarfjordur:akureyri:siglufjordur:east82:direct",
+      "geometryId": "950816c3dae1e7239f53c5f48200c93b",
+      "lengthM": 350592.3420451229,
+      "pointIds": [
+        "reydarfjordur-route",
+        "fagridalur-route",
+        "egilsstadir-route",
+        "fellabaer-route",
+        "haereksstadir-route",
+        "biskupshals-route",
+        "myvatnsoraefi-route",
+        "reykjahlid-route",
+        "myvatnsheidi-route",
+        "ljosavatnsskard-route",
+        "akureyri-route",
+        "dalvik-route",
+        "siglufjordur-route"
+      ]
+    },
+    {
+      "from": "siglufjordur",
+      "to": "reydarfjordur",
+      "option": "reydarfjordur:akureyri:siglufjordur:east82:direct",
+      "geometryId": "c181263c0ad51945f62c0283f5145b6d",
+      "lengthM": 350592.34204512276,
+      "pointIds": [
+        "siglufjordur-route",
+        "dalvik-route",
+        "akureyri-route",
+        "ljosavatnsskard-route",
+        "myvatnsheidi-route",
+        "reykjahlid-route",
+        "myvatnsoraefi-route",
+        "biskupshals-route",
+        "haereksstadir-route",
+        "fellabaer-route",
+        "egilsstadir-route",
+        "fagridalur-route",
+        "reydarfjordur-route"
+      ]
+    },
+    {
+      "from": "reydarfjordur",
+      "to": "olafsfjordur",
+      "option": "reydarfjordur:akureyri:olafsfjordur:east82:direct",
+      "geometryId": "ffa18ee6d6ecc6763cb509bcf35a20d5",
+      "lengthM": 333576.77017636644,
+      "pointIds": [
+        "reydarfjordur-route",
+        "fagridalur-route",
+        "egilsstadir-route",
+        "fellabaer-route",
+        "haereksstadir-route",
+        "biskupshals-route",
+        "myvatnsoraefi-route",
+        "reykjahlid-route",
+        "myvatnsheidi-route",
+        "ljosavatnsskard-route",
+        "akureyri-route",
+        "dalvik-route",
+        "olafsfjordur-route"
+      ]
+    },
+    {
+      "from": "olafsfjordur",
+      "to": "reydarfjordur",
+      "option": "reydarfjordur:akureyri:olafsfjordur:east82:direct",
+      "geometryId": "b080173aadb2330c3f1182d80b46a51b",
+      "lengthM": 333576.7701763663,
+      "pointIds": [
+        "olafsfjordur-route",
+        "dalvik-route",
+        "akureyri-route",
+        "ljosavatnsskard-route",
+        "myvatnsheidi-route",
+        "reykjahlid-route",
+        "myvatnsoraefi-route",
+        "biskupshals-route",
+        "haereksstadir-route",
+        "fellabaer-route",
+        "egilsstadir-route",
+        "fagridalur-route",
+        "reydarfjordur-route"
+      ]
+    },
+    {
+      "from": "reydarfjordur",
+      "to": "dalvik",
+      "option": "reydarfjordur:akureyri:dalvik:east82:direct",
+      "geometryId": "a27ac29a65ac30f5960d45d8f0b417ee",
+      "lengthM": 314980.1082802633,
+      "pointIds": [
+        "reydarfjordur-route",
+        "fagridalur-route",
+        "egilsstadir-route",
+        "fellabaer-route",
+        "haereksstadir-route",
+        "biskupshals-route",
+        "myvatnsoraefi-route",
+        "reykjahlid-route",
+        "myvatnsheidi-route",
+        "ljosavatnsskard-route",
+        "akureyri-route",
+        "dalvik-route"
+      ]
+    },
+    {
+      "from": "dalvik",
+      "to": "reydarfjordur",
+      "option": "reydarfjordur:akureyri:dalvik:east82:direct",
+      "geometryId": "dc29c9b2a5be14a0a7c090b50bdc308b",
+      "lengthM": 314980.1082802632,
+      "pointIds": [
+        "dalvik-route",
+        "akureyri-route",
+        "ljosavatnsskard-route",
+        "myvatnsheidi-route",
+        "reykjahlid-route",
+        "myvatnsoraefi-route",
+        "biskupshals-route",
+        "haereksstadir-route",
+        "fellabaer-route",
+        "egilsstadir-route",
+        "fagridalur-route",
+        "reydarfjordur-route"
+      ]
+    },
+    {
+      "from": "reydarfjordur",
+      "to": "blonduos",
+      "option": "reydarfjordur:akureyri:direct",
+      "geometryId": "65e8884738a6bd163916aa4feaf44810",
+      "lengthM": 414667.6218664968,
+      "pointIds": [
+        "reydarfjordur-route",
+        "fagridalur-route",
+        "egilsstadir-route",
+        "fellabaer-route",
+        "haereksstadir-route",
+        "biskupshals-route",
+        "myvatnsoraefi-route",
+        "reykjahlid-route",
+        "myvatnsheidi-route",
+        "ljosavatnsskard-route",
+        "akureyri-route",
+        "oxnadalsheidi-route",
+        "kjalkavegur-route",
+        "varmahlid-route",
+        "langidalur-route",
+        "blonduos-route"
+      ]
+    },
+    {
+      "from": "blonduos",
+      "to": "reydarfjordur",
+      "option": "reydarfjordur:akureyri:direct",
+      "geometryId": "3c96481fd1b8f9a34ad3c54cbac6f4cf",
+      "lengthM": 414667.62186649657,
+      "pointIds": [
+        "blonduos-route",
+        "langidalur-route",
+        "varmahlid-route",
+        "kjalkavegur-route",
+        "oxnadalsheidi-route",
+        "akureyri-route",
+        "ljosavatnsskard-route",
+        "myvatnsheidi-route",
+        "reykjahlid-route",
+        "myvatnsoraefi-route",
+        "biskupshals-route",
+        "haereksstadir-route",
+        "fellabaer-route",
+        "egilsstadir-route",
+        "fagridalur-route",
+        "reydarfjordur-route"
+      ]
+    },
+    {
+      "from": "reydarfjordur",
+      "to": "hvammstangi",
+      "option": "reydarfjordur:akureyri:direct",
+      "geometryId": "ad5244430e11c9a649cf6dd9cc75d987",
+      "lengthM": 471512.4943682091,
+      "pointIds": [
+        "reydarfjordur-route",
+        "fagridalur-route",
+        "egilsstadir-route",
+        "fellabaer-route",
+        "haereksstadir-route",
+        "biskupshals-route",
+        "myvatnsoraefi-route",
+        "reykjahlid-route",
+        "myvatnsheidi-route",
+        "ljosavatnsskard-route",
+        "akureyri-route",
+        "oxnadalsheidi-route",
+        "kjalkavegur-route",
+        "varmahlid-route",
+        "langidalur-route",
+        "blonduos-route",
+        "gljufura-route",
+        "hvammstangi-route"
+      ]
+    },
+    {
+      "from": "hvammstangi",
+      "to": "reydarfjordur",
+      "option": "reydarfjordur:akureyri:direct",
+      "geometryId": "ccbc1b84b02eac4809f5a474c355a3ad",
+      "lengthM": 471512.4943682089,
+      "pointIds": [
+        "hvammstangi-route",
+        "gljufura-route",
+        "blonduos-route",
+        "langidalur-route",
+        "varmahlid-route",
+        "kjalkavegur-route",
+        "oxnadalsheidi-route",
+        "akureyri-route",
+        "ljosavatnsskard-route",
+        "myvatnsheidi-route",
+        "reykjahlid-route",
+        "myvatnsoraefi-route",
+        "biskupshals-route",
+        "haereksstadir-route",
+        "fellabaer-route",
+        "egilsstadir-route",
+        "fagridalur-route",
+        "reydarfjordur-route"
+      ]
+    },
+    {
+      "from": "reydarfjordur",
+      "to": "drangsnes",
+      "option": "reydarfjordur:akureyri:via-hrutafjordur",
+      "geometryId": "29d67ccba28ab3dd6cb861d2d640f478",
+      "lengthM": 635205.7076145039,
+      "pointIds": [
+        "reydarfjordur-route",
+        "fagridalur-route",
+        "egilsstadir-route",
+        "fellabaer-route",
+        "haereksstadir-route",
+        "biskupshals-route",
+        "myvatnsoraefi-route",
+        "reykjahlid-route",
+        "myvatnsheidi-route",
+        "ljosavatnsskard-route",
+        "akureyri-route",
+        "oxnadalsheidi-route",
+        "kjalkavegur-route",
+        "varmahlid-route",
+        "langidalur-route",
+        "blonduos-route",
+        "gljufura-route",
+        "road68-route-point",
+        "drangsnes-route"
+      ]
+    },
+    {
+      "from": "reydarfjordur",
+      "to": "drangsnes",
+      "option": "reydarfjordur:akureyri:via-baulan",
+      "geometryId": "dbe0ecf7756e1ee88164b269d489cbc0",
+      "lengthM": 696455.4352913904,
+      "pointIds": [
+        "reydarfjordur-route",
+        "fagridalur-route",
+        "egilsstadir-route",
+        "fellabaer-route",
+        "haereksstadir-route",
+        "biskupshals-route",
+        "myvatnsoraefi-route",
+        "reykjahlid-route",
+        "myvatnsheidi-route",
+        "ljosavatnsskard-route",
+        "akureyri-route",
+        "oxnadalsheidi-route",
+        "kjalkavegur-route",
+        "varmahlid-route",
+        "langidalur-route",
+        "blonduos-route",
+        "gljufura-route",
+        "holtavorduheidi-route",
+        "nordura-route",
+        "brottubrekka-route",
+        "budardalur-route",
+        "svinadalur-route",
+        "gilsfjordur-route",
+        "throskuldar-south-route",
+        "throskuldar-pass-route",
+        "drangsnes-route"
+      ]
+    },
+    {
+      "from": "drangsnes",
+      "to": "reydarfjordur",
+      "option": "reydarfjordur:akureyri:via-hrutafjordur",
+      "geometryId": "1f8b14e7bd05780e2875c0d4245aea8c",
+      "lengthM": 635205.7076145037,
+      "pointIds": [
+        "drangsnes-route",
+        "road68-route-point",
+        "gljufura-route",
+        "blonduos-route",
+        "langidalur-route",
+        "varmahlid-route",
+        "kjalkavegur-route",
+        "oxnadalsheidi-route",
+        "akureyri-route",
+        "ljosavatnsskard-route",
+        "myvatnsheidi-route",
+        "reykjahlid-route",
+        "myvatnsoraefi-route",
+        "biskupshals-route",
+        "haereksstadir-route",
+        "fellabaer-route",
+        "egilsstadir-route",
+        "fagridalur-route",
+        "reydarfjordur-route"
+      ]
+    },
+    {
+      "from": "drangsnes",
+      "to": "reydarfjordur",
+      "option": "reydarfjordur:akureyri:via-baulan",
+      "geometryId": "13880c1c39d7024b3242cbd303cbd3ad",
+      "lengthM": 696455.4352913904,
+      "pointIds": [
+        "drangsnes-route",
+        "throskuldar-pass-route",
+        "throskuldar-south-route",
+        "gilsfjordur-route",
+        "svinadalur-route",
+        "budardalur-route",
+        "brottubrekka-route",
+        "holtavorduheidi-route",
+        "gljufura-route",
+        "blonduos-route",
+        "langidalur-route",
+        "varmahlid-route",
+        "kjalkavegur-route",
+        "oxnadalsheidi-route",
+        "akureyri-route",
+        "ljosavatnsskard-route",
+        "myvatnsheidi-route",
+        "reykjahlid-route",
+        "myvatnsoraefi-route",
+        "biskupshals-route",
+        "haereksstadir-route",
+        "fellabaer-route",
+        "egilsstadir-route",
+        "fagridalur-route",
+        "reydarfjordur-route"
+      ]
+    },
+    {
+      "from": "reydarfjordur",
+      "to": "reykholar",
+      "option": "reydarfjordur:akureyri:via-hrutafjordur",
+      "geometryId": "7ca6125b3e05ceff89e02f28d33d1cb2",
+      "lengthM": 649284.3007613682,
+      "pointIds": [
+        "reydarfjordur-route",
+        "fagridalur-route",
+        "egilsstadir-route",
+        "fellabaer-route",
+        "haereksstadir-route",
+        "biskupshals-route",
+        "myvatnsoraefi-route",
+        "reykjahlid-route",
+        "myvatnsheidi-route",
+        "ljosavatnsskard-route",
+        "akureyri-route",
+        "oxnadalsheidi-route",
+        "kjalkavegur-route",
+        "varmahlid-route",
+        "langidalur-route",
+        "blonduos-route",
+        "gljufura-route",
+        "road68-route-point",
+        "throskuldar-pass-route",
+        "throskuldar-south-route",
+        "reykholar-route"
+      ]
+    },
+    {
+      "from": "reydarfjordur",
+      "to": "reykholar",
+      "option": "reydarfjordur:akureyri:via-baulan",
+      "geometryId": "8e1b7d7ab17c4dde4db72e0b3dc4a219",
+      "lengthM": 660872.329369753,
+      "pointIds": [
+        "reydarfjordur-route",
+        "fagridalur-route",
+        "egilsstadir-route",
+        "fellabaer-route",
+        "haereksstadir-route",
+        "biskupshals-route",
+        "myvatnsoraefi-route",
+        "reykjahlid-route",
+        "myvatnsheidi-route",
+        "ljosavatnsskard-route",
+        "akureyri-route",
+        "oxnadalsheidi-route",
+        "kjalkavegur-route",
+        "varmahlid-route",
+        "langidalur-route",
+        "blonduos-route",
+        "gljufura-route",
+        "holtavorduheidi-route",
+        "nordura-route",
+        "brottubrekka-route",
+        "budardalur-route",
+        "svinadalur-route",
+        "gilsfjordur-route",
+        "reykholar-route"
+      ]
+    },
+    {
+      "from": "reykholar",
+      "to": "reydarfjordur",
+      "option": "reydarfjordur:akureyri:via-hrutafjordur",
+      "geometryId": "aad1d4c432af252a74323bd4b3be42d5",
+      "lengthM": 649284.300761368,
+      "pointIds": [
+        "reykholar-route",
+        "throskuldar-south-route",
+        "throskuldar-pass-route",
+        "road68-route-point",
+        "gljufura-route",
+        "blonduos-route",
+        "langidalur-route",
+        "varmahlid-route",
+        "kjalkavegur-route",
+        "oxnadalsheidi-route",
+        "akureyri-route",
+        "ljosavatnsskard-route",
+        "myvatnsheidi-route",
+        "reykjahlid-route",
+        "myvatnsoraefi-route",
+        "biskupshals-route",
+        "haereksstadir-route",
+        "fellabaer-route",
+        "egilsstadir-route",
+        "fagridalur-route",
+        "reydarfjordur-route"
+      ]
+    },
+    {
+      "from": "reykholar",
+      "to": "reydarfjordur",
+      "option": "reydarfjordur:akureyri:via-baulan",
+      "geometryId": "9d9933715f2cdcb52d4e3548fe626be8",
+      "lengthM": 660872.329369753,
+      "pointIds": [
+        "reykholar-route",
+        "gilsfjordur-route",
+        "svinadalur-route",
+        "budardalur-route",
+        "brottubrekka-route",
+        "holtavorduheidi-route",
+        "gljufura-route",
+        "blonduos-route",
+        "langidalur-route",
+        "varmahlid-route",
+        "kjalkavegur-route",
+        "oxnadalsheidi-route",
+        "akureyri-route",
+        "ljosavatnsskard-route",
+        "myvatnsheidi-route",
+        "reykjahlid-route",
+        "myvatnsoraefi-route",
+        "biskupshals-route",
+        "haereksstadir-route",
+        "fellabaer-route",
+        "egilsstadir-route",
+        "fagridalur-route",
+        "reydarfjordur-route"
+      ]
+    },
+    {
+      "from": "reydarfjordur",
+      "to": "bildudalur",
+      "option": "reydarfjordur:akureyri:airport63:via-hrutafjordur",
+      "geometryId": "b75052650efea3cce9a7ec0c336282e9",
+      "lengthM": 790402.0931103146,
+      "pointIds": [
+        "reydarfjordur-route",
+        "fagridalur-route",
+        "egilsstadir-route",
+        "fellabaer-route",
+        "haereksstadir-route",
+        "biskupshals-route",
+        "myvatnsoraefi-route",
+        "reykjahlid-route",
+        "myvatnsheidi-route",
+        "ljosavatnsskard-route",
+        "akureyri-route",
+        "oxnadalsheidi-route",
+        "kjalkavegur-route",
+        "varmahlid-route",
+        "langidalur-route",
+        "blonduos-route",
+        "gljufura-route",
+        "road68-route-point",
+        "throskuldar-pass-route",
+        "throskuldar-south-route",
+        "klettshals-route",
+        "flokalundur-route",
+        "bildudalsvegur-route",
+        "bildudalur-route"
+      ]
+    },
+    {
+      "from": "reydarfjordur",
+      "to": "bildudalur",
+      "option": "reydarfjordur:akureyri:airport63:via-baulan",
+      "geometryId": "21d94c8b6cb82d94155b7c6f8b05db4b",
+      "lengthM": 801990.1217186993,
+      "pointIds": [
+        "reydarfjordur-route",
+        "fagridalur-route",
+        "egilsstadir-route",
+        "fellabaer-route",
+        "haereksstadir-route",
+        "biskupshals-route",
+        "myvatnsoraefi-route",
+        "reykjahlid-route",
+        "myvatnsheidi-route",
+        "ljosavatnsskard-route",
+        "akureyri-route",
+        "oxnadalsheidi-route",
+        "kjalkavegur-route",
+        "varmahlid-route",
+        "langidalur-route",
+        "blonduos-route",
+        "gljufura-route",
+        "holtavorduheidi-route",
+        "nordura-route",
+        "brottubrekka-route",
+        "budardalur-route",
+        "svinadalur-route",
+        "gilsfjordur-route",
+        "klettshals-route",
+        "flokalundur-route",
+        "bildudalsvegur-route",
+        "bildudalur-route"
+      ]
+    },
+    {
+      "from": "reydarfjordur",
+      "to": "bildudalur",
+      "option": "reydarfjordur:akureyri:halfdan:via-hrutafjordur",
+      "geometryId": "dea93251f5d14af3fc73f3ec00c9e09a",
+      "lengthM": 834346.1321285141,
+      "pointIds": [
+        "reydarfjordur-route",
+        "fagridalur-route",
+        "egilsstadir-route",
+        "fellabaer-route",
+        "haereksstadir-route",
+        "biskupshals-route",
+        "myvatnsoraefi-route",
+        "reykjahlid-route",
+        "myvatnsheidi-route",
+        "ljosavatnsskard-route",
+        "akureyri-route",
+        "oxnadalsheidi-route",
+        "kjalkavegur-route",
+        "varmahlid-route",
+        "langidalur-route",
+        "blonduos-route",
+        "gljufura-route",
+        "road68-route-point",
+        "throskuldar-pass-route",
+        "throskuldar-south-route",
+        "klettshals-route",
+        "flokalundur-route",
+        "kleifaheidi-route",
+        "miklidalur-route",
+        "halfdan-route",
+        "bildudalur-route"
+      ]
+    },
+    {
+      "from": "reydarfjordur",
+      "to": "bildudalur",
+      "option": "reydarfjordur:akureyri:halfdan:via-baulan",
+      "geometryId": "2508d8ed06d9add2442da9a6c755228b",
+      "lengthM": 845934.1607368991,
+      "pointIds": [
+        "reydarfjordur-route",
+        "fagridalur-route",
+        "egilsstadir-route",
+        "fellabaer-route",
+        "haereksstadir-route",
+        "biskupshals-route",
+        "myvatnsoraefi-route",
+        "reykjahlid-route",
+        "myvatnsheidi-route",
+        "ljosavatnsskard-route",
+        "akureyri-route",
+        "oxnadalsheidi-route",
+        "kjalkavegur-route",
+        "varmahlid-route",
+        "langidalur-route",
+        "blonduos-route",
+        "gljufura-route",
+        "holtavorduheidi-route",
+        "nordura-route",
+        "brottubrekka-route",
+        "budardalur-route",
+        "svinadalur-route",
+        "gilsfjordur-route",
+        "klettshals-route",
+        "flokalundur-route",
+        "kleifaheidi-route",
+        "miklidalur-route",
+        "halfdan-route",
+        "bildudalur-route"
+      ]
+    },
+    {
+      "from": "bildudalur",
+      "to": "reydarfjordur",
+      "option": "reydarfjordur:akureyri:airport63:via-hrutafjordur",
+      "geometryId": "46dd292e11f61e7a4c89a537631ece08",
+      "lengthM": 790402.0931103143,
+      "pointIds": [
+        "bildudalur-route",
+        "bildudalsvegur-route",
+        "flokalundur-route",
+        "klettshals-route",
+        "throskuldar-south-route",
+        "throskuldar-pass-route",
+        "road68-route-point",
+        "gljufura-route",
+        "blonduos-route",
+        "langidalur-route",
+        "varmahlid-route",
+        "kjalkavegur-route",
+        "oxnadalsheidi-route",
+        "akureyri-route",
+        "ljosavatnsskard-route",
+        "myvatnsheidi-route",
+        "reykjahlid-route",
+        "myvatnsoraefi-route",
+        "biskupshals-route",
+        "haereksstadir-route",
+        "fellabaer-route",
+        "egilsstadir-route",
+        "fagridalur-route",
+        "reydarfjordur-route"
+      ]
+    },
+    {
+      "from": "bildudalur",
+      "to": "reydarfjordur",
+      "option": "reydarfjordur:akureyri:airport63:via-baulan",
+      "geometryId": "d0e1e7430556dcfd62721f6d653764ad",
+      "lengthM": 801990.1217186993,
+      "pointIds": [
+        "bildudalur-route",
+        "bildudalsvegur-route",
+        "flokalundur-route",
+        "klettshals-route",
+        "gilsfjordur-route",
+        "svinadalur-route",
+        "budardalur-route",
+        "brottubrekka-route",
+        "holtavorduheidi-route",
+        "gljufura-route",
+        "blonduos-route",
+        "langidalur-route",
+        "varmahlid-route",
+        "kjalkavegur-route",
+        "oxnadalsheidi-route",
+        "akureyri-route",
+        "ljosavatnsskard-route",
+        "myvatnsheidi-route",
+        "reykjahlid-route",
+        "myvatnsoraefi-route",
+        "biskupshals-route",
+        "haereksstadir-route",
+        "fellabaer-route",
+        "egilsstadir-route",
+        "fagridalur-route",
+        "reydarfjordur-route"
+      ]
+    },
+    {
+      "from": "bildudalur",
+      "to": "reydarfjordur",
+      "option": "reydarfjordur:akureyri:halfdan:via-hrutafjordur",
+      "geometryId": "295bcf87f4034344adeeefdfef835d90",
+      "lengthM": 834346.132128514,
+      "pointIds": [
+        "bildudalur-route",
+        "halfdan-route",
+        "miklidalur-route",
+        "kleifaheidi-route",
+        "flokalundur-route",
+        "klettshals-route",
+        "throskuldar-south-route",
+        "throskuldar-pass-route",
+        "road68-route-point",
+        "gljufura-route",
+        "blonduos-route",
+        "langidalur-route",
+        "varmahlid-route",
+        "kjalkavegur-route",
+        "oxnadalsheidi-route",
+        "akureyri-route",
+        "ljosavatnsskard-route",
+        "myvatnsheidi-route",
+        "reykjahlid-route",
+        "myvatnsoraefi-route",
+        "biskupshals-route",
+        "haereksstadir-route",
+        "fellabaer-route",
+        "egilsstadir-route",
+        "fagridalur-route",
+        "reydarfjordur-route"
+      ]
+    },
+    {
+      "from": "bildudalur",
+      "to": "reydarfjordur",
+      "option": "reydarfjordur:akureyri:halfdan:via-baulan",
+      "geometryId": "3ff7f3e4429a4860e1f03a200aabb7ba",
+      "lengthM": 845934.160736899,
+      "pointIds": [
+        "bildudalur-route",
+        "halfdan-route",
+        "miklidalur-route",
+        "kleifaheidi-route",
+        "flokalundur-route",
+        "klettshals-route",
+        "gilsfjordur-route",
+        "svinadalur-route",
+        "budardalur-route",
+        "brottubrekka-route",
+        "holtavorduheidi-route",
+        "gljufura-route",
+        "blonduos-route",
+        "langidalur-route",
+        "varmahlid-route",
+        "kjalkavegur-route",
+        "oxnadalsheidi-route",
+        "akureyri-route",
+        "ljosavatnsskard-route",
+        "myvatnsheidi-route",
+        "reykjahlid-route",
+        "myvatnsoraefi-route",
+        "biskupshals-route",
+        "haereksstadir-route",
+        "fellabaer-route",
+        "egilsstadir-route",
+        "fagridalur-route",
+        "reydarfjordur-route"
+      ]
+    },
+    {
+      "from": "reydarfjordur",
+      "to": "thingeyri",
+      "option": "reydarfjordur:akureyri:via-hrutafjordur",
+      "geometryId": "9deb5ac4722c99e77f49e5a0486bd6c7",
+      "lengthM": 801787.2956247325,
+      "pointIds": [
+        "reydarfjordur-route",
+        "fagridalur-route",
+        "egilsstadir-route",
+        "fellabaer-route",
+        "haereksstadir-route",
+        "biskupshals-route",
+        "myvatnsoraefi-route",
+        "reykjahlid-route",
+        "myvatnsheidi-route",
+        "ljosavatnsskard-route",
+        "akureyri-route",
+        "oxnadalsheidi-route",
+        "kjalkavegur-route",
+        "varmahlid-route",
+        "langidalur-route",
+        "blonduos-route",
+        "gljufura-route",
+        "road68-route-point",
+        "throskuldar-pass-route",
+        "throskuldar-south-route",
+        "klettshals-route",
+        "flokalundur-route",
+        "dynjandisheidi-route",
+        "thingeyri-route"
+      ]
+    },
+    {
+      "from": "reydarfjordur",
+      "to": "thingeyri",
+      "option": "reydarfjordur:akureyri:via-baulan",
+      "geometryId": "445ad65387364b2a763b59f9ab7d155f",
+      "lengthM": 813375.3242331173,
+      "pointIds": [
+        "reydarfjordur-route",
+        "fagridalur-route",
+        "egilsstadir-route",
+        "fellabaer-route",
+        "haereksstadir-route",
+        "biskupshals-route",
+        "myvatnsoraefi-route",
+        "reykjahlid-route",
+        "myvatnsheidi-route",
+        "ljosavatnsskard-route",
+        "akureyri-route",
+        "oxnadalsheidi-route",
+        "kjalkavegur-route",
+        "varmahlid-route",
+        "langidalur-route",
+        "blonduos-route",
+        "gljufura-route",
+        "holtavorduheidi-route",
+        "nordura-route",
+        "brottubrekka-route",
+        "budardalur-route",
+        "svinadalur-route",
+        "gilsfjordur-route",
+        "klettshals-route",
+        "flokalundur-route",
+        "dynjandisheidi-route",
+        "thingeyri-route"
+      ]
+    },
+    {
+      "from": "thingeyri",
+      "to": "reydarfjordur",
+      "option": "reydarfjordur:akureyri:via-hrutafjordur",
+      "geometryId": "84cc5772045b6ee133dbca126e51b219",
+      "lengthM": 801787.2956247323,
+      "pointIds": [
+        "thingeyri-route",
+        "dynjandisheidi-route",
+        "flokalundur-route",
+        "klettshals-route",
+        "throskuldar-south-route",
+        "throskuldar-pass-route",
+        "road68-route-point",
+        "gljufura-route",
+        "blonduos-route",
+        "langidalur-route",
+        "varmahlid-route",
+        "kjalkavegur-route",
+        "oxnadalsheidi-route",
+        "akureyri-route",
+        "ljosavatnsskard-route",
+        "myvatnsheidi-route",
+        "reykjahlid-route",
+        "myvatnsoraefi-route",
+        "biskupshals-route",
+        "haereksstadir-route",
+        "fellabaer-route",
+        "egilsstadir-route",
+        "fagridalur-route",
+        "reydarfjordur-route"
+      ]
+    },
+    {
+      "from": "thingeyri",
+      "to": "reydarfjordur",
+      "option": "reydarfjordur:akureyri:via-baulan",
+      "geometryId": "5faea9ff6da0154ee03d1b544a8925dd",
+      "lengthM": 813375.3242331173,
+      "pointIds": [
+        "thingeyri-route",
+        "dynjandisheidi-route",
+        "flokalundur-route",
+        "klettshals-route",
+        "gilsfjordur-route",
+        "svinadalur-route",
+        "budardalur-route",
+        "brottubrekka-route",
+        "holtavorduheidi-route",
+        "gljufura-route",
+        "blonduos-route",
+        "langidalur-route",
+        "varmahlid-route",
+        "kjalkavegur-route",
+        "oxnadalsheidi-route",
+        "akureyri-route",
+        "ljosavatnsskard-route",
+        "myvatnsheidi-route",
+        "reykjahlid-route",
+        "myvatnsoraefi-route",
+        "biskupshals-route",
+        "haereksstadir-route",
+        "fellabaer-route",
+        "egilsstadir-route",
+        "fagridalur-route",
+        "reydarfjordur-route"
+      ]
+    },
+    {
+      "from": "reydarfjordur",
+      "to": "bolungarvik",
+      "option": "reydarfjordur:akureyri:via-hrutafjordur",
+      "geometryId": "a72d2f1c58f012727dc6c137ce303d08",
+      "lengthM": 836128.2417233294,
+      "pointIds": [
+        "reydarfjordur-route",
+        "fagridalur-route",
+        "egilsstadir-route",
+        "fellabaer-route",
+        "haereksstadir-route",
+        "biskupshals-route",
+        "myvatnsoraefi-route",
+        "reykjahlid-route",
+        "myvatnsheidi-route",
+        "ljosavatnsskard-route",
+        "akureyri-route",
+        "oxnadalsheidi-route",
+        "kjalkavegur-route",
+        "varmahlid-route",
+        "langidalur-route",
+        "blonduos-route",
+        "gljufura-route",
+        "road68-route-point",
+        "steingrimsfjardarheidi-route",
+        "vatnsfjardarhals-route",
+        "sudavikurhlid-route",
+        "bolungarvik-route"
+      ]
+    },
+    {
+      "from": "reydarfjordur",
+      "to": "bolungarvik",
+      "option": "reydarfjordur:akureyri:via-baulan",
+      "geometryId": "699ffd93879bb69c9bfbfd31e59b991e",
+      "lengthM": 856670.8264587501,
+      "pointIds": [
+        "reydarfjordur-route",
+        "fagridalur-route",
+        "egilsstadir-route",
+        "fellabaer-route",
+        "haereksstadir-route",
+        "biskupshals-route",
+        "myvatnsoraefi-route",
+        "reykjahlid-route",
+        "myvatnsheidi-route",
+        "ljosavatnsskard-route",
+        "akureyri-route",
+        "oxnadalsheidi-route",
+        "kjalkavegur-route",
+        "varmahlid-route",
+        "langidalur-route",
+        "blonduos-route",
+        "gljufura-route",
+        "holtavorduheidi-route",
+        "nordura-route",
+        "brottubrekka-route",
+        "budardalur-route",
+        "svinadalur-route",
+        "gilsfjordur-route",
+        "klettshals-route",
+        "flokalundur-route",
+        "dynjandisheidi-route",
+        "gemlufallsheidi-route",
+        "bolungarvik-route"
+      ]
+    },
+    {
+      "from": "bolungarvik",
+      "to": "reydarfjordur",
+      "option": "reydarfjordur:akureyri:via-hrutafjordur",
+      "geometryId": "3a6e8f4001daa42fb04558e78e9709a3",
+      "lengthM": 836128.2417233293,
+      "pointIds": [
+        "bolungarvik-route",
+        "sudavikurhlid-route",
+        "vatnsfjardarhals-route",
+        "steingrimsfjardarheidi-route",
+        "road68-route-point",
+        "gljufura-route",
+        "blonduos-route",
+        "langidalur-route",
+        "varmahlid-route",
+        "kjalkavegur-route",
+        "oxnadalsheidi-route",
+        "akureyri-route",
+        "ljosavatnsskard-route",
+        "myvatnsheidi-route",
+        "reykjahlid-route",
+        "myvatnsoraefi-route",
+        "biskupshals-route",
+        "haereksstadir-route",
+        "fellabaer-route",
+        "egilsstadir-route",
+        "fagridalur-route",
+        "reydarfjordur-route"
+      ]
+    },
+    {
+      "from": "bolungarvik",
+      "to": "reydarfjordur",
+      "option": "reydarfjordur:akureyri:via-baulan",
+      "geometryId": "0c62febf30de71b067c6705f2c980df1",
+      "lengthM": 856670.8264587501,
+      "pointIds": [
+        "bolungarvik-route",
+        "gemlufallsheidi-route",
+        "dynjandisheidi-route",
+        "flokalundur-route",
+        "klettshals-route",
+        "gilsfjordur-route",
+        "svinadalur-route",
+        "budardalur-route",
+        "brottubrekka-route",
+        "holtavorduheidi-route",
+        "gljufura-route",
+        "blonduos-route",
+        "langidalur-route",
+        "varmahlid-route",
+        "kjalkavegur-route",
+        "oxnadalsheidi-route",
+        "akureyri-route",
+        "ljosavatnsskard-route",
+        "myvatnsheidi-route",
+        "reykjahlid-route",
+        "myvatnsoraefi-route",
+        "biskupshals-route",
+        "haereksstadir-route",
+        "fellabaer-route",
+        "egilsstadir-route",
+        "fagridalur-route",
+        "reydarfjordur-route"
+      ]
+    },
+    {
+      "from": "reydarfjordur",
+      "to": "sudavik",
+      "option": "reydarfjordur:akureyri:via-hrutafjordur",
+      "geometryId": "d6e3f6c0e0a38f3978f7c56abaf29a53",
+      "lengthM": 804362.7393723098,
+      "pointIds": [
+        "reydarfjordur-route",
+        "fagridalur-route",
+        "egilsstadir-route",
+        "fellabaer-route",
+        "haereksstadir-route",
+        "biskupshals-route",
+        "myvatnsoraefi-route",
+        "reykjahlid-route",
+        "myvatnsheidi-route",
+        "ljosavatnsskard-route",
+        "akureyri-route",
+        "oxnadalsheidi-route",
+        "kjalkavegur-route",
+        "varmahlid-route",
+        "langidalur-route",
+        "blonduos-route",
+        "gljufura-route",
+        "road68-route-point",
+        "steingrimsfjardarheidi-route",
+        "vatnsfjardarhals-route",
+        "sudavikurhlid-route"
+      ]
+    },
+    {
+      "from": "reydarfjordur",
+      "to": "sudavik",
+      "option": "reydarfjordur:akureyri:via-baulan",
+      "geometryId": "717de04dc2101b63fc2551db52a9977d",
+      "lengthM": 861156.0761350999,
+      "pointIds": [
+        "reydarfjordur-route",
+        "fagridalur-route",
+        "egilsstadir-route",
+        "fellabaer-route",
+        "haereksstadir-route",
+        "biskupshals-route",
+        "myvatnsoraefi-route",
+        "reykjahlid-route",
+        "myvatnsheidi-route",
+        "ljosavatnsskard-route",
+        "akureyri-route",
+        "oxnadalsheidi-route",
+        "kjalkavegur-route",
+        "varmahlid-route",
+        "langidalur-route",
+        "blonduos-route",
+        "gljufura-route",
+        "holtavorduheidi-route",
+        "nordura-route",
+        "brottubrekka-route",
+        "budardalur-route",
+        "svinadalur-route",
+        "gilsfjordur-route",
+        "klettshals-route",
+        "flokalundur-route",
+        "dynjandisheidi-route",
+        "gemlufallsheidi-route",
+        "sudavikurhlid-route"
+      ]
+    },
+    {
+      "from": "sudavik",
+      "to": "reydarfjordur",
+      "option": "reydarfjordur:akureyri:via-hrutafjordur",
+      "geometryId": "ac0e7eb6837521c92de11e342ba4371f",
+      "lengthM": 804362.7393723095,
+      "pointIds": [
+        "sudavikurhlid-route",
+        "vatnsfjardarhals-route",
+        "steingrimsfjardarheidi-route",
+        "road68-route-point",
+        "gljufura-route",
+        "blonduos-route",
+        "langidalur-route",
+        "varmahlid-route",
+        "kjalkavegur-route",
+        "oxnadalsheidi-route",
+        "akureyri-route",
+        "ljosavatnsskard-route",
+        "myvatnsheidi-route",
+        "reykjahlid-route",
+        "myvatnsoraefi-route",
+        "biskupshals-route",
+        "haereksstadir-route",
+        "fellabaer-route",
+        "egilsstadir-route",
+        "fagridalur-route",
+        "reydarfjordur-route"
+      ]
+    },
+    {
+      "from": "sudavik",
+      "to": "reydarfjordur",
+      "option": "reydarfjordur:akureyri:via-baulan",
+      "geometryId": "fc66e5242997511ef004364c022ee189",
+      "lengthM": 861156.0761350997,
+      "pointIds": [
+        "sudavikurhlid-route",
+        "gemlufallsheidi-route",
+        "dynjandisheidi-route",
+        "flokalundur-route",
+        "klettshals-route",
+        "gilsfjordur-route",
+        "svinadalur-route",
+        "budardalur-route",
+        "brottubrekka-route",
+        "holtavorduheidi-route",
+        "gljufura-route",
+        "blonduos-route",
+        "langidalur-route",
+        "varmahlid-route",
+        "kjalkavegur-route",
+        "oxnadalsheidi-route",
+        "akureyri-route",
+        "ljosavatnsskard-route",
+        "myvatnsheidi-route",
+        "reykjahlid-route",
+        "myvatnsoraefi-route",
+        "biskupshals-route",
+        "haereksstadir-route",
+        "fellabaer-route",
+        "egilsstadir-route",
+        "fagridalur-route",
+        "reydarfjordur-route"
+      ]
+    },
+    {
+      "from": "reydarfjordur",
+      "to": "stykkisholmur",
+      "option": "reydarfjordur:akureyri:via-skogarstrond",
+      "geometryId": "58602a9e3fb32897fab137388b97c793",
+      "lengthM": 650592.5006526636,
+      "pointIds": [
+        "reydarfjordur-route",
+        "fagridalur-route",
+        "egilsstadir-route",
+        "fellabaer-route",
+        "haereksstadir-route",
+        "biskupshals-route",
+        "myvatnsoraefi-route",
+        "reykjahlid-route",
+        "myvatnsheidi-route",
+        "ljosavatnsskard-route",
+        "akureyri-route",
+        "oxnadalsheidi-route",
+        "kjalkavegur-route",
+        "varmahlid-route",
+        "langidalur-route",
+        "blonduos-route",
+        "gljufura-route",
+        "holtavorduheidi-route",
+        "nordura-route",
+        "brottubrekka-route",
+        "snaefellsnes-904340037-route",
+        "snaefellsnes-904320037-route",
+        "stykkisholmur-route"
+      ]
+    },
+    {
+      "from": "reydarfjordur",
+      "to": "stykkisholmur",
+      "option": "reydarfjordur:akureyri:via-vegamot",
+      "geometryId": "c188621f4ece0beec31024297d1fa54c",
+      "lengthM": 673824.7759843903,
+      "pointIds": [
+        "reydarfjordur-route",
+        "fagridalur-route",
+        "egilsstadir-route",
+        "fellabaer-route",
+        "haereksstadir-route",
+        "biskupshals-route",
+        "myvatnsoraefi-route",
+        "reykjahlid-route",
+        "myvatnsheidi-route",
+        "ljosavatnsskard-route",
+        "akureyri-route",
+        "oxnadalsheidi-route",
+        "kjalkavegur-route",
+        "varmahlid-route",
+        "langidalur-route",
+        "blonduos-route",
+        "gljufura-route",
+        "holtavorduheidi-route",
+        "nordura-route",
+        "borgarnes-route",
+        "snaefellsnes-904260037-route",
+        "snaefellsnes-454040037-route",
+        "snaefellsnes-904270037-route",
+        "snaefellsnes-904330037-route",
+        "snaefellsnes-904320037-route",
+        "stykkisholmur-route"
+      ]
+    },
+    {
+      "from": "stykkisholmur",
+      "to": "reydarfjordur",
+      "option": "reydarfjordur:akureyri:via-skogarstrond",
+      "geometryId": "1137763ea64d98f4bdd060306ba83f80",
+      "lengthM": 650592.5006526636,
+      "pointIds": [
+        "stykkisholmur-route",
+        "snaefellsnes-904320037-route",
+        "snaefellsnes-904340037-route",
+        "brottubrekka-route",
+        "holtavorduheidi-route",
+        "gljufura-route",
+        "blonduos-route",
+        "langidalur-route",
+        "varmahlid-route",
+        "kjalkavegur-route",
+        "oxnadalsheidi-route",
+        "akureyri-route",
+        "ljosavatnsskard-route",
+        "myvatnsheidi-route",
+        "reykjahlid-route",
+        "myvatnsoraefi-route",
+        "biskupshals-route",
+        "haereksstadir-route",
+        "fellabaer-route",
+        "egilsstadir-route",
+        "fagridalur-route",
+        "reydarfjordur-route"
+      ]
+    },
+    {
+      "from": "stykkisholmur",
+      "to": "reydarfjordur",
+      "option": "reydarfjordur:akureyri:via-vegamot",
+      "geometryId": "1590b5682e6a88a6f6b57bb80c4dd23f",
+      "lengthM": 673811.602331886,
+      "pointIds": [
+        "stykkisholmur-route",
+        "snaefellsnes-904320037-route",
+        "snaefellsnes-904330037-route",
+        "snaefellsnes-904270037-route",
+        "snaefellsnes-454040037-route",
+        "snaefellsnes-904260037-route",
+        "borgarnes-route",
+        "nordura-route",
+        "holtavorduheidi-route",
+        "gljufura-route",
+        "blonduos-route",
+        "langidalur-route",
+        "varmahlid-route",
+        "kjalkavegur-route",
+        "oxnadalsheidi-route",
+        "akureyri-route",
+        "ljosavatnsskard-route",
+        "myvatnsheidi-route",
+        "reykjahlid-route",
+        "myvatnsoraefi-route",
+        "biskupshals-route",
+        "haereksstadir-route",
+        "fellabaer-route",
+        "egilsstadir-route",
+        "fagridalur-route",
+        "reydarfjordur-route"
+      ]
+    },
+    {
+      "from": "reydarfjordur",
+      "to": "grundarfjordur",
+      "option": "reydarfjordur:akureyri:via-skogarstrond",
+      "geometryId": "e3fd0f5965f57dcd6bcc899bbc10cf95",
+      "lengthM": 671696.1633071163,
+      "pointIds": [
+        "reydarfjordur-route",
+        "fagridalur-route",
+        "egilsstadir-route",
+        "fellabaer-route",
+        "haereksstadir-route",
+        "biskupshals-route",
+        "myvatnsoraefi-route",
+        "reykjahlid-route",
+        "myvatnsheidi-route",
+        "ljosavatnsskard-route",
+        "akureyri-route",
+        "oxnadalsheidi-route",
+        "kjalkavegur-route",
+        "varmahlid-route",
+        "langidalur-route",
+        "blonduos-route",
+        "gljufura-route",
+        "holtavorduheidi-route",
+        "nordura-route",
+        "brottubrekka-route",
+        "snaefellsnes-904340037-route",
+        "snaefellsnes-904310037-route",
+        "grundarfjordur-route"
+      ]
+    },
+    {
+      "from": "reydarfjordur",
+      "to": "grundarfjordur",
+      "option": "reydarfjordur:akureyri:via-vegamot",
+      "geometryId": "5111e6b8f201f9cbcd627a93f580d237",
+      "lengthM": 680077.159386573,
+      "pointIds": [
+        "reydarfjordur-route",
+        "fagridalur-route",
+        "egilsstadir-route",
+        "fellabaer-route",
+        "haereksstadir-route",
+        "biskupshals-route",
+        "myvatnsoraefi-route",
+        "reykjahlid-route",
+        "myvatnsheidi-route",
+        "ljosavatnsskard-route",
+        "akureyri-route",
+        "oxnadalsheidi-route",
+        "kjalkavegur-route",
+        "varmahlid-route",
+        "langidalur-route",
+        "blonduos-route",
+        "gljufura-route",
+        "holtavorduheidi-route",
+        "nordura-route",
+        "borgarnes-route",
+        "snaefellsnes-904260037-route",
+        "snaefellsnes-454040037-route",
+        "snaefellsnes-904270037-route",
+        "snaefellsnes-904330037-route",
+        "snaefellsnes-904310037-route",
+        "grundarfjordur-route"
+      ]
+    },
+    {
+      "from": "grundarfjordur",
+      "to": "reydarfjordur",
+      "option": "reydarfjordur:akureyri:via-skogarstrond",
+      "geometryId": "10ed07cf60aeb3de117bf74cb8cc530c",
+      "lengthM": 671696.1633071163,
+      "pointIds": [
+        "grundarfjordur-route",
+        "snaefellsnes-904310037-route",
+        "snaefellsnes-904340037-route",
+        "brottubrekka-route",
+        "holtavorduheidi-route",
+        "gljufura-route",
+        "blonduos-route",
+        "langidalur-route",
+        "varmahlid-route",
+        "kjalkavegur-route",
+        "oxnadalsheidi-route",
+        "akureyri-route",
+        "ljosavatnsskard-route",
+        "myvatnsheidi-route",
+        "reykjahlid-route",
+        "myvatnsoraefi-route",
+        "biskupshals-route",
+        "haereksstadir-route",
+        "fellabaer-route",
+        "egilsstadir-route",
+        "fagridalur-route",
+        "reydarfjordur-route"
+      ]
+    },
+    {
+      "from": "grundarfjordur",
+      "to": "reydarfjordur",
+      "option": "reydarfjordur:akureyri:via-vegamot",
+      "geometryId": "87e39172b001fda70f160f5250bddad3",
+      "lengthM": 680063.9857340687,
+      "pointIds": [
+        "grundarfjordur-route",
+        "snaefellsnes-904310037-route",
+        "snaefellsnes-904330037-route",
+        "snaefellsnes-904270037-route",
+        "snaefellsnes-454040037-route",
+        "snaefellsnes-904260037-route",
+        "borgarnes-route",
+        "nordura-route",
+        "holtavorduheidi-route",
+        "gljufura-route",
+        "blonduos-route",
+        "langidalur-route",
+        "varmahlid-route",
+        "kjalkavegur-route",
+        "oxnadalsheidi-route",
+        "akureyri-route",
+        "ljosavatnsskard-route",
+        "myvatnsheidi-route",
+        "reykjahlid-route",
+        "myvatnsoraefi-route",
+        "biskupshals-route",
+        "haereksstadir-route",
+        "fellabaer-route",
+        "egilsstadir-route",
+        "fagridalur-route",
+        "reydarfjordur-route"
+      ]
+    },
+    {
+      "from": "reydarfjordur",
+      "to": "olafsvik",
+      "option": "reydarfjordur:akureyri:via-skogarstrond",
+      "geometryId": "f870c074e89608affbaf25fbe622b982",
+      "lengthM": 697764.1687664064,
+      "pointIds": [
+        "reydarfjordur-route",
+        "fagridalur-route",
+        "egilsstadir-route",
+        "fellabaer-route",
+        "haereksstadir-route",
+        "biskupshals-route",
+        "myvatnsoraefi-route",
+        "reykjahlid-route",
+        "myvatnsheidi-route",
+        "ljosavatnsskard-route",
+        "akureyri-route",
+        "oxnadalsheidi-route",
+        "kjalkavegur-route",
+        "varmahlid-route",
+        "langidalur-route",
+        "blonduos-route",
+        "gljufura-route",
+        "holtavorduheidi-route",
+        "nordura-route",
+        "brottubrekka-route",
+        "snaefellsnes-904340037-route",
+        "snaefellsnes-904310037-route",
+        "grundarfjordur-route",
+        "snaefellsnes-904300037-route",
+        "olafsvik-route"
+      ]
+    },
+    {
+      "from": "reydarfjordur",
+      "to": "olafsvik",
+      "option": "reydarfjordur:akureyri:via-vegamot",
+      "geometryId": "075b711a517c6d7a28875ca22d194853",
+      "lengthM": 698265.4244176514,
+      "pointIds": [
+        "reydarfjordur-route",
+        "fagridalur-route",
+        "egilsstadir-route",
+        "fellabaer-route",
+        "haereksstadir-route",
+        "biskupshals-route",
+        "myvatnsoraefi-route",
+        "reykjahlid-route",
+        "myvatnsheidi-route",
+        "ljosavatnsskard-route",
+        "akureyri-route",
+        "oxnadalsheidi-route",
+        "kjalkavegur-route",
+        "varmahlid-route",
+        "langidalur-route",
+        "blonduos-route",
+        "gljufura-route",
+        "holtavorduheidi-route",
+        "nordura-route",
+        "borgarnes-route",
+        "snaefellsnes-904260037-route",
+        "snaefellsnes-454040037-route",
+        "snaefellsnes-904270037-route",
+        "snaefellsnes-904280037-route",
+        "snaefellsnes-904290037-route",
+        "olafsvik-route"
+      ]
+    },
+    {
+      "from": "olafsvik",
+      "to": "reydarfjordur",
+      "option": "reydarfjordur:akureyri:via-skogarstrond",
+      "geometryId": "c2043553704deeabcba338277555a54b",
+      "lengthM": 697764.1687664064,
+      "pointIds": [
+        "olafsvik-route",
+        "snaefellsnes-904300037-route",
+        "grundarfjordur-route",
+        "snaefellsnes-904310037-route",
+        "snaefellsnes-904340037-route",
+        "brottubrekka-route",
+        "holtavorduheidi-route",
+        "gljufura-route",
+        "blonduos-route",
+        "langidalur-route",
+        "varmahlid-route",
+        "kjalkavegur-route",
+        "oxnadalsheidi-route",
+        "akureyri-route",
+        "ljosavatnsskard-route",
+        "myvatnsheidi-route",
+        "reykjahlid-route",
+        "myvatnsoraefi-route",
+        "biskupshals-route",
+        "haereksstadir-route",
+        "fellabaer-route",
+        "egilsstadir-route",
+        "fagridalur-route",
+        "reydarfjordur-route"
+      ]
+    },
+    {
+      "from": "olafsvik",
+      "to": "reydarfjordur",
+      "option": "reydarfjordur:akureyri:via-vegamot",
+      "geometryId": "f8996bc76b220ca0269dd81ffd439065",
+      "lengthM": 698252.250765147,
+      "pointIds": [
+        "olafsvik-route",
+        "snaefellsnes-904290037-route",
+        "snaefellsnes-904280037-route",
+        "snaefellsnes-904270037-route",
+        "snaefellsnes-454040037-route",
+        "snaefellsnes-904260037-route",
+        "borgarnes-route",
+        "nordura-route",
+        "holtavorduheidi-route",
+        "gljufura-route",
+        "blonduos-route",
+        "langidalur-route",
+        "varmahlid-route",
+        "kjalkavegur-route",
+        "oxnadalsheidi-route",
+        "akureyri-route",
+        "ljosavatnsskard-route",
+        "myvatnsheidi-route",
+        "reykjahlid-route",
+        "myvatnsoraefi-route",
+        "biskupshals-route",
+        "haereksstadir-route",
+        "fellabaer-route",
+        "egilsstadir-route",
+        "fagridalur-route",
+        "reydarfjordur-route"
+      ]
+    },
+    {
+      "from": "reydarfjordur",
+      "to": "reykjavik-raudavatn",
+      "option": "reydarfjordur:akureyri:via-akureyri",
+      "geometryId": "9abc1981c752a3ec8eb93baa38338604",
+      "lengthM": 636301.7626000021,
+      "pointIds": [
+        "reydarfjordur-route",
+        "breiddalsvik-route",
+        "djupivogur-route",
+        "thvotta-route",
+        "hvalnes-route",
+        "hofn-route",
+        "fagurholsmyri-route",
+        "kirkjubaejarklaustur-route",
+        "nupsstadur-route",
+        "myrdalssandur-route",
+        "steinar-route",
+        "hvolsvollur-route",
+        "selfoss-route",
+        "hellisheidi-west-route",
+        "raudavatn-route"
+      ]
+    },
+    {
+      "from": "reydarfjordur",
+      "to": "reykjavik-raudavatn",
+      "option": "reydarfjordur:akureyri:via-holtavorduheidi",
+      "geometryId": "98b31b1e301849f529c054adaae14544",
+      "lengthM": 645012.6205192517,
+      "pointIds": [
+        "reydarfjordur-route",
+        "fagridalur-route",
+        "egilsstadir-route",
+        "fellabaer-route",
+        "haereksstadir-route",
+        "biskupshals-route",
+        "myvatnsoraefi-route",
+        "reykjahlid-route",
+        "myvatnsheidi-route",
+        "ljosavatnsskard-route",
+        "akureyri-route",
+        "oxnadalsheidi-route",
+        "kjalkavegur-route",
+        "varmahlid-route",
+        "langidalur-route",
+        "blonduos-route",
+        "gljufura-route",
+        "holtavorduheidi-route",
+        "nordura-route",
+        "borgarnes-hafnarfjall-route",
+        "grundartangi-route",
+        "borgarnes-kjalarnes-route",
+        "raudavatn-route"
+      ]
+    },
+    {
+      "from": "reykjavik-raudavatn",
+      "to": "reydarfjordur",
+      "option": "reydarfjordur:akureyri:via-akureyri",
+      "geometryId": "22eab76ead340b7f8b4677a35147afb6",
+      "lengthM": 636196.1419262926,
+      "pointIds": [
+        "raudavatn-route",
+        "hellisheidi-east-route",
+        "selfoss-route",
+        "hvolsvollur-route",
+        "steinar-route",
+        "myrdalssandur-route",
+        "nupsstadur-route",
+        "kirkjubaejarklaustur-route",
+        "fagurholsmyri-route",
+        "hofn-route",
+        "hvalnes-route",
+        "thvotta-route",
+        "djupivogur-route",
+        "breiddalsvik-route",
+        "reydarfjordur-route"
+      ]
+    },
+    {
+      "from": "reykjavik-raudavatn",
+      "to": "reydarfjordur",
+      "option": "reydarfjordur:akureyri:via-holtavorduheidi",
+      "geometryId": "1e1c092037591eb91a6f7377fc714b02",
+      "lengthM": 644838.3691130274,
+      "pointIds": [
+        "raudavatn-route",
+        "borgarnes-kjalarnes-route",
+        "grundartangi-route",
+        "borgarnes-hafnarfjall-route",
+        "nordura-route",
+        "holtavorduheidi-route",
+        "gljufura-route",
+        "blonduos-route",
+        "langidalur-route",
+        "varmahlid-route",
+        "kjalkavegur-route",
+        "oxnadalsheidi-route",
+        "akureyri-route",
+        "ljosavatnsskard-route",
+        "myvatnsheidi-route",
+        "reykjahlid-route",
+        "myvatnsoraefi-route",
+        "biskupshals-route",
+        "haereksstadir-route",
+        "fellabaer-route",
+        "egilsstadir-route",
+        "fagridalur-route",
+        "reydarfjordur-route"
+      ]
+    },
+    {
+      "from": "reydarfjordur",
+      "to": "selfoss",
+      "option": "reydarfjordur:akureyri:via-akureyri",
+      "geometryId": "94a19cbbe9e8dc211742e15cbb8095bd",
+      "lengthM": 591199.9530973993,
+      "pointIds": [
+        "reydarfjordur-route",
+        "breiddalsvik-route",
+        "djupivogur-route",
+        "thvotta-route",
+        "hvalnes-route",
+        "hofn-route",
+        "fagurholsmyri-route",
+        "kirkjubaejarklaustur-route",
+        "nupsstadur-route",
+        "myrdalssandur-route",
+        "steinar-route",
+        "hvolsvollur-route",
+        "selfoss-route"
+      ]
+    },
+    {
+      "from": "reydarfjordur",
+      "to": "selfoss",
+      "option": "reydarfjordur:akureyri:via-holtavorduheidi",
+      "geometryId": "e4d89753bf43a1c0d4eb3d7a4e6eacea",
+      "lengthM": 689994.7594792852,
+      "pointIds": [
+        "reydarfjordur-route",
+        "fagridalur-route",
+        "egilsstadir-route",
+        "fellabaer-route",
+        "haereksstadir-route",
+        "biskupshals-route",
+        "myvatnsoraefi-route",
+        "reykjahlid-route",
+        "myvatnsheidi-route",
+        "ljosavatnsskard-route",
+        "akureyri-route",
+        "oxnadalsheidi-route",
+        "kjalkavegur-route",
+        "varmahlid-route",
+        "langidalur-route",
+        "blonduos-route",
+        "gljufura-route",
+        "holtavorduheidi-route",
+        "nordura-route",
+        "borgarnes-hafnarfjall-route",
+        "grundartangi-route",
+        "borgarnes-kjalarnes-route",
+        "hellisheidi-east-route",
+        "selfoss-route"
+      ]
+    },
+    {
+      "from": "selfoss",
+      "to": "reydarfjordur",
+      "option": "reydarfjordur:akureyri:via-akureyri",
+      "geometryId": "06bf5d51f8cc2eb41af12182a305fb1b",
+      "lengthM": 591211.3715482004,
+      "pointIds": [
+        "selfoss-route",
+        "hvolsvollur-route",
+        "steinar-route",
+        "myrdalssandur-route",
+        "nupsstadur-route",
+        "kirkjubaejarklaustur-route",
+        "fagurholsmyri-route",
+        "hofn-route",
+        "hvalnes-route",
+        "thvotta-route",
+        "djupivogur-route",
+        "breiddalsvik-route",
+        "reydarfjordur-route"
+      ]
+    },
+    {
+      "from": "selfoss",
+      "to": "reydarfjordur",
+      "option": "reydarfjordur:akureyri:via-holtavorduheidi",
+      "geometryId": "c866e7312b3da33bebb8c047ede61400",
+      "lengthM": 689937.5471975715,
+      "pointIds": [
+        "selfoss-route",
+        "hellisheidi-west-route",
+        "borgarnes-kjalarnes-route",
+        "grundartangi-route",
+        "borgarnes-hafnarfjall-route",
+        "nordura-route",
+        "holtavorduheidi-route",
+        "gljufura-route",
+        "blonduos-route",
+        "langidalur-route",
+        "varmahlid-route",
+        "kjalkavegur-route",
+        "oxnadalsheidi-route",
+        "akureyri-route",
+        "ljosavatnsskard-route",
+        "myvatnsheidi-route",
+        "reykjahlid-route",
+        "myvatnsoraefi-route",
+        "biskupshals-route",
+        "haereksstadir-route",
+        "fellabaer-route",
+        "egilsstadir-route",
+        "fagridalur-route",
+        "reydarfjordur-route"
+      ]
+    },
+    {
+      "from": "reydarfjordur",
+      "to": "hella",
+      "option": "reydarfjordur:akureyri:via-akureyri",
+      "geometryId": "ea908d8ce7495db92213fa3807d8d2fe",
+      "lengthM": 555556.2816533188,
+      "pointIds": [
+        "reydarfjordur-route",
+        "breiddalsvik-route",
+        "djupivogur-route",
+        "thvotta-route",
+        "hvalnes-route",
+        "hofn-route",
+        "fagurholsmyri-route",
+        "kirkjubaejarklaustur-route",
+        "nupsstadur-route",
+        "myrdalssandur-route",
+        "steinar-route",
+        "hvolsvollur-route",
+        "hella-route"
+      ]
+    },
+    {
+      "from": "hella",
+      "to": "reydarfjordur",
+      "option": "reydarfjordur:akureyri:via-akureyri",
+      "geometryId": "ce88654e10cd52e310adff0e7a7ed071",
+      "lengthM": 555521.2077176778,
+      "pointIds": [
+        "hella-route",
+        "hvolsvollur-route",
+        "steinar-route",
+        "myrdalssandur-route",
+        "nupsstadur-route",
+        "kirkjubaejarklaustur-route",
+        "fagurholsmyri-route",
+        "hofn-route",
+        "hvalnes-route",
+        "thvotta-route",
+        "djupivogur-route",
+        "breiddalsvik-route",
+        "reydarfjordur-route"
+      ]
+    },
+    {
+      "from": "reydarfjordur",
+      "to": "egilsstadir",
+      "option": "reydarfjordur:akureyri:via-akureyri",
+      "geometryId": "6584836c15453eb50bbae59ca6c26ba6",
+      "lengthM": 29467.524531119998,
+      "pointIds": [
+        "reydarfjordur-route",
+        "fagridalur-route",
+        "egilsstadir-route"
+      ]
+    },
+    {
+      "from": "egilsstadir",
+      "to": "reydarfjordur",
+      "option": "reydarfjordur:akureyri:via-akureyri",
+      "geometryId": "6a8efd77db867acce146633ab63d6b2e",
+      "lengthM": 29467.52453112,
+      "pointIds": [
+        "egilsstadir-route",
+        "fagridalur-route",
+        "reydarfjordur-route"
+      ]
+    },
+    {
+      "from": "reydarfjordur",
+      "to": "seydisfjordur",
+      "option": "reydarfjordur:akureyri:via-akureyri",
+      "geometryId": "c715c612db04ff0bfc129fa9315218b1",
+      "lengthM": 53616.38541206215,
+      "pointIds": [
+        "reydarfjordur-route",
+        "fagridalur-route",
+        "egilsstadir-route",
+        "fjardarheidi-route",
+        "seydisfjordur-route"
+      ]
+    },
+    {
+      "from": "seydisfjordur",
+      "to": "reydarfjordur",
+      "option": "reydarfjordur:akureyri:via-akureyri",
+      "geometryId": "b7f4f2a163b0b2a55518885437bcfc58",
+      "lengthM": 53616.38541206215,
+      "pointIds": [
+        "seydisfjordur-route",
+        "fjardarheidi-route",
+        "egilsstadir-route",
+        "fagridalur-route",
+        "reydarfjordur-route"
+      ]
+    },
+    {
+      "from": "reydarfjordur",
+      "to": "budardalur",
+      "option": "reydarfjordur:akureyri:via-baulan",
+      "geometryId": "d2cd319f39e230930d31dc5adc664494",
+      "lengthM": 586068.3027549958,
+      "pointIds": [
+        "reydarfjordur-route",
+        "fagridalur-route",
+        "egilsstadir-route",
+        "fellabaer-route",
+        "haereksstadir-route",
+        "biskupshals-route",
+        "myvatnsoraefi-route",
+        "reykjahlid-route",
+        "myvatnsheidi-route",
+        "ljosavatnsskard-route",
+        "akureyri-route",
+        "oxnadalsheidi-route",
+        "kjalkavegur-route",
+        "varmahlid-route",
+        "langidalur-route",
+        "blonduos-route",
+        "gljufura-route",
+        "holtavorduheidi-route",
+        "nordura-route",
+        "brottubrekka-route",
+        "budardalur-route"
+      ]
+    },
+    {
+      "from": "reydarfjordur",
+      "to": "budardalur",
+      "option": "reydarfjordur:akureyri:via-hrutafjordur",
+      "geometryId": "400bd1914e4d8d0b112e35d046e402df",
+      "lengthM": 670765.1843223714,
+      "pointIds": [
+        "reydarfjordur-route",
+        "fagridalur-route",
+        "egilsstadir-route",
+        "fellabaer-route",
+        "haereksstadir-route",
+        "biskupshals-route",
+        "myvatnsoraefi-route",
+        "reykjahlid-route",
+        "myvatnsheidi-route",
+        "ljosavatnsskard-route",
+        "akureyri-route",
+        "oxnadalsheidi-route",
+        "kjalkavegur-route",
+        "varmahlid-route",
+        "langidalur-route",
+        "blonduos-route",
+        "gljufura-route",
+        "road68-route-point",
+        "throskuldar-pass-route",
+        "throskuldar-south-route",
+        "gilsfjordur-route",
+        "svinadalur-route",
+        "budardalur-route"
+      ]
+    },
+    {
+      "from": "budardalur",
+      "to": "reydarfjordur",
+      "option": "reydarfjordur:akureyri:via-baulan",
+      "geometryId": "98f26e5f539d02336eb96cbc7b75cd1b",
+      "lengthM": 586068.3027549958,
+      "pointIds": [
+        "budardalur-route",
+        "brottubrekka-route",
+        "holtavorduheidi-route",
+        "gljufura-route",
+        "blonduos-route",
+        "langidalur-route",
+        "varmahlid-route",
+        "kjalkavegur-route",
+        "oxnadalsheidi-route",
+        "akureyri-route",
+        "ljosavatnsskard-route",
+        "myvatnsheidi-route",
+        "reykjahlid-route",
+        "myvatnsoraefi-route",
+        "biskupshals-route",
+        "haereksstadir-route",
+        "fellabaer-route",
+        "egilsstadir-route",
+        "fagridalur-route",
+        "reydarfjordur-route"
+      ]
+    },
+    {
+      "from": "budardalur",
+      "to": "reydarfjordur",
+      "option": "reydarfjordur:akureyri:via-hrutafjordur",
+      "geometryId": "2ae925db8cc1a435915fa084772a50b2",
+      "lengthM": 670765.1843223711,
+      "pointIds": [
+        "budardalur-route",
+        "svinadalur-route",
+        "gilsfjordur-route",
+        "throskuldar-south-route",
+        "throskuldar-pass-route",
+        "road68-route-point",
+        "gljufura-route",
+        "blonduos-route",
+        "langidalur-route",
+        "varmahlid-route",
+        "kjalkavegur-route",
+        "oxnadalsheidi-route",
+        "akureyri-route",
+        "ljosavatnsskard-route",
+        "myvatnsheidi-route",
+        "reykjahlid-route",
+        "myvatnsoraefi-route",
+        "biskupshals-route",
+        "haereksstadir-route",
+        "fellabaer-route",
+        "egilsstadir-route",
+        "fagridalur-route",
+        "reydarfjordur-route"
+      ]
+    },
+    {
+      "from": "reydarfjordur",
+      "to": "flokalundur",
+      "option": "reydarfjordur:akureyri:via-hrutafjordur",
+      "geometryId": "f9c739a77d697aa87eed24f79ab3718f",
+      "lengthM": 746954.4969826265,
+      "pointIds": [
+        "reydarfjordur-route",
+        "fagridalur-route",
+        "egilsstadir-route",
+        "fellabaer-route",
+        "haereksstadir-route",
+        "biskupshals-route",
+        "myvatnsoraefi-route",
+        "reykjahlid-route",
+        "myvatnsheidi-route",
+        "ljosavatnsskard-route",
+        "akureyri-route",
+        "oxnadalsheidi-route",
+        "kjalkavegur-route",
+        "varmahlid-route",
+        "langidalur-route",
+        "blonduos-route",
+        "gljufura-route",
+        "road68-route-point",
+        "throskuldar-pass-route",
+        "throskuldar-south-route",
+        "klettshals-route",
+        "flokalundur-route"
+      ]
+    },
+    {
+      "from": "reydarfjordur",
+      "to": "flokalundur",
+      "option": "reydarfjordur:akureyri:via-baulan",
+      "geometryId": "503e2f6296415142dc9be5732700bb24",
+      "lengthM": 758542.5255910114,
+      "pointIds": [
+        "reydarfjordur-route",
+        "fagridalur-route",
+        "egilsstadir-route",
+        "fellabaer-route",
+        "haereksstadir-route",
+        "biskupshals-route",
+        "myvatnsoraefi-route",
+        "reykjahlid-route",
+        "myvatnsheidi-route",
+        "ljosavatnsskard-route",
+        "akureyri-route",
+        "oxnadalsheidi-route",
+        "kjalkavegur-route",
+        "varmahlid-route",
+        "langidalur-route",
+        "blonduos-route",
+        "gljufura-route",
+        "holtavorduheidi-route",
+        "nordura-route",
+        "brottubrekka-route",
+        "budardalur-route",
+        "svinadalur-route",
+        "gilsfjordur-route",
+        "klettshals-route",
+        "flokalundur-route"
+      ]
+    },
+    {
+      "from": "flokalundur",
+      "to": "reydarfjordur",
+      "option": "reydarfjordur:akureyri:via-hrutafjordur",
+      "geometryId": "9def3dc58614c340fef31e7ca0055769",
+      "lengthM": 746954.4969826264,
+      "pointIds": [
+        "flokalundur-route",
+        "klettshals-route",
+        "throskuldar-south-route",
+        "throskuldar-pass-route",
+        "road68-route-point",
+        "gljufura-route",
+        "blonduos-route",
+        "langidalur-route",
+        "varmahlid-route",
+        "kjalkavegur-route",
+        "oxnadalsheidi-route",
+        "akureyri-route",
+        "ljosavatnsskard-route",
+        "myvatnsheidi-route",
+        "reykjahlid-route",
+        "myvatnsoraefi-route",
+        "biskupshals-route",
+        "haereksstadir-route",
+        "fellabaer-route",
+        "egilsstadir-route",
+        "fagridalur-route",
+        "reydarfjordur-route"
+      ]
+    },
+    {
+      "from": "flokalundur",
+      "to": "reydarfjordur",
+      "option": "reydarfjordur:akureyri:via-baulan",
+      "geometryId": "30c3e3776c8b3b816ec5080fa7c5294f",
+      "lengthM": 758542.5255910113,
+      "pointIds": [
+        "flokalundur-route",
+        "klettshals-route",
+        "gilsfjordur-route",
+        "svinadalur-route",
+        "budardalur-route",
+        "brottubrekka-route",
+        "holtavorduheidi-route",
+        "gljufura-route",
+        "blonduos-route",
+        "langidalur-route",
+        "varmahlid-route",
+        "kjalkavegur-route",
+        "oxnadalsheidi-route",
+        "akureyri-route",
+        "ljosavatnsskard-route",
+        "myvatnsheidi-route",
+        "reykjahlid-route",
+        "myvatnsoraefi-route",
+        "biskupshals-route",
+        "haereksstadir-route",
+        "fellabaer-route",
+        "egilsstadir-route",
+        "fagridalur-route",
+        "reydarfjordur-route"
+      ]
+    },
+    {
+      "from": "reydarfjordur",
+      "to": "isafjordur",
+      "option": "reydarfjordur:akureyri:via-hrutafjordur",
+      "geometryId": "0fca5ace7c7205829383d410f38eefee",
+      "lengthM": 825618.4891597324,
+      "pointIds": [
+        "reydarfjordur-route",
+        "fagridalur-route",
+        "egilsstadir-route",
+        "fellabaer-route",
+        "haereksstadir-route",
+        "biskupshals-route",
+        "myvatnsoraefi-route",
+        "reykjahlid-route",
+        "myvatnsheidi-route",
+        "ljosavatnsskard-route",
+        "akureyri-route",
+        "oxnadalsheidi-route",
+        "kjalkavegur-route",
+        "varmahlid-route",
+        "langidalur-route",
+        "blonduos-route",
+        "gljufura-route",
+        "road68-route-point",
+        "steingrimsfjardarheidi-route",
+        "vatnsfjardarhals-route",
+        "sudavikurhlid-route",
+        "isafjordur-route"
+      ]
+    },
+    {
+      "from": "reydarfjordur",
+      "to": "isafjordur",
+      "option": "reydarfjordur:akureyri:via-baulan",
+      "geometryId": "41af3142a358175a9680cb3cd8709dc6",
+      "lengthM": 846161.0738951531,
+      "pointIds": [
+        "reydarfjordur-route",
+        "fagridalur-route",
+        "egilsstadir-route",
+        "fellabaer-route",
+        "haereksstadir-route",
+        "biskupshals-route",
+        "myvatnsoraefi-route",
+        "reykjahlid-route",
+        "myvatnsheidi-route",
+        "ljosavatnsskard-route",
+        "akureyri-route",
+        "oxnadalsheidi-route",
+        "kjalkavegur-route",
+        "varmahlid-route",
+        "langidalur-route",
+        "blonduos-route",
+        "gljufura-route",
+        "holtavorduheidi-route",
+        "nordura-route",
+        "brottubrekka-route",
+        "budardalur-route",
+        "svinadalur-route",
+        "gilsfjordur-route",
+        "klettshals-route",
+        "flokalundur-route",
+        "dynjandisheidi-route",
+        "gemlufallsheidi-route",
+        "isafjordur-route"
+      ]
+    },
+    {
+      "from": "isafjordur",
+      "to": "reydarfjordur",
+      "option": "reydarfjordur:akureyri:via-hrutafjordur",
+      "geometryId": "aa062fd09afcce846d9cad863bbfbd89",
+      "lengthM": 825618.4891597321,
+      "pointIds": [
+        "isafjordur-route",
+        "sudavikurhlid-route",
+        "vatnsfjardarhals-route",
+        "steingrimsfjardarheidi-route",
+        "road68-route-point",
+        "gljufura-route",
+        "blonduos-route",
+        "langidalur-route",
+        "varmahlid-route",
+        "kjalkavegur-route",
+        "oxnadalsheidi-route",
+        "akureyri-route",
+        "ljosavatnsskard-route",
+        "myvatnsheidi-route",
+        "reykjahlid-route",
+        "myvatnsoraefi-route",
+        "biskupshals-route",
+        "haereksstadir-route",
+        "fellabaer-route",
+        "egilsstadir-route",
+        "fagridalur-route",
+        "reydarfjordur-route"
+      ]
+    },
+    {
+      "from": "isafjordur",
+      "to": "reydarfjordur",
+      "option": "reydarfjordur:akureyri:via-baulan",
+      "geometryId": "32ab3dde40236768fa663eccc7d42e32",
+      "lengthM": 846161.0738951529,
+      "pointIds": [
+        "isafjordur-route",
+        "gemlufallsheidi-route",
+        "dynjandisheidi-route",
+        "flokalundur-route",
+        "klettshals-route",
+        "gilsfjordur-route",
+        "svinadalur-route",
+        "budardalur-route",
+        "brottubrekka-route",
+        "holtavorduheidi-route",
+        "gljufura-route",
+        "blonduos-route",
+        "langidalur-route",
+        "varmahlid-route",
+        "kjalkavegur-route",
+        "oxnadalsheidi-route",
+        "akureyri-route",
+        "ljosavatnsskard-route",
+        "myvatnsheidi-route",
+        "reykjahlid-route",
+        "myvatnsoraefi-route",
+        "biskupshals-route",
+        "haereksstadir-route",
+        "fellabaer-route",
+        "egilsstadir-route",
+        "fagridalur-route",
+        "reydarfjordur-route"
+      ]
+    },
+    {
+      "from": "reydarfjordur",
+      "to": "holmavik",
+      "option": "reydarfjordur:akureyri:via-hrutafjordur",
+      "geometryId": "ba0c1f8bcd4bc3193e5dcb7bce4e1e21",
+      "lengthM": 603516.3456231661,
+      "pointIds": [
+        "reydarfjordur-route",
+        "fagridalur-route",
+        "egilsstadir-route",
+        "fellabaer-route",
+        "haereksstadir-route",
+        "biskupshals-route",
+        "myvatnsoraefi-route",
+        "reykjahlid-route",
+        "myvatnsheidi-route",
+        "ljosavatnsskard-route",
+        "akureyri-route",
+        "oxnadalsheidi-route",
+        "kjalkavegur-route",
+        "varmahlid-route",
+        "langidalur-route",
+        "blonduos-route",
+        "gljufura-route",
+        "road68-route-point",
+        "holmavik-route"
+      ]
+    },
+    {
+      "from": "reydarfjordur",
+      "to": "holmavik",
+      "option": "reydarfjordur:akureyri:via-baulan",
+      "geometryId": "e019203c3e3965ab982e3ceef1b0cb17",
+      "lengthM": 664766.0733000526,
+      "pointIds": [
+        "reydarfjordur-route",
+        "fagridalur-route",
+        "egilsstadir-route",
+        "fellabaer-route",
+        "haereksstadir-route",
+        "biskupshals-route",
+        "myvatnsoraefi-route",
+        "reykjahlid-route",
+        "myvatnsheidi-route",
+        "ljosavatnsskard-route",
+        "akureyri-route",
+        "oxnadalsheidi-route",
+        "kjalkavegur-route",
+        "varmahlid-route",
+        "langidalur-route",
+        "blonduos-route",
+        "gljufura-route",
+        "holtavorduheidi-route",
+        "nordura-route",
+        "brottubrekka-route",
+        "budardalur-route",
+        "svinadalur-route",
+        "gilsfjordur-route",
+        "throskuldar-south-route",
+        "throskuldar-pass-route",
+        "holmavik-route"
+      ]
+    },
+    {
+      "from": "holmavik",
+      "to": "reydarfjordur",
+      "option": "reydarfjordur:akureyri:via-hrutafjordur",
+      "geometryId": "c5c3b48d400469d54f74646946dacb84",
+      "lengthM": 603516.3456231658,
+      "pointIds": [
+        "holmavik-route",
+        "road68-route-point",
+        "gljufura-route",
+        "blonduos-route",
+        "langidalur-route",
+        "varmahlid-route",
+        "kjalkavegur-route",
+        "oxnadalsheidi-route",
+        "akureyri-route",
+        "ljosavatnsskard-route",
+        "myvatnsheidi-route",
+        "reykjahlid-route",
+        "myvatnsoraefi-route",
+        "biskupshals-route",
+        "haereksstadir-route",
+        "fellabaer-route",
+        "egilsstadir-route",
+        "fagridalur-route",
+        "reydarfjordur-route"
+      ]
+    },
+    {
+      "from": "holmavik",
+      "to": "reydarfjordur",
+      "option": "reydarfjordur:akureyri:via-baulan",
+      "geometryId": "ceee79ca2e8f8e16baa374e384657021",
+      "lengthM": 664766.0733000526,
+      "pointIds": [
+        "holmavik-route",
+        "throskuldar-pass-route",
+        "throskuldar-south-route",
+        "gilsfjordur-route",
+        "svinadalur-route",
+        "budardalur-route",
+        "brottubrekka-route",
+        "holtavorduheidi-route",
+        "gljufura-route",
+        "blonduos-route",
+        "langidalur-route",
+        "varmahlid-route",
+        "kjalkavegur-route",
+        "oxnadalsheidi-route",
+        "akureyri-route",
+        "ljosavatnsskard-route",
+        "myvatnsheidi-route",
+        "reykjahlid-route",
+        "myvatnsoraefi-route",
+        "biskupshals-route",
+        "haereksstadir-route",
+        "fellabaer-route",
+        "egilsstadir-route",
+        "fagridalur-route",
+        "reydarfjordur-route"
+      ]
+    },
+    {
+      "from": "reydarfjordur",
+      "to": "patreksfjordur",
+      "option": "reydarfjordur:akureyri:via-hrutafjordur",
+      "geometryId": "65634eb93bb3703505b3f146ca1e202f",
+      "lengthM": 808354.5959477475,
+      "pointIds": [
+        "reydarfjordur-route",
+        "fagridalur-route",
+        "egilsstadir-route",
+        "fellabaer-route",
+        "haereksstadir-route",
+        "biskupshals-route",
+        "myvatnsoraefi-route",
+        "reykjahlid-route",
+        "myvatnsheidi-route",
+        "ljosavatnsskard-route",
+        "akureyri-route",
+        "oxnadalsheidi-route",
+        "kjalkavegur-route",
+        "varmahlid-route",
+        "langidalur-route",
+        "blonduos-route",
+        "gljufura-route",
+        "road68-route-point",
+        "throskuldar-pass-route",
+        "throskuldar-south-route",
+        "klettshals-route",
+        "flokalundur-route",
+        "kleifaheidi-route",
+        "patreksfjordur-route"
+      ]
+    },
+    {
+      "from": "reydarfjordur",
+      "to": "patreksfjordur",
+      "option": "reydarfjordur:akureyri:via-baulan",
+      "geometryId": "4777e1e454af744d3e79910aa22012e3",
+      "lengthM": 819942.6245561324,
+      "pointIds": [
+        "reydarfjordur-route",
+        "fagridalur-route",
+        "egilsstadir-route",
+        "fellabaer-route",
+        "haereksstadir-route",
+        "biskupshals-route",
+        "myvatnsoraefi-route",
+        "reykjahlid-route",
+        "myvatnsheidi-route",
+        "ljosavatnsskard-route",
+        "akureyri-route",
+        "oxnadalsheidi-route",
+        "kjalkavegur-route",
+        "varmahlid-route",
+        "langidalur-route",
+        "blonduos-route",
+        "gljufura-route",
+        "holtavorduheidi-route",
+        "nordura-route",
+        "brottubrekka-route",
+        "budardalur-route",
+        "svinadalur-route",
+        "gilsfjordur-route",
+        "klettshals-route",
+        "flokalundur-route",
+        "kleifaheidi-route",
+        "patreksfjordur-route"
+      ]
+    },
+    {
+      "from": "patreksfjordur",
+      "to": "reydarfjordur",
+      "option": "reydarfjordur:akureyri:via-hrutafjordur",
+      "geometryId": "8acb29eb47f3f7aa74c4e02771fa7b2a",
+      "lengthM": 808354.5959477474,
+      "pointIds": [
+        "patreksfjordur-route",
+        "kleifaheidi-route",
+        "flokalundur-route",
+        "klettshals-route",
+        "throskuldar-south-route",
+        "throskuldar-pass-route",
+        "road68-route-point",
+        "gljufura-route",
+        "blonduos-route",
+        "langidalur-route",
+        "varmahlid-route",
+        "kjalkavegur-route",
+        "oxnadalsheidi-route",
+        "akureyri-route",
+        "ljosavatnsskard-route",
+        "myvatnsheidi-route",
+        "reykjahlid-route",
+        "myvatnsoraefi-route",
+        "biskupshals-route",
+        "haereksstadir-route",
+        "fellabaer-route",
+        "egilsstadir-route",
+        "fagridalur-route",
+        "reydarfjordur-route"
+      ]
+    },
+    {
+      "from": "patreksfjordur",
+      "to": "reydarfjordur",
+      "option": "reydarfjordur:akureyri:via-baulan",
+      "geometryId": "b5eed7f7dc7c782b214b3ad6db40f8fa",
+      "lengthM": 819942.6245561324,
+      "pointIds": [
+        "patreksfjordur-route",
+        "kleifaheidi-route",
+        "flokalundur-route",
+        "klettshals-route",
+        "gilsfjordur-route",
+        "svinadalur-route",
+        "budardalur-route",
+        "brottubrekka-route",
+        "holtavorduheidi-route",
+        "gljufura-route",
+        "blonduos-route",
+        "langidalur-route",
+        "varmahlid-route",
+        "kjalkavegur-route",
+        "oxnadalsheidi-route",
+        "akureyri-route",
+        "ljosavatnsskard-route",
+        "myvatnsheidi-route",
+        "reykjahlid-route",
+        "myvatnsoraefi-route",
+        "biskupshals-route",
+        "haereksstadir-route",
+        "fellabaer-route",
+        "egilsstadir-route",
+        "fagridalur-route",
+        "reydarfjordur-route"
+      ]
+    },
+    {
+      "from": "reydarfjordur",
+      "to": "talknafjordur",
+      "option": "reydarfjordur:akureyri:via-hrutafjordur",
+      "geometryId": "32a7cdb67655522eb6f195ae5d251a23",
+      "lengthM": 807834.3521016884,
+      "pointIds": [
+        "reydarfjordur-route",
+        "fagridalur-route",
+        "egilsstadir-route",
+        "fellabaer-route",
+        "haereksstadir-route",
+        "biskupshals-route",
+        "myvatnsoraefi-route",
+        "reykjahlid-route",
+        "myvatnsheidi-route",
+        "ljosavatnsskard-route",
+        "akureyri-route",
+        "oxnadalsheidi-route",
+        "kjalkavegur-route",
+        "varmahlid-route",
+        "langidalur-route",
+        "blonduos-route",
+        "gljufura-route",
+        "road68-route-point",
+        "throskuldar-pass-route",
+        "throskuldar-south-route",
+        "klettshals-route",
+        "flokalundur-route",
+        "bildudalsvegur-route",
+        "bildudalur-route",
+        "halfdan-route",
+        "talknafjordur-route"
+      ]
+    },
+    {
+      "from": "reydarfjordur",
+      "to": "talknafjordur",
+      "option": "reydarfjordur:akureyri:via-baulan",
+      "geometryId": "69914e23d0fb7212c0988c8f73ba2cbc",
+      "lengthM": 819422.3807100733,
+      "pointIds": [
+        "reydarfjordur-route",
+        "fagridalur-route",
+        "egilsstadir-route",
+        "fellabaer-route",
+        "haereksstadir-route",
+        "biskupshals-route",
+        "myvatnsoraefi-route",
+        "reykjahlid-route",
+        "myvatnsheidi-route",
+        "ljosavatnsskard-route",
+        "akureyri-route",
+        "oxnadalsheidi-route",
+        "kjalkavegur-route",
+        "varmahlid-route",
+        "langidalur-route",
+        "blonduos-route",
+        "gljufura-route",
+        "holtavorduheidi-route",
+        "nordura-route",
+        "brottubrekka-route",
+        "budardalur-route",
+        "svinadalur-route",
+        "gilsfjordur-route",
+        "klettshals-route",
+        "flokalundur-route",
+        "bildudalsvegur-route",
+        "bildudalur-route",
+        "halfdan-route",
+        "talknafjordur-route"
+      ]
+    },
+    {
+      "from": "talknafjordur",
+      "to": "reydarfjordur",
+      "option": "reydarfjordur:akureyri:via-hrutafjordur",
+      "geometryId": "d2152e0ea7d24a522a330c80c96fa327",
+      "lengthM": 807834.3521016883,
+      "pointIds": [
+        "talknafjordur-route",
+        "halfdan-route",
+        "bildudalur-route",
+        "bildudalsvegur-route",
+        "flokalundur-route",
+        "klettshals-route",
+        "throskuldar-south-route",
+        "throskuldar-pass-route",
+        "road68-route-point",
+        "gljufura-route",
+        "blonduos-route",
+        "langidalur-route",
+        "varmahlid-route",
+        "kjalkavegur-route",
+        "oxnadalsheidi-route",
+        "akureyri-route",
+        "ljosavatnsskard-route",
+        "myvatnsheidi-route",
+        "reykjahlid-route",
+        "myvatnsoraefi-route",
+        "biskupshals-route",
+        "haereksstadir-route",
+        "fellabaer-route",
+        "egilsstadir-route",
+        "fagridalur-route",
+        "reydarfjordur-route"
+      ]
+    },
+    {
+      "from": "talknafjordur",
+      "to": "reydarfjordur",
+      "option": "reydarfjordur:akureyri:via-baulan",
+      "geometryId": "e6a495ece8887dec48a45392023ed3eb",
+      "lengthM": 819422.3807100733,
+      "pointIds": [
+        "talknafjordur-route",
+        "halfdan-route",
+        "bildudalur-route",
+        "bildudalsvegur-route",
+        "flokalundur-route",
+        "klettshals-route",
+        "gilsfjordur-route",
+        "svinadalur-route",
+        "budardalur-route",
+        "brottubrekka-route",
+        "holtavorduheidi-route",
+        "gljufura-route",
+        "blonduos-route",
+        "langidalur-route",
+        "varmahlid-route",
+        "kjalkavegur-route",
+        "oxnadalsheidi-route",
+        "akureyri-route",
+        "ljosavatnsskard-route",
+        "myvatnsheidi-route",
+        "reykjahlid-route",
+        "myvatnsoraefi-route",
+        "biskupshals-route",
+        "haereksstadir-route",
+        "fellabaer-route",
+        "egilsstadir-route",
+        "fagridalur-route",
+        "reydarfjordur-route"
+      ]
+    },
+    {
+      "from": "reydarfjordur",
+      "to": "borgarnes",
+      "option": "reydarfjordur:akureyri:via-holtavorduheidi",
+      "geometryId": "8a83905f3f35daeff8a09cb0129ffd08",
+      "lengthM": 578401.2305385125,
+      "pointIds": [
+        "reydarfjordur-route",
+        "fagridalur-route",
+        "egilsstadir-route",
+        "fellabaer-route",
+        "haereksstadir-route",
+        "biskupshals-route",
+        "myvatnsoraefi-route",
+        "reykjahlid-route",
+        "myvatnsheidi-route",
+        "ljosavatnsskard-route",
+        "akureyri-route",
+        "oxnadalsheidi-route",
+        "kjalkavegur-route",
+        "varmahlid-route",
+        "langidalur-route",
+        "blonduos-route",
+        "gljufura-route",
+        "holtavorduheidi-route",
+        "nordura-route",
+        "borgarnes-route"
+      ]
+    },
+    {
+      "from": "borgarnes",
+      "to": "reydarfjordur",
+      "option": "reydarfjordur:akureyri:via-holtavorduheidi",
+      "geometryId": "faf908d15c4c3d76f98b9d72a001b0c2",
+      "lengthM": 578388.056886008,
+      "pointIds": [
+        "borgarnes-route",
+        "nordura-route",
+        "holtavorduheidi-route",
+        "gljufura-route",
+        "blonduos-route",
+        "langidalur-route",
+        "varmahlid-route",
+        "kjalkavegur-route",
+        "oxnadalsheidi-route",
+        "akureyri-route",
+        "ljosavatnsskard-route",
+        "myvatnsheidi-route",
+        "reykjahlid-route",
+        "myvatnsoraefi-route",
+        "biskupshals-route",
+        "haereksstadir-route",
+        "fellabaer-route",
+        "egilsstadir-route",
+        "fagridalur-route",
+        "reydarfjordur-route"
+      ]
+    },
+    {
+      "from": "reydarfjordur",
+      "to": "akranes",
+      "option": "reydarfjordur:akureyri:via-holtavorduheidi",
+      "geometryId": "ef1b743d315a6ac01144d8a4076dc6ef",
+      "lengthM": 615205.3373682842,
+      "pointIds": [
+        "reydarfjordur-route",
+        "fagridalur-route",
+        "egilsstadir-route",
+        "fellabaer-route",
+        "haereksstadir-route",
+        "biskupshals-route",
+        "myvatnsoraefi-route",
+        "reykjahlid-route",
+        "myvatnsheidi-route",
+        "ljosavatnsskard-route",
+        "akureyri-route",
+        "oxnadalsheidi-route",
+        "kjalkavegur-route",
+        "varmahlid-route",
+        "langidalur-route",
+        "blonduos-route",
+        "gljufura-route",
+        "holtavorduheidi-route",
+        "nordura-route",
+        "borgarnes-hafnarfjall-route",
+        "akranes-route"
+      ]
+    },
+    {
+      "from": "reydarfjordur",
+      "to": "akranes",
+      "option": "reydarfjordur:akureyri:via-akureyri",
+      "geometryId": "4beead2d1f5607495466d68376125d19",
+      "lengthM": 677004.6068526814,
+      "pointIds": [
+        "reydarfjordur-route",
+        "breiddalsvik-route",
+        "djupivogur-route",
+        "thvotta-route",
+        "hvalnes-route",
+        "hofn-route",
+        "fagurholsmyri-route",
+        "kirkjubaejarklaustur-route",
+        "nupsstadur-route",
+        "myrdalssandur-route",
+        "steinar-route",
+        "hvolsvollur-route",
+        "selfoss-route",
+        "hellisheidi-west-route",
+        "borgarnes-kjalarnes-route",
+        "akranes-route"
+      ]
+    },
+    {
+      "from": "akranes",
+      "to": "reydarfjordur",
+      "option": "reydarfjordur:akureyri:via-holtavorduheidi",
+      "geometryId": "f5f978f9d7e50c1a35684496182486de",
+      "lengthM": 615192.1637157799,
+      "pointIds": [
+        "akranes-route",
+        "borgarnes-hafnarfjall-route",
+        "nordura-route",
+        "holtavorduheidi-route",
+        "gljufura-route",
+        "blonduos-route",
+        "langidalur-route",
+        "varmahlid-route",
+        "kjalkavegur-route",
+        "oxnadalsheidi-route",
+        "akureyri-route",
+        "ljosavatnsskard-route",
+        "myvatnsheidi-route",
+        "reykjahlid-route",
+        "myvatnsoraefi-route",
+        "biskupshals-route",
+        "haereksstadir-route",
+        "fellabaer-route",
+        "egilsstadir-route",
+        "fagridalur-route",
+        "reydarfjordur-route"
+      ]
+    },
+    {
+      "from": "akranes",
+      "to": "reydarfjordur",
+      "option": "reydarfjordur:akureyri:via-akureyri",
+      "geometryId": "fbf8bf5b0402a8f8a1a8103520176fa4",
+      "lengthM": 677027.7999813744,
+      "pointIds": [
+        "akranes-route",
+        "borgarnes-kjalarnes-route",
+        "hellisheidi-east-route",
+        "selfoss-route",
+        "hvolsvollur-route",
+        "steinar-route",
+        "myrdalssandur-route",
+        "nupsstadur-route",
+        "kirkjubaejarklaustur-route",
+        "fagurholsmyri-route",
+        "hofn-route",
+        "hvalnes-route",
+        "thvotta-route",
+        "djupivogur-route",
+        "breiddalsvik-route",
+        "reydarfjordur-route"
+      ]
+    }
+  ],
+  "maxGapKm": 130.63946222502926,
+  "maxSeamM": 0.0025451574766245117
+}

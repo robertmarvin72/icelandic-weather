@@ -1,0 +1,9 @@
+
+ RUN  v4.1.10 C:/Users/Notandi/forritun/icelandic-weather
+
+
+ Test Files  6 passed (6)
+      Tests  497 passed (497)
+   Start at  18:09:21
+   Duration  97.36s (transform 1.03s, setup 1.60s, import 2.10s, tests 140.32s, environment 2.64s)
+

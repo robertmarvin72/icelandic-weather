@@ -1,0 +1,518 @@
+{
+  "status": "RETAINED_RING_ENDPOINT_WITH_LOCAL_ALIAS",
+  "selection": {
+    "status": "SELECTED_PRODUCT_APPROACH",
+    "selection_basis": "MAP_JUNCTION_APPROVED_VIA_PROMPT",
+    "source": {
+      "database": "road-links",
+      "idferill": 2553,
+      "stored_field": "start"
+    },
+    "native_xy": [
+      722850.6187,
+      511691.77
+    ],
+    "native_crs": "EPSG:3057",
+    "wgs84": {
+      "latitude": 65.02999390726326,
+      "longitude": -14.266008824536579,
+      "crs": "EPSG:4326"
+    },
+    "wgs84_derivation": {
+      "method": "Inverse Lambert Conformal Conic (2 standard parallels)",
+      "ellipsoid": "GRS80",
+      "parameters": {
+        "lat_1": 64.25,
+        "lat_2": 65.75,
+        "lat_0": 65,
+        "lon_0": -19,
+        "x_0": 500000,
+        "y_0": 500000
+      },
+      "native_source": "docs/ai/tasks/ticket-493-place-network/samples/road-links.csv#idferill=2553;stored_field=start",
+      "validation": "Recomputed independently this round with the same inverse-Lambert implementation verified in approach-selection/retained-selection against 5 retained native/WGS84 pairs (max deviation 2.3e-8 degrees); matches the approved prompt's own table value."
+    },
+    "access_status": "EXACT_GAP",
+    "approach_is": "Punktur við tengingu Hringvegar og Norðfjarðarvegar áleiðis til Reyðarfjarðar.",
+    "approach_en": "Point at the junction of Hringvegur and Norðfjarðarvegur, on the way to Reyðarfjörður.",
+    "map_recommendation_reason": "Retained source-hnútur (OBJECTID 5331, tier -1), samnýttur endi við IDFERILL 2813 (end), staðfestur beint gegn road-links.csv/wfs-vegnr1-all.json þessa lotu.",
+    "map_reference": "docs/ai/tasks/ticket-500/east-selection/map-check.md",
+    "map_observation": {
+      "source_role": "RIPLEY_VISUAL_CHECK",
+      "url": "https://www.openstreetmap.org/?mlat=65.02999391&mlon=-14.26600882#map=18/65.02999391/-14.26600882",
+      "observation": "Pinninn á T-gatnamótum; Hringvegur (1) kemur úr vestri og beygir suður, Norðfjarðarvegur (92) heldur austur.",
+      "estimated_offset_m": [
+        0,
+        10
+      ],
+      "offset_method": "visual_estimate_from_20m_scale"
+    },
+    "previous_disposition": {
+      "status": "CURRENT_CANDIDATE_NOT_SELECTED",
+      "source": {
+        "database": "remaining-coverage",
+        "idferill": 2520,
+        "stored_field": "start"
+      },
+      "reason_code": "GEGNUMVEGUR_UTAN_BAEJARTENGINGAR",
+      "reason_text": "Eldri 2520 START er á Hringvegi sunnan við fjörðinn, frá byggð, ekki við tengingu inn í bæinn. Vegheitið 'Reyðarfjörður - Fáskrúðsfjörður' var of veikt til að velja þennan punkt sem bæjaraðkomu. Réttari stefna: finna retained hnút við aðkomuna að byggðinni frá Hringvegi/Norðfjarðarvegi -- ekki gert hér.",
+      "map_reference": "docs/ai/tasks/ticket-500/approaches/plain-language-recommendations.md"
+    }
+  },
+  "source": {
+    "file": "docs/ai/tasks/ticket-483/samples/wfs-vegnr1-all.json",
+    "sha256": "305f60d6f1f17918c058cbd047735681e56d6f9aad99f9e16f50de9419d6983a"
+  },
+  "localAliasSource": {
+    "file": "docs/ai/tasks/ticket-501/owner-packages-2026-11-19/vegagerdin-ids/Vegagerdin-faerdferlar-WGS84.geojson",
+    "sha256": "cab197ad1bdff7d020a782418bb7dfbd7f44297d1e3875d13c36a8a9f57488f2",
+    "sourceId": 2812,
+    "objectid": 3563,
+    "tier": 0,
+    "vertexIndex": 0,
+    "wgs84": [
+      -14.26600882,
+      65.02999393,
+      0
+    ]
+  },
+  "roadLinks": {
+    "file": "docs/ai/tasks/ticket-493-place-network/samples/road-links.csv",
+    "sha256": "bf25ff0f68f0d7e7b46f4beb3fa7619c6e91fd8a1ad7c3f8d71eb24937db10c7",
+    "row": "2553,911430037,1,u0,1,Reyðarfjörður,Reyðarfjörður - Fáskrúðsfjörður,5331,9,722850.6187,511691.7700,723714.2197,511018.4862,1103.1656"
+  },
+  "selectedSource": {
+    "sourceId": 2553,
+    "objectid": 5331,
+    "tier": -1,
+    "vertices": 9
+  },
+  "runtimeSource": {
+    "sourceId": 2553,
+    "objectid": 556,
+    "tier": 2,
+    "vertices": 2,
+    "aliasSourceId": 2813,
+    "aliasObjectid": 322,
+    "aliasVertexIndex": 3,
+    "idbutur": 911430037
+  },
+  "representations": {
+    "ring": {
+      "id": "reydarfjordur-route",
+      "sourceId": 2553,
+      "vertexIndex": 0,
+      "objectid": 556,
+      "tier": 2,
+      "nativeX": 722850.6187,
+      "nativeY": 511691.77,
+      "nativeZ": null,
+      "lat": 65.02999390726326,
+      "lon": -14.266008824536579
+    },
+    "local": {
+      "id": "reydarfjordur-route",
+      "sourceId": 2812,
+      "vertexIndex": 0,
+      "objectid": 3563,
+      "tier": 0,
+      "nativeX": 722850.6187235832,
+      "nativeY": 511691.7725428161,
+      "nativeZ": null,
+      "lat": 65.02999393,
+      "lon": -14.26600882
+    }
+  },
+  "nativeAliasGapM": 0.0025429254605042646,
+  "newRoadLines": 0,
+  "newDirectionPolicy": false,
+  "localSamples": [
+    {
+      "from": "reydarfjordur",
+      "to": "eskifjordur",
+      "lengthM": 17130.95798087531,
+      "slices": [
+        {
+          "sourceId": 2812,
+          "fromIndex": 0,
+          "toIndex": 4,
+          "direction": "forward"
+        },
+        {
+          "sourceId": 2831,
+          "fromIndex": 5,
+          "toIndex": 7,
+          "direction": "forward"
+        },
+        {
+          "sourceId": 2831,
+          "fromIndex": 0,
+          "toIndex": 2,
+          "direction": "forward"
+        },
+        {
+          "sourceId": 2864,
+          "fromIndex": 2,
+          "toIndex": 14,
+          "direction": "forward"
+        },
+        {
+          "sourceId": 2799,
+          "fromIndex": 0,
+          "toIndex": 51,
+          "direction": "forward"
+        },
+        {
+          "sourceId": 2834,
+          "fromIndex": 0,
+          "toIndex": 6,
+          "direction": "forward"
+        }
+      ],
+      "localRepresentationOnRoute": true,
+      "canonicalRingRepresentationOnLocalRoute": false
+    },
+    {
+      "from": "eskifjordur",
+      "to": "reydarfjordur",
+      "lengthM": 17128.13488113166,
+      "slices": [
+        {
+          "sourceId": 2834,
+          "fromIndex": 6,
+          "toIndex": 0,
+          "direction": "reverse"
+        },
+        {
+          "sourceId": 2799,
+          "fromIndex": 51,
+          "toIndex": 0,
+          "direction": "reverse"
+        },
+        {
+          "sourceId": 2864,
+          "fromIndex": 14,
+          "toIndex": 2,
+          "direction": "reverse"
+        },
+        {
+          "sourceId": 2831,
+          "fromIndex": 2,
+          "toIndex": 4,
+          "direction": "forward"
+        },
+        {
+          "sourceId": 2812,
+          "fromIndex": 3,
+          "toIndex": 0,
+          "direction": "reverse"
+        }
+      ],
+      "localRepresentationOnRoute": true,
+      "canonicalRingRepresentationOnLocalRoute": false
+    },
+    {
+      "from": "reydarfjordur",
+      "to": "neskaupstadur",
+      "lengthM": 35667.008709840055,
+      "slices": [
+        {
+          "sourceId": 2812,
+          "fromIndex": 0,
+          "toIndex": 4,
+          "direction": "forward"
+        },
+        {
+          "sourceId": 2831,
+          "fromIndex": 5,
+          "toIndex": 7,
+          "direction": "forward"
+        },
+        {
+          "sourceId": 2831,
+          "fromIndex": 0,
+          "toIndex": 2,
+          "direction": "forward"
+        },
+        {
+          "sourceId": 2864,
+          "fromIndex": 2,
+          "toIndex": 14,
+          "direction": "forward"
+        },
+        {
+          "sourceId": 2799,
+          "fromIndex": 0,
+          "toIndex": 51,
+          "direction": "forward"
+        },
+        {
+          "sourceId": 19522,
+          "fromIndex": 0,
+          "toIndex": 8,
+          "direction": "forward"
+        },
+        {
+          "sourceId": 2722,
+          "fromIndex": 0,
+          "toIndex": 18,
+          "direction": "forward"
+        },
+        {
+          "sourceId": 3319,
+          "fromIndex": 0,
+          "toIndex": 14,
+          "direction": "forward"
+        },
+        {
+          "sourceId": 3320,
+          "fromIndex": 0,
+          "toIndex": 19,
+          "direction": "forward"
+        }
+      ],
+      "localRepresentationOnRoute": true,
+      "canonicalRingRepresentationOnLocalRoute": false
+    },
+    {
+      "from": "neskaupstadur",
+      "to": "reydarfjordur",
+      "lengthM": 35664.185610096414,
+      "slices": [
+        {
+          "sourceId": 3320,
+          "fromIndex": 19,
+          "toIndex": 0,
+          "direction": "reverse"
+        },
+        {
+          "sourceId": 3319,
+          "fromIndex": 14,
+          "toIndex": 0,
+          "direction": "reverse"
+        },
+        {
+          "sourceId": 2722,
+          "fromIndex": 18,
+          "toIndex": 0,
+          "direction": "reverse"
+        },
+        {
+          "sourceId": 19522,
+          "fromIndex": 8,
+          "toIndex": 0,
+          "direction": "reverse"
+        },
+        {
+          "sourceId": 2799,
+          "fromIndex": 51,
+          "toIndex": 0,
+          "direction": "reverse"
+        },
+        {
+          "sourceId": 2864,
+          "fromIndex": 14,
+          "toIndex": 2,
+          "direction": "reverse"
+        },
+        {
+          "sourceId": 2831,
+          "fromIndex": 2,
+          "toIndex": 4,
+          "direction": "forward"
+        },
+        {
+          "sourceId": 2812,
+          "fromIndex": 3,
+          "toIndex": 0,
+          "direction": "reverse"
+        }
+      ],
+      "localRepresentationOnRoute": true,
+      "canonicalRingRepresentationOnLocalRoute": false
+    }
+  ],
+  "ringSamples": [
+    {
+      "from": "reydarfjordur",
+      "to": "egilsstadir",
+      "candidates": [
+        {
+          "policy": "uncut",
+          "lengthM": 29467.524531119998
+        },
+        {
+          "policy": "n-cut",
+          "lengthM": 1251669.9757638508
+        }
+      ],
+      "offered": [
+        {
+          "policy": "uncut",
+          "lengthM": 29467.524531119998
+        }
+      ]
+    },
+    {
+      "from": "egilsstadir",
+      "to": "reydarfjordur",
+      "candidates": [
+        {
+          "policy": "uncut",
+          "lengthM": 29467.52453112
+        },
+        {
+          "policy": "n-cut",
+          "lengthM": 1251738.6064963653
+        }
+      ],
+      "offered": [
+        {
+          "policy": "uncut",
+          "lengthM": 29467.52453112
+        }
+      ]
+    },
+    {
+      "from": "reydarfjordur",
+      "to": "seydisfjordur",
+      "candidates": [
+        {
+          "policy": "uncut",
+          "lengthM": 53616.38541206215
+        },
+        {
+          "policy": "n-cut",
+          "lengthM": 1275818.836644793
+        }
+      ],
+      "offered": [
+        {
+          "policy": "uncut",
+          "lengthM": 53616.38541206215
+        }
+      ]
+    },
+    {
+      "from": "seydisfjordur",
+      "to": "reydarfjordur",
+      "candidates": [
+        {
+          "policy": "uncut",
+          "lengthM": 53616.38541206215
+        },
+        {
+          "policy": "n-cut",
+          "lengthM": 1275887.4673773076
+        }
+      ],
+      "offered": [
+        {
+          "policy": "uncut",
+          "lengthM": 53616.38541206215
+        }
+      ]
+    },
+    {
+      "from": "reydarfjordur",
+      "to": "reykjavik-raudavatn",
+      "candidates": [
+        {
+          "policy": "uncut",
+          "lengthM": 636301.7626000021
+        },
+        {
+          "policy": "n-cut",
+          "lengthM": 645012.6205192517
+        }
+      ],
+      "offered": [
+        {
+          "policy": "uncut",
+          "lengthM": 636301.7626000021
+        },
+        {
+          "policy": "n-cut",
+          "lengthM": 645012.6205192517
+        }
+      ]
+    },
+    {
+      "from": "reykjavik-raudavatn",
+      "to": "reydarfjordur",
+      "candidates": [
+        {
+          "policy": "uncut",
+          "lengthM": 636196.1419262926
+        },
+        {
+          "policy": "n-cut",
+          "lengthM": 644838.3691130274
+        }
+      ],
+      "offered": [
+        {
+          "policy": "uncut",
+          "lengthM": 636196.1419262926
+        },
+        {
+          "policy": "n-cut",
+          "lengthM": 644838.3691130274
+        }
+      ]
+    },
+    {
+      "from": "reydarfjordur",
+      "to": "selfoss",
+      "candidates": [
+        {
+          "policy": "uncut",
+          "lengthM": 591199.9530973993
+        },
+        {
+          "policy": "n-cut",
+          "lengthM": 689994.7594792852
+        }
+      ],
+      "offered": [
+        {
+          "policy": "uncut",
+          "lengthM": 591199.9530973993
+        },
+        {
+          "policy": "n-cut",
+          "lengthM": 689994.7594792852
+        }
+      ]
+    },
+    {
+      "from": "selfoss",
+      "to": "reydarfjordur",
+      "candidates": [
+        {
+          "policy": "uncut",
+          "lengthM": 591211.3715482004
+        },
+        {
+          "policy": "n-cut",
+          "lengthM": 689937.5471975715
+        }
+      ],
+      "offered": [
+        {
+          "policy": "uncut",
+          "lengthM": 591211.3715482004
+        },
+        {
+          "policy": "n-cut",
+          "lengthM": 689937.5471975715
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Preparation only; no runtime or selection edits",
+    "Same logical point needs the literal tier0 alias on the two local pairs; do not snap or add zero-length ring legs",
+    "78 full API/data/cache/UI directions not implemented or tested here"
+  ]
+}

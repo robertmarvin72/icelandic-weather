@@ -28,12 +28,12 @@ export function resolveNeskaupstadurOptions(from,to){
 }
 // Bounded reuse for the Eskifjörður source endpoint; original caller unchanged.
 export function composeNeskaupstadurRetainedEndpoint(from,to,region,contextForApproach,policy){
- const ds=loadSnaefellsnesNetworkContext(contextForApproach()),forward=from===region.endpoint.placeId,other=forward?to:from,r=ds.ring.lines.find(l=>l.sourceId===2553).vertices[0],alias=ds.ring.lines.find(l=>l.sourceId===2813).vertices.at(-1);
+ const ds=loadSnaefellsnesNetworkContext(contextForApproach()),forward=from===region.endpoint.placeId,r=ds.ring.lines.find(l=>l.sourceId===2553).vertices[0],alias=ds.ring.lines.find(l=>l.sourceId===2813).vertices.at(-1);
  if(r.x!==alias.x||r.y!==alias.y||Math.hypot(r.x-region.junction.x,r.y-region.junction.y)>.005)throw new Error("neskaupstadur_junction_gap");
  const endpoint={placeId:region.endpoint.placeId,x:r.x,y:r.y},path=composeGeometryPath({crs:"EPSG:3057",tier:0,lines:region.lines,from:forward?region.endpoint:region.junction,to:forward?region.junction:region.endpoint,mode:"directed",policy});
  if(path.status!=="geometry_only")return {ok:false,reason:"approach_unavailable"};
- const local={tier:0,result:{...path,linesById:new Map(region.lines.map(l=>[l.sourceId,l]))}},north={kopasker:loadKopaskerRegionDataset,raufarhofn:loadRaufarhofnRegionDataset,thorshofn:loadThorshofnRegionDataset,vopnafjordur:loadVopnafjordurRegionDataset};
- const base=north[other]?composeThorshofnRetainedEndpoint(from,to,north[other](),ds,contextForApproach,endpoint):other==="husavik"?composeHusavikRetainedEndpoint(from,to,ds,contextForApproach,endpoint):composeAkureyriRetainedRingEndpoint(from,to,endpoint,ds,contextForApproach,other==="reykjahlid-myvatn"?reykjahlidEndpoint(ds.ring):null);
+ const local={tier:0,result:{...path,linesById:new Map(region.lines.map(l=>[l.sourceId,l]))}};
+ const base=composeNeskaupstadurRingCandidates(from,to,endpoint,ds,contextForApproach);
  if(!base.ok)return base;
  const candidates=new Map();
  for(const [id,g]of base.candidates){const rest={tier:null,result:{...g,slices:g.allSlices,linesById:g.combinedLinesById}},joined=assembleSnaefellsnesLegs(forward?[local,rest]:[rest,local]);if(joined)candidates.set(`${region.endpoint.placeId}:${id}`,joined);}
@@ -51,3 +51,9 @@ export function resolveNeskaupstadurGeometry(from,to,option,opts=resolveNeskaups
 export function neskaupstadurForecastPoints(ids){return snaefellsnesForecastPoints(ids,contextRegion());}
 
 export {contextRegion as loadNeskaupstadurNetworkRegion};
+
+// Existing ring-target dispatch, shared with the Reyðarfjörður R1 endpoint.
+export function composeNeskaupstadurRingCandidates(from,to,endpoint,ds,contextForApproach){
+ const other=from===endpoint.placeId?to:from,north={kopasker:loadKopaskerRegionDataset,raufarhofn:loadRaufarhofnRegionDataset,thorshofn:loadThorshofnRegionDataset,vopnafjordur:loadVopnafjordurRegionDataset};
+ return north[other]?composeThorshofnRetainedEndpoint(from,to,north[other](),ds,contextForApproach,endpoint):other==="husavik"?composeHusavikRetainedEndpoint(from,to,ds,contextForApproach,endpoint):composeAkureyriRetainedRingEndpoint(from,to,endpoint,ds,contextForApproach,other==="reykjahlid-myvatn"?reykjahlidEndpoint(ds.ring):null);
+}

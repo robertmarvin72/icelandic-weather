@@ -1,0 +1,72 @@
+[
+  {
+    "from": "reydarfjordur",
+    "to": "eskifjordur",
+    "geometryStatus": 200,
+    "dataStatus": 200,
+    "option": "reydarfjordur:eskifjordur:direct",
+    "lengthM": 17130.95798087531,
+    "forecast": true,
+    "road": true,
+    "points": [
+      "reydarfjordur-route",
+      "eskifjordur-route"
+    ]
+  },
+  {
+    "from": "reydarfjordur",
+    "to": "neskaupstadur",
+    "geometryStatus": 200,
+    "dataStatus": 200,
+    "option": "reydarfjordur:neskaupstadur:direct",
+    "lengthM": 35667.008709840055,
+    "forecast": true,
+    "road": true,
+    "points": [
+      "reydarfjordur-route",
+      "neskaupstadur-route"
+    ]
+  },
+  {
+    "from": "reydarfjordur",
+    "to": "egilsstadir",
+    "geometryStatus": 200,
+    "dataStatus": 200,
+    "option": "reydarfjordur:akureyri:via-akureyri",
+    "lengthM": 29467.524531119998,
+    "forecast": true,
+    "road": true,
+    "points": [
+      "reydarfjordur-route",
+      "fagridalur-route",
+      "egilsstadir-route"
+    ]
+  },
+  {
+    "from": "reydarfjordur",
+    "to": "reykjavik-raudavatn",
+    "geometryStatus": 200,
+    "dataStatus": 200,
+    "option": "reydarfjordur:akureyri:via-akureyri",
+    "lengthM": 636301.7626000021,
+    "forecast": true,
+    "road": true,
+    "points": [
+      "reydarfjordur-route",
+      "breiddalsvik-route",
+      "djupivogur-route",
+      "thvotta-route",
+      "hvalnes-route",
+      "hofn-route",
+      "fagurholsmyri-route",
+      "kirkjubaejarklaustur-route",
+      "nupsstadur-route",
+      "myrdalssandur-route",
+      "steinar-route",
+      "hvolsvollur-route",
+      "selfoss-route",
+      "hellisheidi-west-route",
+      "raudavatn-route"
+    ]
+  }
+]

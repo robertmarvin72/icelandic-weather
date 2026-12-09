@@ -4,11 +4,13 @@
 
 Þessi uppfærsla gengur framar eldri vinnulista neðar. Heildarmarkmið er 56 eigandasamþykktir staðir úr server_data/winter-route-places.json. Gamli listinn frá 6. nóvember er rannsóknarsaga, ekki viðbótarumfang.
 
-**38 af56 eru almennir netstaðir**, tengdir íbáðaráttir. **Vík** er39.eigandastaðurinn íUI en hefur aðeins eldri Reykjavík→Vík stuðning. **17 af56 eru enn ekki íFrá/Til-listanum.** Flókalundur er viðbótarstaður utan56-listans: samtals40UI-staðir og39almennir netstaðir. Staðarval, veðurpunktur áleið og almenn Frá/Til-tenging eru aðskilin hugtök.
+**39 af56 eru almennir netstaðir**, tengdir íbáðaráttir. **Vík** er40.eigandastaðurinn íUI en hefur aðeins eldri Reykjavík→Vík stuðning. **16 af56 eru enn ekki íFrá/Til-listanum.** Flókalundur er viðbótarstaður utan56-listans: samtals41UI-staðir og40almennir netstaðir. Staðarval, veðurpunktur áleið og almenn Frá/Til-tenging eru aðskilin hugtök.
 
 Fyrri afhendingar: [Snæfellsnes](snaefellsnes-network/cc-report.md), 84 nýjar áttir/162 boðnar samsetningar, 456 focused próf og bounded stubbuð vafrapróf. [Akranes](akranes-network/cc-report.md) J1-v2 og [Borgarnes](borgarnes-network/cc-report.md) standa. Þessi tafla er stöðuyfirlit út frá núverandi kóða/skýrslum, ekki ný lifandi veður-/færðarprófun. DrivingAccess er áfram UNVERIFIED þar sem svo er skráð.
 
-Nýjast: [Eskifjörður](eskifjordur-network/cc-report.md),76 nýjar áttir/128 kostir og26IS/EN-heiti. Einn retained950leggur2834/einn punktur við samþykktan2834END, nativeZ:null. Bein21,172km-leið tilNeskaupstaðar um göngin; önnur pör fara ekki um Norðfjarðargöng.384 afmörkuð próf, lint/build/IS-ENvafri og raunstaðbundið veður/færð græn.3172eldri geometryId/lengdir/pointIds óbreytt. Eigin PASS/CLOSED undirlotu; eigandi staðfesti „Virkar“ 2026-12-09. Engin ný fullcoverage samkvæmt samþykktu afmörkuðu plani. Maxnýttspápunktabil130,639km sýntíUI; eldri göt standa.51selections/55af56hnit óbreytt.
+Nýjast: [Reyðarfjörður](reydarfjordur-network/cc-report.md):78 nýjar áttir,130 kostir og27IS/EN-heiti. Einn logical veðurpunktur við samþykktan2553START, meðliteral2812START-alias álocalpörum (2,543mmfrávik), nativeZ:null. Engir nýirvegleggir eða stefnuregla. Hreinar localleiðir tilEskifjarðar/Neskaupstaðar; önnurpör beint áR1.497 focused-próf/lint/build/IS-ENvafri ograunlocalhostveður-færðgræn.3300eldri geometryId/lengdir/pointIds óbreytt. Eigin PASS/CLOSED undirlotu; eigandaprófun bíður. Engin nýfullcoverage samkvæmtplani. Maxnýttspápunktabil130,639km sýntíUI; eldri göt standa.51selections/55af56hnit óbreytt.
+
+Fyrri lota: [Eskifjörður](eskifjordur-network/cc-report.md),76 nýjar áttir/128 kostir og26IS/EN-heiti. Einn retained950leggur2834/einn punktur við samþykktan2834END, nativeZ:null. Bein21,172km-leið tilNeskaupstaðar um göngin; önnur pör fara ekki um Norðfjarðargöng.384 afmörkuð próf, lint/build/IS-ENvafri og raunstaðbundið veður/færð græn.3172eldri geometryId/lengdir/pointIds óbreytt. Eigin PASS/CLOSED undirlotu; eigandi staðfesti „Virkar“ 2026-12-09. Engin ný fullcoverage samkvæmt samþykktu afmörkuðu plani. Maxnýttspápunktabil130,639km sýntíUI; eldri göt standa.51selections/55af56hnit óbreytt.
 
 Fyrri lota: [Neskaupstaður](neskaupstadur-network/cc-report.md),74nýjaráttir/126kostir/einnpunktur. Selected2832START=3320END,nativeZ:null;8retained-tier0línur umNorðfjarðargöng,afmörkuð local-MVP-stefnuforsenda1both/5forward. Innrijoints0m/R1mót2,543mm.137focusedpróf,3046eldri identities/lengdir/punktar,lint/build/IS-ENvafri ograunstaðbundin veður/færð græn. Ein fullcoverage5339PASS/2eldriFAILaf5341; sömu2skrár18/18PASS meðcoverageeinangrað,óbreyttpróf/tímamörk. Ekki allgrænfullkeyrsla. Eigin PASS/CLOSED undirlotu; eigandi staðfesti „Þetta virkar“ 2026-12-08. Maxnýttspápunktabil130,639km sýntíUI;eldrigötstanda.51selections/55af56hnitóbreytt.
 
@@ -68,21 +70,21 @@ Fyrri lota: [Skagaströnd](skagastrond-network/cc-report.md),48nýjaráttir/82ko
 | Skagaströnd | skagastrond | Almennur netstaður, báðar áttir við hina36 um vestari74/73aðkomu; austari73gagnabil óleyst |
 | Sauðárkrókur | saudarkrokur | Almennur netstaður, báðar áttir við hina36 um suður75aðkomu |
 | Varmahlíð | varmahlid | Almennur netstaður, báðar áttir við hina36; raw Hringvegsendpoint og bein75leið til Sauðárkróks |
-| Siglufjörður | siglufjordur | Almennur netstaður, báðar áttir við hina38; Strákagöng/Hofsós ogHéðinsfjarðargöng/Dalvík,global100km |
-| Ólafsfjörður | olafsfjordur | Almennur netstaður, báðar áttir við hina38; bein Héðinsfjarðarleið tilSiglufjarðar,báðar aðkomur/global100km |
-| Dalvík | dalvik | Almennur netstaður, báðar áttir við hina38; beinMúlaganga-/Héðinsfjarðarleið,global100km ogsuður82aðkoma |
-| Akureyri | akureyri | Almennur netstaður, báðar áttir við hina38; samþykktur C-endi,82/göng ogglobal100km |
-| Húsavík | husavik | Almennur netstaður, báðar áttir við hina38; Kaldakinn85/Hólasandur87,global100km |
-| Reykjahlíð (Mývatn) | reykjahlid-myvatn | Almennur netstaður, báðar áttir við hina38; samþykkt3566START,Húsavík85/87,global100km |
-| Kópasker | kopasker | Almennur netstaður, báðar áttir við hina38;870suður/Melrakkaslétta,3ringaðkomur/global100km;gisinpunktspá |
-| Raufarhöfn | raufarhofn | Almennur netstaður, báðar áttir við hina38;874suður/Melrakkaslétta870,3hringaðkomur/global100km;gisinpunktspá |
-| Þórshöfn | thorshofn | Almennur netstaður, báðar áttir við hina38;vestur/austur85 og Melrakkaslétta/global100km;gisinpunktspá |
-| Vopnafjörður | vopnafjordur | Almennur netstaður, báðar áttir við hina38;aðkomur umÞórshöfn/Vopnafjarðarheiði/global100km;gisinpunktspá |
-| Egilsstaðir | egilsstadir | Almennur netstaður, báðar áttir við hina38 |
-| Seyðisfjörður | seydisfjordur | Almennur netstaður, báðar áttir við hina38 |
-| Neskaupstaður | neskaupstadur | Almennur netstaður við hina38 íbáðaráttir um Norðfjarðargöng; eigin PASS og samþykki eiganda 2026-12-08 |
-| Eskifjörður | eskifjordur | Innleiddur við hina38 íbáðaráttir; bein Norðfjarðargangaleið tilNeskaupstaðar, R1aðkoma umEskifjarðarveg; eigin PASS og samþykki eiganda 2026-12-09 |
-| Reyðarfjörður | reydarfjordur | Óinnleitt í Frá/Til |
+| Siglufjörður | siglufjordur | Almennur netstaður, báðar áttir við hina39; Strákagöng/Hofsós ogHéðinsfjarðargöng/Dalvík,global100km |
+| Ólafsfjörður | olafsfjordur | Almennur netstaður, báðar áttir við hina39; bein Héðinsfjarðarleið tilSiglufjarðar,báðar aðkomur/global100km |
+| Dalvík | dalvik | Almennur netstaður, báðar áttir við hina39; beinMúlaganga-/Héðinsfjarðarleið,global100km ogsuður82aðkoma |
+| Akureyri | akureyri | Almennur netstaður, báðar áttir við hina39; samþykktur C-endi,82/göng ogglobal100km |
+| Húsavík | husavik | Almennur netstaður, báðar áttir við hina39; Kaldakinn85/Hólasandur87,global100km |
+| Reykjahlíð (Mývatn) | reykjahlid-myvatn | Almennur netstaður, báðar áttir við hina39; samþykkt3566START,Húsavík85/87,global100km |
+| Kópasker | kopasker | Almennur netstaður, báðar áttir við hina39;870suður/Melrakkaslétta,3ringaðkomur/global100km;gisinpunktspá |
+| Raufarhöfn | raufarhofn | Almennur netstaður, báðar áttir við hina39;874suður/Melrakkaslétta870,3hringaðkomur/global100km;gisinpunktspá |
+| Þórshöfn | thorshofn | Almennur netstaður, báðar áttir við hina39;vestur/austur85 og Melrakkaslétta/global100km;gisinpunktspá |
+| Vopnafjörður | vopnafjordur | Almennur netstaður, báðar áttir við hina39;aðkomur umÞórshöfn/Vopnafjarðarheiði/global100km;gisinpunktspá |
+| Egilsstaðir | egilsstadir | Almennur netstaður, báðar áttir við hina39 |
+| Seyðisfjörður | seydisfjordur | Almennur netstaður, báðar áttir við hina39 |
+| Neskaupstaður | neskaupstadur | Almennur netstaður við hina39 íbáðaráttir um Norðfjarðargöng; eigin PASS og samþykki eiganda 2026-12-08 |
+| Eskifjörður | eskifjordur | Innleiddur við hina39 íbáðaráttir; bein Norðfjarðargangaleið tilNeskaupstaðar, R1aðkoma umEskifjarðarveg; eigin PASS og samþykki eiganda 2026-12-09 |
+| Reyðarfjörður | reydarfjordur | Innleiddur við hina39 íbáðaráttir, R1hnútur ogbeinar localleiðir tilEskifjarðar/Neskaupstaðar; eigin PASS; eigandaprófun bíður |
 | Fáskrúðsfjörður | faskrudsfjordur | Óinnleitt í Frá/Til |
 | Djúpivogur | djupivogur | Óinnleitt í Frá/Til |
 | Höfn | hofn | Óinnleitt í Frá/Til |
@@ -90,14 +92,14 @@ Fyrri lota: [Skagaströnd](skagastrond-network/cc-report.md),48nýjaráttir/82ko
 | Kirkjubæjarklaustur | kirkjubaejarklaustur | Óinnleitt í Frá/Til |
 | Vík | vik | Aðeins eldri Reykjavík→Vík |
 | Hvolsvöllur | hvolsvollur | Óinnleitt í Frá/Til |
-| Hella | hella | Almennur netstaður, báðar áttir við hina38 |
-| Selfoss | selfoss | Almennur netstaður, báðar áttir við hina38 |
+| Hella | hella | Almennur netstaður, báðar áttir við hina39 |
+| Selfoss | selfoss | Almennur netstaður, báðar áttir við hina39 |
 | Hveragerði | hveragerdi | Óinnleitt í Frá/Til |
 | Þorlákshöfn | thorlakshofn | Óinnleitt í Frá/Til |
 | Flúðir | fludir | Óinnleitt í Frá/Til |
 | Laugarvatn | laugarvatn | Óinnleitt í Frá/Til |
 
-Ekki loka #493 með þessari töflu eða afmörkuðu svæðis-PASS. Vík og staðirnir 17 halda áfram sem ólokin netþekja; eigandi ræður lokun miðans.
+Ekki loka #493 með þessari töflu eða afmörkuðu svæðis-PASS. Vík og staðirnir 16 halda áfram sem ólokin netþekja; eigandi ræður lokun miðans.
 
 ---
 
