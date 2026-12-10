@@ -1,0 +1,200 @@
+[
+  {
+    "from": "hveragerdi",
+    "to": "reykjavik-raudavatn",
+    "lang": "is",
+    "width": 360,
+    "pass": true,
+    "samePlace": true,
+    "options": 0,
+    "calls": [
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "hveragerdi",
+          "to": "reykjavik-raudavatn"
+        },
+        "status": 200,
+        "selectedOption": "hveragerdi:akureyri:via-akureyri"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "hveragerdi",
+          "to": "reykjavik-raudavatn",
+          "geometryId": "55a86961e4116824ea4748d7ada2d9fe",
+          "option": "hveragerdi:akureyri:via-akureyri"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "hveragerdi:akureyri:via-akureyri",
+        "pointIds": [
+          "hveragerdi-town-route",
+          "hellisheidi-west-route",
+          "raudavatn-route"
+        ]
+      },
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "reykjavik-raudavatn",
+          "to": "hveragerdi"
+        },
+        "status": 200,
+        "selectedOption": "hveragerdi:akureyri:via-akureyri"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "reykjavik-raudavatn",
+          "to": "hveragerdi",
+          "geometryId": "40c4659bc1c4f346dce9fce2e826e7ce",
+          "option": "hveragerdi:akureyri:via-akureyri"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "hveragerdi:akureyri:via-akureyri",
+        "pointIds": [
+          "raudavatn-route",
+          "hellisheidi-east-route",
+          "hveragerdi-town-route"
+        ]
+      }
+    ]
+  },
+  {
+    "from": "hveragerdi",
+    "to": "reydarfjordur",
+    "lang": "en",
+    "width": 1280,
+    "pass": true,
+    "samePlace": true,
+    "options": 2,
+    "calls": [
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "hveragerdi",
+          "to": "reydarfjordur"
+        },
+        "status": 200,
+        "selectedOption": "hveragerdi:reydarfjordur:uncut"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "hveragerdi",
+          "to": "reydarfjordur",
+          "geometryId": "5c48f1cff4ddc1a9c0b6363be3167a39",
+          "option": "hveragerdi:reydarfjordur:uncut"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "hveragerdi:reydarfjordur:uncut",
+        "pointIds": [
+          "hveragerdi-town-route",
+          "selfoss-route",
+          "hvolsvollur-route",
+          "steinar-route",
+          "myrdalssandur-route",
+          "nupsstadur-route",
+          "kirkjubaejarklaustur-route",
+          "fagurholsmyri-route",
+          "hofn-route",
+          "hvalnes-route",
+          "thvotta-route",
+          "djupivogur-route",
+          "breiddalsvik-route",
+          "faskrudsfjordur-route",
+          "reydarfjordur-route"
+        ]
+      },
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "hveragerdi",
+          "to": "reydarfjordur",
+          "option": "hveragerdi:reydarfjordur:n-cut"
+        },
+        "status": 200,
+        "selectedOption": "hveragerdi:reydarfjordur:n-cut"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "hveragerdi",
+          "to": "reydarfjordur",
+          "geometryId": "cb9078a713f37fb8cf094ffa026d5166",
+          "option": "hveragerdi:reydarfjordur:n-cut"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "hveragerdi:reydarfjordur:n-cut",
+        "pointIds": [
+          "hveragerdi-town-route",
+          "hellisheidi-west-route",
+          "borgarnes-kjalarnes-route",
+          "grundartangi-route",
+          "borgarnes-hafnarfjall-route",
+          "nordura-route",
+          "holtavorduheidi-route",
+          "gljufura-route",
+          "blonduos-route",
+          "langidalur-route",
+          "varmahlid-route",
+          "kjalkavegur-route",
+          "oxnadalsheidi-route",
+          "akureyri-route",
+          "ljosavatnsskard-route",
+          "myvatnsheidi-route",
+          "reykjahlid-route",
+          "myvatnsoraefi-route",
+          "biskupshals-route",
+          "haereksstadir-route",
+          "fellabaer-route",
+          "egilsstadir-route",
+          "fagridalur-route",
+          "reydarfjordur-route"
+        ]
+      },
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "reydarfjordur",
+          "to": "hveragerdi"
+        },
+        "status": 200,
+        "selectedOption": "hveragerdi:reydarfjordur:uncut"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "reydarfjordur",
+          "to": "hveragerdi",
+          "geometryId": "5cc223a0edce875f816cd325d623a75e",
+          "option": "hveragerdi:reydarfjordur:uncut"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "hveragerdi:reydarfjordur:uncut",
+        "pointIds": [
+          "reydarfjordur-route",
+          "faskrudsfjordur-route",
+          "breiddalsvik-route",
+          "djupivogur-route",
+          "thvotta-route",
+          "hvalnes-route",
+          "hofn-route",
+          "fagurholsmyri-route",
+          "kirkjubaejarklaustur-route",
+          "nupsstadur-route",
+          "myrdalssandur-route",
+          "steinar-route",
+          "hvolsvollur-route",
+          "selfoss-route",
+          "hveragerdi-town-route"
+        ]
+      }
+    ]
+  }
+]

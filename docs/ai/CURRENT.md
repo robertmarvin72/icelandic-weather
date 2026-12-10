@@ -4,21 +4,32 @@ Task: ticket-493
 Stage: CLOSED
 
 Task directory:
-docs/ai/tasks/ticket-493/hvolsvollur-network/
+docs/ai/tasks/ticket-493/hveragerdi-network/
 
 Prompt review:
-docs/ai/tasks/ticket-493/hvolsvollur-network/prompt-review.md
+docs/ai/tasks/ticket-493/hveragerdi-network/prompt-review.md
 
 Approved prompt:
-docs/ai/tasks/ticket-493/hvolsvollur-network/approved-prompt-v1.md
+docs/ai/tasks/ticket-493/hveragerdi-network/approved-prompt-v1.md
 
 CC report:
-docs/ai/tasks/ticket-493/hvolsvollur-network/cc-report.md
+docs/ai/tasks/ticket-493/hveragerdi-network/cc-report.md
 
 Result review:
-docs/ai/tasks/ticket-493/hvolsvollur-network/result-review.md
+docs/ai/tasks/ticket-493/hveragerdi-network/result-review.md
 
 ## Current handoff
+
+2026-12-10: Eigandi staðfesti Hveragerðis-lotuna: „Virkar“. Samþykki skráð; undirlotan helst CLOSED og er tilbúin fyrir commit hjá eiganda. Prófanir og takmarkanir standa; #493 opið. Ekkert stage/commit/push/deploy/GitHub framkvæmt.
+
+2026-12-10: Hveragerði eigin PASS/CLOSED samkvæmt eigandaheimild;ekki óháðJonesyreview.92áttir/158kostir/42IS-ENheiti,selected2135END/nativeZ34.298,36807forwardhringtorg/engin nýbrú/policy.961/961próf í10skrám PASS,14áhættuprófendurkeyrðPASS;4312eldri identities/lengdir/pointIdsóbreytt í31fjölskyldu,exit0. Lint/build/IS360-EN1280vafri/raunlocalhostveður-færðgræn.48UI/47almennir;af56eru46almennir,Víkfixed,9ekkiUI+Flókalundurutan56. Maxnýspápunktabil158.822kmsýntíUI. EigandaprófunbíðurHveragerði↔Selfoss/Reykjavík/Reyðarfjörður(báðir),valfrjálstEgilsstaðir(báðir). #493opið. Enginfullcoverage/ekkertGit-GitHub.
+
+2026-12-10: Hveragerði CC_COMPLETE.92áttir/158kostir/42IS-ENheiti.961/961próf í10skrám PASS(331+630),14áhættuprófendurkeyrðPASS.4312eldri geometryId/lengdir/pointIdsóbreytt í31fjölskyldu,exit0. Lint/build/IS360-EN1280vafri/raunlocalhostveður-færðgræn. Skýrsla tilbúin íeiginlokaúttekt;enginfullcoverage/ekkertGit-GitHub.
+
+2026-12-10: Hveragerði innleitt92áttir/158kostir/42IS-ENheiti. Selected2135END/nativeZ34.298,36807forwardhringtorgsbogar/engin nýbrú/policy.331/331próf í4skrám PASS,14áhættuprófendurkeyrðPASS. Lint/build/IS360-EN1280vafri/raunlocalhostveður-færðgræn.4312eldriidentityregression ogsharedprófbíða;enginnlokaPASSenn. Enginfullcoverage/ekkertGit-GitHub.
+
+2026-12-10: Eigandi heimilar Hveragerði/Codexframkvæmd og eigin úttekt.92áttir,selected2135END/nativeZ34.298;literal36807hringtorgstengir2117ánnýrrarbrúar/policy. Approved-v1 varðveitt/READY_FOR_CC staðfest;enginJonesy-samþykkt/Git/GitHub.
+
 
 2026-12-10: Eigandi staðfesti Hvolsvallar-lotuna: „Virkar“. Samþykki skráð; undirlotan helst CLOSED og er tilbúin fyrir commit hjá eiganda. Prófanir og takmarkanir standa; #493 opið. Ekkert stage/commit/push/deploy/GitHub framkvæmt.
 

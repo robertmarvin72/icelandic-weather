@@ -1,0 +1,308 @@
+{
+ "ringNode": {
+  "sourceId": 2135,
+  "tier": 2,
+  "vertexIndex": 6,
+  "vertices": 7,
+  "nativeX": 392703.5,
+  "nativeY": 389865.057,
+  "nativeZ": 34.298,
+  "touching": [
+   {
+    "sourceId": 2135,
+    "vertexIndex": 6,
+    "of": 7,
+    "idbutur": 902030037,
+    "name": "Selfoss-Hveragerði",
+    "tier": 2
+   },
+   {
+    "sourceId": 36807,
+    "vertexIndex": 0,
+    "of": 6,
+    "idbutur": 902030037,
+    "name": "Selfoss-Hveragerði",
+    "tier": 2
+   },
+   {
+    "sourceId": 36807,
+    "vertexIndex": 5,
+    "of": 6,
+    "idbutur": 902030037,
+    "name": "Selfoss-Hveragerði",
+    "tier": 2
+   }
+  ],
+  "idbutur": 902030037,
+  "name": "Selfoss-Hveragerði",
+  "literalJoinWith36807Vertex0": true
+ },
+ "projGapMm": 2.4765205631902796,
+ "nearOld": [
+  {
+   "id": "hellisheidi-west-route",
+   "km": 6.124796615241134,
+   "sourceId": 2134,
+   "nativeZ": 0
+  },
+  {
+   "id": "hellisheidi-east-route",
+   "km": 6.132820491536087,
+   "sourceId": 2117,
+   "nativeZ": 0
+  },
+  {
+   "id": "selfoss-route",
+   "km": 11.276713716442346,
+   "sourceId": 2138,
+   "nativeZ": 16.877
+  },
+  {
+   "id": "raudavatn-route",
+   "km": 30.09056063394019,
+   "sourceId": 1436,
+   "nativeZ": 0
+  },
+  {
+   "id": "hella-route",
+   "km": 42.7343812391918,
+   "sourceId": 3591,
+   "nativeZ": 28.6819
+  },
+  {
+   "id": "hvolsvollur-route",
+   "km": 42.76042066445991,
+   "sourceId": 3638,
+   "nativeZ": 28.638
+  },
+  {
+   "id": "grundartangi-route",
+   "km": 49.214100763333384,
+   "sourceId": 3794,
+   "nativeZ": 0
+  }
+ ],
+ "ownerEnd": [
+  -21.19270972,
+  63.99538228,
+  34.298
+ ],
+ "samples": [
+  {
+   "from": "hveragerdi",
+   "to": "kirkjubaejarklaustur-2313END",
+   "policies": [
+    {
+     "policy": "uncut",
+     "status": "geometry_only",
+     "lengthM": 210769.52340570302,
+     "reason": null
+    },
+    {
+     "policy": "n-cut",
+     "status": "geometry_only",
+     "lengthM": 1070337.9200180548,
+     "reason": null
+    }
+   ]
+  },
+  {
+   "from": "kirkjubaejarklaustur-2313END",
+   "to": "hveragerdi",
+   "policies": [
+    {
+     "policy": "uncut",
+     "status": "geometry_only",
+     "lengthM": 210802.56005092754,
+     "reason": null
+    },
+    {
+     "policy": "n-cut",
+     "status": "geometry_only",
+     "lengthM": 1070496.5073638866,
+     "reason": null
+    }
+   ]
+  },
+  {
+   "from": "hveragerdi",
+   "to": "hofn-3652END",
+   "policies": [
+    {
+     "policy": "uncut",
+     "status": "geometry_only",
+     "lengthM": 391636.83020189387,
+     "reason": null
+    },
+    {
+     "policy": "n-cut",
+     "status": "geometry_only",
+     "lengthM": 889465.8665952836,
+     "reason": null
+    }
+   ]
+  },
+  {
+   "from": "hofn-3652END",
+   "to": "hveragerdi",
+   "policies": [
+    {
+     "policy": "uncut",
+     "status": "geometry_only",
+     "lengthM": 391671.63369968714,
+     "reason": null
+    },
+    {
+     "policy": "n-cut",
+     "status": "geometry_only",
+     "lengthM": 889624.4539411158,
+     "reason": null
+    }
+   ]
+  },
+  {
+   "from": "hveragerdi",
+   "to": "egilsstadir",
+   "policies": [
+    {
+     "policy": "uncut",
+     "status": "geometry_only",
+     "lengthM": 632811.9085508562,
+     "reason": null
+    },
+    {
+     "policy": "n-cut",
+     "status": "geometry_only",
+     "lengthM": 648290.7882463213,
+     "reason": null
+    }
+   ]
+  },
+  {
+   "from": "egilsstadir",
+   "to": "hveragerdi",
+   "policies": [
+    {
+     "policy": "uncut",
+     "status": "geometry_only",
+     "lengthM": 632846.7120486494,
+     "reason": null
+    },
+    {
+     "policy": "n-cut",
+     "status": "geometry_only",
+     "lengthM": 648449.375592153,
+     "reason": null
+    }
+   ]
+  },
+  {
+   "from": "hveragerdi",
+   "to": "reykjavik-raudavatn",
+   "policies": [
+    {
+     "policy": "uncut",
+     "status": "geometry_only",
+     "lengthM": 32922.57508247264,
+     "reason": null
+    },
+    {
+     "policy": "n-cut",
+     "status": "geometry_only",
+     "lengthM": 1248357.0045389878,
+     "reason": null
+    }
+   ]
+  },
+  {
+   "from": "reykjavik-raudavatn",
+   "to": "hveragerdi",
+   "policies": [
+    {
+     "policy": "uncut",
+     "status": "geometry_only",
+     "lengthM": 32906.9110220804,
+     "reason": null
+    },
+    {
+     "policy": "n-cut",
+     "status": "geometry_only",
+     "lengthM": 1248217.5566305565,
+     "reason": null
+    }
+   ]
+  },
+  {
+   "from": "hveragerdi",
+   "to": "selfoss",
+   "policies": [
+    {
+     "policy": "uncut",
+     "status": "geometry_only",
+     "lengthM": 12133.01247153589,
+     "reason": null
+    },
+    {
+     "policy": "n-cut",
+     "status": "geometry_only",
+     "lengthM": 1268958.26587484,
+     "reason": null
+    }
+   ]
+  },
+  {
+   "from": "selfoss",
+   "to": "hveragerdi",
+   "policies": [
+    {
+     "policy": "uncut",
+     "status": "geometry_only",
+     "lengthM": 12179.234420130317,
+     "reason": null
+    },
+    {
+     "policy": "n-cut",
+     "status": "geometry_only",
+     "lengthM": 1269128.271671473,
+     "reason": null
+    }
+   ]
+  },
+  {
+   "from": "hveragerdi",
+   "to": "hella",
+   "policies": [
+    {
+     "policy": "uncut",
+     "status": "geometry_only",
+     "lengthM": 47829.55402698412,
+     "reason": null
+    },
+    {
+     "policy": "n-cut",
+     "status": "geometry_only",
+     "lengthM": 1233314.5944307598,
+     "reason": null
+    }
+   ]
+  },
+  {
+   "from": "hella",
+   "to": "hveragerdi",
+   "policies": [
+    {
+     "policy": "uncut",
+     "status": "geometry_only",
+     "lengthM": 47825.41186962185,
+     "reason": null
+    },
+    {
+     "policy": "n-cut",
+     "status": "geometry_only",
+     "lengthM": 1233438.107840951,
+     "reason": null
+    }
+   ]
+  }
+ ]
+}

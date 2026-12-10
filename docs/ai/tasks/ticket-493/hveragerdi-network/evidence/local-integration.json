@@ -1,0 +1,74 @@
+[
+  {
+    "from": "hveragerdi",
+    "to": "selfoss",
+    "geometryStatus": 200,
+    "dataStatus": 200,
+    "option": "hveragerdi:akureyri:via-akureyri",
+    "lengthM": 12133.01247153589,
+    "forecast": true,
+    "road": true,
+    "points": [
+      "hveragerdi-town-route",
+      "selfoss-route"
+    ]
+  },
+  {
+    "from": "hveragerdi",
+    "to": "reykjavik-raudavatn",
+    "geometryStatus": 200,
+    "dataStatus": 200,
+    "option": "hveragerdi:akureyri:via-akureyri",
+    "lengthM": 32922.57508247264,
+    "forecast": true,
+    "road": true,
+    "points": [
+      "hveragerdi-town-route",
+      "hellisheidi-west-route",
+      "raudavatn-route"
+    ]
+  },
+  {
+    "from": "hveragerdi",
+    "to": "hvolsvollur",
+    "geometryStatus": 200,
+    "dataStatus": 200,
+    "option": "hveragerdi:hvolsvollur:uncut",
+    "lengthM": 60376.16930155772,
+    "forecast": true,
+    "road": true,
+    "points": [
+      "hveragerdi-town-route",
+      "selfoss-route",
+      "hvolsvollur-route",
+      "hvolsvollur-town-route"
+    ]
+  },
+  {
+    "from": "hveragerdi",
+    "to": "reydarfjordur",
+    "geometryStatus": 200,
+    "dataStatus": 200,
+    "option": "hveragerdi:reydarfjordur:uncut",
+    "lengthM": 603344.3840197362,
+    "forecast": true,
+    "road": true,
+    "points": [
+      "hveragerdi-town-route",
+      "selfoss-route",
+      "hvolsvollur-route",
+      "steinar-route",
+      "myrdalssandur-route",
+      "nupsstadur-route",
+      "kirkjubaejarklaustur-route",
+      "fagurholsmyri-route",
+      "hofn-route",
+      "hvalnes-route",
+      "thvotta-route",
+      "djupivogur-route",
+      "breiddalsvik-route",
+      "faskrudsfjordur-route",
+      "reydarfjordur-route"
+    ]
+  }
+]

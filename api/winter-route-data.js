@@ -1,3 +1,4 @@
+import { isHveragerdiPair, isValidHveragerdiOption, resolveHveragerdiGeometry, hveragerdiForecastPoints } from "./_lib/winterRoute/hveragerdiNetworkRoute.js";
 import { isHvolsvollurPair, isValidHvolsvollurOption, resolveHvolsvollurGeometry, hvolsvollurForecastPoints } from "./_lib/winterRoute/hvolsvollurNetworkRoute.js";
 import { isHofnPair, isValidHofnOption, resolveHofnGeometry, hofnForecastPoints } from "./_lib/winterRoute/hofnNetworkRoute.js";
 import { isKirkjubaejarklausturPair, isValidKirkjubaejarklausturOption, resolveKirkjubaejarklausturGeometry, kirkjubaejarklausturForecastPoints } from "./_lib/winterRoute/kirkjubaejarklausturNetworkRoute.js";
@@ -328,6 +329,7 @@ export default async function handler(req, res) {
     }
 
     if (isBildudalurPair(from,to) && !isValidBildudalurOption(rawOption)) return res.status(400).json({error:"invalid_option",field:"option"});
+    if (isHveragerdiPair(from,to) && !isValidHveragerdiOption(rawOption)) return res.status(400).json({error:"invalid_option",field:"option"});
     if (isHvolsvollurPair(from,to) && !isValidHvolsvollurOption(rawOption)) return res.status(400).json({error:"invalid_option",field:"option"});
     if (isSkaftafellPair(from,to) && !isValidSkaftafellOption(rawOption)) return res.status(400).json({error:"invalid_option",field:"option"});
     if (isKirkjubaejarklausturPair(from,to) && !isValidKirkjubaejarklausturOption(rawOption)) return res.status(400).json({error:"invalid_option",field:"option"});
@@ -417,6 +419,13 @@ export default async function handler(req, res) {
       if(geo.ok) {
         cacheKey = `winter-route-data:bildudalur:${from}|${to}|${rawOption}|${geo.geometryId}`;
         displayPoints = bildudalurForecastPoints(geo.pointIds);
+        canonicalPoints = [...displayPoints].sort((a,b)=>a.id.localeCompare(b.id));
+      }
+    } else if (isHveragerdiPair(from,to)) {
+      geo = resolveHveragerdiGeometry(from,to,rawOption);
+      if(geo.ok) {
+        cacheKey = `winter-route-data:hveragerdi:${from}|${to}|${rawOption}|${geo.geometryId}`;
+        displayPoints = hveragerdiForecastPoints(geo.pointIds,from,to);
         canonicalPoints = [...displayPoints].sort((a,b)=>a.id.localeCompare(b.id));
       }
     } else if (isHvolsvollurPair(from,to)) {
@@ -751,6 +760,7 @@ export default async function handler(req, res) {
       sudavikVersion: geo.sudavikVersion,
       bolungarvikVersion: geo.bolungarvikVersion,
       bildudalurVersion: geo.bildudalurVersion,
+      hveragerdiVersion: geo.hveragerdiVersion,
       hvolsvollurVersion: geo.hvolsvollurVersion,
       skaftafellVersion: geo.skaftafellVersion,
       kirkjubaejarklausturVersion: geo.kirkjubaejarklausturVersion,
