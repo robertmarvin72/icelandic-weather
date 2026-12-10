@@ -1026,6 +1026,121 @@ describe("WinterRoute page", () => {
 
   });
 
+  // Ticket #509 -- "select the whole name on the first focus of a session"
+  // behavior in PlaceField. jsdom has no real layout, so it cannot prove a
+  // native click actually repositions the caret at the clicked coordinate
+  // -- that part is proven separately in real Chromium (see
+  // docs/ai/tasks/ticket-509/evidence). What jsdom CAN prove
+  // deterministically: (1) setSelectionRange(0, length) is really applied
+  // on EVERY focus, pointer-caused or not, (2) the one-shot mouseup
+  // defense only arms when a mousedown on this input caused the focus
+  // (the v2 fix for V1, found by Jonesy's result-review in real Chromium:
+  // arming unconditionally swallowed the user's next, unrelated click
+  // after a Tab/label/programmatic focus), and (3) typing/blur disarms it
+  // so it can never fire stale. There is no separate touchend defense
+  // (A1, removed) -- see the comment above PlaceField's refs for why the
+  // real touch sequence makes it unreachable on the first tap anyway.
+  describe("Ticket #509 — PlaceField selects the whole name on a new focus session", () => {
+    it("V1 regression: focus with NO preceding mousedown (Tab/label/programmatic) selects the whole name but does NOT arm the mouseup defense", async () => {
+      vi.stubGlobal("fetch", vi.fn());
+      render(<MemoryRouter initialEntries={["/winter-route"]}><WinterRoute /></MemoryRouter>);
+
+      const fromInput = await screen.findByLabelText(translations.is.winterRouteFromLabel);
+      expect(fromInput.value).toBe("Reykjavík (Rauðavatn)");
+      fireEvent.focus(fromInput); // no mousedown first -- Tab/label/el.focus()
+      expect(fromInput.selectionStart).toBe(0);
+      expect(fromInput.selectionEnd).toBe(fromInput.value.length);
+
+      // The very next click (a separate, later gesture) must move the
+      // caret on its FIRST try -- this is the bug: it used to be
+      // defaultPrevented here, requiring a second click.
+      fromInput.setSelectionRange(3, 3);
+      const mouseUp = fireEvent.mouseUp(fromInput);
+      expect(mouseUp).toBe(true); // NOT defaultPrevented -- not armed
+      expect(fromInput.selectionStart).toBe(3);
+      expect(fromInput.selectionEnd).toBe(3);
+    });
+
+    it("the mousedown->focus->mouseup click sequence keeps the selection (first mouseup is defended), but a later click in the same session moves the caret normally", async () => {
+      vi.stubGlobal("fetch", vi.fn());
+      render(<MemoryRouter initialEntries={["/winter-route"]}><WinterRoute /></MemoryRouter>);
+
+      const fromInput = await screen.findByLabelText(translations.is.winterRouteFromLabel);
+      // Real click order: mousedown fires focus, THEN mouseup -- the mouseup
+      // that would otherwise collapse the just-applied selection to the
+      // click point.
+      fireEvent.mouseDown(fromInput);
+      fireEvent.focus(fromInput);
+      expect(fromInput.selectionStart).toBe(0);
+      expect(fromInput.selectionEnd).toBe(fromInput.value.length);
+      const firstMouseUp = fireEvent.mouseUp(fromInput);
+      expect(firstMouseUp).toBe(false); // defaultPrevented -- the guard fired
+
+      // A second, later click within the SAME session (no intervening
+      // blur/focus) must not re-defend -- the user is now free to move the
+      // caret or select part of the text. (jsdom can't move the caret by
+      // click coordinate itself, so this simulates the caret having moved
+      // and asserts the guard no longer fights it.)
+      fireEvent.mouseDown(fromInput);
+      fromInput.setSelectionRange(3, 3);
+      const secondMouseUp = fireEvent.mouseUp(fromInput);
+      expect(secondMouseUp).toBe(true); // not defaultPrevented this time
+      expect(fromInput.selectionStart).toBe(3);
+      expect(fromInput.selectionEnd).toBe(3);
+    });
+
+    it("a mousedown on an already-focused input (no new focus event) does not leak into a later, unrelated focus", async () => {
+      vi.stubGlobal("fetch", vi.fn());
+      render(<MemoryRouter initialEntries={["/winter-route"]}><WinterRoute /></MemoryRouter>);
+
+      const fromInput = await screen.findByLabelText(translations.is.winterRouteFromLabel);
+      fireEvent.mouseDown(fromInput);
+      fireEvent.focus(fromInput); // session starts, pointerDownRef consumed
+      fireEvent.mouseUp(fromInput); // defended + pointerDownRef cleared
+
+      // Click again while already focused -- mousedown fires, but no new
+      // focus event (the input already had it), so pointerDownRef must
+      // not still be sitting true from some earlier, unrelated mousedown.
+      fireEvent.mouseDown(fromInput);
+      fireEvent.blur(fromInput); // leaves pointerDownRef/selectArmedRef cleared
+      fireEvent.focus(fromInput); // a later, unrelated focus (e.g. Tab back in)
+      const mouseUp = fireEvent.mouseUp(fromInput);
+      expect(mouseUp).toBe(true); // must NOT be defended -- this focus had no mousedown of its own
+    });
+
+    it("typing right after a mousedown-caused focus overwrites the selection and disarms the guard, so a later mouseup never re-fights an unrelated click", async () => {
+      vi.stubGlobal("fetch", vi.fn());
+      render(<MemoryRouter initialEntries={["/winter-route"]}><WinterRoute /></MemoryRouter>);
+
+      const fromInput = await screen.findByLabelText(translations.is.winterRouteFromLabel);
+      fireEvent.mouseDown(fromInput);
+      fireEvent.focus(fromInput);
+      fireEvent.change(fromInput, { target: { value: "isafjordur" } });
+      expect(fromInput.value).toBe("isafjordur");
+
+      const mouseUpAfterTyping = fireEvent.mouseUp(fromInput);
+      expect(mouseUpAfterTyping).toBe(true); // disarmed by typing -- not defaultPrevented
+    });
+
+    it("blurring and focusing again (via mousedown) starts a brand-new session that re-arms the defense", async () => {
+      vi.stubGlobal("fetch", vi.fn());
+      render(<MemoryRouter initialEntries={["/winter-route"]}><WinterRoute /></MemoryRouter>);
+
+      const fromInput = await screen.findByLabelText(translations.is.winterRouteFromLabel);
+      fireEvent.mouseDown(fromInput);
+      fireEvent.focus(fromInput);
+      fireEvent.mouseUp(fromInput); // consumes the guard for this session
+      fireEvent.blur(fromInput);
+
+      fireEvent.mouseDown(fromInput);
+      fireEvent.focus(fromInput); // new session
+      expect(fromInput.selectionStart).toBe(0);
+      expect(fromInput.selectionEnd).toBe(fromInput.value.length);
+      const mouseUp = fireEvent.mouseUp(fromInput);
+      expect(mouseUp).toBe(false); // defended again, fresh session
+    });
+  });
+
   // Ticket #503 — the first B<->H (Búðardalur<->Hólmavík) weather/road
   // data binding, layered under a confirmed geometry_only result.
   describe("Ticket #503 — Búðardalur<->Hólmavík weather/road data", () => {

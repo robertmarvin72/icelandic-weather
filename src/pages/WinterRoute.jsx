@@ -337,6 +337,38 @@ function PlaceField({ idPrefix, label, searchLabel, noResultsText, value, onChan
   // only an actual keystroke narrows it.
   const [filtering, setFiltering] = useState(false);
 
+  // Ticket #509 -- select the whole displayed name on the FIRST focus of a
+  // session (mouse/touch/Tab), without re-selecting on every later
+  // click/render/keystroke within that same session. `inputRef` lets us
+  // apply a real DOM selection (React doesn't expose one). The actual
+  // selection (`setSelectionRange`) always happens on every focus,
+  // including Tab/label-click/programmatic `el.focus()` -- but the
+  // one-shot mouseup defense below must NOT always arm.
+  //
+  // V1 bug (Jonesy result-review, found in real Chromium, not jsdom):
+  // arming `selectArmedRef` on every focus meant that after a NON-pointer
+  // focus (Tab, a <label> click, `el.focus()`) there is no matching
+  // mouseup/touchend to consume it, so the user's NEXT, unrelated click
+  // got its mouseup wrongly `preventDefault()`-ed, swallowing the caret
+  // move. `pointerDownRef` fixes this: it's set only by `onMouseDown` on
+  // THIS input, and consumed (read into `selectArmedRef`, then cleared)
+  // the moment `onFocus` runs -- so the defense arms only for the click/
+  // tap gesture that is still in flight when focus fires, never for a
+  // focus that arrived some other way, and never for a later, separate
+  // click. Cleared on `onMouseUp`/`onBlur` too so a click on an
+  // already-focused input (no new focus event to consume it) can't leave
+  // it armed for some unrelated later focus.
+  //
+  // No separate touchend defense (A1, removed per Jonesy/Ripley): the
+  // real Chromium touch sequence is touchstart -> touchend -> mousedown
+  // -> focus -> mouseup -> click -- focus (and thus arming) only happens
+  // AFTER touchend, so a touchend handler here could never defend the
+  // first tap anyway; the synthesized mousedown/mouseup that follows
+  // touchend is what `onMouseDown`/`onMouseUp` already cover.
+  const inputRef = useRef(null);
+  const selectArmedRef = useRef(false);
+  const pointerDownRef = useRef(false);
+
   // Re-sync the displayed text to the CONFIRMED place whenever it changes
   // from outside this keystroke (a real selection here, or an external
   // reset such as the swap button) -- never a reaction to the user's own
@@ -460,6 +492,7 @@ function PlaceField({ idPrefix, label, searchLabel, noResultsText, value, onChan
       <div className="relative mt-1">
         <input
           id={inputId}
+          ref={inputRef}
           type="text"
           role="combobox"
           aria-expanded={open}
@@ -469,8 +502,29 @@ function PlaceField({ idPrefix, label, searchLabel, noResultsText, value, onChan
           placeholder={searchLabel}
           value={query}
           data-selected-place-id={value}
-          onFocus={() => setOpen(true)}
+          onMouseDown={() => {
+            pointerDownRef.current = true;
+          }}
+          onFocus={() => {
+            setOpen(true);
+            const el = inputRef.current;
+            if (el) el.setSelectionRange(0, el.value.length);
+            // Only arm the one-shot mouseup defense when a mousedown on
+            // THIS input is what caused this focus (#509 V1 fix) -- see
+            // the comment above the refs for why Tab/label/programmatic
+            // focus must select the name but never arm it.
+            selectArmedRef.current = pointerDownRef.current;
+            pointerDownRef.current = false;
+          }}
+          onMouseUp={(e) => {
+            pointerDownRef.current = false;
+            if (selectArmedRef.current) {
+              selectArmedRef.current = false;
+              e.preventDefault();
+            }
+          }}
           onChange={(e) => {
+            selectArmedRef.current = false;
             setQuery(e.target.value);
             setOpen(true);
             setFiltering(true);
@@ -478,6 +532,8 @@ function PlaceField({ idPrefix, label, searchLabel, noResultsText, value, onChan
           }}
           onKeyDown={handleKeyDown}
           onBlur={() => {
+            selectArmedRef.current = false;
+            pointerDownRef.current = false;
             if (open) revert();
           }}
           autoComplete="off"

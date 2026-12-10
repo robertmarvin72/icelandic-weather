@@ -1,24 +1,45 @@
 # Current AI Task
 
-Task: ticket-493
+Task: ticket-509
 Stage: CLOSED
 
 Task directory:
-docs/ai/tasks/ticket-493/vik-network/
+docs/ai/tasks/ticket-509/
 
 Prompt review:
-docs/ai/tasks/ticket-493/vik-network/prompt-review.md
+docs/ai/tasks/ticket-509/prompt-review.md
 
 Approved prompt:
-docs/ai/tasks/ticket-493/vik-network/approved-prompt-v1.md
+docs/ai/tasks/ticket-509/approved-prompt-v2.md
 
 CC report:
-docs/ai/tasks/ticket-493/vik-network/cc-report.md
+docs/ai/tasks/ticket-509/cc-report.md
 
 Result review:
-docs/ai/tasks/ticket-493/vik-network/result-review.md
+docs/ai/tasks/ticket-509/result-review.md
 
 ## Current handoff
+
+2026-12-10: Ripley lokaálit v2 PASS/CLOSED fyrir framkvæmd #509. V1 leyst, A1 valkvæð einföldun tekin; sjálfstæð WinterRoute/Fixed próf 142/142 PASS. Native Chromium 17/17 og báðir reitir staðfest af Jonesy/CC; lint/build eignuð CC. N1/N2 valkvæð, engin aukalota. Raunveruleg iPhone Safari/Android Chrome handprófun bíður eiganda; #509 áfram opið þar til eigandi yfirfer hana/takmörk og velur lokun. Engin Git/GitHub-aðgerð.
+2026-12-10: CC_COMPLETE (v2-lagfæring). V1 (Jonesy result-review) leyst: selectArmedRef vopnast nu aðeins þegar pointerDownRef (sett á onMouseDown á input) var true við fókus -- Tab/label/el.focus() velja heitið áfram (setSelectionRange á öllum fókus óbreytt) en vopna ekki vörn fyrir ótengdan næsta smell framar. pointerDownRef hreinsað í onMouseUp/onBlur svo það smitist ekki milli lota. onTouchEnd fjarlægt (A1, tekið): staðfest með atburðaskráningu í raunverulegum Chromium (evidence/browser-v2/debug-touch.mjs) að raunröð er touchstart->touchend->mousedown->focus->mouseup->click -- touchend-vörn var aldrei virk á fyrsta tap. 5 jsdom-próf (1 nýtt V1-regression, 1 nýtt um að pointerDownRef smitist ekki milli lota, touchend-prófið fjarlægt); 142/142 (102+40) og lint/build grænt. 17/17 ný raunveruleg Chromium-próf PASS (evidence/browser-v2): fyrri 9 óbreytt + 4 nýjar regression-sviðsmyndir (Shift+Tab/label-smellur/el.focus()/snerting el.focus() -> einn smellur/tap færir bendil á fyrstu tilraun). Ein umhverfistakmörkun skjalfest: headless Chromium endursköpun tap-at-coordinate færir ekki bendil í hreinum native input án appkóða (debug-plain-input.mjs) -- notað defaultPrevented-merki í stað bendilstöðu fyrir þá einu sviðsmynd. iOS Safari/Android Chrome enn óbreytt handprófunarbeiðni fyrir eiganda í cc-report.md v2-kafla. Engin breyting utan PlaceField/eigin prófa/sönnunargagna. Ekkert stage/commit/push/deploy/GitHub; #509 ekki lokað. Næst Jonesy result-review á þessari lagfæringu, fyrra REVISE varðveitt.
+
+2026-12-10: CC_IN_PROGRESS (v2-lagfæring). Framkvæmd samkvæmt ticket-509/approved-prompt-v2.md, fyrir appbreytingu: laga V1 (Jonesy result-review) -- selectArmedRef vopnast nu aðeins þegar fókus kemur úr mousedown-gjörningi á sama input (pointerDownRef), ekki við allan fókus; Tab/label/programmatic focus velja heitið áfram en vopna ekki vörn fyrir ótengdan næsta smell. onTouchEnd fjarlægt (A1, mælt af Jonesy: raunröð í Chromium er touchstart->touchend->mousedown->focus->mouseup->click, svo touchend-vörnin var óvirk á fyrsta tap -- onMouseUp (hermdir músaratburðir) ver snertinguna). Engin appbreyting fyrr en þetta er skráð.
+
+
+2026-12-10: Eigandi heimilar eina afmarkaða V1-lagfæringarlotu eftir review-checkpoint: „Já, undirbúðu þessa lagfæringarlotu.“ Ripley gaf út approved-prompt-v2.md samkvæmt V1 í Jonesy/Ripley result-review; engin ný Jonesy-promptsamþykkt fullyrt. CURRENT → READY_FOR_CC. CC á næsta leik með „Prompt approved“; laga aðeins ofvíða vopnun eftir Tab/label/focus og bæta við regression-prófum, A1 valkvætt. Fyrri prompt/skýrslur varðveitt, engin appbreyting/Git hér.
+
+2026-12-10: Ripley lokaálit REVISE eftir Jonesy result-review: V1, fyrsta smell/tap eftir Tab/label/programmatic fókus er gleypt vegna óskilyrtrar onFocus-vopnunar. Kóðaskoðun staðfest, native-endursköpun eignuð Jonesy. Kjarnahegðun virkar; minnstu V1-lagfæringu/prófum lýst í result-review.md. Eftir tvær prompt-umferðir og result-review bíður frekari sjálfvirk review/keyrsla eigandaákvörðunar samkvæmt README-checkpoint. Enginn nýr execution-prompt, CURRENT helst CC_COMPLETE; engin appbreyting/Git. #509 opið.
+2026-12-10: CC_COMPLETE. PlaceField (src/pages/WinterRoute.jsx) velur nu allt staðfesta heitið við fyrsta fókus hverrar lotu (setSelectionRange á onFocus), varið með onMouseUp/onTouchEnd gegn mousedown/focus/mouseup/touchend-rununni sem annars fellir valið niður -- staðfest sem raunverulegt vandamál í Chromium áður en vörnin var bætt við, ekki tilgátuáhætta. Afvopnað við innslátt/blur svo síðari smellur/tap í sömu lotu færir bendil eðlilega; ný lota eftir blur endurvopnar. 5 ný jsdom-markviss próf (WinterRoute.test.jsx, "Ticket #509"); 102/102 og 40/40 (Fixed) PASS, lint/build grænt. 9/9 raunveruleg Chromium-próf PASS (docs/ai/tasks/ticket-509/evidence/browser): skjáborðssmellur, Tab (staðfest DOM-röð From->swap->To), 360px EN touch-tap. iOS Safari/Android Chrome ekki raunprófað -- handprófunarbeiðni fyrir eiganda í cc-report.md. Engin breyting utan PlaceField/eigin prófa. Ekkert stage/commit/push/deploy/GitHub; #509 ekki lokað.
+
+2026-12-10: CC_IN_PROGRESS. Framkvæmd #509 hafin samkvæmt ticket-509/approved-prompt-v1.md: lesi PlaceField og tengd próf fyrst. Breyting í vinnslu: velja allt staðfesta heitið við fyrsta fókus hvers lotu (mús/Tab/snerting), varið gegn mousedown/focus/mouseup/touchend rununni sem annars fellir valið niður, afvopnað við innslátt/blur svo næsti smellur í sömu lotu virki eðlilega. Engin breyting á routing/gögnum/þekju/scoring/Free-Pro/API.
+
+
+2026-12-10: Vistað Jonesy review v2 staðfest: APPROVED, B1/B2 leyst og N1–N3 felld inn. Ripley gaf út approved-prompt-v1.md úr v2; CURRENT → READY_FOR_CC. CC á næsta leik með „Prompt approved“. Engin app-innleiðing eða Git-aðgerð hér.
+
+2026-12-10: Jonesy prompt v1 REVISE (B1/B2). Ripley bætti sjálfstæðu v2 við prompt-review.md, felldi einnig inn N1–N3. V2 bíður Jonesy-review; Stage PROMPT_REVIEW áfram, ekkert approved-prompt eða execution. Engin appbreyting/Git-aðgerð.
+
+2026-12-10: Eigandi valdi #509, afmarkaða UX-lagfæringu á Frá/Til-textavali við nýjan fókus. Ripley las nýjasta miða og PlaceField; prompt v1 tilbúið í ticket-509/prompt-review.md fyrir Jonesy. Stage PROMPT_REVIEW; engin execution-heimild, engin appbreyting. Fyrri #493 lokayfirferð samþykkt af eiganda; CI á 83e7defa success (run48627227928) staðfest í þessum þræði. Eiganda var sagt að mætti loka #493; ekki fullyrt hér að GitHub-lokun hafi verið framkvæmd.
+
 
 2026-12-10: Ripley framkvæmdi eigandabeðna lokayfirferð #493 á cab39983. Tæknilegt MVP PASS; sjá docs/ai/tasks/ticket-493/final-review/result-review.md. Sjálfstæð 217/217 próf í 6 skrám PASS; raunlocalhost/upstream Reykjavík↔Vík, lengsti skráði kostur 1015,082 km og mesti skráði punktafjöldi 33: geometry/data/veður/færð PASS. Fyrri vafra-/regression-/lint-/build-sönnun eignuð fyrri lotum, ekki nýkeyrð. Hosted CI 48625086661 enn in_progress við athugun; lokun bíður niðurstöðu og lokaákvörðunar eiganda. „Vík er kominn. Jonesy sá um það“ skráð sem afhending, ekki ályktuð handprófun eða lokunarheimild. Víkurlota helst CLOSED, #493 áfram opið; ekkert Git/GitHub. Stærsta skráða netspábil 301,626 km, ekki ruglað við 158,822 km Víkurhámark.
 
