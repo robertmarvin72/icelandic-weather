@@ -1,0 +1,50 @@
+[
+  {
+    "from": "reykjavik-raudavatn",
+    "to": "vik",
+    "option": "vik:akureyri:via-akureyri",
+    "geometryStatus": 200,
+    "dataStatus": 200,
+    "lengthM": 172917.62970369562,
+    "forecast": true,
+    "road": true,
+    "points": 6,
+    "pass": true
+  },
+  {
+    "from": "vik",
+    "to": "reykjavik-raudavatn",
+    "option": "vik:akureyri:via-akureyri",
+    "geometryStatus": 200,
+    "dataStatus": 200,
+    "lengthM": 172995.24116173206,
+    "forecast": true,
+    "road": true,
+    "points": 6,
+    "pass": true
+  },
+  {
+    "from": "bolungarvik",
+    "to": "djupivogur",
+    "option": "djupivogur:akureyri:via-hrutafjordur:n-cut",
+    "geometryStatus": 200,
+    "dataStatus": 200,
+    "lengthM": 1015081.9955128214,
+    "forecast": true,
+    "road": true,
+    "points": 22,
+    "pass": true
+  },
+  {
+    "from": "djupivogur",
+    "to": "bildudalur",
+    "option": "djupivogur:akureyri:halfdan:via-baulan:n-cut",
+    "geometryStatus": 200,
+    "dataStatus": 200,
+    "lengthM": 962845.4121927519,
+    "forecast": true,
+    "road": true,
+    "points": 33,
+    "pass": true
+  }
+]
