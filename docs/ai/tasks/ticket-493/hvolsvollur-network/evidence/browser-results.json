@@ -1,0 +1,188 @@
+[
+  {
+    "from": "hvolsvollur",
+    "to": "kirkjubaejarklaustur",
+    "lang": "is",
+    "width": 360,
+    "pass": true,
+    "samePlace": true,
+    "options": 0,
+    "calls": [
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "hvolsvollur",
+          "to": "kirkjubaejarklaustur"
+        },
+        "status": 200,
+        "selectedOption": "hvolsvollur:kirkjubaejarklaustur:uncut"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "hvolsvollur",
+          "to": "kirkjubaejarklaustur",
+          "geometryId": "b50d15332879b91fce410bbaf1b599c6",
+          "option": "hvolsvollur:kirkjubaejarklaustur:uncut"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "hvolsvollur:kirkjubaejarklaustur:uncut",
+        "pointIds": [
+          "hvolsvollur-town-route",
+          "steinar-route",
+          "myrdalssandur-route",
+          "kirkjubaejarklaustur-town-route"
+        ]
+      },
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "kirkjubaejarklaustur",
+          "to": "hvolsvollur"
+        },
+        "status": 200,
+        "selectedOption": "hvolsvollur:kirkjubaejarklaustur:uncut"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "kirkjubaejarklaustur",
+          "to": "hvolsvollur",
+          "geometryId": "7ea2c62552ac8c91962d7515306c06a6",
+          "option": "hvolsvollur:kirkjubaejarklaustur:uncut"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "hvolsvollur:kirkjubaejarklaustur:uncut",
+        "pointIds": [
+          "kirkjubaejarklaustur-town-route",
+          "myrdalssandur-route",
+          "steinar-route",
+          "hvolsvollur-town-route"
+        ]
+      }
+    ]
+  },
+  {
+    "from": "hvolsvollur",
+    "to": "stykkisholmur",
+    "lang": "en",
+    "width": 1280,
+    "pass": true,
+    "samePlace": true,
+    "options": 2,
+    "calls": [
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "hvolsvollur",
+          "to": "stykkisholmur"
+        },
+        "status": 200,
+        "selectedOption": "hvolsvollur:akureyri:via-vegamot:uncut"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "hvolsvollur",
+          "to": "stykkisholmur",
+          "geometryId": "8ed83ab8c2f7253482a5013f8bdd3947",
+          "option": "hvolsvollur:akureyri:via-vegamot:uncut"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "hvolsvollur:akureyri:via-vegamot:uncut",
+        "pointIds": [
+          "hvolsvollur-town-route",
+          "hvolsvollur-route",
+          "selfoss-route",
+          "hellisheidi-west-route",
+          "borgarnes-kjalarnes-route",
+          "grundartangi-route",
+          "borgarnes-hafnarfjall-route",
+          "borgarnes-route",
+          "snaefellsnes-904260037-route",
+          "snaefellsnes-454040037-route",
+          "snaefellsnes-904270037-route",
+          "snaefellsnes-904330037-route",
+          "snaefellsnes-904320037-route",
+          "stykkisholmur-route"
+        ]
+      },
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "hvolsvollur",
+          "to": "stykkisholmur",
+          "option": "hvolsvollur:akureyri:via-skogarstrond:uncut"
+        },
+        "status": 200,
+        "selectedOption": "hvolsvollur:akureyri:via-skogarstrond:uncut"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "hvolsvollur",
+          "to": "stykkisholmur",
+          "geometryId": "c544cb8ff7f744c289197402877e3a78",
+          "option": "hvolsvollur:akureyri:via-skogarstrond:uncut"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "hvolsvollur:akureyri:via-skogarstrond:uncut",
+        "pointIds": [
+          "hvolsvollur-town-route",
+          "hvolsvollur-route",
+          "selfoss-route",
+          "hellisheidi-west-route",
+          "borgarnes-kjalarnes-route",
+          "grundartangi-route",
+          "borgarnes-hafnarfjall-route",
+          "nordura-route",
+          "brottubrekka-route",
+          "snaefellsnes-904340037-route",
+          "snaefellsnes-904320037-route",
+          "stykkisholmur-route"
+        ]
+      },
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "stykkisholmur",
+          "to": "hvolsvollur"
+        },
+        "status": 200,
+        "selectedOption": "hvolsvollur:akureyri:via-vegamot:uncut"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "stykkisholmur",
+          "to": "hvolsvollur",
+          "geometryId": "eb12dbbb8b4bdd2a41955bac5cff9257",
+          "option": "hvolsvollur:akureyri:via-vegamot:uncut"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "hvolsvollur:akureyri:via-vegamot:uncut",
+        "pointIds": [
+          "stykkisholmur-route",
+          "snaefellsnes-904320037-route",
+          "snaefellsnes-904330037-route",
+          "snaefellsnes-904270037-route",
+          "snaefellsnes-454040037-route",
+          "snaefellsnes-904260037-route",
+          "borgarnes-route",
+          "borgarnes-hafnarfjall-route",
+          "grundartangi-route",
+          "borgarnes-kjalarnes-route",
+          "hellisheidi-east-route",
+          "selfoss-route",
+          "hvolsvollur-route",
+          "hvolsvollur-town-route"
+        ]
+      }
+    ]
+  }
+]

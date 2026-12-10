@@ -1,0 +1,53 @@
+
+ RUN  v4.1.10 C:/Users/Notandi/forritun/icelandic-weather
+
+ ❯ src/pages/winterRoutePairParity.test.js (25 tests | 2 failed) 24ms
+     × has exactly 46 places 5ms
+     × 2070 directional pairs total, 1981 supported including 80 Fáskrúðsfjörður, 82 Djúpivogur, 84 Höfn, 86 Kirkjubæjarklaustur and 88 Skaftafell directions, 89 unsupported 7ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/pages/winterRoutePairParity.test.js > Ticket #492, direct-flow -- combined total across all 46 places (derived, not hardcoded) > has exactly 46 places
+AssertionError: expected [ 'hvolsvollur', 'skaftafell', …(45) ] to have a length of 46 but got 47
+
+- Expected
++ Received
+
+- 46
++ 47
+
+ ❯ src/pages/winterRoutePairParity.test.js:460:24
+    458| // an unrelated fixed figure.
+    459| describe("Ticket #492, direct-flow -- combined total across all 47 pla…
+    460|   it("has exactly 47 places", () => {
+       |                        ^
+    461|     expect(ALL_PLACES).toHaveLength(47);
+    462|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/pages/winterRoutePairParity.test.js > Ticket #492, direct-flow -- combined total across all 46 places (derived, not hardcoded) > 2070 directional pairs total, 1981 supported including 80 Fáskrúðsfjörður, 82 Djúpivogur, 84 Höfn, 86 Kirkjubæjarklaustur and 88 Skaftafell directions, 89 unsupported
+AssertionError: expected 2162 to be 2070 // Object.is equality
+
+- Expected
++ Received
+
+- 2070
++ 2162
+
+ ❯ src/pages/winterRoutePairParity.test.js:478:19
+    477|       }
+    478|     }
+    479|     expect(total).toBe(2162);
+       |            ^
+    480|     expect(supported).toBe(2071);
+    481|     expect(total - supported).toBe(91);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 5 passed (6)
+      Tests  2 failed | 510 passed (512)
+   Start at  09:08:16
+   Duration  132.39s (transform 465ms, setup 1.14s, import 900ms, tests 201.07s, environment 1.38s)
+

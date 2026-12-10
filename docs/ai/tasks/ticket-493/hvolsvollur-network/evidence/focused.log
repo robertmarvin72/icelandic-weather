@@ -1,0 +1,51 @@
+
+ RUN  v4.1.10 C:/Users/Notandi/forritun/icelandic-weather
+
+ ❯ api/_lib/winterRoute/hvolsvollurNetworkRoute.test.js (143 tests | 6 failed) 66818ms
+     × hvolsvollur → olafsfjordur: real geometry API, points, labels, seams and global100km 177ms
+     × olafsfjordur → hvolsvollur: real geometry API, points, labels, seams and global100km 174ms
+     × hvolsvollur → dalvik: real geometry API, points, labels, seams and global100km 250ms
+     × dalvik → hvolsvollur: real geometry API, points, labels, seams and global100km 290ms
+     × localFirst=false: local/ring cache identity preserves the exact endpoint representation 115ms
+     × localFirst=true: local/ring cache identity preserves the exact endpoint representation 177ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  api/_lib/winterRoute/hvolsvollurNetworkRoute.test.js > Hvolsvöllur network > hvolsvollur → olafsfjordur: real geometry API, points, labels, seams and global100km
+ FAIL  api/_lib/winterRoute/hvolsvollurNetworkRoute.test.js > Hvolsvöllur network > olafsfjordur → hvolsvollur: real geometry API, points, labels, seams and global100km
+ FAIL  api/_lib/winterRoute/hvolsvollurNetworkRoute.test.js > Hvolsvöllur network > hvolsvollur → dalvik: real geometry API, points, labels, seams and global100km
+ FAIL  api/_lib/winterRoute/hvolsvollurNetworkRoute.test.js > Hvolsvöllur network > dalvik → hvolsvollur: real geometry API, points, labels, seams and global100km
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ api/_lib/winterRoute/hvolsvollurNetworkRoute.test.js:52:649
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  api/_lib/winterRoute/hvolsvollurNetworkRoute.test.js > Hvolsvöllur network > localFirst=false: local/ring cache identity preserves the exact endpoint representation
+ FAIL  api/_lib/winterRoute/hvolsvollurNetworkRoute.test.js > Hvolsvöllur network > localFirst=true: local/ring cache identity preserves the exact endpoint representation
+AssertionError: expected 31.488 to be null
+
+- Expected:
+null
+
++ Received:
+31.488
+
+ ❯ api/_lib/winterRoute/hvolsvollurNetworkRoute.test.js:71:852
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+
+ Test Files  1 failed | 2 passed (3)
+      Tests  6 failed | 292 passed (298)
+   Start at  09:06:00
+   Duration  68.34s (transform 670ms, setup 853ms, import 1.32s, tests 68.21s, environment 2.00s)
+

@@ -128,9 +128,9 @@ describe("GET /api/winter-route-geometry -- known-but-unmapped places (51/56)", 
     expect(res.body.to).toBe("keflavik");
   });
 
-  it("hvolsvollur (a still-unimplemented place) is also unsupported/endpoint_mapping_unavailable, not a 400", async () => {
+  it("hveragerdi (a still-unimplemented place) is also unsupported/endpoint_mapping_unavailable, not a 400", async () => {
     const res = makeRes();
-    await handler(makeReq("GET", { from: "hvolsvollur", to: "selfoss" }), res);
+    await handler(makeReq("GET", { from: "hveragerdi", to: "selfoss" }), res);
     expect(res.statusCode).toBe(200);
     expect(res.body.status).toBe("unsupported");
     expect(res.body.reason).toBe("endpoint_mapping_unavailable");
@@ -1453,7 +1453,7 @@ describe("GET /api/winter-route-geometry -- Westfjords Patreksfjörður<->Tálkn
 
   it("talknafjordur/patreksfjordur keep the existing gate with every pair outside the closure-implementation round's own six supported ids -- 200 unsupported for genuinely unmapped ids, 400 for junction-* with talknafjordur; isafjordur/budardalur/holmavik/flokalundur/talknafjordur-itself and patreksfjordur-itself all became geometry_only/same_place in that later round (ticket #501 step 2, B1/B2), so this round's own pair remains additive only and unaffected", async () => {
     const resUnmapped = makeRes();
-    await handler(makeReq("GET", { from: "talknafjordur", to: "hvolsvollur" }), resUnmapped);
+    await handler(makeReq("GET", { from: "talknafjordur", to: "hveragerdi" }), resUnmapped);
     expect(resUnmapped.statusCode).toBe(200);
     expect(resUnmapped.body.status).toBe("unsupported");
     expect(resUnmapped.body.reason).toBe("endpoint_mapping_unavailable");

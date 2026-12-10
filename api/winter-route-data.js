@@ -1,3 +1,4 @@
+import { isHvolsvollurPair, isValidHvolsvollurOption, resolveHvolsvollurGeometry, hvolsvollurForecastPoints } from "./_lib/winterRoute/hvolsvollurNetworkRoute.js";
 import { isHofnPair, isValidHofnOption, resolveHofnGeometry, hofnForecastPoints } from "./_lib/winterRoute/hofnNetworkRoute.js";
 import { isKirkjubaejarklausturPair, isValidKirkjubaejarklausturOption, resolveKirkjubaejarklausturGeometry, kirkjubaejarklausturForecastPoints } from "./_lib/winterRoute/kirkjubaejarklausturNetworkRoute.js";
 import { isSkaftafellPair, isValidSkaftafellOption, resolveSkaftafellGeometry, skaftafellForecastPoints } from "./_lib/winterRoute/skaftafellNetworkRoute.js";
@@ -327,6 +328,7 @@ export default async function handler(req, res) {
     }
 
     if (isBildudalurPair(from,to) && !isValidBildudalurOption(rawOption)) return res.status(400).json({error:"invalid_option",field:"option"});
+    if (isHvolsvollurPair(from,to) && !isValidHvolsvollurOption(rawOption)) return res.status(400).json({error:"invalid_option",field:"option"});
     if (isSkaftafellPair(from,to) && !isValidSkaftafellOption(rawOption)) return res.status(400).json({error:"invalid_option",field:"option"});
     if (isKirkjubaejarklausturPair(from,to) && !isValidKirkjubaejarklausturOption(rawOption)) return res.status(400).json({error:"invalid_option",field:"option"});
     if (isHofnPair(from,to) && !isValidHofnOption(rawOption)) return res.status(400).json({error:"invalid_option",field:"option"});
@@ -415,6 +417,13 @@ export default async function handler(req, res) {
       if(geo.ok) {
         cacheKey = `winter-route-data:bildudalur:${from}|${to}|${rawOption}|${geo.geometryId}`;
         displayPoints = bildudalurForecastPoints(geo.pointIds);
+        canonicalPoints = [...displayPoints].sort((a,b)=>a.id.localeCompare(b.id));
+      }
+    } else if (isHvolsvollurPair(from,to)) {
+      geo = resolveHvolsvollurGeometry(from,to,rawOption);
+      if(geo.ok) {
+        cacheKey = `winter-route-data:hvolsvollur:${from}|${to}|${rawOption}|${geo.geometryId}`;
+        displayPoints = hvolsvollurForecastPoints(geo.pointIds,from,to);
         canonicalPoints = [...displayPoints].sort((a,b)=>a.id.localeCompare(b.id));
       }
     } else if (isSkaftafellPair(from,to)) {
@@ -742,6 +751,7 @@ export default async function handler(req, res) {
       sudavikVersion: geo.sudavikVersion,
       bolungarvikVersion: geo.bolungarvikVersion,
       bildudalurVersion: geo.bildudalurVersion,
+      hvolsvollurVersion: geo.hvolsvollurVersion,
       skaftafellVersion: geo.skaftafellVersion,
       kirkjubaejarklausturVersion: geo.kirkjubaejarklausturVersion,
       hofnVersion: geo.hofnVersion,

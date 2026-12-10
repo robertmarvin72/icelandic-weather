@@ -1,0 +1,342 @@
+{
+  "status": "RING_ENDPOINT_FOUND",
+  "selected": {
+    "status": "SELECTED_PRODUCT_APPROACH",
+    "selection_basis": "MAP_RECOMMENDATION_APPROVED_VIA_PROMPT",
+    "source": {
+      "database": "south-connections",
+      "idferill": 3593,
+      "stored_field": "end"
+    },
+    "wgs84": {
+      "latitude": 63.75128586,
+      "longitude": -20.23549109,
+      "crs": "EPSG:4326"
+    },
+    "access_status": "EXACT_GAP",
+    "approach_is": "Punktur við Hvolsveg og Suðurlandsveg í byggðinni.",
+    "approach_en": "Point at Hvolsvegur and Suðurlandsvegur within the settlement.",
+    "map_recommendation_reason": "Punkturinn við Hvolsveg og Suðurlandsveg í byggðinni. Báðir kostir henta staðnum landfræðilega; þetta er einfalt vöruval, ekki sönnun að hinn sé rangur.",
+    "map_reference": "docs/ai/tasks/ticket-500/approaches/plain-language-recommendations.md"
+  },
+  "rawSource": {
+    "file": "docs/ai/tasks/ticket-483/samples/wfs-vegnr1-all.json",
+    "sha256": "305f60d6f1f17918c058cbd047735681e56d6f9aad99f9e16f50de9419d6983a",
+    "objectid": 6082,
+    "tier": -1,
+    "vertices": 3,
+    "endXYZ": [
+      439003.2622,
+      361386.4806,
+      31.488
+    ]
+  },
+  "ownerSource": {
+    "file": "docs/ai/tasks/ticket-501/owner-packages-2026-11-19/vegagerdin-ids/Vegagerdin-faerdferlar-WGS84.geojson",
+    "sha256": "cab197ad1bdff7d020a782418bb7dfbd7f44297d1e3875d13c36a8a9f57488f2",
+    "presentInOwnerGeoJSON": true,
+    "endLonLatZ": [
+      -20.23549109,
+      63.75128586,
+      31.488
+    ]
+  },
+  "ringNode": {
+    "sourceId": 3593,
+    "tier": 2,
+    "vertexIndex": 1,
+    "vertices": 2,
+    "nativeX": 439003.2622,
+    "nativeY": 361386.4806,
+    "nativeZ": 31.488,
+    "touching": [
+      {
+        "sourceId": 3593,
+        "vertexIndex": 1,
+        "of": 2,
+        "idbutur": 901230037,
+        "name": "Hvolsvöllur-Hella",
+        "tier": 2
+      },
+      {
+        "sourceId": 3643,
+        "vertexIndex": 0,
+        "of": 3,
+        "idbutur": 901230037,
+        "name": "Hvolsvöllur-Hella",
+        "tier": 2
+      }
+    ],
+    "idbutur": 901230037,
+    "name": "Hvolsvöllur-Hella",
+    "literalJoinWith3643Vertex0": true
+  },
+  "forwardProjectionGapMm": 1.8475767267770447,
+  "nearestExistingForecastPoints": [
+    {
+      "id": "hvolsvollur-route",
+      "km": 12.375628162649154,
+      "sourceId": 3638,
+      "nativeZ": 28.638
+    },
+    {
+      "id": "hella-route",
+      "km": 12.408632681168799,
+      "sourceId": 3591,
+      "nativeZ": 28.6819
+    },
+    {
+      "id": "selfoss-route",
+      "km": 43.137759922340884,
+      "sourceId": 2138,
+      "nativeZ": 16.877
+    },
+    {
+      "id": "steinar-route",
+      "km": 49.78537158288864,
+      "sourceId": 3852,
+      "nativeZ": 56.632
+    },
+    {
+      "id": "hellisheidi-west-route",
+      "km": 60.48174461833935,
+      "sourceId": 2134,
+      "nativeZ": 0
+    },
+    {
+      "id": "hellisheidi-east-route",
+      "km": 60.48966749625047,
+      "sourceId": 2117,
+      "nativeZ": 0
+    },
+    {
+      "id": "myrdalssandur-route",
+      "km": 76.83774251681918,
+      "sourceId": 3736,
+      "nativeZ": 0
+    }
+  ],
+  "samples": [
+    {
+      "from": "hvolsvollur",
+      "to": "kirkjubaejarklaustur-2313END",
+      "policies": [
+        {
+          "policy": "uncut",
+          "status": "geometry_only",
+          "lengthM": 150393.3541041453,
+          "reason": null
+        },
+        {
+          "policy": "n-cut",
+          "status": "geometry_only",
+          "lengthM": 1130720.8836017328,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "from": "kirkjubaejarklaustur-2313END",
+      "to": "hvolsvollur",
+      "policies": [
+        {
+          "policy": "uncut",
+          "status": "geometry_only",
+          "lengthM": 150419.59646724944,
+          "reason": null
+        },
+        {
+          "policy": "n-cut",
+          "status": "geometry_only",
+          "lengthM": 1130817.5235499204,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "from": "hvolsvollur",
+      "to": "hofn-3652END",
+      "policies": [
+        {
+          "policy": "uncut",
+          "status": "geometry_only",
+          "lengthM": 331260.6609003361,
+          "reason": null
+        },
+        {
+          "policy": "n-cut",
+          "status": "geometry_only",
+          "lengthM": 949848.8301789615,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "from": "hofn-3652END",
+      "to": "hvolsvollur",
+      "policies": [
+        {
+          "policy": "uncut",
+          "status": "geometry_only",
+          "lengthM": 331288.6701160091,
+          "reason": null
+        },
+        {
+          "policy": "n-cut",
+          "status": "geometry_only",
+          "lengthM": 949945.4701271495,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "from": "hvolsvollur",
+      "to": "egilsstadir",
+      "policies": [
+        {
+          "policy": "uncut",
+          "status": "geometry_only",
+          "lengthM": 572435.7392492985,
+          "reason": null
+        },
+        {
+          "policy": "n-cut",
+          "status": "geometry_only",
+          "lengthM": 708673.7518299991,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "from": "egilsstadir",
+      "to": "hvolsvollur",
+      "policies": [
+        {
+          "policy": "uncut",
+          "status": "geometry_only",
+          "lengthM": 572463.7484649714,
+          "reason": null
+        },
+        {
+          "policy": "n-cut",
+          "status": "geometry_only",
+          "lengthM": 708770.3917781869,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "from": "hvolsvollur",
+      "to": "reykjavik-raudavatn",
+      "policies": [
+        {
+          "policy": "uncut",
+          "status": "geometry_only",
+          "lengthM": 93305.53866615072,
+          "reason": null
+        },
+        {
+          "policy": "n-cut",
+          "status": "geometry_only",
+          "lengthM": 1187980.83523743,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "from": "reykjavik-raudavatn",
+      "to": "hvolsvollur",
+      "policies": [
+        {
+          "policy": "uncut",
+          "status": "geometry_only",
+          "lengthM": 93227.92720811417,
+          "reason": null
+        },
+        {
+          "policy": "n-cut",
+          "status": "geometry_only",
+          "lengthM": 1187834.5930468787,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "from": "hvolsvollur",
+      "to": "selfoss",
+      "policies": [
+        {
+          "policy": "uncut",
+          "status": "geometry_only",
+          "lengthM": 48203.72916354777,
+          "reason": null
+        },
+        {
+          "policy": "n-cut",
+          "status": "geometry_only",
+          "lengthM": 1232962.9741974636,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "from": "selfoss",
+      "to": "hvolsvollur",
+      "policies": [
+        {
+          "policy": "uncut",
+          "status": "geometry_only",
+          "lengthM": 48243.15683002183,
+          "reason": null
+        },
+        {
+          "policy": "n-cut",
+          "status": "geometry_only",
+          "lengthM": 1232933.7711314228,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "from": "hvolsvollur",
+      "to": "hella",
+      "policies": [
+        {
+          "policy": "uncut",
+          "status": "geometry_only",
+          "lengthM": 12560.057719467239,
+          "reason": null
+        },
+        {
+          "policy": "n-cut",
+          "status": "geometry_only",
+          "lengthM": 1268659.5157529118,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "from": "hella",
+      "to": "hvolsvollur",
+      "policies": [
+        {
+          "policy": "uncut",
+          "status": "geometry_only",
+          "lengthM": 12552.992999499276,
+          "reason": null
+        },
+        {
+          "policy": "n-cut",
+          "status": "geometry_only",
+          "lengthM": 1268579.9485809142,
+          "reason": null
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Preparation only; no runtime edits",
+    "No new road leg, data or policy: the approved point is a real mid-ring tier-2 node (3593 v2 = 3643 v0, 0 mm)",
+    "nativeZ 31.488 is real source Z shared by raw/tier2, never a Z0 placeholder"
+  ]
+}

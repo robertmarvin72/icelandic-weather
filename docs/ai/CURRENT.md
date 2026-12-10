@@ -4,21 +4,32 @@ Task: ticket-493
 Stage: CLOSED
 
 Task directory:
-docs/ai/tasks/ticket-493/skaftafell-network/
+docs/ai/tasks/ticket-493/hvolsvollur-network/
 
 Prompt review:
-docs/ai/tasks/ticket-493/skaftafell-network/prompt-review.md
+docs/ai/tasks/ticket-493/hvolsvollur-network/prompt-review.md
 
 Approved prompt:
-docs/ai/tasks/ticket-493/skaftafell-network/approved-prompt-v1.md
+docs/ai/tasks/ticket-493/hvolsvollur-network/approved-prompt-v1.md
 
 CC report:
-docs/ai/tasks/ticket-493/skaftafell-network/cc-report.md
+docs/ai/tasks/ticket-493/hvolsvollur-network/cc-report.md
 
 Result review:
-docs/ai/tasks/ticket-493/skaftafell-network/result-review.md
+docs/ai/tasks/ticket-493/hvolsvollur-network/result-review.md
 
 ## Current handoff
+
+2026-12-10: Eigandi staðfesti Hvolsvallar-lotuna: „Virkar“. Samþykki skráð; undirlotan helst CLOSED og er tilbúin fyrir commit hjá eiganda. Prófanir og takmarkanir standa; #493 opið. Ekkert stage/commit/push/deploy/GitHub framkvæmt.
+
+2026-12-10: Hvolsvöllur eigin PASS/CLOSED samkvæmt eigandaheimild;ekki óháðJonesyreview.90áttir/150kostir/40IS-ENheiti,selected3593END/nativeZ31.488,einnnýrbæjarpunktur,engin nývegagögn/policy;eldrihvolsvollur-routevarðveittur.810aðskilinpróf í9skrám PASS yfirafmarkaðarkeyrslur,12áhættuprófendurkeyrðPASS;fyrri6rangar nýprófavæntingar/2parityföllskráð.4162eldriidentities/lengdir/pointIdsóbreytt í30fjölskyldum,exit0. Lint/build/IS360-EN1280vafri/raunlocalhostveður-færðgræn.47UI/46almennir;af56eru45almennir,Víkfixed,10ekkiUI+Flókalundurutan56. Maxnýspápunktabil158.822kmsýntíUI. EigandaprófunbíðurHvolsvöllur↔Hella/Klaustur/Stykkishólmur(báðir),valfrjálstÓlafsfjörður(báðir). #493opið. Enginfullcoverage/ekkertGit-GitHub.
+
+2026-12-10: Hvolsvöllur CC_COMPLETE.90áttir/150kostir/40IS-ENheiti.810aðskilinpróf í9skrám PASS yfirafmarkaðarkeyrslur;fyrri6nýprófavæntingaföll og2parityföllskráð/leyst.4162eldri geometryId/lengdir/pointIdsóbreytt í30fjölskyldum,exit0.12áhættuprófendurkeyrðPASS. Lint/build/IS360-EN1280vafri/raunlocalhostveður-færðgræn. Skýrsla tilbúin íeiginlokaúttekt;enginfullcoverage/ekkertGit-GitHub.
+
+2026-12-10: Hvolsvöllur innleiddur90áttir/150kostir/40IS-ENheiti. Selected3593END/nativeZ31.488,engin nývegagögn/policy,eiginbæjarpunktur;eldrihvolsvollur-routevarðveittur.143nýpróf+155staðalista/geometryAPIpróf standast yfirafmarkaðarkeyrslur;fyrri6rangar nýprófavæntingar leiðréttar/nákvæmarassertionsvarðveittar. Parity25/25PASSeftiruppfærslufjölskyldu/talninga. Lint/build/IS-ENvafri/raunlocalhostveður-færðgræn.4162eldriidentityregression ogsharedprófbíða;enginnlokaPASSenn. Enginfullcoverage/ekkertGit-GitHub.
+
+2026-12-10: Eigandi heimilar Codex-framkvæmd/eigin úttekt Hvolsvallar, Jonesy ífríi. Approved-v1 varðveitt;90áttir,selected3593END=3643v0/nativeZ31.488,engin nývegagögn/policy. READY_FOR_CC staðfest. Engin Jonesy-samþykkt/Git/GitHub.
+
 2026-12-09: Eigandi staðfesti Skaftafell: „Þetta virkar“. Samþykki skráð; undirlotan helst CLOSED og er tilbúin fyrir commit hjá eiganda. Skráðar prófanir og takmarkanir standa (raunlocalhost/production og fullsvíta ekki keyrð; eigin úttekt var ekki óháð). #493 áfram opið. Ekkert commit/stage/push/deploy/GitHub framkvæmt.
 
 2026-12-09: Skaftafell eigin lokaúttekt (Jonesy, eiganda-úthlutað hlutverk; **ekki óháð**): PASS/CLOSED undirlotu, eigandaprófun bíður og samþykki er **óskráð**. 88 áttir/144 kostir/37 IS-EN-heiti, enginn nýr vegleggur/policy/gögn; punktur 3513END=tier-2 hnútur v2 (=3514 v0, Z79.4656 raunverulegt), nýr skaftafell-town-route, engir eldri punktar innan 25 km. Skaftafell↔Kirkjubæjarklaustur 66.05 km, ↔Höfn 114.82 km, ↔Djúpivogur 211.16 km. 159 ný próf PASS; fókuseruð keyrsla 184 skrár/4869 próf PASS (3984 s); regression 4018/4018 óbreytt (3874+144 K), 1022 default/boðnir óbreyttir, lint/build/IS360-EN1280 vafri (stubbað upstream) PASS. Raunlocalhost/production og fullsvíta ekki keyrð. Sjá skaftafell-network/result-review.md. #493 opið. Ekkert stage/commit/push/deploy/GitHub framkvæmt.

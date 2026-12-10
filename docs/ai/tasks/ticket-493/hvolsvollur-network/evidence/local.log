@@ -1,0 +1,71 @@
+{
+  from: 'hvolsvollur',
+  to: 'hella',
+  geometryStatus: 200,
+  dataStatus: 200,
+  option: 'hvolsvollur:akureyri:via-akureyri',
+  lengthM: 12560.057719467239,
+  forecast: true,
+  road: true,
+  points: [ 'hvolsvollur-town-route', 'hvolsvollur-route', 'hella-route' ]
+}
+{
+  from: 'hvolsvollur',
+  to: 'kirkjubaejarklaustur',
+  geometryStatus: 200,
+  dataStatus: 200,
+  option: 'hvolsvollur:kirkjubaejarklaustur:uncut',
+  lengthM: 150393.3541041453,
+  forecast: true,
+  road: true,
+  points: [
+    'hvolsvollur-town-route',
+    'steinar-route',
+    'myrdalssandur-route',
+    'kirkjubaejarklaustur-town-route'
+  ]
+}
+{
+  from: 'hvolsvollur',
+  to: 'skaftafell',
+  geometryStatus: 200,
+  dataStatus: 200,
+  option: 'hvolsvollur:skaftafell:uncut',
+  lengthM: 216440.51974541464,
+  forecast: true,
+  road: true,
+  points: [
+    'hvolsvollur-town-route',
+    'steinar-route',
+    'myrdalssandur-route',
+    'nupsstadur-route',
+    'kirkjubaejarklaustur-route',
+    'skaftafell-town-route'
+  ]
+}
+{
+  from: 'hvolsvollur',
+  to: 'stykkisholmur',
+  geometryStatus: 200,
+  dataStatus: 200,
+  option: 'hvolsvollur:akureyri:via-vegamot:uncut',
+  lengthM: 255180.3057885888,
+  forecast: true,
+  road: true,
+  points: [
+    'hvolsvollur-town-route',
+    'hvolsvollur-route',
+    'selfoss-route',
+    'hellisheidi-west-route',
+    'borgarnes-kjalarnes-route',
+    'grundartangi-route',
+    'borgarnes-hafnarfjall-route',
+    'borgarnes-route',
+    'snaefellsnes-904260037-route',
+    'snaefellsnes-454040037-route',
+    'snaefellsnes-904270037-route',
+    'snaefellsnes-904330037-route',
+    'snaefellsnes-904320037-route',
+    'stykkisholmur-route'
+  ]
+}
