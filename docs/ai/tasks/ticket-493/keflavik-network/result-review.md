@@ -13,3 +13,6 @@ IS360/EN1280 Chromium PASS með raunhandlers og stubbuðu upstream; PNG-myndir s
 Engin demonstrated MVP-hindrun eftir. DrivingAccessUNVERIFIED, punktspá og fyrri gagnagöt standa; nýtt hámarksbil158,822km sýnt í UI.55UI/54almennir; canonical53almennir,Víkfixed,KEF/Grindavík enn utan UI og Flókalundur utan56. All-pair2970/2863studd/107óstuddVíkpör.
 
 Undirlota CLOSED merkir framkvæmd/eigin úttekt lokið, ekki lokað GitHub-mál eða eigandasamþykki lokaniðurstöðu. Næst má eigandi prófa Keflavík↔Hafnarfjörð, ↔Kópavog og ↔Egilsstaði (báðar leiðir). Ekkert stage/commit/push/deploy/GitHub framkvæmt.
+
+
+2026-12-10: Eigandi staðfesti framkvæmdina: „Virkar gefðu mér commit message“. Undirlota áfram CLOSED; ekki fullyrt að commit hafi verið framkvæmt.

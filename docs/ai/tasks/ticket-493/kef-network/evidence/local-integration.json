@@ -1,0 +1,30 @@
+[
+  {
+    "from": "keflavikurflugvollur-kef",
+    "to": "keflavik",
+    "geometryStatus": 200,
+    "dataStatus": 200,
+    "lengthM": 2348.6880107555016,
+    "forecast": true,
+    "road": true,
+    "points": [
+      "kef-airport-route",
+      "keflavik-town-route"
+    ],
+    "estimatedConnectorLengthM": 0
+  },
+  {
+    "from": "keflavik",
+    "to": "keflavikurflugvollur-kef",
+    "geometryStatus": 200,
+    "dataStatus": 200,
+    "lengthM": 2384.5036573992065,
+    "forecast": true,
+    "road": true,
+    "points": [
+      "keflavik-town-route",
+      "kef-airport-route"
+    ],
+    "estimatedConnectorLengthM": 0
+  }
+]

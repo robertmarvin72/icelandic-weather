@@ -45,3 +45,5 @@ export function resolveKeflavikGeometry(from,to,option,opts=resolveKeflavikOptio
  const g=finalizeRetainedNetworkGeometry(from,to,option,opts),other=from==="keflavik"?to:from,pointIds=g.pointIds.filter(id=>other!=="kirkjubaejarklaustur"||id!=="nupsstadur-route");return {...g,pointIds,pointChainageKm:Object.fromEntries(pointIds.map(id=>[id,g.pointChainageKm[id]])),keflavikVersion:opts.keflavikVersion,geometryId:hash({base:g.geometryId,keflavik:opts.keflavikVersion}),junctionVersion:`keflavik-10288reverse-29m:${option}:v1`};
 }
 export function keflavikForecastPoints(ids,from,to){return snaefellsnesForecastPoints(ids,contextRegion(undefined,from,from==="keflavik"?to:from,loadKeflavikRegionDataset()));}
+
+export {contextRegion as keflavikContextRegion};

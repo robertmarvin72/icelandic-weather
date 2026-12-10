@@ -1,0 +1,32 @@
+{
+  "source": "docs/ai/tasks/ticket-501/owner-packages-2026-11-19/vegagerdin-ids/Vegagerdin-faerdferlar-WGS84.geojson",
+  "ringSourceId": 10563,
+  "ringObjectid": 4639,
+  "ringSegment": [
+    2,
+    3
+  ],
+  "junctionSourceId": 3488,
+  "junctionObjectid": 4253,
+  "junctionField": "start",
+  "fraction": 0.6695194355842804,
+  "perpendicularResidualM": 0.000042683528953622,
+  "splitLengthDeltaM": 2.12580997249745e-9,
+  "nearestOriginalVertexM": 0.6400340135708387,
+  "nativeJunction": {
+    "x": 323815.0386317482,
+    "y": 393865.9366343911
+  },
+  "rawJunction": [
+    -22.60271902,
+    64.00291835,
+    0
+  ],
+  "selectedEnd": [
+    -22.62803395,
+    63.99929831,
+    0
+  ],
+  "method": "Retain actual3488START as an explicit subdivision of10563 edge2->3, without moving/projecting the point, within existing5mm source precision tolerance. Not an original10563 vertex; no metre bridge.",
+  "status": "SOURCE_ENDPOINT_ON_RING_EDGE_WITHIN_PRECISION"
+}

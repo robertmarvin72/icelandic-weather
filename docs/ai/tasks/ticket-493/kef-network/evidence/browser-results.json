@@ -1,0 +1,207 @@
+[
+  {
+    "from": "keflavikurflugvollur-kef",
+    "to": "keflavik",
+    "lang": "is",
+    "width": 360,
+    "pass": true,
+    "samePlace": true,
+    "options": 0,
+    "calls": [
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "keflavikurflugvollur-kef",
+          "to": "keflavik"
+        },
+        "status": 200,
+        "selectedOption": "kef:keflavik:direct"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "keflavikurflugvollur-kef",
+          "to": "keflavik",
+          "geometryId": "fd81796230998d37b95655d8df85b900",
+          "option": "kef:keflavik:direct"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "kef:keflavik:direct",
+        "pointIds": [
+          "kef-airport-route",
+          "keflavik-town-route"
+        ]
+      },
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "keflavik",
+          "to": "keflavikurflugvollur-kef"
+        },
+        "status": 200,
+        "selectedOption": "kef:keflavik:direct"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "keflavik",
+          "to": "keflavikurflugvollur-kef",
+          "geometryId": "9246bf51d63cf7f3f14c23bce1aa36a4",
+          "option": "kef:keflavik:direct"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "kef:keflavik:direct",
+        "pointIds": [
+          "keflavik-town-route",
+          "kef-airport-route"
+        ]
+      }
+    ]
+  },
+  {
+    "from": "keflavikurflugvollur-kef",
+    "to": "egilsstadir",
+    "lang": "en",
+    "width": 1280,
+    "pass": true,
+    "samePlace": true,
+    "options": 2,
+    "calls": [
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "keflavikurflugvollur-kef",
+          "to": "egilsstadir"
+        },
+        "status": 200,
+        "selectedOption": "kef:akureyri:via-holtavorduheidi"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "keflavikurflugvollur-kef",
+          "to": "egilsstadir",
+          "geometryId": "38096df43c0500f5b2c5992e55a8c000",
+          "option": "kef:akureyri:via-holtavorduheidi"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "kef:akureyri:via-holtavorduheidi",
+        "pointIds": [
+          "kef-airport-route",
+          "keflavik-town-route",
+          "borgarnes-kjalarnes-route",
+          "grundartangi-route",
+          "borgarnes-hafnarfjall-route",
+          "nordura-route",
+          "holtavorduheidi-route",
+          "gljufura-route",
+          "blonduos-route",
+          "langidalur-route",
+          "varmahlid-route",
+          "kjalkavegur-route",
+          "oxnadalsheidi-route",
+          "akureyri-route",
+          "ljosavatnsskard-route",
+          "myvatnsheidi-route",
+          "reykjahlid-route",
+          "myvatnsoraefi-route",
+          "biskupshals-route",
+          "haereksstadir-route",
+          "fellabaer-route",
+          "egilsstadir-route"
+        ]
+      },
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "keflavikurflugvollur-kef",
+          "to": "egilsstadir",
+          "option": "kef:akureyri:via-akureyri"
+        },
+        "status": 200,
+        "selectedOption": "kef:akureyri:via-akureyri"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "keflavikurflugvollur-kef",
+          "to": "egilsstadir",
+          "geometryId": "2ae48ba9ffa4c931fa13703461177553",
+          "option": "kef:akureyri:via-akureyri"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "kef:akureyri:via-akureyri",
+        "pointIds": [
+          "kef-airport-route",
+          "keflavik-town-route",
+          "hellisheidi-east-route",
+          "selfoss-route",
+          "hvolsvollur-route",
+          "steinar-route",
+          "myrdalssandur-route",
+          "nupsstadur-route",
+          "kirkjubaejarklaustur-route",
+          "fagurholsmyri-route",
+          "hofn-route",
+          "hvalnes-route",
+          "thvotta-route",
+          "djupivogur-route",
+          "breiddalsvik-route",
+          "faskrudsfjordur-route",
+          "reydarfjordur-route",
+          "fagridalur-route",
+          "egilsstadir-route"
+        ]
+      },
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "egilsstadir",
+          "to": "keflavikurflugvollur-kef"
+        },
+        "status": 200,
+        "selectedOption": "kef:akureyri:via-holtavorduheidi"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "egilsstadir",
+          "to": "keflavikurflugvollur-kef",
+          "geometryId": "37e9f6b118592ce1c85d78c88ed28312",
+          "option": "kef:akureyri:via-holtavorduheidi"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "kef:akureyri:via-holtavorduheidi",
+        "pointIds": [
+          "egilsstadir-route",
+          "fellabaer-route",
+          "haereksstadir-route",
+          "biskupshals-route",
+          "myvatnsoraefi-route",
+          "reykjahlid-route",
+          "myvatnsheidi-route",
+          "ljosavatnsskard-route",
+          "akureyri-route",
+          "oxnadalsheidi-route",
+          "kjalkavegur-route",
+          "varmahlid-route",
+          "langidalur-route",
+          "blonduos-route",
+          "gljufura-route",
+          "holtavorduheidi-route",
+          "nordura-route",
+          "borgarnes-hafnarfjall-route",
+          "grundartangi-route",
+          "borgarnes-kjalarnes-route",
+          "keflavik-town-route",
+          "kef-airport-route"
+        ]
+      }
+    ]
+  }
+]

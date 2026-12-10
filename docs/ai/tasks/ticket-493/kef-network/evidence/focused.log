@@ -1,0 +1,56 @@
+
+ RUN  v4.1.10 C:/Users/Notandi/forritun/icelandic-weather
+
+ ❯ src/lib/winterRoutePlaces.test.js (13 tests | 1 failed) 11ms
+     × has exactly these 56 ids, no more, no fewer 5ms
+ ❯ api/_lib/winterRoute/kefNetworkRoute.test.js (183 tests | 1 failed) 108437ms
+     × classifies108directions and excludes same-place/Vík/unknown 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/winterRoutePlaces.test.js > winterRoutePlaces — frozen 56-id list (P2a, extended by #492 direct-flow C6/#493) > has exactly these 56 ids, no more, no fewer
+AssertionError: expected [ 'akranes', 'akureyri', …(54) ] to deeply equal [ 'akranes', 'akureyri', …(53) ]
+
+- Expected
++ Received
+
+@@ -23,10 +23,11 @@
+    "hvammstangi",
+    "hveragerdi",
+    "hvolsvollur",
+    "isafjordur",
+    "keflavik",
++   "keflavikurflugvollur-kef",
+    "kirkjubaejarklaustur",
+    "kopasker",
+    "kopavogur",
+    "laugarvatn",
+    "mosfellsbaer",
+
+ ❯ src/lib/winterRoutePlaces.test.js:29:57
+     27| describe("winterRoutePlaces — frozen 56-id list (P2a, extended by #492…
+     28|   it("has exactly these 56 ids, no more, no fewer", () => {
+     29|     expect(WINTER_ROUTE_PLACES.map((p) => p.id).sort()).toEqual([...EX…
+       |                                                         ^
+     30|   });
+     31|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  api/_lib/winterRoute/kefNetworkRoute.test.js > Kef network > classifies108directions and excludes same-place/Vík/unknown
+AssertionError: expected 'kef' to be 'keflavikurflugvollur-kef' // Object.is equality
+
+Expected: "keflavikurflugvollur-kef"
+Received: "kef"
+
+ ❯ api/_lib/winterRoute/kefNetworkRoute.test.js:32:205
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed | 2 passed (4)
+      Tests  2 failed | 361 passed (363)
+   Start at  17:20:17
+   Duration  111.62s (transform 920ms, setup 1.01s, import 1.98s, tests 109.97s, environment 2.15s)
+

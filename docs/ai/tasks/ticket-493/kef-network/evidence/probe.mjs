@@ -1,0 +1,10 @@
+import fs from 'node:fs';import assert from 'node:assert/strict';
+const A=6378137.0,F=1/298.257222101,E2=F*(2-F),E=Math.sqrt(E2),LAT0=65*Math.PI/180,LON0=-19*Math.PI/180,LAT1=64.25*Math.PI/180,LAT2=65.75*Math.PI/180;
+const m=p=>Math.cos(p)/Math.sqrt(1-E2*Math.sin(p)**2),t=p=>{const s=Math.sin(p);return Math.tan(Math.PI/4-p/2)/((1-E*s)/(1+E*s))**(E/2);};
+const N=(Math.log(m(LAT1))-Math.log(m(LAT2)))/(Math.log(t(LAT1))-Math.log(t(LAT2))),FF=m(LAT1)/(N*t(LAT1)**N),RHO0=A*FF*t(LAT0)**N;
+const fwd=(lat,lon)=>{const p=lat*Math.PI/180,l=lon*Math.PI/180,r=A*FF*t(p)**N,th=N*(l-LON0);return {x:500000+r*Math.sin(th),y:500000+RHO0-r*Math.cos(th)};};
+
+
+
+const path='docs/ai/tasks/ticket-501/owner-packages-2026-11-19/vegagerdin-ids/Vegagerdin-faerdferlar-WGS84.geojson',doc=JSON.parse(fs.readFileSync(path)),by=id=>doc.features.find(f=>f.properties.IDFERILL===id),ring=by(10563),road=by(3488),p=fwd(road.geometry.coordinates[0][1],road.geometry.coordinates[0][0]),c=ring.geometry.coordinates.map(c=>fwd(c[1],c[0]));
+const a=c[2],b=c[3],dx=b.x-a.x,dy=b.y-a.y,fraction=((p.x-a.x)*dx+(p.y-a.y)*dy)/(dx*dx+dy*dy),residual=Math.hypot(p.x-a.x-fraction*dx,p.y-a.y-fraction*dy),lengthDelta=Math.hypot(p.x-a.x,p.y-a.y)+Math.hypot(b.x-p.x,b.y-p.y)-Math.hypot(dx,dy);assert(fraction>0&&fraction<1);assert(residual<.005);const output={source:path,ringSourceId:10563,ringObjectid:ring.properties.OBJECTID,ringSegment:[2,3],junctionSourceId:3488,junctionObjectid:road.properties.OBJECTID,junctionField:'start',fraction,perpendicularResidualM:residual,splitLengthDeltaM:lengthDelta,nearestOriginalVertexM:Math.min(...c.map(v=>Math.hypot(v.x-p.x,v.y-p.y))),nativeJunction:p,rawJunction:road.geometry.coordinates[0],selectedEnd:road.geometry.coordinates.at(-1),method:'Retain actual3488START as an explicit subdivision of10563 edge2->3, without moving/projecting the point, within existing5mm source precision tolerance. Not an original10563 vertex; no metre bridge.',status:'SOURCE_ENDPOINT_ON_RING_EDGE_WITHIN_PRECISION'};fs.writeFileSync(new URL('./probe-output.json',import.meta.url),JSON.stringify(output,null,2));console.log(JSON.stringify(output,null,2));

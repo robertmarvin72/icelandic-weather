@@ -1,0 +1,201 @@
+{
+  "crs": "EPSG:3057",
+  "tier": 0,
+  "sources": [
+    {
+      "file": "docs/ai/tasks/ticket-501/owner-packages-2026-11-19/vegagerdin-ids/Vegagerdin-faerdferlar-WGS84.geojson",
+      "sha256": "cab197ad1bdff7d020a782418bb7dfbd7f44297d1e3875d13c36a8a9f57488f2"
+    }
+  ],
+  "lines": [
+    {
+      "sourceId": 3488,
+      "objectid": 4253,
+      "tier": 0,
+      "sourceTier": 0,
+      "idbutur": 341190037,
+      "veghluti": 1,
+      "name": "Hafnavegur - Flugstöð",
+      "evidenceRef": "docs/ai/tasks/ticket-501/owner-packages-2026-11-19/vegagerdin-ids/Vegagerdin-faerdferlar-WGS84.geojson#IDFERILL=3488&OBJECTID=4253",
+      "sourceVertexCount": 11,
+      "vertices": [
+        {
+          "x": 323815.0386317482,
+          "y": 393865.9366343911,
+          "z": 0
+        },
+        {
+          "x": 323814.6358236684,
+          "y": 393865.43925205385,
+          "z": 0
+        },
+        {
+          "x": 323811.20385815855,
+          "y": 393856.4996642801,
+          "z": 0
+        },
+        {
+          "x": 323712.9402726178,
+          "y": 393847.2826207117,
+          "z": 0
+        },
+        {
+          "x": 323533.0601710827,
+          "y": 393865.2321315389,
+          "z": 0
+        },
+        {
+          "x": 323422.42017849686,
+          "y": 393859.30208385177,
+          "z": 0
+        },
+        {
+          "x": 322736.810027238,
+          "y": 393718.242085021,
+          "z": 0
+        },
+        {
+          "x": 322661.5400066563,
+          "y": 393691.6423869524,
+          "z": 0
+        },
+        {
+          "x": 322612.16988347494,
+          "y": 393657.8917784905,
+          "z": 0
+        },
+        {
+          "x": 322575.9202097293,
+          "y": 393610.4323427635,
+          "z": 0
+        },
+        {
+          "x": 322555.26020890544,
+          "y": 393533.8220534497,
+          "z": 0
+        }
+      ]
+    },
+    {
+      "sourceId": 10563,
+      "objectid": 4639,
+      "tier": 0,
+      "sourceTier": 0,
+      "idbutur": 341190037,
+      "veghluti": 5,
+      "name": "Hafnavegur - Flugstöð",
+      "evidenceRef": "docs/ai/tasks/ticket-501/owner-packages-2026-11-19/vegagerdin-ids/Vegagerdin-faerdferlar-WGS84.geojson#IDFERILL=10563&OBJECTID=4639",
+      "sourceVertexCount": 8,
+      "vertices": [
+        {
+          "x": 323847.19807443436,
+          "y": 393860.28308869805,
+          "z": 0
+        },
+        {
+          "x": 323827.6688657135,
+          "y": 393872.9645830593,
+          "z": 0
+        },
+        {
+          "x": 323815.85477961175,
+          "y": 393866.944198261,
+          "z": 0
+        },
+        {
+          "x": 323815.0386317482,
+          "y": 393865.9366343911,
+          "z": 0
+        },
+        {
+          "x": 323814.6358236684,
+          "y": 393865.43925205385,
+          "z": 0
+        },
+        {
+          "x": 323811.20385815855,
+          "y": 393856.4996642801,
+          "z": 0
+        },
+        {
+          "x": 323818.72908145946,
+          "y": 393839.5985036623,
+          "z": 0
+        },
+        {
+          "x": 323837.12778969423,
+          "y": 393837.66452350095,
+          "z": 0
+        },
+        {
+          "x": 323847.19807443436,
+          "y": 393860.28308869805,
+          "z": 0
+        }
+      ],
+      "sourceIndexByRuntimeVertex": [
+        0,
+        1,
+        2,
+        null,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "endpointSubdivision": {
+        "runtimeIndex": 3,
+        "sourceEndpoint": {
+          "sourceId": 3488,
+          "vertexIndex": 0
+        },
+        "originalSegment": [
+          2,
+          3
+        ],
+        "method": "Actual retained endpoint, not a projected point. Boundary subdivision within5mm source precision; not an original10563 vertex."
+      }
+    }
+  ],
+  "points": [
+    {
+      "id": "kef-airport-route",
+      "labelIs": "Keflavíkurflugvöllur (KEF)",
+      "labelEn": "Keflavík Airport (KEF)",
+      "lat": 63.99929831,
+      "lon": -22.62803395,
+      "sourceId": 3488,
+      "vertexIndex": 10,
+      "objectid": 4253,
+      "tier": 0,
+      "nativeX": 322555.26020890544,
+      "nativeY": 393533.8220534497,
+      "nativeZ": null,
+      "selectionRef": "winter-route-approach-selections.json#selections.keflavikurflugvollur-kef"
+    }
+  ],
+  "policy": {
+    "policyVersion": "kef-3488both-10563forward-source-boundary:v1",
+    "rules": [
+      {
+        "sourceId": 3488,
+        "tier": 0,
+        "direction": "both",
+        "directionBasis": "MVP_UNDIVIDED_BOTH_UNVERIFIED"
+      },
+      {
+        "sourceId": 10563,
+        "tier": 0,
+        "direction": "forward",
+        "directionBasis": "MVP_ROUNDABOUT_FORWARD_UNVERIFIED"
+      },
+      {
+        "sourceId": 3465,
+        "tier": 0,
+        "direction": "both",
+        "directionBasis": "EXISTING_OWNER_APPROVED_MVP_ASSUMPTION"
+      }
+    ]
+  }
+}
