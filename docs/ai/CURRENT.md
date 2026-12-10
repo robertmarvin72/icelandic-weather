@@ -4,21 +4,29 @@ Task: ticket-493
 Stage: CLOSED
 
 Task directory:
-docs/ai/tasks/ticket-493/kopavogur-network/
+docs/ai/tasks/ticket-493/hafnarfjordur-network/
 
 Prompt review:
-docs/ai/tasks/ticket-493/kopavogur-network/prompt-review.md
+docs/ai/tasks/ticket-493/hafnarfjordur-network/prompt-review.md
 
 Approved prompt:
-docs/ai/tasks/ticket-493/kopavogur-network/approved-prompt-v1.md
+docs/ai/tasks/ticket-493/hafnarfjordur-network/approved-prompt-v1.md
 
 CC report:
-docs/ai/tasks/ticket-493/kopavogur-network/cc-report.md
+docs/ai/tasks/ticket-493/hafnarfjordur-network/cc-report.md
 
 Result review:
-docs/ai/tasks/ticket-493/kopavogur-network/result-review.md
+docs/ai/tasks/ticket-493/hafnarfjordur-network/result-review.md
 
 ## Current handoff
+2026-12-10: Hafnarfjörður eigin lokaúttekt (Jonesy, eiganda-úthlutað framkvæmdarhlutverk; **ekki óháð**): PASS/CLOSED undirlotu; **eigandasamþykki ekki skráð** fyrr en eigandi staðfestir. 104 áttir/172 kostir/49 IS-EN-heiti. Eftir athugasemd eiganda (2,7 km Ártúnskrókur til Rauðavatns og til baka) heimilaði hann („Já“) eitt 21,852 m bil 2811↔ring 9923 sem fjarlægir krókinn á leiðum norður (Hafnarfjörður→Mosfellsbær 24,31→21,59 km; sama lagfæring í Kópavogi, 20,08→17,36 km, baseline Kópavogs endurmælt, 67 leiðir hvort). Valinn 10287START er ekki á hring og engin bókstafleg tenging fannst; eigandi valdi leið B (svar „1“, vegur 40) og heimilaði nákvæmlega tvö bil: 10287↔2810 34,193 m og 2810↔2910 16,952 m (auk áður heimilaðs Kópavogsbils 16,568 m þar sem leið fer um Miklubraut); öll önnur mót ≤2,549 mm. Retained leggir 10287/2810/2910 úr owner-GeoJSON tier 0, staðbundin stefna hafnarfjordur-40-owner-mvp-role:v1. 186 ný próf PASS (+180 Kópavogur); focused 192 skrár/6185 PASS fyrir Ártúnslagfæringu og markviss endurkeyrsla eftir hana PASS (eitt flaky focus-próf stóðst í endurkeyrslu); regression 5290/5290 (37 fjölskyldur) óbreytt; lint/build exit 0; Chromium IS360/EN1280 PASS (stubbað upstream, myndir skoðaðar). Raunlocalhost með upstream og production **óprófuð**. 54 UI/53 almennir; all-pair 2862/2757/105 óstudd Vík-pör; af 56 eru 52 almennir, Vík fixed, 3 ekki UI (Keflavík, KEF, Grindavík) + Flókalundur utan 56. #493 opið; ekkert stage/commit/push/deploy/GitHub.
+
+2026-12-10: Hafnarfjörður CC_COMPLETE (Jonesy í eiganda-úthlutuðu hlutverki). Sjá hafnarfjordur-network/cc-report.md. Skýrsla tilbúin í eigin lokaúttekt (hafnarfjordur-network/result-review.md).
+
+2026-12-10: Hafnarfjörður CC_IN_PROGRESS. Source-sannprófun: 10287START ekki á hring; engin bókstafleg tenging. Eigandi valdi leið B („1“): tvö bil 34,193 m og 16,952 m; framkvæmd samkvæmt hafnarfjordur-network/approved-prompt-v1.md. Ekkert snap/engar aðrar brýr.
+
+2026-12-10: Hafnarfjörður READY_FOR_CC. Eigandi sagði „Ok tökum hafnarfjörð“ og heimilaði Jonesy að undirbúa, innleiða og gera eigin lokaúttekt (framkvæmdarhlutverk, ekki Jonesy-review, ekki óháð). approved-prompt-v1.md skrifað með heimildartexta og hlutverkaskiptum.
+
 2026-12-10: Eigandi staðfesti Kópavog: „Annars virkar þetta“ (eftir handprófun; hann taldi raunlocalhost-skriftuna ekki þurfa, „hefur ekki þurft hingað til“, svo hún er ókeyrð). Samþykki skráð; undirlotan helst CLOSED og er tilbúin fyrir commit hjá eiganda. Afmörkun, prófanir og takmarkanir standa, þar með talið eigandaheimilaða 16,568 m bilið; #493 opið. Ekkert stage/commit/push/deploy/GitHub framkvæmt af Jonesy.
 
 2026-12-10: Kópavogur eigin lokaúttekt (Jonesy, eiganda-úthlutað framkvæmdarhlutverk; **ekki óháð**): PASS/CLOSED undirlotu, eigandi staðfesti „Annars virkar þetta“ (samþykki skráð). 102 áttir/170 kostir/48 IS-EN-heiti. Valinn 3073START er ekki á hring og engin bókstafleg tenging fannst; eigandi heimilaði („Leið A“, „Já“) nákvæmlega eitt 16,568 m bil 2827↔2861 sem skjalfest owner-authorized junction (170/170 leiðir með nákvæmlega einu bili; annars mót ≤2,549 mm, 9924END alias 2,165 mm). Retained leggir 3073/2823/2827 (vegur 40) og 2861/2862/2811 (Miklabraut) úr owner-GeoJSON tier 0 með staðbundinni stefnu kopavogur-40-49-owner-mvp-role:v1. 179 ný próf PASS; focused 191 skrár/6000 próf PASS; regression 5120/5120 (4952+168 Mosfellsbær) í 36 fjölskyldum óbreytt; lint/build exit 0; Chromium IS360/EN1280 PASS (stubbað upstream, myndir skoðaðar). Raunlocalhost með upstream og production **óprófuð**. 53 UI/52 almennir; all-pair 2756/2653/103 óstudd Vík-pör; af 56 eru 51 almennir, Vík fixed, 4 ekki UI (Hafnarfjörður, Keflavík, KEF, Grindavík) + Flókalundur utan 56. #493 opið; ekkert stage/commit/push/deploy/GitHub.

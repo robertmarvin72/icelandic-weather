@@ -158,6 +158,7 @@ export function isValidAkranesOption(from, to, option) {
 // cross-tier shape, never folded into `isWinterRouteDataPair`). Used so
 // the UI can reject a malformed/blended response, not just a missing one.
 export function identityKindFor(from, to) {
+  if (isHafnarfjordurPair(from,to)) return "hafnarfjordur";
   if (isKopavogurPair(from,to)) return "kopavogur";
   if (isMosfellsbaerPair(from,to)) return "mosfellsbaer";
   if (isLaugarvatnPair(from,to)) return "laugarvatn";
@@ -450,6 +451,8 @@ export function isValidFludirOption(option){return typeof option==="string"&&/^f
 export function isLaugarvatnPair(from,to){const other=from==="laugarvatn"?to:to==="laugarvatn"?from:null;return other==="fludir"||isFludirPair("fludir",other);}
 export function isValidLaugarvatnOption(option){return typeof option==="string"&&/^laugarvatn:[a-z0-9-]+(?::[a-z0-9-]+)*$/.test(option);}
 
+export function isHafnarfjordurPair(from,to){const other=from==="hafnarfjordur"?to:to==="hafnarfjordur"?from:null;return other==="kopavogur"||isKopavogurPair("kopavogur",other);}
+export function isValidHafnarfjordurOption(option){return typeof option==="string"&&/^hafnarfjordur:[a-z0-9-]+(?::[a-z0-9-]+)*$/.test(option);}
 export function isKopavogurPair(from,to){const other=from==="kopavogur"?to:to==="kopavogur"?from:null;return other==="mosfellsbaer"||isMosfellsbaerPair("mosfellsbaer",other);}
 export function isValidKopavogurOption(option){return typeof option==="string"&&/^kopavogur:[a-z0-9-]+(?::[a-z0-9-]+)*$/.test(option);}
 export function isMosfellsbaerPair(from,to){const other=from==="mosfellsbaer"?to:to==="mosfellsbaer"?from:null;return other==="laugarvatn"||isLaugarvatnPair("laugarvatn",other);}

@@ -1,0 +1,11 @@
+# #493 — Hafnarfjörður: eigin lokaúttekt
+
+2026-12-10 · **PASS**, afmörkuð Hafnarfjarðar-lota. Jonesy innleiddi og yfirfór í eiganda-úthlutuðu framkvæmdarhlutverki; þetta er **ekki óháð úttekt** og engin samþykkt annars aðila er fullyrt. Eigandi staðfesti „Virkar“ 2026-12-10 (samþykki skráð, nær einnig til Ártúnslagfæringar og endurmælds Kópavogs); #493 helst opið.
+
+Skoðað: approved-prompt-v1 (með hindrun og heimild „1“ = leið B), framkvæmdarskýrsla, source-sannprófun (sha256 á valskrá og owner-GeoJSON, hnit 10287 START, OBJECTID 6251/4536, bókstaflegt mót 2910START=3073END), ný gögn/kóði og skeyting. Heimildin „tvö bil: 10287↔2810 34,193 m og 2810↔2910 16,952 m“ er nýtt nákvæmlega einu sinni hvort á hverri leið (172/172 sannreynt í matrix og próf), ásamt áður heimiluðu Kópavogsbili þar sem leið fer um Miklubraut; annars engin snap, brú eða nýr punktur. Eftir athugasemd eiganda (Ártúnskrókur) heimilaði hann eitt 21,852 m bil 2811↔9923 sem fjarlægir 2,7 km króka á leiðum norður (Hafnarfjörður→Mosfellsbær 24,31 → 21,59 km; sama lagfæring í Kópavogi, baseline Kópavogs endurmælt). Allar 104 áttir og 172 boðnir kostir prófaðir með raunverulegum geometry-handler og frontend flokkun; global100km reiknuð yfir alla fulla kandídata; engin endurtekin vegbrún; Egilsstaðir norður/suður greinilega merkt.
+
+Próf: 186 ný próf + **192 skrár/6185 focused próf PASS** (engin fullsvíta), regression **5290/5290** óbreytt í 37 fjölskyldum (Kópavogs-útflutningur breytti ekki hegðun), lint og build exit 0, IS360/EN1280 Chromium PASS með skoðuðum myndum (stubbað upstream). Raunverulegt localhost með upstream og production **ekki prófað**.
+
+Engin hindrun fyrir umbeðinn MVP eftir að eigandi heimilaði bilin. Áhætta: (1) allt að fjögur bil á leið (34,193 m, 16,952 m, 16,568 m og 21,852 m Ártún) eru ekki-bókstafleg og byggja á heimild eiganda, ekki gögnum; (2) Hafnarfjörður↔Reykjavík fer um Hafnarfjarðarveg/Miklubraut (ekki Reykjanesbraut 41) vegna valinnar leiðar B; (3) lengdir ósamhverfar eftir átt úr núverandi hring; (4) DrivingAccess/punktspá UNVERIFIED; stærsta spábil 158,822 km. Git er í höndum eiganda.
+
+Næst má eigandi prófa Hafnarfjörður↔Kópavogur (~4,2 km, bein leið), ↔Reykjavík (Rauðavatn), ↔Selfoss, ↔Mosfellsbær og ↔Egilsstaðir (velja norður/suður). CLOSED merkir lokin framkvæmd/eigin úttekt, ekki samþykki eiganda eða lokun #493.

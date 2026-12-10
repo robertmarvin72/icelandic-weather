@@ -1,0 +1,158 @@
+{
+  "crs": "EPSG:3057",
+  "tier": 0,
+  "sources": [
+    {
+      "file": "docs/ai/tasks/ticket-501/owner-packages-2026-11-19/vegagerdin-ids/Vegagerdin-faerdferlar-WGS84.geojson",
+      "sha256": "cab197ad1bdff7d020a782418bb7dfbd7f44297d1e3875d13c36a8a9f57488f2"
+    }
+  ],
+  "authorizedJunctionGaps": [
+    {
+      "id": "hafnarfjordur-10287end-2810start",
+      "fromSourceId": 10287,
+      "fromVertexIndex": 3,
+      "toSourceId": 2810,
+      "toVertexIndex": 0,
+      "gapM": 34.193,
+      "authorization": "OWNER_AUTHORIZED_ONE_JUNCTION_GAP",
+      "authorizedBy": "Róbert (owner), \"1\" (leið B, vegur 40) 2026-12-10, #493 Hafnarfjörður round"
+    },
+    {
+      "id": "hafnarfjordur-2810end-2910end",
+      "fromSourceId": 2810,
+      "fromVertexIndex": 4,
+      "toSourceId": 2910,
+      "toVertexIndex": 3,
+      "gapM": 16.952,
+      "authorization": "OWNER_AUTHORIZED_ONE_JUNCTION_GAP",
+      "authorizedBy": "Róbert (owner), \"1\" (leið B, vegur 40) 2026-12-10, #493 Hafnarfjörður round"
+    }
+  ],
+  "lines": [
+    {
+      "sourceId": 10287,
+      "objectid": 4536,
+      "tier": 0,
+      "idbutur": 914500037,
+      "veghluti": 1,
+      "name": "Hafnarfjarðarvegur",
+      "sourceName": "Hafnarfjarðarvegur",
+      "sourceVeghluti": 7,
+      "evidenceRef": "docs/ai/tasks/ticket-501/owner-packages-2026-11-19/vegagerdin-ids/Vegagerdin-faerdferlar-WGS84.geojson#IDFERILL=10287&OBJECTID=4536&tier=0",
+      "vertices": [
+        {
+          "x": 356585.53007597616,
+          "y": 400081.7887590849,
+          "z": 0
+        },
+        {
+          "x": 356580.7598985658,
+          "y": 400136.66213783063,
+          "z": 0
+        },
+        {
+          "x": 356565.31989044463,
+          "y": 400305.95198668167,
+          "z": 0
+        },
+        {
+          "x": 356573.44005413516,
+          "y": 400324.07243337994,
+          "z": 0
+        }
+      ]
+    },
+    {
+      "sourceId": 2810,
+      "objectid": 3496,
+      "tier": 0,
+      "idbutur": 914500037,
+      "veghluti": 1,
+      "name": "Hafnarfjarðarvegur",
+      "sourceName": "Hafnarfjarðarvegur",
+      "sourceVeghluti": 7,
+      "evidenceRef": "docs/ai/tasks/ticket-501/owner-packages-2026-11-19/vegagerdin-ids/Vegagerdin-faerdferlar-WGS84.geojson#IDFERILL=2810&OBJECTID=3496&tier=0",
+      "vertices": [
+        {
+          "x": 356570.2103111562,
+          "y": 400358.1124468958,
+          "z": 0
+        },
+        {
+          "x": 356556.01033385255,
+          "y": 400385.99250943353,
+          "z": 0
+        },
+        {
+          "x": 356495.8201351494,
+          "y": 401073.03226494556,
+          "z": 0
+        },
+        {
+          "x": 356471.74986613996,
+          "y": 401148.98188098613,
+          "z": 0
+        },
+        {
+          "x": 356419.0644418453,
+          "y": 401208.5982490275,
+          "z": 0
+        }
+      ]
+    },
+    {
+      "sourceId": 2910,
+      "objectid": 3455,
+      "tier": 0,
+      "idbutur": 914500037,
+      "veghluti": 1,
+      "name": "Hafnarfjarðarvegur",
+      "sourceName": "Hafnarfjarðarvegur",
+      "sourceVeghluti": 6,
+      "evidenceRef": "docs/ai/tasks/ticket-501/owner-packages-2026-11-19/vegagerdin-ids/Vegagerdin-faerdferlar-WGS84.geojson#IDFERILL=2910&OBJECTID=3455&tier=0",
+      "vertices": [
+        {
+          "x": 357209.5471085063,
+          "y": 401952.4218789651,
+          "z": 0
+        },
+        {
+          "x": 356913.8398758035,
+          "y": 401715.1822397355,
+          "z": 0
+        },
+        {
+          "x": 356642.2902308755,
+          "y": 401382.40191650996,
+          "z": 0
+        },
+        {
+          "x": 356402.6313654701,
+          "y": 401212.7613843074,
+          "z": 0
+        }
+      ]
+    }
+  ],
+  "points": [
+    {
+      "id": "hafnarfjordur-town-route",
+      "labelIs": "Hafnarfjörður",
+      "labelEn": "Hafnarfjörður",
+      "lat": 64.07380373,
+      "lon": -21.93959097,
+      "sourceId": 10287,
+      "vertexIndex": 0,
+      "objectid": 4536,
+      "tier": 0,
+      "nativeX": 356585.53007597616,
+      "nativeY": 400081.7887590849,
+      "nativeZ": null,
+      "selectionRef": "winter-route-approach-selections.json#selections.hafnarfjordur"
+    }
+  ],
+  "nameEnOverrides": {
+    "hafnarfjordur-town-route": "Hafnarfjörður"
+  }
+}

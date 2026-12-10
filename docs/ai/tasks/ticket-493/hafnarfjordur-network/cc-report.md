@@ -1,0 +1,35 @@
+# #493 — Hafnarfjörður: framkvæmdarskýrsla
+
+2026-12-10 · Jonesy sem framkvæmdaraðili samkvæmt beinni heimild eiganda. Innleiðing lokið; eigin úttekt, **ekki óháð Jonesy-review**. Eigandasamþykki **ekki** skráð ennþá. Engin Git-aðgerð eða breyting á GitHub.
+
+## Niðurstaða
+
+Hafnarfjörður er almennur Frá/Til-staður við 52 fyrirliggjandi netstaði (þ.m.t. Kópavogur og Mosfellsbær), í báðar áttir: **104 nýjar áttir og 172 boðnar samsetningar**, 49 IS/EN-leiðarheiti (48 endurnýtt frá Kópavogi + „Um Hafnarfjarðarveg (40)“). Styst leið er sjálfgefin; aðeins heilar samsetningar innan 100 km frá stystu eru boðnar (ein global sía yfir alla fulla kandídata). Hafnarfjörður→Kópavogur 4,23 km (sama öfugt), →Reykjavík/Rauðavatn 16,54 km (öfugt 20,78), →Selfoss 61,52 (öfugt 65,88), →Mosfellsbær 21,59 (öfugt 21,62), →Laugarvatn 96,38 km, →Egilsstaðir tveir kostir: norður um Holtavörðuheiði 625,70 km og suður 682,20 km (öfugt 625,69/686,55). Lengdir eru kortmælingar (planar, EPSG:3057), ekki staðfestar akstursvegalengdir; mismunur eftir átt kemur frá stefnubundnum rampa-/hringtorgsreglum í núverandi hring.
+
+## Hindrun og heimild (skráð)
+
+Valinn punktur (10287 START, raw-BATCH-7 OBJECTID 6251, tier −1; sami upphafshnit á owner-GeoJSON tier 0 OBJECTID 4536) er ekki á hringnum og enginn bókstafleg tenging fannst. Eigandi valdi leið B (svar „1“): vegur 40 um 10287 > **34,193 m bil** > 2810 > **16,952 m bil** > 2910 (2910 START = 3073 END, 0 mm) > Kópavogskeðja (3073>2823>2827 > áður heimilað 16,568 m bil > 2861>2862>2811) > R1 9924END. Leið A (Reykjanesbraut/41, 11,9 m + 10,83 m) var ekki valin. Heimildin gildir fyrir nákvæmlega þessi tvö Hafnarfjarðarbil (+ áður heimilað Kópavogsbil); ekkert annað. Bilin eru skráð í `server_data/winter-route-hafnarfjordur-region.json#authorizedJunctionGaps`, í `hafnarfjordurVersion`/`junctionVersion` og staðfest af hleðsluvörn (`invalid_hafnarfjordur_gap`, `hafnarfjordur_seam_gap`). Lengdir bilanna eru **taldar með** í lengdum leiða; saumar eru 34,19 m og 16,95 m, ekki ≤5 mm.
+
+## Ártúnskrókur (leiðrétting eftir athugasemd eiganda)
+
+Eigandi sá á korti að Hafnarfjörður→Mosfellsbær fór upp að Rauðavatni og til baka. Orsök: Miklabraut endar á hringhnút 9924END og stefnubundnir hringkantar neyddu 2,7 km króka (42244 suður + 42243 norður) áður en Vesturlandsvegur (9923) náðist; bein tenging vantar í gögnin. Eigandi heimilaði („Já“) **eitt** viðbótarbil **2811 START ↔ ring 9923 START, 21,852 m (EPSG:3057)**, aðeins á leiðum út úr bænum til norðurs; skráð í `server_data/winter-route-kopavogur-region.json#authorizedNorthRampGap`, staðfest af hleðsluvörn (`invalid_kopavogur_north_gap`), og í `kopavogurVersion`/`hafnarfjordurVersion`/`junctionVersion` (v2). Bilið er aðeins notað ef það gefur styttri heila leið (stysti kandídat á hverju auðkenni vinnur); 67 af 172 Hafnarfjarðarleiðum nota það. Áhrif: Hafnarfjörður→Mosfellsbær 24,31 → 21,59 km, Akureyri 383,57 → 380,86 km, Egilsstaðir norður 628,41 → 625,70 km. **Kópavogur nýtur sömu lagfæringar** (Kópavogur→Mosfellsbær 20,08 → 17,36 km, Egilsstaðir norður 624,18 → 621,46 km; 67 af 170 leiðum): Kópavogs-baseline (`kopavogur-network/evidence/matrix.json`) endurmælt vísvitandi og Kópavogsskýrslur uppfærðar.
+
+## Breytingar
+
+- Ný: `hafnarfjordurEndpoint.js` (staðfestir 3 línur, 2 bil, 2910START=3073END, punkt `hafnarfjordur-town-route`, stefna `hafnarfjordur-40-owner-mvp-role:v1`, direction both, OWNER_APPROVED_MVP_ASSUMPTION), `hafnarfjordurNetworkRoute.js` (staðbundinn leggur úr composeGeometryPath-hlutum + bil; Kópavogsparið er bein leið án hrings; aðrir staðir endurnýta hring-/partner-helpera Kópavogs; global 100 km sía, dedup, ekkert endurtekið vegbrún), `server_data/winter-route-hafnarfjordur-region.json`.
+- Breytt: `kopavogurEndpoint.js`/`kopavogurNetworkRoute.js`/`kopavogur-region.json` (Ártúnsbil), `kopavogurNetworkRoute.js` flytur út `composeKopavogurRingCandidates`, `kopavogurPartnerPolicy`, `kopavogurContextRegion` (hegðun Kópavogs óbreytt; regression 170/170). Geometry/data dispatch, auðkenni/skyndiminni (`hafnarfjordurVersion`), frontend flokkun/identity/eligibility/same-place, staðalisti (+`hafnarfjordur`), nýr IS/EN-texti „Um Hafnarfjarðarveg (40)“, prófafjöldi staðalista/parity. Óþekktur-staður-vörður í Höfn/Klaustur/Skaftafell/geometry/places-prófum færður úr `hafnarfjordur` í `grindavik`. Engin ný gagnaveita, dependency, ETA, ferja eða annar nýr staður. Eldri leiðir og veðurpunktar óbreyttir.
+
+## Sannprófun
+
+- `hafnarfjordurNetworkRoute.test.js`: **186 próf PASS** (+ `kopavogurNetworkRoute.test.js` 180 próf PASS eftir Ártúnslagfæringu) (source/hash/seam/bil, tvö bil + Kópavogsbil í réttri röð í báðar áttir, Kópavogspar án hrings, 104 áttir með raunverulegu geometry API + client flokkun + heiti + global100km + native punktar, merkt weather/cache/punktaröð í báðar áttir, invalid/excluded/mismatch án upstream, same-place/Vík/unknown óstudd).
+- `evidence/focused.log`: fullt focused (`api/winter-route api/_lib/winterRoute src/pages src/lib src/i18n`) **192 skrár / 6185 próf PASS** (5189 s) fyrir Ártúnslagfæringu; eftir hana voru keyrð aftur markviss próf (Kópavogur + Hafnarfjörður 366 PASS; api/winter-route + src/* 2630/2631, eitt flaky focus-próf í WinterRoute.test.jsx féll undir álagi og stóðst í endurkeyrslu 97/97). Aðrar fjölskyldur ekki endurkeyrðar (óbreyttar; regression 5290/5290). Engin fullsvíta/coverage.
+- `evidence/matrix.json`: 104 áttir / 172 boðnir kostir; á hverri leið nákvæmlega tvö Hafnarfjarðarbil (34,193/16,952 m) auk Kópavogsbilsins (16,568 m) nema í Kópavogsparinu (aðeins tvö), og auk Ártúnsbilsins (21,852 m) á 67 af 172 leiðum (norður út úr bænum); öll önnur mót ≤2,549 mm; stærsta bil milli spápunkta 158,822 km (óbreytt net).
+- `evidence/regression.json` og `regression-batched.log`: **5290 samsetningar í 37 fjölskyldum (5120 + 170 Kópavogur)** með sömu geometryId/lengdir/pointIds; baseline eldri fjölskyldna ekki endurskrifað; Kópavogs-baseline endurmælt vísvitandi vegna Ártúnsbilsins (sjá ofan).
+- Lint (`lint.log`) exit 0, production build (`build.log`) exit 0.
+- Chromium (`browser-results.json`, PNG skoðaðar): IS360 Hafnarfjörður↔Flúðir, EN1280 Hafnarfjörður↔Egilsstaðir og IS1280 Hafnarfjörður→Mosfellsbær (án króks) PASS — raunverulegir handlers, **stubbuð** upstream gögn, ytri kortflísar lokaðar; báðir Egilsstaðakostir valdir, rétt data-beiðni, kort, sleði, víxlun, sama-stað/no-API, ekkert lárétt flæði.
+- **Raunverulegt localhost með raunverulegu upstream og production voru EKKI prófuð** (sandbox hefur hvorki `vercel dev` né veðurlykla).
+- UI 54 / almennir 53; all-pair parity **2862 áttir / 2757 studdar / 105 óstuddar Vík-áttir**.
+
+## Takmarkanir og afhending
+
+Punktspá er ekki samfelld veðurþekja; stærsta bil 158,822 km er sýnt heiðarlega. `DrivingAccess: UNVERIFIED`; ekkert ETA, öryggisráðlegging, ferja né nýr staður. Af canonical 56 eru nú 52 almennir, Vík aðeins eldri Reykjavík→Vík og þrír ekki í UI (Keflavík, KEF, Grindavík); Flókalundur utan 56. #493 helst opið. Ekkert stage/commit/push/deploy framkvæmt.

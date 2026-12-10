@@ -1,0 +1,11 @@
+Fullt focused run (api/winter-route api/_lib/winterRoute src/pages src/lib src/i18n), fyrir Ártúnslagfæringu:
+ Test Files  192 passed (192)
+ Tests  6185 passed (6185)
+ Duration  5188.98s
+ EXIT 0
+
+Eftir Ártúnslagfæringu (aðeins kopavogur/hafnarfjordur-einingar + JSON breyttust; ekki öll fullsvítan keyrð aftur):
+ kopavogurNetworkRoute.test.js + hafnarfjordurNetworkRoute.test.js: 2 skrár / 366 próf PASS (310 s)
+ api/winter-route, places/approachSelections/hofn/kirkjubaejarklaustur/skaftafell prófin, src/pages src/lib src/i18n: 110 skrár PASS, 2630/2631 próf PASS;
+   eitt flaky focus-próf (WinterRoute.test.jsx "P3: a retry restores a stable focus target…") féll í þessari keyrslu en stóðst í endurkeyrslu einnar skrár (97/97, 6,7 s) og í fullu keyrslunni á undan; ótengt leiðaútreikningi.
+ Aðrar ~80 skrár í api/_lib/winterRoute (aðrar fjölskyldur) ekki keyrðar aftur: óbreyttar, regression 5290/5290 staðfestir.

@@ -14,7 +14,10 @@ export function loadKopavogurRegionDataset(ring=loadGeometryDataset()){
  if(seam(by(3073).vertices[0],by(2823).vertices.at(-1))>.005||seam(by(2823).vertices[0],by(2827).vertices.at(-1))>.005||seam(by(2861).vertices[0],by(2862).vertices.at(-1))>.005||seam(by(2862).vertices[0],by(2811).vertices.at(-1))>.005)throw new Error("kopavogur_seam_gap");
  const junction=by(2811).vertices[0],r=ring.lines.find(l=>l.sourceId===9924)?.vertices.at(-1);
  if(!r||seam(junction,r)>.005)throw new Error("kopavogur_junction_gap");
- return {...doc,endpoint:{placeId:"kopavogur",x:v.x,y:v.y},junction,ringJunction:{placeId:"kopavogur",x:r.x,y:r.y},gap:{...gap,gapM},regionVersion:hash(doc)};
+ // Owner-authorized Ártún ramp gap (north-bound only): 2811START (= ring 9924END) <-> ring 9923START, so north-bound routes skip the Rauðavatn out-and-back on directed ring edges 42244/42243.
+ const ng=doc.authorizedNorthRampGap,rv=ring.lines.find(l=>l.sourceId===9923)?.vertices[0],nj=ng?by(ng.fromSourceId)?.vertices[ng.fromVertexIndex]:null;
+ if(!ng||ng.authorization!=="OWNER_AUTHORIZED_ONE_JUNCTION_GAP"||ng.fromSourceId!==2811||ng.fromVertexIndex!==0||ng.toSourceId!==9923||ng.toVertexIndex!==0||ng.toDataset!=="ring"||!rv||!nj||Math.abs(seam(nj,rv)-ng.gapM)>.001||seam(nj,junction)>0)throw new Error("invalid_kopavogur_north_gap");
+ return {...doc,endpoint:{placeId:"kopavogur",x:v.x,y:v.y},junction,ringJunction:{placeId:"kopavogur",x:r.x,y:r.y},gap:{...gap,gapM},northGap:{...ng,gapM:seam(nj,rv),vertex:rv},regionVersion:hash(doc)};
 }
 export function kopavogurLocalPolicy(){return {policyVersion:"kopavogur-40-49-owner-mvp-role:v1",rules:IDS.map(sourceId=>({sourceId,tier:0,direction:"both",directionBasis:"OWNER_APPROVED_MVP_ASSUMPTION"}))};}
 export function kopavogurForecastPoint(){return loadKopavogurRegionDataset().points[0];}

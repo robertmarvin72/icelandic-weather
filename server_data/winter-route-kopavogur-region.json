@@ -17,6 +17,17 @@
     "authorization": "OWNER_AUTHORIZED_ONE_JUNCTION_GAP",
     "authorizedBy": "Róbert (owner), \"Já\" 2026-12-10 session, #493 Kópavogur round"
   },
+  "authorizedNorthRampGap": {
+    "id": "kopavogur-miklabraut-vesturlandsvegur-artun",
+    "fromSourceId": 2811,
+    "fromVertexIndex": 0,
+    "toSourceId": 9923,
+    "toVertexIndex": 0,
+    "toDataset": "ring",
+    "gapM": 21.852199086444127,
+    "authorization": "OWNER_AUTHORIZED_ONE_JUNCTION_GAP",
+    "authorizedBy": "Róbert (owner), \"Já\" 2026-12-10 session, #493 Hafnarfjörður round (Ártún detour)"
+  },
   "lines": [
     {
       "sourceId": 3073,

@@ -1,3 +1,4 @@
+import { isHafnarfjordurPair, isValidHafnarfjordurOption, resolveHafnarfjordurGeometry, hafnarfjordurForecastPoints } from "./_lib/winterRoute/hafnarfjordurNetworkRoute.js";
 import { isKopavogurPair, isValidKopavogurOption, resolveKopavogurGeometry, kopavogurForecastPoints } from "./_lib/winterRoute/kopavogurNetworkRoute.js";
 import { isMosfellsbaerPair, isValidMosfellsbaerOption, resolveMosfellsbaerGeometry, mosfellsbaerForecastPoints } from "./_lib/winterRoute/mosfellsbaerNetworkRoute.js";
 import { isLaugarvatnPair, isValidLaugarvatnOption, resolveLaugarvatnGeometry, laugarvatnForecastPoints } from "./_lib/winterRoute/laugarvatnNetworkRoute.js";
@@ -334,6 +335,7 @@ export default async function handler(req, res) {
     }
 
     if (isBildudalurPair(from,to) && !isValidBildudalurOption(rawOption)) return res.status(400).json({error:"invalid_option",field:"option"});
+    if (isHafnarfjordurPair(from,to) && !isValidHafnarfjordurOption(rawOption)) return res.status(400).json({error:"invalid_option",field:"option"});
     if (isKopavogurPair(from,to) && !isValidKopavogurOption(rawOption)) return res.status(400).json({error:"invalid_option",field:"option"});
     if (isMosfellsbaerPair(from,to) && !isValidMosfellsbaerOption(rawOption)) return res.status(400).json({error:"invalid_option",field:"option"});
     if (isLaugarvatnPair(from,to) && !isValidLaugarvatnOption(rawOption)) return res.status(400).json({error:"invalid_option",field:"option"});
@@ -429,6 +431,13 @@ export default async function handler(req, res) {
       if(geo.ok) {
         cacheKey = `winter-route-data:bildudalur:${from}|${to}|${rawOption}|${geo.geometryId}`;
         displayPoints = bildudalurForecastPoints(geo.pointIds);
+        canonicalPoints = [...displayPoints].sort((a,b)=>a.id.localeCompare(b.id));
+      }
+    } else if (isHafnarfjordurPair(from,to)) {
+      geo = resolveHafnarfjordurGeometry(from,to,rawOption);
+      if(geo.ok) {
+        cacheKey = `winter-route-data:hafnarfjordur:${from}|${to}|${rawOption}|${geo.geometryId}`;
+        displayPoints = hafnarfjordurForecastPoints(geo.pointIds,from,to);
         canonicalPoints = [...displayPoints].sort((a,b)=>a.id.localeCompare(b.id));
       }
     } else if (isKopavogurPair(from,to)) {
@@ -805,6 +814,7 @@ export default async function handler(req, res) {
       sudavikVersion: geo.sudavikVersion,
       bolungarvikVersion: geo.bolungarvikVersion,
       bildudalurVersion: geo.bildudalurVersion,
+      hafnarfjordurVersion: geo.hafnarfjordurVersion,
       kopavogurVersion: geo.kopavogurVersion,
       mosfellsbaerVersion: geo.mosfellsbaerVersion,
       laugarvatnVersion: geo.laugarvatnVersion,

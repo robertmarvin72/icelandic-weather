@@ -10,7 +10,7 @@
       "candidates": [
         {
           "id": "kopavogur:mosfellsbaer:uncut",
-          "lengthM": 20075.669942955927,
+          "lengthM": 17363.456077439027,
           "offered": true,
           "overMinM": 0
         },
@@ -18,7 +18,7 @@
           "id": "kopavogur:mosfellsbaer:n-cut",
           "lengthM": 1282160.817380923,
           "offered": false,
-          "overMinM": 1262085.1474379671
+          "overMinM": 1264797.361303484
         }
       ]
     },
@@ -60,9 +60,9 @@
         },
         {
           "id": "kopavogur:laugarvatn:n-cut",
-          "lengthM": 1283515.4356934228,
+          "lengthM": 1280803.2218279059,
           "offered": false,
-          "overMinM": 1191367.6676249863
+          "overMinM": 1188655.4537594693
         }
       ]
     },
@@ -104,9 +104,9 @@
         },
         {
           "id": "kopavogur:fludir:n-cut",
-          "lengthM": 1260319.0132031292,
+          "lengthM": 1257606.7993376122,
           "offered": false,
-          "overMinM": 1157184.501701356
+          "overMinM": 1154472.2878358387
         }
       ]
     },
@@ -148,9 +148,9 @@
         },
         {
           "id": "kopavogur:thorlakshofn:n-cut",
-          "lengthM": 1276212.1834816204,
+          "lengthM": 1273499.9696161035,
           "offered": false,
-          "overMinM": 1211924.2714501119
+          "overMinM": 1209212.057584595
         }
       ]
     },
@@ -192,9 +192,9 @@
         },
         {
           "id": "kopavogur:hveragerdi:n-cut",
-          "lengthM": 1257022.8782510336,
+          "lengthM": 1254310.6643855167,
           "offered": false,
-          "overMinM": 1211811.3157874695
+          "overMinM": 1209099.1019219526
         }
       ]
     },
@@ -236,9 +236,9 @@
         },
         {
           "id": "kopavogur:hvolsvollur:n-cut",
-          "lengthM": 1196639.9146673558,
+          "lengthM": 1193927.700801839,
           "offered": false,
-          "overMinM": 1091107.336017758
+          "overMinM": 1088395.122152241
         }
       ]
     },
@@ -280,9 +280,9 @@
         },
         {
           "id": "kopavogur:skaftafell:n-cut",
-          "lengthM": 980171.3857062684,
+          "lengthM": 977459.1718407514,
           "offered": false,
-          "overMinM": 658198.2873112557
+          "overMinM": 655486.0734457388
         }
       ]
     },
@@ -324,9 +324,9 @@
         },
         {
           "id": "kopavogur:kirkjubaejarklaustur:n-cut",
-          "lengthM": 1046223.2979741181,
+          "lengthM": 1043511.0841086012,
           "offered": false,
-          "overMinM": 790297.3652203749
+          "overMinM": 787585.151354858
         }
       ]
     },
@@ -368,9 +368,9 @@
         },
         {
           "id": "kopavogur:djupivogur:n-cut",
-          "lengthM": 770554.9421893571,
+          "lengthM": 767842.7283238402,
           "offered": false,
-          "overMinM": 237421.78449432435
+          "overMinM": 234709.5706288074
         }
       ]
     },
@@ -412,9 +412,9 @@
         },
         {
           "id": "kopavogur:hofn:n-cut",
-          "lengthM": 865351.2445513469,
+          "lengthM": 862639.0306858299,
           "offered": false,
-          "overMinM": 428558.0050014127
+          "overMinM": 425845.79113589576
         }
       ]
     },
@@ -457,9 +457,9 @@
         },
         {
           "id": "kopavogur:faskrudsfjordur:n-cut",
-          "lengthM": 669828.7872460892,
+          "lengthM": 667116.5733805723,
           "offered": true,
-          "overMinM": 37513.09039089747
+          "overMinM": 34800.87652538053
         }
       ]
     },
@@ -503,9 +503,9 @@
         },
         {
           "id": "kopavogur:reydarfjordur:n-cut",
-          "lengthM": 653643.6907335045,
+          "lengthM": 650931.4768679875,
           "offered": true,
-          "overMinM": 5142.89736572816
+          "overMinM": 2430.6835002112202
         }
       ]
     },
@@ -549,9 +549,9 @@
         },
         {
           "id": "kopavogur:eskifjordur:n-cut",
-          "lengthM": 670774.6487143798,
+          "lengthM": 668062.4348488628,
           "offered": true,
-          "overMinM": 5142.89736572816
+          "overMinM": 2430.6835002112202
         }
       ]
     },
@@ -595,9 +595,9 @@
         },
         {
           "id": "kopavogur:neskaupstadur:n-cut",
-          "lengthM": 689310.6994433445,
+          "lengthM": 686598.4855778276,
           "offered": true,
-          "overMinM": 5142.89736572816
+          "overMinM": 2430.6835002112202
         }
       ]
     },
@@ -638,11 +638,11 @@
           "id": "kopavogur:kopasker:south870:kaldakinn:uncut",
           "lengthM": 1032699.4172969371,
           "offered": false,
-          "overMinM": 480554.2019801424
+          "overMinM": 483266.4158456592
         },
         {
           "id": "kopavogur:kopasker:south870:kaldakinn:n-cut",
-          "lengthM": 552145.2153167947,
+          "lengthM": 549433.0014512779,
           "offered": true,
           "overMinM": 0
         },
@@ -650,11 +650,11 @@
           "id": "kopavogur:kopasker:south870:holasandur:uncut",
           "lengthM": 990356.4772705103,
           "offered": false,
-          "overMinM": 438211.2619537156
+          "overMinM": 440923.4758192324
         },
         {
           "id": "kopavogur:kopasker:south870:holasandur:n-cut",
-          "lengthM": 605039.0105439606,
+          "lengthM": 602326.7966784438,
           "offered": true,
           "overMinM": 52893.795227165916
         },
@@ -662,23 +662,23 @@
           "id": "kopavogur:kopasker:south870:coast85:uncut",
           "lengthM": 943551.8628502334,
           "offered": false,
-          "overMinM": 391406.64753343875
+          "overMinM": 394118.8613989556
         },
         {
           "id": "kopavogur:kopasker:south870:coast85:n-cut",
-          "lengthM": 728710.8037218216,
+          "lengthM": 725998.5898563047,
           "offered": false,
-          "overMinM": 176565.58840502694
+          "overMinM": 176565.58840502682
         },
         {
           "id": "kopavogur:kopasker:north870:melrakkasletta:kaldakinn:uncut",
           "lengthM": 1120554.8283429309,
           "offered": false,
-          "overMinM": 568409.6130261362
+          "overMinM": 571121.826891653
         },
         {
           "id": "kopavogur:kopasker:north870:melrakkasletta:kaldakinn:n-cut",
-          "lengthM": 640000.6263627886,
+          "lengthM": 637288.4124972718,
           "offered": true,
           "overMinM": 87855.41104599391
         },
@@ -686,25 +686,25 @@
           "id": "kopavogur:kopasker:north870:melrakkasletta:holasandur:uncut",
           "lengthM": 1078211.8883165042,
           "offered": false,
-          "overMinM": 526066.6729997095
+          "overMinM": 528778.8868652263
         },
         {
           "id": "kopavogur:kopasker:north870:melrakkasletta:holasandur:n-cut",
-          "lengthM": 692894.4215899545,
+          "lengthM": 690182.2077244376,
           "offered": false,
-          "overMinM": 140749.20627315983
+          "overMinM": 140749.2062731597
         },
         {
           "id": "kopavogur:kopasker:north870:melrakkasletta:coast85:uncut",
           "lengthM": 994073.2395418078,
           "offered": false,
-          "overMinM": 441928.0242250131
+          "overMinM": 444640.2380905299
         },
         {
           "id": "kopavogur:kopasker:north870:melrakkasletta:coast85:n-cut",
-          "lengthM": 779232.1804133959,
+          "lengthM": 776519.9665478789,
           "offered": false,
-          "overMinM": 227086.96509660117
+          "overMinM": 227086.96509660105
         }
       ]
     },
@@ -807,11 +807,11 @@
           "id": "kopavogur:raufarhofn:south874:kaldakinn:uncut",
           "lengthM": 1065913.7184203833,
           "offered": false,
-          "overMinM": 480554.2019801424
+          "overMinM": 483266.4158456592
         },
         {
           "id": "kopavogur:raufarhofn:south874:kaldakinn:n-cut",
-          "lengthM": 585359.5164402409,
+          "lengthM": 582647.3025747241,
           "offered": true,
           "overMinM": 0
         },
@@ -819,11 +819,11 @@
           "id": "kopavogur:raufarhofn:south874:holasandur:uncut",
           "lengthM": 1023570.7783939565,
           "offered": false,
-          "overMinM": 438211.2619537156
+          "overMinM": 440923.4758192324
         },
         {
           "id": "kopavogur:raufarhofn:south874:holasandur:n-cut",
-          "lengthM": 638253.3116674068,
+          "lengthM": 635541.09780189,
           "offered": true,
           "overMinM": 52893.795227165916
         },
@@ -831,35 +831,35 @@
           "id": "kopavogur:raufarhofn:south874:coast85:uncut",
           "lengthM": 939432.1296192601,
           "offered": false,
-          "overMinM": 354072.6131790192
+          "overMinM": 356784.827044536
         },
         {
           "id": "kopavogur:raufarhofn:south874:coast85:n-cut",
-          "lengthM": 724591.0704908482,
+          "lengthM": 721878.8566253312,
           "offered": false,
-          "overMinM": 139231.55405060726
+          "overMinM": 139231.55405060714
         },
         {
           "id": "kopavogur:raufarhofn:north870:melrakkasletta:kaldakinn:uncut",
           "lengthM": 1087340.5272194848,
           "offered": false,
-          "overMinM": 501981.0107792439
+          "overMinM": 504693.2246447607
         },
         {
           "id": "kopavogur:raufarhofn:north870:melrakkasletta:kaldakinn:n-cut",
-          "lengthM": 606786.3252393424,
+          "lengthM": 604074.1113738255,
           "offered": true,
-          "overMinM": 21426.808799101505
+          "overMinM": 21426.80879910139
         },
         {
           "id": "kopavogur:raufarhofn:north870:melrakkasletta:holasandur:uncut",
           "lengthM": 1044997.587193058,
           "offered": false,
-          "overMinM": 459638.0707528171
+          "overMinM": 462350.2846183339
         },
         {
           "id": "kopavogur:raufarhofn:north870:melrakkasletta:holasandur:n-cut",
-          "lengthM": 659680.1204665083,
+          "lengthM": 656967.9066009915,
           "offered": true,
           "overMinM": 74320.60402626742
         },
@@ -867,13 +867,13 @@
           "id": "kopavogur:raufarhofn:north870:melrakkasletta:coast85:uncut",
           "lengthM": 998192.9727727813,
           "offered": false,
-          "overMinM": 412833.4563325404
+          "overMinM": 415545.6701980572
         },
         {
           "id": "kopavogur:raufarhofn:north870:melrakkasletta:coast85:n-cut",
-          "lengthM": 783351.9136443692,
+          "lengthM": 780639.6997788523,
           "offered": false,
-          "overMinM": 197992.39720412833
+          "overMinM": 197992.3972041282
         }
       ]
     },
@@ -977,11 +977,11 @@
           "id": "kopavogur:thorshofn:west85:kaldakinn:uncut",
           "lengthM": 1094096.214025284,
           "offered": false,
-          "overMinM": 480554.2019801423
+          "overMinM": 483266.4158456591
         },
         {
           "id": "kopavogur:thorshofn:west85:kaldakinn:n-cut",
-          "lengthM": 613542.0120451417,
+          "lengthM": 610829.7981796248,
           "offered": true,
           "overMinM": 0
         },
@@ -989,23 +989,23 @@
           "id": "kopavogur:thorshofn:west85:melrakkasletta:kaldakinn:uncut",
           "lengthM": 1153042.711298923,
           "offered": false,
-          "overMinM": 539500.6992537813
+          "overMinM": 542212.9131192982
         },
         {
           "id": "kopavogur:thorshofn:west85:melrakkasletta:kaldakinn:n-cut",
-          "lengthM": 672488.5093187806,
+          "lengthM": 669776.2954532637,
           "offered": true,
-          "overMinM": 58946.49727363896
+          "overMinM": 58946.497273638844
         },
         {
           "id": "kopavogur:thorshofn:west85:holasandur:uncut",
           "lengthM": 1051753.2739988572,
           "offered": false,
-          "overMinM": 438211.2619537156
+          "overMinM": 440923.4758192324
         },
         {
           "id": "kopavogur:thorshofn:west85:holasandur:n-cut",
-          "lengthM": 666435.8072723076,
+          "lengthM": 663723.5934067908,
           "offered": true,
           "overMinM": 52893.795227165916
         },
@@ -1013,11 +1013,11 @@
           "id": "kopavogur:thorshofn:west85:melrakkasletta:holasandur:uncut",
           "lengthM": 1110699.771272496,
           "offered": false,
-          "overMinM": 497157.7592273544
+          "overMinM": 499869.97309287125
         },
         {
           "id": "kopavogur:thorshofn:west85:melrakkasletta:holasandur:n-cut",
-          "lengthM": 725382.3045459464,
+          "lengthM": 722670.0906804296,
           "offered": false,
           "overMinM": 111840.29250080476
         },
@@ -1025,13 +1025,13 @@
           "id": "kopavogur:thorshofn:east85:coast85:uncut",
           "lengthM": 873729.945539822,
           "offered": false,
-          "overMinM": 260187.93349468033
+          "overMinM": 262900.14736019715
         },
         {
           "id": "kopavogur:thorshofn:east85:coast85:n-cut",
-          "lengthM": 658888.88641141,
+          "lengthM": 656176.6725458931,
           "offered": true,
-          "overMinM": 45346.8743662684
+          "overMinM": 45346.87436626828
         }
       ]
     },
@@ -1121,11 +1121,11 @@
           "id": "kopavogur:vopnafjordur:north85:kaldakinn:uncut",
           "lengthM": 1160821.5055338289,
           "offered": false,
-          "overMinM": 568657.9106309636
+          "overMinM": 571370.1244964806
         },
         {
           "id": "kopavogur:vopnafjordur:north85:kaldakinn:n-cut",
-          "lengthM": 680267.3035536865,
+          "lengthM": 677555.0896881695,
           "offered": true,
           "overMinM": 88103.70865082124
         },
@@ -1133,35 +1133,35 @@
           "id": "kopavogur:vopnafjordur:north85:melrakkasletta:kaldakinn:uncut",
           "lengthM": 1219768.0028074677,
           "offered": false,
-          "overMinM": 627604.4079046025
+          "overMinM": 630316.6217701194
         },
         {
           "id": "kopavogur:vopnafjordur:north85:melrakkasletta:kaldakinn:n-cut",
-          "lengthM": 739213.8008273253,
+          "lengthM": 736501.5869618085,
           "offered": false,
-          "overMinM": 147050.20592446008
+          "overMinM": 147050.2059244602
         },
         {
           "id": "kopavogur:vopnafjordur:north85:holasandur:uncut",
           "lengthM": 1118478.565507402,
           "offered": false,
-          "overMinM": 526314.9706045367
+          "overMinM": 529027.1844700536
         },
         {
           "id": "kopavogur:vopnafjordur:north85:holasandur:n-cut",
-          "lengthM": 733161.0987808523,
+          "lengthM": 730448.8849153355,
           "offered": false,
-          "overMinM": 140997.50387798704
+          "overMinM": 140997.50387798715
         },
         {
           "id": "kopavogur:vopnafjordur:north85:melrakkasletta:holasandur:uncut",
           "lengthM": 1177425.062781041,
           "offered": false,
-          "overMinM": 585261.4678781758
+          "overMinM": 587973.6817436927
         },
         {
           "id": "kopavogur:vopnafjordur:north85:melrakkasletta:holasandur:n-cut",
-          "lengthM": 792107.5960544914,
+          "lengthM": 789395.3821889744,
           "offered": false,
           "overMinM": 199944.00115162611
         },
@@ -1169,11 +1169,11 @@
           "id": "kopavogur:vopnafjordur:south85:coast85:uncut",
           "lengthM": 807004.6540312772,
           "offered": false,
-          "overMinM": 214841.05912841193
+          "overMinM": 217553.27299392887
         },
         {
           "id": "kopavogur:vopnafjordur:south85:coast85:n-cut",
-          "lengthM": 592163.5949028652,
+          "lengthM": 589451.3810373483,
           "offered": true,
           "overMinM": 0
         }
@@ -1262,11 +1262,11 @@
           "id": "kopavogur:akureyri:direct",
           "lengthM": 839856.4860724413,
           "offered": false,
-          "overMinM": 377568.48804360203
+          "overMinM": 380280.7019091189
         },
         {
           "id": "kopavogur:akureyri:via-holtavorduheidi",
-          "lengthM": 462287.9980288393,
+          "lengthM": 459575.7841633224,
           "offered": true,
           "overMinM": 0
         }
@@ -1307,11 +1307,11 @@
           "id": "kopavogur:husavik:kaldakinn:direct",
           "lengthM": 935274.2561953539,
           "offered": false,
-          "overMinM": 480554.2019801422
+          "overMinM": 483266.4158456591
         },
         {
           "id": "kopavogur:husavik:kaldakinn:via-holtavorduheidi",
-          "lengthM": 454720.0542152117,
+          "lengthM": 452007.84034969483,
           "offered": true,
           "overMinM": 0
         },
@@ -1319,11 +1319,11 @@
           "id": "kopavogur:husavik:holasandur:direct",
           "lengthM": 892931.3161689272,
           "offered": false,
-          "overMinM": 438211.2619537155
+          "overMinM": 440923.4758192324
         },
         {
           "id": "kopavogur:husavik:holasandur:via-holtavorduheidi",
-          "lengthM": 507613.8494423776,
+          "lengthM": 504901.63557686075,
           "offered": true,
           "overMinM": 52893.795227165916
         }
@@ -1376,11 +1376,11 @@
           "id": "kopavogur:akureyri:direct",
           "lengthM": 922805.6374452114,
           "offered": false,
-          "overMinM": 543466.7907891421
+          "overMinM": 546179.004654659
         },
         {
           "id": "kopavogur:akureyri:via-holtavorduheidi",
-          "lengthM": 379338.8466560693,
+          "lengthM": 376626.6327905524,
           "offered": true,
           "overMinM": 0
         }
@@ -1420,11 +1420,11 @@
           "id": "kopavogur:akureyri:direct",
           "lengthM": 1082457.175492547,
           "offered": false,
-          "overMinM": 821529.4353155368
+          "overMinM": 824241.6491810537
         },
         {
           "id": "kopavogur:akureyri:via-holtavorduheidi",
-          "lengthM": 260927.74017701016,
+          "lengthM": 258215.5263114932,
           "offered": true,
           "overMinM": 0
         }
@@ -1464,11 +1464,11 @@
           "id": "kopavogur:akureyri:direct",
           "lengthM": 1038002.3365936591,
           "offered": false,
-          "overMinM": 725114.0786786207
+          "overMinM": 727826.2925441376
         },
         {
           "id": "kopavogur:akureyri:via-holtavorduheidi",
-          "lengthM": 312888.25791503844,
+          "lengthM": 310176.04404952156,
           "offered": true,
           "overMinM": 0
         }
@@ -1508,11 +1508,11 @@
           "id": "kopavogur:akureyri:direct",
           "lengthM": 1013629.2813899508,
           "offered": false,
-          "overMinM": 725114.0786786207
+          "overMinM": 727826.2925441376
         },
         {
           "id": "kopavogur:akureyri:via-holtavorduheidi",
-          "lengthM": 288515.2027113301,
+          "lengthM": 285802.9888458132,
           "offered": true,
           "overMinM": 0
         }
@@ -1553,11 +1553,11 @@
           "id": "kopavogur:akureyri:siglufjordur:west76:direct",
           "lengthM": 1109734.7378685505,
           "offered": false,
-          "overMinM": 715830.6400538499
+          "overMinM": 718542.8539193668
         },
         {
           "id": "kopavogur:akureyri:siglufjordur:west76:via-holtavorduheidi",
-          "lengthM": 393904.09781470057,
+          "lengthM": 391191.8839491837,
           "offered": true,
           "overMinM": 0
         },
@@ -1565,13 +1565,13 @@
           "id": "kopavogur:akureyri:siglufjordur:east82:direct",
           "lengthM": 999093.1354128988,
           "offered": false,
-          "overMinM": 605189.0375981983
+          "overMinM": 607901.2514637152
         },
         {
           "id": "kopavogur:akureyri:siglufjordur:east82:via-holtavorduheidi",
-          "lengthM": 439977.3645390416,
+          "lengthM": 437265.15067352465,
           "offered": true,
-          "overMinM": 46073.266724341025
+          "overMinM": 46073.26672434097
         }
       ]
     },
@@ -1623,11 +1623,11 @@
           "id": "kopavogur:akureyri:olafsfjordur:west76:direct",
           "lengthM": 1127544.0936850528,
           "offered": false,
-          "overMinM": 715830.6400538498
+          "overMinM": 718542.8539193666
         },
         {
           "id": "kopavogur:akureyri:olafsfjordur:west76:via-holtavorduheidi",
-          "lengthM": 411713.45363120304,
+          "lengthM": 409001.23976568616,
           "offered": true,
           "overMinM": 0
         },
@@ -1635,11 +1635,11 @@
           "id": "kopavogur:akureyri:olafsfjordur:east82:direct",
           "lengthM": 982077.5635441425,
           "offered": false,
-          "overMinM": 570364.1099129395
+          "overMinM": 573076.3237784563
         },
         {
           "id": "kopavogur:akureyri:olafsfjordur:east82:via-holtavorduheidi",
-          "lengthM": 422961.79267028515,
+          "lengthM": 420249.5788047683,
           "offered": true,
           "overMinM": 11248.339039082115
         }
@@ -1693,11 +1693,11 @@
           "id": "kopavogur:akureyri:dalvik:west76:direct",
           "lengthM": 1145346.9716334098,
           "offered": false,
-          "overMinM": 740981.8408592278
+          "overMinM": 743694.0547247448
         },
         {
           "id": "kopavogur:akureyri:dalvik:west76:via-holtavorduheidi",
-          "lengthM": 429516.33157956006,
+          "lengthM": 426804.1177140432,
           "offered": true,
           "overMinM": 25151.20080537803
         },
@@ -1705,11 +1705,11 @@
           "id": "kopavogur:akureyri:dalvik:east82:direct",
           "lengthM": 963480.9016480393,
           "offered": false,
-          "overMinM": 559115.7708738573
+          "overMinM": 561827.9847393741
         },
         {
           "id": "kopavogur:akureyri:dalvik:east82:via-holtavorduheidi",
-          "lengthM": 404365.13077418203,
+          "lengthM": 401652.91690866515,
           "offered": true,
           "overMinM": 0
         }
@@ -1762,11 +1762,11 @@
           "id": "kopavogur:akureyri:direct",
           "lengthM": 1063168.415234273,
           "offered": false,
-          "overMinM": 824192.3463672652
+          "overMinM": 826904.5602327822
         },
         {
           "id": "kopavogur:akureyri:via-holtavorduheidi",
-          "lengthM": 238976.06886700785,
+          "lengthM": 236263.8550014909,
           "offered": true,
           "overMinM": 0
         }
@@ -1806,11 +1806,11 @@
           "id": "kopavogur:akureyri:direct",
           "lengthM": 1120013.2877359856,
           "offered": false,
-          "overMinM": 926192.5391747444
+          "overMinM": 928904.7530402613
         },
         {
           "id": "kopavogur:akureyri:via-holtavorduheidi",
-          "lengthM": 193820.74856124114,
+          "lengthM": 191108.5346957242,
           "offered": true,
           "overMinM": 0
         }
@@ -1849,7 +1849,7 @@
       "candidates": [
         {
           "id": "kopavogur:akureyri:via-baulan:uncut",
-          "lengthM": 262272.92620894074,
+          "lengthM": 259560.71234342383,
           "offered": true,
           "overMinM": 0
         },
@@ -1857,19 +1857,19 @@
           "id": "kopavogur:akureyri:via-baulan:n-cut",
           "lengthM": 1344956.2286591667,
           "offered": false,
-          "overMinM": 1082683.302450226
+          "overMinM": 1085395.5163157429
         },
         {
           "id": "kopavogur:akureyri:via-hrutafjordur:uncut",
           "lengthM": 1283706.50098228,
           "offered": false,
-          "overMinM": 1021433.5747733391
+          "overMinM": 1024145.788638856
         },
         {
           "id": "kopavogur:akureyri:via-hrutafjordur:n-cut",
-          "lengthM": 301964.65678275866,
+          "lengthM": 299252.4429172418,
           "offered": true,
-          "overMinM": 39691.73057381791
+          "overMinM": 39691.73057381794
         }
       ]
     },
@@ -1919,7 +1919,7 @@
       "candidates": [
         {
           "id": "kopavogur:akureyri:via-baulan:uncut",
-          "lengthM": 226689.82028730336,
+          "lengthM": 223977.60642178645,
           "offered": true,
           "overMinM": 0
         },
@@ -1927,19 +1927,19 @@
           "id": "kopavogur:akureyri:via-baulan:n-cut",
           "lengthM": 1309373.1227375292,
           "offered": false,
-          "overMinM": 1082683.302450226
+          "overMinM": 1085395.5163157429
         },
         {
           "id": "kopavogur:akureyri:via-hrutafjordur:uncut",
           "lengthM": 1297785.0941291444,
           "offered": false,
-          "overMinM": 1071095.2738418411
+          "overMinM": 1073807.487707358
         },
         {
           "id": "kopavogur:akureyri:via-hrutafjordur:n-cut",
-          "lengthM": 316043.24992962304,
+          "lengthM": 313331.0360641061,
           "offered": true,
-          "overMinM": 89353.42964231968
+          "overMinM": 89353.42964231965
         }
       ]
     },
@@ -1990,7 +1990,7 @@
       "candidates": [
         {
           "id": "kopavogur:akureyri:halfdan:via-baulan:uncut",
-          "lengthM": 411751.6516544494,
+          "lengthM": 409039.43778893247,
           "offered": true,
           "overMinM": 43944.03901819966
         },
@@ -1998,23 +1998,23 @@
           "id": "kopavogur:akureyri:halfdan:via-baulan:n-cut",
           "lengthM": 1494434.9541046752,
           "offered": false,
-          "overMinM": 1126627.3414684255
+          "overMinM": 1129339.5553339424
         },
         {
           "id": "kopavogur:akureyri:halfdan:via-hrutafjordur:uncut",
           "lengthM": 1482846.9254962902,
           "offered": false,
-          "overMinM": 1115039.3128600405
+          "overMinM": 1117751.5267255574
         },
         {
           "id": "kopavogur:akureyri:halfdan:via-hrutafjordur:n-cut",
-          "lengthM": 501105.0812967689,
+          "lengthM": 498392.86743125203,
           "offered": false,
-          "overMinM": 133297.46866051917
+          "overMinM": 133297.46866051923
         },
         {
           "id": "kopavogur:akureyri:airport63:via-baulan:uncut",
-          "lengthM": 367807.61263624975,
+          "lengthM": 365095.3987707328,
           "offered": true,
           "overMinM": 0
         },
@@ -2022,19 +2022,19 @@
           "id": "kopavogur:akureyri:airport63:via-baulan:n-cut",
           "lengthM": 1450490.9150864757,
           "offered": false,
-          "overMinM": 1082683.302450226
+          "overMinM": 1085395.5163157429
         },
         {
           "id": "kopavogur:akureyri:airport63:via-hrutafjordur:uncut",
           "lengthM": 1438902.8864780907,
           "offered": false,
-          "overMinM": 1071095.273841841
+          "overMinM": 1073807.4877073579
         },
         {
           "id": "kopavogur:akureyri:airport63:via-hrutafjordur:n-cut",
-          "lengthM": 457161.04227856925,
+          "lengthM": 454448.82841305237,
           "offered": true,
-          "overMinM": 89353.4296423195
+          "overMinM": 89353.42964231956
         }
       ]
     },
@@ -2109,7 +2109,7 @@
       "candidates": [
         {
           "id": "kopavogur:akureyri:via-baulan:uncut",
-          "lengthM": 379192.8151506676,
+          "lengthM": 376480.6012851507,
           "offered": true,
           "overMinM": 0
         },
@@ -2117,19 +2117,19 @@
           "id": "kopavogur:akureyri:via-baulan:n-cut",
           "lengthM": 1461876.1176008934,
           "offered": false,
-          "overMinM": 1082683.3024502257
+          "overMinM": 1085395.5163157426
         },
         {
           "id": "kopavogur:akureyri:via-hrutafjordur:uncut",
           "lengthM": 1450288.0889925086,
           "offered": false,
-          "overMinM": 1071095.273841841
+          "overMinM": 1073807.4877073579
         },
         {
           "id": "kopavogur:akureyri:via-hrutafjordur:n-cut",
-          "lengthM": 468546.2447929872,
+          "lengthM": 465834.0309274703,
           "offered": true,
-          "overMinM": 89353.42964231956
+          "overMinM": 89353.42964231962
         }
       ]
     },
@@ -2179,7 +2179,7 @@
       "candidates": [
         {
           "id": "kopavogur:akureyri:via-baulan:uncut",
-          "lengthM": 422488.31737630046,
+          "lengthM": 419776.1035107835,
           "offered": true,
           "overMinM": 0
         },
@@ -2187,17 +2187,17 @@
           "id": "kopavogur:akureyri:via-baulan:n-cut",
           "lengthM": 1505171.6198265264,
           "offered": false,
-          "overMinM": 1082683.302450226
+          "overMinM": 1085395.5163157429
         },
         {
           "id": "kopavogur:akureyri:via-hrutafjordur:uncut",
           "lengthM": 1484629.0350911056,
           "offered": false,
-          "overMinM": 1062140.7177148052
+          "overMinM": 1064852.931580322
         },
         {
           "id": "kopavogur:akureyri:via-hrutafjordur:n-cut",
-          "lengthM": 502887.1908915842,
+          "lengthM": 500174.97702606727,
           "offered": true,
           "overMinM": 80398.87351528375
         }
@@ -2249,7 +2249,7 @@
       "candidates": [
         {
           "id": "kopavogur:akureyri:via-baulan:uncut",
-          "lengthM": 426973.5670526502,
+          "lengthM": 424261.35318713327,
           "offered": true,
           "overMinM": 0
         },
@@ -2257,19 +2257,19 @@
           "id": "kopavogur:akureyri:via-baulan:n-cut",
           "lengthM": 1509656.8695028762,
           "offered": false,
-          "overMinM": 1082683.302450226
+          "overMinM": 1085395.5163157429
         },
         {
           "id": "kopavogur:akureyri:via-hrutafjordur:uncut",
           "lengthM": 1452863.5327400859,
           "offered": false,
-          "overMinM": 1025889.9656874356
+          "overMinM": 1028602.1795529525
         },
         {
           "id": "kopavogur:akureyri:via-hrutafjordur:n-cut",
-          "lengthM": 471121.68854056456,
+          "lengthM": 468409.4746750477,
           "offered": true,
-          "overMinM": 44148.12148791435
+          "overMinM": 44148.12148791441
         }
       ]
     },
@@ -2319,7 +2319,7 @@
       "candidates": [
         {
           "id": "kopavogur:akureyri:via-vegamot:uncut",
-          "lengthM": 170682.72016097413,
+          "lengthM": 167970.50629545722,
           "offered": true,
           "overMinM": 0
         },
@@ -2327,19 +2327,19 @@
           "id": "kopavogur:akureyri:via-vegamot:n-cut",
           "lengthM": 1322325.5693521665,
           "offered": false,
-          "overMinM": 1151642.8491911923
+          "overMinM": 1154355.0630567092
         },
         {
           "id": "kopavogur:akureyri:via-skogarstrond:uncut",
-          "lengthM": 216409.99157021404,
+          "lengthM": 213697.77770469707,
           "offered": true,
-          "overMinM": 45727.27140923991
+          "overMinM": 45727.27140923985
         },
         {
           "id": "kopavogur:akureyri:via-skogarstrond:n-cut",
-          "lengthM": 422822.6681443869,
+          "lengthM": 420110.45427886996,
           "offered": false,
-          "overMinM": 252139.94798341277
+          "overMinM": 252139.94798341274
         }
       ]
     },
@@ -2389,7 +2389,7 @@
       "candidates": [
         {
           "id": "kopavogur:akureyri:via-vegamot:uncut",
-          "lengthM": 176935.1035631569,
+          "lengthM": 174222.88969764,
           "offered": true,
           "overMinM": 0
         },
@@ -2397,19 +2397,19 @@
           "id": "kopavogur:akureyri:via-vegamot:n-cut",
           "lengthM": 1328577.9527543492,
           "offered": false,
-          "overMinM": 1151642.8491911923
+          "overMinM": 1154355.0630567092
         },
         {
           "id": "kopavogur:akureyri:via-skogarstrond:uncut",
-          "lengthM": 237513.65422466653,
+          "lengthM": 234801.44035914962,
           "offered": true,
           "overMinM": 60578.550661509624
         },
         {
           "id": "kopavogur:akureyri:via-skogarstrond:n-cut",
-          "lengthM": 443926.3307988394,
+          "lengthM": 441214.11693332245,
           "offered": false,
-          "overMinM": 266991.2272356825
+          "overMinM": 266991.2272356824
         }
       ]
     },
@@ -2459,7 +2459,7 @@
       "candidates": [
         {
           "id": "kopavogur:akureyri:via-vegamot:uncut",
-          "lengthM": 195123.36859423527,
+          "lengthM": 192411.15472871833,
           "offered": true,
           "overMinM": 0
         },
@@ -2467,19 +2467,19 @@
           "id": "kopavogur:akureyri:via-vegamot:n-cut",
           "lengthM": 1346766.2177854276,
           "offered": false,
-          "overMinM": 1151642.8491911923
+          "overMinM": 1154355.0630567092
         },
         {
           "id": "kopavogur:akureyri:via-skogarstrond:uncut",
-          "lengthM": 263581.65968395676,
+          "lengthM": 260869.4458184398,
           "offered": true,
-          "overMinM": 68458.29108972149
+          "overMinM": 68458.29108972146
         },
         {
           "id": "kopavogur:akureyri:via-skogarstrond:n-cut",
-          "lengthM": 469994.3362581296,
+          "lengthM": 467282.12239261274,
           "offered": false,
-          "overMinM": 274870.96766389435
+          "overMinM": 274870.9676638944
         }
       ]
     },
@@ -2534,9 +2534,9 @@
         },
         {
           "id": "kopavogur:akureyri:via-holtavorduheidi",
-          "lengthM": 1289945.4533335066,
+          "lengthM": 1287233.2394679897,
           "offered": false,
-          "overMinM": 1277638.170473964
+          "overMinM": 1274925.956608447
         }
       ]
     },
@@ -2578,9 +2578,9 @@
         },
         {
           "id": "kopavogur:akureyri:via-holtavorduheidi",
-          "lengthM": 1244843.6438309033,
+          "lengthM": 1242131.4299653864,
           "offered": false,
-          "overMinM": 1187554.2220113273
+          "overMinM": 1184842.0081458103
         }
       ]
     },
@@ -2622,9 +2622,9 @@
         },
         {
           "id": "kopavogur:akureyri:via-holtavorduheidi",
-          "lengthM": 1209199.972386823,
+          "lengthM": 1206487.758521306,
           "offered": false,
-          "overMinM": 1116214.0090117985
+          "overMinM": 1113501.7951462818
         }
       ]
     },
@@ -2663,11 +2663,11 @@
           "id": "kopavogur:akureyri:via-akureyri",
           "lengthM": 677968.3178988963,
           "offered": true,
-          "overMinM": 53792.15169651178
+          "overMinM": 56504.36556202872
         },
         {
           "id": "kopavogur:akureyri:via-holtavorduheidi",
-          "lengthM": 624176.1662023845,
+          "lengthM": 621463.9523368676,
           "offered": true,
           "overMinM": 0
         }
@@ -2709,11 +2709,11 @@
           "id": "kopavogur:akureyri:via-akureyri",
           "lengthM": 702117.1787798385,
           "offered": true,
-          "overMinM": 53792.15169651178
+          "overMinM": 56504.36556202872
         },
         {
           "id": "kopavogur:akureyri:via-holtavorduheidi",
-          "lengthM": 648325.0270833267,
+          "lengthM": 645612.8132178098,
           "offered": true,
           "overMinM": 0
         }
@@ -2752,7 +2752,7 @@
       "candidates": [
         {
           "id": "kopavogur:akureyri:via-baulan:uncut",
-          "lengthM": 151885.7936725461,
+          "lengthM": 149173.57980702916,
           "offered": true,
           "overMinM": 0
         },
@@ -2760,17 +2760,17 @@
           "id": "kopavogur:akureyri:via-baulan:n-cut",
           "lengthM": 1234569.096122772,
           "offered": false,
-          "overMinM": 1082683.302450226
+          "overMinM": 1085395.5163157429
         },
         {
           "id": "kopavogur:akureyri:via-hrutafjordur:uncut",
           "lengthM": 1319265.9776901475,
           "offered": false,
-          "overMinM": 1167380.1840176014
+          "overMinM": 1170092.3978831184
         },
         {
           "id": "kopavogur:akureyri:via-hrutafjordur:n-cut",
-          "lengthM": 337524.1334906262,
+          "lengthM": 334811.91962510924,
           "offered": false,
           "overMinM": 185638.33981808007
         }
@@ -2821,7 +2821,7 @@
       "candidates": [
         {
           "id": "kopavogur:akureyri:via-baulan:uncut",
-          "lengthM": 324360.0165085617,
+          "lengthM": 321647.8026430448,
           "offered": true,
           "overMinM": 0
         },
@@ -2829,19 +2829,19 @@
           "id": "kopavogur:akureyri:via-baulan:n-cut",
           "lengthM": 1407043.3189587875,
           "offered": false,
-          "overMinM": 1082683.3024502257
+          "overMinM": 1085395.5163157426
         },
         {
           "id": "kopavogur:akureyri:via-hrutafjordur:uncut",
           "lengthM": 1395455.2903504027,
           "offered": false,
-          "overMinM": 1071095.2738418411
+          "overMinM": 1073807.4877073579
         },
         {
           "id": "kopavogur:akureyri:via-hrutafjordur:n-cut",
-          "lengthM": 413713.4461508813,
+          "lengthM": 411001.23228536436,
           "offered": true,
-          "overMinM": 89353.42964231962
+          "overMinM": 89353.42964231956
         }
       ]
     },
@@ -2891,7 +2891,7 @@
       "candidates": [
         {
           "id": "kopavogur:akureyri:via-baulan:uncut",
-          "lengthM": 411978.5648127034,
+          "lengthM": 409266.35094718647,
           "offered": true,
           "overMinM": 0
         },
@@ -2899,17 +2899,17 @@
           "id": "kopavogur:akureyri:via-baulan:n-cut",
           "lengthM": 1494661.8672629292,
           "offered": false,
-          "overMinM": 1082683.3024502257
+          "overMinM": 1085395.5163157429
         },
         {
           "id": "kopavogur:akureyri:via-hrutafjordur:uncut",
           "lengthM": 1474119.2825275084,
           "offered": false,
-          "overMinM": 1062140.7177148052
+          "overMinM": 1064852.9315803219
         },
         {
           "id": "kopavogur:akureyri:via-hrutafjordur:n-cut",
-          "lengthM": 492377.43832798715,
+          "lengthM": 489665.2244624702,
           "offered": true,
           "overMinM": 80398.87351528375
         }
@@ -2961,7 +2961,7 @@
       "candidates": [
         {
           "id": "kopavogur:akureyri:via-baulan:uncut",
-          "lengthM": 230583.56421760283,
+          "lengthM": 227871.35035208592,
           "offered": true,
           "overMinM": 0
         },
@@ -2969,19 +2969,19 @@
           "id": "kopavogur:akureyri:via-baulan:n-cut",
           "lengthM": 1313266.8666678288,
           "offered": false,
-          "overMinM": 1082683.302450226
+          "overMinM": 1085395.5163157429
         },
         {
           "id": "kopavogur:akureyri:via-hrutafjordur:uncut",
           "lengthM": 1252017.1389909422,
           "offered": false,
-          "overMinM": 1021433.5747733393
+          "overMinM": 1024145.7886388563
         },
         {
           "id": "kopavogur:akureyri:via-hrutafjordur:n-cut",
-          "lengthM": 270275.29479142075,
+          "lengthM": 267563.08092590387,
           "offered": true,
-          "overMinM": 39691.73057381791
+          "overMinM": 39691.73057381794
         }
       ]
     },
@@ -3031,7 +3031,7 @@
       "candidates": [
         {
           "id": "kopavogur:akureyri:via-baulan:uncut",
-          "lengthM": 385760.1154736827,
+          "lengthM": 383047.90160816576,
           "offered": true,
           "overMinM": 0
         },
@@ -3039,17 +3039,17 @@
           "id": "kopavogur:akureyri:via-baulan:n-cut",
           "lengthM": 1468443.4179239084,
           "offered": false,
-          "overMinM": 1082683.3024502257
+          "overMinM": 1085395.5163157426
         },
         {
           "id": "kopavogur:akureyri:via-hrutafjordur:uncut",
           "lengthM": 1456855.3893155234,
           "offered": false,
-          "overMinM": 1071095.2738418407
+          "overMinM": 1073807.4877073576
         },
         {
           "id": "kopavogur:akureyri:via-hrutafjordur:n-cut",
-          "lengthM": 475113.54511600226,
+          "lengthM": 472401.3312504853,
           "offered": true,
           "overMinM": 89353.42964231956
         }
@@ -3101,7 +3101,7 @@
       "candidates": [
         {
           "id": "kopavogur:akureyri:via-baulan:uncut",
-          "lengthM": 385239.8716276236,
+          "lengthM": 382527.6577621067,
           "offered": true,
           "overMinM": 0
         },
@@ -3109,17 +3109,17 @@
           "id": "kopavogur:akureyri:via-baulan:n-cut",
           "lengthM": 1467923.1740778496,
           "offered": false,
-          "overMinM": 1082683.302450226
+          "overMinM": 1085395.5163157429
         },
         {
           "id": "kopavogur:akureyri:via-hrutafjordur:uncut",
           "lengthM": 1456335.1454694646,
           "offered": false,
-          "overMinM": 1071095.273841841
+          "overMinM": 1073807.4877073579
         },
         {
           "id": "kopavogur:akureyri:via-hrutafjordur:n-cut",
-          "lengthM": 474593.3012699432,
+          "lengthM": 471881.08740442625,
           "offered": true,
           "overMinM": 89353.42964231956
         }
@@ -3170,7 +3170,7 @@
       "candidates": [
         {
           "id": "kopavogur:akureyri:via-akureyri",
-          "lengthM": 75259.17471509633,
+          "lengthM": 72546.96084957944,
           "offered": true,
           "overMinM": 0
         },
@@ -3178,7 +3178,7 @@
           "id": "kopavogur:akureyri:via-holtavorduheidi",
           "lengthM": 1226902.0239062887,
           "offered": false,
-          "overMinM": 1151642.8491911923
+          "overMinM": 1154355.0630567092
         }
       ]
     },
@@ -3214,7 +3214,7 @@
       "candidates": [
         {
           "id": "kopavogur:akureyri:via-akureyri",
-          "lengthM": 49510.79729121531,
+          "lengthM": 46798.583425698416,
           "offered": true,
           "overMinM": 0
         },
@@ -3222,7 +3222,7 @@
           "id": "kopavogur:akureyri:via-holtavorduheidi",
           "lengthM": 1263706.1307360604,
           "offered": false,
-          "overMinM": 1214195.3334448452
+          "overMinM": 1216907.547310362
         }
       ]
     },
@@ -3254,12 +3254,11 @@
       "from": "kopavogur",
       "to": "mosfellsbaer",
       "option": "kopavogur:mosfellsbaer:uncut",
-      "geometryId": "8835e53260ab318862e383f28713bcf5",
-      "lengthM": 20075.669942955927,
+      "geometryId": "0006e988b0dd2ac3fea096b2123fddf0",
+      "lengthM": 17363.456077439027,
       "idButur": [
         914500037,
         903090037,
-        914020037,
         903020037,
         903030037
       ],
@@ -3273,7 +3272,7 @@
       "from": "mosfellsbaer",
       "to": "kopavogur",
       "option": "kopavogur:mosfellsbaer:uncut",
-      "geometryId": "0bbc0d19590d9a46e9d82da4e9848c7a",
+      "geometryId": "bffff94ce7f16501f9e004e8199bc69a",
       "lengthM": 17385.201267361954,
       "idButur": [
         903030037,
@@ -3291,7 +3290,7 @@
       "from": "kopavogur",
       "to": "laugarvatn",
       "option": "kopavogur:laugarvatn:uncut",
-      "geometryId": "e37dc724bb568ff465af7201d1eb6840",
+      "geometryId": "40f9aeba39526b31d8992a5cb6a7adf9",
       "lengthM": 92147.76806843659,
       "idButur": [
         914500037,
@@ -3316,7 +3315,7 @@
       "from": "laugarvatn",
       "to": "kopavogur",
       "option": "kopavogur:laugarvatn:uncut",
-      "geometryId": "46397b447c960f97c1ea50d79fd83951",
+      "geometryId": "5b34b489dc04216fb823790920d67381",
       "lengthM": 96463.75813489774,
       "idButur": [
         902280037,
@@ -3342,7 +3341,7 @@
       "from": "kopavogur",
       "to": "fludir",
       "option": "kopavogur:fludir:uncut",
-      "geometryId": "2c769b0240c3c725fc95985069485507",
+      "geometryId": "fcbdb428d445533578b158749f2cd131",
       "lengthM": 103134.51150177338,
       "idButur": [
         914500037,
@@ -3369,7 +3368,7 @@
       "from": "fludir",
       "to": "kopavogur",
       "option": "kopavogur:fludir:uncut",
-      "geometryId": "1a748be4e153d9fd587cc72e9bb949ee",
+      "geometryId": "cbd131ed468d157df99c2b79b3d61b12",
       "lengthM": 107446.35941087228,
       "idButur": [
         902060037,
@@ -3397,7 +3396,7 @@
       "from": "kopavogur",
       "to": "thorlakshofn",
       "option": "kopavogur:thorlakshofn:uncut",
-      "geometryId": "8b70e03de248efbfb1cd9d01880335b0",
+      "geometryId": "b70f3db7356b3819442cbed7ff682b1f",
       "lengthM": 64287.91203150854,
       "idButur": [
         914500037,
@@ -3423,7 +3422,7 @@
       "from": "thorlakshofn",
       "to": "kopavogur",
       "option": "kopavogur:thorlakshofn:uncut",
-      "geometryId": "7725848973d4301cbdd91f19546822d6",
+      "geometryId": "c78128536da9ce74fd2c45cc060ca57b",
       "lengthM": 68660.94288379212,
       "idButur": [
         238030037,
@@ -3450,7 +3449,7 @@
       "from": "kopavogur",
       "to": "hveragerdi",
       "option": "kopavogur:hveragerdi:uncut",
-      "geometryId": "17a697a8ea6dc1fe44bec98ff158d4f9",
+      "geometryId": "73402d0e87db488c8490c4ac3dc986de",
       "lengthM": 45211.56246356418,
       "idButur": [
         914500037,
@@ -3473,7 +3472,7 @@
       "from": "hveragerdi",
       "to": "kopavogur",
       "option": "kopavogur:hveragerdi:uncut",
-      "geometryId": "184ac6844e8aa80cf20980fddf6b9eeb",
+      "geometryId": "c3d320fa82193240545763017f7fdeeb",
       "lengthM": 49472.39941450139,
       "idButur": [
         902030037,
@@ -3497,7 +3496,7 @@
       "from": "kopavogur",
       "to": "hvolsvollur",
       "option": "kopavogur:hvolsvollur:uncut",
-      "geometryId": "551a5178d865784162135e0fdd8a3c29",
+      "geometryId": "362acbcef91d54f2021191b62f4a6f9e",
       "lengthM": 105532.57864959797,
       "idButur": [
         914500037,
@@ -3525,7 +3524,7 @@
       "from": "hvolsvollur",
       "to": "kopavogur",
       "option": "kopavogur:hvolsvollur:uncut",
-      "geometryId": "4dc2653fb74de3fd328ba19848f7134b",
+      "geometryId": "f90ae66adb96f64df8c26cad00c41358",
       "lengthM": 109855.36299817948,
       "idButur": [
         901230037,
@@ -3554,7 +3553,7 @@
       "from": "kopavogur",
       "to": "skaftafell",
       "option": "kopavogur:skaftafell:uncut",
-      "geometryId": "3bd2be9cd3a9d1d8d4e305ebae9fa8d4",
+      "geometryId": "ecd765f005156466694cc311283dac60",
       "lengthM": 321973.09839501267,
       "idButur": [
         914500037,
@@ -3596,7 +3595,7 @@
       "from": "skaftafell",
       "to": "kopavogur",
       "option": "kopavogur:skaftafell:uncut",
-      "geometryId": "f7a24fbd488dbd33c6e82840919cb2f4",
+      "geometryId": "75b6e81d4a7b28799931f7630bef3581",
       "lengthM": 326323.8919592671,
       "idButur": [
         912090037,
@@ -3639,7 +3638,7 @@
       "from": "kopavogur",
       "to": "kirkjubaejarklaustur",
       "option": "kopavogur:kirkjubaejarklaustur:uncut",
-      "geometryId": "9e58476870f5744558aa08c2c3068446",
+      "geometryId": "8c84a83f909303c18f693eecf21ed9b7",
       "lengthM": 255925.9327537433,
       "idButur": [
         914500037,
@@ -3678,7 +3677,7 @@
       "from": "kirkjubaejarklaustur",
       "to": "kopavogur",
       "option": "kopavogur:kirkjubaejarklaustur:uncut",
-      "geometryId": "4b9dea539d8367c8820d6b0129a763e8",
+      "geometryId": "bcabe75b15091f3d40c51d17574d19a7",
       "lengthM": 260274.95946542887,
       "idButur": [
         901010037,
@@ -3718,7 +3717,7 @@
       "from": "kopavogur",
       "to": "djupivogur",
       "option": "kopavogur:djupivogur:uncut",
-      "geometryId": "9fca99ed99adae91999d64562b203a7b",
+      "geometryId": "8bd41bb40d1d25df28fd4bb79700f9cf",
       "lengthM": 533133.1576950328,
       "idButur": [
         914500037,
@@ -3773,7 +3772,7 @@
       "from": "djupivogur",
       "to": "kopavogur",
       "option": "kopavogur:djupivogur:uncut",
-      "geometryId": "87b4e56ff34abfdca0b4ddb54dfdc808",
+      "geometryId": "a2d547165aa011446044d8c9c431a66b",
       "lengthM": 537483.9512592871,
       "idButur": [
         912010037,
@@ -3829,7 +3828,7 @@
       "from": "kopavogur",
       "to": "hofn",
       "option": "kopavogur:hofn:uncut",
-      "geometryId": "4360c53fe31fd42ae68f1ee23f569a2b",
+      "geometryId": "e8cf80a4f8c6ec0d9e7b660860a0e82d",
       "lengthM": 436793.23954993417,
       "idButur": [
         914500037,
@@ -3878,7 +3877,7 @@
       "from": "hofn",
       "to": "kopavogur",
       "option": "kopavogur:hofn:uncut",
-      "geometryId": "88b39c78d6eeca303c04d17625e09c85",
+      "geometryId": "12bdd87bb2a84243299a615a5119087e",
       "lengthM": 441144.03311418864,
       "idButur": [
         812050037,
@@ -3928,7 +3927,7 @@
       "from": "kopavogur",
       "to": "faskrudsfjordur",
       "option": "kopavogur:faskrudsfjordur:uncut",
-      "geometryId": "1c295ca2688f724fe83c23289394d1cb",
+      "geometryId": "f1a82ad87de6025f77f2b3446c8687f5",
       "lengthM": 632315.6968551917,
       "idButur": [
         914500037,
@@ -3988,12 +3987,11 @@
       "from": "kopavogur",
       "to": "faskrudsfjordur",
       "option": "kopavogur:faskrudsfjordur:n-cut",
-      "geometryId": "c7bdd9d73f69e9db3195295a93bd8ef1",
-      "lengthM": 669828.7872460892,
+      "geometryId": "ca378d7b140acf6516fddc9a71dafd3b",
+      "lengthM": 667116.5733805723,
       "idButur": [
         914500037,
         903090037,
-        914020037,
         903020037,
         903030037,
         904690037,
@@ -4066,7 +4064,7 @@
       "from": "faskrudsfjordur",
       "to": "kopavogur",
       "option": "kopavogur:faskrudsfjordur:uncut",
-      "geometryId": "743c9aa58573e6f52f4a462fa6ee72ea",
+      "geometryId": "c477fe65128aaeb77474bd5561ab2349",
       "lengthM": 636666.4904194461,
       "idButur": [
         911270037,
@@ -4127,7 +4125,7 @@
       "from": "faskrudsfjordur",
       "to": "kopavogur",
       "option": "kopavogur:faskrudsfjordur:n-cut",
-      "geometryId": "6ab35fe560d5e2f2e7ec2599d6521c6d",
+      "geometryId": "7a29ba7f61c87c9670c3822ce7ea58df",
       "lengthM": 667106.6127963609,
       "idButur": [
         911440037,
@@ -4204,7 +4202,7 @@
       "from": "kopavogur",
       "to": "reydarfjordur",
       "option": "kopavogur:reydarfjordur:uncut",
-      "geometryId": "c26dc8f2154ed1959b492707616af87e",
+      "geometryId": "20ee45c80785e8d19636bd1e37003678",
       "lengthM": 648500.7933677763,
       "idButur": [
         914500037,
@@ -4268,12 +4266,11 @@
       "from": "kopavogur",
       "to": "reydarfjordur",
       "option": "kopavogur:reydarfjordur:n-cut",
-      "geometryId": "97a86c808c3da20f2e67ba33167dbb16",
-      "lengthM": 653643.6907335045,
+      "geometryId": "7a925347de01a22a938321e8e4acd47a",
+      "lengthM": 650931.4768679875,
       "idButur": [
         914500037,
         903090037,
-        914020037,
         903020037,
         903030037,
         904690037,
@@ -4342,7 +4339,7 @@
       "from": "reydarfjordur",
       "to": "kopavogur",
       "option": "kopavogur:reydarfjordur:n-cut",
-      "geometryId": "a43cff6c89cd2425875895c948260f3d",
+      "geometryId": "117c2450d457a1a3adf62688776743fd",
       "lengthM": 650921.5162837761,
       "idButur": [
         911210037,
@@ -4415,7 +4412,7 @@
       "from": "reydarfjordur",
       "to": "kopavogur",
       "option": "kopavogur:reydarfjordur:uncut",
-      "geometryId": "2823661b01894621ecdfceabcf0dd54b",
+      "geometryId": "4296b63587092199990504f1d426e816",
       "lengthM": 652851.5869320307,
       "idButur": [
         911430037,
@@ -4480,7 +4477,7 @@
       "from": "kopavogur",
       "to": "eskifjordur",
       "option": "kopavogur:eskifjordur:uncut",
-      "geometryId": "2961a8a6a5dac3bbc4a261d4258b6c30",
+      "geometryId": "8d19cff2b2f7b55cc0393e32a3444558",
       "lengthM": 665631.7513486516,
       "idButur": [
         914500037,
@@ -4546,12 +4543,11 @@
       "from": "kopavogur",
       "to": "eskifjordur",
       "option": "kopavogur:eskifjordur:n-cut",
-      "geometryId": "f2ec03ad71ef383a44f6dbfd026e8291",
-      "lengthM": 670774.6487143798,
+      "geometryId": "4bd61783e5a566c4af58130f43f8922e",
+      "lengthM": 668062.4348488628,
       "idButur": [
         914500037,
         903090037,
-        914020037,
         903020037,
         903030037,
         904690037,
@@ -4623,7 +4619,7 @@
       "from": "eskifjordur",
       "to": "kopavogur",
       "option": "kopavogur:eskifjordur:n-cut",
-      "geometryId": "3b2049472f75089d5ed7967ed5cc7328",
+      "geometryId": "4c5c726eb844c9534595265324743444",
       "lengthM": 668049.6511649078,
       "idButur": [
         911230037,
@@ -4699,7 +4695,7 @@
       "from": "eskifjordur",
       "to": "kopavogur",
       "option": "kopavogur:eskifjordur:uncut",
-      "geometryId": "783e656cecc966add1a4b1e9cd85930d",
+      "geometryId": "2403ea604f75586a13486a78d35ea056",
       "lengthM": 669979.7218131624,
       "idButur": [
         911230037,
@@ -4766,7 +4762,7 @@
       "from": "kopavogur",
       "to": "neskaupstadur",
       "option": "kopavogur:neskaupstadur:uncut",
-      "geometryId": "bef6993121272ee8fbfc0f5b694acb15",
+      "geometryId": "85141f453177f2bfff35e80a4e4f98da",
       "lengthM": 684167.8020776163,
       "idButur": [
         914500037,
@@ -4834,12 +4830,11 @@
       "from": "kopavogur",
       "to": "neskaupstadur",
       "option": "kopavogur:neskaupstadur:n-cut",
-      "geometryId": "e98a923cd097e1ddf9d64a8f40ed7949",
-      "lengthM": 689310.6994433445,
+      "geometryId": "9a114ba4d93141ad30fbc93cd519d9d3",
+      "lengthM": 686598.4855778276,
       "idButur": [
         914500037,
         903090037,
-        914020037,
         903020037,
         903030037,
         904690037,
@@ -4913,7 +4908,7 @@
       "from": "neskaupstadur",
       "to": "kopavogur",
       "option": "kopavogur:neskaupstadur:n-cut",
-      "geometryId": "b9f47e1f1e59de1f2d9a44b34254b44e",
+      "geometryId": "6b90409389153e4a40cc4763eb7865b2",
       "lengthM": 686585.7018938726,
       "idButur": [
         911420037,
@@ -4991,7 +4986,7 @@
       "from": "neskaupstadur",
       "to": "kopavogur",
       "option": "kopavogur:neskaupstadur:uncut",
-      "geometryId": "dacc8f833db65a3eca5486bfcc83a18e",
+      "geometryId": "092253878f3606d2cfad7db01c9da96d",
       "lengthM": 688515.7725421272,
       "idButur": [
         911420037,
@@ -5060,12 +5055,11 @@
       "from": "kopavogur",
       "to": "kopasker",
       "option": "kopavogur:kopasker:south870:kaldakinn:n-cut",
-      "geometryId": "f4b6ea59d7ee63c52bb100de34fc3117",
-      "lengthM": 552145.2153167947,
+      "geometryId": "a62bbf1c6cbc5f63e82a183776b683b5",
+      "lengthM": 549433.0014512779,
       "idButur": [
         914500037,
         903090037,
-        914020037,
         903020037,
         903030037,
         904690037,
@@ -5123,12 +5117,11 @@
       "from": "kopavogur",
       "to": "kopasker",
       "option": "kopavogur:kopasker:south870:holasandur:n-cut",
-      "geometryId": "d0d0d2182c6c36fcd702b17ff99e0c79",
-      "lengthM": 605039.0105439606,
+      "geometryId": "cf0096baa76c81dfb6261c27d4f28399",
+      "lengthM": 602326.7966784438,
       "idButur": [
         914500037,
         903090037,
-        914020037,
         903020037,
         903030037,
         904690037,
@@ -5190,12 +5183,11 @@
       "from": "kopavogur",
       "to": "kopasker",
       "option": "kopavogur:kopasker:north870:melrakkasletta:kaldakinn:n-cut",
-      "geometryId": "88375f16458510082afc1b1e70884f5d",
-      "lengthM": 640000.6263627886,
+      "geometryId": "aea8d3b1edb6744cc2d8bdb64b265e6d",
+      "lengthM": 637288.4124972718,
       "idButur": [
         914500037,
         903090037,
-        914020037,
         903020037,
         903030037,
         904690037,
@@ -5256,7 +5248,7 @@
       "from": "kopasker",
       "to": "kopavogur",
       "option": "kopavogur:kopasker:south870:kaldakinn:n-cut",
-      "geometryId": "f919c21ca270051e759c4c3397ddf676",
+      "geometryId": "d194450f59cd660f985a9d6dcbabc018",
       "lengthM": 549423.0408670664,
       "idButur": [
         1008700037,
@@ -5317,7 +5309,7 @@
       "from": "kopasker",
       "to": "kopavogur",
       "option": "kopavogur:kopasker:south870:holasandur:n-cut",
-      "geometryId": "424d18b2905ce5a46a450d993b4a9cfc",
+      "geometryId": "fc6fba2b2aee6a1744c667c37cc05c48",
       "lengthM": 602316.8360942323,
       "idButur": [
         1008700037,
@@ -5383,7 +5375,7 @@
       "from": "kopasker",
       "to": "kopavogur",
       "option": "kopavogur:kopasker:north870:melrakkasletta:kaldakinn:n-cut",
-      "geometryId": "f3b533ad78760bad9814c1fdf2ef4983",
+      "geometryId": "9ba7ae36ee5dabfc703cd27074c881c8",
       "lengthM": 637278.4519130604,
       "idButur": [
         910290037,
@@ -5447,12 +5439,11 @@
       "from": "kopavogur",
       "to": "raufarhofn",
       "option": "kopavogur:raufarhofn:south874:kaldakinn:n-cut",
-      "geometryId": "22526fc0877c35f560e0d8102b1565ae",
-      "lengthM": 585359.5164402409,
+      "geometryId": "df43b543e878772fd2334861519074ff",
+      "lengthM": 582647.3025747241,
       "idButur": [
         914500037,
         903090037,
-        914020037,
         903020037,
         903030037,
         904690037,
@@ -5511,12 +5502,11 @@
       "from": "kopavogur",
       "to": "raufarhofn",
       "option": "kopavogur:raufarhofn:north870:melrakkasletta:kaldakinn:n-cut",
-      "geometryId": "e0103cf1fee31f35de71a064eed5bac0",
-      "lengthM": 606786.3252393424,
+      "geometryId": "6de3211f44bd1b2f5492323f27290102",
+      "lengthM": 604074.1113738255,
       "idButur": [
         914500037,
         903090037,
-        914020037,
         903020037,
         903030037,
         904690037,
@@ -5577,12 +5567,11 @@
       "from": "kopavogur",
       "to": "raufarhofn",
       "option": "kopavogur:raufarhofn:south874:holasandur:n-cut",
-      "geometryId": "5b65403803bf30db67345f2ead8e0767",
-      "lengthM": 638253.3116674068,
+      "geometryId": "52569708b026dd2ebe2bb7dbadbf13cf",
+      "lengthM": 635541.09780189,
       "idButur": [
         914500037,
         903090037,
-        914020037,
         903020037,
         903030037,
         904690037,
@@ -5645,12 +5634,11 @@
       "from": "kopavogur",
       "to": "raufarhofn",
       "option": "kopavogur:raufarhofn:north870:melrakkasletta:holasandur:n-cut",
-      "geometryId": "32d4b9903893448d180e1bbc328326eb",
-      "lengthM": 659680.1204665083,
+      "geometryId": "1e5da103fd1b9c065714d4197100e696",
+      "lengthM": 656967.9066009915,
       "idButur": [
         914500037,
         903090037,
-        914020037,
         903020037,
         903030037,
         904690037,
@@ -5715,7 +5703,7 @@
       "from": "raufarhofn",
       "to": "kopavogur",
       "option": "kopavogur:raufarhofn:south874:kaldakinn:n-cut",
-      "geometryId": "06b3396b264dc3f626ee1b40d5232f89",
+      "geometryId": "37f6cbe33e77605edde2662bac3971fe",
       "lengthM": 582637.3419905127,
       "idButur": [
         910270037,
@@ -5777,7 +5765,7 @@
       "from": "raufarhofn",
       "to": "kopavogur",
       "option": "kopavogur:raufarhofn:north870:melrakkasletta:kaldakinn:n-cut",
-      "geometryId": "7c2ab5062919a64c5f0e82be31fa99e6",
+      "geometryId": "eadacde5a5a60869978149d7b6020f06",
       "lengthM": 604064.1507896141,
       "idButur": [
         910270037,
@@ -5841,7 +5829,7 @@
       "from": "raufarhofn",
       "to": "kopavogur",
       "option": "kopavogur:raufarhofn:south874:holasandur:n-cut",
-      "geometryId": "4faf783408bca2c19b79ee7221880554",
+      "geometryId": "a23a16bb4c34f2e06d36c5de97582e60",
       "lengthM": 635531.1372176786,
       "idButur": [
         910270037,
@@ -5908,7 +5896,7 @@
       "from": "raufarhofn",
       "to": "kopavogur",
       "option": "kopavogur:raufarhofn:north870:melrakkasletta:holasandur:n-cut",
-      "geometryId": "4beae0f44361be8fc3c76fd4441fb042",
+      "geometryId": "df10821f013dff6c2394cd4e7b14fe14",
       "lengthM": 656957.94601678,
       "idButur": [
         910270037,
@@ -5977,12 +5965,11 @@
       "from": "kopavogur",
       "to": "thorshofn",
       "option": "kopavogur:thorshofn:west85:kaldakinn:n-cut",
-      "geometryId": "ad99ed8e14f819a6200d5689a2700815",
-      "lengthM": 613542.0120451417,
+      "geometryId": "86282802f78b85c281e70fedafebf262",
+      "lengthM": 610829.7981796248,
       "idButur": [
         914500037,
         903090037,
-        914020037,
         903020037,
         903030037,
         904690037,
@@ -6042,12 +6029,11 @@
       "from": "kopavogur",
       "to": "thorshofn",
       "option": "kopavogur:thorshofn:east85:coast85:n-cut",
-      "geometryId": "6f483c9f584d3159376b7fd5cef1f0a3",
-      "lengthM": 658888.88641141,
+      "geometryId": "d9672b53260dc4dcca40c51685879b0a",
+      "lengthM": 656176.6725458931,
       "idButur": [
         914500037,
         903090037,
-        914020037,
         903020037,
         903030037,
         904690037,
@@ -6118,12 +6104,11 @@
       "from": "kopavogur",
       "to": "thorshofn",
       "option": "kopavogur:thorshofn:west85:holasandur:n-cut",
-      "geometryId": "1084b3a87b764aad7d993793174f93a4",
-      "lengthM": 666435.8072723076,
+      "geometryId": "870da3f0aa4233fd7b81af310f3e2b72",
+      "lengthM": 663723.5934067908,
       "idButur": [
         914500037,
         903090037,
-        914020037,
         903020037,
         903030037,
         904690037,
@@ -6187,12 +6172,11 @@
       "from": "kopavogur",
       "to": "thorshofn",
       "option": "kopavogur:thorshofn:west85:melrakkasletta:kaldakinn:n-cut",
-      "geometryId": "9001c5ef1030a5c64c11f3a75d4181c8",
-      "lengthM": 672488.5093187806,
+      "geometryId": "42829e19930c55de2f5cd75816ca83c6",
+      "lengthM": 669776.2954532637,
       "idButur": [
         914500037,
         903090037,
-        914020037,
         903020037,
         903030037,
         904690037,
@@ -6256,7 +6240,7 @@
       "from": "thorshofn",
       "to": "kopavogur",
       "option": "kopavogur:thorshofn:west85:kaldakinn:n-cut",
-      "geometryId": "30dc780a016871389118da618d106b4e",
+      "geometryId": "cc7037f0b95a322c275fd099e7ce0a24",
       "lengthM": 610819.8375954134,
       "idButur": [
         910180037,
@@ -6319,7 +6303,7 @@
       "from": "thorshofn",
       "to": "kopavogur",
       "option": "kopavogur:thorshofn:east85:coast85:n-cut",
-      "geometryId": "58111fe3c51b70c5f35ae8ef77714bc3",
+      "geometryId": "acb8e828873bb5738357a3926ea6c2dd",
       "lengthM": 656166.7119616815,
       "idButur": [
         910190037,
@@ -6393,7 +6377,7 @@
       "from": "thorshofn",
       "to": "kopavogur",
       "option": "kopavogur:thorshofn:west85:holasandur:n-cut",
-      "geometryId": "44f87ababc187c68caec661741c52683",
+      "geometryId": "309bb6adcd7155fcc74b8d87306cbef3",
       "lengthM": 663713.6328225792,
       "idButur": [
         910180037,
@@ -6461,7 +6445,7 @@
       "from": "thorshofn",
       "to": "kopavogur",
       "option": "kopavogur:thorshofn:west85:melrakkasletta:kaldakinn:n-cut",
-      "geometryId": "75e37e92e607751c1a0f97c0dd2edf41",
+      "geometryId": "e4df43ba1f3cab6be4c99726943f3474",
       "lengthM": 669766.3348690523,
       "idButur": [
         910180037,
@@ -6528,12 +6512,11 @@
       "from": "kopavogur",
       "to": "vopnafjordur",
       "option": "kopavogur:vopnafjordur:south85:coast85:n-cut",
-      "geometryId": "00f4b42b800c6321c499a95353baba76",
-      "lengthM": 592163.5949028652,
+      "geometryId": "064c5e76299d221d94f4b061b0e12ced",
+      "lengthM": 589451.3810373483,
       "idButur": [
         914500037,
         903090037,
-        914020037,
         903020037,
         903030037,
         904690037,
@@ -6598,12 +6581,11 @@
       "from": "kopavogur",
       "to": "vopnafjordur",
       "option": "kopavogur:vopnafjordur:north85:kaldakinn:n-cut",
-      "geometryId": "3caf8ccd89ad5b17cb5ccf40a634b791",
-      "lengthM": 680267.3035536865,
+      "geometryId": "2b0236a6ef403cbe91463e20faac75aa",
+      "lengthM": 677555.0896881695,
       "idButur": [
         914500037,
         903090037,
-        914020037,
         903020037,
         903030037,
         904690037,
@@ -6669,7 +6651,7 @@
       "from": "vopnafjordur",
       "to": "kopavogur",
       "option": "kopavogur:vopnafjordur:south85:coast85:n-cut",
-      "geometryId": "94f814da8ae7afbf850e4f5be2f9c81a",
+      "geometryId": "0a7b19a307291c729f7e1c4d5981e9dd",
       "lengthM": 589441.4204531368,
       "idButur": [
         910410037,
@@ -6737,7 +6719,7 @@
       "from": "vopnafjordur",
       "to": "kopavogur",
       "option": "kopavogur:vopnafjordur:north85:kaldakinn:n-cut",
-      "geometryId": "55a37d814af5f666dea8f4f8bb77fb3b",
+      "geometryId": "23f89caa187d95b48b5abdd28655a183",
       "lengthM": 677545.1291039581,
       "idButur": [
         910220037,
@@ -6806,12 +6788,11 @@
       "from": "kopavogur",
       "to": "reykjahlid-myvatn",
       "option": "kopavogur:akureyri:via-holtavorduheidi",
-      "geometryId": "580823bca9c9130a1d92fcbfecd99d68",
-      "lengthM": 462287.9980288393,
+      "geometryId": "68366b364103c2b60c43e29285485a89",
+      "lengthM": 459575.7841633224,
       "idButur": [
         914500037,
         903090037,
-        914020037,
         903020037,
         903030037,
         904690037,
@@ -6864,7 +6845,7 @@
       "from": "reykjahlid-myvatn",
       "to": "kopavogur",
       "option": "kopavogur:akureyri:via-holtavorduheidi",
-      "geometryId": "af85f949ca02dfd7350409b646a9823c",
+      "geometryId": "5dbbbae92c909ae3ce333d13605b354d",
       "lengthM": 459565.8235791109,
       "idButur": [
         910030037,
@@ -6921,12 +6902,11 @@
       "from": "kopavogur",
       "to": "husavik",
       "option": "kopavogur:husavik:kaldakinn:via-holtavorduheidi",
-      "geometryId": "0de78afcf85d77df94760ea141548794",
-      "lengthM": 454720.0542152117,
+      "geometryId": "f678bfd1c415918c3c53b2b3e460d67c",
+      "lengthM": 452007.84034969483,
       "idButur": [
         914500037,
         903090037,
-        914020037,
         903020037,
         903030037,
         904690037,
@@ -6978,12 +6958,11 @@
       "from": "kopavogur",
       "to": "husavik",
       "option": "kopavogur:husavik:holasandur:via-holtavorduheidi",
-      "geometryId": "47661308ebbdf4b2fb875d5906951fbd",
-      "lengthM": 507613.8494423776,
+      "geometryId": "4f61431b7eeb9297f535a897454df7e8",
+      "lengthM": 504901.63557686075,
       "idButur": [
         914500037,
         903090037,
-        914020037,
         903020037,
         903030037,
         904690037,
@@ -7039,7 +7018,7 @@
       "from": "husavik",
       "to": "kopavogur",
       "option": "kopavogur:husavik:kaldakinn:via-holtavorduheidi",
-      "geometryId": "378513c2a88d832fad379d921ac4ba62",
+      "geometryId": "ea9ebe5324481e6e1a81867cc849fcae",
       "lengthM": 451997.8797654834,
       "idButur": [
         910120037,
@@ -7094,7 +7073,7 @@
       "from": "husavik",
       "to": "kopavogur",
       "option": "kopavogur:husavik:holasandur:via-holtavorduheidi",
-      "geometryId": "701e1f98e11cd54712beceaeeb6f776f",
+      "geometryId": "3f88e063a5df2492b3f556cf3e9071bd",
       "lengthM": 504891.6749926493,
       "idButur": [
         910120037,
@@ -7154,12 +7133,11 @@
       "from": "kopavogur",
       "to": "akureyri",
       "option": "kopavogur:akureyri:via-holtavorduheidi",
-      "geometryId": "ef38f355ac7879577c8df078fdccf81f",
-      "lengthM": 379338.8466560693,
+      "geometryId": "78d66b5c2ace76bace7d03d1cb952224",
+      "lengthM": 376626.6327905524,
       "idButur": [
         914500037,
         903090037,
-        914020037,
         903020037,
         903030037,
         904690037,
@@ -7202,7 +7180,7 @@
       "from": "akureyri",
       "to": "kopavogur",
       "option": "kopavogur:akureyri:via-holtavorduheidi",
-      "geometryId": "8f09e9643bb9499b71bf27b02d9e4620",
+      "geometryId": "7dfd928ea24411dd279778a3985da16f",
       "lengthM": 376616.6722063409,
       "idButur": [
         909030037,
@@ -7249,12 +7227,11 @@
       "from": "kopavogur",
       "to": "skagastrond",
       "option": "kopavogur:akureyri:via-holtavorduheidi",
-      "geometryId": "2a3e5faa7dcae877a2c6d74f7e060e42",
-      "lengthM": 260927.74017701016,
+      "geometryId": "13ed0f0a0fd4b7c16c42a7864a5d0f86",
+      "lengthM": 258215.5263114932,
       "idButur": [
         914500037,
         903090037,
-        914020037,
         903020037,
         903030037,
         904690037,
@@ -7289,7 +7266,7 @@
       "from": "skagastrond",
       "to": "kopavogur",
       "option": "kopavogur:akureyri:via-holtavorduheidi",
-      "geometryId": "a8b31a9a8e6e5e68655afc4b00493b60",
+      "geometryId": "320a478e8d46606f38d3061e7b72e74d",
       "lengthM": 258205.56572728173,
       "idButur": [
         908740037,
@@ -7328,12 +7305,11 @@
       "from": "kopavogur",
       "to": "saudarkrokur",
       "option": "kopavogur:akureyri:via-holtavorduheidi",
-      "geometryId": "08c692c0d430259d971264cff53ce4e2",
-      "lengthM": 312888.25791503844,
+      "geometryId": "797fc4a33212454094705b80eb122c59",
+      "lengthM": 310176.04404952156,
       "idButur": [
         914500037,
         903090037,
-        914020037,
         903020037,
         903030037,
         904690037,
@@ -7370,7 +7346,7 @@
       "from": "saudarkrokur",
       "to": "kopavogur",
       "option": "kopavogur:akureyri:via-holtavorduheidi",
-      "geometryId": "f5ddc13e1e68e7f52a6868121d7d6622",
+      "geometryId": "f85f40163878ac0960166f5fad4c8f99",
       "lengthM": 310166.08346531,
       "idButur": [
         908070037,
@@ -7410,12 +7386,11 @@
       "from": "kopavogur",
       "to": "varmahlid",
       "option": "kopavogur:akureyri:via-holtavorduheidi",
-      "geometryId": "fe35410b5863d958bbc92f18fcf8725c",
-      "lengthM": 288515.2027113301,
+      "geometryId": "2085f8ced8a792fd57ff3b6332d0b4e2",
+      "lengthM": 285802.9888458132,
       "idButur": [
         914500037,
         903090037,
-        914020037,
         903020037,
         903030037,
         904690037,
@@ -7450,7 +7425,7 @@
       "from": "varmahlid",
       "to": "kopavogur",
       "option": "kopavogur:akureyri:via-holtavorduheidi",
-      "geometryId": "269232634d8b1b476698e48c19f6b3ee",
+      "geometryId": "82e9bc265f5ba00979632cdb32301fcd",
       "lengthM": 285793.02826160163,
       "idButur": [
         908020037,
@@ -7489,12 +7464,11 @@
       "from": "kopavogur",
       "to": "siglufjordur",
       "option": "kopavogur:akureyri:siglufjordur:west76:via-holtavorduheidi",
-      "geometryId": "3f19782c84a0deecf31bc19f251991fd",
-      "lengthM": 393904.09781470057,
+      "geometryId": "569e3afea9565265558d7c8442eda716",
+      "lengthM": 391191.8839491837,
       "idButur": [
         914500037,
         903090037,
-        914020037,
         903020037,
         903030037,
         904690037,
@@ -7537,12 +7511,11 @@
       "from": "kopavogur",
       "to": "siglufjordur",
       "option": "kopavogur:akureyri:siglufjordur:east82:via-holtavorduheidi",
-      "geometryId": "f7508bca0e8466a37b89b78299361708",
-      "lengthM": 439977.3645390416,
+      "geometryId": "696125c6c57913092910327e647781c1",
+      "lengthM": 437265.15067352465,
       "idButur": [
         914500037,
         903090037,
-        914020037,
         903020037,
         903030037,
         904690037,
@@ -7594,7 +7567,7 @@
       "from": "siglufjordur",
       "to": "kopavogur",
       "option": "kopavogur:akureyri:siglufjordur:west76:via-holtavorduheidi",
-      "geometryId": "b032e379f1359bb5713d5a5f4e4c7def",
+      "geometryId": "eee347db356361768c2f278317e17382",
       "lengthM": 391181.9233649721,
       "idButur": [
         976110037,
@@ -7641,7 +7614,7 @@
       "from": "siglufjordur",
       "to": "kopavogur",
       "option": "kopavogur:akureyri:siglufjordur:east82:via-holtavorduheidi",
-      "geometryId": "1e9b50166e4c9d79e6fa325806bee626",
+      "geometryId": "0015a69b56eb6d2b54a9510ae84d0573",
       "lengthM": 437255.19008931314,
       "idButur": [
         909310037,
@@ -7697,12 +7670,11 @@
       "from": "kopavogur",
       "to": "olafsfjordur",
       "option": "kopavogur:akureyri:olafsfjordur:west76:via-holtavorduheidi",
-      "geometryId": "cef99e3a555fb06a03234d8096b7e020",
-      "lengthM": 411713.45363120304,
+      "geometryId": "f0da834498a9262438e132471dbe6f12",
+      "lengthM": 409001.23976568616,
       "idButur": [
         914500037,
         903090037,
-        914020037,
         903020037,
         903030037,
         904690037,
@@ -7750,12 +7722,11 @@
       "from": "kopavogur",
       "to": "olafsfjordur",
       "option": "kopavogur:akureyri:olafsfjordur:east82:via-holtavorduheidi",
-      "geometryId": "b54a9b858f24f1cafa43f37f2ec5171b",
-      "lengthM": 422961.79267028515,
+      "geometryId": "276ddd538e121261883a28cb06505c15",
+      "lengthM": 420249.5788047683,
       "idButur": [
         914500037,
         903090037,
-        914020037,
         903020037,
         903030037,
         904690037,
@@ -7804,7 +7775,7 @@
       "from": "olafsfjordur",
       "to": "kopavogur",
       "option": "kopavogur:akureyri:olafsfjordur:west76:via-holtavorduheidi",
-      "geometryId": "5657384dac7c60c75aeea90e63f2542f",
+      "geometryId": "8f57635d42aed9ab602eccbf8e672fdc",
       "lengthM": 408991.2791814746,
       "idButur": [
         909320037,
@@ -7856,7 +7827,7 @@
       "from": "olafsfjordur",
       "to": "kopavogur",
       "option": "kopavogur:akureyri:olafsfjordur:east82:via-holtavorduheidi",
-      "geometryId": "da43fbf782624023306df03bab3f19c2",
+      "geometryId": "381ec54323c8d08017de0d506491bf36",
       "lengthM": 420239.61822055676,
       "idButur": [
         909320037,
@@ -7909,12 +7880,11 @@
       "from": "kopavogur",
       "to": "dalvik",
       "option": "kopavogur:akureyri:dalvik:east82:via-holtavorduheidi",
-      "geometryId": "66941773077cb4fd7b9081ff1445cca3",
-      "lengthM": 404365.13077418203,
+      "geometryId": "dab64166eb35dc9bb06329243fb7a9ac",
+      "lengthM": 401652.91690866515,
       "idButur": [
         914500037,
         903090037,
-        914020037,
         903020037,
         903030037,
         904690037,
@@ -7958,12 +7928,11 @@
       "from": "kopavogur",
       "to": "dalvik",
       "option": "kopavogur:akureyri:dalvik:west76:via-holtavorduheidi",
-      "geometryId": "1801969b40f9a02a27a67b7881480910",
-      "lengthM": 429516.33157956006,
+      "geometryId": "5211a55991c3ac50bb3fd64efd0e257b",
+      "lengthM": 426804.1177140432,
       "idButur": [
         914500037,
         903090037,
-        914020037,
         903020037,
         903030037,
         904690037,
@@ -8015,7 +7984,7 @@
       "from": "dalvik",
       "to": "kopavogur",
       "option": "kopavogur:akureyri:dalvik:east82:via-holtavorduheidi",
-      "geometryId": "1d27e46f1944d50de6a363383e228e88",
+      "geometryId": "b52f97903ed0a7c79b0b9510afde7649",
       "lengthM": 401642.95632445364,
       "idButur": [
         909150037,
@@ -8063,7 +8032,7 @@
       "from": "dalvik",
       "to": "kopavogur",
       "option": "kopavogur:akureyri:dalvik:west76:via-holtavorduheidi",
-      "geometryId": "01fb82a520592e6c06d6d368cf1ba641",
+      "geometryId": "d5a55e3760c166ccf047dd4da799cbf5",
       "lengthM": 426794.1571298316,
       "idButur": [
         909150037,
@@ -8119,12 +8088,11 @@
       "from": "kopavogur",
       "to": "blonduos",
       "option": "kopavogur:akureyri:via-holtavorduheidi",
-      "geometryId": "75d83f4fdea612e9b71668382f0fcb63",
-      "lengthM": 238976.06886700785,
+      "geometryId": "641504bf5337c5631a01f90deaf069e8",
+      "lengthM": 236263.8550014909,
       "idButur": [
         914500037,
         903090037,
-        914020037,
         903020037,
         903030037,
         904690037,
@@ -8155,7 +8123,7 @@
       "from": "blonduos",
       "to": "kopavogur",
       "option": "kopavogur:akureyri:via-holtavorduheidi",
-      "geometryId": "c1462880600000ee13e5922391df8fb2",
+      "geometryId": "e020c9bd95f433f5786073936d63ba56",
       "lengthM": 236253.89441727943,
       "idButur": [
         907210037,
@@ -8190,12 +8158,11 @@
       "from": "kopavogur",
       "to": "hvammstangi",
       "option": "kopavogur:akureyri:via-holtavorduheidi",
-      "geometryId": "c1a4b158cd994babfb4cf0832da121dd",
-      "lengthM": 193820.74856124114,
+      "geometryId": "7e431aedb018a78a6e520f201333054c",
+      "lengthM": 191108.5346957242,
       "idButur": [
         914500037,
         903090037,
-        914020037,
         903020037,
         903030037,
         904690037,
@@ -8223,7 +8190,7 @@
       "from": "hvammstangi",
       "to": "kopavogur",
       "option": "kopavogur:akureyri:via-holtavorduheidi",
-      "geometryId": "7e87b1721d0db1784f5b6b0f39985d85",
+      "geometryId": "9e924be9792282d6c7963eddf9c88522",
       "lengthM": 191098.5741115127,
       "idButur": [
         907720037,
@@ -8255,12 +8222,11 @@
       "from": "kopavogur",
       "to": "drangsnes",
       "option": "kopavogur:akureyri:via-baulan:uncut",
-      "geometryId": "b0f4166a3d98fc4039593f22a68318e3",
-      "lengthM": 262272.92620894074,
+      "geometryId": "4b9e0eab5067eb4d90f66e93901ad44b",
+      "lengthM": 259560.71234342383,
       "idButur": [
         914500037,
         903090037,
-        914020037,
         903020037,
         903030037,
         904690037,
@@ -8300,12 +8266,11 @@
       "from": "kopavogur",
       "to": "drangsnes",
       "option": "kopavogur:akureyri:via-hrutafjordur:n-cut",
-      "geometryId": "416544f0ee4124bcaa31d271bdb7cc20",
-      "lengthM": 301964.65678275866,
+      "geometryId": "94448df38a07e1343981193cebaf243f",
+      "lengthM": 299252.4429172418,
       "idButur": [
         914500037,
         903090037,
-        914020037,
         903020037,
         903030037,
         904690037,
@@ -8339,7 +8304,7 @@
       "from": "drangsnes",
       "to": "kopavogur",
       "option": "kopavogur:akureyri:via-baulan:uncut",
-      "geometryId": "f55fda3c74bd5e2f58e26b2985bb8d10",
+      "geometryId": "7886cc55ab22c7136dd6d882bb468ebe",
       "lengthM": 259550.7517592123,
       "idButur": [
         907100037,
@@ -8382,7 +8347,7 @@
       "from": "drangsnes",
       "to": "kopavogur",
       "option": "kopavogur:akureyri:via-hrutafjordur:n-cut",
-      "geometryId": "6bc3871e441e09d75b50d836f059d211",
+      "geometryId": "69bfcbd65d1220d6c721fc6243b2d80a",
       "lengthM": 299242.4823330302,
       "idButur": [
         907100037,
@@ -8420,12 +8385,11 @@
       "from": "kopavogur",
       "to": "reykholar",
       "option": "kopavogur:akureyri:via-baulan:uncut",
-      "geometryId": "e6c8b9837595181295a8ddeea59e7320",
-      "lengthM": 226689.82028730336,
+      "geometryId": "a9bb96fb194ecddff494557f1a917ad9",
+      "lengthM": 223977.60642178645,
       "idButur": [
         914500037,
         903090037,
-        914020037,
         903020037,
         903030037,
         904690037,
@@ -8461,12 +8425,11 @@
       "from": "kopavogur",
       "to": "reykholar",
       "option": "kopavogur:akureyri:via-hrutafjordur:n-cut",
-      "geometryId": "57a6beac0614beb08e08d2ba0b0bf04e",
-      "lengthM": 316043.24992962304,
+      "geometryId": "776ea518966b26d9a073592723be741a",
+      "lengthM": 313331.0360641061,
       "idButur": [
         914500037,
         903090037,
-        914020037,
         903020037,
         903030037,
         904690037,
@@ -8502,7 +8465,7 @@
       "from": "reykholar",
       "to": "kopavogur",
       "option": "kopavogur:akureyri:via-baulan:uncut",
-      "geometryId": "488925ba388470cf064a4aefcb2d20d5",
+      "geometryId": "d64a8c1549a9fc3406ed5d2ece621a8a",
       "lengthM": 223967.64583757496,
       "idButur": [
         905120037,
@@ -8541,7 +8504,7 @@
       "from": "reykholar",
       "to": "kopavogur",
       "option": "kopavogur:akureyri:via-hrutafjordur:n-cut",
-      "geometryId": "0c459ad5cac4e384a301fc6dc51707ec",
+      "geometryId": "fb612bb559134e1fceadf9cf0140d956",
       "lengthM": 313321.0754798946,
       "idButur": [
         905120037,
@@ -8581,12 +8544,11 @@
       "from": "kopavogur",
       "to": "bildudalur",
       "option": "kopavogur:akureyri:airport63:via-baulan:uncut",
-      "geometryId": "905229b8e49d7bdeb41dc2b65cc12a8f",
-      "lengthM": 367807.61263624975,
+      "geometryId": "ee7450072c783d7d8a5b428b67a7ab26",
+      "lengthM": 365095.3987707328,
       "idButur": [
         914500037,
         903090037,
-        914020037,
         903020037,
         903030037,
         904690037,
@@ -8634,12 +8596,11 @@
       "from": "kopavogur",
       "to": "bildudalur",
       "option": "kopavogur:akureyri:halfdan:via-baulan:uncut",
-      "geometryId": "b71a4db09830ae1554ccb52fafc29008",
-      "lengthM": 411751.6516544494,
+      "geometryId": "75f6d70bba84afc5b5c2fe17c3d7c08f",
+      "lengthM": 409039.43778893247,
       "idButur": [
         914500037,
         903090037,
-        914020037,
         903020037,
         903030037,
         904690037,
@@ -8692,12 +8653,11 @@
       "from": "kopavogur",
       "to": "bildudalur",
       "option": "kopavogur:akureyri:airport63:via-hrutafjordur:n-cut",
-      "geometryId": "785d0c1d6be146ca77d47892a0ebb46d",
-      "lengthM": 457161.04227856925,
+      "geometryId": "8323b728e003cf56aeb8bddcadaef93a",
+      "lengthM": 454448.82841305237,
       "idButur": [
         914500037,
         903090037,
-        914020037,
         903020037,
         903030037,
         904690037,
@@ -8745,7 +8705,7 @@
       "from": "bildudalur",
       "to": "kopavogur",
       "option": "kopavogur:akureyri:airport63:via-baulan:uncut",
-      "geometryId": "5031f907eca0a187452a197c9282ae69",
+      "geometryId": "b1665173b379b16e8a62b55b71928450",
       "lengthM": 365085.4381865213,
       "idButur": [
         905290037,
@@ -8796,7 +8756,7 @@
       "from": "bildudalur",
       "to": "kopavogur",
       "option": "kopavogur:akureyri:halfdan:via-baulan:uncut",
-      "geometryId": "3445402199f44cd59c232bfce4fb070b",
+      "geometryId": "15208c70b1b30c048293a5498325f18d",
       "lengthM": 409029.4772047209,
       "idButur": [
         905270037,
@@ -8852,7 +8812,7 @@
       "from": "bildudalur",
       "to": "kopavogur",
       "option": "kopavogur:akureyri:airport63:via-hrutafjordur:n-cut",
-      "geometryId": "9eaff359b7a3852c97f69f73dcc3954f",
+      "geometryId": "fd114ba483a13fb8ab42ee30b038ecfc",
       "lengthM": 454438.8678288409,
       "idButur": [
         905290037,
@@ -8904,12 +8864,11 @@
       "from": "kopavogur",
       "to": "thingeyri",
       "option": "kopavogur:akureyri:via-baulan:uncut",
-      "geometryId": "bc4f3fed09426f34b07812c2a53cd2e4",
-      "lengthM": 379192.8151506676,
+      "geometryId": "90f6b3f36e97b2dea93f36939bc98434",
+      "lengthM": 376480.6012851507,
       "idButur": [
         914500037,
         903090037,
-        914020037,
         903020037,
         903030037,
         904690037,
@@ -8960,12 +8919,11 @@
       "from": "kopavogur",
       "to": "thingeyri",
       "option": "kopavogur:akureyri:via-hrutafjordur:n-cut",
-      "geometryId": "b7b3c7f10d55ba83ea0f882afc9c835b",
-      "lengthM": 468546.2447929872,
+      "geometryId": "8275c92e99ae7e9522556fafac700afa",
+      "lengthM": 465834.0309274703,
       "idButur": [
         914500037,
         903090037,
-        914020037,
         903020037,
         903030037,
         904690037,
@@ -9016,7 +8974,7 @@
       "from": "thingeyri",
       "to": "kopavogur",
       "option": "kopavogur:akureyri:via-baulan:uncut",
-      "geometryId": "0cf20e9548dfd7855f88adeb0589c6b7",
+      "geometryId": "895386d6debf7f8cd5f563e596d463e5",
       "lengthM": 376470.64070093917,
       "idButur": [
         906540037,
@@ -9070,7 +9028,7 @@
       "from": "thingeyri",
       "to": "kopavogur",
       "option": "kopavogur:akureyri:via-hrutafjordur:n-cut",
-      "geometryId": "cca5876bdf4fc46ce7c77f67c6758be8",
+      "geometryId": "8915a92325b4fb6d0b0ce69fb740cc4a",
       "lengthM": 465824.07034325885,
       "idButur": [
         906540037,
@@ -9125,12 +9083,11 @@
       "from": "kopavogur",
       "to": "bolungarvik",
       "option": "kopavogur:akureyri:via-baulan:uncut",
-      "geometryId": "aa6ac3274b97a5b9951728e26f82a6eb",
-      "lengthM": 422488.31737630046,
+      "geometryId": "734bbbc7e290f02a6a532609b39b603c",
+      "lengthM": 419776.1035107835,
       "idButur": [
         914500037,
         903090037,
-        914020037,
         903020037,
         903030037,
         904690037,
@@ -9190,12 +9147,11 @@
       "from": "kopavogur",
       "to": "bolungarvik",
       "option": "kopavogur:akureyri:via-hrutafjordur:n-cut",
-      "geometryId": "9c9ea33f643708184c0e9e87e6ce8b2a",
-      "lengthM": 502887.1908915842,
+      "geometryId": "7c5c855a2e5f2f85fca5bf143a271e51",
+      "lengthM": 500174.97702606727,
       "idButur": [
         914500037,
         903090037,
-        914020037,
         903020037,
         903030037,
         904690037,
@@ -9241,7 +9197,7 @@
       "from": "bolungarvik",
       "to": "kopavogur",
       "option": "kopavogur:akureyri:via-baulan:uncut",
-      "geometryId": "1c6603043583cb6b943f757d6e6b0d1e",
+      "geometryId": "cf5336b94a4786d1b77980b2c73e9c43",
       "lengthM": 419766.1429265719,
       "idButur": [
         906710037,
@@ -9304,7 +9260,7 @@
       "from": "bolungarvik",
       "to": "kopavogur",
       "option": "kopavogur:akureyri:via-hrutafjordur:n-cut",
-      "geometryId": "4660433f4dd362496b56eaac10a4c773",
+      "geometryId": "82bbc1fade38ea51f7a340ac55dc60e6",
       "lengthM": 500165.01644185575,
       "idButur": [
         906710037,
@@ -9354,12 +9310,11 @@
       "from": "kopavogur",
       "to": "sudavik",
       "option": "kopavogur:akureyri:via-baulan:uncut",
-      "geometryId": "f2cb757ac7f866c206dc8c00ec8351bf",
-      "lengthM": 426973.5670526502,
+      "geometryId": "94c5499643413f5b1d6f82da46656795",
+      "lengthM": 424261.35318713327,
       "idButur": [
         914500037,
         903090037,
-        914020037,
         903020037,
         903030037,
         904690037,
@@ -9418,12 +9373,11 @@
       "from": "kopavogur",
       "to": "sudavik",
       "option": "kopavogur:akureyri:via-hrutafjordur:n-cut",
-      "geometryId": "51447aaddceda93c90c0cd19826d16d9",
-      "lengthM": 471121.68854056456,
+      "geometryId": "4779f4bc99148c291b9a789c8af7029e",
+      "lengthM": 468409.4746750477,
       "idButur": [
         914500037,
         903090037,
-        914020037,
         903020037,
         903030037,
         904690037,
@@ -9464,7 +9418,7 @@
       "from": "sudavik",
       "to": "kopavogur",
       "option": "kopavogur:akureyri:via-baulan:uncut",
-      "geometryId": "8336cc69e20237f2200573d631b8412a",
+      "geometryId": "2dc4d89bfcd30bb67d88ab0302a5db33",
       "lengthM": 424251.39260292164,
       "idButur": [
         906140037,
@@ -9526,7 +9480,7 @@
       "from": "sudavik",
       "to": "kopavogur",
       "option": "kopavogur:akureyri:via-hrutafjordur:n-cut",
-      "geometryId": "fa147aee5a2aa4c8757e918213115278",
+      "geometryId": "e1aafa2e78251759c859d3abb873d349",
       "lengthM": 468399.5140908361,
       "idButur": [
         906150037,
@@ -9571,12 +9525,11 @@
       "from": "kopavogur",
       "to": "stykkisholmur",
       "option": "kopavogur:akureyri:via-vegamot:uncut",
-      "geometryId": "0886e653efd3d8ea552693cb45cc6945",
-      "lengthM": 170682.72016097413,
+      "geometryId": "08460fb35a4b20d3208498f8f9ff8739",
+      "lengthM": 167970.50629545722,
       "idButur": [
         914500037,
         903090037,
-        914020037,
         903020037,
         903030037,
         904690037,
@@ -9609,12 +9562,11 @@
       "from": "kopavogur",
       "to": "stykkisholmur",
       "option": "kopavogur:akureyri:via-skogarstrond:uncut",
-      "geometryId": "13c24216cb93f8be88b74fbccdafa142",
-      "lengthM": 216409.99157021404,
+      "geometryId": "f62f16b53cd74435b0d8e748c06342f1",
+      "lengthM": 213697.77770469707,
       "idButur": [
         914500037,
         903090037,
-        914020037,
         903020037,
         903030037,
         904690037,
@@ -9647,7 +9599,7 @@
       "from": "stykkisholmur",
       "to": "kopavogur",
       "option": "kopavogur:akureyri:via-vegamot:uncut",
-      "geometryId": "004bf3703689900cd89aab471bf66d7c",
+      "geometryId": "93e3469ec96a334575a7b865538a20a2",
       "lengthM": 167947.3720587414,
       "idButur": [
         904320037,
@@ -9684,7 +9636,7 @@
       "from": "stykkisholmur",
       "to": "kopavogur",
       "option": "kopavogur:akureyri:via-skogarstrond:uncut",
-      "geometryId": "b774dd3a8f5f2b569da7fb75d2e13ea4",
+      "geometryId": "132ab121a8ea2c92827a4e36834d9645",
       "lengthM": 213687.8171204856,
       "idButur": [
         904320037,
@@ -9720,12 +9672,11 @@
       "from": "kopavogur",
       "to": "grundarfjordur",
       "option": "kopavogur:akureyri:via-vegamot:uncut",
-      "geometryId": "cbbad577328e80c145c8ccc79d5339c0",
-      "lengthM": 176935.1035631569,
+      "geometryId": "34231a27964d1cc1b75047e32296820e",
+      "lengthM": 174222.88969764,
       "idButur": [
         914500037,
         903090037,
-        914020037,
         903020037,
         903030037,
         904690037,
@@ -9758,12 +9709,11 @@
       "from": "kopavogur",
       "to": "grundarfjordur",
       "option": "kopavogur:akureyri:via-skogarstrond:uncut",
-      "geometryId": "0ceb6e378e6f3d0a414119b1bd9f9092",
-      "lengthM": 237513.65422466653,
+      "geometryId": "72f3ee632bee96a11ebab3ae88cb8952",
+      "lengthM": 234801.44035914962,
       "idButur": [
         914500037,
         903090037,
-        914020037,
         903020037,
         903030037,
         904690037,
@@ -9797,7 +9747,7 @@
       "from": "grundarfjordur",
       "to": "kopavogur",
       "option": "kopavogur:akureyri:via-vegamot:uncut",
-      "geometryId": "361c8d3497e5fc3214be56801d7edad6",
+      "geometryId": "ce729c47d650f6f044ee933638bfef3d",
       "lengthM": 174199.75546092418,
       "idButur": [
         904310037,
@@ -9834,7 +9784,7 @@
       "from": "grundarfjordur",
       "to": "kopavogur",
       "option": "kopavogur:akureyri:via-skogarstrond:uncut",
-      "geometryId": "5b79ed55f82cebdc9935e5afcfceba14",
+      "geometryId": "476c1995b23be81fc59e6ee33433ce39",
       "lengthM": 234791.47977493814,
       "idButur": [
         904310037,
@@ -9871,12 +9821,11 @@
       "from": "kopavogur",
       "to": "olafsvik",
       "option": "kopavogur:akureyri:via-vegamot:uncut",
-      "geometryId": "e56b2fc0102f80856724acb74ff2a307",
-      "lengthM": 195123.36859423527,
+      "geometryId": "c742e6ce998c1a833a6f7d6e1564fca0",
+      "lengthM": 192411.15472871833,
       "idButur": [
         914500037,
         903090037,
-        914020037,
         903020037,
         903030037,
         904690037,
@@ -9910,12 +9859,11 @@
       "from": "kopavogur",
       "to": "olafsvik",
       "option": "kopavogur:akureyri:via-skogarstrond:uncut",
-      "geometryId": "c756d2653f72ba5e516b6bfc521e6a46",
-      "lengthM": 263581.65968395676,
+      "geometryId": "f6add0cceb95cfa169514fda8a2180e9",
+      "lengthM": 260869.4458184398,
       "idButur": [
         914500037,
         903090037,
-        914020037,
         903020037,
         903030037,
         904690037,
@@ -9952,7 +9900,7 @@
       "from": "olafsvik",
       "to": "kopavogur",
       "option": "kopavogur:akureyri:via-vegamot:uncut",
-      "geometryId": "25f9e6685d5e0cc9ac2f6cdd99aa94be",
+      "geometryId": "6a56809d8064e98a94a7775496ac9a37",
       "lengthM": 192388.0204920025,
       "idButur": [
         904300037,
@@ -9990,7 +9938,7 @@
       "from": "olafsvik",
       "to": "kopavogur",
       "option": "kopavogur:akureyri:via-skogarstrond:uncut",
-      "geometryId": "3bb2ccf9abb7de461a0a4a038ce6b414",
+      "geometryId": "a7b0c46b16fc835864d88e7314c5747e",
       "lengthM": 260859.4852342283,
       "idButur": [
         904300037,
@@ -10030,7 +9978,7 @@
       "from": "kopavogur",
       "to": "reykjavik-raudavatn",
       "option": "kopavogur:akureyri:via-akureyri",
-      "geometryId": "8b78c297b279122214868e239733e29a",
+      "geometryId": "699742afe12983ee17db82b8fdf1641f",
       "lengthM": 12307.282859542549,
       "idButur": [
         914500037,
@@ -10048,7 +9996,7 @@
       "from": "reykjavik-raudavatn",
       "to": "kopavogur",
       "option": "kopavogur:akureyri:via-akureyri",
-      "geometryId": "84355fec2124fa98de2390cd52070119",
+      "geometryId": "a60844298c71e61e3805e1e09c11ef3c",
       "lengthM": 16552.45575008753,
       "idButur": [
         1410010037,
@@ -10067,7 +10015,7 @@
       "from": "kopavogur",
       "to": "selfoss",
       "option": "kopavogur:akureyri:via-akureyri",
-      "geometryId": "f8b359751e1f3eda0c1303336d6a5693",
+      "geometryId": "e514c6f44d5ecd54d3a6c6c9dc2382b8",
       "lengthM": 57289.42181957613,
       "idButur": [
         914500037,
@@ -10090,7 +10038,7 @@
       "from": "selfoss",
       "to": "kopavogur",
       "option": "kopavogur:akureyri:via-akureyri",
-      "geometryId": "7a4548ee9f7b6d027e2f2f4df0c77b2f",
+      "geometryId": "660048e380dcae79fd647d8dd0be8a59",
       "lengthM": 61651.633834631706,
       "idButur": [
         902030037,
@@ -10114,7 +10062,7 @@
       "from": "kopavogur",
       "to": "hella",
       "option": "kopavogur:akureyri:via-akureyri",
-      "geometryId": "e812659dcbf48e85ba91de141f57868b",
+      "geometryId": "8a7224281bf2d75c943f2306766a38b3",
       "lengthM": 92985.96337502438,
       "idButur": [
         914500037,
@@ -10140,7 +10088,7 @@
       "from": "hella",
       "to": "kopavogur",
       "option": "kopavogur:akureyri:via-akureyri",
-      "geometryId": "9c758e68c882f47ea4f539dca018890e",
+      "geometryId": "dabcca06df7139895f57afba4fe58924",
       "lengthM": 97297.81128412325,
       "idButur": [
         901130037,
@@ -10167,12 +10115,11 @@
       "from": "kopavogur",
       "to": "egilsstadir",
       "option": "kopavogur:akureyri:via-holtavorduheidi",
-      "geometryId": "9f447c8ffdc30a0452006999b4bfd464",
-      "lengthM": 624176.1662023845,
+      "geometryId": "178e6ceddb024ee142a96fb4843238ec",
+      "lengthM": 621463.9523368676,
       "idButur": [
         914500037,
         903090037,
-        914020037,
         903020037,
         903030037,
         904690037,
@@ -10238,7 +10185,7 @@
       "from": "kopavogur",
       "to": "egilsstadir",
       "option": "kopavogur:akureyri:via-akureyri",
-      "geometryId": "b7c7902f4977706675ef1883b5de8380",
+      "geometryId": "3af0bb9c0fff8f94c641abfc0a528dac",
       "lengthM": 677968.3178988963,
       "idButur": [
         914500037,
@@ -10305,7 +10252,7 @@
       "from": "egilsstadir",
       "to": "kopavogur",
       "option": "kopavogur:akureyri:via-holtavorduheidi",
-      "geometryId": "7851b54ea514651fb678a823a970e0d4",
+      "geometryId": "c4e5543c9a81b0a59a2089460c55ac01",
       "lengthM": 621453.991752656,
       "idButur": [
         911040037,
@@ -10375,7 +10322,7 @@
       "from": "egilsstadir",
       "to": "kopavogur",
       "option": "kopavogur:akureyri:via-akureyri",
-      "geometryId": "41b79ab9a28e24c954cad14f978a9d2a",
+      "geometryId": "c5e7799c8a2ce15257670ba5ae38f8ea",
       "lengthM": 682319.1114631506,
       "idButur": [
         911210037,
@@ -10443,12 +10390,11 @@
       "from": "kopavogur",
       "to": "seydisfjordur",
       "option": "kopavogur:akureyri:via-holtavorduheidi",
-      "geometryId": "8631fa9e5a045d022670bbe82741e7d5",
-      "lengthM": 648325.0270833267,
+      "geometryId": "8e283c1e8e447e5301827dfaa1554a16",
+      "lengthM": 645612.8132178098,
       "idButur": [
         914500037,
         903090037,
-        914020037,
         903020037,
         903030037,
         904690037,
@@ -10517,7 +10463,7 @@
       "from": "kopavogur",
       "to": "seydisfjordur",
       "option": "kopavogur:akureyri:via-akureyri",
-      "geometryId": "a03de412723da5a2a30f9e91d17c870e",
+      "geometryId": "9ea7311825f954bf3ed487771af8df19",
       "lengthM": 702117.1787798385,
       "idButur": [
         914500037,
@@ -10588,7 +10534,7 @@
       "from": "seydisfjordur",
       "to": "kopavogur",
       "option": "kopavogur:akureyri:via-holtavorduheidi",
-      "geometryId": "e0bff21c9d7d65365f456471d81593fc",
+      "geometryId": "59bdedb7954ce3639e7f5f0c07578db4",
       "lengthM": 645602.8526335983,
       "idButur": [
         911170037,
@@ -10661,7 +10607,7 @@
       "from": "seydisfjordur",
       "to": "kopavogur",
       "option": "kopavogur:akureyri:via-akureyri",
-      "geometryId": "66f0e24a8f955d525114763d04dfcad7",
+      "geometryId": "5688c9b097695f3587861d149f515b70",
       "lengthM": 706467.9723440927,
       "idButur": [
         911170037,
@@ -10733,12 +10679,11 @@
       "from": "kopavogur",
       "to": "budardalur",
       "option": "kopavogur:akureyri:via-baulan:uncut",
-      "geometryId": "34f3baf60b900ae4bf5ab72e1f7054cb",
-      "lengthM": 151885.7936725461,
+      "geometryId": "ac3863cb028f65551f3046ba2d2af6d6",
+      "lengthM": 149173.57980702916,
       "idButur": [
         914500037,
         903090037,
-        914020037,
         903020037,
         903030037,
         904690037,
@@ -10766,7 +10711,7 @@
       "from": "budardalur",
       "to": "kopavogur",
       "option": "kopavogur:akureyri:via-baulan:uncut",
-      "geometryId": "2c1544c81a903e848acc5287f798b5bf",
+      "geometryId": "448ad0764f6dc9d38f1318321ab70218",
       "lengthM": 149163.61922281765,
       "idButur": [
         805030037,
@@ -10797,12 +10742,11 @@
       "from": "kopavogur",
       "to": "flokalundur",
       "option": "kopavogur:akureyri:via-baulan:uncut",
-      "geometryId": "7ab899e975e0b14f11f469488d556a7b",
-      "lengthM": 324360.0165085617,
+      "geometryId": "6509757bc9d939ccec8a1d84b4ec2db1",
+      "lengthM": 321647.8026430448,
       "idButur": [
         914500037,
         903090037,
-        914020037,
         903020037,
         903030037,
         904690037,
@@ -10845,12 +10789,11 @@
       "from": "kopavogur",
       "to": "flokalundur",
       "option": "kopavogur:akureyri:via-hrutafjordur:n-cut",
-      "geometryId": "0873ed781ec317d0f22c365bf0ccd902",
-      "lengthM": 413713.4461508813,
+      "geometryId": "fa689d28ef11ba520fd6a06745e6b9a7",
+      "lengthM": 411001.23228536436,
       "idButur": [
         914500037,
         903090037,
-        914020037,
         903020037,
         903030037,
         904690037,
@@ -10893,7 +10836,7 @@
       "from": "flokalundur",
       "to": "kopavogur",
       "option": "kopavogur:akureyri:via-baulan:uncut",
-      "geometryId": "1a23fbaa1cbf55ee5328f74591620210",
+      "geometryId": "3bfdcb41d5600b307bcb52afc4ff1b3b",
       "lengthM": 321637.8420588332,
       "idButur": [
         905170037,
@@ -10939,7 +10882,7 @@
       "from": "flokalundur",
       "to": "kopavogur",
       "option": "kopavogur:akureyri:via-hrutafjordur:n-cut",
-      "geometryId": "0c9600ffec6a9261574fe523cf0034e3",
+      "geometryId": "f16b917eef77d08adbc02c022e4a6516",
       "lengthM": 410991.27170115284,
       "idButur": [
         905170037,
@@ -10986,12 +10929,11 @@
       "from": "kopavogur",
       "to": "isafjordur",
       "option": "kopavogur:akureyri:via-baulan:uncut",
-      "geometryId": "ad6b6ff51571f0f9a0964075d6e3aa7a",
-      "lengthM": 411978.5648127034,
+      "geometryId": "a2131d022bfcca2f7fc3e4156ae3a388",
+      "lengthM": 409266.35094718647,
       "idButur": [
         914500037,
         903090037,
-        914020037,
         903020037,
         903030037,
         904690037,
@@ -11049,12 +10991,11 @@
       "from": "kopavogur",
       "to": "isafjordur",
       "option": "kopavogur:akureyri:via-hrutafjordur:n-cut",
-      "geometryId": "2c23494ae695add00753ef4b414aa994",
-      "lengthM": 492377.43832798715,
+      "geometryId": "0079235cd1b54d8b12ee04f53891e13f",
+      "lengthM": 489665.2244624702,
       "idButur": [
         914500037,
         903090037,
-        914020037,
         903020037,
         903030037,
         904690037,
@@ -11098,7 +11039,7 @@
       "from": "isafjordur",
       "to": "kopavogur",
       "option": "kopavogur:akureyri:via-baulan:uncut",
-      "geometryId": "ca26ff7bb3d599fa07185a25f8c02746",
+      "geometryId": "fd7b7f4d04111a57cd7b685b4b934db7",
       "lengthM": 409256.39036297484,
       "idButur": [
         906120037,
@@ -11159,7 +11100,7 @@
       "from": "isafjordur",
       "to": "kopavogur",
       "option": "kopavogur:akureyri:via-hrutafjordur:n-cut",
-      "geometryId": "2cff90ac7880fcc80603c22ad86d4cf7",
+      "geometryId": "2d439ad94e7f6fbe271c4cc8b4490c43",
       "lengthM": 489655.2638782587,
       "idButur": [
         906120037,
@@ -11207,12 +11148,11 @@
       "from": "kopavogur",
       "to": "holmavik",
       "option": "kopavogur:akureyri:via-baulan:uncut",
-      "geometryId": "3ffc73f89698e7310d1efd15806535cc",
-      "lengthM": 230583.56421760283,
+      "geometryId": "4e2f27f7229b70aa32dc7d698b85d652",
+      "lengthM": 227871.35035208592,
       "idButur": [
         914500037,
         903090037,
-        914020037,
         903020037,
         903030037,
         904690037,
@@ -11251,12 +11191,11 @@
       "from": "kopavogur",
       "to": "holmavik",
       "option": "kopavogur:akureyri:via-hrutafjordur:n-cut",
-      "geometryId": "27848ef05450d5abb4178cb38725b9e9",
-      "lengthM": 270275.29479142075,
+      "geometryId": "4038e12dd63bf171d91687a4150eb412",
+      "lengthM": 267563.08092590387,
       "idButur": [
         914500037,
         903090037,
-        914020037,
         903020037,
         903030037,
         904690037,
@@ -11289,7 +11228,7 @@
       "from": "holmavik",
       "to": "kopavogur",
       "option": "kopavogur:akureyri:via-baulan:uncut",
-      "geometryId": "9cad8ed8859d628eb19f150a9d292a65",
+      "geometryId": "40bf5eb251202cdbee2be6ada3a2bd68",
       "lengthM": 227861.38976787444,
       "idButur": [
         907040037,
@@ -11331,7 +11270,7 @@
       "from": "holmavik",
       "to": "kopavogur",
       "option": "kopavogur:akureyri:via-hrutafjordur:n-cut",
-      "geometryId": "5dd119f4a61012c0c879f027221e676f",
+      "geometryId": "076185474de30f13de77d1854ea04c2d",
       "lengthM": 267553.1203416923,
       "idButur": [
         907040037,
@@ -11368,12 +11307,11 @@
       "from": "kopavogur",
       "to": "patreksfjordur",
       "option": "kopavogur:akureyri:via-baulan:uncut",
-      "geometryId": "9c8ca4ce18a031c89710c04f854398a2",
-      "lengthM": 385760.1154736827,
+      "geometryId": "5f8f18fc03b7552c7139077d8a679731",
+      "lengthM": 383047.90160816576,
       "idButur": [
         914500037,
         903090037,
-        914020037,
         903020037,
         903030037,
         904690037,
@@ -11423,12 +11361,11 @@
       "from": "kopavogur",
       "to": "patreksfjordur",
       "option": "kopavogur:akureyri:via-hrutafjordur:n-cut",
-      "geometryId": "af553052d8355fae87866d1da0e8245a",
-      "lengthM": 475113.54511600226,
+      "geometryId": "46831e5979dc743b77a37b88ab6a2f72",
+      "lengthM": 472401.3312504853,
       "idButur": [
         914500037,
         903090037,
-        914020037,
         903020037,
         903030037,
         904690037,
@@ -11478,7 +11415,7 @@
       "from": "patreksfjordur",
       "to": "kopavogur",
       "option": "kopavogur:akureyri:via-baulan:uncut",
-      "geometryId": "f6a3fb2a92dfb0a8edef66e48efeca2a",
+      "geometryId": "9ca941ec01d23c5345d1ab8c65033de8",
       "lengthM": 383037.94102395425,
       "idButur": [
         562070037,
@@ -11531,7 +11468,7 @@
       "from": "patreksfjordur",
       "to": "kopavogur",
       "option": "kopavogur:akureyri:via-hrutafjordur:n-cut",
-      "geometryId": "7d691e859108b4460b23ef26ab054c4b",
+      "geometryId": "66574c3801c4f6f1ea48b0f990463924",
       "lengthM": 472391.37066627387,
       "idButur": [
         562070037,
@@ -11585,12 +11522,11 @@
       "from": "kopavogur",
       "to": "talknafjordur",
       "option": "kopavogur:akureyri:via-baulan:uncut",
-      "geometryId": "2d7d487790952838d6598fc088203422",
-      "lengthM": 385239.8716276236,
+      "geometryId": "91e214500ece1cb5f06a5b879ce1c938",
+      "lengthM": 382527.6577621067,
       "idButur": [
         914500037,
         903090037,
-        914020037,
         903020037,
         903030037,
         904690037,
@@ -11642,12 +11578,11 @@
       "from": "kopavogur",
       "to": "talknafjordur",
       "option": "kopavogur:akureyri:via-hrutafjordur:n-cut",
-      "geometryId": "cff2e132239be5878dd0084f40ac8393",
-      "lengthM": 474593.3012699432,
+      "geometryId": "e968bd7a9f32a113e401e7548f83549c",
+      "lengthM": 471881.08740442625,
       "idButur": [
         914500037,
         903090037,
-        914020037,
         903020037,
         903030037,
         904690037,
@@ -11699,7 +11634,7 @@
       "from": "talknafjordur",
       "to": "kopavogur",
       "option": "kopavogur:akureyri:via-baulan:uncut",
-      "geometryId": "2ca4ebc2242005fcbdfde5733bd06f1a",
+      "geometryId": "56deaf8956945de8c680d9ed35ff5c24",
       "lengthM": 382517.6971778951,
       "idButur": [
         506170037,
@@ -11754,7 +11689,7 @@
       "from": "talknafjordur",
       "to": "kopavogur",
       "option": "kopavogur:akureyri:via-hrutafjordur:n-cut",
-      "geometryId": "cde7a2f84c478f5b1bac3348a452ab2f",
+      "geometryId": "6172721ab768d59c589db9f23e6f3c4c",
       "lengthM": 471871.1268202148,
       "idButur": [
         506170037,
@@ -11810,12 +11745,11 @@
       "from": "kopavogur",
       "to": "borgarnes",
       "option": "kopavogur:akureyri:via-akureyri",
-      "geometryId": "817b56c388af9f000b09463033e07cd8",
-      "lengthM": 75259.17471509633,
+      "geometryId": "7d3cd5adc685a3a151eb7deca46b0087",
+      "lengthM": 72546.96084957944,
       "idButur": [
         914500037,
         903090037,
-        914020037,
         903020037,
         903030037,
         904690037,
@@ -11837,7 +11771,7 @@
       "from": "borgarnes",
       "to": "kopavogur",
       "option": "kopavogur:akureyri:via-akureyri",
-      "geometryId": "81d576d611fa4a92eef77f62ff108350",
+      "geometryId": "65b70af1cea2d01d310f5f4da127d289",
       "lengthM": 72523.82661286362,
       "idButur": [
         904040037,
@@ -11863,12 +11797,11 @@
       "from": "kopavogur",
       "to": "akranes",
       "option": "kopavogur:akureyri:via-akureyri",
-      "geometryId": "c768f3a71acf9440c742a6cf3c549cc4",
-      "lengthM": 49510.79729121531,
+      "geometryId": "d9c4bb142c0d5208c89e21188ee8c600",
+      "lengthM": 46798.583425698416,
       "idButur": [
         914500037,
         903090037,
-        914020037,
         903020037,
         903030037,
         904690037,
@@ -11886,7 +11819,7 @@
       "from": "akranes",
       "to": "kopavogur",
       "option": "kopavogur:akureyri:via-akureyri",
-      "geometryId": "f665cdf5881cc2f865169471b0342124",
+      "geometryId": "a5e84cd1881f7f7b1fe30a778181524d",
       "lengthM": 46743.18523766506,
       "idButur": [
         904020037,
@@ -11905,8 +11838,10 @@
       ]
     }
   ],
-  "maxGapKm": 158.8219578299312,
+  "maxGapKm": 158.82195782993108,
   "maxSeamM": 0.0025488920039843203,
   "authorizedGapM": 16.567855535868915,
-  "routesWithExactlyOneAuthorizedGap": 170
+  "routesWithExactlyOneAuthorizedGap": 170,
+  "northRampGapM": 21.852199086444127,
+  "routesWithNorthRampGap": 67
 }
