@@ -35,6 +35,7 @@ export const WINTER_ROUTE_GROUP_GENERAL = "general";
 // Rauðavatn), not the city centre, same distinction places.json's own
 // `approach` field for this id already makes.
 export const WINTER_ROUTE_PLACES = [
+  { id: "skaftafell", nameIs: "Skaftafell", nameEn: "Skaftafell", group: WINTER_ROUTE_GROUP_GENERAL },
   { id: "kirkjubaejarklaustur", nameIs: "Kirkjubæjarklaustur", nameEn: "Kirkjubæjarklaustur", group: WINTER_ROUTE_GROUP_GENERAL },
   { id: "djupivogur", nameIs: "Djúpivogur", nameEn: "Djúpivogur", group: WINTER_ROUTE_GROUP_GENERAL },
   { id: "hofn", nameIs: "Höfn", nameEn: "Höfn", group: WINTER_ROUTE_GROUP_GENERAL },

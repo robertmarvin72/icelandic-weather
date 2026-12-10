@@ -1,0 +1,17 @@
+
+ RUN  v4.1.10 /tmp/claude-0/jonesy-gc/skaf/repo
+
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+
+ Test Files  184 passed (184)
+      Tests  4869 passed (4869)
+   Start at  23:18:28
+   Duration  3983.93s (transform 4.47s, setup 6.19s, import 26.45s, tests 3894.09s, environment 37.18s)
+
+EXIT 0

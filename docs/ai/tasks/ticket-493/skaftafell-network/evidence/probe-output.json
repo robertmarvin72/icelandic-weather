@@ -1,0 +1,352 @@
+{
+  "status": "RING_ENDPOINT_FOUND",
+  "selected": {
+    "status": "SELECTED_PRODUCT_APPROACH",
+    "selection_basis": "MAP_PRODUCT_APPROVED_VIA_PROMPT",
+    "source": {
+      "database": "road-links",
+      "idferill": 3513,
+      "stored_field": "end",
+      "file": "docs/ai/tasks/ticket-483/samples/wfs-vegnr1-all.json",
+      "sha256": "305f60d6f1f17918c058cbd047735681e56d6f9aad99f9e16f50de9419d6983a",
+      "objectid": 5875,
+      "tier": -1
+    },
+    "native_xy": [
+      600573.7864,
+      390763.984
+    ],
+    "native_crs": "EPSG:3057",
+    "wgs84": {
+      "latitude": 64.00546696040198,
+      "longitude": -16.943978236220662,
+      "crs": "EPSG:4326"
+    },
+    "wgs84_derivation": {
+      "method": "Inverse Lambert Conformal Conic (2 standard parallels)",
+      "ellipsoid": "GRS80",
+      "parameters": {
+        "lat_1": 64.25,
+        "lat_2": 65.75,
+        "lat_0": 65,
+        "lon_0": -19,
+        "x_0": 500000,
+        "y_0": 500000
+      },
+      "native_source": "docs/ai/tasks/ticket-493-place-network/samples/road-links.csv#idferill=3513;stored_field=end",
+      "validation": "Recomputed independently this round with the same inverse-Lambert implementation verified in prior rounds against 5 retained native/WGS84 pairs (max deviation 2.3e-8 degrees); matches the approved prompt's own table value and the real retained wfs-vegnr1-all.json feature."
+    },
+    "access_status": "EXACT_GAP",
+    "approach_is": "Punktur við Hringveg og Skaftafellsveg áleiðis til Skaftafells.",
+    "approach_en": "Point at Hringvegur and Skaftafellsvegur on the way to Skaftafell.",
+    "map_recommendation_reason": "Vörupunktur valinn eftir Ripley kortaskoðun (MAP_PRODUCT_APPROVED_VIA_PROMPT); retained source-hnútur IDFERILL 3513 (OBJECTID 5875, tier -1, end). Kortastoð er fyrir vöruval, ekki staðfesting á ytri graph-tengingu, akstursstefnu eða bæjarmörkum. Access_status EXACT_GAP.",
+    "map_reference": "docs/ai/tasks/ticket-500/remaining-map-selection/map-review.md",
+    "map_observation": {
+      "source_role": "RIPLEY_VISUAL_CHECK",
+      "url": "https://www.openstreetmap.org/?mlat=64.00546696&mlon=-16.94397824#map=16/64.006/-16.946",
+      "observation": "Pinninn við grein Skaftafellsvegar norðvestur frá Hringvegi; ekki visitor-centre-hnit. Source endi endurnýttur úr stærra retained vegnr1-setti."
+    }
+  },
+  "rawSource": {
+    "file": "docs/ai/tasks/ticket-483/samples/wfs-vegnr1-all.json",
+    "sha256": "305f60d6f1f17918c058cbd047735681e56d6f9aad99f9e16f50de9419d6983a",
+    "objectid": 5875,
+    "tier": -1,
+    "vertices": 20,
+    "endXYZ": [
+      600573.7864,
+      390763.984,
+      79.4656
+    ]
+  },
+  "ownerSource": {
+    "file": "docs/ai/tasks/ticket-501/owner-packages-2026-11-19/vegagerdin-ids/Vegagerdin-faerdferlar-WGS84.geojson",
+    "sha256": "cab197ad1bdff7d020a782418bb7dfbd7f44297d1e3875d13c36a8a9f57488f2",
+    "presentInOwnerGeoJSON": true,
+    "endLonLatZ": [
+      -16.94397824,
+      64.00546698,
+      79.4656
+    ]
+  },
+  "ringNode": {
+    "sourceId": 3513,
+    "tier": 2,
+    "vertexIndex": 2,
+    "vertices": 3,
+    "nativeX": 600573.7864,
+    "nativeY": 390763.984,
+    "nativeZ": 79.4656,
+    "touching": [
+      {
+        "sourceId": 3513,
+        "vertexIndex": 2,
+        "of": 3,
+        "idbutur": 912090037,
+        "name": "Skeiðarársandur",
+        "tier": 2
+      },
+      {
+        "sourceId": 3514,
+        "vertexIndex": 0,
+        "of": 3,
+        "idbutur": 912090037,
+        "name": "Skeiðarársandur",
+        "tier": 2
+      }
+    ],
+    "idbutur": 912090037,
+    "name": "Skeiðarársandur",
+    "literalJoinWith3514Vertex0": true
+  },
+  "forwardProjectionGapMm": 0.0000011059455573558807,
+  "nearestExistingForecastPoints": [
+    {
+      "id": "kirkjubaejarklaustur-route",
+      "km": 25.817203944401633,
+      "sourceId": 1964,
+      "nativeZ": 55.244
+    },
+    {
+      "id": "fagurholsmyri-route",
+      "km": 26.122177883790645,
+      "sourceId": 3751,
+      "nativeZ": 23.8262
+    },
+    {
+      "id": "hofn-route",
+      "km": 51.81048809980613,
+      "sourceId": 3187,
+      "nativeZ": 16.0042
+    },
+    {
+      "id": "nupsstadur-route",
+      "km": 58.71878376766636,
+      "sourceId": 8675,
+      "nativeZ": 0
+    }
+  ],
+  "samples": [
+    {
+      "from": "skaftafell",
+      "to": "kirkjubaejarklaustur-2313END",
+      "policies": [
+        {
+          "policy": "uncut",
+          "status": "geometry_only",
+          "lengthM": 66051.91226784966,
+          "reason": null
+        },
+        {
+          "policy": "n-cut",
+          "status": "geometry_only",
+          "lengthM": 1215158.965386216,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "from": "kirkjubaejarklaustur-2313END",
+      "to": "skaftafell",
+      "policies": [
+        {
+          "policy": "uncut",
+          "status": "geometry_only",
+          "lengthM": 66051.91226784966,
+          "reason": null
+        },
+        {
+          "policy": "n-cut",
+          "status": "geometry_only",
+          "lengthM": 1215088.5678011326,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "from": "skaftafell",
+      "to": "hofn-3652END",
+      "policies": [
+        {
+          "policy": "uncut",
+          "status": "geometry_only",
+          "lengthM": 114820.1411549215,
+          "reason": null
+        },
+        {
+          "policy": "n-cut",
+          "status": "geometry_only",
+          "lengthM": 1166317.3591400492,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "from": "hofn-3652END",
+      "to": "skaftafell",
+      "policies": [
+        {
+          "policy": "uncut",
+          "status": "geometry_only",
+          "lengthM": 114820.14115492148,
+          "reason": null
+        },
+        {
+          "policy": "n-cut",
+          "status": "geometry_only",
+          "lengthM": 1166385.989872564,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "from": "skaftafell",
+      "to": "egilsstadir",
+      "policies": [
+        {
+          "policy": "uncut",
+          "status": "geometry_only",
+          "lengthM": 355995.2195038839,
+          "reason": null
+        },
+        {
+          "policy": "n-cut",
+          "status": "geometry_only",
+          "lengthM": 925142.2807910868,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "from": "egilsstadir",
+      "to": "skaftafell",
+      "policies": [
+        {
+          "policy": "uncut",
+          "status": "geometry_only",
+          "lengthM": 355995.219503884,
+          "reason": null
+        },
+        {
+          "policy": "n-cut",
+          "status": "geometry_only",
+          "lengthM": 925210.9115236015,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "from": "skaftafell",
+      "to": "reykjavik-raudavatn",
+      "policies": [
+        {
+          "policy": "uncut",
+          "status": "geometry_only",
+          "lengthM": 309774.0676272383,
+          "reason": null
+        },
+        {
+          "policy": "n-cut",
+          "status": "geometry_only",
+          "lengthM": 971540.3154920156,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "from": "reykjavik-raudavatn",
+      "to": "skaftafell",
+      "policies": [
+        {
+          "policy": "uncut",
+          "status": "geometry_only",
+          "lengthM": 309668.44695352885,
+          "reason": null
+        },
+        {
+          "policy": "n-cut",
+          "status": "geometry_only",
+          "lengthM": 971366.0640857911,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "from": "skaftafell",
+      "to": "selfoss",
+      "policies": [
+        {
+          "policy": "uncut",
+          "status": "geometry_only",
+          "lengthM": 264672.25812463526,
+          "reason": null
+        },
+        {
+          "policy": "n-cut",
+          "status": "geometry_only",
+          "lengthM": 1016522.4544520491,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "from": "selfoss",
+      "to": "skaftafell",
+      "policies": [
+        {
+          "policy": "uncut",
+          "status": "geometry_only",
+          "lengthM": 264683.6765754365,
+          "reason": null
+        },
+        {
+          "policy": "n-cut",
+          "status": "geometry_only",
+          "lengthM": 1016465.2421703354,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "from": "skaftafell",
+      "to": "hella",
+      "policies": [
+        {
+          "policy": "uncut",
+          "status": "geometry_only",
+          "lengthM": 229028.58668055478,
+          "reason": null
+        },
+        {
+          "policy": "n-cut",
+          "status": "geometry_only",
+          "lengthM": 1052218.9960074974,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "from": "hella",
+      "to": "skaftafell",
+      "policies": [
+        {
+          "policy": "uncut",
+          "status": "geometry_only",
+          "lengthM": 228993.5127449139,
+          "reason": null
+        },
+        {
+          "policy": "n-cut",
+          "status": "geometry_only",
+          "lengthM": 1052111.4196198268,
+          "reason": null
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Preparation only; no runtime edits",
+    "No new road leg, data or policy: the approved point is a real mid-ring tier-2 node (3513 v2 = 3514 v0, 0 mm)",
+    "nativeZ 79.4656 is real source Z shared by raw/tier2, never a Z0 placeholder"
+  ]
+}

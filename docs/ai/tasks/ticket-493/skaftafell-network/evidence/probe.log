@@ -1,0 +1,282 @@
+{
+ "ringNode": {
+  "sourceId": 3513,
+  "tier": 2,
+  "vertexIndex": 2,
+  "vertices": 3,
+  "nativeX": 600573.7864,
+  "nativeY": 390763.984,
+  "nativeZ": 79.4656,
+  "touching": [
+   {
+    "sourceId": 3513,
+    "vertexIndex": 2,
+    "of": 3,
+    "idbutur": 912090037,
+    "name": "Skeiðarársandur",
+    "tier": 2
+   },
+   {
+    "sourceId": 3514,
+    "vertexIndex": 0,
+    "of": 3,
+    "idbutur": 912090037,
+    "name": "Skeiðarársandur",
+    "tier": 2
+   }
+  ],
+  "idbutur": 912090037,
+  "name": "Skeiðarársandur",
+  "literalJoinWith3514Vertex0": true
+ },
+ "projGapMm": 0.0000011059455573558807,
+ "nearOld": [
+  {
+   "id": "kirkjubaejarklaustur-route",
+   "km": 25.817203944401633,
+   "sourceId": 1964,
+   "nativeZ": 55.244
+  },
+  {
+   "id": "fagurholsmyri-route",
+   "km": 26.122177883790645,
+   "sourceId": 3751,
+   "nativeZ": 23.8262
+  },
+  {
+   "id": "hofn-route",
+   "km": 51.81048809980613,
+   "sourceId": 3187,
+   "nativeZ": 16.0042
+  },
+  {
+   "id": "nupsstadur-route",
+   "km": 58.71878376766636,
+   "sourceId": 8675,
+   "nativeZ": 0
+  }
+ ],
+ "ownerEnd": [
+  -16.94397824,
+  64.00546698,
+  79.4656
+ ],
+ "samples": [
+  {
+   "from": "skaftafell",
+   "to": "kirkjubaejarklaustur-2313END",
+   "policies": [
+    {
+     "policy": "uncut",
+     "status": "geometry_only",
+     "lengthM": 66051.91226784966,
+     "reason": null
+    },
+    {
+     "policy": "n-cut",
+     "status": "geometry_only",
+     "lengthM": 1215158.965386216,
+     "reason": null
+    }
+   ]
+  },
+  {
+   "from": "kirkjubaejarklaustur-2313END",
+   "to": "skaftafell",
+   "policies": [
+    {
+     "policy": "uncut",
+     "status": "geometry_only",
+     "lengthM": 66051.91226784966,
+     "reason": null
+    },
+    {
+     "policy": "n-cut",
+     "status": "geometry_only",
+     "lengthM": 1215088.5678011326,
+     "reason": null
+    }
+   ]
+  },
+  {
+   "from": "skaftafell",
+   "to": "hofn-3652END",
+   "policies": [
+    {
+     "policy": "uncut",
+     "status": "geometry_only",
+     "lengthM": 114820.1411549215,
+     "reason": null
+    },
+    {
+     "policy": "n-cut",
+     "status": "geometry_only",
+     "lengthM": 1166317.3591400492,
+     "reason": null
+    }
+   ]
+  },
+  {
+   "from": "hofn-3652END",
+   "to": "skaftafell",
+   "policies": [
+    {
+     "policy": "uncut",
+     "status": "geometry_only",
+     "lengthM": 114820.14115492148,
+     "reason": null
+    },
+    {
+     "policy": "n-cut",
+     "status": "geometry_only",
+     "lengthM": 1166385.989872564,
+     "reason": null
+    }
+   ]
+  },
+  {
+   "from": "skaftafell",
+   "to": "egilsstadir",
+   "policies": [
+    {
+     "policy": "uncut",
+     "status": "geometry_only",
+     "lengthM": 355995.2195038839,
+     "reason": null
+    },
+    {
+     "policy": "n-cut",
+     "status": "geometry_only",
+     "lengthM": 925142.2807910868,
+     "reason": null
+    }
+   ]
+  },
+  {
+   "from": "egilsstadir",
+   "to": "skaftafell",
+   "policies": [
+    {
+     "policy": "uncut",
+     "status": "geometry_only",
+     "lengthM": 355995.219503884,
+     "reason": null
+    },
+    {
+     "policy": "n-cut",
+     "status": "geometry_only",
+     "lengthM": 925210.9115236015,
+     "reason": null
+    }
+   ]
+  },
+  {
+   "from": "skaftafell",
+   "to": "reykjavik-raudavatn",
+   "policies": [
+    {
+     "policy": "uncut",
+     "status": "geometry_only",
+     "lengthM": 309774.0676272383,
+     "reason": null
+    },
+    {
+     "policy": "n-cut",
+     "status": "geometry_only",
+     "lengthM": 971540.3154920156,
+     "reason": null
+    }
+   ]
+  },
+  {
+   "from": "reykjavik-raudavatn",
+   "to": "skaftafell",
+   "policies": [
+    {
+     "policy": "uncut",
+     "status": "geometry_only",
+     "lengthM": 309668.44695352885,
+     "reason": null
+    },
+    {
+     "policy": "n-cut",
+     "status": "geometry_only",
+     "lengthM": 971366.0640857911,
+     "reason": null
+    }
+   ]
+  },
+  {
+   "from": "skaftafell",
+   "to": "selfoss",
+   "policies": [
+    {
+     "policy": "uncut",
+     "status": "geometry_only",
+     "lengthM": 264672.25812463526,
+     "reason": null
+    },
+    {
+     "policy": "n-cut",
+     "status": "geometry_only",
+     "lengthM": 1016522.4544520491,
+     "reason": null
+    }
+   ]
+  },
+  {
+   "from": "selfoss",
+   "to": "skaftafell",
+   "policies": [
+    {
+     "policy": "uncut",
+     "status": "geometry_only",
+     "lengthM": 264683.6765754365,
+     "reason": null
+    },
+    {
+     "policy": "n-cut",
+     "status": "geometry_only",
+     "lengthM": 1016465.2421703354,
+     "reason": null
+    }
+   ]
+  },
+  {
+   "from": "skaftafell",
+   "to": "hella",
+   "policies": [
+    {
+     "policy": "uncut",
+     "status": "geometry_only",
+     "lengthM": 229028.58668055478,
+     "reason": null
+    },
+    {
+     "policy": "n-cut",
+     "status": "geometry_only",
+     "lengthM": 1052218.9960074974,
+     "reason": null
+    }
+   ]
+  },
+  {
+   "from": "hella",
+   "to": "skaftafell",
+   "policies": [
+    {
+     "policy": "uncut",
+     "status": "geometry_only",
+     "lengthM": 228993.5127449139,
+     "reason": null
+    },
+    {
+     "policy": "n-cut",
+     "status": "geometry_only",
+     "lengthM": 1052111.4196198268,
+     "reason": null
+    }
+   ]
+  }
+ ]
+}

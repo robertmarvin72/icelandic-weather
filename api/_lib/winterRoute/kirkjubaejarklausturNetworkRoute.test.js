@@ -95,7 +95,7 @@ describe("Kirkjubæjarklaustur network",()=>{
   {const r=res();await geometryHandler({method:'GET',query:{from:'kirkjubaejarklaustur',to:'egilsstadir',option:'bad'}},r);expect(r.statusCode).toBe(400);}
   {const r=res();await geometryHandler({method:'GET',query:{from:'kirkjubaejarklaustur',to:'egilsstadir',option:'kirkjubaejarklaustur:akureyri:direct'}},r);expect(r.statusCode).toBe(200);expect(r.body.status).toBe('unsupported');expect(r.body.reason).toBe('option_outside_distance_limit');}
   {const r=res();await geometryHandler({method:'GET',query:{from:'kirkjubaejarklaustur',to:'kirkjubaejarklaustur'}},r);expect(r.statusCode).toBe(200);expect(r.body.status).toBe('unsupported');expect(r.body.selectedOption).toBeUndefined();}
-  for(const [from,to]of [['kirkjubaejarklaustur','vik'],['vik','kirkjubaejarklaustur'],['kirkjubaejarklaustur','skaftafell'],['kirkjubaejarklaustur','kirkjubaejarklaustur']]){const r=res();await dataHandler({method:'GET',query:{from,to,option:'kirkjubaejarklaustur:x',geometryId:'x'}},r);expect(r.statusCode).toBe(400);expect(r.body).toEqual({error:'unsupported',reason:'unsupported_pair'});}
+  for(const [from,to]of [['kirkjubaejarklaustur','vik'],['vik','kirkjubaejarklaustur'],['kirkjubaejarklaustur','hvolsvollur'],['kirkjubaejarklaustur','kirkjubaejarklaustur']]){const r=res();await dataHandler({method:'GET',query:{from,to,option:'kirkjubaejarklaustur:x',geometryId:'x'}},r);expect(r.statusCode).toBe(400);expect(r.body).toEqual({error:'unsupported',reason:'unsupported_pair'});}
   expect(fetch).not.toHaveBeenCalled();
  });
  it.each(pairs)("%s → %s: real geometry API, points, labels, seams, edges and global100km",async(from,to)=>{

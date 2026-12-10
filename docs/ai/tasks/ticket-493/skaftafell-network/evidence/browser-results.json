@@ -1,0 +1,198 @@
+[
+  {
+    "from": "skaftafell",
+    "to": "kirkjubaejarklaustur",
+    "lang": "is",
+    "width": 360,
+    "pass": true,
+    "samePlace": true,
+    "options": 0,
+    "calls": [
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "skaftafell",
+          "to": "kirkjubaejarklaustur"
+        },
+        "status": 200,
+        "selectedOption": "skaftafell:kirkjubaejarklaustur:uncut"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "skaftafell",
+          "to": "kirkjubaejarklaustur",
+          "geometryId": "b426554862b935c869a90f2c7f452451",
+          "option": "skaftafell:kirkjubaejarklaustur:uncut"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "skaftafell:kirkjubaejarklaustur:uncut",
+        "pointIds": [
+          "skaftafell-town-route",
+          "kirkjubaejarklaustur-route",
+          "kirkjubaejarklaustur-town-route"
+        ]
+      },
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "kirkjubaejarklaustur",
+          "to": "skaftafell"
+        },
+        "status": 200,
+        "selectedOption": "skaftafell:kirkjubaejarklaustur:uncut"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "kirkjubaejarklaustur",
+          "to": "skaftafell",
+          "geometryId": "da45afe86c69fe73099fb8adc08aff9f",
+          "option": "skaftafell:kirkjubaejarklaustur:uncut"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "skaftafell:kirkjubaejarklaustur:uncut",
+        "pointIds": [
+          "kirkjubaejarklaustur-town-route",
+          "kirkjubaejarklaustur-route",
+          "skaftafell-town-route"
+        ]
+      }
+    ]
+  },
+  {
+    "from": "skaftafell",
+    "to": "stykkisholmur",
+    "lang": "en",
+    "width": 1280,
+    "pass": true,
+    "samePlace": true,
+    "options": 2,
+    "calls": [
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "skaftafell",
+          "to": "stykkisholmur"
+        },
+        "status": 200,
+        "selectedOption": "skaftafell:akureyri:via-vegamot:uncut"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "skaftafell",
+          "to": "stykkisholmur",
+          "geometryId": "a854fdfbe24ff9a50d9a4f2cfec9c0a1",
+          "option": "skaftafell:akureyri:via-vegamot:uncut"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "skaftafell:akureyri:via-vegamot:uncut",
+        "pointIds": [
+          "skaftafell-town-route",
+          "kirkjubaejarklaustur-route",
+          "nupsstadur-route",
+          "myrdalssandur-route",
+          "steinar-route",
+          "hvolsvollur-route",
+          "selfoss-route",
+          "hellisheidi-west-route",
+          "borgarnes-kjalarnes-route",
+          "grundartangi-route",
+          "borgarnes-hafnarfjall-route",
+          "borgarnes-route",
+          "snaefellsnes-904260037-route",
+          "snaefellsnes-454040037-route",
+          "snaefellsnes-904270037-route",
+          "snaefellsnes-904330037-route",
+          "snaefellsnes-904320037-route",
+          "stykkisholmur-route"
+        ]
+      },
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "skaftafell",
+          "to": "stykkisholmur",
+          "option": "skaftafell:akureyri:via-skogarstrond:uncut"
+        },
+        "status": 200,
+        "selectedOption": "skaftafell:akureyri:via-skogarstrond:uncut"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "skaftafell",
+          "to": "stykkisholmur",
+          "geometryId": "1a818bd19c5ee40dee4aff549e8194d0",
+          "option": "skaftafell:akureyri:via-skogarstrond:uncut"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "skaftafell:akureyri:via-skogarstrond:uncut",
+        "pointIds": [
+          "skaftafell-town-route",
+          "kirkjubaejarklaustur-route",
+          "nupsstadur-route",
+          "myrdalssandur-route",
+          "steinar-route",
+          "hvolsvollur-route",
+          "selfoss-route",
+          "hellisheidi-west-route",
+          "borgarnes-kjalarnes-route",
+          "grundartangi-route",
+          "borgarnes-hafnarfjall-route",
+          "nordura-route",
+          "brottubrekka-route",
+          "snaefellsnes-904340037-route",
+          "snaefellsnes-904320037-route",
+          "stykkisholmur-route"
+        ]
+      },
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "stykkisholmur",
+          "to": "skaftafell"
+        },
+        "status": 200,
+        "selectedOption": "skaftafell:akureyri:via-vegamot:uncut"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "stykkisholmur",
+          "to": "skaftafell",
+          "geometryId": "129475b82916f7aeba6310de6a33d34b",
+          "option": "skaftafell:akureyri:via-vegamot:uncut"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "skaftafell:akureyri:via-vegamot:uncut",
+        "pointIds": [
+          "stykkisholmur-route",
+          "snaefellsnes-904320037-route",
+          "snaefellsnes-904330037-route",
+          "snaefellsnes-904270037-route",
+          "snaefellsnes-454040037-route",
+          "snaefellsnes-904260037-route",
+          "borgarnes-route",
+          "borgarnes-hafnarfjall-route",
+          "grundartangi-route",
+          "borgarnes-kjalarnes-route",
+          "hellisheidi-east-route",
+          "selfoss-route",
+          "hvolsvollur-route",
+          "steinar-route",
+          "myrdalssandur-route",
+          "nupsstadur-route",
+          "kirkjubaejarklaustur-route",
+          "skaftafell-town-route"
+        ]
+      }
+    ]
+  }
+]
