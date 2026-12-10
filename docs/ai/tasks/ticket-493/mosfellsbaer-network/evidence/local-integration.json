@@ -1,0 +1,81 @@
+[
+  {
+    "from": "mosfellsbaer",
+    "to": "selfoss",
+    "geometryStatus": 200,
+    "dataStatus": 200,
+    "option": "mosfellsbaer:akureyri:via-akureyri",
+    "lengthM": 56458.44446287099,
+    "forecast": true,
+    "road": true,
+    "points": [
+      "mosfellsbaer-town-route",
+      "hellisheidi-east-route",
+      "selfoss-route"
+    ]
+  },
+  {
+    "from": "mosfellsbaer",
+    "to": "fludir",
+    "geometryStatus": 200,
+    "dataStatus": 200,
+    "option": "mosfellsbaer:fludir:uncut",
+    "lengthM": 102303.53414506823,
+    "forecast": true,
+    "road": true,
+    "points": [
+      "mosfellsbaer-town-route",
+      "hellisheidi-east-route",
+      "selfoss-route",
+      "fludir-town-route"
+    ]
+  },
+  {
+    "from": "mosfellsbaer",
+    "to": "thorlakshofn",
+    "geometryStatus": 200,
+    "dataStatus": 200,
+    "option": "mosfellsbaer:thorlakshofn:uncut",
+    "lengthM": 63456.9346748034,
+    "forecast": true,
+    "road": true,
+    "points": [
+      "mosfellsbaer-town-route",
+      "hellisheidi-east-route",
+      "thorlakshofn-town-route"
+    ]
+  },
+  {
+    "from": "mosfellsbaer",
+    "to": "egilsstadir",
+    "geometryStatus": 200,
+    "dataStatus": 200,
+    "option": "mosfellsbaer:akureyri:via-holtavorduheidi",
+    "lengthM": 604100.4962594287,
+    "forecast": true,
+    "road": true,
+    "points": [
+      "mosfellsbaer-town-route",
+      "borgarnes-kjalarnes-route",
+      "grundartangi-route",
+      "borgarnes-hafnarfjall-route",
+      "nordura-route",
+      "holtavorduheidi-route",
+      "gljufura-route",
+      "blonduos-route",
+      "langidalur-route",
+      "varmahlid-route",
+      "kjalkavegur-route",
+      "oxnadalsheidi-route",
+      "akureyri-route",
+      "ljosavatnsskard-route",
+      "myvatnsheidi-route",
+      "reykjahlid-route",
+      "myvatnsoraefi-route",
+      "biskupshals-route",
+      "haereksstadir-route",
+      "fellabaer-route",
+      "egilsstadir-route"
+    ]
+  }
+]

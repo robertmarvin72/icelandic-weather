@@ -4,21 +4,26 @@ Task: ticket-493
 Stage: CLOSED
 
 Task directory:
-docs/ai/tasks/ticket-493/laugarvatn-network/
+docs/ai/tasks/ticket-493/mosfellsbaer-network/
 
 Prompt review:
-docs/ai/tasks/ticket-493/laugarvatn-network/prompt-review.md
+docs/ai/tasks/ticket-493/mosfellsbaer-network/prompt-review.md
 
 Approved prompt:
-docs/ai/tasks/ticket-493/laugarvatn-network/approved-prompt-v1.md
+docs/ai/tasks/ticket-493/mosfellsbaer-network/approved-prompt-v1.md
 
 CC report:
-docs/ai/tasks/ticket-493/laugarvatn-network/cc-report.md
+docs/ai/tasks/ticket-493/mosfellsbaer-network/cc-report.md
 
 Result review:
-docs/ai/tasks/ticket-493/laugarvatn-network/result-review.md
+docs/ai/tasks/ticket-493/mosfellsbaer-network/result-review.md
 
 ## Current handoff
+
+2026-12-10: Mosfellsbær innleiddur og eigin lokaúttekt PASS samkvæmt beinni heimild eiganda, ekki óháð Jonesy-review. CC_COMPLETE-handoff varðveitt með cc-report og síðan lokaúttekt. 100 nýjar áttir /168 kostir /47 IS/EN-heiti; valinn 2469END tengist núverandi native2489-hnút án nýrra vegagagna/policy. 1009 aðskilin focused próf PASS, 23 áhættupróf PASS, 4952 eldri samsetningar í 35 fjölskyldum óbreytt. Lint/build/IS360-EN1280 Chromium og raunlocalhost-veður/færð PASS. 52UI/51almennir; af56 eru50almennir,Víkfixed,5ekkiUI+Flókalundurutan56. Eigandaprófun bíður. #493 opið; ekkert stage/commit/push/deploy/GitHub.
+
+2026-12-10: EigandiheimilarMosfellsbæ/Codexframkvæmdogeiginúttekt.100áttir,selected2469ENDliteralWGS84alias2489START/END;nativeWFS2489tier0=runtime2489tier2v0/nativeZ:null. Engin nývegagögn/policy/Þingvallaþekja. Approved-v1varðveitt/READY_FOR_CCstaðfest. EkkertJonesy-samþykki/Git/GitHub.
+
 
 2026-12-10: Eigandi staðfesti Laugarvatns-lotuna um suðurvegi37/35/Selfoss: „Virkar“. Samþykki skráð; undirlotan helst CLOSED og er tilbúin fyrir commit hjá eiganda. Afmörkun, prófanir og takmarkanir standa; #493 opið. Ekkert stage/commit/push/deploy/GitHub framkvæmt.
 

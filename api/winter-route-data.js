@@ -1,3 +1,4 @@
+import { isMosfellsbaerPair, isValidMosfellsbaerOption, resolveMosfellsbaerGeometry, mosfellsbaerForecastPoints } from "./_lib/winterRoute/mosfellsbaerNetworkRoute.js";
 import { isLaugarvatnPair, isValidLaugarvatnOption, resolveLaugarvatnGeometry, laugarvatnForecastPoints } from "./_lib/winterRoute/laugarvatnNetworkRoute.js";
 import { isFludirPair, isValidFludirOption, resolveFludirGeometry, fludirForecastPoints } from "./_lib/winterRoute/fludirNetworkRoute.js";
 import { isThorlakshofnPair, isValidThorlakshofnOption, resolveThorlakshofnGeometry, thorlakshofnForecastPoints } from "./_lib/winterRoute/thorlakshofnNetworkRoute.js";
@@ -332,6 +333,7 @@ export default async function handler(req, res) {
     }
 
     if (isBildudalurPair(from,to) && !isValidBildudalurOption(rawOption)) return res.status(400).json({error:"invalid_option",field:"option"});
+    if (isMosfellsbaerPair(from,to) && !isValidMosfellsbaerOption(rawOption)) return res.status(400).json({error:"invalid_option",field:"option"});
     if (isLaugarvatnPair(from,to) && !isValidLaugarvatnOption(rawOption)) return res.status(400).json({error:"invalid_option",field:"option"});
     if (isFludirPair(from,to) && !isValidFludirOption(rawOption)) return res.status(400).json({error:"invalid_option",field:"option"});
     if (isThorlakshofnPair(from,to) && !isValidThorlakshofnOption(rawOption)) return res.status(400).json({error:"invalid_option",field:"option"});
@@ -425,6 +427,13 @@ export default async function handler(req, res) {
       if(geo.ok) {
         cacheKey = `winter-route-data:bildudalur:${from}|${to}|${rawOption}|${geo.geometryId}`;
         displayPoints = bildudalurForecastPoints(geo.pointIds);
+        canonicalPoints = [...displayPoints].sort((a,b)=>a.id.localeCompare(b.id));
+      }
+    } else if (isMosfellsbaerPair(from,to)) {
+      geo = resolveMosfellsbaerGeometry(from,to,rawOption);
+      if(geo.ok) {
+        cacheKey = `winter-route-data:mosfellsbaer:${from}|${to}|${rawOption}|${geo.geometryId}`;
+        displayPoints = mosfellsbaerForecastPoints(geo.pointIds,from,to);
         canonicalPoints = [...displayPoints].sort((a,b)=>a.id.localeCompare(b.id));
       }
     } else if (isLaugarvatnPair(from,to)) {
@@ -787,6 +796,7 @@ export default async function handler(req, res) {
       sudavikVersion: geo.sudavikVersion,
       bolungarvikVersion: geo.bolungarvikVersion,
       bildudalurVersion: geo.bildudalurVersion,
+      mosfellsbaerVersion: geo.mosfellsbaerVersion,
       laugarvatnVersion: geo.laugarvatnVersion,
       fludirVersion: geo.fludirVersion,
       thorlakshofnVersion: geo.thorlakshofnVersion,

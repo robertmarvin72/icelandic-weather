@@ -1,0 +1,204 @@
+{
+  "endpoint": {
+    "sourceId": 2489,
+    "vertexIndex": 0,
+    "objectid": 422,
+    "tier": 2,
+    "nativeX": 369893.94,
+    "nativeY": 410897.719,
+    "nativeZ": null
+  },
+  "gapMm": 1.8245768178749027,
+  "nearOld": [
+    {
+      "id": "raudavatn-route",
+      "km": 9.226517902104511
+    },
+    {
+      "id": "grundartangi-route",
+      "km": 19.70254451363889
+    },
+    {
+      "id": "hellisheidi-east-route",
+      "km": 25.05104705790581
+    },
+    {
+      "id": "hellisheidi-west-route",
+      "km": 25.055742799128915
+    },
+    {
+      "id": "selfoss-route",
+      "km": 42.25892333947566
+    }
+  ],
+  "samples": [
+    {
+      "reverse": false,
+      "to": "reykjavik-raudavatn",
+      "candidates": [
+        {
+          "policy": "uncut",
+          "lengthM": 11476.305502837413,
+          "roundaboutSlices": [
+            {
+              "fromIndex": 0,
+              "toIndex": 3,
+              "direction": "forward"
+            }
+          ]
+        },
+        {
+          "policy": "n-cut",
+          "lengthM": 1269869.7833905506,
+          "roundaboutSlices": [
+            {
+              "fromIndex": 0,
+              "toIndex": 2,
+              "direction": "forward"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "reverse": true,
+      "to": "reykjavik-raudavatn",
+      "candidates": [
+        {
+          "policy": "uncut",
+          "lengthM": 11270.348322478718,
+          "roundaboutSlices": [
+            {
+              "fromIndex": 4,
+              "toIndex": 5,
+              "direction": "forward"
+            }
+          ]
+        },
+        {
+          "policy": "n-cut",
+          "lengthM": 1269856.1659394393,
+          "roundaboutSlices": [
+            {
+              "fromIndex": 2,
+              "toIndex": 5,
+              "direction": "forward"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "reverse": false,
+      "to": "selfoss",
+      "candidates": [
+        {
+          "policy": "uncut",
+          "lengthM": 56458.44446287099,
+          "roundaboutSlices": [
+            {
+              "fromIndex": 0,
+              "toIndex": 3,
+              "direction": "forward"
+            }
+          ]
+        },
+        {
+          "policy": "n-cut",
+          "lengthM": 1224767.9738879474,
+          "roundaboutSlices": [
+            {
+              "fromIndex": 0,
+              "toIndex": 2,
+              "direction": "forward"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "reverse": true,
+      "to": "selfoss",
+      "candidates": [
+        {
+          "policy": "uncut",
+          "lengthM": 56369.5264070229,
+          "roundaboutSlices": [
+            {
+              "fromIndex": 4,
+              "toIndex": 5,
+              "direction": "forward"
+            }
+          ]
+        },
+        {
+          "policy": "n-cut",
+          "lengthM": 1224871.3955613468,
+          "roundaboutSlices": [
+            {
+              "fromIndex": 2,
+              "toIndex": 5,
+              "direction": "forward"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "reverse": false,
+      "to": "egilsstadir",
+      "candidates": [
+        {
+          "policy": "uncut",
+          "lengthM": 677137.3405421913,
+          "roundaboutSlices": [
+            {
+              "fromIndex": 0,
+              "toIndex": 3,
+              "direction": "forward"
+            }
+          ]
+        },
+        {
+          "policy": "n-cut",
+          "lengthM": 604100.4962594287,
+          "roundaboutSlices": [
+            {
+              "fromIndex": 0,
+              "toIndex": 2,
+              "direction": "forward"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "reverse": true,
+      "to": "egilsstadir",
+      "candidates": [
+        {
+          "policy": "uncut",
+          "lengthM": 677037.0040355419,
+          "roundaboutSlices": [
+            {
+              "fromIndex": 4,
+              "toIndex": 5,
+              "direction": "forward"
+            }
+          ]
+        },
+        {
+          "policy": "n-cut",
+          "lengthM": 604192.4994820266,
+          "roundaboutSlices": [
+            {
+              "fromIndex": 2,
+              "toIndex": 5,
+              "direction": "forward"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

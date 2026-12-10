@@ -1,0 +1,281 @@
+{
+  "status": "R1_ROUNDABOUT_ALIAS_FOUND",
+  "selected": {
+    "status": "SELECTED_PRODUCT_APPROACH",
+    "selection_basis": "MAP_PRODUCT_APPROVED_VIA_PROMPT",
+    "source": {
+      "database": "acquisition-raw",
+      "idferill": 2469,
+      "stored_field": "end",
+      "file": "docs/ai/tasks/ticket-500/acquisition/samples/raw-BATCH-2.json",
+      "sha256": "7cc87498d632993e0b0c21f5fd0f68a488083bce0c397aaad6021d59546c571f",
+      "objectid": 5808,
+      "tier": -1
+    },
+    "wgs84": {
+      "latitude": 64.17602806,
+      "longitude": -21.67652824,
+      "crs": "EPSG:4326"
+    },
+    "access_status": "EXACT_GAP",
+    "approach_is": "Punktur við Vesturlandsveg og Þingvallaveg í Mosfellsbæ.",
+    "approach_en": "Point at Vesturlandsvegur and Þingvallavegur in Mosfellsbær.",
+    "map_recommendation_reason": "Vörupunktur valinn eftir Ripley kortaskoðun (MAP_PRODUCT_APPROVED_VIA_PROMPT); retained source-hnútur IDFERILL 2469 (OBJECTID 5808, tier -1, end). Kortastoð er fyrir vöruval, ekki staðfesting á ytri graph-tengingu, akstursstefnu eða bæjarmörkum. Access_status EXACT_GAP.",
+    "map_reference": "docs/ai/tasks/ticket-500/remaining-map-selection/map-review.md",
+    "map_observation": {
+      "source_role": "RIPLEY_VISUAL_CHECK",
+      "url": "https://www.openstreetmap.org/?mlat=64.17602806&mlon=-21.67652824#map=15/64.175/-21.682",
+      "observation": "Við hringtorgið með merktum vegum1/36; source-endi við arminn, ekki miðja hringtorgsins."
+    }
+  },
+  "ownerSource": {
+    "file": "docs/ai/tasks/ticket-501/owner-packages-2026-11-19/vegagerdin-ids/Vegagerdin-faerdferlar-WGS84.geojson",
+    "sha256": "cab197ad1bdff7d020a782418bb7dfbd7f44297d1e3875d13c36a8a9f57488f2"
+  },
+  "rawSource": {
+    "file": "docs/ai/tasks/ticket-483/samples/wfs-vegnr1-all.json",
+    "sha256": "305f60d6f1f17918c058cbd047735681e56d6f9aad99f9e16f50de9419d6983a"
+  },
+  "rawSelected": {
+    "sourceId": 2469,
+    "objectid": 5808,
+    "tier": -1,
+    "endLonLatZ": [
+      -21.67652824,
+      64.17602806,
+      0
+    ]
+  },
+  "ownerAlias": {
+    "selectedSourceId": 2469,
+    "selectedObjectid": 4663,
+    "roundSourceId": 2489,
+    "roundObjectid": 3545,
+    "tier": 0,
+    "selectedEndEqualsRoundStartAndEnd": true
+  },
+  "runtimeEndpoint": {
+    "sourceId": 2489,
+    "vertexIndex": 0,
+    "objectid": 422,
+    "tier": 2,
+    "nativeX": 369893.94,
+    "nativeY": 410897.719,
+    "nativeZ": null
+  },
+  "nativeTier0RoundStart": [
+    369893.94,
+    410897.719,
+    0
+  ],
+  "projectionGapMm": 1.8245768178749027,
+  "aliases": [
+    {
+      "sourceId": 2489,
+      "vertexIndex": 0,
+      "z": 0
+    },
+    {
+      "sourceId": 2489,
+      "vertexIndex": 5,
+      "z": 0
+    }
+  ],
+  "nearOld": [
+    {
+      "id": "raudavatn-route",
+      "km": 9.226517902104511
+    },
+    {
+      "id": "grundartangi-route",
+      "km": 19.70254451363889
+    },
+    {
+      "id": "hellisheidi-east-route",
+      "km": 25.05104705790581
+    },
+    {
+      "id": "hellisheidi-west-route",
+      "km": 25.055742799128915
+    },
+    {
+      "id": "selfoss-route",
+      "km": 42.25892333947566
+    }
+  ],
+  "samples": [
+    {
+      "reverse": false,
+      "to": "reykjavik-raudavatn",
+      "candidates": [
+        {
+          "policy": "uncut",
+          "lengthM": 11476.305502837413,
+          "roundaboutSlices": [
+            {
+              "fromIndex": 0,
+              "toIndex": 3,
+              "direction": "forward"
+            }
+          ]
+        },
+        {
+          "policy": "n-cut",
+          "lengthM": 1269869.7833905506,
+          "roundaboutSlices": [
+            {
+              "fromIndex": 0,
+              "toIndex": 2,
+              "direction": "forward"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "reverse": true,
+      "to": "reykjavik-raudavatn",
+      "candidates": [
+        {
+          "policy": "uncut",
+          "lengthM": 11270.348322478718,
+          "roundaboutSlices": [
+            {
+              "fromIndex": 4,
+              "toIndex": 5,
+              "direction": "forward"
+            }
+          ]
+        },
+        {
+          "policy": "n-cut",
+          "lengthM": 1269856.1659394393,
+          "roundaboutSlices": [
+            {
+              "fromIndex": 2,
+              "toIndex": 5,
+              "direction": "forward"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "reverse": false,
+      "to": "selfoss",
+      "candidates": [
+        {
+          "policy": "uncut",
+          "lengthM": 56458.44446287099,
+          "roundaboutSlices": [
+            {
+              "fromIndex": 0,
+              "toIndex": 3,
+              "direction": "forward"
+            }
+          ]
+        },
+        {
+          "policy": "n-cut",
+          "lengthM": 1224767.9738879474,
+          "roundaboutSlices": [
+            {
+              "fromIndex": 0,
+              "toIndex": 2,
+              "direction": "forward"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "reverse": true,
+      "to": "selfoss",
+      "candidates": [
+        {
+          "policy": "uncut",
+          "lengthM": 56369.5264070229,
+          "roundaboutSlices": [
+            {
+              "fromIndex": 4,
+              "toIndex": 5,
+              "direction": "forward"
+            }
+          ]
+        },
+        {
+          "policy": "n-cut",
+          "lengthM": 1224871.3955613468,
+          "roundaboutSlices": [
+            {
+              "fromIndex": 2,
+              "toIndex": 5,
+              "direction": "forward"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "reverse": false,
+      "to": "egilsstadir",
+      "candidates": [
+        {
+          "policy": "uncut",
+          "lengthM": 677137.3405421913,
+          "roundaboutSlices": [
+            {
+              "fromIndex": 0,
+              "toIndex": 3,
+              "direction": "forward"
+            }
+          ]
+        },
+        {
+          "policy": "n-cut",
+          "lengthM": 604100.4962594287,
+          "roundaboutSlices": [
+            {
+              "fromIndex": 0,
+              "toIndex": 2,
+              "direction": "forward"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "reverse": true,
+      "to": "egilsstadir",
+      "candidates": [
+        {
+          "policy": "uncut",
+          "lengthM": 677037.0040355419,
+          "roundaboutSlices": [
+            {
+              "fromIndex": 4,
+              "toIndex": 5,
+              "direction": "forward"
+            }
+          ]
+        },
+        {
+          "policy": "n-cut",
+          "lengthM": 604192.4994820266,
+          "roundaboutSlices": [
+            {
+              "fromIndex": 2,
+              "toIndex": 5,
+              "direction": "forward"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "No new road leg or direction policy",
+    "Selected2469END is the literal WGS84 alias of2489START; native WFS2489start gives the existing R1 node, not a snapped projection",
+    "This connects the existing Ring Road network, not new Road36/Thingvellir approaches"
+  ]
+}

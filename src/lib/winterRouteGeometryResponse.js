@@ -8,7 +8,7 @@
 // importing from src/pages/ -- not a server/bundler boundary (both are
 // plain frontend modules bundled together), just avoiding a second
 // frontend copy of the same literal pair-key set.
-import { isLaugarvatnPair, isValidLaugarvatnOption, isFludirPair, isValidFludirOption, isThorlakshofnPair, isValidThorlakshofnOption, isHveragerdiPair, isValidHveragerdiOption, isHvolsvollurPair, isValidHvolsvollurOption, isSkaftafellPair, isValidSkaftafellOption, isKirkjubaejarklausturPair, isValidKirkjubaejarklausturOption, isHofnPair, isValidHofnOption, isDjupivogurPair, isValidDjupivogurOption, isFaskrudsfjordurPair, isValidFaskrudsfjordurOption, isReydarfjordurPair, isValidReydarfjordurOption, isEskifjordurPair, isValidEskifjordurOption, isNeskaupstadurPair, isValidNeskaupstadurOption, isVopnafjordurPair, isValidVopnafjordurOption, isThorshofnPair, isValidThorshofnOption, isRaufarhofnPair, isValidRaufarhofnOption, isKopaskerPair, isValidKopaskerOption, isReykjahlidPair, isValidReykjahlidOption, isHusavikPair, isValidHusavikOption, isAkureyriPair, isValidAkureyriOption, isDalvikPair, isValidDalvikOption, isOlafsfjordurPair, isValidOlafsfjordurOption, isSiglufjordurPair, isValidSiglufjordurOption, isVarmahlidPair, isValidVarmahlidOption, isSaudarkrokurPair, isValidSaudarkrokurOption, isSkagastrondPair, isValidSkagastrondOption, isBlonduosPair, isValidBlonduosOption, isHvammstangiPair, isValidHvammstangiOption, isDrangsnesPair, isValidDrangsnesOption, isReykholarPair, isValidReykholarOption, isBildudalurPair, isValidBildudalurOption, isThingeyriPair, isValidThingeyriOption, isBolungarvikPair, isValidBolungarvikOption, isSudavikPair, isValidSudavikOption, isSnaefellsnesPair, isValidSnaefellsnesOption, isBridgePair, isMixedRingWestfjordsPair, isAkranesNetworkPair, akranesPairKind } from "../pages/winterRoutePairClassification";
+import { isMosfellsbaerPair, isValidMosfellsbaerOption, isLaugarvatnPair, isValidLaugarvatnOption, isFludirPair, isValidFludirOption, isThorlakshofnPair, isValidThorlakshofnOption, isHveragerdiPair, isValidHveragerdiOption, isHvolsvollurPair, isValidHvolsvollurOption, isSkaftafellPair, isValidSkaftafellOption, isKirkjubaejarklausturPair, isValidKirkjubaejarklausturOption, isHofnPair, isValidHofnOption, isDjupivogurPair, isValidDjupivogurOption, isFaskrudsfjordurPair, isValidFaskrudsfjordurOption, isReydarfjordurPair, isValidReydarfjordurOption, isEskifjordurPair, isValidEskifjordurOption, isNeskaupstadurPair, isValidNeskaupstadurOption, isVopnafjordurPair, isValidVopnafjordurOption, isThorshofnPair, isValidThorshofnOption, isRaufarhofnPair, isValidRaufarhofnOption, isKopaskerPair, isValidKopaskerOption, isReykjahlidPair, isValidReykjahlidOption, isHusavikPair, isValidHusavikOption, isAkureyriPair, isValidAkureyriOption, isDalvikPair, isValidDalvikOption, isOlafsfjordurPair, isValidOlafsfjordurOption, isSiglufjordurPair, isValidSiglufjordurOption, isVarmahlidPair, isValidVarmahlidOption, isSaudarkrokurPair, isValidSaudarkrokurOption, isSkagastrondPair, isValidSkagastrondOption, isBlonduosPair, isValidBlonduosOption, isHvammstangiPair, isValidHvammstangiOption, isDrangsnesPair, isValidDrangsnesOption, isReykholarPair, isValidReykholarOption, isBildudalurPair, isValidBildudalurOption, isThingeyriPair, isValidThingeyriOption, isBolungarvikPair, isValidBolungarvikOption, isSudavikPair, isValidSudavikOption, isSnaefellsnesPair, isValidSnaefellsnesOption, isBridgePair, isMixedRingWestfjordsPair, isAkranesNetworkPair, akranesPairKind } from "../pages/winterRoutePairClassification";
 //
 // Ticket #502 — pure helpers interpreting a real /api/winter-route-geometry
 // response (ticket #501) for the new "Velja staði" Frá/Til UI. No React, no
@@ -87,7 +87,10 @@ export function classifyWinterRouteGeometryResponse({ httpStatus, payload, appli
   // shared literal `2`.
   const isAkranesApplied = isAkranesNetworkPair(applied.from, applied.to);
   const isCrossTierApplied = isBridgePair(applied.from, applied.to) || isMixedRingWestfjordsPair(applied.from, applied.to) || isAkranesApplied;
-  if (isLaugarvatnPair(applied.from,applied.to)) {
+  if (isMosfellsbaerPair(applied.from,applied.to)) {
+    if(payload.tier !== null || typeof payload.mosfellsbaerVersion !== "string" || !payload.mosfellsbaerVersion) return {outcome:WINTER_ROUTE_OUTCOME.ERROR};
+    if(payload.status === "geometry_only" && (!isValidMosfellsbaerOption(payload.selectedOption) || typeof payload.policyVersion !== "string" || typeof payload.junctionVersion !== "string" || !Array.isArray(payload.components) || payload.components.length < 1 || payload.components.length > 6)) return {outcome:WINTER_ROUTE_OUTCOME.ERROR};
+  } else if (isLaugarvatnPair(applied.from,applied.to)) {
     if(payload.tier !== null || typeof payload.laugarvatnVersion !== "string" || !payload.laugarvatnVersion) return {outcome:WINTER_ROUTE_OUTCOME.ERROR};
     if(payload.status === "geometry_only" && (!isValidLaugarvatnOption(payload.selectedOption) || typeof payload.policyVersion !== "string" || typeof payload.junctionVersion !== "string" || !Array.isArray(payload.components) || payload.components.length < 1 || payload.components.length > 6)) return {outcome:WINTER_ROUTE_OUTCOME.ERROR};
   } else if (isFludirPair(applied.from,applied.to)) {
@@ -517,6 +520,53 @@ const KOPASKER_OPTION_LABEL_KEYS = {
   "kirkjubaejarklaustur:reydarfjordur:uncut": "winterRouteOptionKirkjubaejarklaustur35",
   "kirkjubaejarklaustur:thorshofn:east85:coast85:uncut": "winterRouteOptionKirkjubaejarklaustur36",
   "kirkjubaejarklaustur:vopnafjordur:south85:coast85:uncut": "winterRouteOptionKirkjubaejarklaustur37",
+  "mosfellsbaer:akureyri:airport63:via-baulan:uncut": "winterRouteOptionMosfellsbaer1",
+  "mosfellsbaer:akureyri:airport63:via-hrutafjordur:n-cut": "winterRouteOptionMosfellsbaer2",
+  "mosfellsbaer:akureyri:dalvik:east82:via-holtavorduheidi": "winterRouteOptionMosfellsbaer3",
+  "mosfellsbaer:akureyri:dalvik:west76:via-holtavorduheidi": "winterRouteOptionMosfellsbaer4",
+  "mosfellsbaer:akureyri:halfdan:via-baulan:uncut": "winterRouteOptionMosfellsbaer5",
+  "mosfellsbaer:akureyri:olafsfjordur:east82:via-holtavorduheidi": "winterRouteOptionMosfellsbaer6",
+  "mosfellsbaer:akureyri:olafsfjordur:west76:via-holtavorduheidi": "winterRouteOptionMosfellsbaer7",
+  "mosfellsbaer:akureyri:siglufjordur:east82:via-holtavorduheidi": "winterRouteOptionMosfellsbaer8",
+  "mosfellsbaer:akureyri:siglufjordur:west76:via-holtavorduheidi": "winterRouteOptionMosfellsbaer9",
+  "mosfellsbaer:akureyri:via-akureyri": "winterRouteOptionMosfellsbaer10",
+  "mosfellsbaer:akureyri:via-baulan:uncut": "winterRouteOptionMosfellsbaer11",
+  "mosfellsbaer:akureyri:via-holtavorduheidi": "winterRouteOptionMosfellsbaer12",
+  "mosfellsbaer:akureyri:via-hrutafjordur:n-cut": "winterRouteOptionMosfellsbaer13",
+  "mosfellsbaer:akureyri:via-skogarstrond:uncut": "winterRouteOptionMosfellsbaer14",
+  "mosfellsbaer:akureyri:via-vegamot:uncut": "winterRouteOptionMosfellsbaer15",
+  "mosfellsbaer:djupivogur:uncut": "winterRouteOptionMosfellsbaer16",
+  "mosfellsbaer:eskifjordur:n-cut": "winterRouteOptionMosfellsbaer17",
+  "mosfellsbaer:eskifjordur:uncut": "winterRouteOptionMosfellsbaer18",
+  "mosfellsbaer:faskrudsfjordur:n-cut": "winterRouteOptionMosfellsbaer19",
+  "mosfellsbaer:faskrudsfjordur:uncut": "winterRouteOptionMosfellsbaer20",
+  "mosfellsbaer:fludir:uncut": "winterRouteOptionMosfellsbaer21",
+  "mosfellsbaer:hofn:uncut": "winterRouteOptionMosfellsbaer22",
+  "mosfellsbaer:husavik:holasandur:via-holtavorduheidi": "winterRouteOptionMosfellsbaer23",
+  "mosfellsbaer:husavik:kaldakinn:via-holtavorduheidi": "winterRouteOptionMosfellsbaer24",
+  "mosfellsbaer:hveragerdi:uncut": "winterRouteOptionMosfellsbaer25",
+  "mosfellsbaer:hvolsvollur:uncut": "winterRouteOptionMosfellsbaer26",
+  "mosfellsbaer:kirkjubaejarklaustur:uncut": "winterRouteOptionMosfellsbaer27",
+  "mosfellsbaer:kopasker:north870:melrakkasletta:kaldakinn:n-cut": "winterRouteOptionMosfellsbaer28",
+  "mosfellsbaer:kopasker:south870:holasandur:n-cut": "winterRouteOptionMosfellsbaer29",
+  "mosfellsbaer:kopasker:south870:kaldakinn:n-cut": "winterRouteOptionMosfellsbaer30",
+  "mosfellsbaer:laugarvatn:uncut": "winterRouteOptionMosfellsbaer31",
+  "mosfellsbaer:neskaupstadur:n-cut": "winterRouteOptionMosfellsbaer32",
+  "mosfellsbaer:neskaupstadur:uncut": "winterRouteOptionMosfellsbaer33",
+  "mosfellsbaer:raufarhofn:north870:melrakkasletta:holasandur:n-cut": "winterRouteOptionMosfellsbaer34",
+  "mosfellsbaer:raufarhofn:north870:melrakkasletta:kaldakinn:n-cut": "winterRouteOptionMosfellsbaer35",
+  "mosfellsbaer:raufarhofn:south874:holasandur:n-cut": "winterRouteOptionMosfellsbaer36",
+  "mosfellsbaer:raufarhofn:south874:kaldakinn:n-cut": "winterRouteOptionMosfellsbaer37",
+  "mosfellsbaer:reydarfjordur:n-cut": "winterRouteOptionMosfellsbaer38",
+  "mosfellsbaer:reydarfjordur:uncut": "winterRouteOptionMosfellsbaer39",
+  "mosfellsbaer:skaftafell:uncut": "winterRouteOptionMosfellsbaer40",
+  "mosfellsbaer:thorlakshofn:uncut": "winterRouteOptionMosfellsbaer41",
+  "mosfellsbaer:thorshofn:east85:coast85:n-cut": "winterRouteOptionMosfellsbaer42",
+  "mosfellsbaer:thorshofn:west85:holasandur:n-cut": "winterRouteOptionMosfellsbaer43",
+  "mosfellsbaer:thorshofn:west85:kaldakinn:n-cut": "winterRouteOptionMosfellsbaer44",
+  "mosfellsbaer:thorshofn:west85:melrakkasletta:kaldakinn:n-cut": "winterRouteOptionMosfellsbaer45",
+  "mosfellsbaer:vopnafjordur:north85:kaldakinn:n-cut": "winterRouteOptionMosfellsbaer46",
+  "mosfellsbaer:vopnafjordur:south85:coast85:n-cut": "winterRouteOptionMosfellsbaer47",
   "laugarvatn:akureyri:airport63:via-baulan:uncut": "winterRouteOptionLaugarvatn1",
   "laugarvatn:akureyri:airport63:via-hrutafjordur:n-cut": "winterRouteOptionLaugarvatn2",
   "laugarvatn:akureyri:dalvik:east82:via-holtavorduheidi": "winterRouteOptionLaugarvatn3",

@@ -1,3 +1,4 @@
+import {composeSouthViaNCut,composeNorthViaNCut} from "./ringNCutOption.js";
 // #493: one retained southern Roads37/35 approach; other local approaches are outside this delivery.
 import fs from "node:fs";
 import crypto from "node:crypto";
@@ -45,3 +46,13 @@ export function resolveLaugarvatnGeometry(from,to,option,opts=resolveLaugarvatnO
 export function laugarvatnForecastPoints(ids,from,to){const other=from==="laugarvatn"?to:from;return snaefellsnesForecastPoints(ids,contextRegion(undefined,from,other));}
 
 
+
+// Raw R1 plus existing southern Roads37/35, shared with subsequent retained endpoints.
+export function composeRingPlusLaugarvatnCandidates(placeId,from,endpoint,ds){
+ const region=loadLaugarvatnRegionDataset(),r=ds.ring.lines.find(l=>l.sourceId===2135).vertices[0],forward=from===placeId;
+ if(Math.hypot(r.x-region.junction.x,r.y-region.junction.y)>.005)throw new Error("laugarvatn_junction_gap");
+ const path=composeGeometryPath({crs:"EPSG:3057",tier:0,lines:region.lines,from:forward?region.junction:region.endpoint,to:forward?region.endpoint:region.junction,mode:"directed",policy:laugarvatnLocalPolicy()});if(path.status!=="geometry_only")return {ok:false,reason:"approach_unavailable"};
+ const local={tier:0,result:{...path,linesById:new Map(region.lines.map(l=>[l.sourceId,l]))}},target={placeId:"laugarvatn",x:r.x,y:r.y},candidates=new Map();
+ for(const [policy,fn]of [["uncut",composeSouthViaNCut],["n-cut",composeNorthViaNCut]]){const raw=fn(forward?endpoint:target,forward?target:endpoint,ds.ring);if(raw.status!=="geometry_only")continue;const ring={tier:2,result:raw},g=assembleSnaefellsnesLegs(forward?[ring,local]:[local,ring]);if(g)candidates.set(`${placeId}:laugarvatn:${policy}`,g);}
+ return {ok:true,candidates};
+}
