@@ -1,0 +1,207 @@
+[
+  {
+    "from": "reykjavik-raudavatn",
+    "to": "vik",
+    "lang": "is",
+    "width": 360,
+    "pass": true,
+    "samePlace": true,
+    "options": 0,
+    "calls": [
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "reykjavik-raudavatn",
+          "to": "vik"
+        },
+        "status": 200,
+        "selectedOption": "vik:akureyri:via-akureyri"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "reykjavik-raudavatn",
+          "to": "vik",
+          "geometryId": "e6d44b0ca80fa9d438ee6922bdd6f2fe",
+          "option": "vik:akureyri:via-akureyri"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "vik:akureyri:via-akureyri",
+        "pointIds": [
+          "raudavatn-route",
+          "hellisheidi-east-route",
+          "selfoss-route",
+          "hvolsvollur-route",
+          "steinar-route",
+          "vik-town-route"
+        ]
+      },
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "vik",
+          "to": "reykjavik-raudavatn"
+        },
+        "status": 200,
+        "selectedOption": "vik:akureyri:via-akureyri"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "vik",
+          "to": "reykjavik-raudavatn",
+          "geometryId": "655ea7932b8d341c17bead9c554093f6",
+          "option": "vik:akureyri:via-akureyri"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "vik:akureyri:via-akureyri",
+        "pointIds": [
+          "vik-town-route",
+          "steinar-route",
+          "hvolsvollur-route",
+          "selfoss-route",
+          "hellisheidi-west-route",
+          "raudavatn-route"
+        ]
+      }
+    ]
+  },
+  {
+    "from": "vik",
+    "to": "thorshofn",
+    "lang": "en",
+    "width": 1280,
+    "pass": true,
+    "samePlace": true,
+    "options": 2,
+    "calls": [
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "vik",
+          "to": "thorshofn"
+        },
+        "status": 200,
+        "selectedOption": "vik:thorshofn:east85:coast85:uncut"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "vik",
+          "to": "thorshofn",
+          "geometryId": "f12f07dd687a56b6f75680c417a5dd7d",
+          "option": "vik:thorshofn:east85:coast85:uncut"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "vik:thorshofn:east85:coast85:uncut",
+        "pointIds": [
+          "vik-town-route",
+          "myrdalssandur-route",
+          "nupsstadur-route",
+          "kirkjubaejarklaustur-route",
+          "fagurholsmyri-route",
+          "hofn-route",
+          "hvalnes-route",
+          "thvotta-route",
+          "djupivogur-route",
+          "breiddalsvik-route",
+          "faskrudsfjordur-route",
+          "reydarfjordur-route",
+          "fagridalur-route",
+          "egilsstadir-route",
+          "fellabaer-route",
+          "haereksstadir-route",
+          "vopnafjordur-route",
+          "thorshofn-route"
+        ]
+      },
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "vik",
+          "to": "thorshofn",
+          "option": "vik:thorshofn:west85:kaldakinn:n-cut"
+        },
+        "status": 200,
+        "selectedOption": "vik:thorshofn:west85:kaldakinn:n-cut"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "vik",
+          "to": "thorshofn",
+          "geometryId": "3bf24d9ea2f4f2015f0b7fb2717004c2",
+          "option": "vik:thorshofn:west85:kaldakinn:n-cut"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "vik:thorshofn:west85:kaldakinn:n-cut",
+        "pointIds": [
+          "vik-town-route",
+          "steinar-route",
+          "hvolsvollur-route",
+          "selfoss-route",
+          "hellisheidi-west-route",
+          "borgarnes-kjalarnes-route",
+          "grundartangi-route",
+          "borgarnes-hafnarfjall-route",
+          "nordura-route",
+          "holtavorduheidi-route",
+          "gljufura-route",
+          "blonduos-route",
+          "langidalur-route",
+          "varmahlid-route",
+          "kjalkavegur-route",
+          "oxnadalsheidi-route",
+          "akureyri-route",
+          "ljosavatnsskard-route",
+          "husavik-route",
+          "thorshofn-route"
+        ]
+      },
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "thorshofn",
+          "to": "vik"
+        },
+        "status": 200,
+        "selectedOption": "vik:thorshofn:east85:coast85:uncut"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "thorshofn",
+          "to": "vik",
+          "geometryId": "6544103ce34b1bb8f678221f62d21304",
+          "option": "vik:thorshofn:east85:coast85:uncut"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "vik:thorshofn:east85:coast85:uncut",
+        "pointIds": [
+          "thorshofn-route",
+          "vopnafjordur-route",
+          "fellabaer-route",
+          "egilsstadir-route",
+          "fagridalur-route",
+          "reydarfjordur-route",
+          "faskrudsfjordur-route",
+          "breiddalsvik-route",
+          "djupivogur-route",
+          "thvotta-route",
+          "hvalnes-route",
+          "hofn-route",
+          "fagurholsmyri-route",
+          "kirkjubaejarklaustur-route",
+          "nupsstadur-route",
+          "myrdalssandur-route",
+          "vik-town-route"
+        ]
+      }
+    ]
+  }
+]

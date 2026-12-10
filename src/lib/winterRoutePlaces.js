@@ -96,7 +96,11 @@ export const WINTER_ROUTE_PLACES = [
   // fixed-route adapter (WINTER_ROUTE_DIRECT_PAIRS) for exactly the two
   // explicit pairs it supports -- adding them here does NOT itself make
   // any pair supported.
-  { id: "vik", nameIs: "Vík", nameEn: "Vík", group: WINTER_ROUTE_GROUP_OTHER },
+  // Ticket #493 vik-network -- moved out of OTHER into the general
+  // group: Vík now connects to all other general network places through
+  // the general geometry/data resolvers (vikNetworkRoute.js). OTHER is
+  // now an empty presentation group, kept only as an exported constant.
+  { id: "vik", nameIs: "Vík", nameEn: "Vík", group: WINTER_ROUTE_GROUP_GENERAL },
   // Ticket #493 borgarnes-network, P6 -- moved out of OTHER (see
   // WINTER_ROUTE_GROUP_GENERAL's own comment above).
   { id: "borgarnes", nameIs: "Borgarnes", nameEn: "Borgarnes", group: WINTER_ROUTE_GROUP_GENERAL },

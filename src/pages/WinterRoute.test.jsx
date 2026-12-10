@@ -391,7 +391,7 @@ describe("WinterRoute page", () => {
       expect(fetchMock).not.toHaveBeenCalled();
     });
 
-    it("P2: full ARIA combobox/listbox/group pattern -- expanded state, activedescendant tracking, and named Ring/Westfjords/General/Other groups", async () => {
+    it("P2: full ARIA combobox/listbox/group pattern -- expanded state, activedescendant tracking, and named Ring/Westfjords/General groups (Other is empty and not rendered)", async () => {
       vi.stubGlobal("fetch", vi.fn());
       render(<MemoryRouter initialEntries={["/winter-route"]}><WinterRoute /></MemoryRouter>);
 
@@ -409,8 +409,9 @@ describe("WinterRoute page", () => {
         // Ticket #493 borgarnes-network, P6 -- Borgarnes's own new group,
         // moved out of the Other group below.
         translations.is.winterRouteGroupGeneralLabel,
-        // Ticket #492, direct-flow, C6 -- the fourth group, now vik only.
-        translations.is.winterRouteGroupOtherLabel,
+        // Ticket #493 vik-network -- the former fourth ("Other", vik only)
+        // group is empty now that Vík is a general network place, so it is
+        // not rendered at all.
       ]);
 
       // ArrowDown moves the highlighted option; aria-activedescendant

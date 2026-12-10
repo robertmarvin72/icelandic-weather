@@ -56,3 +56,4 @@ export function resolveHafnarfjordurGeometry(from,to,option,opts=resolveHafnarfj
 }
 export function hafnarfjordurForecastPoints(ids,from,to){const other=from==="hafnarfjordur"?to:from;return snaefellsnesForecastPoints(ids,contextRegion(undefined,from,other));}
 export {hafnarfjordurForecastPoint};
+export {localLeg as hafnarfjordurLocalLeg,contextRegion as hafnarfjordurContextRegion};

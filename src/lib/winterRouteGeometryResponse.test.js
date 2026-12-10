@@ -60,8 +60,8 @@ const TALKNAFJORDUR_SAME_PLACE = {
 // reykjavik-raudavatn<->budardalur (the bridge pair) nor selfoss<->
 // budardalur (now a real mixed ring<->Westfjords pair) is unsupported
 // any more, so this generic "any unsupported reason" fixture uses a
-// place with no geometry mapping at all instead (selfoss<->vik).
-const UNSUPPORTED = { schemaVersion: 1, tier: 2, status: "unsupported", from: "selfoss", to: "vik", reason: "endpoint_mapping_unavailable" };
+// place with no geometry mapping at all instead (vik<->vik, same-place unsupported; Vík itself is mapped since #493 vik-network).
+const UNSUPPORTED = { schemaVersion: 1, tier: 2, status: "unsupported", from: "vik", to: "vik", reason: "endpoint_mapping_unavailable" };
 
 describe("classifyWinterRouteGeometryResponse (P4c/P4d)", () => {
   it("200 geometry_only with matching from/to -> GEOMETRY_ONLY", () => {
@@ -75,7 +75,7 @@ describe("classifyWinterRouteGeometryResponse (P4c/P4d)", () => {
   });
 
   it("200 unsupported (any reason) -> NO_ROUTE, reason never inspected", () => {
-    const result = classifyWinterRouteGeometryResponse({ httpStatus: 200, payload: UNSUPPORTED, applied: { from: "selfoss", to: "vik", option: null } });
+    const result = classifyWinterRouteGeometryResponse({ httpStatus: 200, payload: UNSUPPORTED, applied: { from: "vik", to: "vik", option: null } });
     expect(result.outcome).toBe(WINTER_ROUTE_OUTCOME.NO_ROUTE);
   });
 

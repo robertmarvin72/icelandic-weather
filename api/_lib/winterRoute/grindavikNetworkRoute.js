@@ -34,3 +34,4 @@ export function resolveGrindavikGeometry(from,to,option,opts=resolveGrindavikOpt
  const g=finalizeRetainedNetworkGeometry(from,to,option,opts),other=from==="grindavik"?to:from,pointIds=g.pointIds.filter(id=>other!=="kirkjubaejarklaustur"||id!=="nupsstadur-route");return {...g,pointIds,pointChainageKm:Object.fromEntries(pointIds.map(id=>[id,g.pointChainageKm[id]])),grindavikVersion:opts.grindavikVersion,geometryId:hash({base:g.geometryId,grindavik:opts.grindavikVersion}),junctionVersion:`grindavik-43-literal-ramps:${option}:v1`};
 }
 export function grindavikForecastPoints(ids,from,to){return snaefellsnesForecastPoints(ids,contextRegion(undefined,from,from==="grindavik"?to:from,loadGrindavikRegionDataset()));}
+export {contextRegion as grindavikContextRegion};

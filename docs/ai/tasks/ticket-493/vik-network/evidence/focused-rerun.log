@@ -1,0 +1,81 @@
+
+ RUN  v4.1.10 /tmp/claude-0/jonesy-gc/kop/repo
+
+ ❯ api/_lib/winterRoute/kirkjubaejarklausturNetworkRoute.test.js (152 tests | 1 failed) 97369ms
+     × rejects invalid, excluded, foreign-family, identity-mismatch and same-place requests before upstream 228ms
+ ❯ api/_lib/winterRoute/skaftafellNetworkRoute.test.js (159 tests | 1 failed) 86400ms
+     × rejects invalid, excluded, foreign-family, identity-mismatch and same-place requests before upstream 206ms
+ ❯ api/_lib/winterRoute/hofnNetworkRoute.test.js (139 tests | 1 failed) 74674ms
+     × rejects invalid, excluded, foreign-family, identity-mismatch and same-place requests before upstream 302ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  api/_lib/winterRoute/hofnNetworkRoute.test.js > Höfn network > rejects invalid, excluded, foreign-family, identity-mismatch and same-place requests before upstream
+AssertionError: expected { error: 'invalid_option', …(1) } to deeply equal { error: 'unsupported', …(1) }
+
+- Expected
++ Received
+
+  {
+-   "error": "unsupported",
+-   "reason": "unsupported_pair",
++   "error": "invalid_option",
++   "field": "option",
+  }
+
+ ❯ api/_lib/winterRoute/hofnNetworkRoute.test.js:80:208
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  api/_lib/winterRoute/kirkjubaejarklausturNetworkRoute.test.js > Kirkjubæjarklaustur network > rejects invalid, excluded, foreign-family, identity-mismatch and same-place requests before upstream
+AssertionError: expected { error: 'invalid_option', …(1) } to deeply equal { error: 'unsupported', …(1) }
+
+- Expected
++ Received
+
+  {
+-   "error": "unsupported",
+-   "reason": "unsupported_pair",
++   "error": "invalid_option",
++   "field": "option",
+  }
+
+ ❯ api/_lib/winterRoute/kirkjubaejarklausturNetworkRoute.test.js:98:272
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  api/_lib/winterRoute/skaftafellNetworkRoute.test.js > Skaftafell network > rejects invalid, excluded, foreign-family, identity-mismatch and same-place requests before upstream
+AssertionError: expected { error: 'invalid_option', …(1) } to deeply equal { error: 'unsupported', …(1) }
+
+- Expected
++ Received
+
+  {
+-   "error": "unsupported",
+-   "reason": "unsupported_pair",
++   "error": "invalid_option",
++   "field": "option",
+  }
+
+ ❯ api/_lib/winterRoute/skaftafellNetworkRoute.test.js:104:232
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  3 failed | 2 passed (5)
+      Tests  3 failed | 654 passed (657)
+   Start at  18:40:28
+   Duration  404.82s (transform 645ms, setup 197ms, import 2.62s, tests 401.45s, environment 0ms)
+
+
+ RUN  v4.1.10 /tmp/claude-0/jonesy-gc/kop/repo
+
+
+ Test Files  3 passed (3)
+      Tests  3 passed | 447 skipped (450)
+   Start at  18:48:51
+   Duration  1.97s (transform 518ms, setup 107ms, import 896ms, tests 683ms, environment 0ms)
+

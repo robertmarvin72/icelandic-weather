@@ -1,6 +1,6 @@
 # #493 — Grindavík: framkvæmdarskýrsla
 
-2026-12-10 · Innleiðing lokið samkvæmt beinni eigandaheimild: „Ok haltu áfram með Grindavík“. Codex/Ripley framkvæmdi og gerir eigin lokaúttekt, ekki óháð Jonesy-review. Eigandaprófun lokaniðurstöðu bíður. #493 opið; ekkert stage/commit/push/deploy/GitHub.
+2026-12-10 · Innleiðing lokið samkvæmt beinni eigandaheimild: „Ok haltu áfram með Grindavík“. Codex/Ripley framkvæmdi og gerir eigin lokaúttekt, ekki óháð Jonesy-review. Eigandi staðfesti Grindavíkurlotuna: „Virkar. Gefðu mér commit message.“ (2026-12-10); samþykki skráð. #493 opið; ekkert stage/commit/push/deploy/GitHub.
 
 ## Afhent
 

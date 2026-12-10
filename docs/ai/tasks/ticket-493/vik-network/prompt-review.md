@@ -1,0 +1,5 @@
+# #493 — Vík: umfangsrýni (framkvæmdarhlutverk)
+
+2026-12-10 · Jonesy sem framkvæmdaraðili samkvæmt beinni heimild eiganda. Þetta er ekki óháð Jonesy-review og engin samþykkt annars aðila er skáldað.
+
+Rýni áður en framkvæmd hófst: samþykktur punktur 3849START (63.41782798/−19.00028197) er sannaður sem bókstaflegur tier-2 hringhnútur 3849/23041 (0 mm, sama IDBUTUR 801100037, native Z 6,3938 á 3849 v0), ekki enda gömlu fastleiðarinnar. Hann er 610,09 m (tier-2 chord) / 622,58 m (tier-0 polylína) vestan við enda fastleiðarinnar (23041 v0); eldri skjölin segja „um 629 m“. Engin hindrun, engin ný metratenging eða nýr staður þarf. Áhætta sem fylgst var sérstaklega með: (1) gamli adapterinn yfirskrifi ný pör, (2) Reykjavík↔Vík skili tveimur mismunandi endum, (3) staðbundnar keðjur (Kópavogur/Hafnarfjörður/Keflavík/KEF/Grindavík) fái rétta stefnu og Ártúnsbil, (4) eldri baseline breytist ekki, (5) geometry-próf sem notuðu Vík sem óstudda fixture verði uppfærð vísvitandi en óþekkt id skili áfram 400.

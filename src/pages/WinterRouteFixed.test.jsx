@@ -19,7 +19,27 @@ import { MemoryRouter } from "react-router-dom";
 import WinterRoute from "./WinterRoute";
 import { translations } from "../i18n/translations";
 import { WINTER_ROUTE_OPTIONS } from "../lib/winterRouteRoutes";
+import { isVikPair } from "./winterRoutePairClassification";
 import c4Fixtures from "../../docs/ai/tasks/ticket-492/direct-flow/evidence/followup/c4-fixtures.json";
+
+// Ticket #493 vik-network -- Reykjavík<->Vík now goes through the general
+// Vík layer, so the choose-flow has NO direct (fixed-route) pair any more
+// (WINTER_ROUTE_DIRECT_PAIRS is empty). The legacy fixed-route adapter
+// code in WinterRoute.jsx (runFixedRequest / validFixedRouteData / retry)
+// is deliberately kept, and this file keeps testing it by injecting the
+// former pair map through the module boundary. This is a test-only
+// injection of the OLD behaviour, not the production configuration; the
+// production wiring (empty map, general Vík pairs) is covered in
+// api/_lib/winterRoute/vikNetworkRoute.test.js and the pair-parity tests.
+vi.mock("../lib/winterRouteRoutes", async (importOriginal) => {
+  const actual = await importOriginal();
+  const legacyPairs = { "reykjavik-raudavatn|vik": "raudavatn-vik" };
+  return {
+    ...actual,
+    WINTER_ROUTE_DIRECT_PAIRS: legacyPairs,
+    resolveDirectPairRouteId: (from, to) => legacyPairs[`${from}|${to}`] ?? null,
+  };
+});
 
 vi.mock("react-helmet-async", () => ({
   Helmet: ({ children }) => <>{children}</>,
@@ -133,6 +153,9 @@ function fixedPayload(route, { segmentOverrides = {}, forecastAvailable = true }
 }
 
 function unsupportedGeometryPayload(from, to) {
+  // Ticket #493 vik-network -- every Vík pair is a general Vík pair, whose
+  // real envelope is tier null + vikVersion (even when unsupported).
+  if (isVikPair(from, to)) return { schemaVersion: 1, tier: null, status: "unsupported", from, to, geometryId: null, vikVersion: "test-vik-version" };
   return { schemaVersion: 1, tier: 0, status: "unsupported", from, to, geometryId: null };
 }
 
@@ -359,7 +382,12 @@ describe("Ticket #492, direct-flow round 2, R3/V3 -- client same-place guard (vi
     expect(fetchMock.mock.calls).toHaveLength(0);
   });
 
-  it("vik -> reykjavik-raudavatn (reverse), hella -> vik, vik <-> borgarnes: all 'no route yet', via geometry's own real unsupported response", async () => {
+  // Ticket #493 vik-network -- with the legacy pair map injected, only
+  // reykjavik-raudavatn -> vik uses the fixed endpoint; every other
+  // combination (in production these are all general Vík pairs) goes
+  // through geometry and NEVER the fixed endpoint. The geometry response
+  // is stubbed as unsupported to prove the routing, not the route.
+  it("vik -> reykjavik-raudavatn (reverse), hella -> vik, vik <-> borgarnes: never the fixed endpoint, geometry only (stubbed unsupported -> 'no route yet')", async () => {
     const fetchMock = fixedFetchMock({});
     vi.stubGlobal("fetch", fetchMock);
     render(<MemoryRouter><WinterRoute /></MemoryRouter>);
@@ -367,6 +395,7 @@ describe("Ticket #492, direct-flow round 2, R3/V3 -- client same-place guard (vi
       await selectAndSubmit(from, to);
       await waitFor(() => expect(screen.getByText(translations.is.winterRouteNoRouteYet)).toBeInTheDocument());
     }
+    expect(fetchMock.mock.calls.map((c) => String(c[0])).filter((u) => u.includes("/api/winter-route?"))).toHaveLength(0);
   });
 
   it("swap cycle: supported fixed pair -> swap -> unsupported -> swap back -> supported again, re-fetching correctly", async () => {

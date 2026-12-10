@@ -38,14 +38,14 @@ describe("winterRoutePlaces — frozen 57-id list (P2a, extended by #492 direct-
   });
 
   // Ticket #493 borgarnes-network, P6 -- Borgarnes moved from OTHER into
-  // its own new GENERAL group (vik is now the only OTHER member). Ticket
+  // its own new GENERAL group (Vík later moved to GENERAL too, #493 vik-network; OTHER is now empty). Ticket
   // #493 akranes-network -- Akranes joins Borgarnes in that SAME group
   // (reused, not a new one), now 2 members.
-  it("groups are exactly 5 (ring) + 6 (westfjords) + 1 (other) + 45 (general) = 57", () => {
+  it("groups are exactly 5 (ring) + 6 (westfjords) + 0 (other) + 46 (general) = 57", () => {
     expect(winterRoutePlacesByGroup(WINTER_ROUTE_GROUP_RING)).toHaveLength(5);
     expect(winterRoutePlacesByGroup(WINTER_ROUTE_GROUP_WESTFJORDS)).toHaveLength(6);
-    expect(winterRoutePlacesByGroup(WINTER_ROUTE_GROUP_OTHER)).toHaveLength(1);
-    expect(winterRoutePlacesByGroup(WINTER_ROUTE_GROUP_GENERAL)).toHaveLength(45);
+    expect(winterRoutePlacesByGroup(WINTER_ROUTE_GROUP_OTHER)).toHaveLength(0);
+    expect(winterRoutePlacesByGroup(WINTER_ROUTE_GROUP_GENERAL)).toHaveLength(46);
   });
 
   it("junction ids and any id outside the frozen list are not known", () => {

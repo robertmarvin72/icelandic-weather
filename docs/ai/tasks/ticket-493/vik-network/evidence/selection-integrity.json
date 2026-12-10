@@ -1,0 +1,7 @@
+{
+  "server_data/winter-route-approach-selections.json": true,
+  "server_data/winter-route-places.json": true,
+  "selections": 52,
+  "chosenCoordinates": 56,
+  "note": "Files not modified in the vik-network round; counts verified by script."
+}

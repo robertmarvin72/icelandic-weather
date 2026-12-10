@@ -1,0 +1,106 @@
+
+ RUN  v4.1.10 /tmp/claude-0/jonesy-gc/kop/repo
+
+ ❯ api/_lib/winterRoute/kirkjubaejarklausturNetworkRoute.test.js (152 tests | 1 failed) 86669ms
+     × rejects invalid, excluded, foreign-family, identity-mismatch and same-place requests before upstream 227ms
+ ❯ api/_lib/winterRoute/skaftafellNetworkRoute.test.js (159 tests | 1 failed) 74786ms
+     × rejects invalid, excluded, foreign-family, identity-mismatch and same-place requests before upstream 192ms
+ ❯ api/_lib/winterRoute/hofnNetworkRoute.test.js (139 tests | 1 failed) 69471ms
+     × rejects invalid, excluded, foreign-family, identity-mismatch and same-place requests before upstream 200ms
+ ❯ api/_lib/winterRoute/places.test.js (13 tests | 1 failed) 17ms
+     × the 52 non-retained places have null coordinates and approach, with an explicit non-'no data'/'closed' reason -- except the 11 now SELECTED_PRODUCT_APPROACH places, which must have real coordinates/approach instead 5ms
+ ❯ api/_lib/winterRoute/grindavikNetworkRoute.test.js (194 tests | 1 failed) 130415ms
+     × retains selected53459START=2972END, null source Z and every new literal source vertex 15ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  api/_lib/winterRoute/grindavikNetworkRoute.test.js > Grindavik network > retains selected53459START=2972END, null source Z and every new literal source vertex
+Error: ENOENT: no such file or directory, open 'docs/ai/tasks/ticket-493/keflavik-network/acquisition/bounded-native.json'
+ ❯ api/_lib/winterRoute/grindavikNetworkRoute.test.js:27:439
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  api/_lib/winterRoute/hofnNetworkRoute.test.js > Höfn network > rejects invalid, excluded, foreign-family, identity-mismatch and same-place requests before upstream
+AssertionError: expected { error: 'invalid_option', …(1) } to deeply equal { error: 'unsupported', …(1) }
+
+- Expected
++ Received
+
+  {
+-   "error": "unsupported",
+-   "reason": "unsupported_pair",
++   "error": "invalid_option",
++   "field": "option",
+  }
+
+ ❯ api/_lib/winterRoute/hofnNetworkRoute.test.js:80:238
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  api/_lib/winterRoute/kirkjubaejarklausturNetworkRoute.test.js > Kirkjubæjarklaustur network > rejects invalid, excluded, foreign-family, identity-mismatch and same-place requests before upstream
+AssertionError: expected { error: 'invalid_option', …(1) } to deeply equal { error: 'unsupported', …(1) }
+
+- Expected
++ Received
+
+  {
+-   "error": "unsupported",
+-   "reason": "unsupported_pair",
++   "error": "invalid_option",
++   "field": "option",
+  }
+
+ ❯ api/_lib/winterRoute/kirkjubaejarklausturNetworkRoute.test.js:98:334
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  api/_lib/winterRoute/places.test.js > Retained four access points reused exactly; the other 52 are honestly pending > the 52 non-retained places have null coordinates and approach, with an explicit non-'no data'/'closed' reason -- except the 11 now SELECTED_PRODUCT_APPROACH places, which must have real coordinates/approach instead
+AssertionError: expected { latitude: 63.99694042, …(2) } to be null
+
+- Expected:
+null
+
++ Received:
+{
+  "crs": "EPSG:4326",
+  "latitude": 63.99694042,
+  "longitude": -22.58882575,
+}
+
+ ❯ api/_lib/winterRoute/places.test.js:180:29
+    178|         continue;
+    179|       }
+    180|       expect(p.coordinates).toBeNull();
+       |                             ^
+    181|       expect(p.approach).toBeNull();
+    182|       expect(p.connectionStatus.reason.length).toBeGreaterThan(0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  api/_lib/winterRoute/skaftafellNetworkRoute.test.js > Skaftafell network > rejects invalid, excluded, foreign-family, identity-mismatch and same-place requests before upstream
+AssertionError: expected { error: 'invalid_option', …(1) } to deeply equal { error: 'unsupported', …(1) }
+
+- Expected
++ Received
+
+  {
+-   "error": "unsupported",
+-   "reason": "unsupported_pair",
++   "error": "invalid_option",
++   "field": "option",
+  }
+
+ ❯ api/_lib/winterRoute/skaftafellNetworkRoute.test.js:104:274
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  5 failed | 20 passed (25)
+      Tests  5 failed | 1670 passed (1675)
+   Start at  18:29:14
+   Duration  640.38s (transform 1.91s, setup 780ms, import 8.08s, tests 626.77s, environment 2.51s)
+

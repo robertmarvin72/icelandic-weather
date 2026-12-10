@@ -77,7 +77,9 @@ describe("Höfn network",()=>{
   {const r=res();await geometryHandler({method:'GET',query:{from:'hofn',to:'egilsstadir',option:'bad'}},r);expect(r.statusCode).toBe(400);}
   {const r=res();await geometryHandler({method:'GET',query:{from:'hofn',to:'egilsstadir',option:'hofn:akureyri:direct'}},r);expect(r.statusCode).toBe(200);expect(r.body.status).toBe('unsupported');expect(r.body.reason).toBe('option_outside_distance_limit');}
   {const r=res();await geometryHandler({method:'GET',query:{from:'hofn',to:'hofn'}},r);expect(r.statusCode).toBe(200);expect(r.body.status).toBe('unsupported');expect(r.body.selectedOption).toBeUndefined();}
-  for(const [from,to]of [['hofn','vik'],['vik','hofn'],['hofn','grindavik'],['hofn','hofn']]){const r=res();await dataHandler({method:'GET',query:{from,to,option:'hofn:x',geometryId:'x'}},r);expect(r.statusCode).toBe(400);expect(r.body).toEqual({error:'unsupported',reason:'unsupported_pair'});}
+  for(const [from,to]of [['hofn','hofn']]){const r=res();await dataHandler({method:'GET',query:{from,to,option:'hofn:x',geometryId:'x'}},r);expect(r.statusCode).toBe(400);expect(r.body).toEqual({error:'unsupported',reason:'unsupported_pair'});}
+  // Ticket #493 vik-network -- Vík (and Grindavík since its own round) are general network places with their own option families: a foreign-family option is a 400 invalid_option, never a supported route for this family.
+  for(const [from,to]of [['hofn','vik'],['vik','hofn'],['hofn','grindavik'],['grindavik','hofn']]){const r=res();await dataHandler({method:'GET',query:{from,to,option:'hofn:x',geometryId:'x'}},r);expect(r.statusCode).toBe(400);expect(r.body.error).toBe('invalid_option');}
   expect(fetch).not.toHaveBeenCalled();
  });
  it.each(pairs)("%s → %s: real geometry API, points, labels, seams, edges and global100km",async(from,to)=>{

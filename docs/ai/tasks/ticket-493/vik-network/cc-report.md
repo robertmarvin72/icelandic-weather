@@ -1,0 +1,38 @@
+# #493 — Vík: framkvæmdarskýrsla
+
+2026-12-10 · Jonesy sem framkvæmdaraðili samkvæmt beinni heimild eiganda („Þú tekur við framkvæmd #493 af Codex/Ripley …“). Innleiðing lokið; eigin úttekt, **ekki óháð Jonesy-review**. Eigandasamþykki á Víkurlotunni **ekki skráð** fyrr en eigandi staðfestir. Engin Git-aðgerð, deploy eða breyting á GitHub; #493 opið.
+
+## Niðurstaða
+
+Vík er almennur Frá/Til-staður við alla 56 aðra netstaði í báðar áttir: **112 áttir (111 nýjar) og 178 boðnar samsetningar**; kostir eru 54 IS/EN-leiðarheiti, öll endurnýtt úr núverandi þýðingum (engin ný texti). Styst leið sjálfgefin; ein global 100 km sía yfir heilar leiðir, engin tvítekin geometri. Dæmi (sjálfgefin leið): Reykjavík (Rauðavatn)→Vík 172,918 km / Vík→Reykjavík 172,995 km, Selfoss 127,893/127,933, Hvolsvöllur 79,690, Kirkjubæjarklaustur 70,704, Höfn 251,571, Grindavík 234,843/230,302, Hafnarfjörður 193,777, Kópavogur 189,545, Keflavík 231,398, KEF 233,782, Akureyri 543,526, Egilsstaðir 492,746; Þórshöfn tveir kostir (strönd 85 / Kaldakinn). Lengdir eru planarlengdir (EPSG:3057), ekki akstursvegalengd.
+
+## Source-gate (áður en appkóði var skrifaður)
+
+Samþykktur punktur 3849START, 63.41782798/−19.00028197 = bókstaflegur tier-2 hringhnútur: 3849 (OBJECTID 1257, IDBUTUR 801100037, v0 x 499985.9121 y 323611.5093, **native Z 6,3938**) = 23041 síðasti hnútur (OBJECTID 182, Z-placeholder 0), 0 mm. Owner-GeoJSON tier 0 sama hnit (3849 OBJECTID 4693, 23041 OBJECTID 3257); samþykkt WGS84 samsvarar vörpuðu native ≤3e-8°. Aðeins 3849/23041 snerta punktinn. **Engin ný gögn, brú, snap eða nýr staður þarf.** Hringsamsetning Reykjavík→Vík: 172.917,6 m / öfugt 172.995,2 m (n-skurður ≈1.108 km útilokaður af 100 km reglunni).
+
+## Gamli fastleiðar-adapterinn og samhæfni
+
+`raudavatn-vik` (routes.js/segments.js, P6-spápunktur 63.41954011/−19.00662528, 368,6 m frá nýja punktinum) endar **austar**: á 23041 v0, **610,09 m (tier-2 chord) / 622,58 m (tier-0 polylína) / „um 629 m“ í eldri south-connections-minnisblaði** austan við almenna Víkurpunktinn. Mismunurinn er skjalfestur og prófaður (vikEndpoint.vikLegacyFixedRouteEnd + próf), ekki falinn. Eftir Borgarnes-fordæminu: `"reykjavik-raudavatn|vik"` fjarlægt úr `WINTER_ROUTE_DIRECT_PAIRS` (nú tómt) svo Frá/Til-flæði Reykjavík↔Vík notar almenna Víkurleið (3849START í báðar áttir) og adapterinn yfirskrifar ekkert. **routeId `raudavatn-vik`, `WINTER_ROUTE_OPTIONS`-færslan, routes.js/segments.js og `/api/winter-route?routeId=raudavatn-vik` eru óbreytt** (api/winter-route.test.js PASS) — gamlir tenglar virka áfram með eigin gamla enda; þeir eru bara ekki lengur náðir úr Frá/Til-submit. Frontend les ekki from/to úr slóð (óbreytt frá #492), svo engin slóðarmeðhöndlun breytist. Fastleiðarkóðinn í WinterRoute.jsx er vísvitandi látinn standa; WinterRouteFixed/WinterRouteMap-próf prófa hann með test-only innspýtingu gamla pair-mappsins (útskýrt í skrám), ekki sem framleiðslustillingu.
+
+## Breytingar
+
+- Ný: `api/_lib/winterRoute/vikEndpoint.js` (staðfestir tier/3849/23041/IDBUTUR/Z/0 mm, punktur `vik-town-route`, `vikLegacyFixedRouteEnd`), `vikNetworkRoute.js` (`isVikPair` fyrir alla 56, valkostir `vik:*`; 51 fjarlægir staðir um `composeKopavogurRingCandidates` með Víkurenda; 5 staðbundnar keðjur Kópavogur/Hafnarfjörður/Keflavík/KEF/Grindavík um núverandi retained leggi + hringhluta að Vík, Ártúnsbil aðeins þegar farið er norður út úr staðbundna staðnum; global 100 km sía, geometri-dedup, `nupsstadur-route` falinn á Klaustur-pörum), `vikNetworkRoute.test.js` (148 próf).
+- Breytt (eingöngu útflutningur, engin hegðunarbreyting): `hafnarfjordurNetworkRoute.js` (+`hafnarfjordurLocalLeg`/`hafnarfjordurContextRegion`), `grindavikNetworkRoute.js` (+`grindavikContextRegion`).
+- Dispatch/auðkenni/skyndiminni: `api/winter-route-geometry.js` og `api/winter-route-data.js` (isVikPair, invalid_option-vörn, `vikVersion`, cacheKey `winter-route-data:vik:…`, spápunktar).
+- Frontend: `winterRoutePairClassification.js` (isVikPair/isValidVikOption/identity „vik“), `winterRouteGeometryResponse.js` (flokkun með `vikVersion`, `VIK_OPTION_LABEL_KEYS` sem varpar hverju `vik:*`-id á núverandi lykil), `WinterRoute.jsx` (innflutningur, kind-vörn, isVik/vikOption, data-eligibility), `winterRoutePlaces.js` (vik → almennur hópur; „Aðrir studdir staðir“ nú tómur og ekki birtur), `winterRouteRoutes.js` (tómt DIRECT_PAIRS).
+- Próf uppfærð vísvitandi: Vík var þekktur-en-ókortlagður fixture í geometry/data/geometryResponse/pairParity/places/Fixed/Map/WinterRoute-prófum; nú gildir Vík sem studdur staður (selfoss→vik `geometry_only` með `vikVersion`), vik→vik er áfram `unsupported`, **óþekkt id skilar áfram 400**. Fjögur data-próf og þrjú family-próf (Höfn/Klaustur/Skaftafell) notuðu `keflavik`/`grindavik` sem óstudda fixture og féllu **áður en þessi lota hófst** (Keflavíkur-/Grindavíkurloturnar gerðu þau studd); leiðrétt: same-place-fixture eða `invalid_option` fyrir foreign-family. `places.test.js` mengi valinna staða vantaði `keflavik` (féll einnig fyrir lotuna); bætt við. Engin ný gagnaveita, dependency, ETA, ferja eða nýr staður.
+
+## Sannprófun
+
+- Fyrst ein raunveruleg tenging end-to-end (Reykjavík↔Vík og fleiri, vik-try probe), síðan **allar 112 áttir** (`evidence/measure.mjs` → `matrix.json`): 178 kostir (68 áttir með 1, 36 með 2, 4 með 3, 2 með 6, 2 með 7), öll samskeyti ≤2,549 mm nema heimiluð bil (16,568/21,852/34,193/16,952 m) á 10 leiðum; öll leið byrjar/endar á `vik-town-route` og á samþykkta native punktinum; stærsta bil milli spápunkta 158,822 km (óbreytt net).
+- `vikNetworkRoute.test.js`: **148 próf PASS** (3849START/native Z/WGS84, gamli endinn aðgreindur, 112 áttir flokkaðar báðum megin, óþekkt/same-place útilokað, Reykjavík↔Vík báðar áttir, 112 pör með raunverulegum geometry API + client-flokkun + heiti + global 100 km + samskeyti + engin endurtekin vegbrún + punktar í geometri, 30 merkt veður/cache próf í báðar áttir og báðar beiðniraðir, lokaður kafli, invalid/excluded/mismatch án upstream).
+- Parity: frontend/backend `isVikPair` samræmt á öllum pörum; **57 UI-staðir, 3192/3192 áttir studdar, 0 óstuddar**; staðalisti 5+6+0+46 = 57.
+- `evidence/regression.json` + `regression-batched.log`: **5990 samsetningar í 41 fjölskyldum (5812 + 178 Grindavík)** með sömu geometryId/lengdum/pointIds (og default/boðnir kostir þar sem baseline geymir þá); baseline ekki endurmælt. Selection-integrity: 52 selections / 56 valin hnit óbreytt (`selection-integrity.json`).
+- Focused (`evidence/focused.log`, 25 skrár, 1675 próf): fimm fall (Grindavík-próf vantaði skrá úr sandbox-samstillingu, þrjú family-próf, places) — lagfærð; endurkeyrsla á þeim (`vt5`/Höfn-Klaustur-Skaftafell) PASS. Engin fullsvíta/coverage, engin timeout-hækkun.
+- Lint (`lint.log`) exit 0, production build (`build.log`) exit 0.
+- Chromium (`browser-check.mjs`, `browser-results.json`, PNG skoðaðar): IS360 Reykjavík (Rauðavatn)→Vík og EN1280 Vík→Þórshöfn PASS — raunverulegir handlers, **stubbuð** upstream gögn, ytri kortflísar lokaðar; kort, tímasleði, valkostaskipti (tveir kostir), víxlun, same-place án API, ekkert lárétt flæði, Vík-lokun sýnileg.
+- **Raunverulegt localhost með raunverulegu upstream og production voru EKKI prófuð** (sandbox hefur hvorki `vercel dev` né veðurlykla).
+
+## Takmarkanir og afhending
+
+Punktspá er ekki samfelld veðurþekja; stærsta bil 158,822 km er sýnt heiðarlega. `DrivingAccess: UNVERIFIED`; geometry-stuðningur er ekki staðfest opnun eða akstursheimild; engin ETA, öryggisráðlegging, ferja eða nýr staður. Af canonical 56 eru nú **allir almennir** (+ Flókalundur utan 56 = 57 almennir netstaðir, 57 UI-staðir). **#493 helst opið**; sérstök lokayfirferð miðans kemur eftir samþykkta Víkurlotu. Ekkert stage/commit/push/deploy framkvæmt.

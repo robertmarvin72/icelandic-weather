@@ -4,21 +4,31 @@ Task: ticket-493
 Stage: CLOSED
 
 Task directory:
-docs/ai/tasks/ticket-493/grindavik-network/
+docs/ai/tasks/ticket-493/vik-network/
 
 Prompt review:
-docs/ai/tasks/ticket-493/grindavik-network/prompt-review.md
+docs/ai/tasks/ticket-493/vik-network/prompt-review.md
 
 Approved prompt:
-docs/ai/tasks/ticket-493/grindavik-network/approved-prompt-v1.md
+docs/ai/tasks/ticket-493/vik-network/approved-prompt-v1.md
 
 CC report:
-docs/ai/tasks/ticket-493/grindavik-network/cc-report.md
+docs/ai/tasks/ticket-493/vik-network/cc-report.md
 
 Result review:
-docs/ai/tasks/ticket-493/grindavik-network/result-review.md
+docs/ai/tasks/ticket-493/vik-network/result-review.md
 
 ## Current handoff
+
+2026-12-10: Vík eigin lokaúttekt PASS/CLOSED undirlotu (Jonesy, eiganda-úthlutað framkvæmdarhlutverk; **ekki óháð Jonesy-review**); **eigandasamþykki ekki skráð** fyrr en eigandi staðfestir. 112 áttir/178 kostir (54 endurnýttir IS/EN-textar), 3849START (63.41782798/−19.00028197, tier-2 hnútur 3849/23041, nativeZ 6,3938) óbreyttur og ekki færður á gamla fastleiðarendann (610,09 m tier-2 / 622,58 m tier-0 / „um 629 m“ austar, skjalfest). Gamla `reykjavik-raudavatn|vik`-parið fjarlægt úr DIRECT_PAIRS (Borgarnes-fordæmi); routeId `raudavatn-vik` og `/api/winter-route?routeId=raudavatn-vik` óbreytt. 148 Víkurpróf + focused 25 skrár PASS eftir leiðréttingu átta eldri falla (Keflavík/Grindavík-fixtures), regression 5990/5990 í 41 fjölskyldum, parity 57 UI/3192/3192, 52 selections/56 hnit óbreytt, lint/build exit 0, IS360/EN1280 Chromium (stubbað upstream) PASS. Raunverulegt localhost með upstream og production ekki prófað. Ekkert stage/commit/push/deploy/GitHub; #493 opið; sérstök lokayfirferð miðans kemur eftir samþykkta Víkurlotu. Sjá vik-network/{cc-report,result-review}.md.
+
+2026-12-10: Vík CC_COMPLETE (Jonesy í eiganda-úthlutuðu hlutverki). Sjá vik-network/cc-report.md; eigin lokaúttekt í vik-network/result-review.md.
+
+2026-12-10: Vík CC_IN_PROGRESS. Source-gate PASS án hindrunar: 3849START=23041END bókstaflega (0 mm), IDBUTUR 801100037, tier 2, nativeZ 6,3938; engin ný metratenging/brú/snap. Framkvæmd samkvæmt vik-network/approved-prompt-v1.md.
+
+2026-12-10: Vík READY_FOR_CC. Eigandi: „Þú tekur við framkvæmd #493 af Codex/Ripley. Næsta afmarkaða lota er almenn tenging Víkur.“ — heimilar Jonesy að undirbúa, innleiða og skrifa eigin lokaúttekt án þess að bíða eftir CC eða nýrri heimild (framkvæmdarhlutverk, ekki Jonesy-review, ekki óháð). approved-prompt-v1.md skrifað með heimildartexta og hlutverkaskiptum.
+
+2026-12-10: Eigandi staðfesti Grindavík: „Virkar. Gefðu mér commit message.“ Samþykki skráð í Grindavíkurskjölum og yfirliti; undirlotan helst CLOSED og er tilbúin fyrir commit hjá eiganda.
 
 2026-12-10: Grindavík eigin lokaúttekt PASS/CLOSED undirlotu; Codex/Ripley samkvæmt beinni eigandaheimild, ekki óháð Jonesy-review.110áttir/178kostir/52IS-EN-heiti;53459STARTóbreytt,literal43/41mót,engin nýmetratengibrú.832aðskilin focusedpróf í9skrámPASS,23áhættuprófPASS,5812eldri samsetningar í40fjölskyldumóbreytt. Lint/build/IS360-EN1280Chromium meðhermdriLOKAD-framsetningu/raunlocalhost meðveðri-færðPASS. DrivingAccessUNVERIFIED; geometryfullyrðirekkiopiðaðgengi.57UI/56almennir;canonical55almennir,Víkfixed,enginnstaðurutanUI+Flókalundurutan56.3192/3081studd/111óstuddVíkpör.52selections/56valinhnitóbreytt. Eigandaprófun Grindavíkur-framkvæmdar bíður. Næst almenn Víkurtenging oglokayfirferð,ekki hafiðsjálfvirkt. #493opið;ekkertstage/commit/push/deploy/GitHub.
 

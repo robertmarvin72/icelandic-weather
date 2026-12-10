@@ -1,6 +1,6 @@
 # #493 — Grindavík: eigin lokaúttekt
 
-2026-12-10 · **PASS — afmörkuð Grindavíkurlota.** Codex/Ripley framkvæmdi og yfirfór samkvæmt beinni eigandaheimild. Ekki óháð Jonesy-review. Eigandaprófun framkvæmdar bíður; #493 opið.
+2026-12-10 · **PASS — afmörkuð Grindavíkurlota.** Codex/Ripley framkvæmdi og yfirfór samkvæmt beinni eigandaheimild. Ekki óháð Jonesy-review. Eigandi staðfesti Grindavíkurlotuna: „Virkar. Gefðu mér commit message.“ (2026-12-10); samþykki skráð. #493 opið.
 
 Approved-v1, source-probe, retained-keðjur, API/frontend tengingar og próf yfirfarin.53459START=2972END og samþykkt WGS84 óbreytt. Öll8rampamót literal, engin ný metratengibrú. Að-/fráreinar eru afmörkuð INFERRED_UNVERIFIED MVP-stefna, ekki opinber lögleg akstursheimild. Hringtorg27843/28162forward og raw51203circle-overlap ekki traversaður semboth. Loader og8beinar áttir prófa þessa stefnu og source-röð sérstaklega. Enginn citykrókur á Keflavíkur-/KEF-pörum. Fyrri Keflavíkur-/höfuðborgarsamskeyti óbreytt, eingöngu endurnýtt.
 
@@ -12,4 +12,4 @@ Chromium IS360/EN1280 PASS með raunhandlers/stubupstream og hermdri lokun; bá�
 
 Engin demonstrated MVP-hindrun fannst. DrivingAccessUNVERIFIED, punktspá/planarlengdir og fyrri gagnagöt standa; maxnýttpunktabil158,822km sýnt íUI. Engin ný dependency/provider/framework/gating/scoring/payment eða Víkurtenging.57UI/56almennir,canonical55almennir,Víkfixed+Flókalundurutan56.3192/3081studd/111óstuddVíkpör.
 
-Undirlota CLOSED merkir framkvæmd/eigin úttekt lokið, ekki lokun #493 eða eigandasamþykki lokaniðurstöðu. Næst handprófun í viðmóti: Grindavík↔Keflavík/KEF, ↔Hafnarfjörður og ↔Egilsstaðir (norður/suður). Almenn Víkurtenging bíður næstu sérstöku lotu. Ekkert stage/commit/push/deploy/GitHub.
+Undirlota CLOSED merkir framkvæmd/eigin úttekt lokið, ekki lokun #493 (eigandasamþykki framkvæmdar er skráð, sjá ofan). Næst handprófun í viðmóti: Grindavík↔Keflavík/KEF, ↔Hafnarfjörður og ↔Egilsstaðir (norður/suður). Almenn Víkurtenging bíður næstu sérstöku lotu. Ekkert stage/commit/push/deploy/GitHub.

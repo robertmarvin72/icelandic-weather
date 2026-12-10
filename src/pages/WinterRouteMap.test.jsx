@@ -17,6 +17,25 @@ import { translations } from "../i18n/translations";
 import { WINTER_ROUTE_OPTIONS } from "../lib/winterRouteRoutes";
 import { __forwardWgs84ToEpsg3057ForTests } from "../lib/winterRouteProjection";
 
+// Ticket #493 vik-network -- Reykjavík<->Vík now goes through the general
+// Vík layer, so the choose-flow has NO direct (fixed-route) pair any more
+// (WINTER_ROUTE_DIRECT_PAIRS is empty). The legacy fixed-route adapter
+// code in WinterRoute.jsx (runFixedRequest / validFixedRouteData / retry)
+// is deliberately kept, and this file keeps testing it by injecting the
+// former pair map through the module boundary. This is a test-only
+// injection of the OLD behaviour, not the production configuration; the
+// production wiring (empty map, general Vík pairs) is covered in
+// api/_lib/winterRoute/vikNetworkRoute.test.js and the pair-parity tests.
+vi.mock("../lib/winterRouteRoutes", async (importOriginal) => {
+  const actual = await importOriginal();
+  const legacyPairs = { "reykjavik-raudavatn|vik": "raudavatn-vik" };
+  return {
+    ...actual,
+    WINTER_ROUTE_DIRECT_PAIRS: legacyPairs,
+    resolveDirectPairRouteId: (from, to) => legacyPairs[`${from}|${to}`] ?? null,
+  };
+});
+
 vi.mock("react-helmet-async", () => ({
   Helmet: ({ children }) => <>{children}</>,
 }));

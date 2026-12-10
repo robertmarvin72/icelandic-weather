@@ -79,9 +79,15 @@ export function expectedIdButurOrderForRoute(routeId) {
 // the legacy `/api/winter-route?routeId=raudavatn-borgarnes` entrypoint
 // still works, it is simply no longer reached from the choose-flow's own
 // Frá/Til submit.
-export const WINTER_ROUTE_DIRECT_PAIRS = {
-  "reykjavik-raudavatn|vik": "raudavatn-vik",
-};
+// Ticket #493 vik-network -- "reykjavik-raudavatn|vik" REMOVED, same as
+// Borgarnes above: Reykjavík<->Vík (and every other Vík pair) now goes
+// through the general geometry resolver (vikNetworkRoute.js), whose Vík
+// point is the approved 3849START access point. The `raudavatn-vik` routeId
+// itself is NOT deleted: the legacy `/api/winter-route?routeId=raudavatn-vik`
+// entrypoint still works with its own fixed-route end (about 610-629 m east
+// of the general Vík point), it is simply no longer reached from the
+// choose-flow's Frá/Til submit.
+export const WINTER_ROUTE_DIRECT_PAIRS = {};
 
 export function resolveDirectPairRouteId(from, to) {
   return WINTER_ROUTE_DIRECT_PAIRS[`${from}|${to}`] ?? null;

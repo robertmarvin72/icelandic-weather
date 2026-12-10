@@ -1,3 +1,5 @@
+import {isVikPair, isValidVikOption} from "./winterRoutePairClassification";
+import {isVikPair as backendIsVikPair, isValidVikOption as backendIsValidVikOption} from "../../api/_lib/winterRoute/vikNetworkRoute.js";
 import {isGrindavikPair} from "./winterRoutePairClassification";
 import {isKefPair} from "./winterRoutePairClassification";
 import {isKeflavikPair} from "./winterRoutePairClassification";
@@ -98,6 +100,7 @@ function frontendEligible(from, to) {
 // `frontendEligible` itself never recognized this exact pair before
 // #493).
 function supportedAnyLayer(from, to) {
+  if(isVikPair(from,to)) return true;
   if(isGrindavikPair(from,to)) return true;
   if(isKefPair(from,to)) return true;
   if(isKeflavikPair(from,to)) return true;
@@ -338,37 +341,44 @@ describe("Ticket #493, borgarnes-network -- Borgarnes added to the mixed ring<->
 // entirely separately from the old classification layer above. Narrowed
 // by ticket #493 borgarnes-network P4 to `vik` only -- Borgarnes moved to
 // its own general layer, tested in the next describe block below.
-describe("Ticket #492, direct-flow -- the one remaining fixed-route-adapter direction, a separate layer", () => {
-  it("has exactly one direction, reykjavik-raudavatn -> vik", () => {
-    expect(Object.keys(WINTER_ROUTE_DIRECT_PAIRS)).toHaveLength(1);
-    expect(resolveDirectPairRouteId("reykjavik-raudavatn", "vik")).toBe("raudavatn-vik");
-    // Ticket #493 borgarnes-network P4 -- removed from this layer.
+describe("Ticket #493 vik-network -- no fixed-route-adapter direction remains; Vík is a general network place", () => {
+  it("has no direct (fixed-route) pair left: Reykjavík<->Vík resolves through the general Vík layer", () => {
+    expect(Object.keys(WINTER_ROUTE_DIRECT_PAIRS)).toHaveLength(0);
+    expect(resolveDirectPairRouteId("reykjavik-raudavatn", "vik")).toBeNull();
     expect(resolveDirectPairRouteId("reykjavik-raudavatn", "borgarnes")).toBeNull();
+    expect(isVikPair("reykjavik-raudavatn", "vik")).toBe(true);
+    expect(isVikPair("vik", "reykjavik-raudavatn")).toBe(true);
   });
 
-  it("the fixed direction is NOT ALSO claimed by the old geometry/data classification layer (no double-layer overlap)", () => {
-    expect(frontendEligible("reykjavik-raudavatn", "vik")).toBe(false);
-    expect(backendEligible("reykjavik-raudavatn", "vik")).toBe(false);
-  });
-
-  it("the reverse direction and every other combination involving vik/borgarnes resolve to null (never an invented reversal or wildcard)", () => {
-    const negatives = [
-      ["vik", "reykjavik-raudavatn"],
-      ["borgarnes", "reykjavik-raudavatn"],
-      ["vik", "borgarnes"],
-      ["borgarnes", "vik"],
-      ["hella", "vik"],
-      ["selfoss", "vik"],
-      ["borgarnes", "hella"],
-      ["budardalur", "vik"],
-      ["vik", "vik"],
-      ["borgarnes", "borgarnes"],
-    ];
-    for (const [a, b] of negatives) {
-      expect(resolveDirectPairRouteId(a, b)).toBeNull();
-      // and not accidentally picked up by the old layer either.
-      expect(frontendEligible(a, b)).toBe(false);
+  it("Vík pairs are claimed by exactly the Vík layer in both directions (112 directions), never by the old classification layer", () => {
+    let vik = 0;
+    for (const other of ALL_PLACES.filter((id) => id !== "vik")) {
+      for (const [from, to] of [["vik", other], [other, "vik"]]) {
+        expect(isVikPair(from, to)).toBe(true);
+        expect(backendIsVikPair(from, to)).toBe(true);
+        expect(frontendEligible(from, to)).toBe(false);
+        expect(backendEligible(from, to)).toBe(false);
+        vik += 1;
+      }
     }
+    expect(vik).toBe(112);
+    expect(isVikPair("vik", "vik")).toBe(false);
+    expect(backendIsVikPair("vik", "vik")).toBe(false);
+  });
+
+  it("every former fixed-route combination resolves to null (never an invented reversal or wildcard)", () => {
+    for (const [a, b] of [["reykjavik-raudavatn", "vik"], ["vik", "reykjavik-raudavatn"], ["borgarnes", "vik"], ["vik", "borgarnes"], ["hella", "vik"], ["selfoss", "vik"], ["vik", "vik"], ["borgarnes", "borgarnes"]]) {
+      expect(resolveDirectPairRouteId(a, b)).toBeNull();
+    }
+  });
+
+  it("frontend and backend agree on every ordered pair and on the option-id shape", () => {
+    for (const from of ALL_PLACES) for (const to of ALL_PLACES) expect(isVikPair(from, to)).toBe(backendIsVikPair(from, to));
+    for (const option of ["vik:hofn:uncut", "vik:akureyri:via-akureyri", "grindavik:hofn:uncut", "vik:", "vik", "", null, undefined, 3]) {
+      expect(isValidVikOption(option)).toBe(backendIsValidVikOption(option));
+    }
+    expect(isValidVikOption("vik:hofn:uncut")).toBe(true);
+    expect(isValidVikOption("grindavik:hofn:uncut")).toBe(false);
   });
 });
 
@@ -475,7 +485,7 @@ describe("Ticket #492, direct-flow -- combined total across all 57 places (deriv
     expect(ALL_PLACES).toHaveLength(57);
   });
 
-  it("3192 directional pairs total, 3081 supported including 80 Fáskrúðsfjörður, 82 Djúpivogur, 84 Höfn, 86 Kirkjubæjarklaustur 88 Skaftafell 90 Hvolsvöllur 92 Hveragerði 94 Þorlákshöfn 96 Flúðir 98 Laugarvatn 100 Mosfellsbær 102 Kópavogur and 104 Hafnarfjörður directions, 111 unsupported", () => {
+  it("3192 directional pairs total, 3192 supported (all, ticket #493 vik-network; no unsupported general combination left) including 80 Fáskrúðsfjörður, 82 Djúpivogur, 84 Höfn, 86 Kirkjubæjarklaustur 88 Skaftafell 90 Hvolsvöllur 92 Hveragerði 94 Þorlákshöfn 96 Flúðir 98 Laugarvatn 100 Mosfellsbær 102 Kópavogur and 104 Hafnarfjörður directions, 111 unsupported", () => {
     // Ticket #493 akranes-network -- adding the 14th place (Akranes)
     // adds 26 new ordered pairs (13 other places x 2 directions); 24 of
     // them are newly supported (12 ring/Borgarnes + 12 Westfjords
@@ -491,7 +501,7 @@ describe("Ticket #492, direct-flow -- combined total across all 57 places (deriv
       }
     }
     expect(total).toBe(3192);
-    expect(supported).toBe(3081);
-    expect(total - supported).toBe(111);
+    expect(supported).toBe(3192);
+    expect(total - supported).toBe(0);
   });
 });

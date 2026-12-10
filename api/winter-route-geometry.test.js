@@ -116,32 +116,44 @@ describe("GET /api/winter-route-geometry -- method/param validation", () => {
   });
 });
 
-describe("GET /api/winter-route-geometry -- known-but-unmapped places (51/56)", () => {
-  it("200 unsupported/endpoint_mapping_unavailable for a known place outside the 5-pilot mapping", async () => {
+describe("GET /api/winter-route-geometry -- Vík network pairs and same-place/unknown ids (ticket #493 vik-network)", () => {
+  // Ticket #493 vik-network -- Vík was the last known-but-unmapped place
+  // (it used to be this describe's fixture for 200 unsupported). It is now
+  // a general network place; every other id still 400s as unknown and a
+  // same-place request stays unsupported (never a fabricated same_place).
+  it("selfoss -> vik is geometry_only with the Vík identity (no longer endpoint_mapping_unavailable)", async () => {
     const res = makeRes();
     await handler(makeReq("GET", { from: "selfoss", to: "vik" }), res);
     expect(res.statusCode).toBe(200);
-    expect(res.body.status).toBe("unsupported");
-    expect(res.body.reason).toBe("endpoint_mapping_unavailable");
+    expect(res.body.status).toBe("geometry_only");
     expect(res.body.drivingAccess).toBe("UNVERIFIED");
     expect(res.body.from).toBe("selfoss");
     expect(res.body.to).toBe("vik");
+    expect(typeof res.body.vikVersion).toBe("string");
+    expect(res.body.selectedOption).toMatch(/^vik:/);
   });
 
-  it("vik (outside the general geometry mapping) is also unsupported/endpoint_mapping_unavailable, not a 400", async () => {
+  it("vik -> selfoss is geometry_only too", async () => {
     const res = makeRes();
     await handler(makeReq("GET", { from: "vik", to: "selfoss" }), res);
     expect(res.statusCode).toBe(200);
-    expect(res.body.status).toBe("unsupported");
-    expect(res.body.reason).toBe("endpoint_mapping_unavailable");
+    expect(res.body.status).toBe("geometry_only");
+    expect(typeof res.body.vikVersion).toBe("string");
   });
 
-  it("P6: same known-but-unmapped id (vik->vik) is unsupported, never a fabricated same_place", async () => {
+  it("P6: same id (vik->vik) is unsupported, never a fabricated same_place", async () => {
     const res = makeRes();
     await handler(makeReq("GET", { from: "vik", to: "vik" }), res);
     expect(res.statusCode).toBe(200);
     expect(res.body.status).toBe("unsupported");
     expect(res.body.reason).toBe("endpoint_mapping_unavailable");
+  });
+
+  it("an unknown place id still returns 400 unknown_place_id (not a 200 unsupported)", async () => {
+    const res = makeRes();
+    await handler(makeReq("GET", { from: "vik", to: "atlantis" }), res);
+    expect(res.statusCode).toBe(400);
+    expect(res.body.error).toBe("unknown_place_id");
   });
 });
 
@@ -723,8 +735,8 @@ describe("GET /api/winter-route-geometry -- Westfjords entry (junction-1-60-baul
     const resUnmapped = makeRes();
     await handler(makeReq("GET", { from: "selfoss", to: "vik" }), resUnmapped);
     expect(resUnmapped.statusCode).toBe(200);
-    expect(resUnmapped.body.status).toBe("unsupported");
-    expect(resUnmapped.body.reason).toBe("endpoint_mapping_unavailable");
+    expect(resUnmapped.body.status).toBe("geometry_only");
+    expect(typeof resUnmapped.body.vikVersion).toBe("string");
 
     const resUnknown = makeRes();
     await handler(makeReq("GET", { from: "budardalur", to: "atlantis" }), resUnknown);
@@ -811,8 +823,8 @@ describe("GET /api/winter-route-geometry -- Westfjords Búðardalur<->Flókalund
     const resUnmapped = makeRes();
     await handler(makeReq("GET", { from: "selfoss", to: "vik" }), resUnmapped);
     expect(resUnmapped.statusCode).toBe(200);
-    expect(resUnmapped.body.status).toBe("unsupported");
-    expect(resUnmapped.body.reason).toBe("endpoint_mapping_unavailable");
+    expect(resUnmapped.body.status).toBe("geometry_only");
+    expect(typeof resUnmapped.body.vikVersion).toBe("string");
 
     const resUnknown = makeRes();
     await handler(makeReq("GET", { from: "budardalur", to: "atlantis" }), resUnknown);
@@ -921,8 +933,8 @@ describe("GET /api/winter-route-geometry -- Westfjords Flókalundur<->Ísafjör�
     const resUnmapped = makeRes();
     await handler(makeReq("GET", { from: "selfoss", to: "vik" }), resUnmapped);
     expect(resUnmapped.statusCode).toBe(200);
-    expect(resUnmapped.body.status).toBe("unsupported");
-    expect(resUnmapped.body.reason).toBe("endpoint_mapping_unavailable");
+    expect(resUnmapped.body.status).toBe("geometry_only");
+    expect(typeof resUnmapped.body.vikVersion).toBe("string");
 
     const resUnknown = makeRes();
     await handler(makeReq("GET", { from: "budardalur", to: "atlantis" }), resUnknown);
@@ -1037,8 +1049,8 @@ describe("GET /api/winter-route-geometry -- Westfjords Ísafjörður<->Hólmaví
     const resUnmapped = makeRes();
     await handler(makeReq("GET", { from: "selfoss", to: "vik" }), resUnmapped);
     expect(resUnmapped.statusCode).toBe(200);
-    expect(resUnmapped.body.status).toBe("unsupported");
-    expect(resUnmapped.body.reason).toBe("endpoint_mapping_unavailable");
+    expect(resUnmapped.body.status).toBe("geometry_only");
+    expect(typeof resUnmapped.body.vikVersion).toBe("string");
 
     const resUnknown = makeRes();
     await handler(makeReq("GET", { from: "budardalur", to: "atlantis" }), resUnknown);
@@ -1150,8 +1162,8 @@ describe("GET /api/winter-route-geometry -- Westfjords Hólmavík<->junction-1-6
     const resUnmapped = makeRes();
     await handler(makeReq("GET", { from: "selfoss", to: "vik" }), resUnmapped);
     expect(resUnmapped.statusCode).toBe(200);
-    expect(resUnmapped.body.status).toBe("unsupported");
-    expect(resUnmapped.body.reason).toBe("endpoint_mapping_unavailable");
+    expect(resUnmapped.body.status).toBe("geometry_only");
+    expect(typeof resUnmapped.body.vikVersion).toBe("string");
 
     const resUnknown = makeRes();
     await handler(makeReq("GET", { from: "budardalur", to: "atlantis" }), resUnknown);
@@ -1268,8 +1280,8 @@ describe("GET /api/winter-route-geometry -- Westfjords Hólmavík<->junction-60-
     const resUnmapped = makeRes();
     await handler(makeReq("GET", { from: "selfoss", to: "vik" }), resUnmapped);
     expect(resUnmapped.statusCode).toBe(200);
-    expect(resUnmapped.body.status).toBe("unsupported");
-    expect(resUnmapped.body.reason).toBe("endpoint_mapping_unavailable");
+    expect(resUnmapped.body.status).toBe("geometry_only");
+    expect(typeof resUnmapped.body.vikVersion).toBe("string");
 
     const resUnknown = makeRes();
     await handler(makeReq("GET", { from: "budardalur", to: "atlantis" }), resUnknown);
@@ -1390,8 +1402,8 @@ describe("GET /api/winter-route-geometry -- Westfjords Flókalundur<->Patreksfj�
     const resUnmapped = makeRes();
     await handler(makeReq("GET", { from: "selfoss", to: "vik" }), resUnmapped);
     expect(resUnmapped.statusCode).toBe(200);
-    expect(resUnmapped.body.status).toBe("unsupported");
-    expect(resUnmapped.body.reason).toBe("endpoint_mapping_unavailable");
+    expect(resUnmapped.body.status).toBe("geometry_only");
+    expect(typeof resUnmapped.body.vikVersion).toBe("string");
 
     const resUnknown = makeRes();
     await handler(makeReq("GET", { from: "budardalur", to: "atlantis" }), resUnknown);
@@ -1455,8 +1467,8 @@ describe("GET /api/winter-route-geometry -- Westfjords Patreksfjörður<->Tálkn
     const resUnmapped = makeRes();
     await handler(makeReq("GET", { from: "talknafjordur", to: "vik" }), resUnmapped);
     expect(resUnmapped.statusCode).toBe(200);
-    expect(resUnmapped.body.status).toBe("unsupported");
-    expect(resUnmapped.body.reason).toBe("endpoint_mapping_unavailable");
+    expect(resUnmapped.body.status).toBe("geometry_only");
+    expect(typeof resUnmapped.body.vikVersion).toBe("string");
 
     // talknafjordur<->hella is now a real mixed ring<->Westfjords pair
     // (ticket #493 network-connection), handled by its own separate branch.
@@ -1544,8 +1556,8 @@ describe("GET /api/winter-route-geometry -- Westfjords Patreksfjörður<->Tálkn
     const resUnmapped = makeRes();
     await handler(makeReq("GET", { from: "selfoss", to: "vik" }), resUnmapped);
     expect(resUnmapped.statusCode).toBe(200);
-    expect(resUnmapped.body.status).toBe("unsupported");
-    expect(resUnmapped.body.reason).toBe("endpoint_mapping_unavailable");
+    expect(resUnmapped.body.status).toBe("geometry_only");
+    expect(typeof resUnmapped.body.vikVersion).toBe("string");
 
     const resUnknown = makeRes();
     await handler(makeReq("GET", { from: "budardalur", to: "atlantis" }), resUnknown);
@@ -1956,12 +1968,12 @@ describe("GET /api/winter-route-geometry -- Borgarnes<->ring-place pairs (ticket
     expect(res.body.reason).toBe("endpoint_mapping_unavailable");
   });
 
-  it("borgarnes<->vik is untouched by this branch (neither place's own pair layer claims it)", async () => {
+  it("borgarnes<->vik is claimed by the Vík network layer, not by Borgarnes's own pair layer (ticket #493 vik-network)", async () => {
     const res = makeRes();
     await handler(makeReq("GET", { from: "borgarnes", to: "vik" }), res);
     expect(res.statusCode).toBe(200);
-    expect(res.body.status).toBe("unsupported");
-    expect(res.body.reason).toBe("endpoint_mapping_unavailable");
+    expect(res.body.status).toBe("geometry_only");
+    expect(typeof res.body.vikVersion).toBe("string");
   });
 });
 
@@ -2024,11 +2036,11 @@ describe("GET /api/winter-route-geometry -- Akranes<->(ring+Borgarnes+Westfjords
     expect(res.body.reason).toBe("endpoint_mapping_unavailable");
   });
 
-  it("akranes<->vik is untouched by this branch (neither place's own pair layer claims it)", async () => {
+  it("akranes<->vik is claimed by the Vík network layer, not by Akranes's own pair layer (ticket #493 vik-network)", async () => {
     const res = makeRes();
     await handler(makeReq("GET", { from: "akranes", to: "vik" }), res);
     expect(res.statusCode).toBe(200);
-    expect(res.body.status).toBe("unsupported");
-    expect(res.body.reason).toBe("endpoint_mapping_unavailable");
+    expect(res.body.status).toBe("geometry_only");
+    expect(typeof res.body.vikVersion).toBe("string");
   });
 });

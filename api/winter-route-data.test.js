@@ -110,7 +110,7 @@ describe("GET /api/winter-route-data", () => {
     // Ticket #493 network-connection -- budardalur<->selfoss is now a real
     // (single-option) mixed ring<->Westfjords pair, so this generic
     // negative probe uses a place with no geometry mapping at all instead.
-    await handler(makeReq("GET", { from: "budardalur", to: "keflavik", geometryId: "x" }), res);
+    await handler(makeReq("GET", { from: "budardalur", to: "budardalur", geometryId: "x" }), res);
     expect(res.statusCode).toBe(400);
     expect(res.body.error).toBe("unsupported");
   });
@@ -457,8 +457,8 @@ describe("GET /api/winter-route-data — westfjords-batch pairs", () => {
   it("400 unsupported for a pair outside the allowlist (e.g. svinadalur-only ids aren't place ids, or ring-pilot ids)", async () => {
     const res = makeRes();
     // Ticket #493 network-connection -- budardalur<->selfoss is now a real
-    // mixed ring<->Westfjords pair; probe with a genuinely unmapped place.
-    await handler(makeReq("GET", { from: "budardalur", to: "keflavik", geometryId: "x" }), res);
+    // mixed ring<->Westfjords pair; probe with a same-place request (no place is unmapped any more).
+    await handler(makeReq("GET", { from: "budardalur", to: "budardalur", geometryId: "x" }), res);
     expect(res.statusCode).toBe(400);
     expect(res.body.error).toBe("unsupported");
   });
@@ -688,7 +688,7 @@ describe("GET /api/winter-route-data — westfjords-completion pairs (isafjordur
     const res2 = makeRes();
     // Ticket #493 network-connection -- isafjordur<->egilsstadir is now a
     // real mixed ring<->Westfjords pair; probe with an unmapped place.
-    await handler(makeReq("GET", { from: "isafjordur", to: "keflavik", geometryId: "x" }), res2);
+    await handler(makeReq("GET", { from: "isafjordur", to: "isafjordur", geometryId: "x" }), res2);
     expect(res2.statusCode).toBe(400);
     expect(res2.body.error).toBe("unsupported");
   });
@@ -1505,7 +1505,7 @@ describe("GET /api/winter-route-data — reykjavik-raudavatn<->budardalur (bridg
 
   it("regression: a genuinely unsupported pair still gets 400 unsupported_pair as before -- selfoss<->budardalur is now a real (single-option) mixed pair (ticket #493 network-connection), so this probe uses an unmapped place instead", async () => {
     const res = makeRes();
-    await handler(makeReq("GET", { from: "selfoss", to: "keflavik", geometryId: "whatever" }), res);
+    await handler(makeReq("GET", { from: "selfoss", to: "selfoss", geometryId: "whatever" }), res);
     expect(res.statusCode).toBe(400);
     expect(res.body.error).toBe("unsupported");
     expect(res.body.reason).toBe("unsupported_pair");
@@ -1916,11 +1916,12 @@ describe("GET /api/winter-route-data — Akranes<->(ring+Borgarnes+Westfjords) p
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
-  it("akranes<->vik stays unsupported (untouched by this branch)", async () => {
+  it("akranes<->vik is claimed by the Vík layer (option required), no longer unsupported (ticket #493 vik-network)", async () => {
     const res = makeRes();
     await handler(makeReq("GET", { from: "akranes", to: "vik", geometryId: "x" }), res);
+    // Ticket #493 vik-network -- akranes<->vik is now a general Vík pair:
+    // an option is required (400 invalid_option) before any network call.
     expect(res.statusCode).toBe(400);
-    expect(res.body.error).toBe("unsupported");
-    expect(res.body.reason).toBe("unsupported_pair");
+    expect(res.body.error).toBe("invalid_option");
   });
 });

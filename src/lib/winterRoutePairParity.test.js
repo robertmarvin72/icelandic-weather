@@ -41,9 +41,12 @@ describe("Ticket #492, direct-flow, C1/C3 — fixed-route point-id/idButur order
   // pointIdOrder/idButurOrder parity tests above) and still resolvable
   // via `/api/winter-route?routeId=raudavatn-borgarnes` directly -- only
   // the DIRECT_PAIRS choose-flow bypass is gone.
-  it("exactly one direct pair resolves, using explicit routeId (never a default-omission match)", () => {
-    expect(Object.keys(WINTER_ROUTE_DIRECT_PAIRS).sort()).toEqual(["reykjavik-raudavatn|vik"]);
-    expect(resolveDirectPairRouteId("reykjavik-raudavatn", "vik")).toBe("raudavatn-vik");
+  // Ticket #493 vik-network -- "reykjavik-raudavatn|vik" removed too: the
+  // `raudavatn-vik` routeId stays (legacy /api/winter-route?routeId=...
+  // entrypoint) but no Frá/Til pair is bypassed to it any more.
+  it("no direct pair resolves any more (explicit routeId stays only for the legacy entrypoint)", () => {
+    expect(Object.keys(WINTER_ROUTE_DIRECT_PAIRS).sort()).toEqual([]);
+    expect(resolveDirectPairRouteId("reykjavik-raudavatn", "vik")).toBeNull();
     expect(resolveDirectPairRouteId("reykjavik-raudavatn", "borgarnes")).toBeNull();
   });
 

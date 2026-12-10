@@ -1,3 +1,4 @@
+import { isVikPair, isValidVikOption, resolveVikGeometry, vikForecastPoints } from "./_lib/winterRoute/vikNetworkRoute.js";
 import { isGrindavikPair, isValidGrindavikOption, resolveGrindavikGeometry, grindavikForecastPoints } from "./_lib/winterRoute/grindavikNetworkRoute.js";
 import { isKefPair, isValidKefOption, resolveKefGeometry, kefForecastPoints } from "./_lib/winterRoute/kefNetworkRoute.js";
 import { isKeflavikPair, isValidKeflavikOption, resolveKeflavikGeometry, keflavikForecastPoints } from "./_lib/winterRoute/keflavikNetworkRoute.js";
@@ -339,6 +340,7 @@ export default async function handler(req, res) {
 
     if (isBildudalurPair(from,to) && !isValidBildudalurOption(rawOption)) return res.status(400).json({error:"invalid_option",field:"option"});
     if (isKefPair(from,to) && !isValidKefOption(rawOption)) return res.status(400).json({error:"invalid_option",field:"option"});
+    if (isVikPair(from,to) && !isValidVikOption(rawOption)) return res.status(400).json({error:"invalid_option",field:"option"});
     if (isGrindavikPair(from,to) && !isValidGrindavikOption(rawOption)) return res.status(400).json({error:"invalid_option",field:"option"});
     if (isKeflavikPair(from,to) && !isValidKeflavikOption(rawOption)) return res.status(400).json({error:"invalid_option",field:"option"});
     if (isHafnarfjordurPair(from,to) && !isValidHafnarfjordurOption(rawOption)) return res.status(400).json({error:"invalid_option",field:"option"});
@@ -444,6 +446,13 @@ export default async function handler(req, res) {
       if(geo.ok) {
         cacheKey = `winter-route-data:kef:${from}|${to}|${rawOption}|${geo.geometryId}`;
         displayPoints = kefForecastPoints(geo.pointIds,from,to);
+        canonicalPoints = [...displayPoints].sort((a,b)=>a.id.localeCompare(b.id));
+      }
+    } else if (isVikPair(from,to)) {
+      geo = resolveVikGeometry(from,to,rawOption);
+      if(geo.ok) {
+        cacheKey = `winter-route-data:vik:${from}|${to}|${rawOption}|${geo.geometryId}`;
+        displayPoints = vikForecastPoints(geo.pointIds,from,to);
         canonicalPoints = [...displayPoints].sort((a,b)=>a.id.localeCompare(b.id));
       }
     } else if (isGrindavikPair(from,to)) {
@@ -842,6 +851,7 @@ export default async function handler(req, res) {
       bolungarvikVersion: geo.bolungarvikVersion,
       bildudalurVersion: geo.bildudalurVersion,
       kefVersion: geo.kefVersion,
+      vikVersion: geo.vikVersion,
       grindavikVersion: geo.grindavikVersion,
       keflavikVersion: geo.keflavikVersion,
       hafnarfjordurVersion: geo.hafnarfjordurVersion,
