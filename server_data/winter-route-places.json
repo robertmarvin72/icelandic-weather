@@ -92,14 +92,20 @@
       "name": "Keflavík",
       "region": "Reykjanes",
       "aliases": [],
-      "coordinates": null,
-      "approach": null,
+      "coordinates": {
+        "latitude": 63.99694042,
+        "longitude": -22.58882575,
+        "crs": "EPSG:4326"
+      },
+      "approach": "Aðalgata við Reykjanesbraut",
       "connectionStatus": {
-        "state": "NO_RETAINED_MATCH_CHECKED",
-        "reason": "Ekkert fannst í neinni athugaðri retained heimild (v3, stem-hints, færðarauðkenni, place-inventory) — yfirfarið, ekki óskoðað. Sjá server_data/winter-route-remaining-coverage.json#coverage.keflavik."
+        "state": "ACCESS_POINT_SELECTED_ACCESS_UNCONFIRMED",
+        "reason": "Owner-approved Keflavík town source25926START; legal driving access remains UNVERIFIED. KEF is separate."
       },
       "coverageReference": "server_data/winter-route-remaining-coverage.json#coverage.keflavik",
-      "placeEvidenceReference": "server_data/winter-route-place-evidence.json#place_results.keflavik"
+      "placeEvidenceReference": "server_data/winter-route-place-evidence.json#place_results.keflavik",
+      "selectionReference": "server_data/winter-route-approach-selections.json#selections.keflavik",
+      "selection_basis": "OWNER_APPROVED_RETAINED_APPROACH"
     },
     {
       "id": "keflavikurflugvollur-kef",

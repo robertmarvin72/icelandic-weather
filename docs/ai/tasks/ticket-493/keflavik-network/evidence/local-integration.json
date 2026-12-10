@@ -1,0 +1,30 @@
+[
+  {
+    "from": "keflavik",
+    "to": "hafnarfjordur",
+    "geometryStatus": 200,
+    "dataStatus": 200,
+    "lengthM": 37617.74888259594,
+    "forecast": true,
+    "road": true,
+    "points": [
+      "keflavik-town-route",
+      "hafnarfjordur-town-route"
+    ],
+    "estimatedConnectorLengthM": 0
+  },
+  {
+    "from": "hafnarfjordur",
+    "to": "keflavik",
+    "geometryStatus": 200,
+    "dataStatus": 200,
+    "lengthM": 38175.43019733262,
+    "forecast": true,
+    "road": true,
+    "points": [
+      "hafnarfjordur-town-route",
+      "keflavik-town-route"
+    ],
+    "estimatedConnectorLengthM": 63.63944440085654
+  }
+]

@@ -91,18 +91,19 @@ describe("winter-route-place-evidence.json -- exactly the 29 target places", () 
 
   // remaining-map-selection round: 27 of these 29 target places were later fixed as a
   // selected product approach (server_data/winter-route-approach-selections.json) --
-  // an explicit, documented exception, not a regression. Only Keflavík (town) and
-  // Þórshöfn -- which have no retained source geometry at all -- remain null.
+  // an explicit, documented exception, not a regression. Later owner-selected
+  // Þórshöfn and Keflavík are also explicit exceptions; historical evidence stays unchanged.
   const SELECTED_PRODUCT_APPROACH_IDS = new Set([
     "kopavogur", "hafnarfjordur", "mosfellsbaer", "akranes", "stykkisholmur",
     "budardalur", "reykholar", "isafjordur", "sudavik", "holmavik", "drangsnes",
     "hvammstangi", "blonduos", "skagastrond", "dalvik", "husavik", "kopasker",
     "raufarhofn", "neskaupstadur", "eskifjordur", "djupivogur", "hofn",
     "skaftafell", "kirkjubaejarklaustur", "thorlakshofn", "fludir", "laugarvatn",
+    "keflavik", // #493: owner-approved retained25926START; historical source gaps remain unchanged
     "thorshofn", // #493: owner-approved retained3508END=3259START
 ]);
 
-  it("no place anywhere is SUPPORTED/ROUTABLE/OWNER_SELECTED as a result of this round; coordinates/approach stay null only for Keflavík (town) and Þórshöfn, the 2 of 29 with no source geometry", () => {
+  it("no place anywhere is SUPPORTED/ROUTABLE/OWNER_SELECTED as a result of this round; later owner-selected source points are explicit exceptions to historical null coordinates", () => {
     expect(isWronglyPromoted({ status: evidence.driving_access_and_direction.status })).toBe(false);
     for (const id of Object.keys(evidence.place_results)) {
       const place = places.find((p) => p.id === id);

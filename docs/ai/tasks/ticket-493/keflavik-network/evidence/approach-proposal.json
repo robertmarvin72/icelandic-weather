@@ -1,0 +1,45 @@
+{
+  "status": "OWNER_APPROVED_LOCATION",
+  "sourceFile": "docs/ai/tasks/ticket-501/owner-packages-2026-11-19/vegagerdin-ids/Vegagerdin-faerdferlar-WGS84.geojson",
+  "sha256": "cab197ad1bdff7d020a782418bb7dfbd7f44297d1e3875d13c36a8a9f57488f2",
+  "candidate": {
+    "sourceId": 25926,
+    "objectid": 3341,
+    "tier": 0,
+    "vertexIndex": 0,
+    "wgs84": [
+      -22.58882575,
+      63.99694042,
+      0
+    ],
+    "sourceRole": 5,
+    "vertexCount": 9
+  },
+  "literalAlias": {
+    "sourceId": 3465,
+    "vertexIndex": 11,
+    "equal": true
+  },
+  "selectionAbsent": true,
+  "scope": "Keflavik town, not KEF",
+  "limitations": [
+    "Location approved; runtime selection metadata will be added with implementation",
+    "No direction policy or end-to-end chain approved or implemented",
+    "Exact usable roundabout arc and connection to current network require verification after location decision"
+  ],
+  "sources": [
+    "https://www.reykjanesbaer.is/static/files/Fundargerdir/umhverfis_skipulagsrad/2024/339/02.-adaltorg-umf.greining-rynd.pdf",
+    "https://www.reykjanesbaer.is/is/moya/news/umferd-fra-flugstod-leidd-i-gegnum-reykjanesbae",
+    "https://olis.ob.is/ob_stodvar/reykjanesbaer/37"
+  ],
+  "ownerApproval": {
+    "date": "2026-12-10",
+    "quote": "Samþykkt",
+    "scope": "Proposed Keflavik approach25926v0 only; no new gaps or direction assumptions"
+  },
+  "directionAuthorization": {
+    "date": "2026-12-10",
+    "quote": "Samþykkt, haltu áfram.",
+    "scope": "VEGHLUTI1 both; VEGHLUTI5/6/7 forward; DrivingAccessUNVERIFIED; no new gaps or roles3/4"
+  }
+}

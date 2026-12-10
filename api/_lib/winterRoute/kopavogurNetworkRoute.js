@@ -30,7 +30,7 @@ function legOf(region,from,to,policy){
  return {tier:0,result:{...path,linesById:new Map(region.lines.map(l=>[l.sourceId,l]))}};
 }
 // Local leg Kópavogur point <-> R1 node 9924END. The only non-literal join is the owner-authorized 2827START/2861END gap; its length is added to lengthM and its two vertices stay consecutive in the coordinates.
-function kopavogurLocalLeg(region,forward,policy){
+export function kopavogurLocalLeg(region,forward,policy){
  const a=region.lines.find(l=>l.sourceId===region.gap.fromSourceId).vertices[region.gap.fromVertexIndex],b=region.lines.find(l=>l.sourceId===region.gap.toSourceId).vertices[region.gap.toVertexIndex];
  const parts=forward?[legOf(region,region.endpoint,a,policy),legOf(region,b,region.junction,policy)]:[legOf(region,region.junction,b,policy),legOf(region,a,region.endpoint,policy)];
  if(parts.some(p=>!p))return null;const [first,second]=parts.map(p=>assembleSnaefellsnesLegs([p]));if(!first||!second)return null;

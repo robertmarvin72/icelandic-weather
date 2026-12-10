@@ -1,0 +1,80 @@
+
+ RUN  v4.1.10 C:/Users/Notandi/forritun/icelandic-weather
+
+ ❯ src/lib/winterRouteGeometryResponse.test.js (31 tests | 1 failed) 13ms
+     × 200 unsupported (any reason) -> NO_ROUTE, reason never inspected 4ms
+ ❯ api/_lib/winterRoute/remainingCoverage.test.js (11 tests | 1 failed) 7ms
+     × no coverage entry and no corresponding place is ever SUPPORTED/ROUTABLE, even after a review result was found; coordinates stay null except for the 7 now-selected places 3ms
+ ❯ api/_lib/winterRoute/placeEvidence.test.js (11 tests | 1 failed) 8ms
+     × no place anywhere is SUPPORTED/ROUTABLE/OWNER_SELECTED as a result of this round; coordinates/approach stay null only for Keflavík (town) and Þórshöfn, the 2 of 29 with no source geometry 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/winterRouteGeometryResponse.test.js > classifyWinterRouteGeometryResponse (P4c/P4d) > 200 unsupported (any reason) -> NO_ROUTE, reason never inspected
+AssertionError: expected 'error' to be 'no_route' // Object.is equality
+
+Expected: "no_route"
+Received: "error"
+
+ ❯ src/lib/winterRouteGeometryResponse.test.js:79:28
+     77|   it("200 unsupported (any reason) -> NO_ROUTE, reason never inspected…
+     78|     const result = classifyWinterRouteGeometryResponse({ httpStatus: 2…
+     79|     expect(result.outcome).toBe(WINTER_ROUTE_OUTCOME.NO_ROUTE);
+       |                            ^
+     80|   });
+     81|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  api/_lib/winterRoute/placeEvidence.test.js > winter-route-place-evidence.json -- exactly the 29 target places > no place anywhere is SUPPORTED/ROUTABLE/OWNER_SELECTED as a result of this round; coordinates/approach stay null only for Keflavík (town) and Þórshöfn, the 2 of 29 with no source geometry
+AssertionError: expected { latitude: 63.99694042, …(2) } to be null
+
+- Expected:
+null
+
++ Received:
+{
+  "crs": "EPSG:4326",
+  "latitude": 63.99694042,
+  "longitude": -22.58882575,
+}
+
+ ❯ api/_lib/winterRoute/placeEvidence.test.js:114:33
+    112|         continue;
+    113|       }
+    114|       expect(place.coordinates).toBeNull();
+       |                                 ^
+    115|       expect(place.approach).toBeNull();
+    116|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  api/_lib/winterRoute/remainingCoverage.test.js > winter-route-remaining-coverage.json — exactly the 47 reviewed places > no coverage entry and no corresponding place is ever SUPPORTED/ROUTABLE, even after a review result was found; coordinates stay null except for the 7 now-selected places
+AssertionError: expected { latitude: 63.99694042, …(2) } to be null
+
+- Expected:
+null
+
++ Received:
+{
+  "crs": "EPSG:4326",
+  "latitude": 63.99694042,
+  "longitude": -22.58882575,
+}
+
+ ❯ api/_lib/winterRoute/remainingCoverage.test.js:159:33
+    157|         continue;
+    158|       }
+    159|       expect(place.coordinates).toBeNull();
+       |                                 ^
+    160|       expect(place.approach).toBeNull();
+    161|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  3 failed | 3 passed (6)
+      Tests  3 failed | 422 passed (425)
+   Start at  16:29:58
+   Duration  100.39s (transform 511ms, setup 1.13s, import 2.23s, tests 194.24s, environment 1.39s)
+

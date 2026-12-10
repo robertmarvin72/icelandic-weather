@@ -1,0 +1,8 @@
+{
+  "url": "https://gagnaveita.vegagerdin.is/geoserver/gis/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=gis%3Asgs_vegir&srsName=EPSG%3A3057&outputFormat=application%2Fjson&bbox=355500%2C399500%2C359500%2C403500%2CEPSG%3A3057&maxFeatures=2000",
+  "status": 200,
+  "bytes": 71556,
+  "sha256": "f9e8113845d859cbbc8505724c3daddc4f3ac9d22d29f0511f5ad4876b267b72",
+  "elapsedSeconds": 0.1080625999966287,
+  "scope": "Owner-authorized Keflavik connection data only; no routing permission inferred"
+}

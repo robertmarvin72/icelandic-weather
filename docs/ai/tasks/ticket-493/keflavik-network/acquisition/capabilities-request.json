@@ -1,0 +1,8 @@
+{
+  "url": "https://gagnaveita.vegagerdin.is/geoserver/gis/ows?service=WFS&version=1.0.0&request=GetCapabilities",
+  "status": 200,
+  "bytes": 39396,
+  "sha256": "5727c38f71a1eb32700c4b459a4b2a8420ba72d72844eac58915fa6d0cac7177",
+  "elapsedSeconds": 0.04590530000132276,
+  "scope": "Owner-authorized Keflavik connection data only; no routing permission inferred"
+}

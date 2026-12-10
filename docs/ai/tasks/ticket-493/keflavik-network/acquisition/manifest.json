@@ -1,0 +1,88 @@
+{
+  "date": "2026-12-10",
+  "authorization": "Owner: Já, heimilt. Haltu áfram með þessa afmörkuðu gagnaöflun.",
+  "completedCalls": 8,
+  "totalBytes": 507646,
+  "requests": [
+    {
+      "url": "https://gagnaveita.vegagerdin.is/geoserver/gis/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=gis%3Afaerdferlar2017_1&srsName=EPSG%3A3057&outputFormat=application%2Fjson&maxFeatures=2000&cql_filter=NAKVAEMNIFERLIS%3D-1+AND+BBOX%28SHAPE%2C350000%2C396000%2C365000%2C408000%2C%27EPSG%3A3057%27%29",
+      "status": 200,
+      "bytes": 214061,
+      "sha256": "1bbad781e3ebc780d83d088139364f88e501c6def08fd96ac742e7a607aad77e",
+      "elapsedSeconds": 0.10683729999436764,
+      "scope": "Owner-authorized Keflavik connection data only; no routing permission inferred",
+      "file": "docs/ai/tasks/ticket-493/keflavik-network/acquisition/bounded-native.json",
+      "features": 193,
+      "truncated": false
+    },
+    {
+      "url": "https://gagnaveita.vegagerdin.is/geoserver/gis/ows?service=WFS&version=1.0.0&request=GetCapabilities",
+      "status": 200,
+      "bytes": 39396,
+      "sha256": "5727c38f71a1eb32700c4b459a4b2a8420ba72d72844eac58915fa6d0cac7177",
+      "elapsedSeconds": 0.04590530000132276,
+      "scope": "Owner-authorized Keflavik connection data only; no routing permission inferred",
+      "file": "docs/ai/tasks/ticket-493/keflavik-network/acquisition/capabilities.xml"
+    },
+    {
+      "url": "https://gagnaveita.vegagerdin.is/geoserver/gis/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=gis%3Avegakerfi_ist120_2024_1&srsName=EPSG%3A3057&outputFormat=application%2Fjson&bbox=355500%2C399500%2C359500%2C403500%2CEPSG%3A3057&maxFeatures=2000",
+      "status": 200,
+      "bytes": 107915,
+      "sha256": "54b5a1c8acd4d47d489c41193274a9f6f70321cb6380c0ebd658463b72703610",
+      "elapsedSeconds": 0.0711680999957025,
+      "scope": "Owner-authorized Keflavik connection data only; no routing permission inferred",
+      "file": "docs/ai/tasks/ticket-493/keflavik-network/acquisition/junction-roads.json",
+      "features": 44,
+      "truncated": false
+    },
+    {
+      "url": "https://gagnaveita.vegagerdin.is/geoserver/gis/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=gis%3Asgs_vegir&srsName=EPSG%3A3057&outputFormat=application%2Fjson&bbox=355500%2C399500%2C359500%2C403500%2CEPSG%3A3057&maxFeatures=2000",
+      "status": 200,
+      "bytes": 71556,
+      "sha256": "f9e8113845d859cbbc8505724c3daddc4f3ac9d22d29f0511f5ad4876b267b72",
+      "elapsedSeconds": 0.1080625999966287,
+      "scope": "Owner-authorized Keflavik connection data only; no routing permission inferred",
+      "file": "docs/ai/tasks/ticket-493/keflavik-network/acquisition/junction-sgs.json",
+      "features": 15,
+      "truncated": false
+    },
+    {
+      "url": "https://gagnaveita.vegagerdin.is/geoserver/gis/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=gis%3Aumferdinferlar2022_1&srsName=EPSG%3A3057&outputFormat=application%2Fjson&maxFeatures=2000&cql_filter=NAKVAEMNIFERLIS%3D-1+AND+BBOX%28SHAPE%2C355500%2C399500%2C359500%2C403500%2C%27EPSG%3A3057%27%29",
+      "status": 200,
+      "bytes": 63967,
+      "sha256": "6ea7d969fb19d358960fafa3b53ea92f986e43fef4ba21cab368174d0c49aa51",
+      "elapsedSeconds": 0.09287499999481952,
+      "scope": "Owner-authorized Keflavik connection data only; no routing permission inferred",
+      "file": "docs/ai/tasks/ticket-493/keflavik-network/acquisition/junction-umferdin.json",
+      "features": 49,
+      "truncated": false
+    },
+    {
+      "url": "https://gagnaveita.vegagerdin.is/geoserver/gis/ows?service=WFS&version=1.0.0&request=DescribeFeatureType&typeName=gis%3Asgs_vegir",
+      "status": 200,
+      "bytes": 3014,
+      "sha256": "411d895d192b332571a0861e3f5ac338ce79c850998433d18901289d672cf772",
+      "elapsedSeconds": 0.039941700000781566,
+      "scope": "Owner-authorized Keflavik connection data only; no routing permission inferred",
+      "file": "docs/ai/tasks/ticket-493/keflavik-network/acquisition/schema-sgs.xml"
+    },
+    {
+      "url": "https://gagnaveita.vegagerdin.is/geoserver/gis/ows?service=WFS&version=1.0.0&request=DescribeFeatureType&typeName=gis%3Aumferdinferlar2022_1",
+      "status": 200,
+      "bytes": 3921,
+      "sha256": "7882672f4cec2bf903b86567f2e10e0eb2da7f49609e65a5bdea4d21c656d771",
+      "elapsedSeconds": 0.03476570000202628,
+      "scope": "Owner-authorized Keflavik connection data only; no routing permission inferred",
+      "file": "docs/ai/tasks/ticket-493/keflavik-network/acquisition/schema-umferdin.xml"
+    },
+    {
+      "url": "https://gagnaveita.vegagerdin.is/geoserver/gis/ows?service=WFS&version=1.0.0&request=DescribeFeatureType&typeName=gis%3Avegakerfi_ist120_2024_1",
+      "status": 200,
+      "bytes": 3816,
+      "sha256": "31a20ef651589390ed6828cc624bc37b02032ded4131fc2202a80946c6242839",
+      "elapsedSeconds": 0.05384310000226833,
+      "scope": "Owner-authorized Keflavik connection data only; no routing permission inferred",
+      "file": "docs/ai/tasks/ticket-493/keflavik-network/acquisition/schema-vegakerfi.xml"
+    }
+  ]
+}

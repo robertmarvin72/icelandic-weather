@@ -170,15 +170,15 @@ function isWronglyPromoted(connectionStatus) {
   return /supported|routable/i.test(value);
 }
 
-describe("winter-route-approach-selections.json -- exactly 51 dispositions, all now SELECTED_PRODUCT_APPROACH", () => {
-  it("has exactly 51 SELECTED_PRODUCT_APPROACH entries (50 prior + owner-approved Þórshöfn); none CURRENT_CANDIDATE_NOT_SELECTED any more", () => {
+describe("winter-route-approach-selections.json -- exactly 52 dispositions, all now SELECTED_PRODUCT_APPROACH", () => {
+  it("has exactly 52 SELECTED_PRODUCT_APPROACH entries (51 prior + owner-approved Keflavík); none CURRENT_CANDIDATE_NOT_SELECTED any more", () => {
     const ids = Object.keys(selections);
-    expect(ids.length).toBe(51);
+    expect(ids.length).toBe(52);
     const selected = ids.filter((id) => selections[id].status === "SELECTED_PRODUCT_APPROACH");
     const notSelected = ids.filter((id) => selections[id].status === "CURRENT_CANDIDATE_NOT_SELECTED");
-    expect(selected.length).toBe(51);
+    expect(selected.length).toBe(52);
     expect(new Set(selected)).toEqual(
-      new Set([...Object.keys(EXPECTED_SELECTED), ...Object.keys(EXPECTED_RETAINED), ...Object.keys(EXPECTED_JUNCTION), ...EXPECTED_PRODUCT_ALL_IDS, "thorshofn"]),
+      new Set([...Object.keys(EXPECTED_SELECTED), ...Object.keys(EXPECTED_RETAINED), ...Object.keys(EXPECTED_JUNCTION), ...EXPECTED_PRODUCT_ALL_IDS, "thorshofn", "keflavik"]),
     );
     expect(notSelected.length).toBe(0);
     expect(EXPECTED_NOT_SELECTED.length).toBe(0);
@@ -550,9 +550,9 @@ describe("remaining-map-selection round -- 27 new MAP_PRODUCT_APPROVED_VIA_PROMP
     expect(mutatedLat).not.toBe(vertex[1]);
   });
 
-  it("no unauthorized change was made to Keflavík (town), and none of the prior 23 dispositions were touched by this round", () => {
+  it("Keflavík has the approved owner change, and none of the prior 23 dispositions were touched by this round", () => {
     for (const id of ["keflavik"]) {
-      expect(selections[id]).toBeUndefined();
+      expect(selections[id]).toMatchObject({selection_basis:"OWNER_APPROVED_RETAINED_APPROACH",source:{idferill:25926,objectid:3341,stored_field:"start"}});
     }
     for (const id of Object.keys(EXPECTED_SELECTED)) {
       expect(selections[id].selection_basis).toBe("MAP_RECOMMENDATION_APPROVED_VIA_PROMPT");
@@ -638,7 +638,7 @@ describe("selection provenance and unresolved source gaps", () => {
         expect(p.coordinateDerivationReference).toBe(`server_data/winter-route-approach-selections.json#selections.${p.id}.wgs84_derivation`);
       } else if (EXPECTED_PRODUCT[p.id] || EXPECTED_PRODUCT_NATIVE[p.id]) {
         expect(p.selection_basis).toBe("MAP_PRODUCT_APPROVED_VIA_PROMPT");
-      } else if (p.id === "thorshofn") {
+      } else if (p.id === "thorshofn" || p.id === "keflavik") {
         expect(p.selection_basis).toBe("OWNER_APPROVED_RETAINED_APPROACH");
       } else {
         expect(p.selection_basis).toBeUndefined();
@@ -690,7 +690,7 @@ describe("east-junction source attribution and projection metadata", () => {
   });
 });
 
-describe("winter-route-places.json -- exactly 51 places have a selectionReference, 5 do not", () => {
+describe("winter-route-places.json -- exactly 52 places have a selectionReference, 4 do not", () => {
   it("exactly the 11 MAP-selected places still have real coordinates/approach text, unchanged by this round", () => {
     for (const id of Object.keys(EXPECTED_SELECTED)) {
       const place = places.find((p) => p.id === id);
@@ -727,30 +727,30 @@ describe("winter-route-places.json -- exactly 51 places have a selectionReferenc
     }
   });
 
-  it("Keflavík (town) -- the remaining place without a selected source point -- are completely unaffected by this round", () => {
+  it("Keflavík (town) -- has its independently owner-approved25926START source point", () => {
     for (const id of ["keflavik"]) {
       const place = places.find((p) => p.id === id);
-      expect(place.coordinates).toBeNull();
-      expect(place.approach).toBeNull();
-      expect(place.selectionReference).toBeUndefined();
-      expect(place.selection_basis).toBeUndefined();
+      expect(place.coordinates).toEqual({latitude:63.99694042,longitude:-22.58882575,crs:"EPSG:4326"});
+      expect(place.approach).toContain("Aðalgata");
+      expect(place.selectionReference).toBe("server_data/winter-route-approach-selections.json#selections.keflavik");
+      expect(place.selection_basis).toBe("OWNER_APPROVED_RETAINED_APPROACH");
     }
   });
 
-  it("all 56 places/ids/names/regions/order/aliases are unchanged; exactly 51 have a selectionReference, 5 do not", () => {
+  it("all 56 places/ids/names/regions/order/aliases are unchanged; exactly 52 have a selectionReference, 4 do not", () => {
     expect(places.length).toBe(56);
     const withSelection = places.filter((p) => p.selectionReference);
-    expect(withSelection.length).toBe(51);
+    expect(withSelection.length).toBe(52);
     const withoutSelection = places.filter((p) => !p.selectionReference);
-    expect(withoutSelection.length).toBe(5);
+    expect(withoutSelection.length).toBe(4);
   });
 
-  it("exactly 55 of 56 places have real coordinates (4 earlier owner-selected + 11 MAP + 10 RETAINED + 2 MAP_JUNCTION + 27 MAP_PRODUCT); only Keflavík (town) remains null", () => {
+  it("all 56 of 56 places have real coordinates (4 earlier owner-selected + 11 MAP + 10 RETAINED + 2 MAP_JUNCTION + 27 MAP_PRODUCT); Keflavík owner selection completes coordinate coverage", () => {
     const withCoords = places.filter((p) => p.coordinates !== null);
-    expect(withCoords.length).toBe(55);
+    expect(withCoords.length).toBe(56);
     const withoutCoords = places.filter((p) => p.coordinates === null);
-    expect(withoutCoords.length).toBe(1);
-    expect(new Set(withoutCoords.map((p) => p.id))).toEqual(new Set(["keflavik"]));
+    expect(withoutCoords.length).toBe(0);
+    expect(new Set(withoutCoords.map((p) => p.id))).toEqual(new Set());
   });
 
   it("the four earlier owner-selected points (R1/E1/S2/C) are untouched and keep their own prior coordinates", () => {
@@ -768,12 +768,12 @@ describe("winter-route-places.json -- exactly 51 places have a selectionReferenc
     }
   });
 
-  it("Keflavík (town) and Keflavíkurflugvöllur (KEF) remain two separate places; only KEF was selected this round", () => {
+  it("Keflavík (town) and Keflavíkurflugvöllur (KEF) remain two separate places; both have distinct selected approaches", () => {
     const keflavik = places.find((p) => p.id === "keflavik");
     const kef = places.find((p) => p.id === "keflavikurflugvollur-kef");
     expect(keflavik.id).not.toBe(kef.id);
     expect(kef.coordinates).not.toBeNull();
-    expect(keflavik.coordinates).toBeNull();
+    expect(keflavik.coordinates).toEqual(selections.keflavik.wgs84);
   });
 
   it("no place anywhere is SUPPORTED/ROUTABLE as a result of this round", () => {

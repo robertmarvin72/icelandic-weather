@@ -1,0 +1,31 @@
+
+> iceland-weather@0.0.0 build
+> node ./node_modules/vite/bin/vite.js build
+
+vite v7.3.6 building client environment for production...
+transforming...
+✓ 3051 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                      2.02 kB │ gzip:   0.91 kB
+dist/assets/index-CZH8jSK-.css                     152.92 kB │ gzip:  27.76 kB
+dist/assets/workbox-window.prod.es5-BBnX5xw4.js      5.81 kB │ gzip:   2.40 kB │ map:    13.53 kB
+dist/assets/WinterRouteMapInner-5dpDnvsh.js          8.25 kB │ gzip:   3.28 kB │ map:    34.02 kB
+dist/assets/MapView-3KS_YBZb.js                     46.41 kB │ gzip:  12.98 kB │ map:   170.54 kB
+dist/assets/TileLayer-DaNB3LVG.js                  154.78 kB │ gzip:  45.19 kB │ map:   707.62 kB
+dist/assets/index-Dw-cAOmJ.js                    1,778.95 kB │ gzip: 466.50 kB │ map: 6,987.47 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+✓ built in 7.95s
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+
+PWA v1.3.0
+mode      generateSW
+precache  11 entries (2100.58 KiB)
+files generated
+  dist/sw.js.map
+  dist/sw.js
+  dist/workbox-e5cff4b9.js.map
+  dist/workbox-e5cff4b9.js

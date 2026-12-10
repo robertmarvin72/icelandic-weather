@@ -119,13 +119,13 @@ describe("GET /api/winter-route-geometry -- method/param validation", () => {
 describe("GET /api/winter-route-geometry -- known-but-unmapped places (51/56)", () => {
   it("200 unsupported/endpoint_mapping_unavailable for a known place outside the 5-pilot mapping", async () => {
     const res = makeRes();
-    await handler(makeReq("GET", { from: "selfoss", to: "keflavik" }), res);
+    await handler(makeReq("GET", { from: "selfoss", to: "grindavik" }), res);
     expect(res.statusCode).toBe(200);
     expect(res.body.status).toBe("unsupported");
     expect(res.body.reason).toBe("endpoint_mapping_unavailable");
     expect(res.body.drivingAccess).toBe("UNVERIFIED");
     expect(res.body.from).toBe("selfoss");
-    expect(res.body.to).toBe("keflavik");
+    expect(res.body.to).toBe("grindavik");
   });
 
   it("grindavik (a still-unimplemented place) is also unsupported/endpoint_mapping_unavailable, not a 400", async () => {
@@ -138,7 +138,7 @@ describe("GET /api/winter-route-geometry -- known-but-unmapped places (51/56)", 
 
   it("P6: same known-but-unmapped id (keflavik->keflavik) is unsupported, never a fabricated same_place", async () => {
     const res = makeRes();
-    await handler(makeReq("GET", { from: "keflavik", to: "keflavik" }), res);
+    await handler(makeReq("GET", { from: "grindavik", to: "grindavik" }), res);
     expect(res.statusCode).toBe(200);
     expect(res.body.status).toBe("unsupported");
     expect(res.body.reason).toBe("endpoint_mapping_unavailable");
@@ -721,7 +721,7 @@ describe("GET /api/winter-route-geometry -- Westfjords entry (junction-1-60-baul
     expect(resSelfoss.body.lengthM).toBeCloseTo(44984.77037809235, 6);
 
     const resUnmapped = makeRes();
-    await handler(makeReq("GET", { from: "selfoss", to: "keflavik" }), resUnmapped);
+    await handler(makeReq("GET", { from: "selfoss", to: "grindavik" }), resUnmapped);
     expect(resUnmapped.statusCode).toBe(200);
     expect(resUnmapped.body.status).toBe("unsupported");
     expect(resUnmapped.body.reason).toBe("endpoint_mapping_unavailable");
@@ -809,7 +809,7 @@ describe("GET /api/winter-route-geometry -- Westfjords Búðardalur<->Flókalund
     expect(resSelfoss.body.lengthM).toBeCloseTo(44984.77037809235, 6);
 
     const resUnmapped = makeRes();
-    await handler(makeReq("GET", { from: "selfoss", to: "keflavik" }), resUnmapped);
+    await handler(makeReq("GET", { from: "selfoss", to: "grindavik" }), resUnmapped);
     expect(resUnmapped.statusCode).toBe(200);
     expect(resUnmapped.body.status).toBe("unsupported");
     expect(resUnmapped.body.reason).toBe("endpoint_mapping_unavailable");
@@ -919,7 +919,7 @@ describe("GET /api/winter-route-geometry -- Westfjords Flókalundur<->Ísafjör�
     expect(resSelfoss.body.lengthM).toBeCloseTo(44984.77037809235, 6);
 
     const resUnmapped = makeRes();
-    await handler(makeReq("GET", { from: "selfoss", to: "keflavik" }), resUnmapped);
+    await handler(makeReq("GET", { from: "selfoss", to: "grindavik" }), resUnmapped);
     expect(resUnmapped.statusCode).toBe(200);
     expect(resUnmapped.body.status).toBe("unsupported");
     expect(resUnmapped.body.reason).toBe("endpoint_mapping_unavailable");
@@ -1035,7 +1035,7 @@ describe("GET /api/winter-route-geometry -- Westfjords Ísafjörður<->Hólmaví
     expect(resSelfoss.body.lengthM).toBeCloseTo(44984.77037809235, 6);
 
     const resUnmapped = makeRes();
-    await handler(makeReq("GET", { from: "selfoss", to: "keflavik" }), resUnmapped);
+    await handler(makeReq("GET", { from: "selfoss", to: "grindavik" }), resUnmapped);
     expect(resUnmapped.statusCode).toBe(200);
     expect(resUnmapped.body.status).toBe("unsupported");
     expect(resUnmapped.body.reason).toBe("endpoint_mapping_unavailable");
@@ -1148,7 +1148,7 @@ describe("GET /api/winter-route-geometry -- Westfjords Hólmavík<->junction-1-6
     expect(resEgils.body.lengthM).toBeCloseTo(24148.8609, 1);
 
     const resUnmapped = makeRes();
-    await handler(makeReq("GET", { from: "selfoss", to: "keflavik" }), resUnmapped);
+    await handler(makeReq("GET", { from: "selfoss", to: "grindavik" }), resUnmapped);
     expect(resUnmapped.statusCode).toBe(200);
     expect(resUnmapped.body.status).toBe("unsupported");
     expect(resUnmapped.body.reason).toBe("endpoint_mapping_unavailable");
@@ -1266,7 +1266,7 @@ describe("GET /api/winter-route-geometry -- Westfjords Hólmavík<->junction-60-
     expect(resEgils.body.lengthM).toBeCloseTo(24148.8609, 1);
 
     const resUnmapped = makeRes();
-    await handler(makeReq("GET", { from: "selfoss", to: "keflavik" }), resUnmapped);
+    await handler(makeReq("GET", { from: "selfoss", to: "grindavik" }), resUnmapped);
     expect(resUnmapped.statusCode).toBe(200);
     expect(resUnmapped.body.status).toBe("unsupported");
     expect(resUnmapped.body.reason).toBe("endpoint_mapping_unavailable");
@@ -1388,7 +1388,7 @@ describe("GET /api/winter-route-geometry -- Westfjords Flókalundur<->Patreksfj�
     expect(resEgils.body.lengthM).toBeCloseTo(24148.8609, 1);
 
     const resUnmapped = makeRes();
-    await handler(makeReq("GET", { from: "selfoss", to: "keflavik" }), resUnmapped);
+    await handler(makeReq("GET", { from: "selfoss", to: "grindavik" }), resUnmapped);
     expect(resUnmapped.statusCode).toBe(200);
     expect(resUnmapped.body.status).toBe("unsupported");
     expect(resUnmapped.body.reason).toBe("endpoint_mapping_unavailable");
@@ -1542,7 +1542,7 @@ describe("GET /api/winter-route-geometry -- Westfjords Patreksfjörður<->Tálkn
     expect(resEgils.body.lengthM).toBeCloseTo(24148.8609, 1);
 
     const resUnmapped = makeRes();
-    await handler(makeReq("GET", { from: "selfoss", to: "keflavik" }), resUnmapped);
+    await handler(makeReq("GET", { from: "selfoss", to: "grindavik" }), resUnmapped);
     expect(resUnmapped.statusCode).toBe(200);
     expect(resUnmapped.body.status).toBe("unsupported");
     expect(resUnmapped.body.reason).toBe("endpoint_mapping_unavailable");

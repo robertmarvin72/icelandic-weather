@@ -1,0 +1,23 @@
+{
+  "status": "PASS_DATA_PROPOSAL_ONLY",
+  "manifestHashesAndBytes": "PASS",
+  "responsesComplete": true,
+  "newGapM": 29.446543090811883,
+  "gapFromSourceId": 10285,
+  "gapToSourceId": 10288,
+  "circleVertexIndex": 2,
+  "literal10288StartEquals10300Start": true,
+  "noNewRole3or4": true,
+  "outwardM": 37617.7481446626,
+  "inwardM": 38175.42920496966,
+  "runtimeAuthorizationPending": [
+    "one29.446543m directed junction gap",
+    "reverse digital direction of10288 only"
+  ],
+  "notTested": [
+    "application implementation",
+    "live driving access",
+    "UI",
+    "production"
+  ]
+}

@@ -1,0 +1,53 @@
+
+ RUN  v4.1.10 C:/Users/Notandi/forritun/icelandic-weather
+
+ ❯ api/_lib/winterRoute/approachSelections.test.js (50 tests | 2 failed) 237ms
+     × distinguishes prompt-approved map selections, retained-approved selections, map-junction selections, and the earlier owner-selected places (including owner-approved Þórshöfn) 4ms
+     × the four earlier owner-selected points (R1/E1/S2/C) are untouched and keep their own prior coordinates 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  api/_lib/winterRoute/approachSelections.test.js > selection provenance and unresolved source gaps > distinguishes prompt-approved map selections, retained-approved selections, map-junction selections, and the earlier owner-selected places (including owner-approved Þórshöfn)
+AssertionError: expected 'OWNER_APPROVED_RETAINED_APPROACH' to be undefined
+
+- Expected:
+undefined
+
++ Received:
+"OWNER_APPROVED_RETAINED_APPROACH"
+
+ ❯ api/_lib/winterRoute/approachSelections.test.js:644:35
+    642|         expect(p.selection_basis).toBe("OWNER_APPROVED_RETAINED_APPROA…
+    643|       } else {
+    644|         expect(p.selection_basis).toBeUndefined();
+       |                                   ^
+    645|       }
+    646|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  api/_lib/winterRoute/approachSelections.test.js > winter-route-places.json -- exactly 52 places have a selectionReference, 4 do not > the four earlier owner-selected points (R1/E1/S2/C) are untouched and keep their own prior coordinates
+AssertionError: expected undefined to be 'server_data/winter-route-approach-sel…' // Object.is equality
+
+- Expected:
+"server_data/winter-route-approach-selections.json#selections.keflavik"
+
++ Received:
+undefined
+
+ ❯ api/_lib/winterRoute/approachSelections.test.js:767:40
+    765|       expect(place.coordinates.latitude).toBe(lat);
+    766|       expect(place.coordinates.longitude).toBe(lon);
+    767|       expect(place.selectionReference).toBeUndefined();
+       |                                        ^
+    768|     }
+    769|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 4 passed (5)
+      Tests  2 failed | 415 passed (417)
+   Start at  16:27:12
+   Duration  101.34s (transform 599ms, setup 967ms, import 1.58s, tests 99.37s, environment 1.37s)
+

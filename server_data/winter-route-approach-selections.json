@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "note": "Simple disposition list -- not a general selection framework. 51 SELECTED_PRODUCT_APPROACH entries fix a real existing/retained candidate as the chosen product approach point, each tagged with its own selection_basis (MAP_RECOMMENDATION_APPROVED_VIA_PROMPT for 11 map-reviewed picks, RETAINED_CANDIDATE_APPROVED_VIA_PROMPT for 10 retained-data picks, MAP_JUNCTION_APPROVED_VIA_PROMPT for 2 junction picks, MAP_PRODUCT_APPROVED_VIA_PROMPT for 27 further Ripley-map-reviewed product points added in the remaining-map-selection round, plus OWNER_APPROVED_RETAINED_APPROACH for one additional owner-selected retained point). The 2 MAP_JUNCTION entries (Reyðarfjörður, Fáskrúðsfjörður) each retain their original CURRENT_CANDIDATE_NOT_SELECTED disposition verbatim under previous_disposition, about a DIFFERENT source endpoint (2520 START / 2536 START, both still correctly rejected) -- this round's new points (2553 START / 2536 END) were never previously rejected. Map review supports product selection only -- never official town boundaries, external graph connectivity, legal driving direction, or current road access. access_status EXACT_GAP on every entry; no place here is SUPPORTED/ROUTABLE. #493 (2026-12-08): one additional owner-approved retained approach for thorshofn; 51 selections total. Historical acquisition gaps remain unchanged.",
+  "note": "Historical selection record before #493 Keflavik: Simple disposition list -- not a general selection framework. 51 SELECTED_PRODUCT_APPROACH entries fix a real existing/retained candidate as the chosen product approach point, each tagged with its own selection_basis (MAP_RECOMMENDATION_APPROVED_VIA_PROMPT for 11 map-reviewed picks, RETAINED_CANDIDATE_APPROVED_VIA_PROMPT for 10 retained-data picks, MAP_JUNCTION_APPROVED_VIA_PROMPT for 2 junction picks, MAP_PRODUCT_APPROVED_VIA_PROMPT for 27 further Ripley-map-reviewed product points added in the remaining-map-selection round, plus OWNER_APPROVED_RETAINED_APPROACH for one additional owner-selected retained point). The 2 MAP_JUNCTION entries (Reyðarfjörður, Fáskrúðsfjörður) each retain their original CURRENT_CANDIDATE_NOT_SELECTED disposition verbatim under previous_disposition, about a DIFFERENT source endpoint (2520 START / 2536 START, both still correctly rejected) -- this round's new points (2553 START / 2536 END) were never previously rejected. Map review supports product selection only -- never official town boundaries, external graph connectivity, legal driving direction, or current road access. access_status EXACT_GAP on every entry; no place here is SUPPORTED/ROUTABLE. #493 (2026-12-08): one additional owner-approved retained approach for thorshofn; 51 selections total. Historical acquisition gaps remain unchanged. #493 Keflavik: one further owner-approved retained approach25926START; previous selections unchanged. Current total after the owner-approved Keflavik addition: 52 selected approaches.",
   "selections": {
     "thingeyri": {
       "status": "SELECTED_PRODUCT_APPROACH",
@@ -1364,6 +1364,28 @@
         "stored_field": "start",
         "vertex_index": 0
       }
+    },
+    "keflavik": {
+      "status": "SELECTED_PRODUCT_APPROACH",
+      "selection_basis": "OWNER_APPROVED_RETAINED_APPROACH",
+      "source": {
+        "file": "docs/ai/tasks/ticket-501/owner-packages-2026-11-19/vegagerdin-ids/Vegagerdin-faerdferlar-WGS84.geojson",
+        "sha256": "cab197ad1bdff7d020a782418bb7dfbd7f44297d1e3875d13c36a8a9f57488f2",
+        "idferill": 25926,
+        "objectid": 3341,
+        "tier": 0,
+        "stored_field": "start",
+        "vertex_index": 0
+      },
+      "wgs84": {
+        "latitude": 63.99694042,
+        "longitude": -22.58882575,
+        "crs": "EPSG:4326"
+      },
+      "access_status": "EXACT_GAP",
+      "approach_is": "Aðalgata við Reykjanesbraut; valinn source-punktur á hringtorgi, ekki bæjarmiðja eða KEF.",
+      "approach_en": "Aðalgata at Reykjanesbraut; selected source point on the roundabout, not the town centre or KEF.",
+      "owner_approval": "Samþykkt — 2026-12-10, Keflavík town approach proposal"
     }
   }
 }

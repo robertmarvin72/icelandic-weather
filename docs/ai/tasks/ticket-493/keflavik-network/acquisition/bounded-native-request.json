@@ -1,0 +1,8 @@
+{
+  "url": "https://gagnaveita.vegagerdin.is/geoserver/gis/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=gis%3Afaerdferlar2017_1&srsName=EPSG%3A3057&outputFormat=application%2Fjson&maxFeatures=2000&cql_filter=NAKVAEMNIFERLIS%3D-1+AND+BBOX%28SHAPE%2C350000%2C396000%2C365000%2C408000%2C%27EPSG%3A3057%27%29",
+  "status": 200,
+  "bytes": 214061,
+  "sha256": "1bbad781e3ebc780d83d088139364f88e501c6def08fd96ac742e7a607aad77e",
+  "elapsedSeconds": 0.10683729999436764,
+  "scope": "Owner-authorized Keflavik connection data only; no routing permission inferred"
+}

@@ -4,21 +4,36 @@ Task: ticket-493
 Stage: CLOSED
 
 Task directory:
-docs/ai/tasks/ticket-493/hafnarfjordur-network/
+docs/ai/tasks/ticket-493/keflavik-network/
 
 Prompt review:
-docs/ai/tasks/ticket-493/hafnarfjordur-network/prompt-review.md
+docs/ai/tasks/ticket-493/keflavik-network/prompt-review.md
 
 Approved prompt:
-docs/ai/tasks/ticket-493/hafnarfjordur-network/approved-prompt-v1.md
+docs/ai/tasks/ticket-493/keflavik-network/approved-prompt-v1.md
 
 CC report:
-docs/ai/tasks/ticket-493/hafnarfjordur-network/cc-report.md
+docs/ai/tasks/ticket-493/keflavik-network/cc-report.md
 
 Result review:
-docs/ai/tasks/ticket-493/hafnarfjordur-network/result-review.md
+docs/ai/tasks/ticket-493/keflavik-network/result-review.md
 
 ## Current handoff
+
+2026-12-10: Keflavík eigin lokaúttekt PASS/CLOSED undirlotu. Codex/Ripley samkvæmt beinni framkvæmdarheimild; ekki óháð Jonesy-review.106áttir/174kostir/50IS-EN-heiti, samþykktur25926START,10288reverse og29,446543m synthetic directed samskeyti. Stutt Hafnarfjarðarleið37,618/38,175km, enginn Kópavogskrókur.843aðskilin focusedpróf yfirafmarkaðarkeyrslurPASS,26áhættuprófPASS,5462eldri samsetningar í38fjölskyldumóbreytt; lint/build/IS360-EN1280Chromium/raunlocalhost meðveðri-færð íbáðaráttirPASS.55UI/54almennir;canonical53almennir,Víkfixed,KEF/GrindavíkekkiUI+Flókalundurutan56.52selections/56valinhnit. Eigandaprófun framkvæmdar bíður; staðar-/stefnu-/bilheimildir eru ekki samþykki lokaniðurstöðu. #493opið. Ekkertstage/commit/push/deploy/GitHub.
+
+2026-12-10: Keflavík CC_COMPLETE, samkvæmt beinni eigandaheimild fyrir10288reverse+29,446543m directed samskeyti.106áttir/174kostir/50IS-EN-heiti.843aðskilin focusedpróf í11skrám PASS yfir leiðréttar afmarkaðar keyrslur,26áhættuprófPASS;5462eldri samsetningar í38fjölskyldumóbreytt. Lint/build/IS360-EN1280Chromium/raunlocalhostKeflavík↔Hafnarfjörður meðveðri/færðPASS. Skýrsla til eigin lokaúttektar, ekki óháð Jonesy-review. Eigandaprófun framkvæmdar bíður.55UI/54almennir;canonical53almennir,Víkfixed,KEF/GrindavíkekkiUI+Flókalundurutan56. #493opið. Ekkert Git/GitHub.
+
+2026-12-10: Heimiluð Keflavíkur-gagnaöflun lokið.8heppnuðWFSGET/507646bæti,193nativefaerd+44IST120+15SGS+49umferdinfeatures,ekkerttruncated/hasharstaðfestir. Sjá keflavik-network/acquisition-report.md. Stutt tillaga: Keflavík→Haf37,618km/Haf→Kef38,175km, Kópavogur41,854/41,852km. Fyrri19kmkrókur var bundinn við ofgrófa6forward-forsendu á10288; source-geómetría10288liggurtilnorðurs en suðurferð tillögunnar notar hanaöfugt. Þarf eina afmarkaða eigandaheimild fyrir10288reverse+29,446543m directed samskeyti10285END(10286v2)→10288END. Engin nýrole3/4,engin3,681m/12,657mbrú,engin metrasnöppun. Þetta er mæld gagnatillaga, ekki staðfest akstursheimild eða app-innleiðing. Nýja bilið/stefnuundanþága EKKI heimiluð enn; fyrri staðarval/stefnuheimild standa. Stage PROMPT_DRAFT, execution-snapshot ekki gefið út. Ekkert Git/GitHub/app-/selection-breyting. #493opið.
+
+2026-12-10: Eigandi heimilar afmarkaða tengigagnaöflun: „Já, heimilt. Haltu áfram með þessa afmörkuðu gagnaöflun.“ Scope: bæta source-sönnun Reykjanesbraut↔núverandi höfuðborgarnet í báðar áttir; ekki innleiða ný bil/role3-4 án sérstakrar heimildar. Fyrsta kall: native tier-1 BBOX350000,396000,365000,408000 úr sömu Vegagerðar-WFS; max2000features/8MiB/20s. Raw svör/URL/hash varðveitt í keflavik-network/acquisition. Engar nýjar dependencies/providers/Git.
+
+2026-12-10: Eigandi heimilaði Keflavíkur-MVP-stefnu: „Samþykkt, haltu áfram.“ Heimild: role1both, role5/6/7forward, DrivingAccessUNVERIFIED; engin ný bil/role3-4. Source-gate er enn óleyst, ekki app-innleiðing. Literal Keflavík→Hafnarfjörður37,612km staðfest. Gagnstæð tenging lokast ekki með heimiluðum reglum/bilum. Frontier sýnir3,680502m á sömu suðurakbraut milli3096END og10300START, ekki12,657m yfir miðdeili. Diagnostic með einu óheimiluðu3,681m bili og óheimilaðri10250role3forward-aðrein finnur56,644km heimleið um Kópavog (~19kmkrókur); ekki tekið í app. RawBATCH3/7 tier-1..2 endar athugaðir, sama3,681m bil varðveitt. Afmörkuð42/410/413/419/420 athugun finnur ekki heimilaða literal heimleið. Niðurstaða í keflavik-network/data-gate.md. Staðar-/stefnuheimildir standa; ekkert nýtt gap, app-/selection-breyting eða Git/GitHub. Þarf afmarkaða framhaldsákvörðun um fullnægjandi tengigögn áður en gefið er út execution prompt.
+
+2026-12-10: Eigandi samþykkti Keflavíkur-aðkomu25926v0 (Aðalgata/Reykjanesbraut): „Samþykkt“. Samþykki varðveitt í approach-proposal.json. Read-only chain-probe fann literal keðju til Hafnarfjarðarpunkts, um37,612km; role1both/role5-7forward er aðeins óheimiluð diagnostic stefnuprófun. Rétt gagnstæð akbraut hefur literal keðju frá10300v0, um37,576km til Keflavíkur, en sá source-hnútur er ekki sami valdi Hafnarfjarðarpunktur og ekki heimilaður alias/brú. Full end-to-end tenging við núverandi net í báðar áttir er því ekki enn sönnuð. Engin app-/selection-breyting eða ný bil. Næst afmörkuð MVP-stefnuheimild og síðan lokasannprófun samskeyta; ekki færa/endurvelja samþykktan Keflavíkurpunkt.
+
+2026-12-10: Eigandi segir höfuðborgarsvæðið búið og heimilar Codex/Ripley að halda áfram með Keflavík; fyrri Hafnarfjarðarlota CLOSED varðveitt. Keflavík bær hefur engan valinn aðkomupunkt; KEF er aðskilið val. Eigandi bað um að finna og leggja til bæjaraðkomu. Retained source-kandídat25926v0/object3341/tier0 hefur literal alias3465v11; tillaga í evidence/approach-proposal.json. Beðið staðarvals áður en selection eða appkóða er breytt; engin stefnu-/bilheimild áætluð. #493 opið. Ekkert Git/GitHub.
+
 2026-12-10: Hafnarfjörður eigin lokaúttekt (Jonesy, eiganda-úthlutað framkvæmdarhlutverk; **ekki óháð**): PASS/CLOSED undirlotu; **eigandasamþykki ekki skráð** fyrr en eigandi staðfestir. 104 áttir/172 kostir/49 IS-EN-heiti. Eftir athugasemd eiganda (2,7 km Ártúnskrókur til Rauðavatns og til baka) heimilaði hann („Já“) eitt 21,852 m bil 2811↔ring 9923 sem fjarlægir krókinn á leiðum norður (Hafnarfjörður→Mosfellsbær 24,31→21,59 km; sama lagfæring í Kópavogi, 20,08→17,36 km, baseline Kópavogs endurmælt, 67 leiðir hvort). Valinn 10287START er ekki á hring og engin bókstafleg tenging fannst; eigandi valdi leið B (svar „1“, vegur 40) og heimilaði nákvæmlega tvö bil: 10287↔2810 34,193 m og 2810↔2910 16,952 m (auk áður heimilaðs Kópavogsbils 16,568 m þar sem leið fer um Miklubraut); öll önnur mót ≤2,549 mm. Retained leggir 10287/2810/2910 úr owner-GeoJSON tier 0, staðbundin stefna hafnarfjordur-40-owner-mvp-role:v1. 186 ný próf PASS (+180 Kópavogur); focused 192 skrár/6185 PASS fyrir Ártúnslagfæringu og markviss endurkeyrsla eftir hana PASS (eitt flaky focus-próf stóðst í endurkeyrslu); regression 5290/5290 (37 fjölskyldur) óbreytt; lint/build exit 0; Chromium IS360/EN1280 PASS (stubbað upstream, myndir skoðaðar). Raunlocalhost með upstream og production **óprófuð**. 54 UI/53 almennir; all-pair 2862/2757/105 óstudd Vík-pör; af 56 eru 52 almennir, Vík fixed, 3 ekki UI (Keflavík, KEF, Grindavík) + Flókalundur utan 56. #493 opið; ekkert stage/commit/push/deploy/GitHub.
 
 2026-12-10: Hafnarfjörður CC_COMPLETE (Jonesy í eiganda-úthlutuðu hlutverki). Sjá hafnarfjordur-network/cc-report.md. Skýrsla tilbúin í eigin lokaúttekt (hafnarfjordur-network/result-review.md).

@@ -1,0 +1,8 @@
+{
+  "url": "https://gagnaveita.vegagerdin.is/geoserver/gis/ows?service=WFS&version=1.0.0&request=DescribeFeatureType&typeName=gis%3Aumferdinferlar2022_1",
+  "status": 200,
+  "bytes": 3921,
+  "sha256": "7882672f4cec2bf903b86567f2e10e0eb2da7f49609e65a5bdea4d21c656d771",
+  "elapsedSeconds": 0.03476570000202628,
+  "scope": "Owner-authorized Keflavik connection data only; no routing permission inferred"
+}
