@@ -158,6 +158,7 @@ export function isValidAkranesOption(from, to, option) {
 // cross-tier shape, never folded into `isWinterRouteDataPair`). Used so
 // the UI can reject a malformed/blended response, not just a missing one.
 export function identityKindFor(from, to) {
+  if (isThorlakshofnPair(from,to)) return "thorlakshofn";
   if (isHveragerdiPair(from,to)) return "hveragerdi";
   if (isHvolsvollurPair(from,to)) return "hvolsvollur";
   if (isSkaftafellPair(from,to)) return "skaftafell";
@@ -435,3 +436,6 @@ export function isValidHvolsvollurOption(option){return typeof option==="string"
 
 export function isHveragerdiPair(from,to){const other=from==="hveragerdi"?to:to==="hveragerdi"?from:null;return other==="hvolsvollur"||isHvolsvollurPair("hvolsvollur",other);}
 export function isValidHveragerdiOption(option){return typeof option==="string"&&/^hveragerdi:[a-z0-9-]+(?::[a-z0-9-]+)*$/.test(option);}
+
+export function isThorlakshofnPair(from,to){const other=from==="thorlakshofn"?to:to==="thorlakshofn"?from:null;return other==="hveragerdi"||isHveragerdiPair("hveragerdi",other);}
+export function isValidThorlakshofnOption(option){return typeof option==="string"&&/^thorlakshofn:[a-z0-9-]+(?::[a-z0-9-]+)*$/.test(option);}

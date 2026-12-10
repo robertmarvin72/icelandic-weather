@@ -1,0 +1,431 @@
+{
+  "status": "RETAINED_38_APPROACH_FOUND",
+  "selected": {
+    "status": "SELECTED_PRODUCT_APPROACH",
+    "selection_basis": "MAP_PRODUCT_APPROVED_VIA_PROMPT",
+    "source": {
+      "database": "acquisition-raw",
+      "idferill": 2280,
+      "stored_field": "end",
+      "file": "docs/ai/tasks/ticket-500/acquisition/samples/raw-BATCH-1.json",
+      "sha256": "11ef45937cfcf473dc47f9d5167121502696fdeff4ea8ce1de217a9686c311da",
+      "objectid": 5390,
+      "tier": -1
+    },
+    "wgs84": {
+      "latitude": 63.86300272,
+      "longitude": -21.3913311,
+      "crs": "EPSG:4326"
+    },
+    "access_status": "EXACT_GAP",
+    "approach_is": "Punktur við Þorlákshafnarveg og Suðurstrandarveg við byggðina.",
+    "approach_en": "Point at Þorlákshafnarvegur and Suðurstrandarvegur at the settlement.",
+    "map_recommendation_reason": "Vörupunktur valinn eftir Ripley kortaskoðun (MAP_PRODUCT_APPROVED_VIA_PROMPT); retained source-hnútur IDFERILL 2280 (OBJECTID 5390, tier -1, end). Kortastoð er fyrir vöruval, ekki staðfesting á ytri graph-tengingu, akstursstefnu eða bæjarmörkum. Access_status EXACT_GAP.",
+    "map_reference": "docs/ai/tasks/ticket-500/remaining-map-selection/map-review.md",
+    "map_observation": {
+      "source_role": "RIPLEY_VISUAL_CHECK",
+      "url": "https://www.openstreetmap.org/?mlat=63.86300272&mlon=-21.39133110#map=15/63.859/-21.388",
+      "observation": "Pinninn við norðari hringtorg38/427/379; byggð og höfn sunnan/austan við."
+    }
+  },
+  "source": {
+    "file": "docs/ai/tasks/ticket-501/owner-packages-2026-11-19/vegagerdin-ids/Vegagerdin-faerdferlar-WGS84.geojson",
+    "sha256": "cab197ad1bdff7d020a782418bb7dfbd7f44297d1e3875d13c36a8a9f57488f2"
+  },
+  "rawSelected": {
+    "objectid": 5390,
+    "tier": -1,
+    "vertices": 47
+  },
+  "lines": [
+    {
+      "sourceId": 2310,
+      "objectid": 4227,
+      "tier": 0,
+      "idbutur": 902410037,
+      "veghluti": 1,
+      "name": "Hringvegur–Þrengsli",
+      "sourceName": "Hringvegur-Þrengsli",
+      "evidenceRef": "docs/ai/tasks/ticket-501/owner-packages-2026-11-19/vegagerdin-ids/Vegagerdin-faerdferlar-WGS84.geojson#IDFERILL=2310&OBJECTID=4227&tier=0",
+      "vertices": [
+        {
+          "x": 392682.84053114685,
+          "y": 389832.0375479632,
+          "z": 0
+        },
+        {
+          "x": 392333.02988346806,
+          "y": 389290.1127467528,
+          "z": 0
+        },
+        {
+          "x": 392221.4500631335,
+          "y": 389154.4123466988,
+          "z": 0
+        },
+        {
+          "x": 390800.66032048047,
+          "y": 387923.5424202108,
+          "z": 0
+        },
+        {
+          "x": 390619.6102615409,
+          "y": 387750.07215445535,
+          "z": 0
+        },
+        {
+          "x": 390282.7802876367,
+          "y": 387326.2524553053,
+          "z": 0
+        },
+        {
+          "x": 390003.96019955556,
+          "y": 386893.4125820771,
+          "z": 0
+        },
+        {
+          "x": 389248.62025216734,
+          "y": 386180.37173764827,
+          "z": 0
+        },
+        {
+          "x": 388856.58991210384,
+          "y": 385681.72181701055,
+          "z": 0
+        },
+        {
+          "x": 388494.8601944439,
+          "y": 385103.30248163175,
+          "z": 0
+        },
+        {
+          "x": 387781.7398712264,
+          "y": 384307.2023626454,
+          "z": 0
+        },
+        {
+          "x": 387675.4999545268,
+          "y": 384203.2522409847,
+          "z": 0
+        },
+        {
+          "x": 386314.72994653607,
+          "y": 383021.2126644654,
+          "z": 0
+        },
+        {
+          "x": 386188.3699587773,
+          "y": 382926.022414478,
+          "z": 0
+        },
+        {
+          "x": 386040.4501438121,
+          "y": 382867.4821725697,
+          "z": 0
+        },
+        {
+          "x": 384730.72984043777,
+          "y": 382739.7920088647,
+          "z": 0
+        },
+        {
+          "x": 384565.44026434293,
+          "y": 382696.9017428006,
+          "z": 0
+        },
+        {
+          "x": 384182.4301764323,
+          "y": 382549.2321984684,
+          "z": 0
+        }
+      ]
+    },
+    {
+      "sourceId": 2159,
+      "objectid": 3304,
+      "tier": 0,
+      "idbutur": 902330037,
+      "veghluti": 1,
+      "name": "Þrengslavegur–Eyrarbakkavegur",
+      "sourceName": "Þrengslavegur-Eyrarbakkavegur",
+      "evidenceRef": "docs/ai/tasks/ticket-501/owner-packages-2026-11-19/vegagerdin-ids/Vegagerdin-faerdferlar-WGS84.geojson#IDFERILL=2159&OBJECTID=3304&tier=0",
+      "vertices": [
+        {
+          "x": 384182.4301764323,
+          "y": 382549.2321984684,
+          "z": 0
+        },
+        {
+          "x": 384226.87997314,
+          "y": 382419.7417525924,
+          "z": 0
+        },
+        {
+          "x": 384244.869906715,
+          "y": 382300.44183327863,
+          "z": 0
+        },
+        {
+          "x": 384219.16991790175,
+          "y": 382034.29209088255,
+          "z": 0
+        },
+        {
+          "x": 384208.09023050405,
+          "y": 381717.37236726424,
+          "z": 0
+        },
+        {
+          "x": 384152.16985630477,
+          "y": 381481.60240522353,
+          "z": 0
+        },
+        {
+          "x": 383991.31009105383,
+          "y": 381075.5117254518,
+          "z": 0
+        },
+        {
+          "x": 383954.3998452201,
+          "y": 380867.0022203196,
+          "z": 0
+        },
+        {
+          "x": 383963.3601979786,
+          "y": 380531.4024749198,
+          "z": 0
+        },
+        {
+          "x": 383903.85022126406,
+          "y": 380193.0720232865,
+          "z": 0
+        },
+        {
+          "x": 383904.7199532836,
+          "y": 379838.48273838544,
+          "z": 0
+        },
+        {
+          "x": 383876.4201037622,
+          "y": 379608.79273976386,
+          "z": 0
+        },
+        {
+          "x": 383912.0398985958,
+          "y": 379265.06217732746,
+          "z": 0
+        },
+        {
+          "x": 383892.53006572253,
+          "y": 379005.982470979,
+          "z": 0
+        },
+        {
+          "x": 383904.570296393,
+          "y": 378756.40231622197,
+          "z": 0
+        },
+        {
+          "x": 383881.1199632911,
+          "y": 378609.9918313008,
+          "z": 0
+        }
+      ]
+    },
+    {
+      "sourceId": 2280,
+      "objectid": 3817,
+      "tier": 0,
+      "idbutur": 238030037,
+      "veghluti": 1,
+      "name": "Eyrarbakkavegur–Þorlákshöfn",
+      "sourceName": "Eyrarbakkavegur-Þorlákshöfn",
+      "evidenceRef": "docs/ai/tasks/ticket-501/owner-packages-2026-11-19/vegagerdin-ids/Vegagerdin-faerdferlar-WGS84.geojson#IDFERILL=2280&OBJECTID=3817&tier=0",
+      "vertices": [
+        {
+          "x": 383881.1199632911,
+          "y": 378609.9918313008,
+          "z": 0
+        },
+        {
+          "x": 383840.4600507786,
+          "y": 378497.5119798519,
+          "z": 0
+        },
+        {
+          "x": 383774.6101006757,
+          "y": 378385.46254534926,
+          "z": 0
+        },
+        {
+          "x": 383466.41011351044,
+          "y": 378059.4022115101,
+          "z": 0
+        },
+        {
+          "x": 383383.98985111667,
+          "y": 377935.78255972033,
+          "z": 0
+        },
+        {
+          "x": 383304.00028003997,
+          "y": 377780.4021733608,
+          "z": 0
+        },
+        {
+          "x": 383205.17999803426,
+          "y": 377538.9124522279,
+          "z": 0
+        },
+        {
+          "x": 383110.7400719472,
+          "y": 377263.9823762863,
+          "z": 0
+        },
+        {
+          "x": 383026.31986667635,
+          "y": 376958.0721156206,
+          "z": 0
+        },
+        {
+          "x": 382955.7098586038,
+          "y": 376646.29212685255,
+          "z": 0
+        },
+        {
+          "x": 382912.93017969676,
+          "y": 376513.0422032974,
+          "z": 0
+        },
+        {
+          "x": 382849.0900364589,
+          "y": 376366.41254167026,
+          "z": 0
+        },
+        {
+          "x": 382780.69013703126,
+          "y": 376244.32218138734,
+          "z": 0
+        },
+        {
+          "x": 382576.1201650833,
+          "y": 375973.1324407621,
+          "z": 0
+        },
+        {
+          "x": 382515.60003524966,
+          "y": 375869.68217283953,
+          "z": 0
+        },
+        {
+          "x": 382479.2598783925,
+          "y": 375776.6119540781,
+          "z": 0
+        },
+        {
+          "x": 382456.5399768938,
+          "y": 375679.31257931003,
+          "z": 0
+        },
+        {
+          "x": 382447.90998169576,
+          "y": 375579.7719997531,
+          "z": 0
+        },
+        {
+          "x": 382454.5481422504,
+          "y": 375483.3420715104,
+          "z": 0
+        },
+        {
+          "x": 382430.6062185471,
+          "y": 375469.5189660643,
+          "z": 0
+        }
+      ]
+    }
+  ],
+  "endpoint": {
+    "placeId": "thorlakshofn",
+    "x": 382430.6062185471,
+    "y": 375469.5189660643,
+    "nativeZ": null
+  },
+  "ringJunction": {
+    "sourceId": 36807,
+    "vertexIndex": 3,
+    "native": {
+      "x": 392682.8404,
+      "y": 389832.0355,
+      "z": 34.295
+    },
+    "local": {
+      "x": 392682.84053114685,
+      "y": 389832.0375479632,
+      "z": 0
+    },
+    "gapM": 0.0020521580835956726
+  },
+  "policy": {
+    "policyVersion": "PROPOSED_THORLAKSHOFN_38_ROLE1_BOTH_V1",
+    "rules": [
+      {
+        "sourceId": 2310,
+        "tier": 0,
+        "direction": "both",
+        "directionBasis": "PROPOSED_LOCAL_MVP_ASSUMPTION"
+      },
+      {
+        "sourceId": 2159,
+        "tier": 0,
+        "direction": "both",
+        "directionBasis": "PROPOSED_LOCAL_MVP_ASSUMPTION"
+      },
+      {
+        "sourceId": 2280,
+        "tier": 0,
+        "direction": "both",
+        "directionBasis": "PROPOSED_LOCAL_MVP_ASSUMPTION"
+      }
+    ]
+  },
+  "samples": [
+    {
+      "reverse": false,
+      "lengthM": 19132.446518617537,
+      "slices": [
+        {
+          "sourceId": 2280,
+          "direction": "reverse"
+        },
+        {
+          "sourceId": 2159,
+          "direction": "reverse"
+        },
+        {
+          "sourceId": 2310,
+          "direction": "reverse"
+        }
+      ]
+    },
+    {
+      "reverse": true,
+      "lengthM": 19132.44651861754,
+      "slices": [
+        {
+          "sourceId": 2310,
+          "direction": "forward"
+        },
+        {
+          "sourceId": 2159,
+          "direction": "forward"
+        },
+        {
+          "sourceId": 2280,
+          "direction": "forward"
+        }
+      ]
+    }
+  ],
+  "scope": "Only retained Road38 approach to the existing Hveragerdi roundabout. Road39/34 and Suðurstrandarvegur are outside this bounded delivery; no claim that they are physically unavailable."
+}

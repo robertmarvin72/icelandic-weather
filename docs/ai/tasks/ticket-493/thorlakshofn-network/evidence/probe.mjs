@@ -1,0 +1,21 @@
+// #493 Hveragerði read-only probe: approved selection -> retained source -> mid-ring tier-2 node (2135 v6 = 36807 v0) -> real composition.
+import fs from 'node:fs';import crypto from 'node:crypto';import assert from 'node:assert/strict';
+import {loadGeometryDataset} from '../../../../../../api/_lib/winterRoute/geometryDataset.js';
+import {composeSouthViaNCut,composeNorthViaNCut} from '../../../../../../api/_lib/winterRoute/ringNCutOption.js';
+import {RING_OPTION_POINTS} from '../../../../../../api/_lib/winterRoute/ringOptionsRoute.js';
+const A=6378137.0,F=1/298.257222101,E2=F*(2-F),E=Math.sqrt(E2),LAT0=65*Math.PI/180,LON0=-19*Math.PI/180,LAT1=64.25*Math.PI/180,LAT2=65.75*Math.PI/180;
+const m=p=>Math.cos(p)/Math.sqrt(1-E2*Math.sin(p)**2),t=p=>{const s=Math.sin(p);return Math.tan(Math.PI/4-p/2)/((1-E*s)/(1+E*s))**(E/2);};
+const N=(Math.log(m(LAT1))-Math.log(m(LAT2)))/(Math.log(t(LAT1))-Math.log(t(LAT2))),FF=m(LAT1)/(N*t(LAT1)**N),RHO0=A*FF*t(LAT0)**N;
+const fwd=(lat,lon)=>{const p=lat*Math.PI/180,l=lon*Math.PI/180,r=A*FF*t(p)**N,th=N*(l-LON0);return {x:500000+r*Math.sin(th),y:500000+RHO0-r*Math.cos(th)};};
+const sha=f=>crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex');
+
+import {composeGeometryPath} from '../../../../../../api/_lib/winterRoute/geometryComposition.js';
+const file='docs/ai/tasks/ticket-501/owner-packages-2026-11-19/vegagerdin-ids/Vegagerdin-faerdferlar-WGS84.geojson',sourceHash='cab197ad1bdff7d020a782418bb7dfbd7f44297d1e3875d13c36a8a9f57488f2';assert.equal(sha(file),sourceHash);
+const sel=JSON.parse(fs.readFileSync('server_data/winter-route-approach-selections.json')).selections.thorlakshofn;assert.equal(sha(sel.source.file),sel.source.sha256);const raw=JSON.parse(fs.readFileSync(sel.source.file)).features.find(f=>f.properties.IDFERILL===2280&&f.properties.OBJECTID===5390&&f.properties.NAKVAEMNIFERLIS===-1);
+const owner=JSON.parse(fs.readFileSync(file)),lines=[2310,2159,2280].map(id=>{const f=owner.features.find(f=>f.properties.IDFERILL===id),p=f.properties;assert.equal(p.VEGNR,'38');assert.equal(p.VEGHLUTI,1);return {sourceId:id,objectid:p.OBJECTID,tier:0,idbutur:p.IDBUTUR,veghluti:p.VEGHLUTI,name:({2310:'Hringvegur–Þrengsli',2159:'Þrengslavegur–Eyrarbakkavegur',2280:'Eyrarbakkavegur–Þorlákshöfn'})[id],sourceName:p.STUTTNAFNLEIDAR,evidenceRef:file+'#IDFERILL='+id+'&OBJECTID='+p.OBJECTID+'&tier=0',vertices:f.geometry.coordinates.map(([lon,lat,z])=>({...fwd(lat,lon),z}))};});
+const f=owner.features.find(f=>f.properties.IDFERILL===2280);assert.deepEqual(f.geometry.coordinates.at(-1),raw.geometry.coordinates.at(-1));assert.deepEqual(f.geometry.coordinates.at(-1).slice(0,2),[sel.wgs84.longitude,sel.wgs84.latitude]);
+const ring=loadGeometryDataset(),r=ring.lines.find(l=>l.sourceId===36807).vertices[3],junction=lines[0].vertices[0],end=lines.at(-1).vertices.at(-1),gapM=Math.hypot(junction.x-r.x,junction.y-r.y);assert(gapM<=.005);assert.equal(end.z,0);
+const policy={policyVersion:'PROPOSED_THORLAKSHOFN_38_ROLE1_BOTH_V1',rules:lines.map(l=>({sourceId:l.sourceId,tier:0,direction:'both',directionBasis:'PROPOSED_LOCAL_MVP_ASSUMPTION'}))};
+const samples=[];for(const reverse of [false,true]){const local=composeGeometryPath({crs:'EPSG:3057',tier:0,lines,from:reverse?junction:end,to:reverse?end:junction,mode:'directed',policy});assert.equal(local.status,'geometry_only');samples.push({reverse,lengthM:local.lengthM,slices:local.slices.map(s=>({sourceId:s.sourceId,direction:s.direction}))});}
+const report={status:'RETAINED_38_APPROACH_FOUND',selected:sel,source:{file,sha256:sourceHash},rawSelected:{objectid:5390,tier:-1,vertices:raw.geometry.coordinates.length},lines,endpoint:{placeId:'thorlakshofn',x:end.x,y:end.y,nativeZ:null},ringJunction:{sourceId:36807,vertexIndex:3,native:r,local:junction,gapM},policy,samples,scope:'Only retained Road38 approach to the existing Hveragerdi roundabout. Road39/34 and Suðurstrandarvegur are outside this bounded delivery; no claim that they are physically unavailable.'};
+fs.writeFileSync(new URL('./probe-output.json',import.meta.url),JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify({endpoint:report.endpoint,ringJunction:report.ringJunction,samples,lines:lines.map(l=>({id:l.sourceId,objectid:l.objectid,idbutur:l.idbutur,vertices:l.vertices.length}))},null,2));

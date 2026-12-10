@@ -1,3 +1,4 @@
+import { isThorlakshofnPair, isValidThorlakshofnOption, resolveThorlakshofnGeometry, thorlakshofnForecastPoints } from "./_lib/winterRoute/thorlakshofnNetworkRoute.js";
 import { isHveragerdiPair, isValidHveragerdiOption, resolveHveragerdiGeometry, hveragerdiForecastPoints } from "./_lib/winterRoute/hveragerdiNetworkRoute.js";
 import { isHvolsvollurPair, isValidHvolsvollurOption, resolveHvolsvollurGeometry, hvolsvollurForecastPoints } from "./_lib/winterRoute/hvolsvollurNetworkRoute.js";
 import { isHofnPair, isValidHofnOption, resolveHofnGeometry, hofnForecastPoints } from "./_lib/winterRoute/hofnNetworkRoute.js";
@@ -329,6 +330,7 @@ export default async function handler(req, res) {
     }
 
     if (isBildudalurPair(from,to) && !isValidBildudalurOption(rawOption)) return res.status(400).json({error:"invalid_option",field:"option"});
+    if (isThorlakshofnPair(from,to) && !isValidThorlakshofnOption(rawOption)) return res.status(400).json({error:"invalid_option",field:"option"});
     if (isHveragerdiPair(from,to) && !isValidHveragerdiOption(rawOption)) return res.status(400).json({error:"invalid_option",field:"option"});
     if (isHvolsvollurPair(from,to) && !isValidHvolsvollurOption(rawOption)) return res.status(400).json({error:"invalid_option",field:"option"});
     if (isSkaftafellPair(from,to) && !isValidSkaftafellOption(rawOption)) return res.status(400).json({error:"invalid_option",field:"option"});
@@ -419,6 +421,13 @@ export default async function handler(req, res) {
       if(geo.ok) {
         cacheKey = `winter-route-data:bildudalur:${from}|${to}|${rawOption}|${geo.geometryId}`;
         displayPoints = bildudalurForecastPoints(geo.pointIds);
+        canonicalPoints = [...displayPoints].sort((a,b)=>a.id.localeCompare(b.id));
+      }
+    } else if (isThorlakshofnPair(from,to)) {
+      geo = resolveThorlakshofnGeometry(from,to,rawOption);
+      if(geo.ok) {
+        cacheKey = `winter-route-data:thorlakshofn:${from}|${to}|${rawOption}|${geo.geometryId}`;
+        displayPoints = thorlakshofnForecastPoints(geo.pointIds,from,to);
         canonicalPoints = [...displayPoints].sort((a,b)=>a.id.localeCompare(b.id));
       }
     } else if (isHveragerdiPair(from,to)) {
@@ -760,6 +769,7 @@ export default async function handler(req, res) {
       sudavikVersion: geo.sudavikVersion,
       bolungarvikVersion: geo.bolungarvikVersion,
       bildudalurVersion: geo.bildudalurVersion,
+      thorlakshofnVersion: geo.thorlakshofnVersion,
       hveragerdiVersion: geo.hveragerdiVersion,
       hvolsvollurVersion: geo.hvolsvollurVersion,
       skaftafellVersion: geo.skaftafellVersion,

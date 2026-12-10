@@ -1,0 +1,81 @@
+{
+  "endpoint": {
+    "placeId": "thorlakshofn",
+    "x": 382430.6062185471,
+    "y": 375469.5189660643,
+    "nativeZ": null
+  },
+  "ringJunction": {
+    "sourceId": 36807,
+    "vertexIndex": 3,
+    "native": {
+      "x": 392682.8404,
+      "y": 389832.0355,
+      "z": 34.295
+    },
+    "local": {
+      "x": 392682.84053114685,
+      "y": 389832.0375479632,
+      "z": 0
+    },
+    "gapM": 0.0020521580835956726
+  },
+  "samples": [
+    {
+      "reverse": false,
+      "lengthM": 19132.446518617537,
+      "slices": [
+        {
+          "sourceId": 2280,
+          "direction": "reverse"
+        },
+        {
+          "sourceId": 2159,
+          "direction": "reverse"
+        },
+        {
+          "sourceId": 2310,
+          "direction": "reverse"
+        }
+      ]
+    },
+    {
+      "reverse": true,
+      "lengthM": 19132.44651861754,
+      "slices": [
+        {
+          "sourceId": 2310,
+          "direction": "forward"
+        },
+        {
+          "sourceId": 2159,
+          "direction": "forward"
+        },
+        {
+          "sourceId": 2280,
+          "direction": "forward"
+        }
+      ]
+    }
+  ],
+  "lines": [
+    {
+      "id": 2310,
+      "objectid": 4227,
+      "idbutur": 902410037,
+      "vertices": 18
+    },
+    {
+      "id": 2159,
+      "objectid": 3304,
+      "idbutur": 902330037,
+      "vertices": 16
+    },
+    {
+      "id": 2280,
+      "objectid": 3817,
+      "idbutur": 238030037,
+      "vertices": 20
+    }
+  ]
+}

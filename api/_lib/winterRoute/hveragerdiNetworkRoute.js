@@ -22,7 +22,7 @@ function contextRegion(approach,from,other){
  return {...base,points:[...base.points,...points],nameEnOverrides:{...base.nameEnOverrides,"hveragerdi-town-route":"Hveragerði",...(other==="hvolsvollur"?{"hvolsvollur-town-route":"Hvolsvöllur"}:{}),...(other==="skaftafell"?{"skaftafell-town-route":"Skaftafell"}:{}),...(other==="kirkjubaejarklaustur"?{"kirkjubaejarklaustur-town-route":"Kirkjubæjarklaustur"}:{}),...(other==="hofn"?{"hofn-town-route":"Höfn"}:{})},regionVersion:hash({base:base.regionVersion,points})};
 }
 function composeRingOnly(from,endpoint,ds,otherEndpoint,other){
- const fromHere=from==="hveragerdi",candidates=new Map();
+ const fromHere=from===endpoint.placeId,candidates=new Map();
  for(const [policy,fn]of [["uncut",composeSouthViaNCut],["n-cut",composeNorthViaNCut]]){
   const raw=fn(fromHere?endpoint:otherEndpoint,fromHere?otherEndpoint:endpoint,ds.ring);if(raw.status!=="geometry_only")continue;
   const g=assembleSnaefellsnesLegs([{tier:2,result:raw}]);if(g)candidates.set(`hveragerdi:${other}:${policy}`,g);
@@ -32,16 +32,22 @@ function composeRingOnly(from,endpoint,ds,otherEndpoint,other){
 export function resolveHveragerdiOptions(from,to){
  if(!isHveragerdiPair(from,to))return {ok:false,reason:"unsupported_pair"};
  const other=from==="hveragerdi"?to:from,context=approach=>contextRegion(approach,from,other),ds=loadSnaefellsnesNetworkContext(context()),endpoint=hveragerdiEndpoint(ds.ring);
- let candidates=new Map();
- if(other==="hvolsvollur")candidates=composeRingOnly(from,endpoint,ds,hvolsvollurEndpoint(ds.ring),other).candidates;
- else if(other==="skaftafell")candidates=composeRingOnly(from,endpoint,ds,skaftafellEndpoint(ds.ring),other).candidates;
- else if(other==="kirkjubaejarklaustur")candidates=composeRingOnly(from,endpoint,ds,kirkjubaejarklausturEndpoint(ds.ring),other).candidates;
- else if(other==="hofn")candidates=composeRingOnly(from,endpoint,ds,hofnEndpoint(ds.ring),other).candidates;
- else if(other==="djupivogur"){const base=composeRingPlusDjupivogurCandidates("hveragerdi",from,endpoint,ds);if(!base.ok)return base;candidates=base.candidates;}
- else{const base=composeFaskrudsfjordurRingCandidates(from,to,endpoint,ds,context);if(!base.ok)return base;for(const [id,g]of base.candidates)candidates.set(id.replace(/^faskrudsfjordur:/,"hveragerdi:"),g);}
+ const raw=composeHveragerdiRingCandidates(from,to,endpoint,ds,context);if(!raw.ok)return raw;const {candidates}=raw;
  const sorted=[...candidates].sort((a,b)=>a[1].lengthM-b[1].lengthM||a[0].localeCompare(b[0])),offered=[],seen=new Set();
  for(const [id,g]of sorted){if(g.lengthM>sorted[0][1].lengthM+100000)continue;const key=hash(g.coordinates.map(v=>[v.x,v.y]));if(!seen.has(key)){seen.add(key);offered.push(id);}}
  return {ok:true,ds,candidates,offered,default:offered[0]??null,datasetVersion:ds.ring.datasetVersion,snaefellsnesRegionVersion:ds.version,hveragerdiVersion:hash({version:ds.version,endpoint,policy:djupivogurLocalPolicy(),superseded:KLAUSTUR_SUPERSEDED_POINT_IDS})};
+}
+export function composeHveragerdiRingCandidates(from,to,endpoint,ds,context){
+ const other=from===endpoint.placeId?to:from;
+ let candidates=new Map();
+ if(other==="hveragerdi")candidates=composeRingOnly(from,endpoint,ds,hveragerdiEndpoint(ds.ring),other).candidates;
+ else if(other==="hvolsvollur")candidates=composeRingOnly(from,endpoint,ds,hvolsvollurEndpoint(ds.ring),other).candidates;
+ else if(other==="skaftafell")candidates=composeRingOnly(from,endpoint,ds,skaftafellEndpoint(ds.ring),other).candidates;
+ else if(other==="kirkjubaejarklaustur")candidates=composeRingOnly(from,endpoint,ds,kirkjubaejarklausturEndpoint(ds.ring),other).candidates;
+ else if(other==="hofn")candidates=composeRingOnly(from,endpoint,ds,hofnEndpoint(ds.ring),other).candidates;
+ else if(other==="djupivogur"){const base=composeRingPlusDjupivogurCandidates(endpoint.placeId,from,endpoint,ds);if(!base.ok)return base;candidates=base.candidates;}
+ else{const base=composeFaskrudsfjordurRingCandidates(from,to,endpoint,ds,context);if(!base.ok)return base;for(const [id,g]of base.candidates)candidates.set(id.replace(/^faskrudsfjordur:/,"hveragerdi:"),g);}
+ return {ok:true,candidates};
 }
 export function resolveHveragerdiGeometry(from,to,option,opts=resolveHveragerdiOptions(from,to)){
  if(!opts.ok)return opts;

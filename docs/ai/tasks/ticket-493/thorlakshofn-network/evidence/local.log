@@ -1,0 +1,64 @@
+{
+  from: 'thorlakshofn',
+  to: 'hveragerdi',
+  geometryStatus: 200,
+  dataStatus: 200,
+  option: 'thorlakshofn:hveragerdi:uncut',
+  lengthM: 19188.54346929072,
+  forecast: true,
+  road: true,
+  points: [ 'thorlakshofn-town-route', 'hveragerdi-town-route' ]
+}
+{
+  from: 'thorlakshofn',
+  to: 'selfoss',
+  geometryStatus: 200,
+  dataStatus: 200,
+  option: 'thorlakshofn:akureyri:via-akureyri',
+  lengthM: 31266.40282530267,
+  forecast: true,
+  road: true,
+  points: [ 'thorlakshofn-town-route', 'selfoss-route' ]
+}
+{
+  from: 'thorlakshofn',
+  to: 'reykjavik-raudavatn',
+  geometryStatus: 200,
+  dataStatus: 200,
+  option: 'thorlakshofn:akureyri:via-akureyri',
+  lengthM: 52111.11855176336,
+  forecast: true,
+  road: true,
+  points: [
+    'thorlakshofn-town-route',
+    'hellisheidi-west-route',
+    'raudavatn-route'
+  ]
+}
+{
+  from: 'thorlakshofn',
+  to: 'reydarfjordur',
+  geometryStatus: 200,
+  dataStatus: 200,
+  option: 'thorlakshofn:reydarfjordur:uncut',
+  lengthM: 622477.774373503,
+  forecast: true,
+  road: true,
+  points: [
+    'thorlakshofn-town-route',
+    'selfoss-route',
+    'hvolsvollur-route',
+    'steinar-route',
+    'myrdalssandur-route',
+    'nupsstadur-route',
+    'kirkjubaejarklaustur-route',
+    'fagurholsmyri-route',
+    'hofn-route',
+    'hvalnes-route',
+    'thvotta-route',
+    'djupivogur-route',
+    'breiddalsvik-route',
+    'faskrudsfjordur-route',
+    'reydarfjordur-route'
+  ]
+}

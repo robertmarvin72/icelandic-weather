@@ -4,21 +4,32 @@ Task: ticket-493
 Stage: CLOSED
 
 Task directory:
-docs/ai/tasks/ticket-493/hveragerdi-network/
+docs/ai/tasks/ticket-493/thorlakshofn-network/
 
 Prompt review:
-docs/ai/tasks/ticket-493/hveragerdi-network/prompt-review.md
+docs/ai/tasks/ticket-493/thorlakshofn-network/prompt-review.md
 
 Approved prompt:
-docs/ai/tasks/ticket-493/hveragerdi-network/approved-prompt-v1.md
+docs/ai/tasks/ticket-493/thorlakshofn-network/approved-prompt-v1.md
 
 CC report:
-docs/ai/tasks/ticket-493/hveragerdi-network/cc-report.md
+docs/ai/tasks/ticket-493/thorlakshofn-network/cc-report.md
 
 Result review:
-docs/ai/tasks/ticket-493/hveragerdi-network/result-review.md
+docs/ai/tasks/ticket-493/thorlakshofn-network/result-review.md
 
 ## Current handoff
+
+2026-12-10: Eigandi staðfesti Þorlákshafnar-lotuna um veg38/Hveragerði: „Virkar“. Samþykki skráð; undirlotan helst CLOSED og er tilbúin fyrir commit hjá eiganda. Afmörkun, prófanir og takmarkanir standa; #493 opið. Ekkert stage/commit/push/deploy/GitHub framkvæmt.
+
+2026-12-10: Þorlákshöfn eiginPASS/CLOSEDfyrirveg38-lotu,samkvæmteigandaheimild;ekki óháðJonesyreview.94áttir/160kostir/43IS-ENheiti **umveg38/Hveragerði**,aðrarstaðleiðir39/34/427utanlotu.3retainedleggi/eiginscopedrole1bothMVP-policy/selected2280ENDnativeZ:null,enginbrú.973/973prófí10skrámPASS,14áhættuprófendurkeyrðPASS;4470eldriidentities/lengdir/pointIdsóbreyttí32fjölskyldum,exit0. Lint/build/3IS-ENvafrasviðsmyndir/raunlocalhostveður-færðgræn.49UI/48almennir;af56eru47almennir,Víkfixed,8ekkiUI+Flókalundurutan56. Maxnýspápunktabil158.822kmsýntíUI. EigandaprófunbíðurÞorlákshöfn↔Hveragerði/Selfoss/Reykjavíkum38ogReyðarfjörður(báðir). #493opið. Enginfullcoverage/ekkertGit-GitHub.
+
+2026-12-10: Þorlákshöfn CC_COMPLETE.94áttir/160kostir/43IS-ENheiti umveg38/Hveragerði;aðrarstaðleiðirutanlotu.973/973prófí10skrámPASS,14áhættuprófendurkeyrðPASS.4470eldriidentities/lengdir/pointIdsóbreyttí32fjölskyldum,exit0. Lint/build/3IS-ENvafrasviðsmyndir/raunlocalhostveður-færðgræn. Skýrsla tilbúiníeiginlokaúttekt;enginfullcoverage/ekkertGit-GitHub.
+
+2026-12-10: Þorlákshöfn innleidd94áttir/160kostir/43IS-ENheiti **umveg38/Hveragerði**,aðrarstaðleiðir39/34/427utanlotu.3retainedleggi/eiginscopedMVP-policy/sourceZ0→null,enginbrú.335/335prófí4skrámPASS,14áhættuprófendurkeyrðPASS. Lint/build/IS360-EN1280vafri(+IS360langarleiðarheiti)/raunlocalhostveður-færðgræn.4470eldriidentityregression/sharedprófbíða;enginnlokaPASSenn. Enginfullcoverage/ekkertGit-GitHub.
+
+2026-12-10: Eigandi heimilar Þorlákshöfn/Codexframkvæmd ogeiginúttekt.94áttir umretainedveg38,þrjárole1leggi,eiginscopedMVP-policy,selected2280END/nativeZ:null. Source/native2.052mmR1mót sönnuð. Aðrarstaðleiðir39/34/427utanlotu. Approved-v1varðveitt/READY_FOR_CCstaðfest. EkkertJonesy-samþykki/Git/GitHub.
+
 
 2026-12-10: Eigandi staðfesti Hveragerðis-lotuna: „Virkar“. Samþykki skráð; undirlotan helst CLOSED og er tilbúin fyrir commit hjá eiganda. Prófanir og takmarkanir standa; #493 opið. Ekkert stage/commit/push/deploy/GitHub framkvæmt.
 

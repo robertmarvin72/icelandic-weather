@@ -1,0 +1,137 @@
+[
+  {
+    "from": "thorlakshofn",
+    "to": "reydarfjordur",
+    "lang": "is",
+    "width": 360,
+    "pass": true,
+    "samePlace": true,
+    "options": 2,
+    "calls": [
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "thorlakshofn",
+          "to": "reydarfjordur"
+        },
+        "status": 200,
+        "selectedOption": "thorlakshofn:reydarfjordur:uncut"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "thorlakshofn",
+          "to": "reydarfjordur",
+          "geometryId": "b17531c4e6155f210634bf6c32a2c69f",
+          "option": "thorlakshofn:reydarfjordur:uncut"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "thorlakshofn:reydarfjordur:uncut",
+        "pointIds": [
+          "thorlakshofn-town-route",
+          "selfoss-route",
+          "hvolsvollur-route",
+          "steinar-route",
+          "myrdalssandur-route",
+          "nupsstadur-route",
+          "kirkjubaejarklaustur-route",
+          "fagurholsmyri-route",
+          "hofn-route",
+          "hvalnes-route",
+          "thvotta-route",
+          "djupivogur-route",
+          "breiddalsvik-route",
+          "faskrudsfjordur-route",
+          "reydarfjordur-route"
+        ]
+      },
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "thorlakshofn",
+          "to": "reydarfjordur",
+          "option": "thorlakshofn:reydarfjordur:n-cut"
+        },
+        "status": 200,
+        "selectedOption": "thorlakshofn:reydarfjordur:n-cut"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "thorlakshofn",
+          "to": "reydarfjordur",
+          "geometryId": "7497b00c1397796f30590c9b5b10b4d7",
+          "option": "thorlakshofn:reydarfjordur:n-cut"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "thorlakshofn:reydarfjordur:n-cut",
+        "pointIds": [
+          "thorlakshofn-town-route",
+          "hellisheidi-west-route",
+          "borgarnes-kjalarnes-route",
+          "grundartangi-route",
+          "borgarnes-hafnarfjall-route",
+          "nordura-route",
+          "holtavorduheidi-route",
+          "gljufura-route",
+          "blonduos-route",
+          "langidalur-route",
+          "varmahlid-route",
+          "kjalkavegur-route",
+          "oxnadalsheidi-route",
+          "akureyri-route",
+          "ljosavatnsskard-route",
+          "myvatnsheidi-route",
+          "reykjahlid-route",
+          "myvatnsoraefi-route",
+          "biskupshals-route",
+          "haereksstadir-route",
+          "fellabaer-route",
+          "egilsstadir-route",
+          "fagridalur-route",
+          "reydarfjordur-route"
+        ]
+      },
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "reydarfjordur",
+          "to": "thorlakshofn"
+        },
+        "status": 200,
+        "selectedOption": "thorlakshofn:reydarfjordur:uncut"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "reydarfjordur",
+          "to": "thorlakshofn",
+          "geometryId": "b27be6c348d68bf2509086c35e70b1d1",
+          "option": "thorlakshofn:reydarfjordur:uncut"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "thorlakshofn:reydarfjordur:uncut",
+        "pointIds": [
+          "reydarfjordur-route",
+          "faskrudsfjordur-route",
+          "breiddalsvik-route",
+          "djupivogur-route",
+          "thvotta-route",
+          "hvalnes-route",
+          "hofn-route",
+          "fagurholsmyri-route",
+          "kirkjubaejarklaustur-route",
+          "nupsstadur-route",
+          "myrdalssandur-route",
+          "steinar-route",
+          "hvolsvollur-route",
+          "selfoss-route",
+          "thorlakshofn-town-route"
+        ]
+      }
+    ]
+  }
+]
