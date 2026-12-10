@@ -13,3 +13,6 @@ Chromium IS360/EN1280 PASS með raunhandlers/stubupstream; báðar myndir skoða
 Engin demonstrated MVP-hindrun fannst. Punktspá/planarlengdir/fyrri gagnagöt og DrivingAccessUNVERIFIED standa. Stærsta nýtt punktabil158,822km sýnt íUI. Engin ný gögn/dependency/provider/gating/scoring/payment eða Grindavíkur/Víkur-innleiðing.
 
 56UI/55almennir;canonical54almennir,Víkfixed,GrindavíkekkiUI+Flókalundurutan56. All-pair3080/2971studd/109óstuddVíkpör. Undirlota CLOSED merkir framkvæmd/eigin úttekt lokið, ekki eigandasamþykki eða lokun #493. Næst eigandaprófun KEF↔Keflavík, ↔Hafnarfjörður og ↔Egilsstaðir (norður/suður). Ekkert stage/commit/push/deploy/GitHub.
+
+
+2026-12-10: Eigandi staðfesti KEF-framkvæmdina: „Virkar. Gefðu mér commit message.“ Samþykki skráð; undirlotan áfram CLOSED. Ekki fullyrt að commit hafi verið framkvæmt.

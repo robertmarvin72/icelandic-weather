@@ -34,3 +34,6 @@ API geometry/data, client flokkun/identity/data-eligibility, staðalisti og IS/E
 Punktspá og fyrirliggjandi gagnagöt standa; stærsta bil nýju leiðanna158,822km sýnt í UI. Engin ETA, öryggisráðlegging eða staðfest akstursheimild; DrivingAccessUNVERIFIED. Fyrri samþykkt Keflavíkur-/höfuðborgarsamskeyti halda merkingum sínum á lengri leiðum. KEF-valinn punktur er ekki staðfestur flugstöðvarinngangur.
 
 Nú56UI/55almennir; canonical54almennir,Víkfixed,GrindavíkekkiUI, auk Flókalundar utan56. All-pair3080/2971studd/109óstuddVíkpör.52selections/56valinhnit óbreytt. Eigandi staðfesti fyrri Keflavíkurlotu; KEF-handprófun bíður. Næst KEF↔Keflavík, ↔Hafnarfjörður og ↔Egilsstaðir (norður/suður). #493 opið; ekkert Git/GitHub.
+
+
+2026-12-10: Eigandi staðfesti KEF-framkvæmdina: „Virkar. Gefðu mér commit message.“ Samþykki skráð; undirlotan áfram CLOSED. Ekki fullyrt að commit hafi verið framkvæmt.

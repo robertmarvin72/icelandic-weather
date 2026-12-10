@@ -1,0 +1,204 @@
+[
+  {
+    "from": "grindavik",
+    "to": "keflavik",
+    "lang": "is",
+    "width": 360,
+    "pass": true,
+    "samePlace": true,
+    "options": 0,
+    "calls": [
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "grindavik",
+          "to": "keflavik"
+        },
+        "status": 200,
+        "selectedOption": "grindavik:keflavik:direct"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "grindavik",
+          "to": "keflavik",
+          "geometryId": "229da46691332d62d7967250009afb13",
+          "option": "grindavik:keflavik:direct"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "grindavik:keflavik:direct",
+        "pointIds": [
+          "grindavik-town-route",
+          "keflavik-town-route"
+        ]
+      },
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "keflavik",
+          "to": "grindavik"
+        },
+        "status": 200,
+        "selectedOption": "grindavik:keflavik:direct"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "keflavik",
+          "to": "grindavik",
+          "geometryId": "4580dc98e518e5989380982f0c5fd3ec",
+          "option": "grindavik:keflavik:direct"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "grindavik:keflavik:direct",
+        "pointIds": [
+          "keflavik-town-route",
+          "grindavik-town-route"
+        ]
+      }
+    ]
+  },
+  {
+    "from": "grindavik",
+    "to": "egilsstadir",
+    "lang": "en",
+    "width": 1280,
+    "pass": true,
+    "samePlace": true,
+    "options": 2,
+    "calls": [
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "grindavik",
+          "to": "egilsstadir"
+        },
+        "status": 200,
+        "selectedOption": "grindavik:akureyri:via-holtavorduheidi"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "grindavik",
+          "to": "egilsstadir",
+          "geometryId": "3aa8330c8409e34b3019f7b4c3ed489b",
+          "option": "grindavik:akureyri:via-holtavorduheidi"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "grindavik:akureyri:via-holtavorduheidi",
+        "pointIds": [
+          "grindavik-town-route",
+          "borgarnes-kjalarnes-route",
+          "grundartangi-route",
+          "borgarnes-hafnarfjall-route",
+          "nordura-route",
+          "holtavorduheidi-route",
+          "gljufura-route",
+          "blonduos-route",
+          "langidalur-route",
+          "varmahlid-route",
+          "kjalkavegur-route",
+          "oxnadalsheidi-route",
+          "akureyri-route",
+          "ljosavatnsskard-route",
+          "myvatnsheidi-route",
+          "reykjahlid-route",
+          "myvatnsoraefi-route",
+          "biskupshals-route",
+          "haereksstadir-route",
+          "fellabaer-route",
+          "egilsstadir-route"
+        ]
+      },
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "grindavik",
+          "to": "egilsstadir",
+          "option": "grindavik:akureyri:via-akureyri"
+        },
+        "status": 200,
+        "selectedOption": "grindavik:akureyri:via-akureyri"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "grindavik",
+          "to": "egilsstadir",
+          "geometryId": "12a6a11e2957f5b4d5612f1557814a68",
+          "option": "grindavik:akureyri:via-akureyri"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "grindavik:akureyri:via-akureyri",
+        "pointIds": [
+          "grindavik-town-route",
+          "hellisheidi-east-route",
+          "selfoss-route",
+          "hvolsvollur-route",
+          "steinar-route",
+          "myrdalssandur-route",
+          "nupsstadur-route",
+          "kirkjubaejarklaustur-route",
+          "fagurholsmyri-route",
+          "hofn-route",
+          "hvalnes-route",
+          "thvotta-route",
+          "djupivogur-route",
+          "breiddalsvik-route",
+          "faskrudsfjordur-route",
+          "reydarfjordur-route",
+          "fagridalur-route",
+          "egilsstadir-route"
+        ]
+      },
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "egilsstadir",
+          "to": "grindavik"
+        },
+        "status": 200,
+        "selectedOption": "grindavik:akureyri:via-holtavorduheidi"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "egilsstadir",
+          "to": "grindavik",
+          "geometryId": "0b4ff3cf739f5e33f3297124eef4c4b5",
+          "option": "grindavik:akureyri:via-holtavorduheidi"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "grindavik:akureyri:via-holtavorduheidi",
+        "pointIds": [
+          "egilsstadir-route",
+          "fellabaer-route",
+          "haereksstadir-route",
+          "biskupshals-route",
+          "myvatnsoraefi-route",
+          "reykjahlid-route",
+          "myvatnsheidi-route",
+          "ljosavatnsskard-route",
+          "akureyri-route",
+          "oxnadalsheidi-route",
+          "kjalkavegur-route",
+          "varmahlid-route",
+          "langidalur-route",
+          "blonduos-route",
+          "gljufura-route",
+          "holtavorduheidi-route",
+          "nordura-route",
+          "borgarnes-hafnarfjall-route",
+          "grundartangi-route",
+          "borgarnes-kjalarnes-route",
+          "grindavik-town-route"
+        ]
+      }
+    ]
+  }
+]

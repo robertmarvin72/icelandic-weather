@@ -4,11 +4,13 @@
 
 Þessi uppfærsla gengur framar eldri vinnulista neðar. Heildarmarkmið er 56 eigandasamþykktir staðir úr server_data/winter-route-places.json. Gamli listinn frá 6. nóvember er rannsóknarsaga, ekki viðbótarumfang.
 
-**54 af 56 eru almennir netstaðir**, tengdir í báðar áttir eftir studdum aðkomum. **Vík** er til viðbótar í UI með aðeins eldri Reykjavík→Vík stuðningi. **1 af 56 er enn ekki í Frá/Til-listanum: Grindavík.** Flókalundur er viðbótarstaður utan56-listans: samtals **56 UI-staðir og 55 almennir netstaðir**. Þorlákshöfn notar veg38/Hveragerði;Flúðir nota suðurveg30/Skeiðavegamót;Laugarvatn notar suðurvegi37/35/Selfoss. Aðrar staðbundnar aðkomur eru utanþessara afmörkuðu afhendinga. Staðarval,veðurpunkturáleiðogalmennFrá/Til-tenging eru aðskilin hugtök.
+**55 af 56 eru almennir netstaðir**, tengdir í báðar áttir eftir studdum aðkomum. **Vík** er til viðbótar í UI með aðeins eldri Reykjavík→Vík stuðningi. **Allir56canonical-staðir eru nú í Frá/Til-listanum; Vík hefur enn aðeins eldri fastleiðarstuðning.** Flókalundur er viðbótarstaður utan56-listans: samtals **57 UI-staðir og 56 almennir netstaðir**. Þorlákshöfn notar veg38/Hveragerði;Flúðir nota suðurveg30/Skeiðavegamót;Laugarvatn notar suðurvegi37/35/Selfoss. Aðrar staðbundnar aðkomur eru utanþessara afmörkuðu afhendinga. Staðarval,veðurpunkturáleiðogalmennFrá/Til-tenging eru aðskilin hugtök.
 
 Fyrri afhendingar: [Snæfellsnes](snaefellsnes-network/cc-report.md), 84 nýjar áttir/162 boðnar samsetningar, 456 focused próf og bounded stubbuð vafrapróf. [Akranes](akranes-network/cc-report.md) J1-v2 og [Borgarnes](borgarnes-network/cc-report.md) standa. Þessi tafla er stöðuyfirlit út frá núverandi kóða/skýrslum, ekki ný lifandi veður-/færðarprófun. DrivingAccess er áfram UNVERIFIED þar sem svo er skráð.
 
-Nýjast: [KEF](kef-network/cc-report.md): **108 nýjar áttir /176 boðnir kostir /51 IS/EN-heiti**, sérstakt frá Keflavík bæ. Samþykktur3488END óbreyttur. Actual3488START notaður sem explicit subdivision á10563source-segment2→3; residual0,043mm innan5mm precision, ekki upprunalegur ringvertex eða ný metratengibrú. Hringtorg forward,3488both með DrivingAccessUNVERIFIED. KEF↔Keflavík2,349/2,385km; áframhald endurnýtir raw Keflavíkur-kandídata með einni global100km-síu.638aðskilin focusedpróf í8skrám PASS yfir afmarkaðar keyrslur,17áhættupróf PASS. 5636eldri identity/lengdir/pointIds í39fjölskyldum óbreytt, sequential keyrsla exit0. Eigin úttekt PASS/CLOSED, ekki óháð Jonesy-review. Lint/build, IS360-EN1280Chromium með stubbuðu upstream og raunlocalhost-veður/færð í báðar áttir PASS. Eigandaprófun framkvæmdar bíður. All-pair56/3080/2971studd/109óstuddVíkpör.52selections/56valinhnit óbreytt. Engin fullsvíta/coverage/production-prófun; #493opið.
+Nýjast: [Grindavík](grindavik-network/cc-report.md): **110nýjaráttir/178boðnirkostir/52IS-EN-heiti**. Samþykktur53459START=2972END óbreyttur. Vegur43/tvöhringtorg/fjórar41að-/fráreinar meðliteral source-mótum; engin nýmetratengibrú. Rampar28164/27845/27844forward og28163reverse eru afmörkuð INFERRED_UNVERIFIED MVP-stefna, ekki lögleg akstursheimild. Raw51203overlap á28162circle er ekki traversaður semboth. Stutt Keflavík23,168/22,921km og KEF25,552/25,270km án nýrra samskeyta. Lint/build,IS360/EN1280vafri meðhermdrilokun ograunlocalhost-veður/færðPASS. 832aðskilin focusedpróf í9skrám PASS yfir afmarkaðar keyrslur,23áhættuprófPASS;5812eldri samsetningar í40fjölskyldum óbreytt. Eigin PASS/CLOSED, ekki óháð Jonesy-review. All-pair57/3192/3081studd/111óstuddVíkpör.52selections/56valinhnitóbreytt. Eigandaprófun framkvæmdar bíður; #493opið. Aðeins almennVíkurtenging og lokayfirferð eftir.
+
+Fyrri lota: [KEF](kef-network/cc-report.md): **108 nýjar áttir /176 boðnir kostir /51 IS/EN-heiti**, sérstakt frá Keflavík bæ. Samþykktur3488END óbreyttur. Actual3488START notaður sem explicit subdivision á10563source-segment2→3; residual0,043mm innan5mm precision, ekki upprunalegur ringvertex eða ný metratengibrú. Hringtorg forward,3488both með DrivingAccessUNVERIFIED. KEF↔Keflavík2,349/2,385km; áframhald endurnýtir raw Keflavíkur-kandídata með einni global100km-síu.638aðskilin focusedpróf í8skrám PASS yfir afmarkaðar keyrslur,17áhættupróf PASS. 5636eldri identity/lengdir/pointIds í39fjölskyldum óbreytt, sequential keyrsla exit0. Eigin úttekt PASS/CLOSED, ekki óháð Jonesy-review. Lint/build, IS360-EN1280Chromium með stubbuðu upstream og raunlocalhost-veður/færð í báðar áttir PASS. Eigandi staðfesti „Virkar. Gefðu mér commit message.“. All-pair56/3080/2971studd/109óstuddVíkpör.52selections/56valinhnit óbreytt. Engin fullsvíta/coverage/production-prófun; #493opið.
 
 Fyrri lota: [Keflavík](keflavik-network/cc-report.md): **106 nýjar áttir /174 boðnir kostir /50 IS/EN-heiti**. Eigandi samþykkti aðkomu við Aðalgötu/Reykjanesbraut (25926v0), afmarkaða stefnu-MVP-reglu og síðan sérstaklega10288reverse og29,4465m áætlað samskeyti við10286-hringtorgið. Stutt Hafnarfjarðarleið37,618/38,175km, Kópavogur41,854/41,852km; enginn19kmKópavogskrókur í Hafnarfjarðarparinu. Raw gögn/heimildir/greining varðveitt; nýja bilið synthetic/neikvættsourceId/nullIDBUTUR og sýnt sem áætluð tenging. Fyrri höfuðborgarbil og norðurrampi endurnýtt. 843 aðskilin focused próf yfir afmarkaðar keyrslur PASS, 26 áhættupróf PASS; 5462 eldri samsetningar í38fjölskyldum óbreytt. Lint/build, IS360-EN1280Chromium með stubbuðu upstream og raunlocalhost-veður/færð Keflavík↔Hafnarfjörður PASS. Eigin úttekt, ekki óháð Jonesy-review; eigandi staðfesti „Virkar“. Maxpunktabil158,822km sýnt íUI; engir aukamillipunktar. All-pair55/2970/2863studd/107óstuddVíkpör.52selections/56af56valinhnit, KEF enn sér. Engin fullsvíta/coverage/production-prófun. #493opið.
 
@@ -72,46 +74,46 @@ Fyrri lota: [Skagaströnd](skagastrond-network/cc-report.md),48nýjaráttir/82ko
 
 | Staður | Auðkenni | Núverandi staða |
 |---|---|---|
-| Reykjavík | reykjavik-raudavatn | Almennur netstaður, báðar áttir við hina 54 |
-| Kópavogur | kopavogur | Almennur netstaður, báðar áttir við hina 54; punktur 3073START á Hafnarfjarðarvegi, retained vegir 40/49 með einu eigandaheimiluðu 16,568 m bili (2827↔2861) og mót við R1 9924END; eigandi staðfesti „Virkar“ (2026-12-10) |
-| Hafnarfjörður | hafnarfjordur | Almennur netstaður, báðar áttir við hina 54; punktur 10287START á Hafnarfjarðarvegi, retained vegur 40 (10287/2810/2910) með tveimur eigandaheimiluðum bilum (34,193 m og 16,952 m) að Kópavogskeðju; eigandasamþykki ekki skráð |
-| Mosfellsbær | mosfellsbaer | Almennur netstaður, báðar áttir við hina 54; núverandi R1-hnútur við Þingvallaveg, ekki ný veg36-leið; eigandi staðfesti „Virkar.“ |
-| Keflavík | keflavik | Almennur netstaður við hina54; Aðalgata/Reykjanesbraut, ekki KEF; samþykkt29,447m áætlað samskeyti |
-| Keflavíkurflugvöllur (KEF) | keflavikurflugvollur-kef | Almennur netstaður við hina54;3488END, flugvallaraðkoma óstaðfest við byggingu, aðskilin frá Keflavík |
-| Grindavík | grindavik | Óinnleitt í Frá/Til |
-| Akranes | akranes | Almennur netstaður, báðar áttir við hina 54 |
-| Borgarnes | borgarnes | Almennur netstaður, báðar áttir við hina 54 |
-| Stykkishólmur | stykkisholmur | Almennur netstaður, báðar áttir við hina 54 |
-| Grundarfjörður | grundarfjordur | Almennur netstaður, báðar áttir við hina 54 |
-| Ólafsvík | olafsvik | Almennur netstaður, báðar áttir við hina 54 |
-| Búðardalur | budardalur | Almennur netstaður, báðar áttir við hina 54 |
-| Reykhólar | reykholar | Almennur netstaður, báðar áttir við hina 54 |
-| Patreksfjörður | patreksfjordur | Almennur netstaður, báðar áttir við hina 54 |
-| Tálknafjörður | talknafjordur | Almennur netstaður, báðar áttir við hina 54 |
-| Bíldudalur | bildudalur | Almennur netstaður, báðar áttir við hina 54 |
-| Þingeyri | thingeyri | Almennur netstaður, báðar áttir við hina 54 |
-| Ísafjörður | isafjordur | Almennur netstaður, báðar áttir við hina 54 |
-| Bolungarvík | bolungarvik | Almennur netstaður, báðar áttir við hina 54 |
-| Súðavík | sudavik | Almennur netstaður, báðar áttir við hina 54 |
-| Hólmavík | holmavik | Almennur netstaður, báðar áttir við hina 54 |
-| Drangsnes | drangsnes | Almennur netstaður, báðar áttir við hina 54 |
-| Hvammstangi | hvammstangi | Almennur netstaður, báðar áttir við hina 54 |
-| Blönduós | blonduos | Almennur netstaður, báðar áttir við hina 54 |
-| Skagaströnd | skagastrond | Almennur netstaður, báðar áttir við hina 54 um vestari74/73aðkomu; austari73gagnabil óleyst |
-| Sauðárkrókur | saudarkrokur | Almennur netstaður, báðar áttir við hina 54 um suður75aðkomu |
-| Varmahlíð | varmahlid | Almennur netstaður, báðar áttir við hina 54; raw Hringvegsendpoint og bein75leið til Sauðárkróks |
-| Siglufjörður | siglufjordur | Almennur netstaður, báðar áttir við hina 54; Strákagöng/Hofsós ogHéðinsfjarðargöng/Dalvík,global100km |
-| Ólafsfjörður | olafsfjordur | Almennur netstaður, báðar áttir við hina 54; bein Héðinsfjarðarleið tilSiglufjarðar,báðar aðkomur/global100km |
-| Dalvík | dalvik | Almennur netstaður, báðar áttir við hina 54; beinMúlaganga-/Héðinsfjarðarleið,global100km ogsuður82aðkoma |
-| Akureyri | akureyri | Almennur netstaður, báðar áttir við hina 54; samþykktur C-endi,82/göng ogglobal100km |
-| Húsavík | husavik | Almennur netstaður, báðar áttir við hina 54; Kaldakinn85/Hólasandur87,global100km |
-| Reykjahlíð (Mývatn) | reykjahlid-myvatn | Almennur netstaður, báðar áttir við hina 54; samþykkt3566START,Húsavík85/87,global100km |
-| Kópasker | kopasker | Almennur netstaður, báðar áttir við hina 54;870suður/Melrakkaslétta,3ringaðkomur/global100km;gisinpunktspá |
-| Raufarhöfn | raufarhofn | Almennur netstaður, báðar áttir við hina 54;874suður/Melrakkaslétta870,3hringaðkomur/global100km;gisinpunktspá |
-| Þórshöfn | thorshofn | Almennur netstaður, báðar áttir við hina 54;vestur/austur85 og Melrakkaslétta/global100km;gisinpunktspá |
-| Vopnafjörður | vopnafjordur | Almennur netstaður, báðar áttir við hina 54;aðkomur umÞórshöfn/Vopnafjarðarheiði/global100km;gisinpunktspá |
-| Egilsstaðir | egilsstadir | Almennur netstaður, báðar áttir við hina 54 |
-| Seyðisfjörður | seydisfjordur | Almennur netstaður, báðar áttir við hina 54 |
+| Reykjavík | reykjavik-raudavatn | Almennur netstaður, báðar áttir við hina 55 |
+| Kópavogur | kopavogur | Almennur netstaður, báðar áttir við hina 55; punktur 3073START á Hafnarfjarðarvegi, retained vegir 40/49 með einu eigandaheimiluðu 16,568 m bili (2827↔2861) og mót við R1 9924END; eigandi staðfesti „Virkar“ (2026-12-10) |
+| Hafnarfjörður | hafnarfjordur | Almennur netstaður, báðar áttir við hina 55; punktur 10287START á Hafnarfjarðarvegi, retained vegur 40 (10287/2810/2910) með tveimur eigandaheimiluðum bilum (34,193 m og 16,952 m) að Kópavogskeðju; eigandasamþykki ekki skráð |
+| Mosfellsbær | mosfellsbaer | Almennur netstaður, báðar áttir við hina 55; núverandi R1-hnútur við Þingvallaveg, ekki ný veg36-leið; eigandi staðfesti „Virkar.“ |
+| Keflavík | keflavik | Almennur netstaður við hina55; Aðalgata/Reykjanesbraut, ekki KEF; samþykkt29,447m áætlað samskeyti |
+| Keflavíkurflugvöllur (KEF) | keflavikurflugvollur-kef | Almennur netstaður við hina55;3488END, flugvallaraðkoma óstaðfest við byggingu, aðskilin frá Keflavík |
+| Grindavík | grindavik | Almennur netstaður við hina55; samþykktur53459START og43/41aðkoma; DrivingAccessUNVERIFIED, lokanir frá núverandi færðargögnum |
+| Akranes | akranes | Almennur netstaður, báðar áttir við hina 55 |
+| Borgarnes | borgarnes | Almennur netstaður, báðar áttir við hina 55 |
+| Stykkishólmur | stykkisholmur | Almennur netstaður, báðar áttir við hina 55 |
+| Grundarfjörður | grundarfjordur | Almennur netstaður, báðar áttir við hina 55 |
+| Ólafsvík | olafsvik | Almennur netstaður, báðar áttir við hina 55 |
+| Búðardalur | budardalur | Almennur netstaður, báðar áttir við hina 55 |
+| Reykhólar | reykholar | Almennur netstaður, báðar áttir við hina 55 |
+| Patreksfjörður | patreksfjordur | Almennur netstaður, báðar áttir við hina 55 |
+| Tálknafjörður | talknafjordur | Almennur netstaður, báðar áttir við hina 55 |
+| Bíldudalur | bildudalur | Almennur netstaður, báðar áttir við hina 55 |
+| Þingeyri | thingeyri | Almennur netstaður, báðar áttir við hina 55 |
+| Ísafjörður | isafjordur | Almennur netstaður, báðar áttir við hina 55 |
+| Bolungarvík | bolungarvik | Almennur netstaður, báðar áttir við hina 55 |
+| Súðavík | sudavik | Almennur netstaður, báðar áttir við hina 55 |
+| Hólmavík | holmavik | Almennur netstaður, báðar áttir við hina 55 |
+| Drangsnes | drangsnes | Almennur netstaður, báðar áttir við hina 55 |
+| Hvammstangi | hvammstangi | Almennur netstaður, báðar áttir við hina 55 |
+| Blönduós | blonduos | Almennur netstaður, báðar áttir við hina 55 |
+| Skagaströnd | skagastrond | Almennur netstaður, báðar áttir við hina 55 um vestari74/73aðkomu; austari73gagnabil óleyst |
+| Sauðárkrókur | saudarkrokur | Almennur netstaður, báðar áttir við hina 55 um suður75aðkomu |
+| Varmahlíð | varmahlid | Almennur netstaður, báðar áttir við hina 55; raw Hringvegsendpoint og bein75leið til Sauðárkróks |
+| Siglufjörður | siglufjordur | Almennur netstaður, báðar áttir við hina 55; Strákagöng/Hofsós ogHéðinsfjarðargöng/Dalvík,global100km |
+| Ólafsfjörður | olafsfjordur | Almennur netstaður, báðar áttir við hina 55; bein Héðinsfjarðarleið tilSiglufjarðar,báðar aðkomur/global100km |
+| Dalvík | dalvik | Almennur netstaður, báðar áttir við hina 55; beinMúlaganga-/Héðinsfjarðarleið,global100km ogsuður82aðkoma |
+| Akureyri | akureyri | Almennur netstaður, báðar áttir við hina 55; samþykktur C-endi,82/göng ogglobal100km |
+| Húsavík | husavik | Almennur netstaður, báðar áttir við hina 55; Kaldakinn85/Hólasandur87,global100km |
+| Reykjahlíð (Mývatn) | reykjahlid-myvatn | Almennur netstaður, báðar áttir við hina 55; samþykkt3566START,Húsavík85/87,global100km |
+| Kópasker | kopasker | Almennur netstaður, báðar áttir við hina 55;870suður/Melrakkaslétta,3ringaðkomur/global100km;gisinpunktspá |
+| Raufarhöfn | raufarhofn | Almennur netstaður, báðar áttir við hina 55;874suður/Melrakkaslétta870,3hringaðkomur/global100km;gisinpunktspá |
+| Þórshöfn | thorshofn | Almennur netstaður, báðar áttir við hina 55;vestur/austur85 og Melrakkaslétta/global100km;gisinpunktspá |
+| Vopnafjörður | vopnafjordur | Almennur netstaður, báðar áttir við hina 55;aðkomur umÞórshöfn/Vopnafjarðarheiði/global100km;gisinpunktspá |
+| Egilsstaðir | egilsstadir | Almennur netstaður, báðar áttir við hina 55 |
+| Seyðisfjörður | seydisfjordur | Almennur netstaður, báðar áttir við hina 55 |
 | Neskaupstaður | neskaupstadur | Almennur netstaður við hina49 íbáðaráttir um Norðfjarðargöng; eigin PASS og samþykki eiganda 2026-12-08 |
 | Eskifjörður | eskifjordur | Innleiddur við hina49 íbáðaráttir; bein Norðfjarðargangaleið tilNeskaupstaðar, R1aðkoma umEskifjarðarveg; eigin PASS og samþykki eiganda 2026-12-09 |
 | Reyðarfjörður | reydarfjordur | Innleiddur við hina49 íbáðaráttir, R1hnútur ogbeinar localleiðir tilEskifjarðar/Neskaupstaðar; eigin PASS; eigandaprófun bíður |
@@ -122,8 +124,8 @@ Fyrri lota: [Skagaströnd](skagastrond-network/cc-report.md),48nýjaráttir/82ko
 | Kirkjubæjarklaustur | kirkjubaejarklaustur | Almennur netstaður við hina49 í báðar áttir; punktur 2313END (Hringvegur, hringtorg 1/205; brú um retained 8675), eigin bæjarpunktur, eldri kirkjubaejarklaustur-route/nupsstadur-route óbreyttir (síðarnefndi falinn á K-pörum); eigandi staðfesti „Virkar“ |
 | Vík | vik | Aðeins eldri Reykjavík→Vík |
 | Hvolsvöllur | hvolsvollur | Almennur netstaður við hina49 í báðar áttir;3593END/sourceZ31.488,eiginbæjarpunktur; eigin PASS og samþykki eiganda 2026-12-10 |
-| Hella | hella | Almennur netstaður, báðar áttir við hina 54 |
-| Selfoss | selfoss | Almennur netstaður, báðar áttir við hina 54 |
+| Hella | hella | Almennur netstaður, báðar áttir við hina 55 |
+| Selfoss | selfoss | Almennur netstaður, báðar áttir við hina 55 |
 | Hveragerði | hveragerdi | Almennur netstaður við hina49 í báðar áttir;2135END/sourceZ34.298,núverandi36807hringtorg; eigin PASS og samþykki eiganda 2026-12-10 |
 | Þorlákshöfn | thorlakshofn | Almennur netstaður við hina49 í báðar áttir umveg38/Hveragerði;aðrarstaðleiðirutanlotu. EiginPASS og samþykki eiganda 2026-12-10 |
 | Flúðir | fludir | Almennur netstaður við hina49 í báðar áttir umsuðurveg30/Skeiðavegamót;aðrarstaðleiðirutanlotu. EiginPASS og samþykki eiganda 2026-12-10 |

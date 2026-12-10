@@ -1,0 +1,30 @@
+[
+  {
+    "from": "grindavik",
+    "to": "keflavik",
+    "geometryStatus": 200,
+    "dataStatus": 200,
+    "lengthM": 23167.756573733088,
+    "forecast": true,
+    "road": true,
+    "points": [
+      "grindavik-town-route",
+      "keflavik-town-route"
+    ],
+    "estimatedConnectorLengthM": 0
+  },
+  {
+    "from": "keflavik",
+    "to": "grindavik",
+    "geometryStatus": 200,
+    "dataStatus": 200,
+    "lengthM": 22921.008405421864,
+    "forecast": true,
+    "road": true,
+    "points": [
+      "keflavik-town-route",
+      "grindavik-town-route"
+    ],
+    "estimatedConnectorLengthM": 0
+  }
+]

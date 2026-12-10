@@ -158,6 +158,7 @@ export function isValidAkranesOption(from, to, option) {
 // cross-tier shape, never folded into `isWinterRouteDataPair`). Used so
 // the UI can reject a malformed/blended response, not just a missing one.
 export function identityKindFor(from, to) {
+  if (isGrindavikPair(from,to)) return "grindavik";
   if (isKefPair(from,to)) return "kef";
   if (isKeflavikPair(from,to)) return "keflavik";
   if (isHafnarfjordurPair(from,to)) return "hafnarfjordur";
@@ -465,3 +466,6 @@ export function isValidKeflavikOption(option){return typeof option==="string"&&/
 
 export function isKefPair(from,to){const id="keflavikurflugvollur-kef",other=from===id?to:to===id?from:null;return other==="keflavik"||isKeflavikPair("keflavik",other);}
 export function isValidKefOption(option){return typeof option==="string"&&/^kef:[a-z0-9-]+(?::[a-z0-9-]+)*$/.test(option);}
+
+export function isGrindavikPair(from,to){const other=from==="grindavik"?to:to==="grindavik"?from:null;return other==="keflavikurflugvollur-kef"||isKefPair("keflavikurflugvollur-kef",other);}
+export function isValidGrindavikOption(option){return typeof option==="string"&&/^grindavik:[a-z0-9-]+(?::[a-z0-9-]+)*$/.test(option);}

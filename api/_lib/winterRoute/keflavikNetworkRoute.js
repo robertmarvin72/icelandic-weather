@@ -47,3 +47,5 @@ export function resolveKeflavikGeometry(from,to,option,opts=resolveKeflavikOptio
 export function keflavikForecastPoints(ids,from,to){return snaefellsnesForecastPoints(ids,contextRegion(undefined,from,from==="keflavik"?to:from,loadKeflavikRegionDataset()));}
 
 export {contextRegion as keflavikContextRegion};
+
+export {chainLeg as composeKeflavikBoundedChain};

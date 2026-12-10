@@ -1,0 +1,185 @@
+{
+  "source": "docs/ai/tasks/ticket-501/owner-packages-2026-11-19/vegagerdin-ids/Vegagerdin-faerdferlar-WGS84.geojson",
+  "sha256": "cab197ad1bdff7d020a782418bb7dfbd7f44297d1e3875d13c36a8a9f57488f2",
+  "selection": {
+    "status": "SELECTED_PRODUCT_APPROACH",
+    "selection_basis": "RETAINED_CANDIDATE_APPROVED_VIA_PROMPT",
+    "source": {
+      "database": "approach-analysis",
+      "idferill": 53459,
+      "stored_field": "start"
+    },
+    "wgs84": {
+      "latitude": 63.85083976,
+      "longitude": -22.43242783,
+      "crs": "EPSG:4326"
+    },
+    "access_status": "EXACT_GAP",
+    "approach_is": "Punktur við samskeyti við Norðurljósavegur – Grindavík.",
+    "approach_en": "Point at the seam with Norðurljósavegur – Grindavík.",
+    "map_recommendation_reason": "Retained RECOMMENDED kandídat, samskeyti við nefndan tengiveg staðfest gegn raw tier -1. Engin fullyrðing um núverandi opnun eða færð.",
+    "map_reference": "docs/ai/tasks/ticket-500/retained-selection/approved-prompt-v1.md"
+  },
+  "checks": [
+    {
+      "sourceId": 28164,
+      "field": "start",
+      "target": 27843,
+      "segment": [
+        2,
+        3
+      ],
+      "fraction": 1,
+      "residualM": 0,
+      "native": {
+        "x": 332462.59711911064,
+        "y": 388959.1661149096,
+        "z": 0
+      }
+    },
+    {
+      "sourceId": 28164,
+      "field": "end",
+      "target": 15681,
+      "segment": [
+        0,
+        1
+      ],
+      "fraction": 1,
+      "residualM": 0,
+      "native": {
+        "x": 332167.75003320747,
+        "y": 388842.2220356553,
+        "z": 0
+      }
+    },
+    {
+      "sourceId": 27844,
+      "field": "end",
+      "target": 27843,
+      "segment": [
+        0,
+        1
+      ],
+      "fraction": 1,
+      "residualM": 0,
+      "native": {
+        "x": 332490.8079130782,
+        "y": 388953.16890387936,
+        "z": 0
+      }
+    },
+    {
+      "sourceId": 27844,
+      "field": "start",
+      "target": 3511,
+      "segment": [
+        7,
+        8
+      ],
+      "fraction": 1,
+      "residualM": 0,
+      "native": {
+        "x": 332781.46011481597,
+        "y": 388909.4217253309,
+        "z": 0
+      }
+    },
+    {
+      "sourceId": 28163,
+      "field": "start",
+      "target": 28162,
+      "segment": [
+        0,
+        1
+      ],
+      "fraction": 1,
+      "residualM": 0,
+      "native": {
+        "x": 332468.8230822992,
+        "y": 388775.68694725865,
+        "z": 0
+      }
+    },
+    {
+      "sourceId": 28163,
+      "field": "end",
+      "target": 3550,
+      "segment": [
+        7,
+        8
+      ],
+      "fraction": 1,
+      "residualM": 0,
+      "native": {
+        "x": 332196.69004997937,
+        "y": 388824.42258879775,
+        "z": 0
+      }
+    },
+    {
+      "sourceId": 27845,
+      "field": "start",
+      "target": 28162,
+      "segment": [
+        2,
+        3
+      ],
+      "fraction": 1,
+      "residualM": 0,
+      "native": {
+        "x": 332497.5062512713,
+        "y": 388772.67212077044,
+        "z": 0
+      }
+    },
+    {
+      "sourceId": 27845,
+      "field": "end",
+      "target": 20802,
+      "segment": [
+        0,
+        1
+      ],
+      "fraction": 1,
+      "residualM": 0,
+      "native": {
+        "x": 332750.35035412,
+        "y": 388885.13210451556,
+        "z": 0
+      }
+    }
+  ],
+  "circleJoins": [
+    {
+      "roadIndex": 0,
+      "circle": 27843,
+      "circleIndex": 0
+    },
+    {
+      "roadIndex": 0,
+      "circle": 27843,
+      "circleIndex": 4
+    },
+    {
+      "roadIndex": 3,
+      "circle": 28162,
+      "circleIndex": 0
+    },
+    {
+      "roadIndex": 3,
+      "circle": 28162,
+      "circleIndex": 4
+    },
+    {
+      "roadIndex": 4,
+      "circle": 28162,
+      "circleIndex": 1
+    },
+    {
+      "roadIndex": 5,
+      "circle": 28162,
+      "circleIndex": 2
+    }
+  ]
+}

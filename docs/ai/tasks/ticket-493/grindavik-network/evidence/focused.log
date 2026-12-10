@@ -1,0 +1,253 @@
+
+ RUN  v4.1.10 C:/Users/Notandi/forritun/icelandic-weather
+
+ ❯ api/winter-route-geometry.test.js (142 tests | 12 failed) 1470ms
+     × 200 unsupported/endpoint_mapping_unavailable for a known place outside the 5-pilot mapping 6ms
+     × unmapped-place (a still-unimplemented place) is also unsupported/endpoint_mapping_unavailable, not a 400 1ms
+     × P6: same known-but-unmapped id (keflavik->keflavik) is unsupported, never a fabricated same_place 0ms
+     × P6: every other pair's contract is completely unaffected by this region existing -- Rauðavatn<->Selfoss/Hella, Selfoss<->Hella, vegur 93, same_place, and the unsupported 51/56 places 5ms
+     × P8: every other pair's contract is completely unaffected by this second region existing -- Rauðavatn<->Selfoss/Hella, vegur 93, same_place, and the unsupported 51/56 places 5ms
+     × P7: every other pair's contract is completely unaffected by this third region existing -- Rauðavatn<->Selfoss/Hella, vegur 93, same_place, and the unsupported 51/56 places 6ms
+     × P8: every other pair's contract is completely unaffected by this fourth region existing -- Rauðavatn<->Selfoss/Hella, vegur 93, same_place, and the unsupported 51/56 places 5ms
+     × P8: every other pair's contract is completely unaffected by this fifth region existing -- Rauðavatn<->Selfoss/Hella, Egilsstaðir<->Seyðisfjörður, vegur 93, same_place, and the unsupported 51/56 places 11ms
+     × P8: every other pair's contract is completely unaffected by this sixth region existing -- Rauðavatn<->Selfoss/Hella, Egilsstaðir<->Seyðisfjörður, vegur 93, same_place, and the unsupported 51/56 places 7ms
+     × P9: every other pair's contract is completely unaffected by this eighth region existing -- Rauðavatn<->Selfoss/Hella, Egilsstaðir<->Seyðisfjörður, vegur 93, same_place, and the unsupported 51/56 places 11ms
+     × talknafjordur/patreksfjordur keep the existing gate with every pair outside the closure-implementation round's own six supported ids -- 200 unsupported for genuinely unmapped ids, 400 for junction-* with talknafjordur; isafjordur/budardalur/holmavik/flokalundur/talknafjordur-itself and patreksfjordur-itself all became geometry_only/same_place in that later round (ticket #501 step 2, B1/B2), so this round's own pair remains additive only and unaffected 0ms
+     × P9: every other pair's contract is completely unaffected by this tenth region existing -- Rauðavatn<->Selfoss/Hella, Egilsstaðir<->Seyðisfjörður, vegur 93, same_place, and the unsupported 51/56 places 8ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 12 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  api/winter-route-geometry.test.js > GET /api/winter-route-geometry -- known-but-unmapped places (51/56) > 200 unsupported/endpoint_mapping_unavailable for a known place outside the 5-pilot mapping
+AssertionError: expected 400 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 400
+
+ ❯ api/winter-route-geometry.test.js:123:28
+    121|     const res = makeRes();
+    122|     await handler(makeReq("GET", { from: "selfoss", to: "unmapped-plac…
+    123|     expect(res.statusCode).toBe(200);
+       |                            ^
+    124|     expect(res.body.status).toBe("unsupported");
+    125|     expect(res.body.reason).toBe("endpoint_mapping_unavailable");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/12]⎯
+
+ FAIL  api/winter-route-geometry.test.js > GET /api/winter-route-geometry -- known-but-unmapped places (51/56) > unmapped-place (a still-unimplemented place) is also unsupported/endpoint_mapping_unavailable, not a 400
+AssertionError: expected 400 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 400
+
+ ❯ api/winter-route-geometry.test.js:134:28
+    132|     const res = makeRes();
+    133|     await handler(makeReq("GET", { from: "unmapped-place", to: "selfos…
+    134|     expect(res.statusCode).toBe(200);
+       |                            ^
+    135|     expect(res.body.status).toBe("unsupported");
+    136|     expect(res.body.reason).toBe("endpoint_mapping_unavailable");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/12]⎯
+
+ FAIL  api/winter-route-geometry.test.js > GET /api/winter-route-geometry -- known-but-unmapped places (51/56) > P6: same known-but-unmapped id (keflavik->keflavik) is unsupported, never a fabricated same_place
+AssertionError: expected 400 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 400
+
+ ❯ api/winter-route-geometry.test.js:142:28
+    140|     const res = makeRes();
+    141|     await handler(makeReq("GET", { from: "unmapped-place", to: "unmapp…
+    142|     expect(res.statusCode).toBe(200);
+       |                            ^
+    143|     expect(res.body.status).toBe("unsupported");
+    144|     expect(res.body.reason).toBe("endpoint_mapping_unavailable");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/12]⎯
+
+ FAIL  api/winter-route-geometry.test.js > GET /api/winter-route-geometry -- Westfjords entry (junction-1-60-baulan <-> budardalur, westfjords-entry-mvp, real handler/real region dataset) > P6: every other pair's contract is completely unaffected by this region existing -- Rauðavatn<->Selfoss/Hella, Selfoss<->Hella, vegur 93, same_place, and the unsupported 51/56 places
+AssertionError: expected 400 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 400
+
+ ❯ api/winter-route-geometry.test.js:725:36
+    723|     const resUnmapped = makeRes();
+    724|     await handler(makeReq("GET", { from: "selfoss", to: "unmapped-plac…
+    725|     expect(resUnmapped.statusCode).toBe(200);
+       |                                    ^
+    726|     expect(resUnmapped.body.status).toBe("unsupported");
+    727|     expect(resUnmapped.body.reason).toBe("endpoint_mapping_unavailable…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/12]⎯
+
+ FAIL  api/winter-route-geometry.test.js > GET /api/winter-route-geometry -- Westfjords Búðardalur<->Flókalundur (westfjords-flokalundur-mvp, real handler/real region dataset) > P8: every other pair's contract is completely unaffected by this second region existing -- Rauðavatn<->Selfoss/Hella, vegur 93, same_place, and the unsupported 51/56 places
+AssertionError: expected 400 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 400
+
+ ❯ api/winter-route-geometry.test.js:813:36
+    811|     const resUnmapped = makeRes();
+    812|     await handler(makeReq("GET", { from: "selfoss", to: "unmapped-plac…
+    813|     expect(resUnmapped.statusCode).toBe(200);
+       |                                    ^
+    814|     expect(resUnmapped.body.status).toBe("unsupported");
+    815|     expect(resUnmapped.body.reason).toBe("endpoint_mapping_unavailable…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/12]⎯
+
+ FAIL  api/winter-route-geometry.test.js > GET /api/winter-route-geometry -- Westfjords Flókalundur<->Ísafjörður (westfjords-isafjordur-mvp, real handler/real region dataset) > P7: every other pair's contract is completely unaffected by this third region existing -- Rauðavatn<->Selfoss/Hella, vegur 93, same_place, and the unsupported 51/56 places
+AssertionError: expected 400 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 400
+
+ ❯ api/winter-route-geometry.test.js:923:36
+    921|     const resUnmapped = makeRes();
+    922|     await handler(makeReq("GET", { from: "selfoss", to: "unmapped-plac…
+    923|     expect(resUnmapped.statusCode).toBe(200);
+       |                                    ^
+    924|     expect(resUnmapped.body.status).toBe("unsupported");
+    925|     expect(resUnmapped.body.reason).toBe("endpoint_mapping_unavailable…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/12]⎯
+
+ FAIL  api/winter-route-geometry.test.js > GET /api/winter-route-geometry -- Westfjords Ísafjörður<->Hólmavík (westfjords-holmavik-mvp, real handler/real region dataset) > P8: every other pair's contract is completely unaffected by this fourth region existing -- Rauðavatn<->Selfoss/Hella, vegur 93, same_place, and the unsupported 51/56 places
+AssertionError: expected 400 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 400
+
+ ❯ api/winter-route-geometry.test.js:1039:36
+    1037|     const resUnmapped = makeRes();
+    1038|     await handler(makeReq("GET", { from: "selfoss", to: "unmapped-plac…
+    1039|     expect(resUnmapped.statusCode).toBe(200);
+       |                                    ^
+    1040|     expect(resUnmapped.body.status).toBe("unsupported");
+    1041|     expect(resUnmapped.body.reason).toBe("endpoint_mapping_unavailable…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/12]⎯
+
+ FAIL  api/winter-route-geometry.test.js > GET /api/winter-route-geometry -- Westfjords Hólmavík<->junction-1-68-stadarskali (westfjords-road68-mvp, real handler/real region dataset) > P8: every other pair's contract is completely unaffected by this fifth region existing -- Rauðavatn<->Selfoss/Hella, Egilsstaðir<->Seyðisfjörður, vegur 93, same_place, and the unsupported 51/56 places
+AssertionError: expected 400 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 400
+
+ ❯ api/winter-route-geometry.test.js:1152:36
+    1150|     const resUnmapped = makeRes();
+    1151|     await handler(makeReq("GET", { from: "selfoss", to: "unmapped-plac…
+    1152|     expect(resUnmapped.statusCode).toBe(200);
+       |                                    ^
+    1153|     expect(resUnmapped.body.status).toBe("unsupported");
+    1154|     expect(resUnmapped.body.reason).toBe("endpoint_mapping_unavailable…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/12]⎯
+
+ FAIL  api/winter-route-geometry.test.js > GET /api/winter-route-geometry -- Westfjords Hólmavík<->junction-60-61-throskuldar (westfjords-throskuldar-mvp, real handler/real region dataset) > P8: every other pair's contract is completely unaffected by this sixth region existing -- Rauðavatn<->Selfoss/Hella, Egilsstaðir<->Seyðisfjörður, vegur 93, same_place, and the unsupported 51/56 places
+AssertionError: expected 400 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 400
+
+ ❯ api/winter-route-geometry.test.js:1270:36
+    1268|     const resUnmapped = makeRes();
+    1269|     await handler(makeReq("GET", { from: "selfoss", to: "unmapped-plac…
+    1270|     expect(resUnmapped.statusCode).toBe(200);
+       |                                    ^
+    1271|     expect(resUnmapped.body.status).toBe("unsupported");
+    1272|     expect(resUnmapped.body.reason).toBe("endpoint_mapping_unavailable…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/12]⎯
+
+ FAIL  api/winter-route-geometry.test.js > GET /api/winter-route-geometry -- Westfjords Flókalundur<->Patreksfjörður (westfjords-patreksfjordur-mvp, real handler/real region dataset) > P9: every other pair's contract is completely unaffected by this eighth region existing -- Rauðavatn<->Selfoss/Hella, Egilsstaðir<->Seyðisfjörður, vegur 93, same_place, and the unsupported 51/56 places
+AssertionError: expected 400 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 400
+
+ ❯ api/winter-route-geometry.test.js:1392:36
+    1390|     const resUnmapped = makeRes();
+    1391|     await handler(makeReq("GET", { from: "selfoss", to: "unmapped-plac…
+    1392|     expect(resUnmapped.statusCode).toBe(200);
+       |                                    ^
+    1393|     expect(resUnmapped.body.status).toBe("unsupported");
+    1394|     expect(resUnmapped.body.reason).toBe("endpoint_mapping_unavailable…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/12]⎯
+
+ FAIL  api/winter-route-geometry.test.js > GET /api/winter-route-geometry -- Westfjords Patreksfjörður<->Tálknafjörður (westfjords-talknafjordur-mvp, real handler/real region dataset) > talknafjordur/patreksfjordur keep the existing gate with every pair outside the closure-implementation round's own six supported ids -- 200 unsupported for genuinely unmapped ids, 400 for junction-* with talknafjordur; isafjordur/budardalur/holmavik/flokalundur/talknafjordur-itself and patreksfjordur-itself all became geometry_only/same_place in that later round (ticket #501 step 2, B1/B2), so this round's own pair remains additive only and unaffected
+AssertionError: expected 400 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 400
+
+ ❯ api/winter-route-geometry.test.js:1457:36
+    1455|     const resUnmapped = makeRes();
+    1456|     await handler(makeReq("GET", { from: "talknafjordur", to: "unmappe…
+    1457|     expect(resUnmapped.statusCode).toBe(200);
+       |                                    ^
+    1458|     expect(resUnmapped.body.status).toBe("unsupported");
+    1459|     expect(resUnmapped.body.reason).toBe("endpoint_mapping_unavailable…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/12]⎯
+
+ FAIL  api/winter-route-geometry.test.js > GET /api/winter-route-geometry -- Westfjords Patreksfjörður<->Tálknafjörður (westfjords-talknafjordur-mvp, real handler/real region dataset) > P9: every other pair's contract is completely unaffected by this tenth region existing -- Rauðavatn<->Selfoss/Hella, Egilsstaðir<->Seyðisfjörður, vegur 93, same_place, and the unsupported 51/56 places
+AssertionError: expected 400 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 400
+
+ ❯ api/winter-route-geometry.test.js:1546:36
+    1544|     const resUnmapped = makeRes();
+    1545|     await handler(makeReq("GET", { from: "selfoss", to: "unmapped-plac…
+    1546|     expect(resUnmapped.statusCode).toBe(200);
+       |                                    ^
+    1547|     expect(resUnmapped.body.status).toBe("unsupported");
+    1548|     expect(resUnmapped.body.reason).toBe("endpoint_mapping_unavailable…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/12]⎯
+
+
+ Test Files  1 failed | 3 passed (4)
+      Tests  12 failed | 362 passed (374)
+   Start at  17:38:21
+   Duration  103.76s (transform 741ms, setup 791ms, import 1.78s, tests 103.25s, environment 1.36s)
+
