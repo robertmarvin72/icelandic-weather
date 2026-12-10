@@ -1,0 +1,106 @@
+{
+  "endpoint": {
+    "placeId": "laugarvatn",
+    "x": 415379.2138934963,
+    "y": 413313.9117382644,
+    "nativeZ": null
+  },
+  "endpointSource": {
+    "sourceId": 3252,
+    "objectid": 4202,
+    "tier": 0,
+    "vertexIndex": 0,
+    "aliasSourceId": 3257,
+    "aliasVertexIndex": 20,
+    "nativeZ": null
+  },
+  "ringJunction": {
+    "sourceId": 2135,
+    "vertexIndex": 0,
+    "aliasSourceId": 2138,
+    "aliasVertexIndex": 6,
+    "native": {
+      "x": 400974.332,
+      "y": 384785.129,
+      "z": 46.983
+    },
+    "local": {
+      "x": 400974.33193383453,
+      "y": 384785.1315480331,
+      "z": 46.983
+    },
+    "gapM": 0.0025488920039843203
+  },
+  "samples": [
+    {
+      "reverse": false,
+      "lengthM": 36741.95808139273,
+      "slices": [
+        {
+          "sourceId": 3257,
+          "direction": "reverse"
+        },
+        {
+          "sourceId": 2113,
+          "direction": "reverse"
+        },
+        {
+          "sourceId": 2112,
+          "direction": "reverse"
+        },
+        {
+          "sourceId": 2094,
+          "direction": "reverse"
+        }
+      ]
+    },
+    {
+      "reverse": true,
+      "lengthM": 36741.95808139274,
+      "slices": [
+        {
+          "sourceId": 2094,
+          "direction": "forward"
+        },
+        {
+          "sourceId": 2112,
+          "direction": "forward"
+        },
+        {
+          "sourceId": 2113,
+          "direction": "forward"
+        },
+        {
+          "sourceId": 3257,
+          "direction": "forward"
+        }
+      ]
+    }
+  ],
+  "lines": [
+    {
+      "id": 2094,
+      "objectid": 3326,
+      "idbutur": 902160037,
+      "vertices": 33
+    },
+    {
+      "id": 2112,
+      "objectid": 3334,
+      "idbutur": 902160037,
+      "vertices": 25
+    },
+    {
+      "id": 2113,
+      "objectid": 3335,
+      "idbutur": 902160037,
+      "vertices": 31
+    },
+    {
+      "id": 3257,
+      "objectid": 4293,
+      "idbutur": 902280037,
+      "vertices": 21
+    }
+  ]
+}

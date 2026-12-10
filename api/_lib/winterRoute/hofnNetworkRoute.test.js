@@ -42,7 +42,7 @@ describe("Höfn network",()=>{
  it("classifies 84 directions and excludes same-place/Vík/unknown; older Djúpivogur pairs stay Djúpivogur",()=>{
   expect(pairs).toHaveLength(84);
   for(const [from,to]of pairs){expect(clientPair(from,to)).toBe(true);expect(isHofnPair(from,to)).toBe(true);expect(identityKindFor(from,to)).toBe('hofn');expect(clientDjupivogurPair(from,to)).toBe(false);}
-  for(const other of ['hofn','vik','unknown','laugarvatn'])for(const [from,to]of [['hofn',other],[other,'hofn']]){expect(isHofnPair(from,to)).toBe(false);expect(clientPair(from,to)).toBe(false);}
+  for(const other of ['hofn','vik','unknown','mosfellsbaer'])for(const [from,to]of [['hofn',other],[other,'hofn']]){expect(isHofnPair(from,to)).toBe(false);expect(clientPair(from,to)).toBe(false);}
   expect(isDjupivogurPair('djupivogur','hofn')).toBe(false);expect(identityKindFor('djupivogur','egilsstadir')).toBe('djupivogur');
  });
  it.each([
@@ -77,7 +77,7 @@ describe("Höfn network",()=>{
   {const r=res();await geometryHandler({method:'GET',query:{from:'hofn',to:'egilsstadir',option:'bad'}},r);expect(r.statusCode).toBe(400);}
   {const r=res();await geometryHandler({method:'GET',query:{from:'hofn',to:'egilsstadir',option:'hofn:akureyri:direct'}},r);expect(r.statusCode).toBe(200);expect(r.body.status).toBe('unsupported');expect(r.body.reason).toBe('option_outside_distance_limit');}
   {const r=res();await geometryHandler({method:'GET',query:{from:'hofn',to:'hofn'}},r);expect(r.statusCode).toBe(200);expect(r.body.status).toBe('unsupported');expect(r.body.selectedOption).toBeUndefined();}
-  for(const [from,to]of [['hofn','vik'],['vik','hofn'],['hofn','laugarvatn'],['hofn','hofn']]){const r=res();await dataHandler({method:'GET',query:{from,to,option:'hofn:x',geometryId:'x'}},r);expect(r.statusCode).toBe(400);expect(r.body).toEqual({error:'unsupported',reason:'unsupported_pair'});}
+  for(const [from,to]of [['hofn','vik'],['vik','hofn'],['hofn','mosfellsbaer'],['hofn','hofn']]){const r=res();await dataHandler({method:'GET',query:{from,to,option:'hofn:x',geometryId:'x'}},r);expect(r.statusCode).toBe(400);expect(r.body).toEqual({error:'unsupported',reason:'unsupported_pair'});}
   expect(fetch).not.toHaveBeenCalled();
  });
  it.each(pairs)("%s → %s: real geometry API, points, labels, seams, edges and global100km",async(from,to)=>{

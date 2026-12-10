@@ -1,3 +1,4 @@
+import {composeSouthViaNCut,composeNorthViaNCut} from "./ringNCutOption.js";
 // #493: one retained southern Road30 approach; other local approaches are outside this delivery.
 import fs from "node:fs";
 import crypto from "node:crypto";
@@ -43,3 +44,13 @@ export function resolveFludirGeometry(from,to,option,opts=resolveFludirOptions(f
 }
 export function fludirForecastPoints(ids,from,to){const other=from==="fludir"?to:from;return snaefellsnesForecastPoints(ids,contextRegion(undefined,from,other));}
 
+
+// Raw R1 plus existing southern Road30, shared with subsequent retained endpoints.
+export function composeRingPlusFludirCandidates(placeId,from,endpoint,ds){
+ const region=loadFludirRegionDataset(),r=ds.ring.lines.find(l=>l.sourceId===3781).vertices.at(-1),forward=from===placeId;
+ if(Math.hypot(r.x-region.junction.x,r.y-region.junction.y)>.005)throw new Error("fludir_junction_gap");
+ const path=composeGeometryPath({crs:"EPSG:3057",tier:0,lines:region.lines,from:forward?region.junction:region.endpoint,to:forward?region.endpoint:region.junction,mode:"directed",policy:fludirLocalPolicy()});if(path.status!=="geometry_only")return {ok:false,reason:"approach_unavailable"};
+ const local={tier:0,result:{...path,linesById:new Map(region.lines.map(l=>[l.sourceId,l]))}},target={placeId:"fludir",x:r.x,y:r.y},candidates=new Map();
+ for(const [policy,fn]of [["uncut",composeSouthViaNCut],["n-cut",composeNorthViaNCut]]){const raw=fn(forward?endpoint:target,forward?target:endpoint,ds.ring);if(raw.status!=="geometry_only")continue;const ring={tier:2,result:raw},g=assembleSnaefellsnesLegs(forward?[ring,local]:[local,ring]);if(g)candidates.set(`${placeId}:fludir:${policy}`,g);}
+ return {ok:true,candidates};
+}

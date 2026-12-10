@@ -1,0 +1,74 @@
+[
+  {
+    "from": "laugarvatn",
+    "to": "selfoss",
+    "geometryStatus": 200,
+    "dataStatus": 200,
+    "option": "laugarvatn:akureyri:via-akureyri",
+    "lengthM": 38669.54186490414,
+    "forecast": true,
+    "road": true,
+    "points": [
+      "laugarvatn-town-route",
+      "selfoss-route"
+    ]
+  },
+  {
+    "from": "laugarvatn",
+    "to": "fludir",
+    "geometryStatus": 200,
+    "dataStatus": 200,
+    "option": "laugarvatn:fludir:uncut",
+    "lengthM": 84514.63154710137,
+    "forecast": true,
+    "road": true,
+    "points": [
+      "laugarvatn-town-route",
+      "selfoss-route",
+      "fludir-town-route"
+    ]
+  },
+  {
+    "from": "laugarvatn",
+    "to": "thorlakshofn",
+    "geometryStatus": 200,
+    "dataStatus": 200,
+    "option": "laugarvatn:thorlakshofn:uncut",
+    "lengthM": 66180.66395098317,
+    "forecast": true,
+    "road": true,
+    "points": [
+      "laugarvatn-town-route",
+      "thorlakshofn-town-route"
+    ]
+  },
+  {
+    "from": "laugarvatn",
+    "to": "egilsstadir",
+    "geometryStatus": 200,
+    "dataStatus": 200,
+    "option": "laugarvatn:akureyri:via-akureyri",
+    "lengthM": 659348.4379442245,
+    "forecast": true,
+    "road": true,
+    "points": [
+      "laugarvatn-town-route",
+      "selfoss-route",
+      "hvolsvollur-route",
+      "steinar-route",
+      "myrdalssandur-route",
+      "nupsstadur-route",
+      "kirkjubaejarklaustur-route",
+      "fagurholsmyri-route",
+      "hofn-route",
+      "hvalnes-route",
+      "thvotta-route",
+      "djupivogur-route",
+      "breiddalsvik-route",
+      "faskrudsfjordur-route",
+      "reydarfjordur-route",
+      "fagridalur-route",
+      "egilsstadir-route"
+    ]
+  }
+]

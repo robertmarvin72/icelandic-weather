@@ -1,0 +1,202 @@
+[
+  {
+    "from": "laugarvatn",
+    "to": "fludir",
+    "lang": "is",
+    "width": 360,
+    "pass": true,
+    "samePlace": true,
+    "options": 0,
+    "calls": [
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "laugarvatn",
+          "to": "fludir"
+        },
+        "status": 200,
+        "selectedOption": "laugarvatn:fludir:uncut"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "laugarvatn",
+          "to": "fludir",
+          "geometryId": "b125e34ec4e29444eda415c87076b058",
+          "option": "laugarvatn:fludir:uncut"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "laugarvatn:fludir:uncut",
+        "pointIds": [
+          "laugarvatn-town-route",
+          "selfoss-route",
+          "fludir-town-route"
+        ]
+      },
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "fludir",
+          "to": "laugarvatn"
+        },
+        "status": 200,
+        "selectedOption": "laugarvatn:fludir:uncut"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "fludir",
+          "to": "laugarvatn",
+          "geometryId": "44b9ed54d404cb2a1ffa72d71efabd5e",
+          "option": "laugarvatn:fludir:uncut"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "laugarvatn:fludir:uncut",
+        "pointIds": [
+          "fludir-town-route",
+          "selfoss-route",
+          "laugarvatn-town-route"
+        ]
+      }
+    ]
+  },
+  {
+    "from": "laugarvatn",
+    "to": "egilsstadir",
+    "lang": "en",
+    "width": 1280,
+    "pass": true,
+    "samePlace": true,
+    "options": 2,
+    "calls": [
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "laugarvatn",
+          "to": "egilsstadir"
+        },
+        "status": 200,
+        "selectedOption": "laugarvatn:akureyri:via-akureyri"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "laugarvatn",
+          "to": "egilsstadir",
+          "geometryId": "8d37eb9da6bc24456980169677715cb8",
+          "option": "laugarvatn:akureyri:via-akureyri"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "laugarvatn:akureyri:via-akureyri",
+        "pointIds": [
+          "laugarvatn-town-route",
+          "selfoss-route",
+          "hvolsvollur-route",
+          "steinar-route",
+          "myrdalssandur-route",
+          "nupsstadur-route",
+          "kirkjubaejarklaustur-route",
+          "fagurholsmyri-route",
+          "hofn-route",
+          "hvalnes-route",
+          "thvotta-route",
+          "djupivogur-route",
+          "breiddalsvik-route",
+          "faskrudsfjordur-route",
+          "reydarfjordur-route",
+          "fagridalur-route",
+          "egilsstadir-route"
+        ]
+      },
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "laugarvatn",
+          "to": "egilsstadir",
+          "option": "laugarvatn:akureyri:via-holtavorduheidi"
+        },
+        "status": 200,
+        "selectedOption": "laugarvatn:akureyri:via-holtavorduheidi"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "laugarvatn",
+          "to": "egilsstadir",
+          "geometryId": "9e062d5841dc8ee3aefbafcd286e8e89",
+          "option": "laugarvatn:akureyri:via-holtavorduheidi"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "laugarvatn:akureyri:via-holtavorduheidi",
+        "pointIds": [
+          "laugarvatn-town-route",
+          "hellisheidi-west-route",
+          "borgarnes-kjalarnes-route",
+          "grundartangi-route",
+          "borgarnes-hafnarfjall-route",
+          "nordura-route",
+          "holtavorduheidi-route",
+          "gljufura-route",
+          "blonduos-route",
+          "langidalur-route",
+          "varmahlid-route",
+          "kjalkavegur-route",
+          "oxnadalsheidi-route",
+          "akureyri-route",
+          "ljosavatnsskard-route",
+          "myvatnsheidi-route",
+          "reykjahlid-route",
+          "myvatnsoraefi-route",
+          "biskupshals-route",
+          "haereksstadir-route",
+          "fellabaer-route",
+          "egilsstadir-route"
+        ]
+      },
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "egilsstadir",
+          "to": "laugarvatn"
+        },
+        "status": 200,
+        "selectedOption": "laugarvatn:akureyri:via-akureyri"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "egilsstadir",
+          "to": "laugarvatn",
+          "geometryId": "9247cbfaf7c91292623b917c95edb030",
+          "option": "laugarvatn:akureyri:via-akureyri"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "laugarvatn:akureyri:via-akureyri",
+        "pointIds": [
+          "egilsstadir-route",
+          "fagridalur-route",
+          "reydarfjordur-route",
+          "faskrudsfjordur-route",
+          "breiddalsvik-route",
+          "djupivogur-route",
+          "thvotta-route",
+          "hvalnes-route",
+          "hofn-route",
+          "fagurholsmyri-route",
+          "kirkjubaejarklaustur-route",
+          "nupsstadur-route",
+          "myrdalssandur-route",
+          "steinar-route",
+          "hvolsvollur-route",
+          "selfoss-route",
+          "laugarvatn-town-route"
+        ]
+      }
+    ]
+  }
+]

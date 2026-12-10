@@ -44,10 +44,10 @@ describe("Skaftafell network",()=>{
   expect(()=>skaftafellEndpoint({...ds,lines:ds.lines.map(l=>l.sourceId===3514?{...l,vertices:[{...l.vertices[0],x:l.vertices[0].x+.01},...l.vertices.slice(1)]}:l)})).toThrow('invalid_skaftafell_endpoint');
   expect(()=>skaftafellEndpoint({...ds,tier:1})).toThrow('invalid_skaftafell_endpoint');
  });
- it("classifies 88 directions and excludes same-place/Vík/Laugarvatn/unknown; Kirkjubæjarklaustur, Höfn and Djúpivogur pairs with Skaftafell take the Skaftafell identity, their other pairs keep their own",()=>{
+ it("classifies 88 directions and excludes same-place/Vík/Mosfellsbær/unknown; Kirkjubæjarklaustur, Höfn and Djúpivogur pairs with Skaftafell take the Skaftafell identity, their other pairs keep their own",()=>{
   expect(pairs).toHaveLength(88);expect(others).toHaveLength(44);for(const id of ['kirkjubaejarklaustur','hofn','djupivogur'])expect(others).toContain(id);
   for(const [from,to]of pairs){expect(clientPair(from,to)).toBe(true);expect(isSkaftafellPair(from,to)).toBe(true);expect(identityKindFor(from,to)).toBe('skaftafell');}
-  for(const other of ['skaftafell','vik','unknown','laugarvatn'])for(const [from,to]of [['skaftafell',other],[other,'skaftafell']]){expect(isSkaftafellPair(from,to)).toBe(false);expect(clientPair(from,to)).toBe(false);}
+  for(const other of ['skaftafell','vik','unknown','mosfellsbaer'])for(const [from,to]of [['skaftafell',other],[other,'skaftafell']]){expect(isSkaftafellPair(from,to)).toBe(false);expect(clientPair(from,to)).toBe(false);}
   expect(identityKindFor('kirkjubaejarklaustur','akureyri')).toBe('kirkjubaejarklaustur');expect(identityKindFor('hofn','akureyri')).toBe('hofn');expect(identityKindFor('hofn','djupivogur')).toBe('hofn');expect(identityKindFor('djupivogur','egilsstadir')).toBe('djupivogur');
   expect(isHofnPair('hofn','djupivogur')).toBe(true);expect(isDjupivogurPair('djupivogur','hofn')).toBe(false);
  });
@@ -101,7 +101,7 @@ describe("Skaftafell network",()=>{
   {const r=res();await geometryHandler({method:'GET',query:{from:'skaftafell',to:'egilsstadir',option:'bad'}},r);expect(r.statusCode).toBe(400);}
   {const r=res();await geometryHandler({method:'GET',query:{from:'skaftafell',to:'egilsstadir',option:outside}},r);expect(r.statusCode).toBe(200);expect(r.body.status).toBe('unsupported');expect(r.body.reason).toBe('option_outside_distance_limit');}
   {const r=res();await geometryHandler({method:'GET',query:{from:'skaftafell',to:'skaftafell'}},r);expect(r.statusCode).toBe(200);expect(r.body.status).toBe('unsupported');expect(r.body.selectedOption).toBeUndefined();}
-  for(const [from,to]of [['skaftafell','vik'],['vik','skaftafell'],['skaftafell','laugarvatn'],['skaftafell','skaftafell']]){const r=res();await dataHandler({method:'GET',query:{from,to,option:'skaftafell:x',geometryId:'x'}},r);expect(r.statusCode).toBe(400);expect(r.body).toEqual({error:'unsupported',reason:'unsupported_pair'});}
+  for(const [from,to]of [['skaftafell','vik'],['vik','skaftafell'],['skaftafell','mosfellsbaer'],['skaftafell','skaftafell']]){const r=res();await dataHandler({method:'GET',query:{from,to,option:'skaftafell:x',geometryId:'x'}},r);expect(r.statusCode).toBe(400);expect(r.body).toEqual({error:'unsupported',reason:'unsupported_pair'});}
   expect(fetch).not.toHaveBeenCalled();
  });
  it.each(pairs)("%s → %s: real geometry API, points, labels, seams, edges and global100km",async(from,to)=>{

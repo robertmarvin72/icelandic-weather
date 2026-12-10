@@ -4,21 +4,32 @@ Task: ticket-493
 Stage: CLOSED
 
 Task directory:
-docs/ai/tasks/ticket-493/fludir-network/
+docs/ai/tasks/ticket-493/laugarvatn-network/
 
 Prompt review:
-docs/ai/tasks/ticket-493/fludir-network/prompt-review.md
+docs/ai/tasks/ticket-493/laugarvatn-network/prompt-review.md
 
 Approved prompt:
-docs/ai/tasks/ticket-493/fludir-network/approved-prompt-v1.md
+docs/ai/tasks/ticket-493/laugarvatn-network/approved-prompt-v1.md
 
 CC report:
-docs/ai/tasks/ticket-493/fludir-network/cc-report.md
+docs/ai/tasks/ticket-493/laugarvatn-network/cc-report.md
 
 Result review:
-docs/ai/tasks/ticket-493/fludir-network/result-review.md
+docs/ai/tasks/ticket-493/laugarvatn-network/result-review.md
 
 ## Current handoff
+
+2026-12-10: Eigandi staðfesti Laugarvatns-lotuna um suðurvegi37/35/Selfoss: „Virkar“. Samþykki skráð; undirlotan helst CLOSED og er tilbúin fyrir commit hjá eiganda. Afmörkun, prófanir og takmarkanir standa; #493 opið. Ekkert stage/commit/push/deploy/GitHub framkvæmt.
+
+2026-12-10: Laugarvatn eiginPASS/CLOSEDfyrirsuðurvegi37/35,samkvæmteigandaheimild;ekki óháðJonesyreview.98áttir/164kostir/45IS-ENheiti **umsuðurvegi37/35/Selfoss**,365/norður-austuraðkomurutanlotu.4retainedleggir/eiginscopedMVP-policy/selected3252START=3257ENDnativeZ:null,enginbrú.995/995prófí10skrámPASS,18áhættuprófendurkeyrðPASS;4788eldriidentities/lengdir/pointIdsóbreyttí34fjölskyldum,exit0. Lint/build/IS360-EN1280vafri/raunlocalhostveður-færðgræn.51UI/50almennir;af56eru49almennir,Víkfixed,6ekkiUI+Flókalundurutan56. Maxnýspápunktabil158.822kmsýntíUI. EigandaprófunbíðurLaugarvatn↔Selfoss/Flúðir/Þorlákshöfn/Egilsstaðir(báðir),umsuðurvegi37/35. #493opið. Enginfullcoverage/ekkertGit-GitHub.
+
+2026-12-10: LaugarvatnCC_COMPLETE.98áttir/164kostir/45IS-ENheiti umsuðurvegi37/35/Selfoss;365/norður-austuraðkomurutanlotu.995/995prófí10skrámPASS,18áhættuprófendurkeyrðPASS.4788eldriidentities/lengdir/pointIdsóbreyttí34fjölskyldum,exit0. Lint/build/IS360-EN1280vafri/raunlocalhostveður-færðgræn. Skýrsla tilbúiníeiginlokaúttekt;enginfullcoverage/ekkertGit-GitHub.
+
+2026-12-10: Laugarvatn innleitt:98áttir/164kostir/45IS-ENheiti umsuðurvegi37/35/Selfoss;365/norður-austuraðkomurutanlotu.4retainedleggir/scopedMVP-policy/selected3252START=3257END/nativeZ:null,enginbrú.347/347prófí4skrámPASS,áhættuendurkeyrslaPASS. Lint/build/IS360-EN1280vafri/raunlocalhostveður-færðgræn.4788eldriidentityregression/sharedprófbíða;enginnlokaPASSenn. Enginfullcoverage/ekkertGit-GitHub.
+
+2026-12-10: EigandiheimilarLaugarvatn/Codexframkvæmdogeiginúttekt.98áttirumsuðurvegi37/35/Selfoss,fjórirrole1leggir,eiginscopedMVP-policy,selected3252START=3257END/nativeZ:null. Source/native2.549mmR1mótsönnuð.365/norður-austuraðkomurutanlotu. Approved-v1varðveitt/READY_FOR_CCstaðfest. EkkertJonesy-samþykki/Git/GitHub.
+
 
 2026-12-10: Eigandi staðfesti Flúða-lotuna um suðurveg30/Skeiðavegamót: „Virkar“. Samþykki skráð; undirlotan helst CLOSED og er tilbúin fyrir commit hjá eiganda. Afmörkun, prófanir og takmarkanir standa; #493 opið. Ekkert stage/commit/push/deploy/GitHub framkvæmt.
 
