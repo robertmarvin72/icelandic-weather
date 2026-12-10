@@ -4,23 +4,35 @@ Task: ticket-493
 Stage: CLOSED
 
 Task directory:
-docs/ai/tasks/ticket-493/mosfellsbaer-network/
+docs/ai/tasks/ticket-493/kopavogur-network/
 
 Prompt review:
-docs/ai/tasks/ticket-493/mosfellsbaer-network/prompt-review.md
+docs/ai/tasks/ticket-493/kopavogur-network/prompt-review.md
 
 Approved prompt:
-docs/ai/tasks/ticket-493/mosfellsbaer-network/approved-prompt-v1.md
+docs/ai/tasks/ticket-493/kopavogur-network/approved-prompt-v1.md
 
 CC report:
-docs/ai/tasks/ticket-493/mosfellsbaer-network/cc-report.md
+docs/ai/tasks/ticket-493/kopavogur-network/cc-report.md
 
 Result review:
-docs/ai/tasks/ticket-493/mosfellsbaer-network/result-review.md
+docs/ai/tasks/ticket-493/kopavogur-network/result-review.md
 
 ## Current handoff
+2026-12-10: Eigandi staðfesti Kópavog: „Annars virkar þetta“ (eftir handprófun; hann taldi raunlocalhost-skriftuna ekki þurfa, „hefur ekki þurft hingað til“, svo hún er ókeyrð). Samþykki skráð; undirlotan helst CLOSED og er tilbúin fyrir commit hjá eiganda. Afmörkun, prófanir og takmarkanir standa, þar með talið eigandaheimilaða 16,568 m bilið; #493 opið. Ekkert stage/commit/push/deploy/GitHub framkvæmt af Jonesy.
 
-2026-12-10: Mosfellsbær innleiddur og eigin lokaúttekt PASS samkvæmt beinni heimild eiganda, ekki óháð Jonesy-review. CC_COMPLETE-handoff varðveitt með cc-report og síðan lokaúttekt. 100 nýjar áttir /168 kostir /47 IS/EN-heiti; valinn 2469END tengist núverandi native2489-hnút án nýrra vegagagna/policy. 1009 aðskilin focused próf PASS, 23 áhættupróf PASS, 4952 eldri samsetningar í 35 fjölskyldum óbreytt. Lint/build/IS360-EN1280 Chromium og raunlocalhost-veður/færð PASS. 52UI/51almennir; af56 eru50almennir,Víkfixed,5ekkiUI+Flókalundurutan56. Eigandaprófun bíður. #493 opið; ekkert stage/commit/push/deploy/GitHub.
+2026-12-10: Kópavogur eigin lokaúttekt (Jonesy, eiganda-úthlutað framkvæmdarhlutverk; **ekki óháð**): PASS/CLOSED undirlotu, eigandi staðfesti „Annars virkar þetta“ (samþykki skráð). 102 áttir/170 kostir/48 IS-EN-heiti. Valinn 3073START er ekki á hring og engin bókstafleg tenging fannst; eigandi heimilaði („Leið A“, „Já“) nákvæmlega eitt 16,568 m bil 2827↔2861 sem skjalfest owner-authorized junction (170/170 leiðir með nákvæmlega einu bili; annars mót ≤2,549 mm, 9924END alias 2,165 mm). Retained leggir 3073/2823/2827 (vegur 40) og 2861/2862/2811 (Miklabraut) úr owner-GeoJSON tier 0 með staðbundinni stefnu kopavogur-40-49-owner-mvp-role:v1. 179 ný próf PASS; focused 191 skrár/6000 próf PASS; regression 5120/5120 (4952+168 Mosfellsbær) í 36 fjölskyldum óbreytt; lint/build exit 0; Chromium IS360/EN1280 PASS (stubbað upstream, myndir skoðaðar). Raunlocalhost með upstream og production **óprófuð**. 53 UI/52 almennir; all-pair 2756/2653/103 óstudd Vík-pör; af 56 eru 51 almennir, Vík fixed, 4 ekki UI (Hafnarfjörður, Keflavík, KEF, Grindavík) + Flókalundur utan 56. #493 opið; ekkert stage/commit/push/deploy/GitHub.
+
+2026-12-10: Kópavogur CC_COMPLETE (Jonesy í eiganda-úthlutuðu hlutverki). Sjá kopavogur-network/cc-report.md. Skýrsla tilbúin í eigin lokaúttekt (kopavogur-network/result-review.md).
+
+2026-12-10: Kópavogur CC_IN_PROGRESS. Source-sannprófun: 3073START ekki á hring; stysta leið að R1 9924END þarf eitt 16,568 m bil (2827↔2861). Eigandi svaraði „Leið A“ og „Já“; framkvæmd samkvæmt kopavogur-network/approved-prompt-v1.md. Ekkert snap/engar aðrar brýr.
+
+2026-12-10: Kópavogur READY_FOR_CC. Eigandi tók #493 af Codex/Ripley og heimilaði Jonesy að undirbúa, innleiða og gera eigin lokaúttekt (framkvæmdarhlutverk, ekki Jonesy-review, ekki óháð). approved-prompt-v1.md skrifað með heimildartexta og hlutverkaskiptum.
+
+2026-12-10: Eigandi staðfesti Mosfellsbæ: „Virkar.“ Samþykki skráð; undirlotan er CLOSED og tilbúin fyrir commit hjá eiganda (Git er í höndum eiganda; ekki fullyrt að commit hafi verið framkvæmt).
+
+
+2026-12-10: Mosfellsbær innleiddur og eigin lokaúttekt PASS samkvæmt beinni heimild eiganda, ekki óháð Jonesy-review. CC_COMPLETE-handoff varðveitt með cc-report og síðan lokaúttekt. 100 nýjar áttir /168 kostir /47 IS/EN-heiti; valinn 2469END tengist núverandi native2489-hnút án nýrra vegagagna/policy. 1009 aðskilin focused próf PASS, 23 áhættupróf PASS, 4952 eldri samsetningar í 35 fjölskyldum óbreytt. Lint/build/IS360-EN1280 Chromium og raunlocalhost-veður/færð PASS. 52UI/51almennir; af56 eru50almennir,Víkfixed,5ekkiUI+Flókalundurutan56. Eigandi staðfesti „Virkar.“ 2026-12-10 (skráð). #493 opið; ekkert stage/commit/push/deploy/GitHub.
 
 2026-12-10: EigandiheimilarMosfellsbæ/Codexframkvæmdogeiginúttekt.100áttir,selected2469ENDliteralWGS84alias2489START/END;nativeWFS2489tier0=runtime2489tier2v0/nativeZ:null. Engin nývegagögn/policy/Þingvallaþekja. Approved-v1varðveitt/READY_FOR_CCstaðfest. EkkertJonesy-samþykki/Git/GitHub.
 

@@ -1,0 +1,10 @@
+
+ RUN  v4.1.10 /tmp/claude-0/jonesy-gc/kop/repo
+
+
+ Test Files  191 passed (191)
+      Tests  6000 passed (6000)
+   Start at  11:06:34
+   Duration  4653.95s (transform 4.96s, setup 6.77s, import 33.35s, tests 4554.28s, environment 38.13s)
+
+exit 0

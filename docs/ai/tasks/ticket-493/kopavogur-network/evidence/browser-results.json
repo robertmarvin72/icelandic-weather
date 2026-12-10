@@ -1,0 +1,208 @@
+[
+  {
+    "from": "kopavogur",
+    "to": "fludir",
+    "lang": "is",
+    "width": 360,
+    "pass": true,
+    "samePlace": true,
+    "options": 0,
+    "calls": [
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "kopavogur",
+          "to": "fludir"
+        },
+        "status": 200,
+        "selectedOption": "kopavogur:fludir:uncut"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "kopavogur",
+          "to": "fludir",
+          "geometryId": "2c769b0240c3c725fc95985069485507",
+          "option": "kopavogur:fludir:uncut"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "kopavogur:fludir:uncut",
+        "pointIds": [
+          "kopavogur-town-route",
+          "hellisheidi-east-route",
+          "selfoss-route",
+          "fludir-town-route"
+        ]
+      },
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "fludir",
+          "to": "kopavogur"
+        },
+        "status": 200,
+        "selectedOption": "kopavogur:fludir:uncut"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "fludir",
+          "to": "kopavogur",
+          "geometryId": "1a748be4e153d9fd587cc72e9bb949ee",
+          "option": "kopavogur:fludir:uncut"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "kopavogur:fludir:uncut",
+        "pointIds": [
+          "fludir-town-route",
+          "selfoss-route",
+          "hellisheidi-west-route",
+          "kopavogur-town-route"
+        ]
+      }
+    ]
+  },
+  {
+    "from": "kopavogur",
+    "to": "egilsstadir",
+    "lang": "en",
+    "width": 1280,
+    "pass": true,
+    "samePlace": true,
+    "options": 2,
+    "calls": [
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "kopavogur",
+          "to": "egilsstadir"
+        },
+        "status": 200,
+        "selectedOption": "kopavogur:akureyri:via-holtavorduheidi"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "kopavogur",
+          "to": "egilsstadir",
+          "geometryId": "9f447c8ffdc30a0452006999b4bfd464",
+          "option": "kopavogur:akureyri:via-holtavorduheidi"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "kopavogur:akureyri:via-holtavorduheidi",
+        "pointIds": [
+          "kopavogur-town-route",
+          "borgarnes-kjalarnes-route",
+          "grundartangi-route",
+          "borgarnes-hafnarfjall-route",
+          "nordura-route",
+          "holtavorduheidi-route",
+          "gljufura-route",
+          "blonduos-route",
+          "langidalur-route",
+          "varmahlid-route",
+          "kjalkavegur-route",
+          "oxnadalsheidi-route",
+          "akureyri-route",
+          "ljosavatnsskard-route",
+          "myvatnsheidi-route",
+          "reykjahlid-route",
+          "myvatnsoraefi-route",
+          "biskupshals-route",
+          "haereksstadir-route",
+          "fellabaer-route",
+          "egilsstadir-route"
+        ]
+      },
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "kopavogur",
+          "to": "egilsstadir",
+          "option": "kopavogur:akureyri:via-akureyri"
+        },
+        "status": 200,
+        "selectedOption": "kopavogur:akureyri:via-akureyri"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "kopavogur",
+          "to": "egilsstadir",
+          "geometryId": "b7c7902f4977706675ef1883b5de8380",
+          "option": "kopavogur:akureyri:via-akureyri"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "kopavogur:akureyri:via-akureyri",
+        "pointIds": [
+          "kopavogur-town-route",
+          "hellisheidi-east-route",
+          "selfoss-route",
+          "hvolsvollur-route",
+          "steinar-route",
+          "myrdalssandur-route",
+          "nupsstadur-route",
+          "kirkjubaejarklaustur-route",
+          "fagurholsmyri-route",
+          "hofn-route",
+          "hvalnes-route",
+          "thvotta-route",
+          "djupivogur-route",
+          "breiddalsvik-route",
+          "faskrudsfjordur-route",
+          "reydarfjordur-route",
+          "fagridalur-route",
+          "egilsstadir-route"
+        ]
+      },
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "egilsstadir",
+          "to": "kopavogur"
+        },
+        "status": 200,
+        "selectedOption": "kopavogur:akureyri:via-holtavorduheidi"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "egilsstadir",
+          "to": "kopavogur",
+          "geometryId": "7851b54ea514651fb678a823a970e0d4",
+          "option": "kopavogur:akureyri:via-holtavorduheidi"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "kopavogur:akureyri:via-holtavorduheidi",
+        "pointIds": [
+          "egilsstadir-route",
+          "fellabaer-route",
+          "haereksstadir-route",
+          "biskupshals-route",
+          "myvatnsoraefi-route",
+          "reykjahlid-route",
+          "myvatnsheidi-route",
+          "ljosavatnsskard-route",
+          "akureyri-route",
+          "oxnadalsheidi-route",
+          "kjalkavegur-route",
+          "varmahlid-route",
+          "langidalur-route",
+          "blonduos-route",
+          "gljufura-route",
+          "holtavorduheidi-route",
+          "nordura-route",
+          "borgarnes-hafnarfjall-route",
+          "grundartangi-route",
+          "borgarnes-kjalarnes-route",
+          "kopavogur-town-route"
+        ]
+      }
+    ]
+  }
+]

@@ -1,6 +1,6 @@
 # #493 — Mosfellsbær: framkvæmdarskýrsla
 
-2026-12-10 · Codex/Ripley samkvæmt beinni heimild eiganda. Innleiðing lokið; eigin úttekt, ekki óháð Jonesy-review. Eigandaprófun bíður. Engin Git-aðgerð eða breyting á GitHub.
+2026-12-10 · Codex/Ripley samkvæmt beinni heimild eiganda. Innleiðing lokið; eigin úttekt, ekki óháð Jonesy-review. Eigandi staðfesti „Virkar.“ 2026-12-10 (skráð). Engin Git-aðgerð eða breyting á GitHub.
 
 ## Niðurstaða
 
@@ -27,4 +27,4 @@ API geometry/data, auðkenni/skyndiminni, frontend flokkun/staðalisti og IS/EN-
 
 Punktspá er ekki samfelld veðurþekja. Stærsta bil nýju leiðanna er 158,822 km í fyrirliggjandi neti, sýnt heiðarlega í UI. Fyrri veðurpunktar og þekjugöt varðveitt; Klaustur/nupsstadur ákvörðun stendur. `DrivingAccess:UNVERIFIED`; engin akstursheimild, ETA, öryggisráðlegging eða ný ferjuleið. Production ekki prófað.
 
-Nú 52 UI-staðir /51 almennir netstaðir. Af canonical56 eru 50 almennir, Vík aðeins eldri Reykjavík→Vík og fimm enn ekki í UI (Kópavogur, Hafnarfjörður, Keflavík, KEF, Grindavík). Flókalundur er utan56. All-pair parity: 2652 áttir /2551 studdar /101 óstudd Vík-pör. Samþykkt staðarhnit óbreytt. #493 helst opið. Næst eigandaprófun á Mosfellsbæ; ekkert commit/push/deploy framkvæmt.
+Staða við lok Mosfellsbæjarlotu: 52 UI-staðir /51 almennir netstaðir. Af canonical56 voru 50 almennir, Vík aðeins eldri Reykjavík→Vík og fimm enn ekki í UI (Kópavogur, Hafnarfjörður, Keflavík, KEF, Grindavík). Flókalundur er utan56. All-pair parity: 2652 áttir /2551 studdar /101 óstudd Vík-pör. Samþykkt staðarhnit óbreytt. #493 helst opið. Eigandi staðfesti Mosfellsbæ („Virkar.“); ekki fullyrt að commit hafi verið framkvæmt og ekkert commit/push/deploy framkvæmt af Jonesy.

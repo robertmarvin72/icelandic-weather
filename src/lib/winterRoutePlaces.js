@@ -36,6 +36,7 @@ export const WINTER_ROUTE_GROUP_GENERAL = "general";
 // `approach` field for this id already makes.
 export const WINTER_ROUTE_PLACES = [
   { id: "mosfellsbaer", nameIs: "Mosfellsbær", nameEn: "Mosfellsbær", group: WINTER_ROUTE_GROUP_GENERAL },
+  { id: "kopavogur", nameIs: "Kópavogur", nameEn: "Kópavogur", group: WINTER_ROUTE_GROUP_GENERAL },
   { id: "laugarvatn", nameIs: "Laugarvatn", nameEn: "Laugarvatn", group: WINTER_ROUTE_GROUP_GENERAL },
   { id: "fludir", nameIs: "Flúðir", nameEn: "Flúðir", group: WINTER_ROUTE_GROUP_GENERAL },
   { id: "thorlakshofn", nameIs: "Þorlákshöfn", nameEn: "Þorlákshöfn", group: WINTER_ROUTE_GROUP_GENERAL },

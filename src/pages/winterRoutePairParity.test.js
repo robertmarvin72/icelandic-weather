@@ -1,4 +1,4 @@
-import {isMosfellsbaerPair} from "./winterRoutePairClassification";
+import {isKopavogurPair,isMosfellsbaerPair} from "./winterRoutePairClassification";
 import {isLaugarvatnPair,isFludirPair,isThorlakshofnPair,isHveragerdiPair,isHvolsvollurPair,isSkaftafellPair,isKirkjubaejarklausturPair,isHofnPair,isDjupivogurPair,isFaskrudsfjordurPair,isReydarfjordurPair,isEskifjordurPair,isNeskaupstadurPair} from "./winterRoutePairClassification";
 import { isVopnafjordurPair, isThorshofnPair, isRaufarhofnPair, isKopaskerPair, isReykjahlidPair, isHusavikPair, isAkureyriPair, isDalvikPair, isOlafsfjordurPair, isSiglufjordurPair, isVarmahlidPair, isSaudarkrokurPair, isSkagastrondPair, isBlonduosPair, isHvammstangiPair, isDrangsnesPair, isReykholarPair, isBildudalurPair, isThingeyriPair, isBolungarvikPair, isSudavikPair, isSnaefellsnesPair } from "./winterRoutePairClassification.js";
 // src/pages/winterRoutePairParity.test.js
@@ -95,6 +95,7 @@ function frontendEligible(from, to) {
 // `frontendEligible` itself never recognized this exact pair before
 // #493).
 function supportedAnyLayer(from, to) {
+  if(isKopavogurPair(from,to)) return true;
   if(isMosfellsbaerPair(from,to)) return true;
   if(isLaugarvatnPair(from,to)) return true;
   if(isFludirPair(from,to)) return true;
@@ -462,12 +463,12 @@ describe("Ticket #493, akranes-network -- the 24 Akranes directions, a separate 
 // places, computed FROM WINTER_ROUTE_PLACES (not a hardcoded constant),
 // so this test documents the real current numbers rather than asserting
 // an unrelated fixed figure.
-describe("Ticket #492, direct-flow -- combined total across all 52 places (derived, not hardcoded)", () => {
-  it("has exactly 52 places", () => {
-    expect(ALL_PLACES).toHaveLength(52);
+describe("Ticket #492, direct-flow -- combined total across all 53 places (derived, not hardcoded)", () => {
+  it("has exactly 53 places", () => {
+    expect(ALL_PLACES).toHaveLength(53);
   });
 
-  it("2652 directional pairs total, 2551 supported including 80 Fáskrúðsfjörður, 82 Djúpivogur, 84 Höfn, 86 Kirkjubæjarklaustur 88 Skaftafell 90 Hvolsvöllur 92 Hveragerði 94 Þorlákshöfn 96 Flúðir 98 Laugarvatn and 100 Mosfellsbær directions, 101 unsupported", () => {
+  it("2756 directional pairs total, 2653 supported including 80 Fáskrúðsfjörður, 82 Djúpivogur, 84 Höfn, 86 Kirkjubæjarklaustur 88 Skaftafell 90 Hvolsvöllur 92 Hveragerði 94 Þorlákshöfn 96 Flúðir 98 Laugarvatn 100 Mosfellsbær and 102 Kópavogur directions, 103 unsupported", () => {
     // Ticket #493 akranes-network -- adding the 14th place (Akranes)
     // adds 26 new ordered pairs (13 other places x 2 directions); 24 of
     // them are newly supported (12 ring/Borgarnes + 12 Westfjords
@@ -482,8 +483,8 @@ describe("Ticket #492, direct-flow -- combined total across all 52 places (deriv
         if (supportedAnyLayer(from, to)) supported += 1;
       }
     }
-    expect(total).toBe(2652);
-    expect(supported).toBe(2551);
-    expect(total - supported).toBe(101);
+    expect(total).toBe(2756);
+    expect(supported).toBe(2653);
+    expect(total - supported).toBe(103);
   });
 });

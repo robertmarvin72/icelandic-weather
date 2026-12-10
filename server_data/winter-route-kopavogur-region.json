@@ -1,0 +1,370 @@
+{
+  "crs": "EPSG:3057",
+  "tier": 0,
+  "sources": [
+    {
+      "file": "docs/ai/tasks/ticket-501/owner-packages-2026-11-19/vegagerdin-ids/Vegagerdin-faerdferlar-WGS84.geojson",
+      "sha256": "cab197ad1bdff7d020a782418bb7dfbd7f44297d1e3875d13c36a8a9f57488f2"
+    }
+  ],
+  "authorizedJunctionGap": {
+    "id": "kopavogur-hafnarfjardarvegur-miklabraut",
+    "fromSourceId": 2827,
+    "fromVertexIndex": 0,
+    "toSourceId": 2861,
+    "toVertexIndex": 4,
+    "gapM": 16.568,
+    "authorization": "OWNER_AUTHORIZED_ONE_JUNCTION_GAP",
+    "authorizedBy": "Róbert (owner), \"Já\" 2026-12-10 session, #493 Kópavogur round"
+  },
+  "lines": [
+    {
+      "sourceId": 3073,
+      "objectid": 3380,
+      "tier": 0,
+      "idbutur": 914500037,
+      "veghluti": 1,
+      "name": "Hafnarfjarðarvegur",
+      "sourceName": "Hafnarfjarðarvegur",
+      "sourceVeghluti": 6,
+      "evidenceRef": "docs/ai/tasks/ticket-501/owner-packages-2026-11-19/vegagerdin-ids/Vegagerdin-faerdferlar-WGS84.geojson#IDFERILL=3073&OBJECTID=3380&tier=0",
+      "vertices": [
+        {
+          "x": 358467.1010224331,
+          "y": 403377.7561942148,
+          "z": 0
+        },
+        {
+          "x": 358425.03994275595,
+          "y": 403283.0817733472,
+          "z": 0
+        },
+        {
+          "x": 358362.4402501527,
+          "y": 403205.44208135735,
+          "z": 0
+        },
+        {
+          "x": 358291.1801861756,
+          "y": 403150.7522017732,
+          "z": 0
+        },
+        {
+          "x": 358148.9103022313,
+          "y": 403077.64260675386,
+          "z": 0
+        },
+        {
+          "x": 357955.99004216515,
+          "y": 402972.0725142369,
+          "z": 0
+        },
+        {
+          "x": 357842.4899264816,
+          "y": 402890.28241213225,
+          "z": 0
+        },
+        {
+          "x": 357727.7900482917,
+          "y": 402778.9826876563,
+          "z": 0
+        },
+        {
+          "x": 357627.31004404894,
+          "y": 402642.15211884165,
+          "z": 0
+        },
+        {
+          "x": 357332.6899770258,
+          "y": 402096.6426148247,
+          "z": 0
+        },
+        {
+          "x": 357274.68026128574,
+          "y": 402015.34244988766,
+          "z": 0
+        },
+        {
+          "x": 357209.5471085063,
+          "y": 401952.4218789651,
+          "z": 0
+        }
+      ]
+    },
+    {
+      "sourceId": 2823,
+      "objectid": 3557,
+      "tier": 0,
+      "idbutur": 914500037,
+      "veghluti": 1,
+      "name": "Hafnarfjarðarvegur",
+      "sourceName": "Hafnarfjarðarvegur",
+      "sourceVeghluti": 6,
+      "evidenceRef": "docs/ai/tasks/ticket-501/owner-packages-2026-11-19/vegagerdin-ids/Vegagerdin-faerdferlar-WGS84.geojson#IDFERILL=2823&OBJECTID=3557&tier=0",
+      "vertices": [
+        {
+          "x": 358816.4200710715,
+          "y": 404777.5073016826,
+          "z": 0
+        },
+        {
+          "x": 358796.46007155406,
+          "y": 404707.7021361105,
+          "z": 0
+        },
+        {
+          "x": 358757.25011129293,
+          "y": 404638.1923722662,
+          "z": 0
+        },
+        {
+          "x": 358697.10031939094,
+          "y": 404571.4724213076,
+          "z": 0
+        },
+        {
+          "x": 358633.0499930886,
+          "y": 404523.60231930064,
+          "z": 0
+        },
+        {
+          "x": 358467.6700324924,
+          "y": 404411.14244345436,
+          "z": 0
+        },
+        {
+          "x": 358401.6700156437,
+          "y": 404350.24223381793,
+          "z": 0
+        },
+        {
+          "x": 358337.55986209377,
+          "y": 404249.241826877,
+          "z": 0
+        },
+        {
+          "x": 358311.17014086735,
+          "y": 404153.1227090019,
+          "z": 0
+        },
+        {
+          "x": 358308.1099388994,
+          "y": 404073.31266326364,
+          "z": 0
+        },
+        {
+          "x": 358320.7702493642,
+          "y": 403994.4619147484,
+          "z": 0
+        },
+        {
+          "x": 358475.9103071362,
+          "y": 403561.8416995751,
+          "z": 0
+        },
+        {
+          "x": 358482.7898658082,
+          "y": 403472.31184716895,
+          "z": 0
+        },
+        {
+          "x": 358467.1010224331,
+          "y": 403377.7561942148,
+          "z": 0
+        }
+      ]
+    },
+    {
+      "sourceId": 2827,
+      "objectid": 3559,
+      "tier": 0,
+      "idbutur": 914500037,
+      "veghluti": 1,
+      "name": "Hafnarfjarðarvegur",
+      "sourceName": "Hafnarfjarðarvegur",
+      "sourceVeghluti": 6,
+      "evidenceRef": "docs/ai/tasks/ticket-501/owner-packages-2026-11-19/vegagerdin-ids/Vegagerdin-faerdferlar-WGS84.geojson#IDFERILL=2827&OBJECTID=3559&tier=0",
+      "vertices": [
+        {
+          "x": 358899.88443287904,
+          "y": 406594.28060043557,
+          "z": 0
+        },
+        {
+          "x": 358832.0600094466,
+          "y": 406427.1116514364,
+          "z": 0
+        },
+        {
+          "x": 358792.850044657,
+          "y": 406282.4220530619,
+          "z": 0
+        },
+        {
+          "x": 358777.81033889146,
+          "y": 406153.422124255,
+          "z": 0
+        },
+        {
+          "x": 358779.9600924561,
+          "y": 405983.5027189455,
+          "z": 0
+        },
+        {
+          "x": 358802.5401358692,
+          "y": 405443.9925966882,
+          "z": 0
+        },
+        {
+          "x": 358823.1702122305,
+          "y": 404864.3516792492,
+          "z": 0
+        },
+        {
+          "x": 358816.4200710715,
+          "y": 404777.5073016826,
+          "z": 0
+        }
+      ]
+    },
+    {
+      "sourceId": 2861,
+      "objectid": 3343,
+      "tier": 0,
+      "idbutur": 903090037,
+      "veghluti": 1,
+      "name": "Miklabraut, rampar/fráreinar",
+      "sourceName": "Miklabraut, rampar/fráreinar",
+      "sourceVeghluti": 6,
+      "evidenceRef": "docs/ai/tasks/ticket-501/owner-packages-2026-11-19/vegagerdin-ids/Vegagerdin-faerdferlar-WGS84.geojson#IDFERILL=2861&OBJECTID=3343&tier=0",
+      "vertices": [
+        {
+          "x": 361281.6349209397,
+          "y": 405591.6996437004,
+          "z": 0
+        },
+        {
+          "x": 361248.08988798555,
+          "y": 405605.02259038016,
+          "z": 0
+        },
+        {
+          "x": 361009.48022718227,
+          "y": 405708.2723260331,
+          "z": 0
+        },
+        {
+          "x": 359646.1001009913,
+          "y": 406309.29177471856,
+          "z": 0
+        },
+        {
+          "x": 358915.1243975794,
+          "y": 406600.7796244384,
+          "z": 0
+        }
+      ]
+    },
+    {
+      "sourceId": 2862,
+      "objectid": 3344,
+      "tier": 0,
+      "idbutur": 903090037,
+      "veghluti": 1,
+      "name": "Miklabraut, rampar/fráreinar",
+      "sourceName": "Miklabraut, rampar/fráreinar",
+      "sourceVeghluti": 6,
+      "evidenceRef": "docs/ai/tasks/ticket-501/owner-packages-2026-11-19/vegagerdin-ids/Vegagerdin-faerdferlar-WGS84.geojson#IDFERILL=2862&OBJECTID=3344&tier=0",
+      "vertices": [
+        {
+          "x": 363064.68997633056,
+          "y": 405415.04194347234,
+          "z": 0
+        },
+        {
+          "x": 362025.0498866828,
+          "y": 405430.4124641912,
+          "z": 0
+        },
+        {
+          "x": 361786.44015850156,
+          "y": 405455.33192355325,
+          "z": 0
+        },
+        {
+          "x": 361590.41989089287,
+          "y": 405494.69239120884,
+          "z": 0
+        },
+        {
+          "x": 361303.97002826154,
+          "y": 405583.1721778731,
+          "z": 0
+        },
+        {
+          "x": 361281.6349209397,
+          "y": 405591.6996437004,
+          "z": 0
+        }
+      ]
+    },
+    {
+      "sourceId": 2811,
+      "objectid": 3513,
+      "tier": 0,
+      "idbutur": 903090037,
+      "veghluti": 1,
+      "name": "Miklabraut, rampar/fráreinar",
+      "sourceName": "Miklabraut, rampar/fráreinar",
+      "sourceVeghluti": 6,
+      "evidenceRef": "docs/ai/tasks/ticket-501/owner-packages-2026-11-19/vegagerdin-ids/Vegagerdin-faerdferlar-WGS84.geojson#IDFERILL=2811&OBJECTID=3513&tier=0",
+      "vertices": [
+        {
+          "x": 364304.11350055283,
+          "y": 405437.79046261776,
+          "z": 0
+        },
+        {
+          "x": 364213.8099695551,
+          "y": 405419.38168258825,
+          "z": 0
+        },
+        {
+          "x": 363924.60986088554,
+          "y": 405404.70195513824,
+          "z": 0
+        },
+        {
+          "x": 363374.66024526715,
+          "y": 405411.1819410133,
+          "z": 0
+        },
+        {
+          "x": 363064.68997633056,
+          "y": 405415.04194347234,
+          "z": 0
+        }
+      ]
+    }
+  ],
+  "points": [
+    {
+      "id": "kopavogur-town-route",
+      "labelIs": "Kópavogur",
+      "labelEn": "Kópavogur",
+      "lat": 64.10411666,
+      "lon": -21.90418005,
+      "sourceId": 3073,
+      "vertexIndex": 0,
+      "objectid": 3380,
+      "tier": 0,
+      "nativeX": 358467.1010224331,
+      "nativeY": 403377.7561942148,
+      "nativeZ": null,
+      "selectionRef": "winter-route-approach-selections.json#selections.kopavogur"
+    }
+  ],
+  "nameEnOverrides": {
+    "kopavogur-town-route": "Kópavogur"
+  }
+}
