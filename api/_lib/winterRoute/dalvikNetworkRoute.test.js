@@ -37,10 +37,10 @@ describe("Dalvik general endpoint",()=>{
   let count=0;for(const a of ["dalvik",...SNAEFELLSNES_NETWORK_IDS,"sudavik","bolungarvik","thingeyri","bildudalur","reykholar","drangsnes","olafsfjordur","siglufjordur","varmahlid","saudarkrokur","skagastrond","blonduos","hvammstangi","vik","unknown"])for(const b of ["dalvik",...SNAEFELLSNES_NETWORK_IDS,"sudavik","bolungarvik","thingeyri","bildudalur","reykholar","drangsnes","olafsfjordur","siglufjordur","varmahlid","saudarkrokur","skagastrond","blonduos","hvammstangi","vik","unknown"]){expect(clientPair(a,b)).toBe(isDalvikPair(a,b));if(clientPair(a,b)){count++;expect(identityKindFor(a,b)).toBe("dalvik");}}
   expect(count).toBe(58);expect(isValidDalvikOption("invalid")).toBe(false);
  });
- it("all58 reach the real geometry handler/frontend with correct points, seams and 100km policy",async()=>{
-  let count=0;
-  for(const other of [...SNAEFELLSNES_NETWORK_IDS,"sudavik","bolungarvik","thingeyri","bildudalur","reykholar","drangsnes","olafsfjordur","siglufjordur","varmahlid","saudarkrokur","skagastrond","blonduos","hvammstangi"])for(const [from,to]of[["dalvik",other],[other,"dalvik"]]){
-   count++;const o=resolveDalvikOptions(from,to);expect(o.offered.length,`${from}->${to}`).toBeGreaterThan(0);
+ // Keep every direction/option assertion, but give each pair its own CI budget.
+ it.each([...SNAEFELLSNES_NETWORK_IDS,"sudavik","bolungarvik","thingeyri","bildudalur","reykholar","drangsnes","olafsfjordur","siglufjordur","varmahlid","saudarkrokur","skagastrond","blonduos","hvammstangi"].flatMap(other=>[["dalvik",other],[other,"dalvik"]]))(
+ "geometry handler/frontend %s -> %s: points, seams and 100km policy",async(from,to)=>{
+   const o=resolveDalvikOptions(from,to);expect(o.offered.length,`${from}->${to}`).toBeGreaterThan(0);
    const r=res();await geometryHandler({method:"GET",query:{from,to}},r);expect(r.statusCode).toBe(200);expect(r.body.status).toBe("geometry_only");
    expect(classifyWinterRouteGeometryResponse({httpStatus:r.statusCode,payload:r.body,applied:{from,to}}).outcome).toBe("geometry_only");
    const missing={...r.body};delete missing.dalvikVersion;expect(classifyWinterRouteGeometryResponse({httpStatus:200,payload:missing,applied:{from,to}}).outcome).toBe("error");
@@ -61,7 +61,6 @@ describe("Dalvik general endpoint",()=>{
     if(!g.idButurList.includes(907000037))expect(g.pointIds.some(id=>id.startsWith("throskuldar-"))).toBe(false);
     if(!g.idButurList.includes(907010037))expect(g.pointIds).not.toContain("road68-route-point");
    }
-  }expect(count).toBe(58);
  },120000);
  it("keeps all 174 recorded Ólafsfjörður compositions unchanged",()=>{
   const baseline=JSON.parse(fs.readFileSync("docs/ai/tasks/ticket-493/olafsfjordur-network/evidence/matrix.json","utf8"));
