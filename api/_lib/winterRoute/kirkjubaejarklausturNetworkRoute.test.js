@@ -46,7 +46,7 @@ describe("Kirkjubæjarklaustur network",()=>{
  it("classifies 86 directions and excludes same-place/Vík/unknown; older Höfn and Djúpivogur pairs keep their own identity",()=>{
   expect(pairs).toHaveLength(86);expect(others).toHaveLength(43);expect(others).toContain('hofn');expect(others).toContain('djupivogur');
   for(const [from,to]of pairs){expect(clientPair(from,to)).toBe(true);expect(isKirkjubaejarklausturPair(from,to)).toBe(true);expect(identityKindFor(from,to)).toBe('kirkjubaejarklaustur');expect(clientHofnPair(from,to)).toBe(false);expect(clientDjupivogurPair(from,to)).toBe(false);}
-  for(const other of ['kirkjubaejarklaustur','vik','unknown','fludir'])for(const [from,to]of [['kirkjubaejarklaustur',other],[other,'kirkjubaejarklaustur']]){expect(isKirkjubaejarklausturPair(from,to)).toBe(false);expect(clientPair(from,to)).toBe(false);}
+  for(const other of ['kirkjubaejarklaustur','vik','unknown','laugarvatn'])for(const [from,to]of [['kirkjubaejarklaustur',other],[other,'kirkjubaejarklaustur']]){expect(isKirkjubaejarklausturPair(from,to)).toBe(false);expect(clientPair(from,to)).toBe(false);}
   expect(isHofnPair('hofn','djupivogur')).toBe(true);expect(identityKindFor('hofn','djupivogur')).toBe('hofn');expect(identityKindFor('hofn','akureyri')).toBe('hofn');expect(identityKindFor('djupivogur','egilsstadir')).toBe('djupivogur');expect(isDjupivogurPair('djupivogur','hofn')).toBe(false);
  });
  it.each([
@@ -95,7 +95,7 @@ describe("Kirkjubæjarklaustur network",()=>{
   {const r=res();await geometryHandler({method:'GET',query:{from:'kirkjubaejarklaustur',to:'egilsstadir',option:'bad'}},r);expect(r.statusCode).toBe(400);}
   {const r=res();await geometryHandler({method:'GET',query:{from:'kirkjubaejarklaustur',to:'egilsstadir',option:'kirkjubaejarklaustur:akureyri:direct'}},r);expect(r.statusCode).toBe(200);expect(r.body.status).toBe('unsupported');expect(r.body.reason).toBe('option_outside_distance_limit');}
   {const r=res();await geometryHandler({method:'GET',query:{from:'kirkjubaejarklaustur',to:'kirkjubaejarklaustur'}},r);expect(r.statusCode).toBe(200);expect(r.body.status).toBe('unsupported');expect(r.body.selectedOption).toBeUndefined();}
-  for(const [from,to]of [['kirkjubaejarklaustur','vik'],['vik','kirkjubaejarklaustur'],['kirkjubaejarklaustur','fludir'],['kirkjubaejarklaustur','kirkjubaejarklaustur']]){const r=res();await dataHandler({method:'GET',query:{from,to,option:'kirkjubaejarklaustur:x',geometryId:'x'}},r);expect(r.statusCode).toBe(400);expect(r.body).toEqual({error:'unsupported',reason:'unsupported_pair'});}
+  for(const [from,to]of [['kirkjubaejarklaustur','vik'],['vik','kirkjubaejarklaustur'],['kirkjubaejarklaustur','laugarvatn'],['kirkjubaejarklaustur','kirkjubaejarklaustur']]){const r=res();await dataHandler({method:'GET',query:{from,to,option:'kirkjubaejarklaustur:x',geometryId:'x'}},r);expect(r.statusCode).toBe(400);expect(r.body).toEqual({error:'unsupported',reason:'unsupported_pair'});}
   expect(fetch).not.toHaveBeenCalled();
  });
  it.each(pairs)("%s → %s: real geometry API, points, labels, seams, edges and global100km",async(from,to)=>{

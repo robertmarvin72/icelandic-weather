@@ -4,21 +4,32 @@ Task: ticket-493
 Stage: CLOSED
 
 Task directory:
-docs/ai/tasks/ticket-493/thorlakshofn-network/
+docs/ai/tasks/ticket-493/fludir-network/
 
 Prompt review:
-docs/ai/tasks/ticket-493/thorlakshofn-network/prompt-review.md
+docs/ai/tasks/ticket-493/fludir-network/prompt-review.md
 
 Approved prompt:
-docs/ai/tasks/ticket-493/thorlakshofn-network/approved-prompt-v1.md
+docs/ai/tasks/ticket-493/fludir-network/approved-prompt-v1.md
 
 CC report:
-docs/ai/tasks/ticket-493/thorlakshofn-network/cc-report.md
+docs/ai/tasks/ticket-493/fludir-network/cc-report.md
 
 Result review:
-docs/ai/tasks/ticket-493/thorlakshofn-network/result-review.md
+docs/ai/tasks/ticket-493/fludir-network/result-review.md
 
 ## Current handoff
+
+2026-12-10: Eigandi staðfesti Flúða-lotuna um suðurveg30/Skeiðavegamót: „Virkar“. Samþykki skráð; undirlotan helst CLOSED og er tilbúin fyrir commit hjá eiganda. Afmörkun, prófanir og takmarkanir standa; #493 opið. Ekkert stage/commit/push/deploy/GitHub framkvæmt.
+
+2026-12-10: Flúðir eiginPASS/CLOSEDfyrirsuðurveg30-lotu,samkvæmteigandaheimild;ekki óháðJonesyreview.96áttir/158kostir/42IS-ENheiti **umsuðurveg30/Skeiðavegamót**,31/35/norður30utanlotu.5retainedleggi/eiginscopedMVP-policy/selected3548START=3229ENDnativeZ79.54,enginbrú.983/983prófí10skrámPASS,16áhættuprófendurkeyrðPASS;4630eldriidentities/lengdir/pointIdsóbreyttí33fjölskyldum,exit0. Lint/build/IS360-EN1280vafri/raunlocalhostveður-færðgræn.50UI/49almennir;af56eru48almennir,Víkfixed,7ekkiUI+Flókalundurutan56. Maxnýspápunktabil158.822kmsýntíUI. EigandaprófunbíðurFlúðir↔Selfoss/Hella/Þorlákshöfn/Egilsstaðir(báðir),umsuðurveg30. #493opið. Enginfullcoverage/ekkertGit-GitHub.
+
+2026-12-10: FlúðirCC_COMPLETE.96áttir/158kostir/42IS-ENheiti umsudurveg30/Skeiðavegamót;31/35/norður30utanlotu.983/983prófí10skrámPASS,16áhættuprófendurkeyrðPASS.4630eldriidentities/lengdir/pointIdsóbreyttí33fjölskyldum,exit0. Lint/build/IS360-EN1280vafri/raunlocalhostveður-færðgræn. Skýrsla tilbúiníeiginlokaúttekt;enginfullcoverage/ekkertGit-GitHub.
+
+2026-12-10: Flúðirinnleiddar96áttir/158kostir/42IS-ENheiti **umsuðurveg30/Skeiðavegamót**,31/35/norður30utanlotu.5retainedleggi/eiginscopedMVP-policy/selected3548START=3229ENDnativeZ79.54,enginbrú.341/341prófí4skrámPASS,16áhættuprófendurkeyrðPASS. Lint/build/IS360-EN1280vafri/raunlocalhostveður-færðgræn.4630eldriidentityregression/sharedprófbíða;enginnlokaPASSenn. Enginfullcoverage/ekkertGit-GitHub.
+
+2026-12-10: EigandiheimilarFlúðir/Codexframkvæmdogeiginúttekt.96áttirumsuðurveg30/Skeiðavegamót,fimmrole1leggir,eiginscopedMVP-policy,selected3548START=3229END/nativeZ79.54. Source/native2.370mmR1mótsönnuð.31/35/norður30utanlotu. Approved-v1varðveitt/READY_FOR_CCstaðfest. EkkertJonesy-samþykki/Git/GitHub.
+
 
 2026-12-10: Eigandi staðfesti Þorlákshafnar-lotuna um veg38/Hveragerði: „Virkar“. Samþykki skráð; undirlotan helst CLOSED og er tilbúin fyrir commit hjá eiganda. Afmörkun, prófanir og takmarkanir standa; #493 opið. Ekkert stage/commit/push/deploy/GitHub framkvæmt.
 

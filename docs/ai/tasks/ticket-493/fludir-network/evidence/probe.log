@@ -1,0 +1,120 @@
+{
+  "endpoint": {
+    "placeId": "fludir",
+    "x": 435645.21264447254,
+    "y": 403773.6444641175,
+    "nativeZ": 79.54
+  },
+  "endpointSource": {
+    "sourceId": 3548,
+    "objectid": 4043,
+    "tier": 0,
+    "vertexIndex": 0,
+    "aliasSourceId": 3229,
+    "aliasVertexIndex": 10,
+    "nativeZ": 79.54
+  },
+  "ringJunction": {
+    "sourceId": 3781,
+    "vertexIndex": 3,
+    "aliasSourceId": 3767,
+    "aliasVertexIndex": 0,
+    "native": {
+      "x": 416754.8471,
+      "y": 384396.104,
+      "z": 44.434
+    },
+    "local": {
+      "x": 416754.8471284035,
+      "y": 384396.10636944,
+      "z": 44.434
+    },
+    "gapM": 0.002369610222172331
+  },
+  "samples": [
+    {
+      "reverse": false,
+      "lengthM": 30635.04747423315,
+      "slices": [
+        {
+          "sourceId": 3229,
+          "direction": "reverse"
+        },
+        {
+          "sourceId": 2872,
+          "direction": "reverse"
+        },
+        {
+          "sourceId": 3201,
+          "direction": "reverse"
+        },
+        {
+          "sourceId": 3385,
+          "direction": "reverse"
+        },
+        {
+          "sourceId": 3135,
+          "direction": "reverse"
+        }
+      ]
+    },
+    {
+      "reverse": true,
+      "lengthM": 30635.04747423315,
+      "slices": [
+        {
+          "sourceId": 3135,
+          "direction": "forward"
+        },
+        {
+          "sourceId": 3385,
+          "direction": "forward"
+        },
+        {
+          "sourceId": 3201,
+          "direction": "forward"
+        },
+        {
+          "sourceId": 2872,
+          "direction": "forward"
+        },
+        {
+          "sourceId": 3229,
+          "direction": "forward"
+        }
+      ]
+    }
+  ],
+  "lines": [
+    {
+      "id": 3135,
+      "objectid": 4082,
+      "idbutur": 902050037,
+      "vertices": 23
+    },
+    {
+      "id": 3385,
+      "objectid": 3960,
+      "idbutur": 902050037,
+      "vertices": 18
+    },
+    {
+      "id": 3201,
+      "objectid": 4248,
+      "idbutur": 902050037,
+      "vertices": 8
+    },
+    {
+      "id": 2872,
+      "objectid": 3387,
+      "idbutur": 902060037,
+      "vertices": 30
+    },
+    {
+      "id": 3229,
+      "objectid": 3959,
+      "idbutur": 902060037,
+      "vertices": 11
+    }
+  ]
+}

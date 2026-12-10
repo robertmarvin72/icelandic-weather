@@ -1,0 +1,73 @@
+[
+  {
+    "from": "fludir",
+    "to": "selfoss",
+    "geometryStatus": 200,
+    "dataStatus": 200,
+    "option": "fludir:akureyri:via-akureyri",
+    "lengthM": 45794.72557624054,
+    "forecast": true,
+    "road": true,
+    "points": [
+      "fludir-town-route",
+      "selfoss-route"
+    ]
+  },
+  {
+    "from": "fludir",
+    "to": "hella",
+    "geometryStatus": 200,
+    "dataStatus": 200,
+    "option": "fludir:akureyri:via-akureyri",
+    "lengthM": 51121.5468217173,
+    "forecast": true,
+    "road": true,
+    "points": [
+      "fludir-town-route",
+      "hella-route"
+    ]
+  },
+  {
+    "from": "fludir",
+    "to": "thorlakshofn",
+    "geometryStatus": 200,
+    "dataStatus": 200,
+    "option": "fludir:thorlakshofn:uncut",
+    "lengthM": 77163.26522695771,
+    "forecast": true,
+    "road": true,
+    "points": [
+      "fludir-town-route",
+      "selfoss-route",
+      "thorlakshofn-town-route"
+    ]
+  },
+  {
+    "from": "fludir",
+    "to": "egilsstadir",
+    "geometryStatus": 200,
+    "dataStatus": 200,
+    "option": "fludir:akureyri:via-akureyri",
+    "lengthM": 636103.9013455894,
+    "forecast": true,
+    "road": true,
+    "points": [
+      "fludir-town-route",
+      "hvolsvollur-route",
+      "steinar-route",
+      "myrdalssandur-route",
+      "nupsstadur-route",
+      "kirkjubaejarklaustur-route",
+      "fagurholsmyri-route",
+      "hofn-route",
+      "hvalnes-route",
+      "thvotta-route",
+      "djupivogur-route",
+      "breiddalsvik-route",
+      "faskrudsfjordur-route",
+      "reydarfjordur-route",
+      "fagridalur-route",
+      "egilsstadir-route"
+    ]
+  }
+]

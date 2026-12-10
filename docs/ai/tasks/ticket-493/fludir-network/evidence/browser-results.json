@@ -1,0 +1,201 @@
+[
+  {
+    "from": "fludir",
+    "to": "thorlakshofn",
+    "lang": "is",
+    "width": 360,
+    "pass": true,
+    "samePlace": true,
+    "options": 0,
+    "calls": [
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "fludir",
+          "to": "thorlakshofn"
+        },
+        "status": 200,
+        "selectedOption": "fludir:thorlakshofn:uncut"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "fludir",
+          "to": "thorlakshofn",
+          "geometryId": "c0ad08370532ea88bf2424b1fd0d4e1f",
+          "option": "fludir:thorlakshofn:uncut"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "fludir:thorlakshofn:uncut",
+        "pointIds": [
+          "fludir-town-route",
+          "selfoss-route",
+          "thorlakshofn-town-route"
+        ]
+      },
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "thorlakshofn",
+          "to": "fludir"
+        },
+        "status": 200,
+        "selectedOption": "fludir:thorlakshofn:uncut"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "thorlakshofn",
+          "to": "fludir",
+          "geometryId": "cb42eb58f0526882043e9f8b34e060e3",
+          "option": "fludir:thorlakshofn:uncut"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "fludir:thorlakshofn:uncut",
+        "pointIds": [
+          "thorlakshofn-town-route",
+          "selfoss-route",
+          "fludir-town-route"
+        ]
+      }
+    ]
+  },
+  {
+    "from": "fludir",
+    "to": "egilsstadir",
+    "lang": "en",
+    "width": 1280,
+    "pass": true,
+    "samePlace": true,
+    "options": 2,
+    "calls": [
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "fludir",
+          "to": "egilsstadir"
+        },
+        "status": 200,
+        "selectedOption": "fludir:akureyri:via-akureyri"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "fludir",
+          "to": "egilsstadir",
+          "geometryId": "854ca155ea36889d109a9abbb8f5ab54",
+          "option": "fludir:akureyri:via-akureyri"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "fludir:akureyri:via-akureyri",
+        "pointIds": [
+          "fludir-town-route",
+          "hvolsvollur-route",
+          "steinar-route",
+          "myrdalssandur-route",
+          "nupsstadur-route",
+          "kirkjubaejarklaustur-route",
+          "fagurholsmyri-route",
+          "hofn-route",
+          "hvalnes-route",
+          "thvotta-route",
+          "djupivogur-route",
+          "breiddalsvik-route",
+          "faskrudsfjordur-route",
+          "reydarfjordur-route",
+          "fagridalur-route",
+          "egilsstadir-route"
+        ]
+      },
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "fludir",
+          "to": "egilsstadir",
+          "option": "fludir:akureyri:via-holtavorduheidi"
+        },
+        "status": 200,
+        "selectedOption": "fludir:akureyri:via-holtavorduheidi"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "fludir",
+          "to": "egilsstadir",
+          "geometryId": "afef1b2b5a384f74745febffc116686b",
+          "option": "fludir:akureyri:via-holtavorduheidi"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "fludir:akureyri:via-holtavorduheidi",
+        "pointIds": [
+          "fludir-town-route",
+          "selfoss-route",
+          "hellisheidi-west-route",
+          "borgarnes-kjalarnes-route",
+          "grundartangi-route",
+          "borgarnes-hafnarfjall-route",
+          "nordura-route",
+          "holtavorduheidi-route",
+          "gljufura-route",
+          "blonduos-route",
+          "langidalur-route",
+          "varmahlid-route",
+          "kjalkavegur-route",
+          "oxnadalsheidi-route",
+          "akureyri-route",
+          "ljosavatnsskard-route",
+          "myvatnsheidi-route",
+          "reykjahlid-route",
+          "myvatnsoraefi-route",
+          "biskupshals-route",
+          "haereksstadir-route",
+          "fellabaer-route",
+          "egilsstadir-route"
+        ]
+      },
+      {
+        "path": "/api/winter-route-geometry",
+        "query": {
+          "from": "egilsstadir",
+          "to": "fludir"
+        },
+        "status": 200,
+        "selectedOption": "fludir:akureyri:via-akureyri"
+      },
+      {
+        "path": "/api/winter-route-data",
+        "query": {
+          "from": "egilsstadir",
+          "to": "fludir",
+          "geometryId": "4268e92f90dc8df1b2075c53850265be",
+          "option": "fludir:akureyri:via-akureyri"
+        },
+        "status": 200,
+        "available": true,
+        "selectedOption": "fludir:akureyri:via-akureyri",
+        "pointIds": [
+          "egilsstadir-route",
+          "fagridalur-route",
+          "reydarfjordur-route",
+          "faskrudsfjordur-route",
+          "breiddalsvik-route",
+          "djupivogur-route",
+          "thvotta-route",
+          "hvalnes-route",
+          "hofn-route",
+          "fagurholsmyri-route",
+          "kirkjubaejarklaustur-route",
+          "nupsstadur-route",
+          "myrdalssandur-route",
+          "steinar-route",
+          "hvolsvollur-route",
+          "fludir-town-route"
+        ]
+      }
+    ]
+  }
+]

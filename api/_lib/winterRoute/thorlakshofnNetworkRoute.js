@@ -1,3 +1,4 @@
+import {composeSouthViaNCut,composeNorthViaNCut} from "./ringNCutOption.js";
 // #493: one retained Road38 approach; other local approaches are outside this delivery.
 import fs from "node:fs";
 import crypto from "node:crypto";
@@ -41,3 +42,13 @@ export function resolveThorlakshofnGeometry(from,to,option,opts=resolveThorlaksh
  return {...g,pointIds,pointChainageKm,thorlakshofnVersion:opts.thorlakshofnVersion,geometryId:hash({base:g.geometryId,endpoint:opts.thorlakshofnVersion}),junctionVersion:`thorlakshofn-2280end:${option}:v1`};
 }
 export function thorlakshofnForecastPoints(ids,from,to){const other=from==="thorlakshofn"?to:from;return snaefellsnesForecastPoints(ids,contextRegion(undefined,from,other));}
+
+// Raw R1 + the existing Road38 approach, shared by subsequent retained endpoints.
+export function composeRingPlusThorlakshofnCandidates(placeId,from,endpoint,ds){
+ const region=loadThorlakshofnRegionDataset(),r=ds.ring.lines.find(l=>l.sourceId===36807).vertices[3],forward=from===placeId;
+ if(Math.hypot(r.x-region.junction.x,r.y-region.junction.y)>.005)throw new Error("thorlakshofn_junction_gap");
+ const path=composeGeometryPath({crs:"EPSG:3057",tier:0,lines:region.lines,from:forward?region.junction:region.endpoint,to:forward?region.endpoint:region.junction,mode:"directed",policy:thorlakshofnLocalPolicy()});if(path.status!=="geometry_only")return {ok:false,reason:"approach_unavailable"};
+ const local={tier:0,result:{...path,linesById:new Map(region.lines.map(l=>[l.sourceId,l]))}},target={placeId:"thorlakshofn",x:r.x,y:r.y},candidates=new Map();
+ for(const [policy,fn]of [["uncut",composeSouthViaNCut],["n-cut",composeNorthViaNCut]]){const raw=fn(forward?endpoint:target,forward?target:endpoint,ds.ring);if(raw.status!=="geometry_only")continue;const ring={tier:2,result:raw},g=assembleSnaefellsnesLegs(forward?[ring,local]:[local,ring]);if(g)candidates.set(`${placeId}:thorlakshofn:${policy}`,g);}
+ return {ok:true,candidates};
+}
