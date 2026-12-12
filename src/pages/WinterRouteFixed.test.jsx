@@ -541,7 +541,7 @@ describe("Ticket #492, direct-flow round 2, R3/P5(iv) -- notice counter semantic
     expect(screen.getByText(translations.is.winterRouteRoadSummaryCountOne)).toBeInTheDocument();
   });
 
-  it("2 notices on the SAME segment count as 1, not 2; a 3rd notice on a different segment makes it 2", async () => {
+  it("2 ACTIVE notices on the SAME segment count as 1, not 2; an ACTIVE notice on a different segment makes it 2 (ticket #508: only status === \"active\" counts)", async () => {
     const [first, second] = VIK_ROUTE.idButurOrder;
     const payload = fixedPayload(VIK_ROUTE, {
       segmentOverrides: {
@@ -549,7 +549,7 @@ describe("Ticket #492, direct-flow round 2, R3/P5(iv) -- notice counter semantic
           { idPunktur: 1, astand: "VEGAVINNA", status: "active", lysing: "Vegavinna", lysingEn: "Roadworks" },
           { idPunktur: 2, astand: "STEINKAST", status: "active", lysing: "Grjóthrun", lysingEn: "Rockfall" },
         ] },
-        [second]: { notices: [{ idPunktur: 3, astand: "MOKSTUR", status: "expired", lysing: "Mokstur", lysingEn: "Snow clearing", gildirTil: "2020-01-01T00:00:00Z" }] },
+        [second]: { notices: [{ idPunktur: 3, astand: "MOKSTUR", status: "active", lysing: "Mokstur", lysingEn: "Snow clearing" }] },
       },
     });
     vi.stubGlobal("fetch", fixedFetchMock({ vik: payload }));
@@ -560,7 +560,7 @@ describe("Ticket #492, direct-flow round 2, R3/P5(iv) -- notice counter semantic
     expect(screen.getByText(translations.is.winterRouteRoadSummaryCount.replace("{count}", "2"))).toBeInTheDocument();
   });
 
-  it("an expired notice still counts its own segment; an unknown_unclassified segment with ZERO real notices does not count", async () => {
+  it("ticket #508 (Q4): an EXPIRED notice is not counted as a current notice (no summary count line) but its row and notice text stay visible; a segment with ZERO real notices does not count either", async () => {
     const [first, second] = VIK_ROUTE.idButurOrder;
     const payload = fixedPayload(VIK_ROUTE, {
       segmentOverrides: {
@@ -573,7 +573,29 @@ describe("Ticket #492, direct-flow round 2, R3/P5(iv) -- notice counter semantic
     render(<MemoryRouter><WinterRoute /></MemoryRouter>);
     await selectAndSubmit("reykjavik-raudavatn", "vik");
     await screen.findByTestId("winter-route-data");
+    expect(screen.queryByText(translations.is.winterRouteRoadSummaryCountOne)).not.toBeInTheDocument();
+    expect(screen.queryByText(/kaflar með tilkynningum$/)).not.toBeInTheDocument();
+    // ...yet the expired notice itself is still shown, not hidden
+    expect(screen.getByText(translations.is.winterRouteExpiredClosureNoticeProminent)).toBeInTheDocument();
+  });
+
+  it("ticket #508 (Q4): one active + one expired + one unknown-validity notice on three different segments count as exactly 1 current notice segment, and all three rows stay visible", async () => {
+    const [first, second, third] = VIK_ROUTE.idButurOrder;
+    const payload = fixedPayload(VIK_ROUTE, {
+      segmentOverrides: {
+        [first]: { notices: [{ idPunktur: 1, astand: "VEGAVINNA", status: "active", lysing: "Vegavinna", lysingEn: "Roadworks" }] },
+        [second]: { notices: [{ idPunktur: 2, astand: "STEINKAST", status: "expired", lysing: "Grjóthrun", lysingEn: "Rockfall", gildirTil: "2020-01-01T00:00:00Z" }] },
+        [third]: { notices: [{ idPunktur: 3, astand: "MOKSTUR", status: "unknown", lysing: "Mokstur", lysingEn: "Snow clearing" }] },
+      },
+    });
+    vi.stubGlobal("fetch", fixedFetchMock({ vik: payload }));
+    render(<MemoryRouter><WinterRoute /></MemoryRouter>);
+    await selectAndSubmit("reykjavik-raudavatn", "vik");
+    await screen.findByTestId("winter-route-data");
     expect(screen.getByText(translations.is.winterRouteRoadSummaryCountOne)).toBeInTheDocument();
+    expect(screen.getByText("Vegavinna")).toBeInTheDocument();
+    expect(screen.getByText("Grjóthrun")).toBeInTheDocument();
+    expect(screen.getByText("Mokstur")).toBeInTheDocument();
   });
 
   it("IS/EN plural forms render their own distinct strings for 2 notice-carrying segments", async () => {

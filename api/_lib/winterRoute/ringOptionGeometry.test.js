@@ -40,12 +40,12 @@ describe("composeSouthOption/composeNorthOption extraction (P5b) — the real ha
   // deviations are handled explicitly here instead.
   for (const [a, b] of PAIRS) {
     for (const [from, to] of [[a, b], [b, a]]) {
-      it(`${from}->${to} option=south: real handler response is byte-identical to the pre-extraction snapshot (aside from the #493 additive per-slice "tier" field, and \`options\` now listing only south -- both stripped/adjusted below)`, async () => {
+      it(`${from}->${to} option=south: real handler response is byte-identical to the pre-extraction snapshot (aside from the #493 additive per-slice "tier" field, the #508 additive per-slice "joinGapM" field, and \`options\` now listing only south -- both stripped/adjusted below)`, async () => {
         const res = makeRes();
         await geometryHandler(makeReq(from, to, "south"), res);
         const beforeBody = before[`${from}|${to}|south`];
         const { slices, options, ...restOfBody } = res.body;
-        const strippedSlices = Array.isArray(slices) ? slices.map(({ tier: _tier, ...s }) => s) : slices;
+        const strippedSlices = Array.isArray(slices) ? slices.map(({ tier: _tier, joinGapM: _joinGapM, ...s }) => s) : slices;
         const { options: beforeOptions, ...beforeRest } = beforeBody;
         expect({ ...restOfBody, slices: strippedSlices }).toEqual(beforeRest);
         // `options[]` now lists only south (north excluded by the new

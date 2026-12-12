@@ -63,6 +63,7 @@ import fs from "fs";
 import path from "path";
 import crypto from "crypto";
 import { loadGeometryDataset } from "./_lib/winterRoute/geometryDataset.js";
+import { computeJoinGapsM } from "./_lib/winterRoute/sliceJoinGap.js";
 import { composeGeometryPath, GEOMETRY_COMPOSITION_VERSION } from "./_lib/winterRoute/geometryComposition.js";
 // Ticket #503 ring-options, P5(b) -- composeSouthOption/composeNorthOption
 // extracted verbatim into their own module (no behavior change) so
@@ -298,7 +299,9 @@ function buildCoordinates(slices, linesById) {
 // negative sourceIds, never a real IDFERILL) is marked `estimated: true`,
 // generically by sign, never for any other, real, retained source piece.
 function buildResponseSlices(slices, linesById) {
-  return slices.map((s) => {
+  // Ticket #508 -- additive `joinGapM` (see sliceJoinGap.js for the contract).
+  const joinGaps = computeJoinGapsM(slices, (slice) => expandSliceVertices(slice, linesById));
+  return slices.map((s, i) => {
     const line = linesById.get(s.sourceId);
     return {
       sourceId: s.sourceId,
@@ -316,6 +319,7 @@ function buildResponseSlices(slices, linesById) {
       toIndex: s.toIndex,
       lengthM: s.lengthM,
       evidenceRef: s.evidenceRef,
+      joinGapM: joinGaps[i],
       ...(s.appliedRule !== undefined ? { appliedRule: s.appliedRule, directionBasis: s.directionBasis } : {}),
       ...(s.sourceId < 0 ? { estimated: true } : {}),
     };

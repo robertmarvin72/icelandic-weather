@@ -5,6 +5,8 @@
 import { describe, it, expect, vi } from "vitest";
 import { hourOfDayFromHourString, formatDecimal, formatHourLabel, formatTimestamp, formatValidatedUtcTimestamp, cacheAgeMinutesDisplay, flaggedRoadSegments, roadOverviewIsConfirmedClear, staleOldUniformity, shortenWinterRoutePointLabel, formatWinterRouteHourFull, formatWinterRouteHourValueText, winterRouteTimeSliderMarks } from "./winterRoutePresentation";
 import { isDaytimeHour } from "./weatherPresentation";
+import { winterRouteSurfaceLabelForPill, winterRouteGroupCountText, SEGMENT_CATEGORY_LABEL_KEY } from "./winterRoutePresentation";
+import { winterRouteTranslations } from "../i18n/translations.winterRoute";
 
 describe("hourOfDayFromHourString", () => {
   it("extracts the hour from a fixed YYYY-MM-DDTHH:00 UTC string", () => {
@@ -461,5 +463,67 @@ describe("winterRouteTimeSliderMarks", () => {
       expect(winterRouteTimeSliderMarks(["2026-11-25T23:00"]).length).toBe(1);
       expect(winterRouteTimeSliderMarks(["2026-11-25T23:00", "2026-11-26T00:00"]).length).toBe(2);
     });
+  });
+});
+
+// Ticket #508 (M1) -- the pill shows the known surface condition, never the
+// generic category label; everything uncertain keeps the old presentation.
+describe("winterRouteSurfaceLabelForPill (#508 M1)", () => {
+  const seg = (over = {}) => ({
+    segmentDataAvailable: true, ambiguous: false, category: "hazard_notice", astandYfirbord: "HALKUBLETTIR", astandVidbotaruppl: null,
+    astandLysing: "Hálkublettir", astandLysingEn: "Patches of ice", ...over,
+  });
+  it("hazard and passable surfaces use their own localised text (trimmed)", () => {
+    expect(winterRouteSurfaceLabelForPill(seg(), "hazard_notice", "is")).toBe("Hálkublettir");
+    expect(winterRouteSurfaceLabelForPill(seg(), "hazard_notice", "en")).toBe("Patches of ice");
+    expect(winterRouteSurfaceLabelForPill(seg({ astandYfirbord: "GREIDFAERT", category: "passable", astandLysing: " Greiðfært " }), "passable", "is")).toBe("Greiðfært");
+  });
+  it.each([
+    ["closed display category", seg({ category: "closed", astandYfirbord: "LOKAD" }), "closed"],
+    ["impassable", seg({ category: "impassable", astandYfirbord: "OFAERT_VEDUR" }), "impassable"],
+    ["out of service", seg({ category: "out_of_service", astandYfirbord: "EKKI_I_THJONUSTU" }), "out_of_service"],
+    ["unknown display category", seg({ category: "unknown_unclassified", astandYfirbord: "OTHEKKT" }), "unknown_unclassified"],
+    ["ambiguous data", seg({ ambiguous: true }), "hazard_notice"],
+    ["no segment data", seg({ segmentDataAvailable: false }), "hazard_notice"],
+    ["empty surface text", seg({ astandLysing: "  " }), "hazard_notice"],
+    ["missing surface text", seg({ astandLysing: undefined }), "hazard_notice"],
+    ["surface's own category differs from the displayed one (composite raised by something else)", seg({ astandYfirbord: "GREIDFAERT", astandLysing: "Greiðfært" }), "hazard_notice"],
+    ["an unknown additional code is present (stays in the old presentation)", seg({ astandVidbotaruppl: "XYZ_UNKNOWN" }), "hazard_notice"],
+    ["a closing additional code is present", seg({ astandVidbotaruppl: "ALLUR_AKSTUR_BANN" }), "hazard_notice"],
+    ["a known additional code on a passable DISPLAY (no hazard category to explain it)", seg({ astandYfirbord: "GREIDFAERT", astandVidbotaruppl: "THOKA", astandLysing: "Þoka" }), "passable"],
+    ["additional code on an unknown/out-of-service surface", seg({ astandYfirbord: "EKKI_I_THJONUSTU", astandVidbotaruppl: "THOKA" }), "hazard_notice"],
+    ["null segment", null, "hazard_notice"],
+  ])("keeps the existing category label (null) for: %s", (_n, segment, displayCategory) => {
+    expect(winterRouteSurfaceLabelForPill(segment, displayCategory, "is")).toBeNull();
+  });
+  // Ripley review F1: GREIDFAERT + a known hazard additional code, no notices.
+  it.each([
+    ["THOKA", "Þoka", "Fog"],
+    ["OVEDUR", "Óveður", "Storm conditions"],
+  ])("F1: GREIDFAERT + %s with no notices shows the additional condition text, never the notice label", (code, is, en) => {
+    const segment = seg({ astandYfirbord: "GREIDFAERT", astandVidbotaruppl: code, astandLysing: is, astandLysingEn: en, notices: [] });
+    expect(winterRouteSurfaceLabelForPill(segment, "hazard_notice", "is")).toBe(is);
+    expect(winterRouteSurfaceLabelForPill(segment, "hazard_notice", "en")).toBe(en);
+    const key = SEGMENT_CATEGORY_LABEL_KEY.hazard_notice;
+    expect(winterRouteSurfaceLabelForPill(segment, "hazard_notice", "is")).not.toBe(winterRouteTranslations.is[key]);
+    expect(winterRouteSurfaceLabelForPill(segment, "hazard_notice", "en")).not.toBe(winterRouteTranslations.en[key]);
+  });
+  it("a hazard surface with a known hazard additional code also shows the row text", () => {
+    expect(winterRouteSurfaceLabelForPill(seg({ astandVidbotaruppl: "SANDBYLUR" }), "hazard_notice", "is")).toBe("Hálkublettir");
+  });
+  it("empty-string additional code counts as no additional code", () => {
+    expect(winterRouteSurfaceLabelForPill(seg({ astandVidbotaruppl: "" }), "hazard_notice", "is")).toBe("Hálkublettir");
+  });
+});
+
+describe("winterRouteGroupCountText (#508)", () => {
+  const tIs = (k) => winterRouteTranslations.is[k];
+  const tEn = (k) => winterRouteTranslations.en[k];
+  it.each([[2, "2 kaflar"], [3, "3 kaflar"], [11, "11 kaflar"], [12, "12 kaflar"], [21, "21 kafli"], [31, "31 kafli"], [51, "51 kafli"], [111, "111 kaflar"]])("IS %s -> %s", (n, want) => {
+    expect(winterRouteGroupCountText(n, "is", tIs)).toBe(want);
+  });
+  it("EN is always plural", () => {
+    expect(winterRouteGroupCountText(2, "en", tEn)).toBe("2 sections");
+    expect(winterRouteGroupCountText(21, "en", tEn)).toBe("21 sections");
   });
 });

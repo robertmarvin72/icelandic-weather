@@ -44,7 +44,17 @@ import {
   winterRouteTimeSliderMarks,
   winterRouteNoticeStatusPresentation,
   winterRouteNoticeDisplayText,
+  winterRouteSurfaceLabelForPill,
+  winterRouteGroupCountText,
 } from "../lib/winterRoutePresentation";
+import {
+  groupRoadRuns,
+  visibleItemsForFlaggedView,
+  countSectionsWithActiveNotices,
+  openGroupIdsFor,
+  reconcileOpenGroups,
+  toggleOpenGroup,
+} from "../lib/winterRoadRuns";
 import { winterRouteSurfaceDisplayCategory, winterRouteUnknownAdditionCode } from "../lib/winterRouteRoadConditionCodes";
 import WinterRouteMap from "./WinterRouteMap";
 import {
@@ -204,6 +214,13 @@ function SegmentRow({ segment, t, lang, edgeSegmentNote = null, compact = false,
   const displayCategory = winterRouteSurfaceDisplayCategory(segment);
   const pillClass = categoryPillClass(displayCategory, segment.positiveStyleEligible);
   const categoryLabel = t(SEGMENT_CATEGORY_LABEL_KEY[displayCategory] || SEGMENT_CATEGORY_LABEL_KEY.unknown_unclassified);
+  // Ticket #508 (M1) -- a known surface condition IS the pill's meaning
+  // ("Hálkublettir"), never the generic "Aðgát – tilkynning" category label
+  // (which read like a notice even when the row has none). Presentation
+  // only: classification/normalization above is untouched. null = keep the
+  // category label and description line exactly as before.
+  const surfaceLabel = winterRouteSurfaceLabelForPill(segment, displayCategory, lang);
+  const pillText = surfaceLabel ?? categoryLabel;
   // Ticket #492, direct-flow round 2, R4(1)/V4 -- an ambiguous segment's
   // own `astandLysing` is just ONE of the contradictory duplicate rows'
   // own text; presenting it as the segment's real surface description
@@ -216,16 +233,18 @@ function SegmentRow({ segment, t, lang, edgeSegmentNote = null, compact = false,
   const description = segment.ambiguous
     ? t("winterRouteConflictingRoadData")
     : lang === "en" ? segment.astandLysingEn : segment.astandLysing;
-  const descriptionIsRedundant = compact && !segment.ambiguous && description === categoryLabel;
+  // The surface text already is the pill: never repeat the same meaning in
+  // the description line (#508 M1).
+  const descriptionIsRedundant = surfaceLabel !== null || (compact && !segment.ambiguous && description === categoryLabel);
   // V4(2) -- shown by default (never behind a control), as plain text;
   // null for an ambiguous segment or a known/missing AstandVidbotaruppl.
   const unknownAdditionCode = winterRouteUnknownAdditionCode(segment);
 
   return (
-    <li className="rounded-xl border border-slate-200/70 bg-white/70 px-4 py-3 dark:border-slate-800/70 dark:bg-slate-900/70">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <span className="font-medium text-slate-800 dark:text-slate-100">{name}</span>
-        <span className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${pillClass}`}>{categoryLabel}</span>
+    <li className="rounded-xl border border-slate-200/70 bg-white/70 px-3 py-2 dark:border-slate-800/70 dark:bg-slate-900/70">
+      <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
+        <span className="font-medium text-slate-800 [overflow-wrap:anywhere] dark:text-slate-100">{name}</span>
+        <span className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${pillClass}`}>{pillText}</span>
       </div>
 
       {edgeSegmentNote ? <p className="mt-1 text-xs font-medium text-amber-700 dark:text-amber-300">{edgeSegmentNote}</p> : null}
@@ -250,7 +269,14 @@ function SegmentRow({ segment, t, lang, edgeSegmentNote = null, compact = false,
       )}
 
       {segment.notices?.length > 0 ? (
-        <ul className="mt-2 space-y-1 border-t border-slate-200/60 pt-2 dark:border-slate-800/60">
+        <div className="mt-2 border-t border-slate-200/60 pt-1.5 dark:border-slate-800/60">
+        {/* Ticket #508 (R-D1) -- a compact VISIBLE label so real notices are
+            told apart from the surface condition above; the list is named by
+            it for screen readers. Notice text and validity stay visible. */}
+        <p id={`winter-route-notices-${segment.idButur}`} className="text-xs font-semibold text-slate-700 dark:text-slate-200">
+          {segment.notices.length === 1 ? t("winterRouteNoticeLabelOne") : t("winterRouteNoticeLabelMany")}
+        </p>
+        <ul aria-labelledby={`winter-route-notices-${segment.idButur}`} className="mt-0.5 space-y-1">
           {segment.notices.map((notice) => {
             // Round 3 (R5-1): an expired ALLUR_AKSTUR_BANN notice gets the
             // prominent, explicit "confirm with Vegagerðin" wording instead
@@ -292,7 +318,73 @@ function SegmentRow({ segment, t, lang, edgeSegmentNote = null, compact = false,
             );
           })}
         </ul>
+        </div>
       ) : null}
+    </li>
+  );
+}
+
+// Ticket #508 -- ONE row for a proven run of neighbouring sections that all
+// carry the same confirmed condition and nothing else worth a row of its own
+// (no notice, closure, gap, unknown ...; see lib/winterRoadRuns.js). The
+// shared condition, the first -> last original section name in driving
+// order, the count and the shared freshness text are visible while closed;
+// every member (full original rows) is one keyboard-operable control away.
+function RoadGroupRow({ group, t, lang, expanded, onToggle, hideStaleOldBadges = false }) {
+  const first = group.members[0];
+  const last = group.members[group.members.length - 1];
+  const nameOf = (section) => (lang === "en" ? section.nameEn : section.nameIs);
+  const displayCategory = winterRouteSurfaceDisplayCategory(first);
+  const pillClass = categoryPillClass(displayCategory, first.positiveStyleEligible);
+  const categoryLabel = t(SEGMENT_CATEGORY_LABEL_KEY[displayCategory] || SEGMENT_CATEGORY_LABEL_KEY.unknown_unclassified);
+  const surfaceLabel = winterRouteSurfaceLabelForPill(first, displayCategory, lang);
+  const pillText = surfaceLabel ?? categoryLabel;
+  const description = lang === "en" ? first.astandLysingEn : first.astandLysing;
+  const showDescription = surfaceLabel === null && typeof description === "string" && description.trim() !== "" && description !== categoryLabel;
+  const count = group.members.length;
+  const headingId = `winter-route-group-${first.idButur}-${last.idButur}`;
+  const listId = `${headingId}-sections`;
+  return (
+    <li className="rounded-xl border border-slate-200/70 bg-white/70 px-3 py-2 dark:border-slate-800/70 dark:bg-slate-900/70">
+      <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
+        <span id={headingId} className="font-medium text-slate-800 [overflow-wrap:anywhere] dark:text-slate-100">
+          {nameOf(first)}
+          <span aria-hidden="true"> → </span>
+          <span className="sr-only"> {t("winterRouteGroupRangeTo")} </span>
+          {nameOf(last)}
+        </span>
+        <span className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${pillClass}`}>{pillText}</span>
+      </div>
+      {showDescription ? <p className="mt-0.5 text-sm text-slate-600 dark:text-slate-300">{description}</p> : null}
+      {!hideStaleOldBadges ? (
+        <div className="mt-0.5 flex flex-wrap gap-2 text-xs text-slate-500 dark:text-slate-400">
+          {first.export?.isStale ? <span>{t("winterRouteExportStale")}</span> : null}
+          {first.registration?.isOld ? <span>{t("winterRouteRegistrationOld")}</span> : null}
+        </div>
+      ) : null}
+      <div className="flex items-center justify-between gap-2">
+        <span className="text-xs text-slate-500 dark:text-slate-400">{winterRouteGroupCountText(count, lang, t)}</span>
+        <button
+          type="button"
+          aria-expanded={expanded}
+          aria-controls={listId}
+          aria-describedby={headingId}
+          aria-label={t(expanded ? "winterRouteGroupHide" : "winterRouteGroupShow").replace("{count}", String(count))}
+          onClick={onToggle}
+          className="-my-2 inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md px-2 text-sm font-medium text-sky-700 hover:text-sky-800 focus-visible:ring-2 focus-visible:ring-sky-600 focus-visible:ring-offset-1 focus-visible:outline-none dark:focus-visible:ring-sky-400 dark:focus-visible:ring-offset-slate-950 dark:text-sky-300 dark:hover:text-sky-200"
+        >
+          {t(expanded ? "winterRouteGroupHideShort" : "winterRouteGroupShowShort")}
+        </button>
+      </div>
+      <div id={listId}>
+        {expanded ? (
+          <ol className="mt-2 space-y-2">
+            {group.members.map((member) => (
+              <SegmentRow key={member.idButur} segment={member} t={t} lang={lang} compact hideStaleOldBadges={hideStaleOldBadges} />
+            ))}
+          </ol>
+        ) : null}
+      </div>
     </li>
   );
 }
@@ -877,8 +969,25 @@ function validFixedRouteData(data, routeId, route) {
 // separate "Sjá tilkynningar" action/filter and the former name-only
 // `FlaggedSegmentChip` card are both removed entirely (no remaining
 // callers) -- this redesign replaces them, it does not add to them.
-function RoadOverviewSection({ data, roadExportedAtText, t, lang, sectionCoverageNote = false }) {
+function RoadOverviewSection({ data, roadExportedAtText, t, lang, sectionCoverageNote = false, routeGeometry = null }) {
   const flagged = useMemo(() => flaggedRoadSegments(data.roadSections), [data.roadSections]);
+  // Ticket #508 -- neighbouring sections are only ever grouped when the geometry
+  // payload is PROVEN to belong to exactly this road payload (same
+  // geometryId/from/to and the same IDBUTUR set) and the data proves the
+  // sections touch (lib/winterRoadRuns.js). Fixed routes and any doubt: no
+  // groups, the rows are exactly the original ones.
+  const grouping = useMemo(() => groupRoadRuns({ geometry: routeGeometry, data }), [routeGeometry, data]);
+  const defaultItems = useMemo(() => visibleItemsForFlaggedView(grouping.items), [grouping.items]);
+  // Open groups belong to ONE route identity: any identity change clears them
+  // (also A -> B -> A: B's render replaces the stored state, so A never
+  // revives a stale open group).
+  const identityKey = `${data.from}|${data.to}|${data.geometryId ?? ""}`;
+  const [openGroups, setOpenGroups] = useState({ identityKey, ids: [] });
+  const openGroupIds = openGroupIdsFor(openGroups, identityKey);
+  useEffect(() => {
+    setOpenGroups((prev) => reconcileOpenGroups(prev, identityKey));
+  }, [identityKey]);
+  const toggleGroup = (id) => setOpenGroups((prev) => toggleOpenGroup(prev, identityKey, id));
   const allClear = roadOverviewIsConfirmedClear(data.roadSections, data.roadMeta);
   const uniformStaleOld = useMemo(() => staleOldUniformity(flagged), [flagged]);
   // P3(i)/(v)/carried -- compact count of DISTINCT sections carrying at
@@ -886,7 +995,10 @@ function RoadOverviewSection({ data, roadExportedAtText, t, lang, sectionCoverag
   // (active/expired/unknown-validity all count the section once); a
   // section is never counted just because its own category happens to
   // be unknown with no real notice attached.
-  const noticeCount = useMemo(() => flagged.filter((s) => (s.notices ?? []).length > 0).length, [flagged]);
+  // Ticket #508 (Q4): only ACTIVE notices count ("status === 'active'");
+  // expired / unknown-validity notices stay visible as rows but are not
+  // counted as current notices.
+  const noticeCount = useMemo(() => countSectionsWithActiveNotices(data.roadSections), [data.roadSections]);
   // The same "feeds are trustworthy right now" signal roadOverviewIsConfirmedClear
   // itself requires before it will ever say "clear" -- reused directly so
   // the summary line never contradicts it.
@@ -898,7 +1010,7 @@ function RoadOverviewSection({ data, roadExportedAtText, t, lang, sectionCoverag
     !data.roadMeta?.stale;
 
   const [detailsOpen, setDetailsOpen] = useState(false);
-  const visibleSections = detailsOpen ? data.roadSections : flagged;
+  const hasVisibleRows = detailsOpen ? data.roadSections.length > 0 : defaultItems.length > 0;
 
   return (
     <section>
@@ -974,7 +1086,7 @@ function RoadOverviewSection({ data, roadExportedAtText, t, lang, sectionCoverag
           aria-expanded={detailsOpen}
           aria-controls="winter-route-road-details"
           onClick={() => setDetailsOpen((open) => !open)}
-          className="text-sm font-medium text-sky-600 hover:text-sky-700 dark:text-sky-400 dark:hover:text-sky-300"
+          className="-ml-2 inline-flex min-h-[44px] items-center rounded-md px-2 text-sm font-medium text-sky-700 hover:text-sky-800 focus-visible:ring-2 focus-visible:ring-sky-600 focus-visible:ring-offset-1 focus-visible:outline-none dark:focus-visible:ring-sky-400 dark:focus-visible:ring-offset-slate-950 dark:text-sky-400 dark:hover:text-sky-300"
         >
           {t("winterRouteViewAllSectionsAction")}
         </button>
@@ -984,19 +1096,35 @@ function RoadOverviewSection({ data, roadExportedAtText, t, lang, sectionCoverag
         {detailsOpen ? (
           <h4 className="mt-3 text-sm font-medium text-slate-700 dark:text-slate-200">{t("winterRouteAllSectionsHeading")}</h4>
         ) : null}
-        {visibleSections.length > 0 ? (
+        {hasVisibleRows ? (
           <ol className="mt-3 space-y-2">
-            {visibleSections.map((section) => (
-              <SegmentRow
-                key={section.idButur}
-                segment={section}
-                t={t}
-                lang={lang}
-                edgeSegmentNote={edgeSegmentNoteFor(section, t, lang)}
-                compact
-                hideStaleOldBadges={uniformStaleOld}
-              />
-            ))}
+            {/* Full list = every original section as its own row, in the
+                original order, never grouped (#508: the complete list never
+                needs a group to be opened). The default list is the flagged
+                view: single rows, plus groups of proven neighbours. */}
+            {(detailsOpen ? data.roadSections.map((section) => ({ kind: "section", section })) : defaultItems).map((item) =>
+              item.kind === "group" ? (
+                <RoadGroupRow
+                  key={item.id}
+                  group={item}
+                  t={t}
+                  lang={lang}
+                  expanded={openGroupIds.includes(item.id)}
+                  onToggle={() => toggleGroup(item.id)}
+                  hideStaleOldBadges={uniformStaleOld}
+                />
+              ) : (
+                <SegmentRow
+                  key={item.section.idButur}
+                  segment={item.section}
+                  t={t}
+                  lang={lang}
+                  edgeSegmentNote={edgeSegmentNoteFor(item.section, t, lang)}
+                  compact
+                  hideStaleOldBadges={uniformStaleOld}
+                />
+              )
+            )}
           </ol>
         ) : null}
       </div>
@@ -1280,6 +1408,7 @@ function WinterRouteDataView({
   lang,
   sectionCoverageNote = false,
   isFixedRoute = false,
+  routeGeometry = null,
   routeCoordinates = null,
   estimatedConnectorLengthM = 0,
   mapRouteKey = null,
@@ -1362,7 +1491,7 @@ function WinterRouteDataView({
           ABOVE the control, inside the same <section> as the table, so
           they no longer sit between the control and the table either. */}
       <div className="mt-6">
-        <RoadOverviewSection data={data} roadExportedAtText={roadExportedAtText} t={t} lang={lang} sectionCoverageNote={sectionCoverageNote} />
+        <RoadOverviewSection data={data} roadExportedAtText={roadExportedAtText} t={t} lang={lang} sectionCoverageNote={sectionCoverageNote} routeGeometry={routeGeometry} />
       </div>
 
       <WinterRouteMap
@@ -1965,6 +2094,7 @@ function WinterRouteGeometrySection({ t, lang, onAppliedChange }) {
               lang={lang}
               sectionCoverageNote={isFixedRoute && view.payload.routeId === "raudavatn-borgarnes"}
               isFixedRoute={isFixedRoute}
+              routeGeometry={isFixedRoute ? null : view.payload}
               routeCoordinates={isFixedRoute ? null : view.payload.coordinates}
               estimatedConnectorLengthM={isFixedRoute ? 0 : (view.payload.estimatedConnectorLengthM ?? 0)}
               mapRouteKey={mapRouteKey}

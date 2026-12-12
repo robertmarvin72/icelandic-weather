@@ -1,0 +1,124 @@
+[
+ {
+  "label": "summary count",
+  "text": "2 kaflar með tilkynningum",
+  "fontPx": 14,
+  "weight": "500",
+  "ratio": 10.25,
+  "w": 317,
+  "h": 20
+ },
+ {
+  "label": "road-current note",
+  "text": "Nýjasta færðarstaða, óháð völdum spátíma",
+  "fontPx": 12,
+  "weight": "400",
+  "ratio": 4.72,
+  "w": 317,
+  "h": 16
+ },
+ {
+  "label": "exported-at line",
+  "text": "Færð: Vegagerðin keyrði gögnin út 2026-1",
+  "fontPx": 12,
+  "weight": "400",
+  "ratio": 4.72,
+  "w": 317,
+  "h": 32
+ },
+ {
+  "label": "toggle button",
+  "text": "Sjá alla vegkafla",
+  "fontPx": 14,
+  "weight": "500",
+  "ratio": 3.98,
+  "w": 108,
+  "h": 20
+ },
+ {
+  "label": "row name",
+  "text": "Hvalfjarðargöng-Grundartangi",
+  "fontPx": 16,
+  "weight": "500",
+  "ratio": 14.59,
+  "w": 231,
+  "h": 24
+ },
+ {
+  "label": "row pill",
+  "text": "Aðgát – tilkynning",
+  "fontPx": 12,
+  "weight": "600",
+  "ratio": 6.36,
+  "w": 124,
+  "h": 20
+ },
+ {
+  "label": "row description",
+  "text": "Hálkublettir",
+  "fontPx": 14,
+  "weight": "400",
+  "ratio": 7.57,
+  "w": 283,
+  "h": 20
+ },
+ {
+  "label": "pill: Aðgát – tilkynning",
+  "text": "Aðgát – tilkynning",
+  "fontPx": 12,
+  "weight": "600",
+  "ratio": 6.36,
+  "w": 124,
+  "h": 20
+ },
+ {
+  "label": "pill: Óþekkt ástand",
+  "text": "Óþekkt ástand",
+  "fontPx": 12,
+  "weight": "600",
+  "ratio": 6.92,
+  "w": 104,
+  "h": 20
+ },
+ {
+  "label": "pill: Lokað",
+  "text": "Lokað",
+  "fontPx": 12,
+  "weight": "600",
+  "ratio": 6.85,
+  "w": 55,
+  "h": 20
+ },
+ {
+  "label": "pill: Greiðfært",
+  "text": "Greiðfært",
+  "fontPx": 12,
+  "weight": "600",
+  "ratio": 9.45,
+  "w": 75,
+  "h": 20
+ },
+ {
+  "label": "notice line",
+  "text": "Snjókoma á kafla",
+  "fontPx": 12,
+  "weight": "400",
+  "ratio": 7.57,
+  "w": 283,
+  "h": 16
+ },
+ {
+  "label": "stale/old badge line",
+  "text": "Hvalfjarðargöng-GrundartangiAðgát – tilk",
+  "fontPx": 16,
+  "weight": "400",
+  "ratio": 17.8,
+  "w": 283,
+  "h": 52
+ },
+ {
+  "label": "toggle: outline on focus?",
+  "note": "checked via keyboard below",
+  "display": "inline-block"
+ }
+]

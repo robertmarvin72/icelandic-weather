@@ -1,0 +1,124 @@
+[
+ {
+  "label": "summary count",
+  "text": "2 sections with notices",
+  "fontPx": 14,
+  "weight": "500",
+  "ratio": 10.25,
+  "w": 814,
+  "h": 20
+ },
+ {
+  "label": "road-current note",
+  "text": "Latest road status, regardless of the se",
+  "fontPx": 12,
+  "weight": "400",
+  "ratio": 4.72,
+  "w": 814,
+  "h": 16
+ },
+ {
+  "label": "exported-at line",
+  "text": "Road data: Vegagerðin exported this at 2",
+  "fontPx": 12,
+  "weight": "400",
+  "ratio": 4.72,
+  "w": 814,
+  "h": 16
+ },
+ {
+  "label": "toggle button",
+  "text": "View all road sections",
+  "fontPx": 14,
+  "weight": "500",
+  "ratio": 3.98,
+  "w": 146,
+  "h": 20
+ },
+ {
+  "label": "row name",
+  "text": "Hvalfjörður Tunnel–Grundartangi",
+  "fontPx": 16,
+  "weight": "500",
+  "ratio": 14.59,
+  "w": 250,
+  "h": 24
+ },
+ {
+  "label": "row pill",
+  "text": "Caution — notice",
+  "fontPx": 12,
+  "weight": "600",
+  "ratio": 6.36,
+  "w": 119,
+  "h": 20
+ },
+ {
+  "label": "row description",
+  "text": "Patches of ice",
+  "fontPx": 14,
+  "weight": "400",
+  "ratio": 7.57,
+  "w": 780,
+  "h": 20
+ },
+ {
+  "label": "pill: Caution — notice",
+  "text": "Caution — notice",
+  "fontPx": 12,
+  "weight": "600",
+  "ratio": 6.36,
+  "w": 119,
+  "h": 20
+ },
+ {
+  "label": "pill: Unknown condition",
+  "text": "Unknown condition",
+  "fontPx": 12,
+  "weight": "600",
+  "ratio": 6.92,
+  "w": 132,
+  "h": 20
+ },
+ {
+  "label": "pill: Closed",
+  "text": "Closed",
+  "fontPx": 12,
+  "weight": "600",
+  "ratio": 6.85,
+  "w": 60,
+  "h": 20
+ },
+ {
+  "label": "pill: Passable",
+  "text": "Passable",
+  "fontPx": 12,
+  "weight": "600",
+  "ratio": 9.45,
+  "w": 72,
+  "h": 20
+ },
+ {
+  "label": "notice line",
+  "text": "Snowfall on section",
+  "fontPx": 12,
+  "weight": "400",
+  "ratio": 7.57,
+  "w": 780,
+  "h": 16
+ },
+ {
+  "label": "stale/old badge line",
+  "text": "Hvalfjörður Tunnel–GrundartangiCaution —",
+  "fontPx": 16,
+  "weight": "400",
+  "ratio": 17.8,
+  "w": 780,
+  "h": 24
+ },
+ {
+  "label": "toggle: outline on focus?",
+  "note": "checked via keyboard below",
+  "display": "inline-block"
+ }
+]

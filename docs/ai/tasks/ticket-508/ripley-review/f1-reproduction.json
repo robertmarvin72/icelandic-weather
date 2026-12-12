@@ -1,0 +1,16 @@
+[
+  {
+    "code": "THOKA",
+    "notices": 0,
+    "description": "Þoka",
+    "pillIs": "Þoka",
+    "pillEn": "Fog"
+  },
+  {
+    "code": "OVEDUR",
+    "notices": 0,
+    "description": "Óveður",
+    "pillIs": "Óveður",
+    "pillEn": "Storm conditions"
+  }
+]

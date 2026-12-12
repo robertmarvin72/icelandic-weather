@@ -4,6 +4,55 @@
 // No scoring/classification logic here (that lives server-side, see
 // api/_lib/winterRoute/roadConditionCodes.js) — this is formatting only.
 
+import { categorizeAstandYfirbord, categorizeAstandVidbotaruppl } from "./winterRouteRoadConditionCodes";
+
+// Ticket #508 (M1) -- presentation only, no classification. The pill of a row
+// whose KNOWN surface condition maps to a passable/hazard display category
+// shows that surface condition itself ("Hálkublettir"), not the generic
+// category label ("Aðgát – tilkynning"), which read like a notice even when
+// the row has none. Returns the surface text to use as the pill label, or
+// null to keep the existing category label exactly as before.
+//
+// Conservative by design -- null (unchanged presentation) unless EVERYTHING
+// below confirms the row's own text really IS the whole known condition:
+//   - data available, not ambiguous, a non-empty localised row text
+//   - displayed category is passable or hazard_notice, and either
+//     (a) the surface's OWN classified category equals it and there is no
+//         additional code, or
+//     (b) (#508 review F1) the displayed category is hazard_notice because of
+//         a KNOWN additional code (e.g. GREIDFAERT + THOKA/OVEDUR, whose row
+//         text is the additional condition itself, "Þoka"/"Óveður"): the
+//         pill then shows that same text instead of the generic
+//         "Aðgát – tilkynning", which read like a notice even when the row
+//         has none. An unknown/unclassified additional code never takes
+//         this path (it stays in the old presentation + its own
+//         "Óþekktar viðbótarupplýsingar" line).
+//   Closed/impassable/out_of_service/unknown/ambiguous are never relabelled.
+export function winterRouteSurfaceLabelForPill(segment, displayCategory, lang) {
+  if (!segment || segment.segmentDataAvailable !== true || segment.ambiguous === true) return null;
+  if (displayCategory !== "passable" && displayCategory !== "hazard_notice") return null;
+  const text = lang === "en" ? segment.astandLysingEn : segment.astandLysing;
+  if (typeof text !== "string" || text.trim() === "") return null;
+  const addition = segment.astandVidbotaruppl;
+  const hasAddition = addition !== undefined && addition !== null && addition !== "";
+  const surfaceCategory = categorizeAstandYfirbord(segment.astandYfirbord);
+  if (!hasAddition) {
+    if (surfaceCategory !== displayCategory) return null;
+  } else {
+    if (displayCategory !== "hazard_notice") return null;
+    if (categorizeAstandVidbotaruppl(addition) !== "hazard_notice") return null;
+    if (surfaceCategory !== "passable" && surfaceCategory !== "hazard_notice") return null;
+  }
+  return text.trim();
+}
+
+// Ticket #508 -- "N kaflar" with Icelandic number agreement (21 kafli, 31 kafli,
+// but 11 kaflar). English is always plural here (groups have >= 2 members).
+export function winterRouteGroupCountText(count, lang, t) {
+  const singularForm = lang !== "en" && count % 10 === 1 && count % 100 !== 11;
+  return t(singularForm ? "winterRouteGroupSectionsCountOne" : "winterRouteGroupSectionsCount").replace("{count}", String(count));
+}
+
 export const SEGMENT_CATEGORY_LABEL_KEY = {
   passable: "winterRouteCategoryPassable",
   hazard_notice: "winterRouteCategoryHazardNotice",

@@ -1,0 +1,525 @@
+[
+ {
+  "key": "short-winter-390-is",
+  "from": "reykjavik-raudavatn",
+  "to": "selfoss",
+  "kind": "winter",
+  "lang": "is",
+  "width": 390,
+  "idButurSectionsInRoute": 5,
+  "default": {
+   "listHeightPx": 398,
+   "rows": 4,
+   "rowHeights": [
+    123,
+    54,
+    103,
+    94
+   ],
+   "roadSectionTopPx": 692,
+   "sliderTopPx": 1420,
+   "pageHeightPx": 2738,
+   "viewportH": 800,
+   "noticeLines": [
+    "Snjókoma á kafla",
+    "Stórhríð",
+    "Þoka (útrunnin) — Útrunnin tilkynning – staðfestu hjá Vegagerðinni"
+   ],
+   "summaryText": [
+    "Nýjasta færðarstaða, óháð völdum spátíma.",
+    "Færð: Vegagerðin keyrði gögnin út 2026-12-11 17:34 UTC.",
+    "2 kaflar með tilkynningum",
+    "Sjá alla vegkafla",
+    "Engin færðargögn tiltæk fyrir þennan kafla.",
+    "Hálka"
+   ],
+   "overflowX": false
+  },
+  "allOpen": {
+   "listHeightPx": 492,
+   "rows": 5,
+   "rowHeights": [
+    54,
+    123,
+    54,
+    103,
+    94
+   ],
+   "roadSectionTopPx": 692,
+   "sliderTopPx": 1514,
+   "pageHeightPx": 2832,
+   "viewportH": 800,
+   "noticeLines": [
+    "Snjókoma á kafla",
+    "Stórhríð",
+    "Þoka (útrunnin) — Útrunnin tilkynning – staðfestu hjá Vegagerðinni"
+   ],
+   "summaryText": [
+    "Nýjasta færðarstaða, óháð völdum spátíma.",
+    "Færð: Vegagerðin keyrði gögnin út 2026-12-11 17:34 UTC.",
+    "2 kaflar með tilkynningum",
+    "Sjá alla vegkafla",
+    "Engin færðargögn tiltæk fyrir þennan kafla.",
+    "Hálka"
+   ],
+   "overflowX": false
+  }
+ },
+ {
+  "key": "long-winter-320-is",
+  "from": "reykjavik-raudavatn",
+  "to": "akureyri",
+  "kind": "winter",
+  "lang": "is",
+  "width": 320,
+  "idButurSectionsInRoute": 22,
+  "default": {
+   "listHeightPx": 1566,
+   "rows": 14,
+   "rowHeights": [
+    183,
+    78,
+    86,
+    106,
+    106,
+    106,
+    106,
+    106,
+    106,
+    103,
+    78,
+    106,
+    106,
+    86
+   ],
+   "roadSectionTopPx": 780,
+   "sliderTopPx": 2692,
+   "pageHeightPx": 5715,
+   "viewportH": 800,
+   "noticeLines": [
+    "Snjókoma á kafla",
+    "Stórhríð",
+    "Þoka (útrunnin) — Útrunnin tilkynning – staðfestu hjá Vegagerðinni"
+   ],
+   "summaryText": [
+    "Nýjasta færðarstaða, óháð völdum spátíma.",
+    "Færð: Vegagerðin keyrði gögnin út 2026-12-11 17:34 UTC.",
+    "2 kaflar með tilkynningum",
+    "Sjá alla vegkafla",
+    "Hálkublettir",
+    "Hálkublettir",
+    "Engin færðargögn tiltæk fyrir þennan kafla.",
+    "Hálkublettir"
+   ],
+   "overflowX": false
+  },
+  "allOpen": {
+   "listHeightPx": 2222,
+   "rows": 22,
+   "rowHeights": [
+    102,
+    106,
+    54,
+    54,
+    54,
+    183,
+    78,
+    86,
+    106,
+    106,
+    106,
+    106,
+    106,
+    106,
+    103,
+    54,
+    78,
+    106,
+    106,
+    86,
+    54,
+    82
+   ],
+   "roadSectionTopPx": 780,
+   "sliderTopPx": 3348,
+   "pageHeightPx": 6371,
+   "viewportH": 800,
+   "noticeLines": [
+    "Snjókoma á kafla",
+    "Stórhríð",
+    "Þoka (útrunnin) — Útrunnin tilkynning – staðfestu hjá Vegagerðinni"
+   ],
+   "summaryText": [
+    "Nýjasta færðarstaða, óháð völdum spátíma.",
+    "Færð: Vegagerðin keyrði gögnin út 2026-12-11 17:34 UTC.",
+    "2 kaflar með tilkynningum",
+    "Sjá alla vegkafla",
+    "Þessi kafli er örstuttur hluti leiðarinnar.",
+    "Hálkublettir",
+    "Hálkublettir",
+    "Engin færðargögn tiltæk fyrir þennan kafla."
+   ],
+   "overflowX": false
+  }
+ },
+ {
+  "key": "long-winter-375-is",
+  "from": "reykjavik-raudavatn",
+  "to": "akureyri",
+  "kind": "winter",
+  "lang": "is",
+  "width": 375,
+  "idButurSectionsInRoute": 22,
+  "default": {
+   "listHeightPx": 1374,
+   "rows": 14,
+   "rowHeights": [
+    159,
+    78,
+    70,
+    78,
+    78,
+    78,
+    82,
+    106,
+    78,
+    103,
+    78,
+    106,
+    106,
+    70
+   ],
+   "roadSectionTopPx": 720,
+   "sliderTopPx": 2440,
+   "pageHeightPx": 5368,
+   "viewportH": 800,
+   "noticeLines": [
+    "Snjókoma á kafla",
+    "Stórhríð",
+    "Þoka (útrunnin) — Útrunnin tilkynning – staðfestu hjá Vegagerðinni"
+   ],
+   "summaryText": [
+    "Nýjasta færðarstaða, óháð völdum spátíma.",
+    "Færð: Vegagerðin keyrði gögnin út 2026-12-11 17:34 UTC.",
+    "2 kaflar með tilkynningum",
+    "Sjá alla vegkafla",
+    "Hálkublettir",
+    "Hálkublettir",
+    "Engin færðargögn tiltæk fyrir þennan kafla.",
+    "Hálkublettir"
+   ],
+   "overflowX": false
+  },
+  "allOpen": {
+   "listHeightPx": 2006,
+   "rows": 22,
+   "rowHeights": [
+    102,
+    82,
+    54,
+    54,
+    54,
+    159,
+    78,
+    70,
+    78,
+    78,
+    78,
+    82,
+    106,
+    78,
+    103,
+    54,
+    78,
+    106,
+    106,
+    70,
+    54,
+    82
+   ],
+   "roadSectionTopPx": 720,
+   "sliderTopPx": 3072,
+   "pageHeightPx": 6000,
+   "viewportH": 800,
+   "noticeLines": [
+    "Snjókoma á kafla",
+    "Stórhríð",
+    "Þoka (útrunnin) — Útrunnin tilkynning – staðfestu hjá Vegagerðinni"
+   ],
+   "summaryText": [
+    "Nýjasta færðarstaða, óháð völdum spátíma.",
+    "Færð: Vegagerðin keyrði gögnin út 2026-12-11 17:34 UTC.",
+    "2 kaflar með tilkynningum",
+    "Sjá alla vegkafla",
+    "Þessi kafli er örstuttur hluti leiðarinnar.",
+    "Hálkublettir",
+    "Hálkublettir",
+    "Engin færðargögn tiltæk fyrir þennan kafla."
+   ],
+   "overflowX": false
+  }
+ },
+ {
+  "key": "long-winter-390-en",
+  "from": "reykjavik-raudavatn",
+  "to": "akureyri",
+  "kind": "winter",
+  "lang": "en",
+  "width": 390,
+  "idButurSectionsInRoute": 22,
+  "default": {
+   "listHeightPx": 1374,
+   "rows": 14,
+   "rowHeights": [
+    159,
+    78,
+    70,
+    78,
+    78,
+    78,
+    82,
+    106,
+    78,
+    103,
+    78,
+    106,
+    106,
+    70
+   ],
+   "roadSectionTopPx": 720,
+   "sliderTopPx": 2456,
+   "pageHeightPx": 5408,
+   "viewportH": 800,
+   "noticeLines": [
+    "Snowfall on section",
+    "Blizzard",
+    "Fog (expired) — Expired notice — confirm with Vegagerðin (the Icelandic Road Administration)"
+   ],
+   "summaryText": [
+    "Latest road status, regardless of the selected forecast time.",
+    "Road data: Vegagerðin exported this at 2026-12-11 17:34 UTC.",
+    "2 sections with notices",
+    "View all road sections",
+    "Patches of ice",
+    "Patches of ice",
+    "No road data available for this section.",
+    "Patches of ice"
+   ],
+   "overflowX": false
+  },
+  "allOpen": {
+   "listHeightPx": 1950,
+   "rows": 22,
+   "rowHeights": [
+    74,
+    82,
+    54,
+    54,
+    54,
+    159,
+    78,
+    70,
+    78,
+    78,
+    78,
+    82,
+    106,
+    78,
+    103,
+    54,
+    78,
+    106,
+    106,
+    70,
+    54,
+    54
+   ],
+   "roadSectionTopPx": 720,
+   "sliderTopPx": 3032,
+   "pageHeightPx": 5984,
+   "viewportH": 800,
+   "noticeLines": [
+    "Snowfall on section",
+    "Blizzard",
+    "Fog (expired) — Expired notice — confirm with Vegagerðin (the Icelandic Road Administration)"
+   ],
+   "summaryText": [
+    "Latest road status, regardless of the selected forecast time.",
+    "Road data: Vegagerðin exported this at 2026-12-11 17:34 UTC.",
+    "2 sections with notices",
+    "View all road sections",
+    "This section is a very short part of the route.",
+    "Patches of ice",
+    "Patches of ice",
+    "No road data available for this section."
+   ],
+   "overflowX": false
+  }
+ },
+ {
+  "key": "long-winter-1280-en",
+  "from": "reykjavik-raudavatn",
+  "to": "akureyri",
+  "kind": "winter",
+  "lang": "en",
+  "width": 1280,
+  "idButurSectionsInRoute": 22,
+  "default": {
+   "listHeightPx": 1218,
+   "rows": 14,
+   "rowHeights": [
+    131,
+    78,
+    70,
+    78,
+    78,
+    78,
+    54,
+    78,
+    78,
+    87,
+    78,
+    78,
+    78,
+    70
+   ],
+   "roadSectionTopPx": 566,
+   "sliderTopPx": 2436,
+   "pageHeightPx": 3641,
+   "viewportH": 900,
+   "noticeLines": [
+    "Snowfall on section",
+    "Blizzard",
+    "Fog (expired) — Expired notice — confirm with Vegagerðin (the Icelandic Road Administration)"
+   ],
+   "summaryText": [
+    "Latest road status, regardless of the selected forecast time.",
+    "Road data: Vegagerðin exported this at 2026-12-11 17:34 UTC.",
+    "2 sections with notices",
+    "View all road sections",
+    "Patches of ice",
+    "Patches of ice",
+    "No road data available for this section.",
+    "Patches of ice"
+   ],
+   "overflowX": false
+  },
+  "allOpen": {
+   "listHeightPx": 1766,
+   "rows": 22,
+   "rowHeights": [
+    74,
+    54,
+    54,
+    54,
+    54,
+    131,
+    78,
+    70,
+    78,
+    78,
+    78,
+    54,
+    78,
+    78,
+    87,
+    54,
+    78,
+    78,
+    78,
+    70,
+    54,
+    54
+   ],
+   "roadSectionTopPx": 566,
+   "sliderTopPx": 3004,
+   "pageHeightPx": 4209,
+   "viewportH": 900,
+   "noticeLines": [
+    "Snowfall on section",
+    "Blizzard",
+    "Fog (expired) — Expired notice — confirm with Vegagerðin (the Icelandic Road Administration)"
+   ],
+   "summaryText": [
+    "Latest road status, regardless of the selected forecast time.",
+    "Road data: Vegagerðin exported this at 2026-12-11 17:34 UTC.",
+    "2 sections with notices",
+    "View all road sections",
+    "This section is a very short part of the route.",
+    "Patches of ice",
+    "Patches of ice",
+    "No road data available for this section."
+   ],
+   "overflowX": false
+  }
+ },
+ {
+  "key": "long-clear-375-is",
+  "from": "reykjavik-raudavatn",
+  "to": "akureyri",
+  "kind": "clear",
+  "lang": "is",
+  "width": 375,
+  "idButurSectionsInRoute": 22,
+  "default": {
+   "listHeightPx": 0,
+   "rows": 0,
+   "rowHeights": [],
+   "roadSectionTopPx": 720,
+   "sliderTopPx": 1132,
+   "pageHeightPx": 4060,
+   "viewportH": 800,
+   "noticeLines": [],
+   "summaryText": [
+    "Nýjasta færðarstaða, óháð völdum spátíma.",
+    "Tilkynningar um lokanir og vegavinnu eru ekki tiltækar núna – staðfestu hjá Vegagerðinni.",
+    "Færð: Vegagerðin keyrði gögnin út 2026-12-11 17:34 UTC.",
+    "Ekki er hægt að staðfesta að engar tilkynningar séu á leiðinni núna — gögn eru ófullnægjandi.",
+    "Sjá alla vegkafla"
+   ],
+   "overflowX": false
+  },
+  "allOpen": {
+   "listHeightPx": 1576,
+   "rows": 22,
+   "rowHeights": [
+    102,
+    82,
+    54,
+    54,
+    54,
+    82,
+    54,
+    54,
+    54,
+    54,
+    54,
+    82,
+    82,
+    54,
+    54,
+    54,
+    54,
+    54,
+    54,
+    54,
+    54,
+    82
+   ],
+   "roadSectionTopPx": 720,
+   "sliderTopPx": 2720,
+   "pageHeightPx": 5648,
+   "viewportH": 800,
+   "noticeLines": [],
+   "summaryText": [
+    "Nýjasta færðarstaða, óháð völdum spátíma.",
+    "Tilkynningar um lokanir og vegavinnu eru ekki tiltækar núna – staðfestu hjá Vegagerðinni.",
+    "Færð: Vegagerðin keyrði gögnin út 2026-12-11 17:34 UTC.",
+    "Ekki er hægt að staðfesta að engar tilkynningar séu á leiðinni núna — gögn eru ófullnægjandi.",
+    "Sjá alla vegkafla",
+    "Þessi kafli er örstuttur hluti leiðarinnar."
+   ],
+   "overflowX": false
+  }
+ }
+]

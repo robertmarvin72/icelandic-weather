@@ -1,24 +1,31 @@
 # Current AI Task
 
-Task: ticket-509
-Stage: CLOSED
+Task: ticket-508
+Stage: PROMPT_REVIEW
 
 Task directory:
-docs/ai/tasks/ticket-509/
+docs/ai/tasks/ticket-508/
 
 Prompt review:
-docs/ai/tasks/ticket-509/prompt-review.md
+docs/ai/tasks/ticket-508/prompt-review.md
 
 Approved prompt:
-docs/ai/tasks/ticket-509/approved-prompt-v2.md
+(none — awaiting Jonesy prompt review)
 
 CC report:
-docs/ai/tasks/ticket-509/cc-report.md
+(none — not started)
 
 Result review:
-docs/ai/tasks/ticket-509/result-review.md
+docs/ai/tasks/ticket-508/result-review.md
 
 ## Current handoff
+
+2026-12-10: Eigandi heimilar afmarkaða additive API-viðbót til að sýna mælt bil milli slice-enda. Ripley prompt v2 í ticket-508/prompt-review.md: joinGapM úr upprunalegum native vertices, null við ósannað, UI hópar aðeins staðfestar slices-runur og ekkert yfir bil/estimated/repeated IDBUTUR. B1/B2 og N2/N3 felld inn. PROMPT_REVIEW, Jonesy á næsta leik; engin appbreyting eða execution-heimild.
+
+2026-12-10: Jonesy prompt v1 REVISE (B1 samfellusönnun vantar í slices, B2 IDBUTUR global sameining). Ripley staðfesti serializer-takmörkun og skráði afmarkaða tillögu í prompt-review.md: additive mælt join-gap metadata úr upprunalegum native slice-endum, engin routing/gagnabreyting. Þar sem þetta víkkar fyrra API-bann bíður útgáfa v2 ákvörðunar eiganda; ekki minnka hópunarmarkmið hljóðlega. PROMPT_REVIEW áfram, engin execution/appbreyting/Git.
+
+2026-12-10: Eigandi segir #509 lokið og lokað og velur #508. „Virkar“ á #509 skráð sem eigandasamþykki, engin tiltekin tækja-/vafraprófun ályktuð umfram það. Ripley las nýjasta #508, RoadOverviewSection/SegmentRow og fyrirliggjandi presentation/data/geometry-slices. Prompt v1 fyrir þéttan lista og gagnastudda sameiningu tilbúið í ticket-508/prompt-review.md; PROMPT_REVIEW, engin appbreyting eða execution-heimild. Jonesy á næsta leik. Ekkert Git/GitHub hér.
+
 
 2026-12-10: Ripley lokaálit v2 PASS/CLOSED fyrir framkvæmd #509. V1 leyst, A1 valkvæð einföldun tekin; sjálfstæð WinterRoute/Fixed próf 142/142 PASS. Native Chromium 17/17 og báðir reitir staðfest af Jonesy/CC; lint/build eignuð CC. N1/N2 valkvæð, engin aukalota. Raunveruleg iPhone Safari/Android Chrome handprófun bíður eiganda; #509 áfram opið þar til eigandi yfirfer hana/takmörk og velur lokun. Engin Git/GitHub-aðgerð.
 2026-12-10: CC_COMPLETE (v2-lagfæring). V1 (Jonesy result-review) leyst: selectArmedRef vopnast nu aðeins þegar pointerDownRef (sett á onMouseDown á input) var true við fókus -- Tab/label/el.focus() velja heitið áfram (setSelectionRange á öllum fókus óbreytt) en vopna ekki vörn fyrir ótengdan næsta smell framar. pointerDownRef hreinsað í onMouseUp/onBlur svo það smitist ekki milli lota. onTouchEnd fjarlægt (A1, tekið): staðfest með atburðaskráningu í raunverulegum Chromium (evidence/browser-v2/debug-touch.mjs) að raunröð er touchstart->touchend->mousedown->focus->mouseup->click -- touchend-vörn var aldrei virk á fyrsta tap. 5 jsdom-próf (1 nýtt V1-regression, 1 nýtt um að pointerDownRef smitist ekki milli lota, touchend-prófið fjarlægt); 142/142 (102+40) og lint/build grænt. 17/17 ný raunveruleg Chromium-próf PASS (evidence/browser-v2): fyrri 9 óbreytt + 4 nýjar regression-sviðsmyndir (Shift+Tab/label-smellur/el.focus()/snerting el.focus() -> einn smellur/tap færir bendil á fyrstu tilraun). Ein umhverfistakmörkun skjalfest: headless Chromium endursköpun tap-at-coordinate færir ekki bendil í hreinum native input án appkóða (debug-plain-input.mjs) -- notað defaultPrevented-merki í stað bendilstöðu fyrir þá einu sviðsmynd. iOS Safari/Android Chrome enn óbreytt handprófunarbeiðni fyrir eiganda í cc-report.md v2-kafla. Engin breyting utan PlaceField/eigin prófa/sönnunargagna. Ekkert stage/commit/push/deploy/GitHub; #509 ekki lokað. Næst Jonesy result-review á þessari lagfæringu, fyrra REVISE varðveitt.

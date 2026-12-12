@@ -1,0 +1,16 @@
+[
+  {
+    "code": "THOKA",
+    "notices": 0,
+    "description": "Þoka",
+    "pillIs": "Aðgát – tilkynning",
+    "pillEn": "Caution — notice"
+  },
+  {
+    "code": "OVEDUR",
+    "notices": 0,
+    "description": "Óveður",
+    "pillIs": "Aðgát – tilkynning",
+    "pillEn": "Caution — notice"
+  }
+]

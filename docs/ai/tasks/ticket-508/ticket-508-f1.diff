@@ -1,0 +1,120 @@
+--- a/src/lib/winterRoutePresentation.js
++++ b/src/lib/winterRoutePresentation.js
+@@ -4,7 +4,7 @@
+ // No scoring/classification logic here (that lives server-side, see
+ // api/_lib/winterRoute/roadConditionCodes.js) — this is formatting only.
+ 
+-import { categorizeAstandYfirbord } from "./winterRouteRoadConditionCodes";
++import { categorizeAstandYfirbord, categorizeAstandVidbotaruppl } from "./winterRouteRoadConditionCodes";
+ 
+ // Ticket #508 (M1) -- presentation only, no classification. The pill of a row
+ // whose KNOWN surface condition maps to a passable/hazard display category
+@@ -14,21 +14,35 @@
+ // null to keep the existing category label exactly as before.
+ //
+ // Conservative by design -- null (unchanged presentation) unless EVERYTHING
+-// below confirms the surface text really IS the whole known condition:
+-//   - data available, not ambiguous, a non-empty localised surface text
+-//   - the surface's OWN classified category equals the displayed category
+-//     (so a hazard composite caused by an additional code or notice, with a
+-//     different surface, never relabels the pill as the benign surface text)
+-//   - no additional code (AstandVidbotaruppl) -- those stay visible through
+-//     the existing category pill + description line, untouched.
++// below confirms the row's own text really IS the whole known condition:
++//   - data available, not ambiguous, a non-empty localised row text
++//   - displayed category is passable or hazard_notice, and either
++//     (a) the surface's OWN classified category equals it and there is no
++//         additional code, or
++//     (b) (#508 review F1) the displayed category is hazard_notice because of
++//         a KNOWN additional code (e.g. GREIDFAERT + THOKA/OVEDUR, whose row
++//         text is the additional condition itself, "Þoka"/"Óveður"): the
++//         pill then shows that same text instead of the generic
++//         "Aðgát – tilkynning", which read like a notice even when the row
++//         has none. An unknown/unclassified additional code never takes
++//         this path (it stays in the old presentation + its own
++//         "Óþekktar viðbótarupplýsingar" line).
++//   Closed/impassable/out_of_service/unknown/ambiguous are never relabelled.
+ export function winterRouteSurfaceLabelForPill(segment, displayCategory, lang) {
+   if (!segment || segment.segmentDataAvailable !== true || segment.ambiguous === true) return null;
+   if (displayCategory !== "passable" && displayCategory !== "hazard_notice") return null;
+   const text = lang === "en" ? segment.astandLysingEn : segment.astandLysing;
+   if (typeof text !== "string" || text.trim() === "") return null;
+-  if (categorizeAstandYfirbord(segment.astandYfirbord) !== displayCategory) return null;
+   const addition = segment.astandVidbotaruppl;
+-  if (addition !== undefined && addition !== null && addition !== "") return null;
++  const hasAddition = addition !== undefined && addition !== null && addition !== "";
++  const surfaceCategory = categorizeAstandYfirbord(segment.astandYfirbord);
++  if (!hasAddition) {
++    if (surfaceCategory !== displayCategory) return null;
++  } else {
++    if (displayCategory !== "hazard_notice") return null;
++    if (categorizeAstandVidbotaruppl(addition) !== "hazard_notice") return null;
++    if (surfaceCategory !== "passable" && surfaceCategory !== "hazard_notice") return null;
++  }
+   return text.trim();
+ }
+ 
+--- a/src/lib/winterRoutePresentation.test.js
++++ b/src/lib/winterRoutePresentation.test.js
+@@ -5,7 +5,7 @@
+ import { describe, it, expect, vi } from "vitest";
+ import { hourOfDayFromHourString, formatDecimal, formatHourLabel, formatTimestamp, formatValidatedUtcTimestamp, cacheAgeMinutesDisplay, flaggedRoadSegments, roadOverviewIsConfirmedClear, staleOldUniformity, shortenWinterRoutePointLabel, formatWinterRouteHourFull, formatWinterRouteHourValueText, winterRouteTimeSliderMarks } from "./winterRoutePresentation";
+ import { isDaytimeHour } from "./weatherPresentation";
+-import { winterRouteSurfaceLabelForPill, winterRouteGroupCountText } from "./winterRoutePresentation";
++import { winterRouteSurfaceLabelForPill, winterRouteGroupCountText, SEGMENT_CATEGORY_LABEL_KEY } from "./winterRoutePresentation";
+ import { winterRouteTranslations } from "../i18n/translations.winterRoute";
+ 
+ describe("hourOfDayFromHourString", () => {
+@@ -488,11 +488,29 @@
+     ["empty surface text", seg({ astandLysing: "  " }), "hazard_notice"],
+     ["missing surface text", seg({ astandLysing: undefined }), "hazard_notice"],
+     ["surface's own category differs from the displayed one (composite raised by something else)", seg({ astandYfirbord: "GREIDFAERT", astandLysing: "Greiðfært" }), "hazard_notice"],
+-    ["a known additional code is present (stays in the old presentation)", seg({ astandVidbotaruppl: "SANDBYLUR" }), "hazard_notice"],
++    ["an unknown additional code is present (stays in the old presentation)", seg({ astandVidbotaruppl: "XYZ_UNKNOWN" }), "hazard_notice"],
++    ["a closing additional code is present", seg({ astandVidbotaruppl: "ALLUR_AKSTUR_BANN" }), "hazard_notice"],
++    ["a known additional code on a passable DISPLAY (no hazard category to explain it)", seg({ astandYfirbord: "GREIDFAERT", astandVidbotaruppl: "THOKA", astandLysing: "Þoka" }), "passable"],
++    ["additional code on an unknown/out-of-service surface", seg({ astandYfirbord: "EKKI_I_THJONUSTU", astandVidbotaruppl: "THOKA" }), "hazard_notice"],
+     ["null segment", null, "hazard_notice"],
+   ])("keeps the existing category label (null) for: %s", (_n, segment, displayCategory) => {
+     expect(winterRouteSurfaceLabelForPill(segment, displayCategory, "is")).toBeNull();
+   });
++  // Ripley review F1: GREIDFAERT + a known hazard additional code, no notices.
++  it.each([
++    ["THOKA", "Þoka", "Fog"],
++    ["OVEDUR", "Óveður", "Storm conditions"],
++  ])("F1: GREIDFAERT + %s with no notices shows the additional condition text, never the notice label", (code, is, en) => {
++    const segment = seg({ astandYfirbord: "GREIDFAERT", astandVidbotaruppl: code, astandLysing: is, astandLysingEn: en, notices: [] });
++    expect(winterRouteSurfaceLabelForPill(segment, "hazard_notice", "is")).toBe(is);
++    expect(winterRouteSurfaceLabelForPill(segment, "hazard_notice", "en")).toBe(en);
++    const key = SEGMENT_CATEGORY_LABEL_KEY.hazard_notice;
++    expect(winterRouteSurfaceLabelForPill(segment, "hazard_notice", "is")).not.toBe(winterRouteTranslations.is[key]);
++    expect(winterRouteSurfaceLabelForPill(segment, "hazard_notice", "en")).not.toBe(winterRouteTranslations.en[key]);
++  });
++  it("a hazard surface with a known hazard additional code also shows the row text", () => {
++    expect(winterRouteSurfaceLabelForPill(seg({ astandVidbotaruppl: "SANDBYLUR" }), "hazard_notice", "is")).toBe("Hálkublettir");
++  });
+   it("empty-string additional code counts as no additional code", () => {
+     expect(winterRouteSurfaceLabelForPill(seg({ astandVidbotaruppl: "" }), "hazard_notice", "is")).toBe("Hálkublettir");
+   });
+--- a/src/pages/WinterRouteRoadGroups.test.jsx
++++ b/src/pages/WinterRouteRoadGroups.test.jsx
+@@ -123,6 +123,19 @@
+     expect(data.getByText(translations.is.winterRouteCategoryClosed)).toBeInTheDocument();
+   });
+ 
++  it("M1 (Ripley review F1): GREIDFAERT + THOKA/OVEDUR with no notices shows the additional condition as the pill, never 'Aðgát – tilkynning', and the text appears once per row", async () => {
++    const extra = (id, code, is, en) => section(id, { astandYfirbord: "GREIDFAERT", astandVidbotaruppl: code, astandLysing: is, astandLysingEn: en });
++    const routes = { "budardalur|holmavik": { geometryId: "geo-F1", slices: [sl(1, null), sl(2, null)], sections: [extra(1, "THOKA", "Þoka", "Fog"), extra(2, "OVEDUR", "Óveður", "Storm conditions")] } };
++    const region = await openRoute(routes);
++    const data = within(region);
++    expect(data.queryByText(translations.is.winterRouteCategoryHazardNotice)).toBeNull();
++    expect(data.getAllByText("Þoka")).toHaveLength(1);
++    expect(data.getAllByText("Óveður")).toHaveLength(1);
++    // information preserved: both rows are visible in the default list
++    expect(data.getByText("Kafli 1")).toBeInTheDocument();
++    expect(data.getByText("Kafli 2")).toBeInTheDocument();
++  });
++
+   it("R-D1: a visible 'Tilkynning' label names the notice list (aria-labelledby) and 'Tilkynningar' is used for several notices", async () => {
+     const routes = { "budardalur|holmavik": { ...ROUTE_A, sections: ROUTE_A.sections.map((s) => s.idButur === 4
+       ? { ...s, notices: [...s.notices, { idPunktur: 42, astand: "STORHRID", status: "active", lysing: "Stórhríð", lysingEn: "Blizzard" }] } : s) } };

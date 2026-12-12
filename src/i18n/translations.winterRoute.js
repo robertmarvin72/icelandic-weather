@@ -1255,6 +1255,16 @@ export const winterRouteTranslations = {
     winterRouteRoadSummaryCount: "{count} sections with notices",
     winterRouteRoadAllDataOld: "All road data shown here is older than expected.",
     winterRouteViewAllSectionsAction: "View all road sections",
+    // Ticket #508 -- compact road list: notice label, grouped neighbouring sections.
+    winterRouteNoticeLabelOne: "Notice",
+    winterRouteNoticeLabelMany: "Notices",
+    winterRouteGroupSectionsCount: "{count} sections",
+    winterRouteGroupSectionsCountOne: "{count} sections", // English has no singular group (>= 2 members); key kept for IS/EN key parity
+    winterRouteGroupShow: "Show {count} sections",
+    winterRouteGroupHide: "Hide {count} sections",
+    winterRouteGroupRangeTo: "to",
+    winterRouteGroupShowShort: "Show",
+    winterRouteGroupHideShort: "Hide",
     winterRouteAllSectionsHeading: "All road sections, in driving order",
 
     // Ticket #492, round 3 — req 5/6: "About the data" details, and the
@@ -2443,6 +2453,16 @@ export const winterRouteTranslations = {
     winterRouteRoadSummaryCount: "{count} kaflar með tilkynningum",
     winterRouteRoadAllDataOld: "Öll vegagögn hér eru eldri en vænst er.",
     winterRouteViewAllSectionsAction: "Sjá alla vegkafla",
+    // Ticket #508 -- compact road list: notice label, grouped neighbouring sections.
+    winterRouteNoticeLabelOne: "Tilkynning",
+    winterRouteNoticeLabelMany: "Tilkynningar",
+    winterRouteGroupSectionsCount: "{count} kaflar",
+    winterRouteGroupSectionsCountOne: "{count} kafli",
+    winterRouteGroupShow: "Sýna {count} kafla",
+    winterRouteGroupHide: "Fela {count} kafla",
+    winterRouteGroupRangeTo: "til",
+    winterRouteGroupShowShort: "Sýna",
+    winterRouteGroupHideShort: "Fela",
     winterRouteAllSectionsHeading: "Allir vegkaflar, í akstursröð",
 
     // Ticket #492, umferð 3 — krafa 5/6: „Um gögnin" ítarefni og skýrari tímar.

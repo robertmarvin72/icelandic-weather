@@ -2044,3 +2044,63 @@ describe("GET /api/winter-route-geometry -- Akranes<->(ring+Borgarnes+Westfjords
     expect(typeof res.body.vikVersion).toBe("string");
   });
 });
+
+// Ticket #508 -- additive `joinGapM` on every response slice. Contract:
+// first slice null; unknown/estimated null (never 0); otherwise the real
+// measured native-CRS distance between the previous slice's last vertex and
+// this slice's first vertex, unmodified.
+describe("GET /api/winter-route-geometry -- joinGapM on slices (ticket #508)", () => {
+  async function geometryFor(query) {
+    const res = makeRes();
+    await handler(makeReq("GET", query), res);
+    expect(res.statusCode).toBe(200);
+    expect(res.body.status).toBe("geometry_only");
+    return res.body;
+  }
+
+  it("every slice carries the joinGapM key; first is null; others are null or a finite non-negative number; existing slice keys are unchanged", async () => {
+    const body = await geometryFor({ from: "reykjavik-raudavatn", to: "akureyri" });
+    expect(body.slices.length).toBeGreaterThan(10);
+    for (const s of body.slices) expect(Object.prototype.hasOwnProperty.call(s, "joinGapM")).toBe(true);
+    expect(body.slices[0].joinGapM).toBeNull();
+    for (const s of body.slices.slice(1)) {
+      expect(s.joinGapM === null || (Number.isFinite(s.joinGapM) && s.joinGapM >= 0)).toBe(true);
+    }
+    for (const key of ["sourceId", "idbutur", "tier", "veghluti", "name", "direction", "fromIndex", "toIndex", "lengthM", "evidenceRef"]) {
+      expect(Object.prototype.hasOwnProperty.call(body.slices[1], key)).toBe(true);
+    }
+  });
+
+  it("real geometry supports literal joins: every boundary of the Rauðavatn -> Akureyri route measures <= 0.005 m, equal to the resolver's own endpoint XY distance wherever that is recorded", async () => {
+    const body = await geometryFor({ from: "reykjavik-raudavatn", to: "akureyri" });
+    const literal = body.slices.slice(1).filter((s) => s.joinGapM !== null && s.joinGapM <= 0.005);
+    expect(literal.length).toBe(body.slices.length - 1);
+    const { resolveAkureyriOptions, resolveAkureyriGeometry } = await import("./_lib/winterRoute/akureyriNetworkRoute.js");
+    const opts = resolveAkureyriOptions("reykjavik-raudavatn", "akureyri");
+    const geo = resolveAkureyriGeometry("reykjavik-raudavatn", "akureyri", body.selectedOption, opts);
+    expect(geo.allSlices.length).toBe(body.slices.length);
+    let compared = 0;
+    for (let i = 1; i < geo.allSlices.length; i++) {
+      const a = geo.allSlices[i - 1];
+      const b = geo.allSlices[i];
+      if (!a.toXY || !b.fromXY) continue;
+      expect(body.slices[i].joinGapM).toBeCloseTo(Math.hypot(a.toXY.x - b.fromXY.x, a.toXY.y - b.fromXY.y), 9);
+      compared++;
+    }
+    expect(compared).toBeGreaterThan(50);
+  });
+
+  it("real geometry refuses over a measured gap: Vík -> Grindavík has exactly the owner-authorised 16.568 m Miklabraut -> Hafnarfjarðarvegur gap, estimated connectors are null (never 0), everything else is literal", async () => {
+    const body = await geometryFor({ from: "vik", to: "grindavik" });
+    const slices = body.slices;
+    const gaps = slices.map((s, i) => ({ i, s })).filter(({ s }) => s.joinGapM !== null && s.joinGapM > 0.005);
+    expect(gaps).toHaveLength(1);
+    expect(gaps[0].s.joinGapM).toBeCloseTo(16.568, 2);
+    expect(slices[gaps[0].i - 1].idbutur).toBe(903090037);
+    expect(slices[gaps[0].i].idbutur).toBe(914500037);
+    for (let i = 1; i < slices.length; i++) {
+      if (slices[i].estimated === true || slices[i - 1].estimated === true) expect(slices[i].joinGapM).toBeNull();
+    }
+    expect(slices.some((s) => s.estimated === true)).toBe(true);
+  });
+});
