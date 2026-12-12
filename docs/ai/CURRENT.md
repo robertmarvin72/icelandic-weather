@@ -1,24 +1,37 @@
 # Current AI Task
 
-Task: ticket-484-drive-reconciliation
+Task: ticket-484-fjallabak-rules
 Stage: CLOSED
 
 Task directory:
-docs/ai/tasks/ticket-484/drive-reconciliation/
+docs/ai/tasks/ticket-484/fjallabak-rules/
 
 Prompt review:
-docs/ai/tasks/ticket-484/drive-reconciliation/prompt-review.md
+docs/ai/tasks/ticket-484/fjallabak-rules/prompt-review.md
 
 Approved prompt:
-docs/ai/tasks/ticket-484/drive-reconciliation/approved-prompt-v1.md
+docs/ai/tasks/ticket-484/fjallabak-rules/approved-prompt-v1.md
 
 CC report:
-docs/ai/tasks/ticket-484/drive-reconciliation/cc-report.md
+docs/ai/tasks/ticket-484/fjallabak-rules/cc-report.md
 
 Result review:
-docs/ai/tasks/ticket-484/drive-reconciliation/result-review.md
+docs/ai/tasks/ticket-484/fjallabak-rules/result-review.md
 
 ## Current handoff
+
+2026-12-12: Ripley PASS fyrir fjallabak-rules eftir beinar E1-E3 skjalaleidrettingar. Regla 9 og adgerdaaaetlun endurlesin sjalfstaett; megin-aaetlun gat ekki opnast hja Ripley, texti/sidur afram eignud Jonesy/CC. Onakvaemar R5-stadfestingar afturkalladar, adkomu-framkvaemd/hnitaskrar-upplysingar UNKNOWN. CURRENT CLOSED fyrir thessa lotu; heildar #484 PARTIAL/opinn og #507 ekki heimilad. Ekkert stage/commit/push/deploy/Drive-write/GitHub.
+
+2026-12-12: CC_COMPLETE. Opinber mork/reglur Fjallabaks: COMPLETE fyrir thessa bundnu heimildalotu (breytir EKKI heildar #484 PARTIAL, #507 ekki heimilad). Las 6 heimildir i heild (stjornunar-og-verndaraaetlun 2021-2030 PDF, serstakar reglur-PDF, adgerdaaaetlun 2025-27 PDF [eftir 2 URL-mistok+1 leit], kort-og-hnit-sida, 1979 fridlysingarauglysing nr. 354/1979, yfirlitssida) -- 8/12 heimildir notadar, 1/3 leitir. Lykilfundur: vélsleda-akstur BANNADUR a svaedi 1 (regla 9, kafli 4, grunnud a 81. gr. laga 60/2013), heimill annars stadar adeins vid frosna jord/traust snjolag -- bannad eitt ut af oðru tvo-sinnum-stadfest (R5). Fridlysingarauglysing 1979 er hid raunverulega bindandi skjal (tok gildi vid birtingu i Stjornartidindum); 2021-aaetlun er stefna/utfaersla a grunni hennar, EKKI einfaldlega supersedes-alyktun. Adgerdaaaetlun 2025-27 stadfestir sjalf ad ENGIN adkomuleid fyrir vélsleda er enn skilgreind (aaetlad 2026) -- stadfestir UNKNOWN, ekki gat i rannsokn. Mork fridlands (1979-lysing) NEFNA EKKI Myrdalsjokul -- stadfestir adgreiningu. UST flaggar sjalf ad mork kunni ad breytast (ollTorfajokulseldstodin skodud till fridlysingar) -- Torfajokulsaskja-tengsl CONFLICT-pending/UNKNOWN, ekki alyktad. 31. gr. laga 60/2013 og reglugerd 528/2005 UNKNOWN -- althingi.is og reglugerd.is/island.is bædi 403 Forbidden, ekki giskad. Ekkert GIS-vinnsla, GPX ekki opnad/greind, engin seed-stada breytt. Einkaskrár (pdftotext-utdrattir) eydt eftir stadfestingu slodar, engar skrár i repo nema cc-report.md. git diff --check hreint, mynsturleit (hnit/netfang) hrein. Ekkert Drive/app/Git-adgerd. Naest Jonesy result-review og Ripley lokamat.
+
+2026-12-12: CC_IN_PROGRESS. Opinber mork/reglur Fjallabaks hafin samkvaemt fjallabak-rules/approved-prompt-v1.md: lesi parent cc-report §5, result-review, drive-reconciliation/cc-report og source-extract S2-S5 fyrst. Bundin opinber heimildasokn (<=12 einingar + <=3 leitir), PDF aðeins i tempmöppu utan repo, tvaer enduratihuganir. Ekkert Drive/veður/app/Git-adgerd; #507 ekki heimilad.
+
+
+2026-12-12: Jonesy APPROVED umferd 1. Ripley gaf ut fjallabak-rules/approved-prompt-v1.md med R1-R6/D1-D2: afmarkadur grunnlinu-frumtexti innan heimildamarks, PDF utan repo, tvaer enduropnunarathuganir, skyr adgreining gildistoku/reglna/stefnu og UNKNOWN a okonnud rettindi. CURRENT READY_FOR_CC; CC a naesta leik med Prompt approved. Engin reglurannsokn eda Git/Drive/GitHub-adgerd her. #484 afram PARTIAL, #507 ekki heimilad.
+
+
+2026-12-12: Eigandi hefur committad Drive-lotuna og oskar prompts fyrir opinber mork/reglur Fjallabaks. Ripley undirbyr afmarkada opinbera heimildalotu, PROMPT_REVIEW; Jonesy a naesta leik. Adeins slodaleit vid undirbuning, engin PDF/regluefnisstadfesting. Prompt krefst adgreiningar fridlands/innri svaeda/vidara Fjallabaks og reglna/stefnu/samrads, bannar osannada supersedes-alyktun, engin GIS/GPX/vedur/app-innleiding. Heildar #484 afram PARTIAL/opinn, #507 ekki heimilad. Ekkert stage/commit/push/Drive-write/GitHub.
+
 
 2026-12-12: Ripley lokamat PASS fyrir drive-reconciliation eingongu. Sjalfstaett JSON/21-ID/21-nafna-landshluta/skyldureita/status/null-geometry og PII-mynstra eftirlit PASS; git diff --check PASS. Jonesy N1-N4 ekki blockers; onakvaemar nalgunar-linutilvisanir skyrdar i lokamati, ekki ny heimildastadfesting. CURRENT CLOSED; heildar #484 afram PARTIAL/opinn, #507 ekki heimilad. Eigandi raedur Git-birtingu extract/seed; ekkert stage/commit/push/deploy/Drive-write/GitHub.
 
