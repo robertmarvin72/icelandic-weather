@@ -1,0 +1,860 @@
+
+Running 31 tests using 16 workers
+
+  x   4 [chromium] › tests\e2e\winter-route-ticket-486.spec.js:187:3 › WinterRoute (/route-weather) — Ticket #486 Round 2 (N3) real-browser verification › mobile (375px), light, English: stacked single-column layout, no map (30.0s)
+  x   2 [chromium] › tests\e2e\winter-route-ticket-486.spec.js:198:3 › WinterRoute (/route-weather) — Ticket #486 Round 2 (N3) real-browser verification › desktop, dark mode: renders without a light-mode flash of unstyled content (30.1s)
+  x   3 [chromium] › tests\e2e\winter-route-ticket-486.spec.js:311:3 › WinterRoute (/route-weather) — Ticket #486 Round 2 (N3) real-browser verification › Round 3 (R5-1): a lone expired closure notice reads with the prominent dedicated wording, legible in a real browser (30.0s)
+  x   1 [chromium] › tests\e2e\winter-route-ticket-486.spec.js:284:3 › WinterRoute (/route-weather) — Ticket #486 Round 2 (N3) real-browser verification › partial failure / stale state: points-feed warning and stale-forecast line are both visible, segment data not hidden (30.1s)
+  x   5 [chromium] › tests\e2e\winter-route-ticket-486.spec.js:162:3 › WinterRoute (/route-weather) — Ticket #486 Round 2 (N3) real-browser verification › desktop, light, Icelandic: title, hour picker, six forecast cards, and all 13 road sections render (30.0s)
+  x   6 [chromium] › tests\e2e\winter-route-ticket-486.spec.js:405:3 › WinterRoute (/route-weather) — Ticket #486 Round 2 (N3) real-browser verification › #489 mobile, English: partial/stale state shows an unconfirmed notice count and 'data not available' weather lines, never a guessed 0 (30.1s)
+  x   8 [chromium] › tests\e2e\winter-route-ticket-486.spec.js:239:3 › WinterRoute (/route-weather) — Ticket #486 Round 2 (N3) real-browser verification › mobile (375px) keyboard (V4): stepping the forecast-time picker with the keyboard updates the summary and all six cards to the new hour's value, with no extra request and no horizontal scroll (30.1s)
+  x   7 [chromium] › tests\e2e\winter-route-ticket-486.spec.js:210:3 › WinterRoute (/route-weather) — Ticket #486 Round 2 (N3) real-browser verification › keyboard: the hour select is reachable and operable by keyboard alone, with no second network request (30.1s)
+  x  10 [chromium] › tests\e2e\winter-route-ticket-491.spec.js:151:3 › WinterRoute (/route-weather) — Ticket #491 route selector real-browser verification › desktop, Icelandic: route select defaults to Rauðavatn – Vík and offers Rauðavatn – Borgarnes (30.1s)
+  x   9 [chromium] › tests\e2e\winter-route-ticket-486.spec.js:346:3 › WinterRoute (/route-weather) — Ticket #486 Round 2 (N3) real-browser verification › #489 desktop, light, Icelandic: route summary shows weather extrema, point/time, and the notice count with its fixed scope wording (30.1s)
+  x  13 [chromium] › tests\e2e\winter-route-ticket-491.spec.js:200:3 › WinterRoute (/route-weather) — Ticket #491 route selector real-browser verification › mobile (375px), English: Borgarnes route renders four points and the section-coverage note, with no horizontal scroll (30.0s)
+  x  12 [chromium] › tests\e2e\winter-route-ticket-491.spec.js:247:3 › WinterRoute (/route-weather) — Ticket #491 route selector real-browser verification › a failed request on route switch shows the road-feed-unavailable message, not stale data from the previous route (30.1s)
+  x  15 [chromium] › tests\e2e\winter-route-ticket-491.spec.js:225:3 › WinterRoute (/route-weather) — Ticket #491 route selector real-browser verification › switching routes and back (A→B→A) ends on Vík's own fresh data, re-fetching rather than showing anything stale (30.1s)
+  x  11 [chromium] › tests\e2e\winter-route-ticket-491.spec.js:168:3 › WinterRoute (/route-weather) — Ticket #491 route selector real-browser verification › switching to Rauðavatn – Borgarnes requests ?routeId=raudavatn-borgarnes and shows its own 8 sections / 4 points, no stale Vík content (30.1s)
+  x  14 [chromium] › tests\e2e\winter-route-ticket-486.spec.js:370:3 › WinterRoute (/route-weather) — Ticket #486 Round 2 (N3) real-browser verification › #489/#493: changing the forecast time updates the summary together with the six cards, with no second network request (30.1s)
+  x  16 [chromium] › tests\e2e\winter-route-ticket-491.spec.js:270:3 › WinterRoute (/route-weather) — Ticket #491 route selector real-browser verification › keyboard: ArrowDown on the focused route select steps natively without losing focus, and the page re-fetches (30.1s)
+  x  17 [chromium] › tests\e2e\winter-route-ticket-502.spec.js:77:3 › WinterRoute (/route-weather) — Ticket #502 Velja staði Frá/Til real-browser verification › desktop, Icelandic: Búðardalur→Tálknafjörður shows the estimated-connector note and the short-approach note (2.3s)
+  x  21 [chromium] › tests\e2e\winter-route-ticket-502.spec.js:104:3 › WinterRoute (/route-weather) — Ticket #502 Velja staði Frá/Til real-browser verification › desktop, Icelandic: Rauðavatn→Búðardalur (cross-surface, unsupported) and Flókalundur→Selfoss (400 unknown_place_id) both show the same honest 'no route yet' text, never a technical error (2.6s)
+  x  20 [chromium] › tests\e2e\winter-route-ticket-502.spec.js:60:3 › WinterRoute (/route-weather) — Ticket #502 Velja staði Frá/Til real-browser verification › desktop, Icelandic: Búðardalur→Hólmavík shows a real route-base result with via and the access-point disclaimer, no raw technical fields (2.7s)
+  x  24 [chromium] › tests\e2e\winter-route-ticket-502.spec.js:173:3 › WinterRoute (/route-weather) — Ticket #502 Velja staði Frá/Til real-browser verification › mode toggle: switching to 'Fastar veðurleiðir' and back never leaves the geometry section's own request pending/broken (3.2s)
+  x  27 [chromium] › tests\e2e\winter-route-ticket-503.spec.js:69:3 › WinterRoute (/route-weather) — Ticket #503 Búðardalur<->Hólmavík weather/road data real-browser verification › H->B: the reverse direction also connects real data, with its own request (3.2s)
+  x  22 [chromium] › tests\e2e\winter-route-ticket-502.spec.js:91:3 › WinterRoute (/route-weather) — Ticket #502 Velja staði Frá/Til real-browser verification › desktop, Icelandic: Selfoss→Selfoss shows the same_place message, never weather/safety/ETA text (3.3s)
+  x  30 [chromium] › tests\e2e\winter-route-ticket-503.spec.js:118:3 › WinterRoute (/route-weather) — Ticket #503 Búðardalur<->Hólmavík weather/road data real-browser verification › mobile (360px), English: the data section renders with no horizontal scroll (3.1s)
+  x  28 [chromium] › tests\e2e\winter-route-ticket-503.spec.js:34:3 › WinterRoute (/route-weather) — Ticket #503 Búðardalur<->Hólmavík weather/road data real-browser verification › desktop, Icelandic: Búðardalur->Hólmavík connects real weather/road data -- connected disclaimer, 4 forecast cards, 7 road sections, edge-segment note (3.1s)
+  x  29 [chromium] › tests\e2e\winter-route-ticket-503.spec.js:88:3 › WinterRoute (/route-weather) — Ticket #503 Búðardalur<->Hólmavík weather/road data real-browser verification › UTC hour selection is local-only (no new request), and switching to Fastar veðurleiðir and back preserves the connected data (3.1s)
+  x  31 [chromium] › tests\e2e\winter-route-ticket-503.spec.js:137:3 › WinterRoute (/route-weather) — Ticket #503 Búðardalur<->Hólmavík weather/road data real-browser verification › a pair other than B<->H never fetches winter-route-data (5.9s)
+  x  19 [chromium] › tests\e2e\winter-route-ticket-502.spec.js:33:3 › WinterRoute (/route-weather) — Ticket #502 Velja staði Frá/Til real-browser verification › desktop, Icelandic: default mode is 'Velja staði' with no request on load, then Rauðavatn→Selfoss shows real options (south/north) (7.6s)
+  x  26 [chromium] › tests\e2e\winter-route-ticket-502.spec.js:122:3 › WinterRoute (/route-weather) — Ticket #502 Velja staði Frá/Til real-browser verification › mobile (360px), English: search filters the From select, the selected value is never lost, swap works, and there is no horizontal scroll (8.1s)
+  x  18 [chromium] › tests\e2e\winter-route-ticket-491.spec.js:297:3 › WinterRoute (/route-weather) — Ticket #491 route selector real-browser verification › Borgarnes route: the forecast-time picker is reachable by keyboard, and stepping it causes no extra request (30.0s)
+  x  23 [chromium] › tests\e2e\winter-route-ticket-491.spec.js:331:3 › WinterRoute (/route-weather) — Ticket #491 route selector real-browser verification › Borgarnes route, mobile (375px) keyboard (V4): stepping the forecast-time picker with the keyboard updates the summary and all four cards to the new hour's value, with no extra request and no horizontal scroll (30.0s)
+  x  25 [chromium] › tests\e2e\winter-route-ticket-502.spec.js:152:3 › WinterRoute (/route-weather) — Ticket #502 Velja staði Frá/Til real-browser verification › keyboard: Tab reaches From search/select, To search/select, swap and submit in order; Enter in a search field submits the form with the current valid selection (30.0s)
+
+
+  1) [chromium] › tests\e2e\winter-route-ticket-486.spec.js:162:3 › WinterRoute (/route-weather) — Ticket #486 Round 2 (N3) real-browser verification › desktop, light, Icelandic: title, hour picker, six forecast cards, and all 13 road sections render 
+
+    [31mTest timeout of 30000ms exceeded.[39m
+
+    Error: locator.click: Test timeout of 30000ms exceeded.
+    Call log:
+    [2m  - waiting for getByRole('button', { name: /Fastar veðurleiðir|Fixed weather routes/ })[22m
+
+
+      148 |   await page.goto("/route-weather"); // Ticket #510 -- renamed from /winter-route
+      149 |   await expect(page.locator("h1")).toBeVisible();
+    > 150 |   await page.getByRole("button", { name: /Fastar veðurleiðir|Fixed weather routes/ }).click();
+          |                                                                                       ^
+      151 | }
+      152 |
+      153 | // Ticket #493 removed the #490 departure-time comparison area entirely,
+        at gotoPage (C:\Users\Notandi\forritun\icelandic-weather\tests\e2e\winter-route-ticket-486.spec.js:150:87)
+        at C:\Users\Notandi\forritun\icelandic-weather\tests\e2e\winter-route-ticket-486.spec.js:168:5
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\winter-route-ticket-486-Wi-9346b-all-13-road-sections-render-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\winter-route-ticket-486-Wi-9346b-all-13-road-sections-render-chromium\error-context.md
+
+  2) [chromium] › tests\e2e\winter-route-ticket-486.spec.js:187:3 › WinterRoute (/route-weather) — Ticket #486 Round 2 (N3) real-browser verification › mobile (375px), light, English: stacked single-column layout, no map 
+
+    [31mTest timeout of 30000ms exceeded.[39m
+
+    Error: locator.click: Test timeout of 30000ms exceeded.
+    Call log:
+    [2m  - waiting for getByRole('button', { name: /Fastar veðurleiðir|Fixed weather routes/ })[22m
+
+
+      148 |   await page.goto("/route-weather"); // Ticket #510 -- renamed from /winter-route
+      149 |   await expect(page.locator("h1")).toBeVisible();
+    > 150 |   await page.getByRole("button", { name: /Fastar veðurleiðir|Fixed weather routes/ }).click();
+          |                                                                                       ^
+      151 | }
+      152 |
+      153 | // Ticket #493 removed the #490 departure-time comparison area entirely,
+        at gotoPage (C:\Users\Notandi\forritun\icelandic-weather\tests\e2e\winter-route-ticket-486.spec.js:150:87)
+        at C:\Users\Notandi\forritun\icelandic-weather\tests\e2e\winter-route-ticket-486.spec.js:191:5
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\winter-route-ticket-486-Wi-56b56-single-column-layout-no-map-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\winter-route-ticket-486-Wi-56b56-single-column-layout-no-map-chromium\error-context.md
+
+  3) [chromium] › tests\e2e\winter-route-ticket-486.spec.js:198:3 › WinterRoute (/route-weather) — Ticket #486 Round 2 (N3) real-browser verification › desktop, dark mode: renders without a light-mode flash of unstyled content 
+
+    [31mTest timeout of 30000ms exceeded.[39m
+
+    Error: locator.click: Test timeout of 30000ms exceeded.
+    Call log:
+    [2m  - waiting for getByRole('button', { name: /Fastar veðurleiðir|Fixed weather routes/ })[22m
+
+
+      148 |   await page.goto("/route-weather"); // Ticket #510 -- renamed from /winter-route
+      149 |   await expect(page.locator("h1")).toBeVisible();
+    > 150 |   await page.getByRole("button", { name: /Fastar veðurleiðir|Fixed weather routes/ }).click();
+          |                                                                                       ^
+      151 | }
+      152 |
+      153 | // Ticket #493 removed the #490 departure-time comparison area entirely,
+        at gotoPage (C:\Users\Notandi\forritun\icelandic-weather\tests\e2e\winter-route-ticket-486.spec.js:150:87)
+        at C:\Users\Notandi\forritun\icelandic-weather\tests\e2e\winter-route-ticket-486.spec.js:203:5
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\winter-route-ticket-486-Wi-5be75-e-flash-of-unstyled-content-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\winter-route-ticket-486-Wi-5be75-e-flash-of-unstyled-content-chromium\error-context.md
+
+  4) [chromium] › tests\e2e\winter-route-ticket-486.spec.js:210:3 › WinterRoute (/route-weather) — Ticket #486 Round 2 (N3) real-browser verification › keyboard: the hour select is reachable and operable by keyboard alone, with no second network request 
+
+    [31mTest timeout of 30000ms exceeded.[39m
+
+    Error: locator.click: Test timeout of 30000ms exceeded.
+    Call log:
+    [2m  - waiting for getByRole('button', { name: /Fastar veðurleiðir|Fixed weather routes/ })[22m
+
+
+      148 |   await page.goto("/route-weather"); // Ticket #510 -- renamed from /winter-route
+      149 |   await expect(page.locator("h1")).toBeVisible();
+    > 150 |   await page.getByRole("button", { name: /Fastar veðurleiðir|Fixed weather routes/ }).click();
+          |                                                                                       ^
+      151 | }
+      152 |
+      153 | // Ticket #493 removed the #490 departure-time comparison area entirely,
+        at gotoPage (C:\Users\Notandi\forritun\icelandic-weather\tests\e2e\winter-route-ticket-486.spec.js:150:87)
+        at C:\Users\Notandi\forritun\icelandic-weather\tests\e2e\winter-route-ticket-486.spec.js:220:5
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\winter-route-ticket-486-Wi-ae43e-h-no-second-network-request-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\winter-route-ticket-486-Wi-ae43e-h-no-second-network-request-chromium\error-context.md
+
+  5) [chromium] › tests\e2e\winter-route-ticket-486.spec.js:239:3 › WinterRoute (/route-weather) — Ticket #486 Round 2 (N3) real-browser verification › mobile (375px) keyboard (V4): stepping the forecast-time picker with the keyboard updates the summary and all six cards to the new hour's value, with no extra request and no horizontal scroll 
+
+    [31mTest timeout of 30000ms exceeded.[39m
+
+    Error: locator.click: Test timeout of 30000ms exceeded.
+    Call log:
+    [2m  - waiting for getByRole('button', { name: /Fastar veðurleiðir|Fixed weather routes/ })[22m
+
+
+      148 |   await page.goto("/route-weather"); // Ticket #510 -- renamed from /winter-route
+      149 |   await expect(page.locator("h1")).toBeVisible();
+    > 150 |   await page.getByRole("button", { name: /Fastar veðurleiðir|Fixed weather routes/ }).click();
+          |                                                                                       ^
+      151 | }
+      152 |
+      153 | // Ticket #493 removed the #490 departure-time comparison area entirely,
+        at gotoPage (C:\Users\Notandi\forritun\icelandic-weather\tests\e2e\winter-route-ticket-486.spec.js:150:87)
+        at C:\Users\Notandi\forritun\icelandic-weather\tests\e2e\winter-route-ticket-486.spec.js:253:5
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\winter-route-ticket-486-Wi-02301-st-and-no-horizontal-scroll-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\winter-route-ticket-486-Wi-02301-st-and-no-horizontal-scroll-chromium\error-context.md
+
+  6) [chromium] › tests\e2e\winter-route-ticket-486.spec.js:284:3 › WinterRoute (/route-weather) — Ticket #486 Round 2 (N3) real-browser verification › partial failure / stale state: points-feed warning and stale-forecast line are both visible, segment data not hidden 
+
+    [31mTest timeout of 30000ms exceeded.[39m
+
+    Error: locator.click: Test timeout of 30000ms exceeded.
+    Call log:
+    [2m  - waiting for getByRole('button', { name: /Fastar veðurleiðir|Fixed weather routes/ })[22m
+
+
+      148 |   await page.goto("/route-weather"); // Ticket #510 -- renamed from /winter-route
+      149 |   await expect(page.locator("h1")).toBeVisible();
+    > 150 |   await page.getByRole("button", { name: /Fastar veðurleiðir|Fixed weather routes/ }).click();
+          |                                                                                       ^
+      151 | }
+      152 |
+      153 | // Ticket #493 removed the #490 departure-time comparison area entirely,
+        at gotoPage (C:\Users\Notandi\forritun\icelandic-weather\tests\e2e\winter-route-ticket-486.spec.js:150:87)
+        at C:\Users\Notandi\forritun\icelandic-weather\tests\e2e\winter-route-ticket-486.spec.js:294:5
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\winter-route-ticket-486-Wi-86e5d-ble-segment-data-not-hidden-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\winter-route-ticket-486-Wi-86e5d-ble-segment-data-not-hidden-chromium\error-context.md
+
+  7) [chromium] › tests\e2e\winter-route-ticket-486.spec.js:311:3 › WinterRoute (/route-weather) — Ticket #486 Round 2 (N3) real-browser verification › Round 3 (R5-1): a lone expired closure notice reads with the prominent dedicated wording, legible in a real browser 
+
+    [31mTest timeout of 30000ms exceeded.[39m
+
+    Error: locator.click: Test timeout of 30000ms exceeded.
+    Call log:
+    [2m  - waiting for getByRole('button', { name: /Fastar veðurleiðir|Fixed weather routes/ })[22m
+
+
+      148 |   await page.goto("/route-weather"); // Ticket #510 -- renamed from /winter-route
+      149 |   await expect(page.locator("h1")).toBeVisible();
+    > 150 |   await page.getByRole("button", { name: /Fastar veðurleiðir|Fixed weather routes/ }).click();
+          |                                                                                       ^
+      151 | }
+      152 |
+      153 | // Ticket #493 removed the #490 departure-time comparison area entirely,
+        at gotoPage (C:\Users\Notandi\forritun\icelandic-weather\tests\e2e\winter-route-ticket-486.spec.js:150:87)
+        at C:\Users\Notandi\forritun\icelandic-weather\tests\e2e\winter-route-ticket-486.spec.js:335:5
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\winter-route-ticket-486-Wi-eed65-g-legible-in-a-real-browser-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\winter-route-ticket-486-Wi-eed65-g-legible-in-a-real-browser-chromium\error-context.md
+
+  8) [chromium] › tests\e2e\winter-route-ticket-486.spec.js:346:3 › WinterRoute (/route-weather) — Ticket #486 Round 2 (N3) real-browser verification › #489 desktop, light, Icelandic: route summary shows weather extrema, point/time, and the notice count with its fixed scope wording 
+
+    [31mTest timeout of 30000ms exceeded.[39m
+
+    Error: locator.click: Test timeout of 30000ms exceeded.
+    Call log:
+    [2m  - waiting for getByRole('button', { name: /Fastar veðurleiðir|Fixed weather routes/ })[22m
+
+
+      148 |   await page.goto("/route-weather"); // Ticket #510 -- renamed from /winter-route
+      149 |   await expect(page.locator("h1")).toBeVisible();
+    > 150 |   await page.getByRole("button", { name: /Fastar veðurleiðir|Fixed weather routes/ }).click();
+          |                                                                                       ^
+      151 | }
+      152 |
+      153 | // Ticket #493 removed the #490 departure-time comparison area entirely,
+        at gotoPage (C:\Users\Notandi\forritun\icelandic-weather\tests\e2e\winter-route-ticket-486.spec.js:150:87)
+        at C:\Users\Notandi\forritun\icelandic-weather\tests\e2e\winter-route-ticket-486.spec.js:354:5
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\winter-route-ticket-486-Wi-c3e38-ith-its-fixed-scope-wording-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\winter-route-ticket-486-Wi-c3e38-ith-its-fixed-scope-wording-chromium\error-context.md
+
+  9) [chromium] › tests\e2e\winter-route-ticket-486.spec.js:370:3 › WinterRoute (/route-weather) — Ticket #486 Round 2 (N3) real-browser verification › #489/#493: changing the forecast time updates the summary together with the six cards, with no second network request 
+
+    [31mTest timeout of 30000ms exceeded.[39m
+
+    Error: locator.click: Test timeout of 30000ms exceeded.
+    Call log:
+    [2m  - waiting for getByRole('button', { name: /Fastar veðurleiðir|Fixed weather routes/ })[22m
+
+
+      148 |   await page.goto("/route-weather"); // Ticket #510 -- renamed from /winter-route
+      149 |   await expect(page.locator("h1")).toBeVisible();
+    > 150 |   await page.getByRole("button", { name: /Fastar veðurleiðir|Fixed weather routes/ }).click();
+          |                                                                                       ^
+      151 | }
+      152 |
+      153 | // Ticket #493 removed the #490 departure-time comparison area entirely,
+        at gotoPage (C:\Users\Notandi\forritun\icelandic-weather\tests\e2e\winter-route-ticket-486.spec.js:150:87)
+        at C:\Users\Notandi\forritun\icelandic-weather\tests\e2e\winter-route-ticket-486.spec.js:388:5
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\winter-route-ticket-486-Wi-7c026-h-no-second-network-request-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\winter-route-ticket-486-Wi-7c026-h-no-second-network-request-chromium\error-context.md
+
+  10) [chromium] › tests\e2e\winter-route-ticket-486.spec.js:405:3 › WinterRoute (/route-weather) — Ticket #486 Round 2 (N3) real-browser verification › #489 mobile, English: partial/stale state shows an unconfirmed notice count and 'data not available' weather lines, never a guessed 0 
+
+    [31mTest timeout of 30000ms exceeded.[39m
+
+    Error: locator.click: Test timeout of 30000ms exceeded.
+    Call log:
+    [2m  - waiting for getByRole('button', { name: /Fastar veðurleiðir|Fixed weather routes/ })[22m
+
+
+      148 |   await page.goto("/route-weather"); // Ticket #510 -- renamed from /winter-route
+      149 |   await expect(page.locator("h1")).toBeVisible();
+    > 150 |   await page.getByRole("button", { name: /Fastar veðurleiðir|Fixed weather routes/ }).click();
+          |                                                                                       ^
+      151 | }
+      152 |
+      153 | // Ticket #493 removed the #490 departure-time comparison area entirely,
+        at gotoPage (C:\Users\Notandi\forritun\icelandic-weather\tests\e2e\winter-route-ticket-486.spec.js:150:87)
+        at C:\Users\Notandi\forritun\icelandic-weather\tests\e2e\winter-route-ticket-486.spec.js:416:5
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\winter-route-ticket-486-Wi-2e655-her-lines-never-a-guessed-0-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\winter-route-ticket-486-Wi-2e655-her-lines-never-a-guessed-0-chromium\error-context.md
+
+  11) [chromium] › tests\e2e\winter-route-ticket-491.spec.js:151:3 › WinterRoute (/route-weather) — Ticket #491 route selector real-browser verification › desktop, Icelandic: route select defaults to Rauðavatn – Vík and offers Rauðavatn – Borgarnes 
+
+    [31mTest timeout of 30000ms exceeded.[39m
+
+    Error: locator.click: Test timeout of 30000ms exceeded.
+    Call log:
+    [2m  - waiting for getByRole('button', { name: /Fastar veðurleiðir|Fixed weather routes/ })[22m
+
+
+      145 |   await page.goto("/route-weather"); // Ticket #510 -- renamed from /winter-route
+      146 |   await expect(page.locator("h1")).toBeVisible();
+    > 147 |   await page.getByRole("button", { name: /Fastar veðurleiðir|Fixed weather routes/ }).click();
+          |                                                                                       ^
+      148 | }
+      149 |
+      150 | test.describe("WinterRoute (/route-weather) — Ticket #491 route selector real-browser verification", () => {
+        at gotoPage (C:\Users\Notandi\forritun\icelandic-weather\tests\e2e\winter-route-ticket-491.spec.js:147:87)
+        at C:\Users\Notandi\forritun\icelandic-weather\tests\e2e\winter-route-ticket-491.spec.js:155:5
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\winter-route-ticket-491-Wi-8fa18-ffers-Rauðavatn-–-Borgarnes-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\winter-route-ticket-491-Wi-8fa18-ffers-Rauðavatn-–-Borgarnes-chromium\error-context.md
+
+  12) [chromium] › tests\e2e\winter-route-ticket-491.spec.js:168:3 › WinterRoute (/route-weather) — Ticket #491 route selector real-browser verification › switching to Rauðavatn – Borgarnes requests ?routeId=raudavatn-borgarnes and shows its own 8 sections / 4 points, no stale Vík content 
+
+    [31mTest timeout of 30000ms exceeded.[39m
+
+    Error: locator.click: Test timeout of 30000ms exceeded.
+    Call log:
+    [2m  - waiting for getByRole('button', { name: /Fastar veðurleiðir|Fixed weather routes/ })[22m
+
+
+      145 |   await page.goto("/route-weather"); // Ticket #510 -- renamed from /winter-route
+      146 |   await expect(page.locator("h1")).toBeVisible();
+    > 147 |   await page.getByRole("button", { name: /Fastar veðurleiðir|Fixed weather routes/ }).click();
+          |                                                                                       ^
+      148 | }
+      149 |
+      150 | test.describe("WinterRoute (/route-weather) — Ticket #491 route selector real-browser verification", () => {
+        at gotoPage (C:\Users\Notandi\forritun\icelandic-weather\tests\e2e\winter-route-ticket-491.spec.js:147:87)
+        at C:\Users\Notandi\forritun\icelandic-weather\tests\e2e\winter-route-ticket-491.spec.js:175:5
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\winter-route-ticket-491-Wi-49389-points-no-stale-Vík-content-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\winter-route-ticket-491-Wi-49389-points-no-stale-Vík-content-chromium\error-context.md
+
+  13) [chromium] › tests\e2e\winter-route-ticket-491.spec.js:200:3 › WinterRoute (/route-weather) — Ticket #491 route selector real-browser verification › mobile (375px), English: Borgarnes route renders four points and the section-coverage note, with no horizontal scroll 
+
+    [31mTest timeout of 30000ms exceeded.[39m
+
+    Error: locator.click: Test timeout of 30000ms exceeded.
+    Call log:
+    [2m  - waiting for getByRole('button', { name: /Fastar veðurleiðir|Fixed weather routes/ })[22m
+
+
+      145 |   await page.goto("/route-weather"); // Ticket #510 -- renamed from /winter-route
+      146 |   await expect(page.locator("h1")).toBeVisible();
+    > 147 |   await page.getByRole("button", { name: /Fastar veðurleiðir|Fixed weather routes/ }).click();
+          |                                                                                       ^
+      148 | }
+      149 |
+      150 | test.describe("WinterRoute (/route-weather) — Ticket #491 route selector real-browser verification", () => {
+        at gotoPage (C:\Users\Notandi\forritun\icelandic-weather\tests\e2e\winter-route-ticket-491.spec.js:147:87)
+        at C:\Users\Notandi\forritun\icelandic-weather\tests\e2e\winter-route-ticket-491.spec.js:206:5
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\winter-route-ticket-491-Wi-f858c-e-with-no-horizontal-scroll-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\winter-route-ticket-491-Wi-f858c-e-with-no-horizontal-scroll-chromium\error-context.md
+
+  14) [chromium] › tests\e2e\winter-route-ticket-491.spec.js:225:3 › WinterRoute (/route-weather) — Ticket #491 route selector real-browser verification › switching routes and back (A→B→A) ends on Vík's own fresh data, re-fetching rather than showing anything stale 
+
+    [31mTest timeout of 30000ms exceeded.[39m
+
+    Error: locator.click: Test timeout of 30000ms exceeded.
+    Call log:
+    [2m  - waiting for getByRole('button', { name: /Fastar veðurleiðir|Fixed weather routes/ })[22m
+
+
+      145 |   await page.goto("/route-weather"); // Ticket #510 -- renamed from /winter-route
+      146 |   await expect(page.locator("h1")).toBeVisible();
+    > 147 |   await page.getByRole("button", { name: /Fastar veðurleiðir|Fixed weather routes/ }).click();
+          |                                                                                       ^
+      148 | }
+      149 |
+      150 | test.describe("WinterRoute (/route-weather) — Ticket #491 route selector real-browser verification", () => {
+        at gotoPage (C:\Users\Notandi\forritun\icelandic-weather\tests\e2e\winter-route-ticket-491.spec.js:147:87)
+        at C:\Users\Notandi\forritun\icelandic-weather\tests\e2e\winter-route-ticket-491.spec.js:232:5
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\winter-route-ticket-491-Wi-69cc6-than-showing-anything-stale-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\winter-route-ticket-491-Wi-69cc6-than-showing-anything-stale-chromium\error-context.md
+
+  15) [chromium] › tests\e2e\winter-route-ticket-491.spec.js:247:3 › WinterRoute (/route-weather) — Ticket #491 route selector real-browser verification › a failed request on route switch shows the road-feed-unavailable message, not stale data from the previous route 
+
+    [31mTest timeout of 30000ms exceeded.[39m
+
+    Error: locator.click: Test timeout of 30000ms exceeded.
+    Call log:
+    [2m  - waiting for getByRole('button', { name: /Fastar veðurleiðir|Fixed weather routes/ })[22m
+
+
+      145 |   await page.goto("/route-weather"); // Ticket #510 -- renamed from /winter-route
+      146 |   await expect(page.locator("h1")).toBeVisible();
+    > 147 |   await page.getByRole("button", { name: /Fastar veðurleiðir|Fixed weather routes/ }).click();
+          |                                                                                       ^
+      148 | }
+      149 |
+      150 | test.describe("WinterRoute (/route-weather) — Ticket #491 route selector real-browser verification", () => {
+        at gotoPage (C:\Users\Notandi\forritun\icelandic-weather\tests\e2e\winter-route-ticket-491.spec.js:147:87)
+        at C:\Users\Notandi\forritun\icelandic-weather\tests\e2e\winter-route-ticket-491.spec.js:259:5
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\winter-route-ticket-491-Wi-01283-ata-from-the-previous-route-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\winter-route-ticket-491-Wi-01283-ata-from-the-previous-route-chromium\error-context.md
+
+  16) [chromium] › tests\e2e\winter-route-ticket-491.spec.js:270:3 › WinterRoute (/route-weather) — Ticket #491 route selector real-browser verification › keyboard: ArrowDown on the focused route select steps natively without losing focus, and the page re-fetches 
+
+    [31mTest timeout of 30000ms exceeded.[39m
+
+    Error: locator.click: Test timeout of 30000ms exceeded.
+    Call log:
+    [2m  - waiting for getByRole('button', { name: /Fastar veðurleiðir|Fixed weather routes/ })[22m
+
+
+      145 |   await page.goto("/route-weather"); // Ticket #510 -- renamed from /winter-route
+      146 |   await expect(page.locator("h1")).toBeVisible();
+    > 147 |   await page.getByRole("button", { name: /Fastar veðurleiðir|Fixed weather routes/ }).click();
+          |                                                                                       ^
+      148 | }
+      149 |
+      150 | test.describe("WinterRoute (/route-weather) — Ticket #491 route selector real-browser verification", () => {
+        at gotoPage (C:\Users\Notandi\forritun\icelandic-weather\tests\e2e\winter-route-ticket-491.spec.js:147:87)
+        at C:\Users\Notandi\forritun\icelandic-weather\tests\e2e\winter-route-ticket-491.spec.js:277:5
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\winter-route-ticket-491-Wi-a0a7f-cus-and-the-page-re-fetches-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\winter-route-ticket-491-Wi-a0a7f-cus-and-the-page-re-fetches-chromium\error-context.md
+
+  17) [chromium] › tests\e2e\winter-route-ticket-491.spec.js:297:3 › WinterRoute (/route-weather) — Ticket #491 route selector real-browser verification › Borgarnes route: the forecast-time picker is reachable by keyboard, and stepping it causes no extra request 
+
+    [31mTest timeout of 30000ms exceeded.[39m
+
+    Error: locator.click: Test timeout of 30000ms exceeded.
+    Call log:
+    [2m  - waiting for getByRole('button', { name: /Fastar veðurleiðir|Fixed weather routes/ })[22m
+
+
+      145 |   await page.goto("/route-weather"); // Ticket #510 -- renamed from /winter-route
+      146 |   await expect(page.locator("h1")).toBeVisible();
+    > 147 |   await page.getByRole("button", { name: /Fastar veðurleiðir|Fixed weather routes/ }).click();
+          |                                                                                       ^
+      148 | }
+      149 |
+      150 | test.describe("WinterRoute (/route-weather) — Ticket #491 route selector real-browser verification", () => {
+        at gotoPage (C:\Users\Notandi\forritun\icelandic-weather\tests\e2e\winter-route-ticket-491.spec.js:147:87)
+        at C:\Users\Notandi\forritun\icelandic-weather\tests\e2e\winter-route-ticket-491.spec.js:304:5
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\winter-route-ticket-491-Wi-7ce41--it-causes-no-extra-request-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\winter-route-ticket-491-Wi-7ce41--it-causes-no-extra-request-chromium\error-context.md
+
+  18) [chromium] › tests\e2e\winter-route-ticket-491.spec.js:331:3 › WinterRoute (/route-weather) — Ticket #491 route selector real-browser verification › Borgarnes route, mobile (375px) keyboard (V4): stepping the forecast-time picker with the keyboard updates the summary and all four cards to the new hour's value, with no extra request and no horizontal scroll 
+
+    [31mTest timeout of 30000ms exceeded.[39m
+
+    Error: locator.click: Test timeout of 30000ms exceeded.
+    Call log:
+    [2m  - waiting for getByRole('button', { name: /Fastar veðurleiðir|Fixed weather routes/ })[22m
+
+
+      145 |   await page.goto("/route-weather"); // Ticket #510 -- renamed from /winter-route
+      146 |   await expect(page.locator("h1")).toBeVisible();
+    > 147 |   await page.getByRole("button", { name: /Fastar veðurleiðir|Fixed weather routes/ }).click();
+          |                                                                                       ^
+      148 | }
+      149 |
+      150 | test.describe("WinterRoute (/route-weather) — Ticket #491 route selector real-browser verification", () => {
+        at gotoPage (C:\Users\Notandi\forritun\icelandic-weather\tests\e2e\winter-route-ticket-491.spec.js:147:87)
+        at C:\Users\Notandi\forritun\icelandic-weather\tests\e2e\winter-route-ticket-491.spec.js:342:5
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\winter-route-ticket-491-Wi-499dc-st-and-no-horizontal-scroll-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\winter-route-ticket-491-Wi-499dc-st-and-no-horizontal-scroll-chromium\error-context.md
+
+  19) [chromium] › tests\e2e\winter-route-ticket-502.spec.js:33:3 › WinterRoute (/route-weather) — Ticket #502 Velja staði Frá/Til real-browser verification › desktop, Icelandic: default mode is 'Velja staði' with no request on load, then Rauðavatn→Selfoss shows real options (south/north) 
+
+    Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoHaveValue[2m([22m[32mexpected[39m[2m)[22m failed
+
+    Locator:  getByLabel('Frá', { exact: true })
+    Expected: [32m"[7mr[27meykjav[7mik-r[27mau[7md[27mavatn"[39m
+    Received: [31m"[7mR[27meykjav[7mík (R[27mau[7mð[27mavatn[7m)[27m"[39m
+    Timeout:  5000ms
+
+    Call log:
+    [2m  - Expect "toHaveValue" with timeout 5000ms[22m
+    [2m  - waiting for getByLabel('Frá', { exact: true })[22m
+    [2m    9 × locator resolved to <input type="text" role="combobox" autocomplete="off" aria-expanded="false" aria-autocomplete="list" id="winter-route-from-input" value="Reykjavík (Rauðavatn)" placeholder="Leita að upphafsstað" aria-controls="winter-route-from-listbox" data-selected-place-id="reykjavik-raudavatn" class="block w-full max-w-xs rounded-lg border border-slate-300 bg-white px-3 py-2 text-base focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 dark:border-slate-700 dark:bg-slate-900"/>[22m
+    [2m      - unexpected value "Reykjavík (Rauðavatn)"[22m
+
+
+      41 |     await gotoPage(page);
+      42 |
+    > 43 |     await expect(page.getByLabel("Frá", { exact: true })).toHaveValue("reykjavik-raudavatn");
+         |                                                           ^
+      44 |     await expect(page.getByLabel("Til", { exact: true })).toHaveValue("selfoss");
+      45 |     expect(geometryRequests).toBe(0);
+      46 |
+        at C:\Users\Notandi\forritun\icelandic-weather\tests\e2e\winter-route-ticket-502.spec.js:43:59
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\winter-route-ticket-502-Wi-bd92a-s-real-options-south-north--chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\winter-route-ticket-502-Wi-bd92a-s-real-options-south-north--chromium\error-context.md
+
+  20) [chromium] › tests\e2e\winter-route-ticket-502.spec.js:60:3 › WinterRoute (/route-weather) — Ticket #502 Velja staði Frá/Til real-browser verification › desktop, Icelandic: Búðardalur→Hólmavík shows a real route-base result with via and the access-point disclaimer, no raw technical fields 
+
+    Error: locator.selectOption: Error: Element is not a <select> element
+    Call log:
+    [2m  - waiting for getByLabel('Frá', { exact: true })[22m
+    [2m    - locator resolved to <input type="text" role="combobox" autocomplete="off" aria-expanded="false" aria-autocomplete="list" id="winter-route-from-input" value="Reykjavík (Rauðavatn)" placeholder="Leita að upphafsstað" aria-controls="winter-route-from-listbox" data-selected-place-id="reykjavik-raudavatn" class="block w-full max-w-xs rounded-lg border border-slate-300 bg-white px-3 py-2 text-base focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 dark:border-slate-700 dark:bg-slate-900"/>[22m
+    [2m  - attempting select option action[22m
+    [2m    - waiting for element to be visible and enabled[22m
+
+
+      27 |
+      28 | async function selectPlace(page, selectLabel, placeId) {
+    > 29 |   await page.getByLabel(selectLabel, { exact: true }).selectOption(placeId);
+         |                                                       ^
+      30 | }
+      31 |
+      32 | test.describe("WinterRoute (/route-weather) — Ticket #502 Velja staði Frá/Til real-browser verification", () => {
+        at selectPlace (C:\Users\Notandi\forritun\icelandic-weather\tests\e2e\winter-route-ticket-502.spec.js:29:55)
+        at C:\Users\Notandi\forritun\icelandic-weather\tests\e2e\winter-route-ticket-502.spec.js:65:11
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\winter-route-ticket-502-Wi-a04c7-mer-no-raw-technical-fields-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\winter-route-ticket-502-Wi-a04c7-mer-no-raw-technical-fields-chromium\error-context.md
+
+  21) [chromium] › tests\e2e\winter-route-ticket-502.spec.js:77:3 › WinterRoute (/route-weather) — Ticket #502 Velja staði Frá/Til real-browser verification › desktop, Icelandic: Búðardalur→Tálknafjörður shows the estimated-connector note and the short-approach note 
+
+    Error: locator.selectOption: Error: Element is not a <select> element
+    Call log:
+    [2m  - waiting for getByLabel('Frá', { exact: true })[22m
+    [2m    - locator resolved to <input type="text" role="combobox" autocomplete="off" aria-expanded="false" aria-autocomplete="list" id="winter-route-from-input" value="Reykjavík (Rauðavatn)" placeholder="Leita að upphafsstað" aria-controls="winter-route-from-listbox" data-selected-place-id="reykjavik-raudavatn" class="block w-full max-w-xs rounded-lg border border-slate-300 bg-white px-3 py-2 text-base focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 dark:border-slate-700 dark:bg-slate-900"/>[22m
+    [2m  - attempting select option action[22m
+    [2m    - waiting for element to be visible and enabled[22m
+
+
+      27 |
+      28 | async function selectPlace(page, selectLabel, placeId) {
+    > 29 |   await page.getByLabel(selectLabel, { exact: true }).selectOption(placeId);
+         |                                                       ^
+      30 | }
+      31 |
+      32 | test.describe("WinterRoute (/route-weather) — Ticket #502 Velja staði Frá/Til real-browser verification", () => {
+        at selectPlace (C:\Users\Notandi\forritun\icelandic-weather\tests\e2e\winter-route-ticket-502.spec.js:29:55)
+        at C:\Users\Notandi\forritun\icelandic-weather\tests\e2e\winter-route-ticket-502.spec.js:82:11
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\winter-route-ticket-502-Wi-9fe73-and-the-short-approach-note-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\winter-route-ticket-502-Wi-9fe73-and-the-short-approach-note-chromium\error-context.md
+
+  22) [chromium] › tests\e2e\winter-route-ticket-502.spec.js:91:3 › WinterRoute (/route-weather) — Ticket #502 Velja staði Frá/Til real-browser verification › desktop, Icelandic: Selfoss→Selfoss shows the same_place message, never weather/safety/ETA text 
+
+    Error: locator.selectOption: Error: Element is not a <select> element
+    Call log:
+    [2m  - waiting for getByLabel('Frá', { exact: true })[22m
+    [2m    - locator resolved to <input type="text" role="combobox" autocomplete="off" aria-expanded="false" aria-autocomplete="list" id="winter-route-from-input" value="Reykjavík (Rauðavatn)" placeholder="Leita að upphafsstað" aria-controls="winter-route-from-listbox" data-selected-place-id="reykjavik-raudavatn" class="block w-full max-w-xs rounded-lg border border-slate-300 bg-white px-3 py-2 text-base focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 dark:border-slate-700 dark:bg-slate-900"/>[22m
+    [2m  - attempting select option action[22m
+    [2m    - waiting for element to be visible and enabled[22m
+
+
+      27 |
+      28 | async function selectPlace(page, selectLabel, placeId) {
+    > 29 |   await page.getByLabel(selectLabel, { exact: true }).selectOption(placeId);
+         |                                                       ^
+      30 | }
+      31 |
+      32 | test.describe("WinterRoute (/route-weather) — Ticket #502 Velja staði Frá/Til real-browser verification", () => {
+        at selectPlace (C:\Users\Notandi\forritun\icelandic-weather\tests\e2e\winter-route-ticket-502.spec.js:29:55)
+        at C:\Users\Notandi\forritun\icelandic-weather\tests\e2e\winter-route-ticket-502.spec.js:96:11
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\winter-route-ticket-502-Wi-1b406-ver-weather-safety-ETA-text-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\winter-route-ticket-502-Wi-1b406-ver-weather-safety-ETA-text-chromium\error-context.md
+
+  23) [chromium] › tests\e2e\winter-route-ticket-502.spec.js:104:3 › WinterRoute (/route-weather) — Ticket #502 Velja staði Frá/Til real-browser verification › desktop, Icelandic: Rauðavatn→Búðardalur (cross-surface, unsupported) and Flókalundur→Selfoss (400 unknown_place_id) both show the same honest 'no route yet' text, never a technical error 
+
+    Error: locator.selectOption: Error: Element is not a <select> element
+    Call log:
+    [2m  - waiting for getByLabel('Til', { exact: true })[22m
+    [2m    - locator resolved to <input type="text" role="combobox" value="Selfoss" autocomplete="off" aria-expanded="false" aria-autocomplete="list" id="winter-route-to-input" data-selected-place-id="selfoss" placeholder="Leita að áfangastað" aria-controls="winter-route-to-listbox" class="block w-full max-w-xs rounded-lg border border-slate-300 bg-white px-3 py-2 text-base focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 dark:border-slate-700 dark:bg-slate-900"/>[22m
+    [2m  - attempting select option action[22m
+    [2m    - waiting for element to be visible and enabled[22m
+
+
+      27 |
+      28 | async function selectPlace(page, selectLabel, placeId) {
+    > 29 |   await page.getByLabel(selectLabel, { exact: true }).selectOption(placeId);
+         |                                                       ^
+      30 | }
+      31 |
+      32 | test.describe("WinterRoute (/route-weather) — Ticket #502 Velja staði Frá/Til real-browser verification", () => {
+        at selectPlace (C:\Users\Notandi\forritun\icelandic-weather\tests\e2e\winter-route-ticket-502.spec.js:29:55)
+        at C:\Users\Notandi\forritun\icelandic-weather\tests\e2e\winter-route-ticket-502.spec.js:109:11
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\winter-route-ticket-502-Wi-222c9-ext-never-a-technical-error-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\winter-route-ticket-502-Wi-222c9-ext-never-a-technical-error-chromium\error-context.md
+
+  24) [chromium] › tests\e2e\winter-route-ticket-502.spec.js:122:3 › WinterRoute (/route-weather) — Ticket #502 Velja staði Frá/Til real-browser verification › mobile (360px), English: search filters the From select, the selected value is never lost, swap works, and there is no horizontal scroll 
+
+    Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoHaveValue[2m([22m[32mexpected[39m[2m)[22m failed
+
+    Locator:  getByLabel('From', { exact: true })
+    Expected: [32m"[7mr[27meykjav[7mik-r[27mau[7md[27mavatn"[39m
+    Received: [31m"[7mR[27meykjav[7mík (R[27mau[7mð[27mavatn[7m)[27m"[39m
+    Timeout:  5000ms
+
+    Call log:
+    [2m  - Expect "toHaveValue" with timeout 5000ms[22m
+    [2m  - waiting for getByLabel('From', { exact: true })[22m
+    [2m    9 × locator resolved to <input type="text" role="combobox" autocomplete="off" aria-expanded="false" aria-autocomplete="list" id="winter-route-from-input" value="Reykjavík (Rauðavatn)" placeholder="Search starting point" aria-controls="winter-route-from-listbox" data-selected-place-id="reykjavik-raudavatn" class="block w-full max-w-xs rounded-lg border border-slate-300 bg-white px-3 py-2 text-base focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 dark:border-slate-700 dark:bg-slate-900"/>[22m
+    [2m      - unexpected value "Reykjavík (Rauðavatn)"[22m
+
+
+      125 |     await gotoPage(page);
+      126 |
+    > 127 |     await expect(page.getByLabel("From", { exact: true })).toHaveValue("reykjavik-raudavatn");
+          |                                                            ^
+      128 |
+      129 |     const fromSearch = page.getByLabel("Search starting point");
+      130 |     await fromSearch.fill("isafjordur");
+        at C:\Users\Notandi\forritun\icelandic-weather\tests\e2e\winter-route-ticket-502.spec.js:127:60
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\winter-route-ticket-502-Wi-8ab18-ere-is-no-horizontal-scroll-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\winter-route-ticket-502-Wi-8ab18-ere-is-no-horizontal-scroll-chromium\error-context.md
+
+  25) [chromium] › tests\e2e\winter-route-ticket-502.spec.js:152:3 › WinterRoute (/route-weather) — Ticket #502 Velja staði Frá/Til real-browser verification › keyboard: Tab reaches From search/select, To search/select, swap and submit in order; Enter in a search field submits the form with the current valid selection 
+
+    [31mTest timeout of 30000ms exceeded.[39m
+
+    Error: locator.focus: Test timeout of 30000ms exceeded.
+    Call log:
+    [2m  - waiting for getByLabel('Leita að upphafsstað')[22m
+
+
+      161 |
+      162 |     const fromSearch = page.getByLabel("Leita að upphafsstað");
+    > 163 |     await fromSearch.focus();
+          |                      ^
+      164 |     await expect(fromSearch).toBeFocused();
+      165 |
+      166 |     // Enter in the search field submits the current (unchanged, valid)
+        at C:\Users\Notandi\forritun\icelandic-weather\tests\e2e\winter-route-ticket-502.spec.js:163:22
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\winter-route-ticket-502-Wi-9d919-the-current-valid-selection-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\winter-route-ticket-502-Wi-9d919-the-current-valid-selection-chromium\error-context.md
+
+  26) [chromium] › tests\e2e\winter-route-ticket-502.spec.js:173:3 › WinterRoute (/route-weather) — Ticket #502 Velja staði Frá/Til real-browser verification › mode toggle: switching to 'Fastar veðurleiðir' and back never leaves the geometry section's own request pending/broken 
+
+    Error: locator.selectOption: Error: Element is not a <select> element
+    Call log:
+    [2m  - waiting for getByLabel('Frá', { exact: true })[22m
+    [2m    - locator resolved to <input type="text" role="combobox" autocomplete="off" aria-expanded="false" aria-autocomplete="list" id="winter-route-from-input" value="Reykjavík (Rauðavatn)" placeholder="Leita að upphafsstað" aria-controls="winter-route-from-listbox" data-selected-place-id="reykjavik-raudavatn" class="block w-full max-w-xs rounded-lg border border-slate-300 bg-white px-3 py-2 text-base focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 dark:border-slate-700 dark:bg-slate-900"/>[22m
+    [2m  - attempting select option action[22m
+    [2m    - waiting for element to be visible and enabled[22m
+
+
+      27 |
+      28 | async function selectPlace(page, selectLabel, placeId) {
+    > 29 |   await page.getByLabel(selectLabel, { exact: true }).selectOption(placeId);
+         |                                                       ^
+      30 | }
+      31 |
+      32 | test.describe("WinterRoute (/route-weather) — Ticket #502 Velja staði Frá/Til real-browser verification", () => {
+        at selectPlace (C:\Users\Notandi\forritun\icelandic-weather\tests\e2e\winter-route-ticket-502.spec.js:29:55)
+        at C:\Users\Notandi\forritun\icelandic-weather\tests\e2e\winter-route-ticket-502.spec.js:183:11
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\winter-route-ticket-502-Wi-fc3be--own-request-pending-broken-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\winter-route-ticket-502-Wi-fc3be--own-request-pending-broken-chromium\error-context.md
+
+  27) [chromium] › tests\e2e\winter-route-ticket-503.spec.js:34:3 › WinterRoute (/route-weather) — Ticket #503 Búðardalur<->Hólmavík weather/road data real-browser verification › desktop, Icelandic: Búðardalur->Hólmavík connects real weather/road data -- connected disclaimer, 4 forecast cards, 7 road sections, edge-segment note 
+
+    Error: locator.selectOption: Error: Element is not a <select> element
+    Call log:
+    [2m  - waiting for getByLabel('Frá', { exact: true })[22m
+    [2m    - locator resolved to <input type="text" role="combobox" autocomplete="off" aria-expanded="false" aria-autocomplete="list" id="winter-route-from-input" value="Reykjavík (Rauðavatn)" placeholder="Leita að upphafsstað" aria-controls="winter-route-from-listbox" data-selected-place-id="reykjavik-raudavatn" class="block w-full max-w-xs rounded-lg border border-slate-300 bg-white px-3 py-2 text-base focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 dark:border-slate-700 dark:bg-slate-900"/>[22m
+    [2m  - attempting select option action[22m
+    [2m    - waiting for element to be visible and enabled[22m
+
+
+      28 |
+      29 | async function selectPlace(page, selectLabel, placeId) {
+    > 30 |   await page.getByLabel(selectLabel, { exact: true }).selectOption(placeId);
+         |                                                       ^
+      31 | }
+      32 |
+      33 | test.describe("WinterRoute (/route-weather) — Ticket #503 Búðardalur<->Hólmavík weather/road data real-browser verification", () => {
+        at selectPlace (C:\Users\Notandi\forritun\icelandic-weather\tests\e2e\winter-route-ticket-503.spec.js:30:55)
+        at C:\Users\Notandi\forritun\icelandic-weather\tests\e2e\winter-route-ticket-503.spec.js:44:11
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\winter-route-ticket-503-Wi-ea46d--sections-edge-segment-note-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\winter-route-ticket-503-Wi-ea46d--sections-edge-segment-note-chromium\error-context.md
+
+  28) [chromium] › tests\e2e\winter-route-ticket-503.spec.js:69:3 › WinterRoute (/route-weather) — Ticket #503 Búðardalur<->Hólmavík weather/road data real-browser verification › H->B: the reverse direction also connects real data, with its own request 
+
+    Error: locator.selectOption: Error: Element is not a <select> element
+    Call log:
+    [2m  - waiting for getByLabel('Frá', { exact: true })[22m
+    [2m    - locator resolved to <input type="text" role="combobox" autocomplete="off" aria-expanded="false" aria-autocomplete="list" id="winter-route-from-input" value="Reykjavík (Rauðavatn)" placeholder="Leita að upphafsstað" aria-controls="winter-route-from-listbox" data-selected-place-id="reykjavik-raudavatn" class="block w-full max-w-xs rounded-lg border border-slate-300 bg-white px-3 py-2 text-base focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 dark:border-slate-700 dark:bg-slate-900"/>[22m
+    [2m  - attempting select option action[22m
+    [2m    - waiting for element to be visible and enabled[22m
+
+
+      28 |
+      29 | async function selectPlace(page, selectLabel, placeId) {
+    > 30 |   await page.getByLabel(selectLabel, { exact: true }).selectOption(placeId);
+         |                                                       ^
+      31 | }
+      32 |
+      33 | test.describe("WinterRoute (/route-weather) — Ticket #503 Búðardalur<->Hólmavík weather/road data real-browser verification", () => {
+        at selectPlace (C:\Users\Notandi\forritun\icelandic-weather\tests\e2e\winter-route-ticket-503.spec.js:30:55)
+        at C:\Users\Notandi\forritun\icelandic-weather\tests\e2e\winter-route-ticket-503.spec.js:79:11
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\winter-route-ticket-503-Wi-461bf-l-data-with-its-own-request-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\winter-route-ticket-503-Wi-461bf-l-data-with-its-own-request-chromium\error-context.md
+
+  29) [chromium] › tests\e2e\winter-route-ticket-503.spec.js:88:3 › WinterRoute (/route-weather) — Ticket #503 Búðardalur<->Hólmavík weather/road data real-browser verification › UTC hour selection is local-only (no new request), and switching to Fastar veðurleiðir and back preserves the connected data 
+
+    Error: locator.selectOption: Error: Element is not a <select> element
+    Call log:
+    [2m  - waiting for getByLabel('Frá', { exact: true })[22m
+    [2m    - locator resolved to <input type="text" role="combobox" autocomplete="off" aria-expanded="false" aria-autocomplete="list" id="winter-route-from-input" value="Reykjavík (Rauðavatn)" placeholder="Leita að upphafsstað" aria-controls="winter-route-from-listbox" data-selected-place-id="reykjavik-raudavatn" class="block w-full max-w-xs rounded-lg border border-slate-300 bg-white px-3 py-2 text-base focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 dark:border-slate-700 dark:bg-slate-900"/>[22m
+    [2m  - attempting select option action[22m
+    [2m    - waiting for element to be visible and enabled[22m
+
+
+      28 |
+      29 | async function selectPlace(page, selectLabel, placeId) {
+    > 30 |   await page.getByLabel(selectLabel, { exact: true }).selectOption(placeId);
+         |                                                       ^
+      31 | }
+      32 |
+      33 | test.describe("WinterRoute (/route-weather) — Ticket #503 Búðardalur<->Hólmavík weather/road data real-browser verification", () => {
+        at selectPlace (C:\Users\Notandi\forritun\icelandic-weather\tests\e2e\winter-route-ticket-503.spec.js:30:55)
+        at C:\Users\Notandi\forritun\icelandic-weather\tests\e2e\winter-route-ticket-503.spec.js:98:11
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\winter-route-ticket-503-Wi-b26a4-reserves-the-connected-data-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\winter-route-ticket-503-Wi-b26a4-reserves-the-connected-data-chromium\error-context.md
+
+  30) [chromium] › tests\e2e\winter-route-ticket-503.spec.js:118:3 › WinterRoute (/route-weather) — Ticket #503 Búðardalur<->Hólmavík weather/road data real-browser verification › mobile (360px), English: the data section renders with no horizontal scroll 
+
+    Error: locator.selectOption: Error: Element is not a <select> element
+    Call log:
+    [2m  - waiting for getByLabel('From', { exact: true })[22m
+    [2m    - locator resolved to <input type="text" role="combobox" autocomplete="off" aria-expanded="false" aria-autocomplete="list" id="winter-route-from-input" value="Reykjavík (Rauðavatn)" placeholder="Search starting point" aria-controls="winter-route-from-listbox" data-selected-place-id="reykjavik-raudavatn" class="block w-full max-w-xs rounded-lg border border-slate-300 bg-white px-3 py-2 text-base focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 dark:border-slate-700 dark:bg-slate-900"/>[22m
+    [2m  - attempting select option action[22m
+    [2m    - waiting for element to be visible and enabled[22m
+
+
+      28 |
+      29 | async function selectPlace(page, selectLabel, placeId) {
+    > 30 |   await page.getByLabel(selectLabel, { exact: true }).selectOption(placeId);
+         |                                                       ^
+      31 | }
+      32 |
+      33 | test.describe("WinterRoute (/route-weather) — Ticket #503 Búðardalur<->Hólmavík weather/road data real-browser verification", () => {
+        at selectPlace (C:\Users\Notandi\forritun\icelandic-weather\tests\e2e\winter-route-ticket-503.spec.js:30:55)
+        at C:\Users\Notandi\forritun\icelandic-weather\tests\e2e\winter-route-ticket-503.spec.js:123:11
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\winter-route-ticket-503-Wi-50fb6-s-with-no-horizontal-scroll-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\winter-route-ticket-503-Wi-50fb6-s-with-no-horizontal-scroll-chromium\error-context.md
+
+  31) [chromium] › tests\e2e\winter-route-ticket-503.spec.js:137:3 › WinterRoute (/route-weather) — Ticket #503 Búðardalur<->Hólmavík weather/road data real-browser verification › a pair other than B<->H never fetches winter-route-data 
+
+    Error: [2mexpect([22m[31mreceived[39m[2m).[22mtoBe[2m([22m[32mexpected[39m[2m) // Object.is equality[22m
+
+    Expected: [32m0[39m
+    Received: [31m1[39m
+
+      147 |     await page.getByRole("button", { name: "Sýna leið" }).click();
+      148 |     await expect(page.getByText("Leiðargrunnur; veður og færð fyrir þessa leið eru ekki enn tengd.")).toBeVisible();
+    > 149 |     expect(dataRequests).toBe(0);
+          |                          ^
+      150 |   });
+      151 | });
+      152 |
+        at C:\Users\Notandi\forritun\icelandic-weather\tests\e2e\winter-route-ticket-503.spec.js:149:26
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\winter-route-ticket-503-Wi-1d286-r-fetches-winter-route-data-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\winter-route-ticket-503-Wi-1d286-r-fetches-winter-route-data-chromium\error-context.md
+
+  31 failed
+    [chromium] › tests\e2e\winter-route-ticket-486.spec.js:162:3 › WinterRoute (/route-weather) — Ticket #486 Round 2 (N3) real-browser verification › desktop, light, Icelandic: title, hour picker, six forecast cards, and all 13 road sections render 
+    [chromium] › tests\e2e\winter-route-ticket-486.spec.js:187:3 › WinterRoute (/route-weather) — Ticket #486 Round 2 (N3) real-browser verification › mobile (375px), light, English: stacked single-column layout, no map 
+    [chromium] › tests\e2e\winter-route-ticket-486.spec.js:198:3 › WinterRoute (/route-weather) — Ticket #486 Round 2 (N3) real-browser verification › desktop, dark mode: renders without a light-mode flash of unstyled content 
+    [chromium] › tests\e2e\winter-route-ticket-486.spec.js:210:3 › WinterRoute (/route-weather) — Ticket #486 Round 2 (N3) real-browser verification › keyboard: the hour select is reachable and operable by keyboard alone, with no second network request 
+    [chromium] › tests\e2e\winter-route-ticket-486.spec.js:239:3 › WinterRoute (/route-weather) — Ticket #486 Round 2 (N3) real-browser verification › mobile (375px) keyboard (V4): stepping the forecast-time picker with the keyboard updates the summary and all six cards to the new hour's value, with no extra request and no horizontal scroll 
+    [chromium] › tests\e2e\winter-route-ticket-486.spec.js:284:3 › WinterRoute (/route-weather) — Ticket #486 Round 2 (N3) real-browser verification › partial failure / stale state: points-feed warning and stale-forecast line are both visible, segment data not hidden 
+    [chromium] › tests\e2e\winter-route-ticket-486.spec.js:311:3 › WinterRoute (/route-weather) — Ticket #486 Round 2 (N3) real-browser verification › Round 3 (R5-1): a lone expired closure notice reads with the prominent dedicated wording, legible in a real browser 
+    [chromium] › tests\e2e\winter-route-ticket-486.spec.js:346:3 › WinterRoute (/route-weather) — Ticket #486 Round 2 (N3) real-browser verification › #489 desktop, light, Icelandic: route summary shows weather extrema, point/time, and the notice count with its fixed scope wording 
+    [chromium] › tests\e2e\winter-route-ticket-486.spec.js:370:3 › WinterRoute (/route-weather) — Ticket #486 Round 2 (N3) real-browser verification › #489/#493: changing the forecast time updates the summary together with the six cards, with no second network request 
+    [chromium] › tests\e2e\winter-route-ticket-486.spec.js:405:3 › WinterRoute (/route-weather) — Ticket #486 Round 2 (N3) real-browser verification › #489 mobile, English: partial/stale state shows an unconfirmed notice count and 'data not available' weather lines, never a guessed 0 
+    [chromium] › tests\e2e\winter-route-ticket-491.spec.js:151:3 › WinterRoute (/route-weather) — Ticket #491 route selector real-browser verification › desktop, Icelandic: route select defaults to Rauðavatn – Vík and offers Rauðavatn – Borgarnes 
+    [chromium] › tests\e2e\winter-route-ticket-491.spec.js:168:3 › WinterRoute (/route-weather) — Ticket #491 route selector real-browser verification › switching to Rauðavatn – Borgarnes requests ?routeId=raudavatn-borgarnes and shows its own 8 sections / 4 points, no stale Vík content 
+    [chromium] › tests\e2e\winter-route-ticket-491.spec.js:200:3 › WinterRoute (/route-weather) — Ticket #491 route selector real-browser verification › mobile (375px), English: Borgarnes route renders four points and the section-coverage note, with no horizontal scroll 
+    [chromium] › tests\e2e\winter-route-ticket-491.spec.js:225:3 › WinterRoute (/route-weather) — Ticket #491 route selector real-browser verification › switching routes and back (A→B→A) ends on Vík's own fresh data, re-fetching rather than showing anything stale 
+    [chromium] › tests\e2e\winter-route-ticket-491.spec.js:247:3 › WinterRoute (/route-weather) — Ticket #491 route selector real-browser verification › a failed request on route switch shows the road-feed-unavailable message, not stale data from the previous route 
+    [chromium] › tests\e2e\winter-route-ticket-491.spec.js:270:3 › WinterRoute (/route-weather) — Ticket #491 route selector real-browser verification › keyboard: ArrowDown on the focused route select steps natively without losing focus, and the page re-fetches 
+    [chromium] › tests\e2e\winter-route-ticket-491.spec.js:297:3 › WinterRoute (/route-weather) — Ticket #491 route selector real-browser verification › Borgarnes route: the forecast-time picker is reachable by keyboard, and stepping it causes no extra request 
+    [chromium] › tests\e2e\winter-route-ticket-491.spec.js:331:3 › WinterRoute (/route-weather) — Ticket #491 route selector real-browser verification › Borgarnes route, mobile (375px) keyboard (V4): stepping the forecast-time picker with the keyboard updates the summary and all four cards to the new hour's value, with no extra request and no horizontal scroll 
+    [chromium] › tests\e2e\winter-route-ticket-502.spec.js:33:3 › WinterRoute (/route-weather) — Ticket #502 Velja staði Frá/Til real-browser verification › desktop, Icelandic: default mode is 'Velja staði' with no request on load, then Rauðavatn→Selfoss shows real options (south/north) 
+    [chromium] › tests\e2e\winter-route-ticket-502.spec.js:60:3 › WinterRoute (/route-weather) — Ticket #502 Velja staði Frá/Til real-browser verification › desktop, Icelandic: Búðardalur→Hólmavík shows a real route-base result with via and the access-point disclaimer, no raw technical fields 
+    [chromium] › tests\e2e\winter-route-ticket-502.spec.js:77:3 › WinterRoute (/route-weather) — Ticket #502 Velja staði Frá/Til real-browser verification › desktop, Icelandic: Búðardalur→Tálknafjörður shows the estimated-connector note and the short-approach note 
+    [chromium] › tests\e2e\winter-route-ticket-502.spec.js:91:3 › WinterRoute (/route-weather) — Ticket #502 Velja staði Frá/Til real-browser verification › desktop, Icelandic: Selfoss→Selfoss shows the same_place message, never weather/safety/ETA text 
+    [chromium] › tests\e2e\winter-route-ticket-502.spec.js:104:3 › WinterRoute (/route-weather) — Ticket #502 Velja staði Frá/Til real-browser verification › desktop, Icelandic: Rauðavatn→Búðardalur (cross-surface, unsupported) and Flókalundur→Selfoss (400 unknown_place_id) both show the same honest 'no route yet' text, never a technical error 
+    [chromium] › tests\e2e\winter-route-ticket-502.spec.js:122:3 › WinterRoute (/route-weather) — Ticket #502 Velja staði Frá/Til real-browser verification › mobile (360px), English: search filters the From select, the selected value is never lost, swap works, and there is no horizontal scroll 
+    [chromium] › tests\e2e\winter-route-ticket-502.spec.js:152:3 › WinterRoute (/route-weather) — Ticket #502 Velja staði Frá/Til real-browser verification › keyboard: Tab reaches From search/select, To search/select, swap and submit in order; Enter in a search field submits the form with the current valid selection 
+    [chromium] › tests\e2e\winter-route-ticket-502.spec.js:173:3 › WinterRoute (/route-weather) — Ticket #502 Velja staði Frá/Til real-browser verification › mode toggle: switching to 'Fastar veðurleiðir' and back never leaves the geometry section's own request pending/broken 
+    [chromium] › tests\e2e\winter-route-ticket-503.spec.js:34:3 › WinterRoute (/route-weather) — Ticket #503 Búðardalur<->Hólmavík weather/road data real-browser verification › desktop, Icelandic: Búðardalur->Hólmavík connects real weather/road data -- connected disclaimer, 4 forecast cards, 7 road sections, edge-segment note 
+    [chromium] › tests\e2e\winter-route-ticket-503.spec.js:69:3 › WinterRoute (/route-weather) — Ticket #503 Búðardalur<->Hólmavík weather/road data real-browser verification › H->B: the reverse direction also connects real data, with its own request 
+    [chromium] › tests\e2e\winter-route-ticket-503.spec.js:88:3 › WinterRoute (/route-weather) — Ticket #503 Búðardalur<->Hólmavík weather/road data real-browser verification › UTC hour selection is local-only (no new request), and switching to Fastar veðurleiðir and back preserves the connected data 
+    [chromium] › tests\e2e\winter-route-ticket-503.spec.js:118:3 › WinterRoute (/route-weather) — Ticket #503 Búðardalur<->Hólmavík weather/road data real-browser verification › mobile (360px), English: the data section renders with no horizontal scroll 
+    [chromium] › tests\e2e\winter-route-ticket-503.spec.js:137:3 › WinterRoute (/route-weather) — Ticket #503 Búðardalur<->Hólmavík weather/road data real-browser verification › a pair other than B<->H never fetches winter-route-data 

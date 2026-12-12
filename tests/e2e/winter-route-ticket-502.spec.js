@@ -21,7 +21,7 @@ async function primePageState(page, { lang = "is", theme = "light" } = {}) {
 }
 
 async function gotoPage(page) {
-  await page.goto("/winter-route");
+  await page.goto("/route-weather"); // Ticket #510 -- renamed from /winter-route
   await expect(page.locator("h1")).toBeVisible();
 }
 
@@ -29,7 +29,7 @@ async function selectPlace(page, selectLabel, placeId) {
   await page.getByLabel(selectLabel, { exact: true }).selectOption(placeId);
 }
 
-test.describe("WinterRoute (/winter-route) — Ticket #502 Velja staði Frá/Til real-browser verification", () => {
+test.describe("WinterRoute (/route-weather) — Ticket #502 Velja staði Frá/Til real-browser verification", () => {
   test("desktop, Icelandic: default mode is 'Velja staði' with no request on load, then Rauðavatn→Selfoss shows real options (south/north)", async ({ page }) => {
     await primePageState(page, { lang: "is", theme: "light" });
     let geometryRequests = 0;

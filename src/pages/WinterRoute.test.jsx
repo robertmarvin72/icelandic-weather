@@ -948,6 +948,44 @@ describe("WinterRoute page", () => {
       await waitFor(() => expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Búðardalur → Hólmavík"));
     });
 
+    // Ticket #510, Jonesy review note #5 -- Helmet is mocked as a
+    // fragment (see the top of this file), so the real <title> element
+    // renders directly via React, which jsdom then relocates to
+    // document.head (confirmed: it's never a child of `container`) --
+    // read via document.querySelector("title"), not container's.
+    // document.title itself is only set by the real react-helmet-async
+    // at runtime, confirmed separately in Playwright. Covers IS/EN and
+    // before/after a route is applied, so "Ferðaveður · Ferðaveður ·
+    // Eltum Veðrið" (doubled service name) never regresses back in.
+    it("<title> reads '{service} · {brand}' before a route is applied, and '{route} · {service} · {brand}' after (IS/EN)", async () => {
+      vi.stubGlobal("fetch", geometryAwareFetch({ "budardalur|holmavik|": BUDARDALUR_HOLMAVIK_FIXTURE }));
+      const { unmount } = render(<MemoryRouter initialEntries={["/route-weather"]}><WinterRoute /></MemoryRouter>);
+
+      const fromSelect = await screen.findByLabelText(translations.is.winterRouteFromLabel);
+      const toSelect = screen.getByLabelText(translations.is.winterRouteToLabel);
+      expect(document.querySelector("title").textContent).toBe("Ferðaveður · Eltum Veðrið");
+
+      const { fireEvent } = await import("@testing-library/react");
+      selectWinterRoutePlace(fromSelect, "budardalur");
+      selectWinterRoutePlace(toSelect, "holmavik");
+      fireEvent.click(screen.getByRole("button", { name: translations.is.winterRouteShowRouteButton }));
+
+      await waitFor(() => expect(document.querySelector("title").textContent).toBe("Búðardalur → Hólmavík · Ferðaveður · Eltum Veðrið"));
+      unmount();
+
+      localStorage.setItem("lang", JSON.stringify("en"));
+      render(<MemoryRouter initialEntries={["/route-weather"]}><WinterRoute /></MemoryRouter>);
+      const enFrom = await screen.findByLabelText(translations.en.winterRouteFromLabel);
+      const enTo = screen.getByLabelText(translations.en.winterRouteToLabel);
+      expect(document.querySelector("title").textContent).toBe("Route Weather · Chase the Weather");
+
+      selectWinterRoutePlace(enFrom, "budardalur");
+      selectWinterRoutePlace(enTo, "holmavik");
+      fireEvent.click(screen.getByRole("button", { name: translations.en.winterRouteShowRouteButton }));
+
+      await waitFor(() => expect(document.querySelector("title").textContent).toBe("Búðardalur → Hólmavík · Route Weather · Chase the Weather"));
+    });
+
     it("unmounting while a request is in flight never triggers a post-unmount state update (no React act warning, request is aborted)", async () => {
       vi.stubGlobal("fetch", vi.fn().mockImplementation(() => new Promise(() => {}))); // never resolves
       const { unmount } = render(<MemoryRouter initialEntries={["/winter-route"]}><WinterRoute /></MemoryRouter>);

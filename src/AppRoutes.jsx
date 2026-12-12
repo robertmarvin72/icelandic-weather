@@ -196,7 +196,11 @@ export default function AppRoutes({ HomeComponent }) {
       <Route path="/en/blog" element={<BlogRoute langOverride="en" />} />
       <Route path="/en/blog/:slug" element={<BlogPostRoute langOverride="en" />} />
       <Route path="/en/northern-lights" element={<NorthernLightsLanding />} />
-      <Route path="/winter-route" element={<WinterRoute />} />
+      {/* Ticket #510 -- renamed from /winter-route (Winter Route) to
+          /route-weather (Ferðaveður / Route Weather). No redirect/alias
+          from the old path -- it now falls through to NotFound, an
+          accepted, owner-approved consequence (see cc-report.md). */}
+      <Route path="/route-weather" element={<WinterRoute />} />
       <Route path="/share/tjaldur/*" element={<ShareFallbackRoute />} />
       <Route path="/brochure" element={<Brochure />} />
       <Route path="/welcome" element={<WelcomeRoute />} />

@@ -1,7 +1,8 @@
 // src/i18n/translations.winterRoute.js
 //
 // Ticket #486 — Rauðavatn–Vík winter road + forecast page. All user-facing
-// text for /winter-route lives here (never hardcoded in the component).
+// text for /route-weather (Ferðaveður / Route Weather, ticket #510 —
+// formerly /winter-route) lives here (never hardcoded in the component).
 
 export const winterRouteTranslations = {
   en: {
@@ -1046,7 +1047,9 @@ export const winterRouteTranslations = {
     winterRouteOptionVegamotBaulan: "Via Vegamót and Bröttubrekka",
     winterRouteOptionVegamotHrutafjordur: "Via Vegamót and Hrútafjörður",
 
-    footerWinterRoute: "Rauðavatn–Vík road status",
+    // Ticket #510 -- renamed from "Rauðavatn–Vík road status" to the
+    // renamed service's own name; key left unchanged.
+    footerWinterRoute: "Route Weather",
 
     winterRouteRoadSectionTitle: "Road conditions and closures",
     winterRouteSectionCoverageNote:
@@ -1136,7 +1139,10 @@ export const winterRouteTranslations = {
     // before any pair has been applied (the former mode toggle and its
     // "Choose places" button label are both removed; this is a plain
     // neutral heading, not tied to any button).
-    winterRouteDefaultHeading: "Winter road weather",
+    // Ticket #510 -- this value now doubles as the renamed service's own
+    // name ("Route Weather"), reused in <title> both before and after a
+    // route is applied (see WinterRoute.jsx); key left unchanged.
+    winterRouteDefaultHeading: "Route Weather",
     winterRouteFromLabel: "From",
     winterRouteToLabel: "To",
     winterRouteFromSearchLabel: "Search starting point",
@@ -2315,7 +2321,9 @@ export const winterRouteTranslations = {
     winterRouteOptionVegamotBaulan: "Um Vegamót og Bröttubrekku",
     winterRouteOptionVegamotHrutafjordur: "Um Vegamót og Hrútafjörð",
 
-    footerWinterRoute: "Færð Rauðavatn–Vík",
+    // Ticket #510 -- renamed from "Færð Rauðavatn–Vík" to the renamed
+    // service's own name; key left unchanged.
+    footerWinterRoute: "Ferðaveður",
 
     winterRouteRoadSectionTitle: "Færð og lokanir",
     winterRouteSectionCoverageNote:
@@ -2379,7 +2387,9 @@ export const winterRouteTranslations = {
     winterRouteAcquiredAt: "Færðargögn sótt: {time} UTC",
 
     // Ticket #492, direct-flow — sjá samsvarandi EN athugasemd að ofan.
-    winterRouteDefaultHeading: "Veður á vetrarvegum",
+    // Ticket #510 — þetta gildi er nú líka þjónustuheitið sjálft
+    // ("Ferðaveður"), endurnýtt í <title> bæði fyrir og eftir leiðarval.
+    winterRouteDefaultHeading: "Ferðaveður",
     winterRouteFromLabel: "Frá",
     winterRouteToLabel: "Til",
     winterRouteFromSearchLabel: "Leita að upphafsstað",

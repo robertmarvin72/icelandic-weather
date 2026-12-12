@@ -2128,11 +2128,22 @@ export default function WinterRoute() {
   const geometryTitle = geometryApplied
     ? `${winterRoutePlaceName(geometryApplied.from, lang)} → ${winterRoutePlaceName(geometryApplied.to, lang)}`
     : t("winterRouteDefaultHeading");
+  // Ticket #510 -- `winterRouteDefaultHeading` is now also the renamed
+  // service's own name ("Ferðaveður"/"Route Weather"). Before a route is
+  // applied, geometryTitle IS that name already, so the <title> is just
+  // "{service} · {brand}" -- appending the service name again here would
+  // read "Ferðaveður · Ferðaveður · Eltum Veðrið". After a route is
+  // applied, geometryTitle is the route itself, so the service name must
+  // be added explicitly: "{route} · {service} · {brand}".
+  const brandName = lang === "en" ? "Chase the Weather" : "Eltum Veðrið";
+  const pageTitle = geometryApplied
+    ? `${geometryTitle} · ${t("winterRouteDefaultHeading")} · ${brandName}`
+    : `${geometryTitle} · ${brandName}`;
 
   return (
     <>
       <Helmet>
-        <title>{geometryTitle} · {lang === "en" ? "Chase the Weather" : "Eltum Veðrið"}</title>
+        <title>{pageTitle}</title>
       </Helmet>
 
       <div className="min-h-screen bg-soft-grid text-slate-900 dark:bg-slate-950 dark:text-slate-100">

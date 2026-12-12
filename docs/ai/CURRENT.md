@@ -1,24 +1,37 @@
 # Current AI Task
 
-Task: ticket-508
-Stage: PROMPT_REVIEW
+Task: ticket-510
+Stage: CLOSED
 
 Task directory:
-docs/ai/tasks/ticket-508/
+docs/ai/tasks/ticket-510/
 
 Prompt review:
-docs/ai/tasks/ticket-508/prompt-review.md
+docs/ai/tasks/ticket-510/prompt-review.md
 
 Approved prompt:
-(none — awaiting Jonesy prompt review)
+docs/ai/tasks/ticket-510/approved-prompt-v1.md
 
 CC report:
-(none — not started)
+docs/ai/tasks/ticket-510/cc-report.md
 
 Result review:
-docs/ai/tasks/ticket-508/result-review.md
+docs/ai/tasks/ticket-510/result-review.md
 
 ## Current handoff
+
+2026-12-12: Eigandi samþykkti lokaafhendingu #510: „Samþykkt“. Framkvæmd helst CLOSED og tilbúin fyrir commit hjá eiganda. Engin ákveðin tækja-/production-prófun ályktuð umfram samþykkið; ekkert commit/push/GitHub-lokun framkvæmt hér.
+
+2026-12-12: Ripley lokaálit PASS/CLOSED fyrir #510 framkvæmd. /route-weather, Ferðaveður/Route Weather, footer og fyrir/eftir title rétt; engin API/gagna/útreikningsbreyting. Sjálfstæð 169/169 próf í 4 skrám PASS (evidence/ripley-final-tests.log); lint/build eignuð CC og 19/19 Chromium/413-prófa endurkeyrsla Jonesy. Eldri e2e-skuld skráð, ekki ný hindrun. Eigandi á næsta leik með handprófun/samþykki og Git; ekkert stage/commit/push/deploy/GitHub hér, #510 ekki lokað.
+2026-12-12: CC_COMPLETE. #510 framkvæmt: /winter-route -> /route-weather (AppRoutes.jsx), footer-tengill og i18n-gildi footerWinterRoute/winterRouteDefaultHeading endurnefnd Ferðaveður/Route Weather (lyklar óbreyttir). <title> í WinterRoute.jsx leiðrétt: "{leið} · þjónustuheiti · vörumerki" eftir val, "þjónustuheiti · vörumerki" áður (ekki tvöfalt þjónustuheiti). AppRoutes.test.jsx fékk nýtt WinterRoute-mock+próf; Footer.test.jsx fékk raun-i18n-próf (ekki bara stub); WinterRoute.test.jsx fékk <title>-próf IS/EN fyrir/eftir val. e2e-sérskrár 486/491/502/503: aðeins goto+describe-titill akkerað á nýju slóðina, API-matcherar óbreyttir. 169/169 fókusprófanir + lint/build grænt. Núverandi Playwright-sérskrár 486/491/502/503 keyra EKKI -- staðfest fyrirliggjandi/ótengt #510 (git stash: sömu villur á óbreyttu HEAD -- fjarlægður "Fastar veðurleiðir"-hnappur og .selectOption() á núverandi combobox-reit). Skráð heiðarlega, ekki lagfært (utan umfangs); sjá evidence/legacy-e2e-specs-run.log. Ný afmörkuð browser-check.mjs skrifuð í staðinn: 19/19 PASS (IS1280/EN375, footer-nav, title/h1 fyrir-eftir, Frá/Til/Sýna leið, tímaval, kort, #508-hópun varðveitt, gamla slóðin NotFound). Engin áframsending (samþykkt afleiðing, athugasemd #6), ekkert nýtt SEO/sitemap, engin api/winter-route*-breyting, engin lykla-/skráaendurnefning. Ekkert stage/commit/push/deploy/GitHub; #510 ekki lokað. Næst Jonesy result-review.
+
+2026-12-12: CC_IN_PROGRESS. Framkvæmd #510 hafin samkvæmt ticket-510/approved-prompt-v1.md, fyrir appbreytingu: endurnefna Ferðaveður/Route Weather og færa /winter-route -> /route-weather. Lesi AppRoutes.jsx/Footer.jsx/WinterRoute.jsx/i18n og próf fyrst. Engin áframsending, engin breyting á /api/winter-route*, #508-hópun eða #509-textavali.
+
+
+2026-12-12: Jonesy prompt v1 APPROVED. Ripley gaf út ticket-510/approved-prompt-v1.md með samþykktu umfangi og óblokkerandi skýringum Jonesy; CURRENT → READY_FOR_CC. CC á næsta leik með „Prompt approved“. Engin ný SEO/deep-link/redirect-virkni, engin almenn endurnefning eða API-breyting. Engin appbreyting/Git-aðgerð hér.
+
+2026-12-12: Eigandi heimilar beinlínis leiðréttingu CURRENT.md og virkjun #510 í Jonesy prompt-review. Fyrri #508 sett CLOSED í verkferli á grundvelli skráðs F1-PASS í ticket-508/result-review.md, samþykkis eiganda og commits d43e90e; þetta er heimiluð ferlisleiðrétting, ekki stale-pointer-ályktun yfir mörg stig. Engin GitHub-lokun #508 fullyrt; síðast athuguð CI 48998817242 var enn in_progress. #510 nú eini virki miðinn, PROMPT_REVIEW; prompt v1 tilbúið í ticket-510/prompt-review.md. Jonesy á næsta leik. Ekkert execution-prompt gefið út, engin appbreyting eða Git/GitHub-aðgerð.
+
 
 2026-12-10: Eigandi heimilar afmarkaða additive API-viðbót til að sýna mælt bil milli slice-enda. Ripley prompt v2 í ticket-508/prompt-review.md: joinGapM úr upprunalegum native vertices, null við ósannað, UI hópar aðeins staðfestar slices-runur og ekkert yfir bil/estimated/repeated IDBUTUR. B1/B2 og N2/N3 felld inn. PROMPT_REVIEW, Jonesy á næsta leik; engin appbreyting eða execution-heimild.
 

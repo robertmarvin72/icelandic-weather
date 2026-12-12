@@ -3,6 +3,7 @@ import { describe, it, expect } from "vitest";
 import { render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import Footer from "./Footer";
+import { translations } from "../i18n/translations";
 
 const t = (k) => k;
 
@@ -35,9 +36,32 @@ describe("Footer — Miði #332: legal links and contact email", () => {
   });
 });
 
-describe("Footer — Ticket #486: winter-route link", () => {
-  it("links to /winter-route", () => {
+describe("Footer — Ticket #486/#510: route-weather link", () => {
+  it("links to /route-weather", () => {
     renderFooter();
-    expect(screen.getByText("footerWinterRoute").getAttribute("href")).toBe("/winter-route");
+    expect(screen.getByText("footerWinterRoute").getAttribute("href")).toBe("/route-weather");
+  });
+
+  // The test above uses t = (k) => k (a stub), so it only proves the
+  // href, not the real displayed text (Jonesy result-review, prompt
+  // note #3). This renders the real translation function instead to
+  // confirm the renamed service's own name actually appears.
+  it("the real IS/EN translated label is the renamed service's name (Ferðaveður / Route Weather)", () => {
+    const isRender = render(
+      <MemoryRouter>
+        <Footer t={(k) => translations.is[k]} />
+      </MemoryRouter>
+    );
+    expect(screen.getByText(translations.is.footerWinterRoute).getAttribute("href")).toBe("/route-weather");
+    expect(translations.is.footerWinterRoute).toBe("Ferðaveður");
+    isRender.unmount();
+
+    render(
+      <MemoryRouter>
+        <Footer t={(k) => translations.en[k]} />
+      </MemoryRouter>
+    );
+    expect(screen.getByText(translations.en.footerWinterRoute).getAttribute("href")).toBe("/route-weather");
+    expect(translations.en.footerWinterRoute).toBe("Route Weather");
   });
 });

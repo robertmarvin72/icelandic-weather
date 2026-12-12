@@ -46,6 +46,9 @@ vi.mock("./pages/NorthernLightsLanding", () => ({
 vi.mock("./pages/ShareFallback", () => ({
   default: () => <div data-testid="page-share-fallback" />,
 }));
+vi.mock("./pages/WinterRoute", () => ({
+  default: () => <div data-testid="page-winter-route" />,
+}));
 
 function StubHome() {
   return <div data-testid="page-home" />;
@@ -166,5 +169,17 @@ describe("AppRoutes — Ticket 417 (#417) Round 2: scoped /share/tjaldur fallbac
     renderAt("/share/something-else");
     expect(screen.getByTestId("page-notfound")).toBeInTheDocument();
     expect(screen.queryByTestId("page-share-fallback")).toBeNull();
+  });
+});
+
+// Ticket #510 -- renamed from /winter-route to /route-weather. The old
+// path is deliberately NOT asserted here: it now falls through to the
+// generic NotFound route, same as any other unregistered path, but that
+// is an accepted consequence of this round (see cc-report.md), not a
+// behavior to lock in -- the owner may want a redirect later.
+describe("AppRoutes — Ticket #510: /route-weather (renamed from /winter-route)", () => {
+  it("/route-weather renders the WinterRoute page", () => {
+    renderAt("/route-weather");
+    expect(screen.getByTestId("page-winter-route")).toBeInTheDocument();
   });
 });

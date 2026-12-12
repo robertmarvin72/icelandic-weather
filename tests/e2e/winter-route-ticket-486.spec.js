@@ -145,7 +145,7 @@ async function primePageState(page, { lang = "is", theme = "light" } = {}) {
 // approach used in src/pages/WinterRoute.test.jsx (P1c).
 async function gotoPage(page) {
   await page.clock.install({ time: FIXED_NOW });
-  await page.goto("/winter-route");
+  await page.goto("/route-weather"); // Ticket #510 -- renamed from /winter-route
   await expect(page.locator("h1")).toBeVisible();
   await page.getByRole("button", { name: /Fastar veðurleiðir|Fixed weather routes/ }).click();
 }
@@ -158,7 +158,7 @@ function summarySection(page, headingText = "Á leiðinni núna") {
   return page.locator("section").filter({ hasText: headingText });
 }
 
-test.describe("WinterRoute (/winter-route) — Ticket #486 Round 2 (N3) real-browser verification", () => {
+test.describe("WinterRoute (/route-weather) — Ticket #486 Round 2 (N3) real-browser verification", () => {
   test("desktop, light, Icelandic: title, hour picker, six forecast cards, and all 13 road sections render", async ({
     page,
   }) => {

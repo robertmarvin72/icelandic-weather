@@ -142,12 +142,12 @@ async function primePageState(page, { lang = "is", theme = "light" } = {}) {
 // "Fastar veðurleiðir" since this suite exercises the legacy flow.
 async function gotoPage(page) {
   await page.clock.install({ time: FIXED_NOW });
-  await page.goto("/winter-route");
+  await page.goto("/route-weather"); // Ticket #510 -- renamed from /winter-route
   await expect(page.locator("h1")).toBeVisible();
   await page.getByRole("button", { name: /Fastar veðurleiðir|Fixed weather routes/ }).click();
 }
 
-test.describe("WinterRoute (/winter-route) — Ticket #491 route selector real-browser verification", () => {
+test.describe("WinterRoute (/route-weather) — Ticket #491 route selector real-browser verification", () => {
   test("desktop, Icelandic: route select defaults to Rauðavatn – Vík and offers Rauðavatn – Borgarnes", async ({ page }) => {
     await primePageState(page, { lang: "is", theme: "light" });
     await stubWinterRoute(page);

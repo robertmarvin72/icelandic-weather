@@ -22,7 +22,7 @@ async function primePageState(page, { lang = "is", theme = "light" } = {}) {
 }
 
 async function gotoPage(page) {
-  await page.goto("/winter-route");
+  await page.goto("/route-weather"); // Ticket #510 -- renamed from /winter-route
   await expect(page.locator("h1")).toBeVisible();
 }
 
@@ -30,7 +30,7 @@ async function selectPlace(page, selectLabel, placeId) {
   await page.getByLabel(selectLabel, { exact: true }).selectOption(placeId);
 }
 
-test.describe("WinterRoute (/winter-route) — Ticket #503 Búðardalur<->Hólmavík weather/road data real-browser verification", () => {
+test.describe("WinterRoute (/route-weather) — Ticket #503 Búðardalur<->Hólmavík weather/road data real-browser verification", () => {
   test("desktop, Icelandic: Búðardalur->Hólmavík connects real weather/road data -- connected disclaimer, 4 forecast cards, 7 road sections, edge-segment note", async ({ page }) => {
     await primePageState(page, { lang: "is", theme: "light" });
     let dataRequests = 0;
