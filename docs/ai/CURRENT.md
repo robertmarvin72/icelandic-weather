@@ -1,24 +1,37 @@
 # Current AI Task
 
-Task: ticket-484-fjallabak-point-selection
+Task: ticket-484-fb-point-mapping
 Stage: CLOSED
 
 Task directory:
-docs/ai/tasks/ticket-484/fjallabak-point-selection/
+docs/ai/tasks/ticket-484/fb-point-mapping/
 
 Prompt review:
-docs/ai/tasks/ticket-484/fjallabak-point-selection/prompt-review.md
+docs/ai/tasks/ticket-484/fb-point-mapping/prompt-review.md
 
 Approved prompt:
-docs/ai/tasks/ticket-484/fjallabak-point-selection/approved-prompt-v1.md
+docs/ai/tasks/ticket-484/fb-point-mapping/approved-prompt-v1.md
 
 CC report:
-docs/ai/tasks/ticket-484/fjallabak-point-selection/cc-report.md
+docs/ai/tasks/ticket-484/fb-point-mapping/cc-report.md
 
 Result review:
-docs/ai/tasks/ticket-484/fjallabak-point-selection/result-review.md
+docs/ai/tasks/ticket-484/fb-point-mapping/result-review.md
 
 ## Current handoff
+
+2026-12-12: Ripley PASS fyrir lesgatt/UNKNOWN-leid; sjalfstaed CSV-athugun i minni stadfesti staerd/hash/schema/10 einstok ID/endanleika/almenn bil, engin hnit-output. Skyrslutafla 10 UNKNOWN, git diff --check PASS. CURRENT CLOSED fyrir lesgatt; FB-vorpun afram BLOCKED vegna CRS, #484 PARTIAL/opinn og #507 ekki heimilad. Engin ny lota/leit/Git/Drive/GitHub-adgerd.
+
+2026-12-12: CC_COMPLETE. FB-punktavorpun (G1 UNKNOWN-leid): lesgatt COMPLETE/PASS, vorpun afram BLOCKED (CRS/einingar lat/lon ostadfest -- eigandasvar "metrar"/"ur theim skram sem eg kom med" skrad sem eigandayfirlysing, EKKI sjalfstaed CRS-stadfesting). Stadbundid points.csv: 604 baeti, SHA256 8dd37726bf4d26419170ab1ba51b56be15301efca84ce3fc37bd6c5a351aa5e6 -- samsvarar nakvaemlega thvi sem Ripley skradi; EKKERT eldra samanburdarhash til. Dalkar/fjoldi/einstaedi/endanleiki stadfest sjalfstaett (eigin lesgattarskript, adeins booleans/taeljur i uttak, aldrei hrar radir/hnit/track-innihald, skriptan eydd eftir keyrslu). 10 einstok FB-01..FB-10, oll endanleg tolugildi, track utfyllt, status eitt samhljoda gildi. Ollum tiu FB-linum skilad sem UNKNOWN, sameiginleg astaeda (CRS ostadfest) -- ekkert vidmid, ENGIN fjarlaegd reiknud, skref 3-4 ovirk eins og fyrirskipad. Fimm skala-/vidmidunarheiti fra fyrri lotu EKKI notud/leitud hér. git diff --check hreint, mynsturleit (hnit/gradur) hrein. Ekkert vedur/app/Drive/Git-adgerd, points.csv obreytt og ekki afritad. #484 afram PARTIAL, #507 ekki heimilad. Naest Jonesy result-review og Ripley lokamat.
+
+2026-12-12: CC_IN_PROGRESS. FB-punktavorpun (fb-point-mapping) hafin samkvaemt approved-prompt-v1.md (G1 UNKNOWN-leid): adeins stadbundin lesgatt a points.csv (staerd/hash/dalkar/fjoldi/einstaedi/endanleiki), ENGIN rumfraedileg vorpun/vidmidaleit/fjarlaegd thessa lotu (CRS ostadfest). Engin hnit/track-gildi i output. Ekkert vedur/app/Drive/Git-adgerd.
+
+
+2026-12-12: Jonesy APPROVED med G1/D1-D4. Eigandi segir ele i metrum og skra ur afhentum gognum; CRS lat/lon ekki stadfest. Ripley gaf ut approved-prompt-v1 med UNKNOWN-leid: adeins lesgatt, 10 FB-linur UNKNOWN, vorpun BLOCKED, engin vidmidaleit/fjarlaegd. CURRENT READY_FOR_CC. Ekki tulka eigandasvar sem WGS84-stadfestingu. #484 PARTIAL/#507 ekki heimilad; ekkert Git/Drive/GitHub her.
+
+
+2026-12-12: Eigandi afhenti C:/Users/Notandi/Downloads/points.csv og oskar prompts fyrir FB-vorpun. Ripley stadfesti 604 baeti, hash skrad i prompt, 10 einstok FB-ID, schema og afmarkadar tolugildisathuganir an hnita-output. Uppruni gagnvart eldri pakka/CRS afram ostadfest. Ny afmorkud B-lota PROMPT_REVIEW; Jonesy a naesta leik. Engin vorpun/heimildasokn/vedurkeyrsla, ekkert input afritad i repo; engin Git/Drive/GitHub-adgerd. #484 PARTIAL, #507 ekki heimilad.
+
 
 2026-12-12: Ripley PASS fyrir A-stadaval, B afram BLOCKED (G1). N1-N4 leidrett beint i cc-report; tvaer FI-skalafrumheimildir enduropnadar sjalfstaett, adrar athuganir eignadar Jonesy/CC. Fimm skala-/vidmidunarheiti sem rannsoknarlisti, engin stadfest sledanotkun/adkoma/FB-punktar. CURRENT CLOSED fyrir lotuna. Heildar #484 PARTIAL/opinn, #507 ekki heimilad. Naesta efnislega skref tharfnast raun-FB-inputs eda serstakrar eigandaakvordunar um annad punktaval, engin ny sjalfvirk leitarlota. Ekkert stage/commit/push/Drive/GitHub.
 
