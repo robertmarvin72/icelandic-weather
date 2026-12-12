@@ -1064,6 +1064,45 @@ describe("WinterRoute page", () => {
 
   });
 
+  // Ticket #506 -- shared Header + ServiceNav replaces this page's own
+  // inline header. Footer also renders a "Route Weather"/"Ferðaveður" link
+  // (unrelated, #510) -- every lookup below is scoped to the header's own
+  // <nav> landmark to disambiguate.
+  describe("Ticket #506 — shared service nav in the header", () => {
+    function nav() {
+      return within(screen.getByRole("navigation"));
+    }
+
+    it("renders all three service links, with Route Weather marked active (IS)", () => {
+      render(<MemoryRouter initialEntries={["/route-weather"]}><WinterRoute /></MemoryRouter>);
+      expect(nav().getByRole("link", { name: translations.is.navCampsites })).toBeInTheDocument();
+      expect(nav().getByRole("link", { name: translations.is.aboutAuroraTitle })).toBeInTheDocument();
+      const routeWeatherLink = nav().getByRole("link", { name: translations.is.winterRouteDefaultHeading });
+      expect(routeWeatherLink).toHaveAttribute("aria-current", "page");
+      expect(routeWeatherLink).toHaveAttribute("href", "/route-weather");
+    });
+
+    it("IS Aurora link targets the same-page anchor, not a standalone route", () => {
+      render(<MemoryRouter initialEntries={["/route-weather"]}><WinterRoute /></MemoryRouter>);
+      expect(nav().getByRole("link", { name: translations.is.aboutAuroraTitle })).toHaveAttribute(
+        "href",
+        "/#northern-lights",
+      );
+    });
+
+    it("the compact language button switches the page in place (no navigation) via the real useLanguage() instance usePageRouteProps already uses", () => {
+      render(<MemoryRouter initialEntries={["/route-weather"]}><WinterRoute /></MemoryRouter>);
+      const button = nav().getByRole("button", { name: translations.is.navToggleLanguage });
+      expect(button.textContent).toContain("EN");
+      fireEvent.click(button);
+      // In-place: the SAME page re-renders in English, not a route change.
+      expect(screen.getByRole("heading", { level: 1 }).textContent).toBe(
+        translations.en.winterRouteDefaultHeading,
+      );
+      expect(JSON.parse(localStorage.getItem("lang"))).toBe("en");
+    });
+  });
+
   // Ticket #509 -- "select the whole name on the first focus of a session"
   // behavior in PlaceField. jsdom has no real layout, so it cannot prove a
   // native click actually repositions the caret at the clicked coordinate

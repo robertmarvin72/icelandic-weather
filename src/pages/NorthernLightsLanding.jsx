@@ -27,9 +27,10 @@
 
 import { useCallback, useEffect, useMemo, useRef } from "react";
 import { Helmet } from "react-helmet-async";
-import { useSearchParams } from "react-router-dom";
-import Brand from "../components/Brand";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import Footer from "../components/Footer";
+import Header from "../components/Header";
+import ServiceNav from "../components/ServiceNav";
 import NorthernLightsThreeNight from "../components/NorthernLightsThreeNight";
 import { useT } from "../hooks/useT";
 import { useLocalStorageState } from "../hooks/useLocalStorageState";
@@ -65,6 +66,42 @@ export default function NorthernLightsLanding() {
   const requestedDate = parseNightQueryDate(searchParams);
   const searchParamsRef = useRef(searchParams);
   searchParamsRef.current = searchParams;
+
+  // Ticket #506 — the shared service nav's compact language button. This
+  // route only ever offers "is" as the switch target (lang is forced "en"
+  // here), landing back on the IS homepage Aurora anchor. The saved
+  // language is written synchronously BEFORE navigating: useLocalStorageState
+  // persists in a useEffect, which can lose the write if this component
+  // unmounts in the same commit as the navigate() below (see approved
+  // prompt's persistence-gotcha note) — this is the one and only place
+  // this route's own language preference is written.
+  const navigate = useNavigate();
+  const handleLanguageSwitch = useCallback(
+    (nextLang) => {
+      try {
+        window.localStorage.setItem("lang", JSON.stringify(nextLang));
+      } catch {
+        // ignore write errors (private mode / quota / etc.)
+      }
+      if (nextLang === "is") navigate("/#northern-lights");
+    },
+    [navigate],
+  );
+
+  // D2 (approved prompt): this page's own `lang` is a forced-English
+  // constant — it never reflects, or writes, the saved language
+  // preference. Without this, clicking Campsites/Route Weather from here
+  // could land on a page in whatever language was last saved (likely
+  // Icelandic), even though this page itself just showed English. Called
+  // synchronously, before ServiceNav's Campsites/Route Weather links
+  // navigate away (same persistence-gotcha reasoning as handleLanguageSwitch).
+  const persistEnglishBeforeNavigate = useCallback(() => {
+    try {
+      window.localStorage.setItem("lang", JSON.stringify("en"));
+    } catch {
+      // ignore write errors (private mode / quota / etc.)
+    }
+  }, []);
 
   // Mirrors the module's selection into the query with router REPLACE (no
   // history entry per tab), preserving unrelated params. Route entry without
@@ -148,20 +185,24 @@ export default function NorthernLightsLanding() {
       </Helmet>
 
       <div className="min-h-screen bg-soft-grid text-slate-900 dark:bg-slate-950 dark:text-slate-100">
-        <header className="sticky top-0 z-30 border-b border-slate-200/60 bg-white/80 backdrop-blur-sm dark:border-slate-800/60 dark:bg-slate-950/80">
-          <div className="mx-auto flex max-w-3xl items-center px-6 py-3">
-            {/* size="full" + hideTagline (Ticket 399 v3): the established
-                product header uses Brand's full size (h-20 md:h-32) — the
-                slim variant used in v1/v2 rendered a 40px logo, far smaller
-                than the homepage's own branding. hideTagline is retained:
-                slim's tagline collision (see cc-report.md §7/Revision 2)
-                doesn't reach full's non-slim tagline class ("text-sm -mt-",
-                an invalid/no-op Tailwind utility), but the prompt still
-                requires no tagline here regardless. Neither change touches
-                Brand.jsx or any other consumer. */}
-            <Brand t={t} size="full" lang={lang} hideTagline />
-          </div>
-        </header>
+        {/* Ticket #506 — this page's own inline sticky header is replaced
+            by the shared Header component (reused for the homepage and
+            both service pages); hideTagline is preserved (Ticket 399 v3
+            rationale below, unchanged). ServiceNav is this route's only
+            language control — there is no Toolbar here. */}
+        <Header
+          t={t}
+          lang={lang}
+          hideTagline
+          rightSlot={
+            <ServiceNav
+              t={t}
+              lang={lang}
+              onLanguageSwitch={handleLanguageSwitch}
+              onBeforeNavigate={persistEnglishBeforeNavigate}
+            />
+          }
+        />
 
         <section className="mx-auto max-w-3xl px-6 pt-10 pb-4 text-center md:pt-14">
           <h1 className="text-2xl font-black tracking-tight leading-tight md:text-4xl">

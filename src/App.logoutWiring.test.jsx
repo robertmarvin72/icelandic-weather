@@ -4,7 +4,7 @@
 // answers from that session, so the Pro-to-Free reload is observable.
 import React from "react";
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
-import { render, screen, fireEvent, waitFor, act } from "@testing-library/react";
+import { render, screen, fireEvent, waitFor, act, within } from "@testing-library/react";
 import App from "./App";
 
 const recorded = vi.hoisted(() => ({ current: null }));
@@ -390,5 +390,51 @@ describe("App logout wiring (real useMe/useCampsites/PageHeader/Toolbar/useLogou
 
     expect(await screen.findByText("Could not log out. Please try again.")).not.toBeNull();
     expect(screen.queryByText(/Failed to fetch/)).toBeNull();
+  });
+});
+
+// Ticket #506 — the real App/PageHeader/Header render (unlike
+// App.northernLightsAnchor.test.jsx, which stubs PageHeader entirely) is
+// the only place that can prove the shared ServiceNav actually reaches the
+// homepage AND /about through the same PageHeader, with the homepage
+// keeping its one existing Toolbar language control (D3: no second one in
+// the header here).
+describe("App — Ticket #506: shared service nav reaches the homepage and /about via the real PageHeader", () => {
+  beforeEach(() => {
+    localStorage.clear();
+    window.history.replaceState({}, "", "/");
+    recorded.current = null;
+    resetServer(ANON_BODY);
+    installFetch();
+    vi.stubEnv("DEV", false);
+    vi.stubEnv("MODE", "production");
+  });
+
+  afterEach(() => {
+    vi.unstubAllEnvs();
+    vi.unstubAllGlobals();
+    vi.clearAllMocks();
+  });
+
+  it("homepage (/): Campsites is active, and the header has no second language control (D3)", async () => {
+    // Default saved language is "is" (localStorage cleared in beforeEach).
+    render(<App />);
+    await waitResolved();
+    const nav = screen.getByRole("navigation");
+    expect(within(nav).getByRole("link", { name: "Tjaldsvæði" })).toHaveAttribute("aria-current", "page");
+    expect(within(nav).queryByRole("button", { name: "Breyta tungumáli" })).toBeNull();
+    // The homepage's own single existing control, unaffected.
+    await openSettings("is");
+    expect(screen.getByRole("button", { name: /🌐/ })).toBeInTheDocument();
+  });
+
+  it("/about: the nav renders but nothing is marked active", async () => {
+    window.history.replaceState({}, "", "/about");
+    render(<App />);
+    await waitResolved();
+    const nav = screen.getByRole("navigation");
+    expect(within(nav).getByRole("link", { name: "Tjaldsvæði" })).not.toHaveAttribute("aria-current");
+    expect(within(nav).getByRole("link", { name: "Norðurljós" })).not.toHaveAttribute("aria-current");
+    expect(within(nav).getByRole("link", { name: "Ferðaveður" })).not.toHaveAttribute("aria-current");
   });
 });

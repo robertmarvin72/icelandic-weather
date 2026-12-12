@@ -341,11 +341,20 @@ function IcelandCampingWeatherApp({ page = "home" }) {
   // covers reload, delayed campsite loading, and cross-page (About-to-home)
   // navigation alike — all of them land here as a fresh mount of this
   // component with the hash already present in the URL.
+  //
+  // Ticket #506 — `location.hash` is also a dependency now: the new
+  // ServiceNav's Campsites<->Aurora links are same-route client transitions
+  // (both "/" and "/#northern-lights" resolve to this same <Route>), so this
+  // component does NOT remount when the hash changes in place — only
+  // `location.hash` itself changes. Without this dependency, clicking the
+  // Aurora nav link while already on the homepage would silently do
+  // nothing (mount-only effect already ran, hash change alone didn't
+  // re-trigger it).
   useEffect(() => {
     if (page !== "home" || showCampsitesGate) return;
     if (typeof window === "undefined" || window.location.hash !== "#northern-lights") return;
     document.getElementById("northern-lights")?.scrollIntoView({ behavior: "smooth", block: "start" });
-  }, [page, showCampsitesGate]);
+  }, [page, showCampsitesGate, location.hash]);
 
   const initialSiteRef = useRef(true);
   useEffect(() => {
@@ -470,7 +479,11 @@ function IcelandCampingWeatherApp({ page = "home" }) {
                   isAuroraSeason() read-only for display only, never touches
                   the module's own season gate/null-return, and never mounts
                   a second data owner or causes an extra Aurora request. */}
-              <div id="northern-lights">
+              {/* Ticket #506 — scroll-mt-* keeps the section's own heading
+                  clear of the sticky header-wrap (z-40) when scrollIntoView
+                  (block: "start") lands here; measured against the
+                  homepage's Header (logo + visible tagline). */}
+              <div id="northern-lights" className="scroll-mt-32 md:scroll-mt-44">
                 <NorthernLightsThreeNight
                   t={t}
                   lang={lang}

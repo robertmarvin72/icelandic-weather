@@ -24,7 +24,8 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Helmet } from "react-helmet-async";
 import Footer from "../components/Footer";
-import Brand from "../components/Brand";
+import Header from "../components/Header";
+import ServiceNav from "../components/ServiceNav";
 import { WeatherIcon } from "../components/WeatherIcon";
 import { usePageRouteProps } from "../hooks/usePageRouteProps";
 import { useThemeClass } from "../hooks/useThemeClass";
@@ -2107,7 +2108,7 @@ function WinterRouteGeometrySection({ t, lang, onAppliedChange }) {
 }
 
 export default function WinterRoute() {
-  const { t, lang, theme } = usePageRouteProps();
+  const { t, lang, theme, setLang } = usePageRouteProps();
   useThemeClass(theme === "dark");
 
   // Ticket #492, direct-flow -- the former "Fastar veðurleiðir"/"Velja
@@ -2147,11 +2148,18 @@ export default function WinterRoute() {
       </Helmet>
 
       <div className="min-h-screen bg-soft-grid text-slate-900 dark:bg-slate-950 dark:text-slate-100">
-        <header className="sticky top-0 z-30 border-b border-slate-200/60 bg-white/80 backdrop-blur-sm dark:border-slate-800/60 dark:bg-slate-950/80">
-          <div className="mx-auto flex max-w-4xl items-center px-6 py-3">
-            <Brand t={t} size="full" lang={lang} hideTagline />
-          </div>
-        </header>
+        {/* Ticket #506 — shared Header (reused across homepage + both
+            service pages) replaces this page's own inline sticky header;
+            hideTagline unchanged. ServiceNav's compact language button is
+            this page's only language control — no Toolbar here, and
+            switching is purely in-place (no navigation), so setLang alone
+            is enough (no persistence race to guard against). */}
+        <Header
+          t={t}
+          lang={lang}
+          hideTagline
+          rightSlot={<ServiceNav t={t} lang={lang} onLanguageSwitch={setLang} />}
+        />
 
         <main className="mx-auto max-w-4xl px-4 py-8 sm:px-6">
           <h1 className="text-2xl font-black tracking-tight md:text-3xl">{geometryTitle}</h1>

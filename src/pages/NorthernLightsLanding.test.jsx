@@ -1,6 +1,6 @@
 import React from "react";
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
-import { render, screen } from "@testing-library/react";
+import { render, screen, fireEvent, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import NorthernLightsLanding from "./NorthernLightsLanding";
 import { trackEvent } from "../lib/analytics";
@@ -36,6 +36,7 @@ beforeEach(() => {
   // that need the real card visible must pin the system clock instead.
   vi.useFakeTimers();
   vi.setSystemTime(new Date("2026-09-01T12:00:00.000Z"));
+  window.scrollTo = vi.fn();
 });
 
 afterEach(() => {
@@ -108,6 +109,49 @@ describe("NorthernLightsLanding — page structure, order, and required copy", (
     renderPage();
     expect(screen.queryByText(/testimonial/i)).toBeNull();
     expect(screen.queryByRole("table")).toBeNull(); // no forecast table / dashboard section
+  });
+});
+
+describe("NorthernLightsLanding — Ticket #506: shared service nav in the header", () => {
+  // Footer also has its own "Route Weather" link — every lookup below is
+  // scoped to the header's <nav> (ServiceNav's desktop row) to disambiguate.
+  function nav() {
+    return within(screen.getByRole("navigation"));
+  }
+
+  it("renders Campsites/Northern Lights/Route Weather, with Northern Lights marked active", () => {
+    renderPage();
+    expect(nav().getByRole("link", { name: "Campsites" })).toBeInTheDocument();
+    expect(nav().getByRole("link", { name: "Route Weather" })).toBeInTheDocument();
+    const auroraLink = nav().getByRole("link", { name: "Northern Lights" });
+    expect(auroraLink).toHaveAttribute("aria-current", "page");
+  });
+
+  it("the compact language button is this route's only language control and switches to the IS homepage anchor", () => {
+    renderPage();
+    const button = nav().getByRole("button", { name: "Switch language" });
+    expect(button.textContent).toContain("IS");
+    fireEvent.click(button);
+    expect(JSON.parse(localStorage.getItem("lang"))).toBe("is");
+  });
+
+  // D2 (approved prompt): this route's own `lang` is a forced-English
+  // constant that never reads/writes the saved preference — without the
+  // synchronous write below, a stale saved "is" would make the destination
+  // page (Campsites or Route Weather) open in Icelandic right after this
+  // page showed English.
+  it("D2: clicking Campsites here persists 'en' synchronously, overriding a stale saved preference", () => {
+    localStorage.setItem("lang", JSON.stringify("is"));
+    renderPage();
+    fireEvent.click(nav().getByRole("link", { name: "Campsites" }));
+    expect(JSON.parse(localStorage.getItem("lang"))).toBe("en");
+  });
+
+  it("D2: clicking Route Weather here also persists 'en' synchronously", () => {
+    localStorage.setItem("lang", JSON.stringify("is"));
+    renderPage();
+    fireEvent.click(nav().getByRole("link", { name: "Route Weather" }));
+    expect(JSON.parse(localStorage.getItem("lang"))).toBe("en");
   });
 });
 

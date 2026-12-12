@@ -1,5 +1,6 @@
 import React from "react";
 import Header from "./Header";
+import ServiceNav from "./ServiceNav";
 import Toolbar from "./Toolbar";
 
 /**
@@ -34,7 +35,7 @@ export default function PageHeader({
 }) {
   return (
     <>
-      <Header t={t} lang={lang} />
+      <Header t={t} lang={lang} rightSlot={<ServiceNav t={t} lang={lang} />} />
 
       <div className="max-w-6xl mx-auto px-4 pt-2 pb-0">
         <Toolbar

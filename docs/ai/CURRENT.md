@@ -1,24 +1,35 @@
 # Current AI Task
 
-Task: ticket-510
+Task: ticket-506
 Stage: CLOSED
 
 Task directory:
-docs/ai/tasks/ticket-510/
+docs/ai/tasks/ticket-506/
 
 Prompt review:
-docs/ai/tasks/ticket-510/prompt-review.md
+docs/ai/tasks/ticket-506/prompt-review.md
 
 Approved prompt:
-docs/ai/tasks/ticket-510/approved-prompt-v1.md
+docs/ai/tasks/ticket-506/approved-prompt-v1.md
 
 CC report:
-docs/ai/tasks/ticket-510/cc-report.md
+docs/ai/tasks/ticket-506/cc-report.md
 
 Result review:
-docs/ai/tasks/ticket-510/result-review.md
+docs/ai/tasks/ticket-506/result-review.md
 
 ## Current handoff
+
+2026-12-12: Ripley lokaálit PASS/CLOSED fyrir #506 MVP, með skráðu N1-fráviki til eiganda: IS→EN á Aurora-forsíðukafla helst þar á ensku í stað sjálfvirks EN-landing flutnings; virkt/samræmt UI, ekki kjarna-MVP-hindrun. Sjálfstæð 243/243 próf í 8 skrám PASS; tvö skjáskot skoðuð. Lint/build/stærri keyrslur og 29/29 Chromium eignuð CC/Jonesy. Engin sjálfvirk viðbótarlota; eigandi handprófar/samþykkir og ræður N1-afhendingu/Git. Ekkert stage/commit/push/deploy/GitHub; #506 ekki lokað.
+2026-12-12: CC_COMPLETE. #506 framkvaemt: ny, opt-in ServiceNav.jsx (Tjaldsvaedi/Nordurljos/Ferdavedur) i saed Header.rightSlot, nad til forsidu+/about (um PageHeader, enginn seinni tungumalshnappur -- D3), EN Aurora-landing og Route Weather (hvor fær einn thettan IS/EN-hnapp i hausnum, D3). D1 stadfest: enginn nav-tengill til, ekkert fjarlaegt. D2: NorthernLightsLanding synkronar vistar "en" fyrir Campsites/Route Weather-smelli thadan (onBeforeNavigate), stadfest end-to-end i raun-vafra (ahangandi forsida raunverulega a ensku). App.jsx: location.hash baett i deps a hash-scroll effect (#416) svo sami-page Aurora-smellur virki an remounts; scroll-mt-* a akkerinu svo fyrirsogn felist ekki undir sticky haus. usePageRouteProps skilar nu lika setLang (sama useLanguage-tilvik, ekki annad ótengt). Header.jsx: hideTagline framsent til Brand. Thrir nyir i18n-lyklar (navCampsites/navMenuLabel/navToggleLanguage); Nordurljos/Route Weather endurnyta aboutAuroraTitle/winterRouteDefaultHeading. Ny ServiceNav.test.jsx (24 prof); NorthernLightsLanding/WinterRoute/App.logoutWiring profum baett vid. 3068/3068 vitest (src) + lint/build graent -- tvaer fyrirliggjandi netkeyrsluprof i api/_lib stoppudu tímabundid undir fullri samhlida keyrslu en 256/256 PASS staðfest sérstætt, otengt thessari breytingu. Ny bundin browser-check.mjs: 29/29 PASS (IS/EN, desktop/mobile, sami-page hash-skrun fram hja raunverulegum sticky haus, thvera-sidu-flutningur, fullt lyklaborðs/fokus-samningur farsimavalmyndar, D2 enda-til-enda, 5 skjaskot skodud -- sjá evidence/browser/README.md). Hausinn a thjonustusidunum tveimur er nu breidari (6xl, i stad eigin 3xl/4xl) -- skodad, skadlaus hlidarverkun af endurnotkun, ekki frekar lagad. Ekkert stage/commit/push/deploy/GitHub; #506 ekki lokad. Naest Jonesy result-review.
+
+2026-12-12: CC_IN_PROGRESS. Framkvaemd #506 hafin samkvaemt ticket-506/approved-prompt-v1.md, fyrir appbreytingu: lesi Header/PageHeader/Toolbar/App/NorthernLightsLanding/WinterRoute/i18n/hooks/auth-entrypoints og próf fyrst. Opt-in thjonustunavigation (Tjaldsvaedi/Nordurljos/Ferðavedur) i sameiginlegum Header fyrir forsidu + tvaer thjonustusidur; D1-D3 sjalfgildi. Engin tagline/hero-breyting, engin ny SEO/date/auth-architecture.
+
+
+2026-12-12: Jonesy prompt v1 APPROVED. Ripley tekur D1–D3 sjálfgildi og skýringar án efnisbreytingar inn í approved-prompt-v1.md: opt-in Header, tagline/hero óbreytt, EN-persistence á þjónustutenglum, einn núverandi homepage-language hnappur + einn á hvorri þjónustusíðu, engin ný date/URL/auth-architecture. CURRENT → READY_FOR_CC. CC á næsta leik með „Prompt approved“. Engin appbreyting/Git/GitHub hér.
+
+2026-12-12: Eigandi velur #506. Ripley las nýjasta miða og Header/PageHeader/Toolbar/App, forced-English NorthernLightsLanding, WinterRoute og tungumál/hooks. Prompt v1 tilbúið í ticket-506/prompt-review.md; PROMPT_REVIEW, Jonesy á næsta leik. Núverandi slóðir /, /#northern-lights (IS), /en/northern-lights (EN), /route-weather; Route Weather heiti frá #510 gengur framar Road Weather í eldri #506. #510 helst CLOSED/samþykkt, engin GitHub-lokun ályktuð hér. Ekkert execution-prompt eða appbreyting/Git/GitHub.
+
 
 2026-12-12: Eigandi samþykkti lokaafhendingu #510: „Samþykkt“. Framkvæmd helst CLOSED og tilbúin fyrir commit hjá eiganda. Engin ákveðin tækja-/production-prófun ályktuð umfram samþykkið; ekkert commit/push/GitHub-lokun framkvæmt hér.
 

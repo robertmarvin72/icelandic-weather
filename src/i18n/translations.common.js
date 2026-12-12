@@ -218,6 +218,14 @@ export const commonTranslations = {
 
     brandTagline: "Find better weather",
 
+    // Ticket #506 — shared service navigation (Header, opt-in). Northern
+    // Lights and Route Weather reuse their own existing short labels
+    // (aboutAuroraTitle / winterRouteDefaultHeading) rather than duplicating
+    // them here — only the Campsites label and nav-chrome strings are new.
+    navCampsites: "Campsites",
+    navMenuLabel: "Menu",
+    navToggleLanguage: "Switch language",
+
     nearest: "Nearest",
 
     // Login / Identity (FLAT keys)
@@ -823,6 +831,12 @@ export const commonTranslations = {
     backToForecast: "Til baka",
 
     brandTagline: "Finndu betra veður",
+
+    // Ticket #506 — shared service navigation (Header, opt-in). See EN
+    // block for why only these three keys are new.
+    navCampsites: "Tjaldsvæði",
+    navMenuLabel: "Valmynd",
+    navToggleLanguage: "Breyta tungumáli",
 
     nearest: "Næst",
 
