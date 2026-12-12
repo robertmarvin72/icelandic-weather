@@ -1,24 +1,48 @@
 # Current AI Task
 
-Task: ticket-506
+Task: ticket-484-drive-reconciliation
 Stage: CLOSED
 
 Task directory:
-docs/ai/tasks/ticket-506/
+docs/ai/tasks/ticket-484/drive-reconciliation/
 
 Prompt review:
-docs/ai/tasks/ticket-506/prompt-review.md
+docs/ai/tasks/ticket-484/drive-reconciliation/prompt-review.md
 
 Approved prompt:
-docs/ai/tasks/ticket-506/approved-prompt-v1.md
+docs/ai/tasks/ticket-484/drive-reconciliation/approved-prompt-v1.md
 
 CC report:
-docs/ai/tasks/ticket-506/cc-report.md
+docs/ai/tasks/ticket-484/drive-reconciliation/cc-report.md
 
 Result review:
-docs/ai/tasks/ticket-506/result-review.md
+docs/ai/tasks/ticket-484/drive-reconciliation/result-review.md
 
 ## Current handoff
+
+2026-12-12: Ripley lokamat PASS fyrir drive-reconciliation eingongu. Sjalfstaett JSON/21-ID/21-nafna-landshluta/skyldureita/status/null-geometry og PII-mynstra eftirlit PASS; git diff --check PASS. Jonesy N1-N4 ekki blockers; onakvaemar nalgunar-linutilvisanir skyrdar i lokamati, ekki ny heimildastadfesting. CURRENT CLOSED; heildar #484 afram PARTIAL/opinn, #507 ekki heimilad. Eigandi raedur Git-birtingu extract/seed; ekkert stage/commit/push/deploy/Drive-write/GitHub.
+
+2026-12-12: CC_COMPLETE. Drive-skjalahluti #484 samraemdur ur source-extract.md (S1-S6), offline, ekkert Drive/Sheets/net-adgerd hja CC. research-seed.json: 21 faerslur (SV-01..SV-21), allir upprunalegir frambjodendur 1:1 samsvara milli Sheet og GitHub-issue-listans (engin vantar, engin auka; tvaer yfirbords-nafnabreytingar skradar: Glerardalur/Lambi bil-munur, Annad/Adrir svaedisheiti). Allar 21 faerslur REPORTED_UNVERIFIED/LOW/last_verified_at null/geometry null-NONE -- 0 SOURCE_BACKED (heidarleg nidurstada, G5/D3). Rannsoknarheiti ur S2 sem EKKI eru i 21-seedinu (Domadalur/Hungurfit/Tindfjoll/Strutur/Torfajokull) skrad sér i skyrslu, ekki baett hljodlaust vid seed. Stuttur Fjallabakslisti (8 svaedi + 3 adkomutilgatur + FB-01..FB-10 flokkur): 0 af N SOURCE_BACKED, hlutverk (area/approach/unload/hut/track/sample-point) adgreind, engin FB-ID-vorpun til. Sannprofun: JSON parse+21 einstok id, geometry/last_verified_at null alls stadar, mynstursoknir (hnit/netfang/simi) hreinar fyrir utan eitt saklaust fals-jakvaett (Sheet tab-id), git diff --check hreint. Ekkert Drive-write/net/API/GPX/myndalestur/outreach/app-breyting/dependency. #484 heild ENN PARTIAL, #507 ekki heimilad. Ekkert stage/commit/push/deploy/GitHub. Naest Jonesy result-review og Ripley lokamat.
+
+2026-12-12: CC_IN_PROGRESS. Samraeming Drive-skjalahluta #484 hafin samkvaemt drive-reconciliation/approved-prompt-v1.md: lesi source-extract.md og foreldra cc-report.md/result-review.md fyrst. Vinn adeins i drive-reconciliation/ mopunni; ekkert Drive/net/API-adgerd, ekkert GPX/myndalestur, engin ny heimildasokn.
+
+
+2026-12-12: Jonesy APPROVED umferd 1 med G1-G6/D1-D3. Ripley las Sheet A1:L30 og A31:C40 og fimm Drive-textaskjol; utbjo afpersonugreint source-extract.md i vinnutre (G1 uppfyllt), engin hnit/personuauðkenni. Approved-prompt-v1.md fellir inn enum, null-geometry, heimildastod, persónuvernd og afmarkada sannprofun; CC vinnur offline ur uttaki, engin Drive-fyrirmaeli. CURRENT READY_FOR_CC. Eigandi raedur hvort uttak fer i Git; ekkert stage/commit/push/Drive-write/GitHub. #484 afram PARTIAL, #507 ekki heimilad. Naest CC med Prompt approved.
+
+
+2026-12-12: Eigandi heimilar undirbuningsprompt fyrir Drive-skjalahluta #484. Ripley undirbyr afmarkada samraemingu 21 frambjodanda, rekjanlegt research-seed og Fjallabaksstadaval. PROMPT_REVIEW; Jonesy a naesta leik. Sheet metadata og haus A1:Z2 lesin, ekki full samraeming. CC hafdi ekki Drive-tengi: approved prompt verdur ad hafa beinan lesadgang eda afpersonugreint heimildauttak fra Ripley adur en keyrsla er afhent. Engin vedurkeyrsla, GPX-endurgreining, Drive-write, appbreyting eda #507-heimild. Fyrri lota CLOSED vardveitt; heildar #484 afram PARTIAL/opinn. Ekkert Git/GitHub-skrif.
+
+
+2026-12-12: Ripley lokamat PASS fyrir afmarkaða heiðarlega afhendingu, CURRENT CLOSED fyrir þessa lotu; heildar #484 áfram PARTIAL/óuppfyllt DoD, GitHub opinn og #507 ekki heimilað. 0 veðurköll, points/probe og samþykktur env-lykill vantar fyrir keyrslu. Seed/rekjanleiki/geometry-hlutverk og Fjallabaksstaðaval eru áfram #484-eftirstöðvar, ekki færð í #507. GPX-tölur eignaðar CC, engin sjálfstæð hrá-gagnaendurkeyrsla. Næst upplausn einkageymds input/aõgangs og tiltækra Drive-skjalahluta; engin sjálfvirk ný lota eða Git/GitHub hér.
+2026-12-12: CC_COMPLETE. #484 rannsokn (read-only) lokid med PARTIAL nidurstodu. Adgangsstada stadfest nakvaemlega: GPX (Tread-skra, 28.666.694 bytes, somu SHA256 i tveimur stadbundnum afritum) og tvaer myndir fundust stadbundid (utan repo); probe.py/points.csv/SHA256SUMS fundust HVERGI (D1 -- ekkert nytt probe skrifad); ENGINN OPEN_METEO_API_KEY i umhverfi CC (D2 -- enginn opinber-host fallback). Thess vegna BLOCKED a skrefum 4-6 (vedurprofun): 0/16 kalla notud, ongvar HTTP-beidnir sendar. Drive/Sheets alls ekki adgengilegt CC (ekkert tengi i thessari lotu); unnid afram med GitHub-midanum sjalfum + stadbundnum gognum + opinberum vef. GPX-greind (adeins samandregin, ENGIN hnit vistud/birt): 55 ferlar/~200.900 punktar (samraemist 55-ferla lysingu midans); fann liklegt tvitekid parí og skemmda timastimpla a einum ferli; myndir studdu adgreiningu Fjallabaks fra Myrdalsjokli (tveir adskildir thyrpingar). Las 2019 UST/LIV-fundargerd i heild (frumstigsskjal, ekki gildandi regla); fann via vefleit dagsetta 2021-2030 verndaraaetlun + 2025-27 adgerdaaaetlun sem leysa hana af, en las ekki tilvisad efni their sjalfra (markad opnad-ekki-lesid). Samraadslisti fyrir LIV/Jon undirbuinn, EKKI sendur. Ekkert GPS/hnit/mynd/GPX afritad i repo; ekkert Drive-write; engin samskipti vid thridja adila; engin app-innleiding. #507 ekki heimilad, ekki hafid. Ekkert stage/commit/push/deploy/GitHub-lokun. Naest Jonesy result-review og Ripley lokamat.
+
+2026-12-12: CC_IN_PROGRESS. Rannsokn #484 hafin samkvaemt ticket-484/approved-prompt-v1.md, fyrir keyrslu: lesi AGENTS/CLAUDE, README/CURRENT, repo-leit ad GPX/probe.py/points.csv/gagnasamningi, og stadfesti Drive-adgangsstodu CC (D1-D4, ekkert nytt probe/framework, enginn opinber-host fallback, einkageymsla fyrir raw, <=16 kalla thak). Engin app-innleiding, Drive-write eda Git/GitHub-adgerd; #507 ekki heimilad.
+
+
+2026-12-12: Jonesy prompt v1 APPROVED. Ripley gaf út ticket-484/approved-prompt-v1.md með athugasemdum 1–8/D1–D4: engin endursmíði vantaðs probe, aðeins þegar tiltækur/samþykktur env-aðgangur, einkageymsla áður en raw er skrifað, enginn public-host fallback og ≤16 veðurköll alls (401/403/429 stoppa). CURRENT → READY_FOR_CC. CC á næsta leik með „Prompt approved“; vinna með tiltækar heimildir og merkja háða hluta án gagna nákvæmlega, ekki álykta GO. Engin rannsóknarkeyrsla, appbreyting, Drive-write eða Git/GitHub hér; #507 ekki heimilað.
+
+2026-12-12: Eigandi vill ljúka eftirstöðvum #484; Ripley las #484/#507 og Drive-afhendingu 8.des (handoff/research-report/open-items/gagnasamning). Eldri rannsókn PARTIAL, ekki endurunnin; 21-svæða Sheet fannst í leit en innihald ekki endurstaðfest. data/weather_probe möppur sýndu engar skrár gegnum connector, GPX/points/probe ekki fundin; aðgangsgat skráð, ekki talin eydd. Prompt v1 tilbúið í ticket-484/prompt-review.md fyrir Jonesy, PROMPT_REVIEW. Engin rannsóknarkeyrsla eða appbreyting/Drive-write/Git hér. #506 eigandi sagði „Virkar“, samþykki afhendingar skráð án ályktunar um ákveðin tæki/GitHub-lokun. #484 rannsóknarlota heimilar ekki #507.
+
 
 2026-12-12: Ripley lokaálit PASS/CLOSED fyrir #506 MVP, með skráðu N1-fráviki til eiganda: IS→EN á Aurora-forsíðukafla helst þar á ensku í stað sjálfvirks EN-landing flutnings; virkt/samræmt UI, ekki kjarna-MVP-hindrun. Sjálfstæð 243/243 próf í 8 skrám PASS; tvö skjáskot skoðuð. Lint/build/stærri keyrslur og 29/29 Chromium eignuð CC/Jonesy. Engin sjálfvirk viðbótarlota; eigandi handprófar/samþykkir og ræður N1-afhendingu/Git. Ekkert stage/commit/push/deploy/GitHub; #506 ekki lokað.
 2026-12-12: CC_COMPLETE. #506 framkvaemt: ny, opt-in ServiceNav.jsx (Tjaldsvaedi/Nordurljos/Ferdavedur) i saed Header.rightSlot, nad til forsidu+/about (um PageHeader, enginn seinni tungumalshnappur -- D3), EN Aurora-landing og Route Weather (hvor fær einn thettan IS/EN-hnapp i hausnum, D3). D1 stadfest: enginn nav-tengill til, ekkert fjarlaegt. D2: NorthernLightsLanding synkronar vistar "en" fyrir Campsites/Route Weather-smelli thadan (onBeforeNavigate), stadfest end-to-end i raun-vafra (ahangandi forsida raunverulega a ensku). App.jsx: location.hash baett i deps a hash-scroll effect (#416) svo sami-page Aurora-smellur virki an remounts; scroll-mt-* a akkerinu svo fyrirsogn felist ekki undir sticky haus. usePageRouteProps skilar nu lika setLang (sama useLanguage-tilvik, ekki annad ótengt). Header.jsx: hideTagline framsent til Brand. Thrir nyir i18n-lyklar (navCampsites/navMenuLabel/navToggleLanguage); Nordurljos/Route Weather endurnyta aboutAuroraTitle/winterRouteDefaultHeading. Ny ServiceNav.test.jsx (24 prof); NorthernLightsLanding/WinterRoute/App.logoutWiring profum baett vid. 3068/3068 vitest (src) + lint/build graent -- tvaer fyrirliggjandi netkeyrsluprof i api/_lib stoppudu tímabundid undir fullri samhlida keyrslu en 256/256 PASS staðfest sérstætt, otengt thessari breytingu. Ny bundin browser-check.mjs: 29/29 PASS (IS/EN, desktop/mobile, sami-page hash-skrun fram hja raunverulegum sticky haus, thvera-sidu-flutningur, fullt lyklaborðs/fokus-samningur farsimavalmyndar, D2 enda-til-enda, 5 skjaskot skodud -- sjá evidence/browser/README.md). Hausinn a thjonustusidunum tveimur er nu breidari (6xl, i stad eigin 3xl/4xl) -- skodad, skadlaus hlidarverkun af endurnotkun, ekki frekar lagad. Ekkert stage/commit/push/deploy/GitHub; #506 ekki lokad. Naest Jonesy result-review.

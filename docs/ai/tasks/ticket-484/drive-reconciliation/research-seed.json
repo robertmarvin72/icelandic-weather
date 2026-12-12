@@ -1,0 +1,426 @@
+{
+  "_meta": {
+    "purpose": "Ticket #484 Drive-reconciliation research seed — 21 original candidates only. Not a confirmed site list, not geometry, not an access/usage determination. See cc-report.md for the Fjallabak shortlist, additional research-mentioned names (not part of this seed), and the source-extract limitations this file is built from.",
+    "built_from": "docs/ai/tasks/ticket-484/drive-reconciliation/source-extract.md (S1-S6), prepared by Ripley from direct Drive/Sheets access on 2026-12-12",
+    "built_by": "CC, offline, from source-extract.md only — no independent Drive/Sheets/GPX/API access this round",
+    "retrieval_date": "2026-12-12",
+    "schema_note": "entity_role/geometry_type/evidence_status/confidence enums are this round's own default set (G3/D1 of the approved prompt) — the #484 data contract (S3) does not define a seed-stage enum of its own.",
+    "evidence_status_note": "All 21 entries are REPORTED_UNVERIFIED: the Sheet column D ('tilkynnt notkun') is self-reported, not independently confirmed, and the research report (S2) largely echoes the same underlying input rather than providing an independent source — per G5/D3, that does not qualify as SOURCE_BACKED. Zero SOURCE_BACKED entries is the honest result of this round, not a defect."
+  },
+  "candidates": [
+    {
+      "id": "SV-01",
+      "name": "Landmannalaugar",
+      "region": "Fjallabak",
+      "sheet_reference": "Sheet 'Sleðasvæði' (tab id 1337450700), row 2 (A2:C2)",
+      "entity_role": "AREA",
+      "geometry_type": "NONE",
+      "geometry": null,
+      "pin_represents": "UNKNOWN",
+      "sources": [
+        "S1: Sheet 'Sleðasvæði' row 2 (A2:C2), retrieved_at 2026-12-12",
+        "S2: 484-research-report.md, phase 2 name list (line ~16) and webcam-reference note (line ~22), retrieved_at 2026-12-12",
+        "S5: 484-sources.md references an LÍV webcam URL for this name (line ~79-80) — URL not opened this round, not a confirmed site"
+      ],
+      "evidence_status": "REPORTED_UNVERIFIED",
+      "confidence": "LOW",
+      "last_verified_at": null,
+      "missing_evidence": [
+        "No independent confirmation of actual trip use, frequency, or role (route waypoint vs. overnight stop vs. hut).",
+        "A webcam reference (S5) is a candidate camera URL only, not read or verified this round, and does not by itself confirm a weather-sample or unload role (approved prompt note).",
+        "No geometry, no confirmed access rights, no last_verified_at date."
+      ]
+    },
+    {
+      "id": "SV-02",
+      "name": "Landmannahellir",
+      "region": "Fjallabak",
+      "sheet_reference": "Sheet 'Sleðasvæði' row 3 (A3:C3)",
+      "entity_role": "AREA",
+      "geometry_type": "NONE",
+      "geometry": null,
+      "pin_represents": "UNKNOWN",
+      "sources": [
+        "S1: Sheet 'Sleðasvæði' row 3 (A3:C3), retrieved_at 2026-12-12"
+      ],
+      "evidence_status": "REPORTED_UNVERIFIED",
+      "confidence": "LOW",
+      "last_verified_at": null,
+      "missing_evidence": [
+        "No independent confirmation of use, role, geometry, or access rights beyond the Sheet's own self-reported entry."
+      ]
+    },
+    {
+      "id": "SV-03",
+      "name": "Hrafntinnusker",
+      "region": "Fjallabak",
+      "sheet_reference": "Sheet 'Sleðasvæði' row 4 (A4:C4)",
+      "entity_role": "AREA",
+      "geometry_type": "NONE",
+      "geometry": null,
+      "pin_represents": "UNKNOWN",
+      "sources": [
+        "S1: Sheet 'Sleðasvæði' row 4 (A4:C4), retrieved_at 2026-12-12",
+        "S2: 484-research-report.md, phase 2 name list (line ~16), retrieved_at 2026-12-12"
+      ],
+      "evidence_status": "REPORTED_UNVERIFIED",
+      "confidence": "LOW",
+      "last_verified_at": null,
+      "missing_evidence": [
+        "Publicly known as a Ferðafélag Íslands hut location (per issue #484's own cited link), but that external fact was not independently re-verified in this round and does not by itself establish entity_role here (G5/D3: a mention elsewhere doesn't convert a reported Sheet entry into SOURCE_BACKED).",
+        "No geometry, no confirmed snowmobile-specific use/role, no access-rights status."
+      ]
+    },
+    {
+      "id": "SV-04",
+      "name": "Dalakofi",
+      "region": "Fjallabak",
+      "sheet_reference": "Sheet 'Sleðasvæði' row 5 (A5:C5)",
+      "entity_role": "AREA",
+      "geometry_type": "NONE",
+      "geometry": null,
+      "pin_represents": "UNKNOWN",
+      "sources": [
+        "S1: Sheet 'Sleðasvæði' row 5 (A5:C5), retrieved_at 2026-12-12",
+        "S2: 484-research-report.md, phase 2 name list (line ~16), retrieved_at 2026-12-12"
+      ],
+      "evidence_status": "REPORTED_UNVERIFIED",
+      "confidence": "LOW",
+      "last_verified_at": null,
+      "missing_evidence": [
+        "No independent confirmation of use, role, geometry, or access rights beyond the Sheet's own self-reported entry and an unverified name mention in the research report."
+      ]
+    },
+    {
+      "id": "SV-05",
+      "name": "Torfajökulsaskja",
+      "region": "Fjallabak",
+      "sheet_reference": "Sheet 'Sleðasvæði' row 6 (A6:C6)",
+      "entity_role": "AREA",
+      "geometry_type": "NONE",
+      "geometry": null,
+      "pin_represents": "UNKNOWN",
+      "sources": [
+        "S1: Sheet 'Sleðasvæði' row 6 (A6:C6), retrieved_at 2026-12-12"
+      ],
+      "evidence_status": "REPORTED_UNVERIFIED",
+      "confidence": "LOW",
+      "last_verified_at": null,
+      "missing_evidence": [
+        "The research report (S2) separately mentions 'Torfajökull' in its name list — kept as a DISTINCT, non-merged name here per the approved prompt's explicit warning that Torfajökull and Torfajökulsaskja are not automatically the same entity; no source in this extract confirms they refer to the same place.",
+        "No geometry, no confirmed use/role, no access-rights status."
+      ]
+    },
+    {
+      "id": "SV-06",
+      "name": "Álftavatn",
+      "region": "Fjallabak",
+      "sheet_reference": "Sheet 'Sleðasvæði' row 7 (A7:C7)",
+      "entity_role": "AREA",
+      "geometry_type": "NONE",
+      "geometry": null,
+      "pin_represents": "UNKNOWN",
+      "sources": [
+        "S1: Sheet 'Sleðasvæði' row 7 (A7:C7), retrieved_at 2026-12-12"
+      ],
+      "evidence_status": "REPORTED_UNVERIFIED",
+      "confidence": "LOW",
+      "last_verified_at": null,
+      "missing_evidence": [
+        "No independent confirmation of use, role, geometry, or access rights beyond the Sheet's own self-reported entry."
+      ]
+    },
+    {
+      "id": "SV-07",
+      "name": "Hvanngil",
+      "region": "Fjallabak",
+      "sheet_reference": "Sheet 'Sleðasvæði' row 8 (A8:C8)",
+      "entity_role": "AREA",
+      "geometry_type": "NONE",
+      "geometry": null,
+      "pin_represents": "UNKNOWN",
+      "sources": [
+        "S1: Sheet 'Sleðasvæði' row 8 (A8:C8), retrieved_at 2026-12-12"
+      ],
+      "evidence_status": "REPORTED_UNVERIFIED",
+      "confidence": "LOW",
+      "last_verified_at": null,
+      "missing_evidence": [
+        "No independent confirmation of use, role, geometry, or access rights beyond the Sheet's own self-reported entry."
+      ]
+    },
+    {
+      "id": "SV-08",
+      "name": "Rauðaskál",
+      "region": "Fjallabak",
+      "sheet_reference": "Sheet 'Sleðasvæði' row 9 (A9:C9)",
+      "entity_role": "AREA",
+      "geometry_type": "NONE",
+      "geometry": null,
+      "pin_represents": "UNKNOWN",
+      "sources": [
+        "S1: Sheet 'Sleðasvæði' row 9 (A9:C9), retrieved_at 2026-12-12",
+        "S2: 484-research-report.md, phase 2 name list and phase 4 approach/webcam notes (lines ~16, ~21-22), retrieved_at 2026-12-12",
+        "S5: 484-sources.md references an LÍV webcam URL for this name (line ~79) — URL not opened this round"
+      ],
+      "evidence_status": "REPORTED_UNVERIFIED",
+      "confidence": "LOW",
+      "last_verified_at": null,
+      "missing_evidence": [
+        "Research report mentions this as part of an approach-point hypothesis (Dómadalsafleggjari/F225 corridor) and a webcam reference, but both are prior, unverified hypotheses, not confirmed unload/weather-point roles.",
+        "No geometry, no confirmed current access conditions, no publication rights for any associated raw data."
+      ]
+    },
+    {
+      "id": "SV-09",
+      "name": "Kerlingarfjöll",
+      "region": "Miðhálendi",
+      "sheet_reference": "Sheet 'Sleðasvæði' row 10 (A10:C10)",
+      "entity_role": "AREA",
+      "geometry_type": "NONE",
+      "geometry": null,
+      "pin_represents": "UNKNOWN",
+      "sources": [
+        "S1: Sheet 'Sleðasvæði' row 10 (A10:C10), retrieved_at 2026-12-12"
+      ],
+      "evidence_status": "REPORTED_UNVERIFIED",
+      "confidence": "LOW",
+      "last_verified_at": null,
+      "missing_evidence": [
+        "No independent confirmation of use, role, geometry, or access rights beyond the Sheet's own self-reported entry."
+      ]
+    },
+    {
+      "id": "SV-10",
+      "name": "Laugafell",
+      "region": "Miðhálendi",
+      "sheet_reference": "Sheet 'Sleðasvæði' row 11 (A11:C11)",
+      "entity_role": "AREA",
+      "geometry_type": "NONE",
+      "geometry": null,
+      "pin_represents": "UNKNOWN",
+      "sources": [
+        "S1: Sheet 'Sleðasvæði' row 11 (A11:C11), retrieved_at 2026-12-12"
+      ],
+      "evidence_status": "REPORTED_UNVERIFIED",
+      "confidence": "LOW",
+      "last_verified_at": null,
+      "missing_evidence": [
+        "No independent confirmation of use, role, geometry, or access rights beyond the Sheet's own self-reported entry."
+      ]
+    },
+    {
+      "id": "SV-11",
+      "name": "Hveravellir",
+      "region": "Miðhálendi",
+      "sheet_reference": "Sheet 'Sleðasvæði' row 12 (A12:C12)",
+      "entity_role": "AREA",
+      "geometry_type": "NONE",
+      "geometry": null,
+      "pin_represents": "UNKNOWN",
+      "sources": [
+        "S1: Sheet 'Sleðasvæði' row 12 (A12:C12), retrieved_at 2026-12-12"
+      ],
+      "evidence_status": "REPORTED_UNVERIFIED",
+      "confidence": "LOW",
+      "last_verified_at": null,
+      "missing_evidence": [
+        "No independent confirmation of use, role, geometry, or access rights beyond the Sheet's own self-reported entry."
+      ]
+    },
+    {
+      "id": "SV-12",
+      "name": "Setrið",
+      "region": "Miðhálendi",
+      "sheet_reference": "Sheet 'Sleðasvæði' row 13 (A13:C13)",
+      "entity_role": "AREA",
+      "geometry_type": "NONE",
+      "geometry": null,
+      "pin_represents": "UNKNOWN",
+      "sources": [
+        "S1: Sheet 'Sleðasvæði' row 13 (A13:C13), retrieved_at 2026-12-12"
+      ],
+      "evidence_status": "REPORTED_UNVERIFIED",
+      "confidence": "LOW",
+      "last_verified_at": null,
+      "missing_evidence": [
+        "No independent confirmation of use, role, geometry, or access rights beyond the Sheet's own self-reported entry."
+      ]
+    },
+    {
+      "id": "SV-13",
+      "name": "Veiðivötn",
+      "region": "Miðhálendi",
+      "sheet_reference": "Sheet 'Sleðasvæði' row 14 (A14:C14)",
+      "entity_role": "AREA",
+      "geometry_type": "NONE",
+      "geometry": null,
+      "pin_represents": "UNKNOWN",
+      "sources": [
+        "S1: Sheet 'Sleðasvæði' row 14 (A14:C14), retrieved_at 2026-12-12"
+      ],
+      "evidence_status": "REPORTED_UNVERIFIED",
+      "confidence": "LOW",
+      "last_verified_at": null,
+      "missing_evidence": [
+        "No independent confirmation of use, role, geometry, or access rights beyond the Sheet's own self-reported entry."
+      ]
+    },
+    {
+      "id": "SV-14",
+      "name": "Geldingafell",
+      "region": "Miðhálendi",
+      "sheet_reference": "Sheet 'Sleðasvæði' row 15 (A15:C15)",
+      "entity_role": "AREA",
+      "geometry_type": "NONE",
+      "geometry": null,
+      "pin_represents": "UNKNOWN",
+      "sources": [
+        "S1: Sheet 'Sleðasvæði' row 15 (A15:C15), retrieved_at 2026-12-12"
+      ],
+      "evidence_status": "REPORTED_UNVERIFIED",
+      "confidence": "LOW",
+      "last_verified_at": null,
+      "missing_evidence": [
+        "No independent confirmation of use, role, geometry, or access rights beyond the Sheet's own self-reported entry."
+      ]
+    },
+    {
+      "id": "SV-15",
+      "name": "Mývatn",
+      "region": "Norðurland",
+      "sheet_reference": "Sheet 'Sleðasvæði' row 16 (A16:C16)",
+      "entity_role": "AREA",
+      "geometry_type": "NONE",
+      "geometry": null,
+      "pin_represents": "UNKNOWN",
+      "sources": [
+        "S1: Sheet 'Sleðasvæði' row 16 (A16:C16), retrieved_at 2026-12-12"
+      ],
+      "evidence_status": "REPORTED_UNVERIFIED",
+      "confidence": "LOW",
+      "last_verified_at": null,
+      "missing_evidence": [
+        "No independent confirmation of use, role, geometry, or access rights beyond the Sheet's own self-reported entry."
+      ]
+    },
+    {
+      "id": "SV-16",
+      "name": "Grenivík",
+      "region": "Norðurland",
+      "sheet_reference": "Sheet 'Sleðasvæði' row 17 (A17:C17)",
+      "entity_role": "AREA",
+      "geometry_type": "NONE",
+      "geometry": null,
+      "pin_represents": "UNKNOWN",
+      "sources": [
+        "S1: Sheet 'Sleðasvæði' row 17 (A17:C17), retrieved_at 2026-12-12"
+      ],
+      "evidence_status": "REPORTED_UNVERIFIED",
+      "confidence": "LOW",
+      "last_verified_at": null,
+      "missing_evidence": [
+        "No independent confirmation of use, role, geometry, or access rights beyond the Sheet's own self-reported entry."
+      ]
+    },
+    {
+      "id": "SV-17",
+      "name": "Glerárdalur / Lambi",
+      "region": "Norðurland",
+      "sheet_reference": "Sheet 'Sleðasvæði' row 18 (A18:C18)",
+      "entity_role": "AREA",
+      "geometry_type": "NONE",
+      "geometry": null,
+      "pin_represents": "UNKNOWN",
+      "aliases": ["Glerárdalur/Lambi"],
+      "sources": [
+        "S1: Sheet 'Sleðasvæði' row 18 (A18:C18), retrieved_at 2026-12-12"
+      ],
+      "evidence_status": "REPORTED_UNVERIFIED",
+      "confidence": "LOW",
+      "last_verified_at": null,
+      "missing_evidence": [
+        "Naming note (not a discrepancy in referent): the Sheet's original name has spaces around the slash ('Glerárdalur / Lambi'); the original GitHub issue #484 list uses the compact form without spaces ('Glerárdalur/Lambi'). Both are recorded here as the same candidate — the compact form kept under 'aliases' — not merged with any other place.",
+        "No independent confirmation of use, role, geometry, or access rights."
+      ]
+    },
+    {
+      "id": "SV-18",
+      "name": "Trölli",
+      "region": "Norðurland",
+      "sheet_reference": "Sheet 'Sleðasvæði' row 19 (A19:C19)",
+      "entity_role": "AREA",
+      "geometry_type": "NONE",
+      "geometry": null,
+      "pin_represents": "UNKNOWN",
+      "sources": [
+        "S1: Sheet 'Sleðasvæði' row 19 (A19:C19), retrieved_at 2026-12-12"
+      ],
+      "evidence_status": "REPORTED_UNVERIFIED",
+      "confidence": "LOW",
+      "last_verified_at": null,
+      "missing_evidence": [
+        "No independent confirmation of use, role, geometry, or access rights beyond the Sheet's own self-reported entry."
+      ]
+    },
+    {
+      "id": "SV-19",
+      "name": "Kaldbakur",
+      "region": "Norðurland",
+      "sheet_reference": "Sheet 'Sleðasvæði' row 20 (A20:C20)",
+      "entity_role": "AREA",
+      "geometry_type": "NONE",
+      "geometry": null,
+      "pin_represents": "UNKNOWN",
+      "sources": [
+        "S1: Sheet 'Sleðasvæði' row 20 (A20:C20), retrieved_at 2026-12-12"
+      ],
+      "evidence_status": "REPORTED_UNVERIFIED",
+      "confidence": "LOW",
+      "last_verified_at": null,
+      "missing_evidence": [
+        "No independent confirmation of use, role, geometry, or access rights beyond the Sheet's own self-reported entry."
+      ]
+    },
+    {
+      "id": "SV-20",
+      "name": "Mýrdalsjökull",
+      "region": "Annað",
+      "sheet_reference": "Sheet 'Sleðasvæði' row 21 (A21:C21)",
+      "entity_role": "AREA",
+      "geometry_type": "NONE",
+      "geometry": null,
+      "pin_represents": "UNKNOWN",
+      "sources": [
+        "S1: Sheet 'Sleðasvæði' row 21 (A21:C21), retrieved_at 2026-12-12",
+        "S2: 484-research-report.md, phase 2 name list (line ~16), retrieved_at 2026-12-12"
+      ],
+      "evidence_status": "REPORTED_UNVERIFIED",
+      "confidence": "LOW",
+      "last_verified_at": null,
+      "missing_evidence": [
+        "Explicitly NOT part of the narrow Fjallabak test area per the GitHub issue's own instruction and the approved prompt (G/D notes) — recorded here as its own 'Annað' (other) region candidate, not folded into the Fjallabak shortlist in cc-report.md.",
+        "No independent confirmation of use, role, geometry, or access rights."
+      ]
+    },
+    {
+      "id": "SV-21",
+      "name": "Kverkfjöll",
+      "region": "Annað",
+      "sheet_reference": "Sheet 'Sleðasvæði' row 22 (A22:C22)",
+      "entity_role": "AREA",
+      "geometry_type": "NONE",
+      "geometry": null,
+      "pin_represents": "UNKNOWN",
+      "sources": [
+        "S1: Sheet 'Sleðasvæði' row 22 (A22:C22), retrieved_at 2026-12-12"
+      ],
+      "evidence_status": "REPORTED_UNVERIFIED",
+      "confidence": "LOW",
+      "last_verified_at": null,
+      "missing_evidence": [
+        "No independent confirmation of use, role, geometry, or access rights beyond the Sheet's own self-reported entry."
+      ]
+    }
+  ]
+}
