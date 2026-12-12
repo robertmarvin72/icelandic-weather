@@ -1,24 +1,37 @@
 # Current AI Task
 
-Task: ticket-484-fb-point-mapping
+Task: ticket-484-csv-gpx-crs
 Stage: CLOSED
 
 Task directory:
-docs/ai/tasks/ticket-484/fb-point-mapping/
+docs/ai/tasks/ticket-484/csv-gpx-crs/
 
 Prompt review:
-docs/ai/tasks/ticket-484/fb-point-mapping/prompt-review.md
+docs/ai/tasks/ticket-484/csv-gpx-crs/prompt-review.md
 
 Approved prompt:
-docs/ai/tasks/ticket-484/fb-point-mapping/approved-prompt-v1.md
+docs/ai/tasks/ticket-484/csv-gpx-crs/approved-prompt-v1.md
 
 CC report:
-docs/ai/tasks/ticket-484/fb-point-mapping/cc-report.md
+docs/ai/tasks/ticket-484/csv-gpx-crs/cc-report.md
 
 Result review:
-docs/ai/tasks/ticket-484/fb-point-mapping/result-review.md
+docs/ai/tasks/ticket-484/csv-gpx-crs/result-review.md
 
 ## Current handoff
+
+2026-12-12: Ripley PASS. Sjalfstaed Decimal/iterparse endurkeyrsla: allir 10 FB-punktar 0 exact/1 rounding-compatible match hver/0 jadar, ele ser rounding-compatible, CSV/GPX-hash stemma og obreyttir. CRS WGS84-tugagradutulkun leyst med GPX/námundunarfyrirvara fyrir thessa tiu, ekki maeling/vottad framleidsluaett; lodrett datum ekki stadfest (DoD-texti leidrettur). CURRENT CLOSED; naesta efnislega skref FB-vidmidavorpun, ekki hafid her. #484 PARTIAL/opinn, #507 ekki heimilad; ekkert Git/Drive/GitHub-skrif.
+
+2026-12-12: CC_COMPLETE. CSV<->GPX samanburdur: COMPLETE; CRS leyst MED fyrirvara fyrir alla tiu punkta. Hashar endurstadfestir ofbreyttir fyrir/eftir: points.csv 604 baeti/8dd37726..., frumafrit (1).gpx 28.666.694 baeti/95356d9b... (hitt afritid sama hash -- D2, ekki ohad stadfesting, ekki opnad). GPX-rot stadfest {topografix.com/GPX/1/1}gpx version 1.1 (vidurkennt form), fyrstu 4096 baeti engin DOCTYPE/ENTITY (D4). Ein straumkeyrsla (iterparse) bar 10 CSV-punkta vid alla ~200.900 GPX-punkta: EXACT reynt fyrst (Decimal-jafngildi, mismunandi nulla-fjoldi ekki munur -- stadfest med tilbunum ONON-raunhnitum fyrst), fallback-vikmork D1 reiknud einu sinni (CSV lat/lon bæði 5 tugastafir -> 0.5x10^-5 grädur), D3 bædi lat OG lon a sama punkti. NIDURSTADA: 0 EXACT, 10/10 ROUNDING_COMPATIBLE, hvert med NAKVAEMLEGA 1 samsvorun (ekki 0, ekki >50), 0 tvirædisjadar. Hæd (ele) a somu somsvorudu punktum: einnig rounding-compatible (ekki exact) fyrir alla tiu -- sér nidurstada, leysir ekki CRS ein og sér. Ytri vidmid: Topografix GPX 1.1 stadallysing (www.topografix.com/GPX/1/1/, lesid 2026-12-12): latitudeType/longitudeType = "Decimal degrees, WGS84 datum"; "all coordinates are relative to the WGS84 datum". Thetta er FORM-samningur GPX, EKKI sjalfstaed mæling eda stadfesting a framleidsluadferd. Sannprofun: samhljoda profanir med tilbunum gildum (exact/mismunandi nulla/rounding-jadar/missamraemi) allar reettar; sjalfstaett endurtekid FB-01 med SERSTAKRI adferd (regex-linuleit i stad ElementTree) -- sama nidurstada (0 exact, 1 rounding), ekki bara endurkeyrsla sama kodans. Tiu linur stadfestar, engin tvitekin/vantandi. Hvorki hnit, hra-radir, track-nofn/index ne timastimplar i skyrslu -- adeins labels/taeljur. Eigin skript skrifud/keyrd/eydd ur scratch, ENGIN afleida vistud a disk. git diff --check hreint. Ekkert stadaval/vedurkall/GIS/outreach/Drive/app/Git-adgerd; hvorugri inntaksskra breytt. #484 afram PARTIAL (vorpun/stadaval/vedurprofun ennthá okeyrd), #507 ekki heimilad. Naest Jonesy result-review og Ripley lokamat.
+
+2026-12-12: CC_IN_PROGRESS. CSV<->GPX samanburdur (csv-gpx-crs) hafinn samkvaemt approved-prompt-v1.md: eitt stadbundid samanburdarskref i minni (exact fyrst, fost rounding-fallback D1, tvo GPX-afrit hosud D2, punkta- samsvorun bædi lat/lon D3, XML-oryggisathugun D4). Engin hnit/raw-radir/track-innihald i output. Ekkert vedur/app/Drive/Git-adgerd.
+
+
+2026-12-12: Jonesy APPROVED umferd 1. Ripley gaf ut csv-gpx-crs/approved-prompt-v1 med D1-D4/R5: exact fyrst, fast rounding-fallback, samstaett lat/lon-match, afrita-hash, XML/minnisreglur og CRS-med-fyrirvara. CURRENT READY_FOR_CC; CC a naesta leik med Prompt approved. Engin CSV/GPX-samanburdarkeyrsla eda Git/Drive/GitHub-adgerd her; #484 PARTIAL, #507 ekki heimilad.
+
+
+2026-12-12: Eigandi hefur committad lesgatt og oskar prompts fyrir stadbundinn points.csv/GPX samanburd til CRS-upplausnar. Ripley stadfesti tilvist/staerd tveggja nafngreindra Tread-afrita i Downloads (engin innihaldsgreining) og fann Topografix GPX-stadallysingu. PROMPT_REVIEW; Jonesy a naesta leik. Prompt krefst Decimal exact/afmarkads rounding-samanburdar, engin raw-output, ekki GPX-heildargreining/stadavorpun/vedurkeyrsla. #484 PARTIAL, #507 ekki heimilad; ekkert stage/commit/push/Drive/GitHub her.
+
 
 2026-12-12: Ripley PASS fyrir lesgatt/UNKNOWN-leid; sjalfstaed CSV-athugun i minni stadfesti staerd/hash/schema/10 einstok ID/endanleika/almenn bil, engin hnit-output. Skyrslutafla 10 UNKNOWN, git diff --check PASS. CURRENT CLOSED fyrir lesgatt; FB-vorpun afram BLOCKED vegna CRS, #484 PARTIAL/opinn og #507 ekki heimilad. Engin ny lota/leit/Git/Drive/GitHub-adgerd.
 
