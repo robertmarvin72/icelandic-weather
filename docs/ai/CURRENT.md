@@ -1,24 +1,37 @@
 # Current AI Task
 
-Task: ticket-484-fjallabak-rules
+Task: ticket-484-fjallabak-point-selection
 Stage: CLOSED
 
 Task directory:
-docs/ai/tasks/ticket-484/fjallabak-rules/
+docs/ai/tasks/ticket-484/fjallabak-point-selection/
 
 Prompt review:
-docs/ai/tasks/ticket-484/fjallabak-rules/prompt-review.md
+docs/ai/tasks/ticket-484/fjallabak-point-selection/prompt-review.md
 
 Approved prompt:
-docs/ai/tasks/ticket-484/fjallabak-rules/approved-prompt-v1.md
+docs/ai/tasks/ticket-484/fjallabak-point-selection/approved-prompt-v1.md
 
 CC report:
-docs/ai/tasks/ticket-484/fjallabak-rules/cc-report.md
+docs/ai/tasks/ticket-484/fjallabak-point-selection/cc-report.md
 
 Result review:
-docs/ai/tasks/ticket-484/fjallabak-rules/result-review.md
+docs/ai/tasks/ticket-484/fjallabak-point-selection/result-review.md
 
 ## Current handoff
+
+2026-12-12: Ripley PASS fyrir A-stadaval, B afram BLOCKED (G1). N1-N4 leidrett beint i cc-report; tvaer FI-skalafrumheimildir enduropnadar sjalfstaett, adrar athuganir eignadar Jonesy/CC. Fimm skala-/vidmidunarheiti sem rannsoknarlisti, engin stadfest sledanotkun/adkoma/FB-punktar. CURRENT CLOSED fyrir lotuna. Heildar #484 PARTIAL/opinn, #507 ekki heimilad. Naesta efnislega skref tharfnast raun-FB-inputs eda serstakrar eigandaakvordunar um annad punktaval, engin ny sjalfvirk leitarlota. Ekkert stage/commit/push/Drive/GitHub.
+
+2026-12-12: CC_COMPLETE. Stadaval/FB-tenging: A COMPLETE, B BLOCKED (ekki framkvaemt, eins og fyrirskipad). 5/8 Fjallabaksheiti (Landmannalaugar, Hrafntinnusker, Alftavatn, Hvanngil, Landmannahellir) fa NAME_SUPPORTED medgögn (FI-skalapage per nafn + UST-baeklingur), m.a. "Landmannalaugar eru hluti af Fridlandi ad Fjallabaki" (endurstadfest tvisvar). Torfajokulsaskja og Raudaskal endurnyta adur-stadfestar heimildir (fjallabak-rules/parent) -- enginn nyr fetch. Dalakofi EKKI studd thessa lotu (adeins leitarbrot, ekki opnud frumheimild) -- skrad UNKNOWN, ekki thvingad inn. 7/8 heimildir + 2/3 leitir notadar. Oll FB-01..FB-10 skrad unmapped/UNKNOWN, sameiginleg input-hindrun (G1) -- ekkert computad, ekkert GPX/points.csv-leit. Ein map-legend/hnita-blanda i UST-baeklingi VISVITANDI EKKI lesin frekar (D1). Rannsoknarlisti-tillaga fyrir naestu vedurprofun: 5 NAME_SUPPORTED stadir, skyrt EKKI samthykktur vorustadalisti. research-seed.json OBREYTT. git diff --check hreint, mynsturleit (hnit/gradur-minuta/netfang) hrein, eigin scratch-skrar eyddar. Ekkert Drive/vedur/app/Git-adgerd. #484 afram PARTIAL, #507 ekki heimilad. Naest Jonesy result-review og Ripley lokamat.
+
+2026-12-12: CC_IN_PROGRESS. Stadaval/FB-tenging (fjallabak-point-selection) hafid samkvaemt approved-prompt-v1.md: A heimilad (heimildastutt stadaval fyrir 8 Fjallabaksheiti seedsins), B BLOCKED/OVIRKT (ekkert points.csv/GPX/Drive-leit). <=8 heimildir + <=3 leitir, D3 nakvaem tilvitnun (<=125 stafir) fyrir hverja fullyrdingu. Ekkert vedur/app/Drive/Git-adgerd.
+
+
+2026-12-12: Jonesy APPROVED umferd 1. Ripley gaf ut fjallabak-point-selection/approved-prompt-v1.md med G1/D1-D4: A heimilad fyrir atta seed-heiti, B BLOCKED vegna vantaðrar nakvaemrar einkageymdrar FB-input-slodar. Engin Drive/skraaleit eda endurgerd FB-ID; 8 heimildir/3 leitir, nakvaemar tilvisanir og stutt sonnunar-brot. CURRENT READY_FOR_CC; naest CC med Prompt approved. #484 afram PARTIAL, #507 ekki heimilad; ekkert stage/commit/push/Drive/GitHub her.
+
+
+2026-12-12: Eigandi hefur committad reglulotuna og oskar prompts fyrir stadaval og FB-punktavorpun. Ripley utbyr afmarkad prompt A (heimildastutt stadaval) / B (vorpun adeins med raunverulegu FB-input), PROMPT_REVIEW. points.csv hefur ekki fundist; adgangshlid skilgreind fyrir approved prompt, engin endurgerd FB-ID/hnita ur minni/GPX. Jonesy a naesta leik. Engin rannsoknarkeyrsla/input-sokn, Git/Drive/GitHub-skrif eda vedurkeyrsla her. #484 afram PARTIAL, #507 ekki heimilad.
+
 
 2026-12-12: Ripley PASS fyrir fjallabak-rules eftir beinar E1-E3 skjalaleidrettingar. Regla 9 og adgerdaaaetlun endurlesin sjalfstaett; megin-aaetlun gat ekki opnast hja Ripley, texti/sidur afram eignud Jonesy/CC. Onakvaemar R5-stadfestingar afturkalladar, adkomu-framkvaemd/hnitaskrar-upplysingar UNKNOWN. CURRENT CLOSED fyrir thessa lotu; heildar #484 PARTIAL/opinn og #507 ekki heimilad. Ekkert stage/commit/push/deploy/Drive-write/GitHub.
 
