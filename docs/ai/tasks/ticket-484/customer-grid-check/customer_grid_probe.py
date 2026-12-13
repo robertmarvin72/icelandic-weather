@@ -190,12 +190,37 @@ def read_limited(response):
     return b"".join(chunks)
 
 
+def classify_http_error(response):
+    """Read bounded error JSON in memory; return only fixed labels, never text."""
+    try:
+        data = json.loads(read_limited(response))
+        reason = data.get("reason", "") if isinstance(data, dict) else ""
+        if not isinstance(reason, str):
+            return "unknown"
+        reason = reason.lower()
+        key_phrases = ("invalid api key", "invalid api-key", "invalid apikey",
+                       "api key is invalid", "apikey is invalid", "api key not valid",
+                       "missing api key", "api key is required", "apikey is required",
+                       "api key not found", "api key expired", "api key disabled")
+        if any(phrase in reason for phrase in key_phrases):
+            return "api_key_rejected"
+        if any(word in reason for word in ("subscription", "pricing plan", "upgrade your plan")):
+            return "subscription_or_plan_rejected"
+        if any(word in reason for word in ("rate limit", "limit exceeded", "quota exceeded")):
+            return "quota_or_rate_limit"
+        if any(word in reason for word in ("invalid parameter", "invalid variable", "cannot initialize", "not a valid", "out of range", "must be", "not supported")):
+            return "request_parameter_rejected"
+    except Exception:
+        pass
+    return "unknown"
+
+
 def _clean_key(raw):
     """Outer whitespace trimmed only; reject internal whitespace, control
     chars, or non-ASCII without revealing the value, length, or any part
     of it."""
     trimmed = raw.strip(" \t")
-    if not trimmed:
+    if not trimmed or any(ch in trimmed for ch in (chr(34), chr(39))):
         return None
     if any(unicodedata.category(ch).startswith("C") for ch in trimmed):
         return None
@@ -226,7 +251,7 @@ def prompt_for_key():
     return a
 
 
-def run(path, live=False, prompt_key=False, marker_path=None, output_path=None, opener=None):
+def run(path, live=False, prompt_key=False, marker_path=None, output_path=None, opener=None, diagnose=False):
     # marker_path/output_path default to the real, fixed, script-relative
     # locations (D1) — tests must pass their own temporary paths instead of
     # relying on these defaults, so a test run can never create, collide
@@ -242,6 +267,9 @@ def run(path, live=False, prompt_key=False, marker_path=None, output_path=None, 
         return dict(result, verdict="BLOCKED", error_class="input_validation")
     if not live or not prompt_key:
         return dict(result, verdict="DRY_RUN", input_valid=True, variables=len(UNITS))
+
+    if marker_path.exists() or output_path.exists():
+        return dict(result, verdict="BLOCKED", error_class="marker_already_present")
 
     key = prompt_for_key()
     if key is None:
@@ -288,6 +316,9 @@ def run(path, live=False, prompt_key=False, marker_path=None, output_path=None, 
                 final["utc_day_changed"] = started.date() != ended.date()
         except urllib.error.HTTPError as exc:
             final.update(verdict="FAIL", error_class="http_error", http_status=exc.code)
+            if diagnose:
+                final["provider_error_category"] = classify_http_error(exc)
+            exc.close()
         except Exception as exc:
             final.update(verdict="FAIL", error_class=(
                 "response_validation" if isinstance(exc, ValueError) else "network_timeout_or_analysis"
@@ -337,6 +368,7 @@ class _FakeOpener:
 
 
 def self_test():
+    original_artifacts = {p: p.read_bytes() if p.exists() else None for p in (MARKER_PATH, OUTPUT_PATH)}
     day = datetime(2026, 1, 10, tzinfo=timezone.utc)
     good = {"utc_offset_seconds": 0, "hourly": {"time": expected_times(day)},
             "hourly_units": dict(UNITS), "latitude": 63.5, "longitude": -19.0,
@@ -426,14 +458,16 @@ def self_test():
         real_isatty = sys.stdin.isatty
         sys.stdin.isatty = lambda: False
         try:
-            blocked = run(real_csv, live=True, prompt_key=True)
+            with tempfile.TemporaryDirectory() as gate_tmp:
+                blocked = run(real_csv, live=True, prompt_key=True,
+                              marker_path=Path(gate_tmp)/"m", output_path=Path(gate_tmp)/"o")
         finally:
             sys.stdin.isatty = real_isatty
         assert blocked["verdict"] == "BLOCKED"
         assert blocked["error_class"] == "key_gate_not_satisfied"
         assert blocked["calls"] == 0
-        assert not MARKER_PATH.exists(), "self-test must never create the real live marker"
-        assert not OUTPUT_PATH.exists(), "self-test must never create the real live output file"
+        assert (MARKER_PATH.read_bytes() if MARKER_PATH.exists() else None) == original_artifacts[MARKER_PATH]
+        assert (OUTPUT_PATH.read_bytes() if OUTPUT_PATH.exists() else None) == original_artifacts[OUTPUT_PATH]
 
         # D1's exclusive-create marker refusal, exercised end-to-end against
         # a temporary test-only marker/output path — never the real
@@ -456,13 +490,12 @@ def self_test():
                                 marker_path=test_marker, output_path=test_output)
             finally:
                 globals()["prompt_for_key"] = real_prompt_for_key
-            assert len(fake_key_calls) == 1, "marker check must happen after the key gate, not before"
+            assert len(fake_key_calls) == 0, "existing marker must refuse before asking for key"
             assert collided["verdict"] == "BLOCKED"
             assert collided["error_class"] == "marker_already_present"
             assert collided["calls"] == 0
             assert not test_output.exists(), "a marker collision must never write/overwrite the output summary"
-        assert not MARKER_PATH.exists() and not OUTPUT_PATH.exists(), \
-            "marker-collision test must never touch the real live marker/output paths"
+        assert all((p.read_bytes() if p.exists() else None) == v for p, v in original_artifacts.items())
 
         # Fake-transport branches (D1's own requirement) — each gets its own
         # fresh temp marker/output path (a successful marker-create in one
@@ -526,8 +559,7 @@ def self_test():
             assert "apikey" not in dumped and "synthetic-test-value-not-a-real-key" not in dumped
             assert "63.5" not in dumped and "-19.0" not in dumped and "1105" not in dumped
 
-        assert not MARKER_PATH.exists() and not OUTPUT_PATH.exists(), \
-            "fake-transport tests must never touch the real live marker/output paths"
+        assert all((p.read_bytes() if p.exists() else None) == v for p, v in original_artifacts.items())
     else:
         # Honest UNKNOWN rather than a false PASS if the real input isn't
         # reachable in this environment — the nonexistent-path assertions
@@ -543,9 +575,16 @@ if __name__ == "__main__":
     parser.add_argument("--live", action="store_true")
     parser.add_argument("--prompt-key", action="store_true")
     parser.add_argument("--self-test", action="store_true")
+    parser.add_argument("--diagnose-400", action="store_true",
+                        help="One separately guarded diagnostic attempt; fixed error category only")
     args = parser.parse_args()
     try:
-        output = self_test() if args.self_test else run(args.input, args.live, args.prompt_key)
+        if args.diagnose_400:
+            output = run(args.input, args.live, args.prompt_key,
+                         marker_path=SCRIPT_DIR / "customer-diagnostic-sent.marker",
+                         output_path=SCRIPT_DIR / "customer-diagnostic-output.json", diagnose=True)
+        else:
+            output = self_test() if args.self_test else run(args.input, args.live, args.prompt_key)
         print(json.dumps(output, ensure_ascii=True))
     except Exception:
         print(json.dumps({"verdict": "FAIL", "error_class": "local_check"}))

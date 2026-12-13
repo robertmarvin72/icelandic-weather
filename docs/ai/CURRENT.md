@@ -1,7 +1,7 @@
 # Current AI Task
 
 Task: ticket-484-customer-grid-check
-Stage: BLOCKED
+Stage: CLOSED
 
 Task directory:
 docs/ai/tasks/ticket-484/customer-grid-check/
@@ -13,12 +13,22 @@ Approved prompt:
 docs/ai/tasks/ticket-484/customer-grid-check/approved-prompt-v1.md
 
 CC report:
-docs/ai/tasks/ticket-484/customer-grid-check/cc-report.md
+docs/ai/tasks/ticket-484/customer-grid-check/http400-diagnosis.md
 
 Result review:
-docs/ai/tasks/ticket-484/customer-grid-check/result-review.md
+docs/ai/tasks/ticket-484/customer-grid-check/result-review-diagnostic.md
 
 ## Current handoff
+
+2026-12-13: Ripley PASS/CLOSED eftir Jonesy diagnostic PASS. Customer FB-07 HTTP200, coverage 168x11/1848 valid, metadata COMPLETE; weather representativeness UNVERIFIED. Eigandi staðfesti fyrri rangan lykil (owner-confirmed explanation, ekki sjálfstæð forensic sönnun). Heild customer-kalla 2 (400+200), fyrra public 1 aðskilið; merki/output varðveitt, engin fleiri köll. Sjálfstætt unittest 4/4 + self-test PASS/0 network, diff-check PASS. Python cache þegar tracked, ekki stage/afskráð hér. #484 áfram PARTIAL/opinn, #507 ekki heimilað; næst heildarlokamat #484. Ekkert Git/Drive/GitHub-skrif.
+
+2026-12-13: CC_COMPLETE for owner-authorized direct Ripley diagnostic follow-up. Owner live request HTTP200/PASS at 15:17 UTC, 1 new call; sanitized output read/validated on disk. 168 UTC hours, 11 variables/1848 valid values, zero gaps, units correct; horizontal <1km, elevation lower/near_bin_boundary (which boundary not retained). Customer access for this request PASS, metadata COMPLETE, weather representativeness UNVERIFIED. Earlier 400 cause still UNKNOWN; original artifacts preserved. Diagnostic budget consumed, no more calls. Report http400-diagnosis.md; next Jonesy result-review-diagnostic.md then Ripley overall assessment. #484 PARTIAL, #507 not authorized.
+
+2026-12-13: Owner explicitly asks Ripley to diagnose/fix HTTP400. Direct bounded diagnostic implementation (no new review loop): --diagnose-400, distinct permanent marker/output, max 1 additional owner-run FB-07 customer attempt, hidden key twice; fixed provider error categories from bounded memory-only JSON. Original marker/output/prompt preserved. 4 focused offline tests + existing self-test PASS, 0 real calls. Await owner terminal run/result; root cause NOT established. See customer-grid-check/http400-diagnosis.md. No app/config/Git changes. #484 PARTIAL, #507 not authorized.
+
+2026-12-13: Authenticated Open-Meteo read-only follow-up authorized by owner: API Standard Active, period 19 Nov–19 Dec 2026, latest invoice paid; Metrics 42,614 calls this billing period (up to 15min delay). Key listed but not copied/used/regenerated/recorded. Active subscription/account usage confirmed; terminal/Vercel key equality and HTTP400 cause remain unknown. No new weather call/config change/marker reset. Findings appended account-log-check.md; BLOCKED for customer-grid goal, #484 PARTIAL, #507 not authorized.
+
+2026-12-13: Owner-authorized read-only account/log check: Vercel OPEN_METEO_API_KEY listed All Environments (masked); production /api/forecast HTTP200 observed at 15:02:39 UTC, upstream/cache provenance not established. Open-Meteo portal requires owner email/code login; no code requested. Customer key/subscription and HTTP400 cause remain unverified. Findings: customer-grid-check/account-log-check.md. Stage remains BLOCKED; no new weather call/marker reset/secret read/config change/Git operation.
 
 2026-12-13: Ripley lokamat BLOCKED fyrir customer/grid/haed; CC-afhending samthykkt eftir Jonesy PASS og C1 ordalagsleidrettingu. Raunprof FAIL/HTTP400, calls=1, orsok/adgangur ostadfest; engin coverage/grid/haedargreining. Sjalfstaett sanitized-output check og synthetic HTTP400/duplicate-refusal PASS, 0 raunnetkoll; raunmerki/output osnert. Engin sjalfvirk ny lota/kall. Eigandi getur fyrst athugad fyrirliggjandi reikningsstodu/app-logs; ekki framkvaemt her. #484 PARTIAL, #507 ekki heimilad; ekkert Git/Drive/GitHub-skrif.
 2026-12-13: CC_COMPLETE. Customer-profun FB-07 (grid/haed): eigandi keyrdi handskipunina 4x sjalfur. Nakvaemlega 1 raunbeidni send (D1 eins-sendingarmerki virkadi serid rett i 4x endurkeyrslu): 1) BLOCKED/key_gate_not_satisfied, 0 koll (lykilgatt neitadi -- nakvaem astaeda ekki profud frekar, med vilja). 2) HID EINA RAUNSENDING: calls=1, FAIL/http_error, HTTP 400 fra customer-api.open-meteo.com. 3-4) baedar BLOCKED/marker_already_present, 0 koll -- yfirskrifudu EKKI raunnidurstodu. Vardveitt sanitized: customer-probe-sent.marker (adeins UTC-timastimpill) og customer-probe-output.json (engin hnit/lykill/raw/full-URL, lesid og stadfest beint). Engin coverage/grid/haedargreining moguleg (400 gaf engan nytanlegan JSON-bodyhluta). 400 er ekki stadfest sem "lykill rangur" ne "lykill i lagi en annad vandamal" -- greining stodvud med vilja, krefst nys samthykkts prompts. Merkisskra er varanleg thar til ny eigandaakvordun -- thetta scriptinnihald mun neita hverri frekari --live-tilraun. Ekkert retry/raw-leki/key-leki a nokkrum stad. #484 afram PARTIAL (vidskiptaadgangur EKKI stadfestur, ohlikt fyrri opinberri keyrslu), #507 ekki heimilad. Ekkert Git/Drive/GitHub-skrif. Naest Jonesy result-review og Ripley lokamat.
