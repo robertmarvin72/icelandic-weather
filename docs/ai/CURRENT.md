@@ -1,24 +1,32 @@
 # Current AI Task
 
-Task: ticket-507-fjallabak-mvp
+Task: ticket-507-fjallabak-ux-ui
 Stage: CLOSED
 
 Task directory:
-docs/ai/tasks/ticket-507/
+docs/ai/tasks/ticket-507/ux-ui/
 
 Prompt review:
-docs/ai/tasks/ticket-507/prompt-review.md
+docs/ai/tasks/ticket-507/ux-ui/prompt-review.md
 
 Approved prompt:
-docs/ai/tasks/ticket-507/approved-prompt-v2.md
+docs/ai/tasks/ticket-507/ux-ui/approved-prompt-v1.md
 
 CC report:
-docs/ai/tasks/ticket-507/cc-report-time-fix.md
+docs/ai/tasks/ticket-507/ux-ui/cc-report.md
 
 Result review:
-docs/ai/tasks/ticket-507/result-review-time-fix.md
+docs/ai/tasks/ticket-507/ux-ui/result-review.md
 
 ## Current handoff
+2026-12-13: Ripley PASS/CLOSED for ticket-507-fjallabak-ux-ui after Jonesy PASS. Independently reran all six targeted Fjallabak files: 91/91 PASS (19 page + 72 other tests). Corrected cc-report count and map-size evidence wording. Lint/build/browser evidence attributed to CC/Jonesy, not rerun. Owner previously demonstrated real two-point weather; this UX layout verified with synthetic data, no new live calls. Optional findings do not trigger another loop. No stage/commit/push/deploy/Drive/GitHub write; owner controls manual acceptance and Git.
+
+2026-12-13: CC_COMPLETE for ticket-507-fjallabak-ux-ui (approved-prompt-v1.md, J1-J6). Reworked src/pages/FjallabakResearch.jsx (+ its test, + translations.fjallabakResearch.js) ONLY -- hook/data/UTC/masking/auth/endpoint/AppRoutes/vite-plugin untouched (git status confirms). J1: page now wraps every render path (loading/error/main) in the shared Header+ServiceNav (WinterRoute.jsx pattern), removed the page-own IS/EN button, onLanguageSwitch=setLang is the only control; shortened repeated point-picker option labels to bare FB-07/FB-08 with one shared hint line. J2: map/hourly-tables/'Um gognin' now three closed-by-default <details> disclosures (controlled via onClick+preventDefault, not relying on jsdom's unfired native toggle event); map specifically force-unmounts on close (Leaflet sizing), others keep content in DOM per spec. J3: comparison is now ONE aligned table (rowSpan single status note per failing/missing-time column instead of a row of dashes), FB-08 caveat keyed by id so it follows a swap. J4: dropped the repeated '(preceding hour)' suffix from snowfall/rain/gust labels, added one shared note shown both at the comparison and inside the opened hourly-data disclosure, naming only the 3 actually-shown preceding-hour variables. Raw anchor/ISO fetchedAt moved into 'Um gognin' as human-readable text via formatReykjavikHour, never raw ISO anywhere. 20 rewritten/new page tests (MemoryRouter-wrapped, J1) + 91 unchanged tests across the other 5 Fjallabak files, all passing; lint/build clean; D4 reconfirmed (module count unchanged 3054, zero dist/ traces incl. .map). J6 real-browser Playwright check: dedicated key-free Vite process on port 5190 (verified free before start, stopped by its own PID after, owner's 5173/5174 untouched throughout), 19/19 checks across all 5 required scenarios (phone/desktop x IS/EN x light/dark + one error-state scenario), synthetic coordinates/weather routed at the Playwright level before goto, OSM tiles aborted, zero real network calls; 7 screenshots + script saved under ux-ui/evidence/browser/. No stage/commit/push/deploy/Drive/GitHub write. CC wrote only ux-ui/cc-report.md -- did not create ux-ui/result-review.md (Jonesy's own document). Next: Jonesy result-review.
+2026-12-13: CC set CC_IN_PROGRESS for ticket-507-fjallabak-ux-ui (approved-prompt-v1.md, J1-J6). Starting the presentation-only rework of FjallabakResearch.jsx (shared Header/ServiceNav, compare-first order, progressive disclosure for map/tables/data-details). No data/hook/auth/endpoint change.
+
+2026-12-13: Jonesy UX/UI APPROVED round1 J1–J6. Ripley issued ticket-507/ux-ui/approved-prompt-v1.md, READY_FOR_CC. J4 shows only actually displayed preceding-hour quantities; no new precipitation field/backend. Common Header/Nav/global state, map only mounted while open, errors/FB08 visible, existing chart scales, 7 synthetic visual snapshots on isolated key-free server. No code/test/browser/live/Git/Drive/GitHub execution here. Next CC Prompt approved.
+
+2026-12-13: Owner explicitly requested bounded Fjallabak UX/UI prompt for Jonesy. New ticket-507/ux-ui/prompt-review.md, PROMPT_REVIEW. Compare-first hierarchy, aligned metrics, existing Header/ServiceNav/global lang-theme, collapsed map/hourly tables/data details; preserve visible errors/FB08 caveat, shared chart scales and unchanged data. Synthetic visual verification only, 0 provider calls. Previous #507 implementation/axes accepted and committed by owner; old workflow CLOSED, histories retained. No code/live/key/Git/Drive/GitHub action here. Next Jonesy Initial prompt tilbúið.
 
 2026-12-13: Owner requested direct chart-axis UX fix after real-data screenshot. Ripley added shared temperature domain/time slots for both 96h charts, Celsius ticks/grid and date/hour labels, IS/EN axis text. Regression verifies unequal temps/shared scales/swap/language; 43 targeted tests + lint/build PASS. chart-axes-report.md records scope. No new weather call/secret/Git/Drive/GitHub action; prior workflow CLOSED retained, no new review loop.
 2026-12-13: Ripley PASS/CLOSED for v2 correctness/offline prototype after Jonesy PASS. Independently reran all6 targeted test files under child-process TZ=America/New_York: 85/85 PASS, 0 live calls, host TZ unchanged. Fixed report test-count typo (presentation18, total85). Live customer UI NOT_TESTED/BLOCKED remains, not live-PASS; next owner starts demo-guide and verifies real two-point display/history/time/FB08 caveat. No new review loop/implementation. Existing build/lint evidence attributed to CC/Jonesy, not rerun here. GitHub #507 still open, #484 PARTIAL; no Git/Drive/GitHub writes.

@@ -4,18 +4,23 @@
 // the DEV-gated, lazy-imported route in src/AppRoutes.jsx (absent from
 // any production/preview build). Talks only to the dev-only
 // `/__research/fjallabak/*` middleware (dev/fjallabakResearch/plugin.js)
-// for both the two research points and their weather. No login/paywall,
-// no production navigation -- this is a minimal internal demo shell, not
-// a second product page.
+// for both the two research points and their weather. No login/paywall
+// -- this is a minimal internal demo shell -- but J1 (ux-ui round) now
+// requires the SAME shared Header/ServiceNav wrapper every other
+// standalone service page (Route Weather) uses, so the page still has
+// site navigation and a single language control instead of its own.
 //
-// Scope reminder (approved-prompt-v1.md): two weather-sampling research
-// points (FB-07/FB-08), shared forecast time, two weather cards, a 96h
-// modeled-history temperature curve + hourly snow/rain table. No fixed
-// route, no snow-condition index, no ranking, no safety assessment.
-import React from "react";
+// Scope reminder (approved-prompt-v1.md / ux-ui/approved-prompt-v1.md):
+// two weather-sampling research points (FB-07/FB-08), shared forecast
+// time, a side-by-side A/B comparison, a 96h modeled-history temperature
+// curve + hourly snow/rain table. No fixed route, no snow-condition
+// index, no ranking, no safety assessment, no new data/hook/auth change.
+import React, { useState } from "react";
 import { usePageRouteProps } from "../hooks/usePageRouteProps";
 import { useThemeClass } from "../hooks/useThemeClass";
 import { useFjallabakResearch } from "../hooks/useFjallabakResearch";
+import Header from "../components/Header";
+import ServiceNav from "../components/ServiceNav";
 import FjallabakMap from "./FjallabakMap";
 import { buildExpectedUtcHours } from "../lib/fjallabakUtcTime";
 import {
@@ -32,7 +37,9 @@ import {
 // is specifically the point this fixed two-point prototype must show the
 // "location within the area unverified" caveat for -- a product decision
 // already made for this exact research scope, not a general rule to
-// derive from arbitrary future manifest data.
+// derive from arbitrary future manifest data. J3 (ux-ui): the caveat
+// follows this ID wherever it is rendered, not the A/B slot, so it
+// survives a swap automatically (every check below is id-based).
 const AREA_UNVERIFIED_POINT_ID = "FB-08";
 
 function PointStatusNote({ status, t }) {
@@ -46,63 +53,106 @@ function PointStatusNote({ status, t }) {
   return null;
 }
 
-// H3 (regression fix, v2): `selectedTimeIso` is a shared canonical UTC
-// timestamp, not an index into any point's own array. Each card finds
-// ITS OWN index via indexOfTime (exact UTC-instant match, never a
-// nearest-index fallback) -- if this point's axis doesn't have that
-// exact hour, it shows a gap, independent of whether the other point has it.
-function WeatherCardBody({ status, selectedTimeIso, t, lang }) {
-  if (status?.status !== "ok") return <PointStatusNote status={status} t={t} />;
-
-  const { hourly, hourlyUnits } = status;
-  const idx = indexOfTime(hourly.time, selectedTimeIso);
-
-  if (idx < 0) {
-    return <p className="text-sm text-slate-500 dark:text-slate-400">{t("fjallabakResearchDataMissing")}</p>;
-  }
-
-  const timeIso = hourly.time[idx];
-  const rows = [
-    [t("fjallabakResearchFieldCloud"), valueAtIndex(hourly.cloud_cover, idx), hourlyUnits.cloud_cover],
-    [t("fjallabakResearchFieldCloudLow"), valueAtIndex(hourly.cloud_cover_low, idx), hourlyUnits.cloud_cover_low],
-    [t("fjallabakResearchFieldTemp"), valueAtIndex(hourly.temperature_2m, idx), hourlyUnits.temperature_2m],
-    [t("fjallabakResearchFieldSnowfall"), valueAtIndex(hourly.snowfall, idx), hourlyUnits.snowfall],
-    [t("fjallabakResearchFieldRain"), valueAtIndex(hourly.rain, idx), hourlyUnits.rain],
-    [t("fjallabakResearchFieldWind"), valueAtIndex(hourly.wind_speed_10m, idx), hourlyUnits.wind_speed_10m],
-    [t("fjallabakResearchFieldGust"), valueAtIndex(hourly.wind_gusts_10m, idx), hourlyUnits.wind_gusts_10m],
+// J1: the comparison is a single aligned table (one row per variable,
+// A/B value columns) instead of two disconnected per-point lists, so a
+// reader never has to scan up and down twice to compare the same
+// quantity. Primary quantities first (cloud cover, temperature, snowfall,
+// wind, gust), then the remaining ones as plain additional rows -- J1
+// explicitly allows either "readable additional rows" or a separate
+// disclosure for these; plain rows is the simpler of the two options and
+// deletes nothing.
+function fieldRows(t) {
+  return [
+    { key: "cloud_cover", label: t("fjallabakResearchFieldCloud"), get: (h, i) => valueAtIndex(h.cloud_cover, i), unit: (u) => u.cloud_cover, decimals: 1 },
+    { key: "temperature_2m", label: t("fjallabakResearchFieldTemp"), get: (h, i) => valueAtIndex(h.temperature_2m, i), unit: (u) => u.temperature_2m, decimals: 1 },
+    { key: "snowfall", label: t("fjallabakResearchFieldSnowfall"), get: (h, i) => valueAtIndex(h.snowfall, i), unit: (u) => u.snowfall, decimals: 1 },
+    { key: "wind_speed_10m", label: t("fjallabakResearchFieldWind"), get: (h, i) => valueAtIndex(h.wind_speed_10m, i), unit: (u) => u.wind_speed_10m, decimals: 1 },
+    { key: "wind_gusts_10m", label: t("fjallabakResearchFieldGust"), get: (h, i) => valueAtIndex(h.wind_gusts_10m, i), unit: (u) => u.wind_gusts_10m, decimals: 1 },
+    { key: "cloud_cover_low", label: t("fjallabakResearchFieldCloudLow"), get: (h, i) => valueAtIndex(h.cloud_cover_low, i), unit: (u) => u.cloud_cover_low, decimals: 1 },
+    { key: "rain", label: t("fjallabakResearchFieldRain"), get: (h, i) => valueAtIndex(h.rain, i), unit: (u) => u.rain, decimals: 1 },
+    { key: "visibility", label: t("fjallabakResearchFieldVisibility"), get: (h, i) => valueAtIndex(h.visibility, i), unit: () => "m", decimals: 0 },
+    { key: "is_day", label: t("fjallabakResearchFieldDaylight"), isDaylight: true },
+    { key: "snow_depth", label: t("fjallabakResearchFieldSnowDepth"), get: (h, i) => valueAtIndex(h.snow_depth, i), unit: () => "m", decimals: 2 },
   ];
-  const visibility = valueAtIndex(hourly.visibility, idx);
-  const isDay = valueAtIndex(hourly.is_day, idx);
-  const snowDepth = valueAtIndex(hourly.snow_depth, idx);
+}
+
+function renderCell(row, status, idx, t) {
+  if (row.isDaylight) {
+    const v = valueAtIndex(status.hourly.is_day, idx);
+    return v == null ? "—" : v === 1 ? t("fjallabakResearchDay") : t("fjallabakResearchNight");
+  }
+  return formatValueOrDash(row.get(status.hourly, idx), row.unit(status.hourlyUnits) ?? "", row.decimals);
+}
+
+function columnHeader(id, labelForPoint, t) {
+  return (
+    <span>
+      {labelForPoint(id)}
+      {id === AREA_UNVERIFIED_POINT_ID ? (
+        <span className="mt-0.5 block text-[11px] font-normal normal-case text-amber-700 dark:text-amber-400">{t("fjallabakResearchAreaUnverified")}</span>
+      ) : null}
+    </span>
+  );
+}
+
+// J3: a point that is not `ok`, or is `ok` but has no exact match for the
+// shared selected time, shows exactly ONE status explanation for its
+// whole column (via a single rowSpan cell) -- never the same note or a
+// dash repeated down every row. The other point's own rows are completely
+// unaffected either way.
+function ComparisonTable({ idA, idB, statusA, statusB, selectedTimeIso, labelForPoint, t }) {
+  const rows = fieldRows(t);
+  const aOk = statusA?.status === "ok";
+  const bOk = statusB?.status === "ok";
+  const aIdx = aOk ? indexOfTime(statusA.hourly.time, selectedTimeIso) : -1;
+  const bIdx = bOk ? indexOfTime(statusB.hourly.time, selectedTimeIso) : -1;
+  const aNeedsNote = !aOk || aIdx < 0;
+  const bNeedsNote = !bOk || bIdx < 0;
+  const aNote = !aOk ? <PointStatusNote status={statusA} t={t} /> : <p className="text-sm text-slate-500 dark:text-slate-400">{t("fjallabakResearchDataMissing")}</p>;
+  const bNote = !bOk ? <PointStatusNote status={statusB} t={t} /> : <p className="text-sm text-slate-500 dark:text-slate-400">{t("fjallabakResearchDataMissing")}</p>;
 
   return (
-    <div>
-      <p className="text-xs text-slate-500 dark:text-slate-400">{formatReykjavikHour(timeIso, lang)}</p>
-      <dl className="mt-2 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-sm">
-        {rows.map(([label, value, unit]) => (
-          <React.Fragment key={label}>
-            <dt className="text-slate-500 dark:text-slate-400">{label}</dt>
-            <dd>{formatValueOrDash(value, unit ?? "")}</dd>
-          </React.Fragment>
-        ))}
-      </dl>
-      <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">
-        {t("fjallabakResearchFieldVisibility")}: {formatValueOrDash(visibility, "m", 0)} · {t("fjallabakResearchFieldDaylight")}:{" "}
-        {isDay == null ? "—" : isDay === 1 ? t("fjallabakResearchDay") : t("fjallabakResearchNight")} · {t("fjallabakResearchFieldSnowDepth")}:{" "}
-        {formatValueOrDash(snowDepth, "m", 2)}
-      </p>
-      <p className="mt-2 text-xs italic text-slate-500 dark:text-slate-400">{t("fjallabakResearchVisibilityNote")}</p>
-      <p className="mt-2 text-xs text-slate-400 dark:text-slate-500">
-        {t("fjallabakResearchSource")}: Open-Meteo · {t("fjallabakResearchFetchedAt")} {new Date(status.fetchedAt).toISOString()} ·{" "}
-        {t("fjallabakResearchModelRunUnknown")}
-      </p>
+    <div className="mt-4 overflow-x-auto" data-testid="fjallabak-comparison-table">
+      <table className="w-full border-collapse text-xs sm:text-sm">
+        <thead>
+          <tr className="text-left">
+            <th className="w-0 pb-2 pr-2" />
+            <th className="pb-2 pr-2 font-medium text-slate-700 dark:text-slate-200">{columnHeader(idA, labelForPoint, t)}</th>
+            <th className="pb-2 font-medium text-slate-700 dark:text-slate-200">{columnHeader(idB, labelForPoint, t)}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((row, i) => (
+            <tr key={row.key} className="border-t border-slate-200/60 dark:border-slate-800/60">
+              <th scope="row" className="whitespace-nowrap py-1.5 pr-2 text-left font-normal text-slate-500 dark:text-slate-400">
+                {row.label}
+              </th>
+              {i === 0 && aNeedsNote ? (
+                <td rowSpan={rows.length} className="py-1.5 pr-2 align-top">
+                  {aNote}
+                </td>
+              ) : !aNeedsNote ? (
+                <td className="py-1.5 pr-2">{renderCell(row, statusA, aIdx, t)}</td>
+              ) : null}
+              {i === 0 && bNeedsNote ? (
+                <td rowSpan={rows.length} className="py-1.5 align-top">
+                  {bNote}
+                </td>
+              ) : !bNeedsNote ? (
+                <td className="py-1.5">{renderCell(row, statusB, bIdx, t)}</td>
+              ) : null}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p className="mt-2 text-xs italic text-slate-500 dark:text-slate-400">{t("fjallabakResearchPrecedingHourNote")}</p>
+      <p className="mt-1 text-xs italic text-slate-500 dark:text-slate-400">{t("fjallabakResearchVisibilityNote")}</p>
     </div>
   );
 }
 
-function HistoryBlock({ id, label, status, chartTimes, temperatureScale, t, lang }) {
+function HistoryChart({ id, label, status, chartTimes, temperatureScale, t, lang }) {
   if (status?.status !== "ok") return null;
-  const indices = historyWindowIndices(status.hourly.time, status.anchor);
   const temps = chartTimes.map((time) => valueAtIndex(status.hourly.temperature_2m, indexOfTime(status.hourly.time, time)));
   const { min, max } = temperatureScale;
   const plot = { left: 44, top: 14, width: 304, height: 100 };
@@ -111,7 +161,7 @@ function HistoryBlock({ id, label, status, chartTimes, temperatureScale, t, lang
   const timeTicks = [0, Math.floor((chartTimes.length - 1) / 2), chartTimes.length - 1];
 
   return (
-    <div className="mt-4 rounded-lg border border-slate-200/70 p-3 dark:border-slate-800/70" data-testid={`fjallabak-history-${id}`}>
+    <div className="rounded-lg border border-slate-200/70 p-3 dark:border-slate-800/70" data-testid={`fjallabak-history-${id}`}>
       <h3 className="text-sm font-semibold text-slate-700 dark:text-slate-200">
         {label} — {t("fjallabakResearchTempCurveTitle")}
       </h3>
@@ -150,8 +200,21 @@ function HistoryBlock({ id, label, status, chartTimes, temperatureScale, t, lang
       ) : (
         <p className="text-sm text-slate-500 dark:text-slate-400">{t("fjallabakResearchDataMissing")}</p>
       )}
+    </div>
+  );
+}
 
-      <h4 className="mt-3 text-xs font-semibold text-slate-700 dark:text-slate-200">{t("fjallabakResearchHourlyTableTitle")}</h4>
+// J2/J4: moved out of HistoryChart into its own component so the chart
+// (always visible, per J1 section 3) and the long hourly table (closed by
+// default, inside the shared disclosure below) are independent.
+function HourlyTable({ id, label, status, t, lang }) {
+  if (status?.status !== "ok") return null;
+  const indices = historyWindowIndices(status.hourly.time, status.anchor);
+  return (
+    <div data-testid={`fjallabak-hourly-table-${id}`}>
+      <h4 className="text-xs font-semibold text-slate-700 dark:text-slate-200">
+        {label} — {t("fjallabakResearchHourlyTableTitle")}
+      </h4>
       <div className="mt-1 max-h-48 overflow-y-auto">
         <table className="w-full text-left text-xs">
           <thead>
@@ -176,6 +239,34 @@ function HistoryBlock({ id, label, status, chartTimes, temperatureScale, t, lang
   );
 }
 
+// J2: a controlled <details>/<summary> (preventDefault + our own state)
+// rather than relying on the native `toggle` event, which some test
+// environments don't fire -- this way `open` is unambiguously driven by
+// React state in every environment, real browser included. `forceUnmount`
+// is used only by the map disclosure (Leaflet needs a real mount, not a
+// CSS-hidden one, to size itself correctly) -- every other disclosure
+// keeps its content in the DOM while closed (native <details> behaviour).
+function Disclosure({ testId, summary, open, onToggle, forceUnmount = false, children }) {
+  return (
+    <details
+      open={open}
+      data-testid={testId}
+      className="mt-3 rounded-lg border border-slate-200/70 p-3 dark:border-slate-800/70"
+    >
+      <summary
+        onClick={(e) => {
+          e.preventDefault();
+          onToggle(!open);
+        }}
+        className="cursor-pointer select-none text-sm font-semibold text-slate-700 dark:text-slate-200"
+      >
+        {summary}
+      </summary>
+      <div className="mt-3">{forceUnmount && !open ? null : children}</div>
+    </details>
+  );
+}
+
 export default function FjallabakResearch() {
   const { lang, theme, t, setLang } = usePageRouteProps();
   useThemeClass(theme === "dark");
@@ -194,20 +285,36 @@ export default function FjallabakResearch() {
     stepSlider,
   } = useFjallabakResearch();
 
+  const [mapOpen, setMapOpen] = useState(false);
+  const [tablesOpen, setTablesOpen] = useState(false);
+  const [aboutOpen, setAboutOpen] = useState(false);
+
   const labelForPoint = (id) => t("fjallabakResearchPointLabel").replace("{id}", id);
+
+  // J1: every render path (loading, points-error, main) shares the same
+  // Header + ServiceNav wrapper -- the page's own former standalone IS/EN
+  // button is gone; ServiceNav's onLanguageSwitch is now the only control.
+  const header = <Header t={t} lang={lang} hideTagline rightSlot={<ServiceNav t={t} lang={lang} onLanguageSwitch={setLang} />} />;
+  const shellClass = "min-h-screen bg-soft-grid text-slate-900 dark:bg-slate-950 dark:text-slate-100";
 
   if (pointsError) {
     return (
-      <div className="mx-auto max-w-2xl px-4 py-16 text-center">
-        <p className="text-sm text-red-700 dark:text-red-400">{t("fjallabakResearchPointsUnavailable")}</p>
+      <div className={shellClass}>
+        {header}
+        <main className="mx-auto max-w-3xl px-4 py-16 text-center">
+          <p className="text-sm text-red-700 dark:text-red-400">{t("fjallabakResearchPointsUnavailable")}</p>
+        </main>
       </div>
     );
   }
 
   if (!points) {
     return (
-      <div className="mx-auto max-w-2xl px-4 py-16 text-center">
-        <p className="text-sm text-slate-500 dark:text-slate-400">{t("fjallabakResearchLoadingPoints")}</p>
+      <div className={shellClass}>
+        {header}
+        <main className="mx-auto max-w-3xl px-4 py-16 text-center">
+          <p className="text-sm text-slate-500 dark:text-slate-400">{t("fjallabakResearchLoadingPoints")}</p>
+        </main>
       </div>
     );
   }
@@ -221,104 +328,108 @@ export default function FjallabakResearch() {
   );
   const extent = seriesExtent(historyTemperatures);
   const temperatureScale = { min: Math.floor(extent.min), max: Math.ceil(extent.max) };
-  // H3: the displayed shared time comes directly from the hook's
-  // canonical UTC timestamp -- it no longer depends on either point's
-  // own data, so the slider/label still works even if both points error out.
 
   return (
-    <div className="mx-auto max-w-3xl px-4 py-8" data-testid="fjallabak-research-page">
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-xl font-semibold text-slate-800 dark:text-slate-100">{t("fjallabakResearchTitle")}</h1>
-          <span className="mt-1 inline-block rounded-full bg-amber-100 px-2 py-0.5 text-xs font-medium text-amber-800 dark:bg-amber-900/40 dark:text-amber-300">
-            {t("fjallabakResearchBadge")}
-          </span>
-        </div>
-        <button
-          type="button"
-          onClick={() => setLang(lang === "is" ? "en" : "is")}
-          className="rounded-md border border-slate-300 px-2 py-1 text-xs font-medium text-slate-700 dark:border-slate-700 dark:text-slate-200"
-        >
-          {lang === "is" ? "EN" : "IS"}
-        </button>
-      </div>
-
-      <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">{t("fjallabakResearchLimitation")}</p>
-
-      <div className="mt-4 flex flex-wrap gap-4">
-        <label className="text-sm">
-          <span className="mr-2 font-medium">{t("fjallabakResearchPickA")}</span>
-          <select value={idA ?? ""} onChange={(e) => pickPrimary(e.target.value)} className="rounded-md border border-slate-300 px-2 py-1 dark:border-slate-700 dark:bg-slate-900">
-            {points.map((p) => (
-              <option key={p.id} value={p.id}>
-                {labelForPoint(p.id)}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label className="text-sm">
-          <span className="mr-2 font-medium">{t("fjallabakResearchPickB")}</span>
-          <select value={idB ?? ""} onChange={(e) => pickSecondary(e.target.value)} className="rounded-md border border-slate-300 px-2 py-1 dark:border-slate-700 dark:bg-slate-900">
-            {points.map((p) => (
-              <option key={p.id} value={p.id}>
-                {labelForPoint(p.id)}
-              </option>
-            ))}
-          </select>
-        </label>
-      </div>
-
-      <div className="mt-4">
-        <FjallabakMap points={points} idA={idA} idB={idB} onPickPrimary={pickPrimary} t={t} labelForPoint={labelForPoint} />
-      </div>
-
-      <div className="mt-4 flex items-center justify-center gap-3">
-        <button
-          type="button"
-          onClick={() => stepSlider(-1)}
-          disabled={weatherStatus !== "done"}
-          aria-label={t("fjallabakResearchSliderPrev")}
-          className="rounded-md border border-slate-300 px-2 py-1 text-sm disabled:opacity-40 dark:border-slate-700"
-        >
-          ◀
-        </button>
-        <span className="text-sm font-medium" data-testid="fjallabak-selected-hour">
-          {selectedTimeIso ? formatReykjavikHour(selectedTimeIso, lang) : "—"}
+    <div className={shellClass} data-testid="fjallabak-research-page">
+      {header}
+      <main className="mx-auto max-w-3xl px-4 py-8">
+        <h1 className="text-xl font-semibold text-slate-800 dark:text-slate-100">{t("fjallabakResearchTitle")}</h1>
+        <span className="mt-1 inline-block rounded-full bg-amber-100 px-2 py-0.5 text-xs font-medium text-amber-800 dark:bg-amber-900/40 dark:text-amber-300">
+          {t("fjallabakResearchBadge")}
         </span>
-        <button
-          type="button"
-          onClick={() => stepSlider(1)}
-          disabled={weatherStatus !== "done"}
-          aria-label={t("fjallabakResearchSliderNext")}
-          className="rounded-md border border-slate-300 px-2 py-1 text-sm disabled:opacity-40 dark:border-slate-700"
-        >
-          ▶
-        </button>
-      </div>
+        <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">{t("fjallabakResearchLimitation")}</p>
 
-      <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2">
-        {[
-          { id: idA, status: statusA },
-          { id: idB, status: statusB },
-        ].map(({ id, status }) => (
-          <div key={id ?? Math.random()} className="rounded-lg border border-slate-200/70 p-3 dark:border-slate-800/70" data-testid={`fjallabak-card-${id}`}>
-            <h2 className="text-sm font-semibold text-slate-700 dark:text-slate-200">{id ? labelForPoint(id) : "—"}</h2>
-            {id === AREA_UNVERIFIED_POINT_ID ? <p className="text-xs text-amber-700 dark:text-amber-400">{t("fjallabakResearchAreaUnverified")}</p> : null}
-            <div className="mt-2">
-              <WeatherCardBody status={status} selectedTimeIso={selectedTimeIso} t={t} lang={lang} />
-            </div>
+        <p className="mt-3 text-xs text-slate-500 dark:text-slate-400">{t("fjallabakResearchPointPickerHint")}</p>
+        <div className="mt-1 flex flex-wrap gap-4">
+          <label className="text-sm">
+            <span className="mr-2 font-medium">{t("fjallabakResearchPickA")}</span>
+            <select value={idA ?? ""} onChange={(e) => pickPrimary(e.target.value)} className="rounded-md border border-slate-300 px-2 py-1 dark:border-slate-700 dark:bg-slate-900">
+              {points.map((p) => (
+                <option key={p.id} value={p.id}>
+                  {p.id}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label className="text-sm">
+            <span className="mr-2 font-medium">{t("fjallabakResearchPickB")}</span>
+            <select value={idB ?? ""} onChange={(e) => pickSecondary(e.target.value)} className="rounded-md border border-slate-300 px-2 py-1 dark:border-slate-700 dark:bg-slate-900">
+              {points.map((p) => (
+                <option key={p.id} value={p.id}>
+                  {p.id}
+                </option>
+              ))}
+            </select>
+          </label>
+        </div>
+
+        <div className="mt-4 flex flex-wrap items-center justify-center gap-3">
+          <span className="text-xs font-medium text-slate-500 dark:text-slate-400">{t("fjallabakResearchForecast")}:</span>
+          <button
+            type="button"
+            onClick={() => stepSlider(-1)}
+            disabled={weatherStatus !== "done"}
+            aria-label={t("fjallabakResearchSliderPrev")}
+            className="rounded-md border border-slate-300 px-2 py-1 text-sm disabled:opacity-40 dark:border-slate-700"
+          >
+            ◀
+          </button>
+          <span className="text-sm font-medium" data-testid="fjallabak-selected-hour">
+            {selectedTimeIso ? formatReykjavikHour(selectedTimeIso, lang) : "—"}
+          </span>
+          <button
+            type="button"
+            onClick={() => stepSlider(1)}
+            disabled={weatherStatus !== "done"}
+            aria-label={t("fjallabakResearchSliderNext")}
+            className="rounded-md border border-slate-300 px-2 py-1 text-sm disabled:opacity-40 dark:border-slate-700"
+          >
+            ▶
+          </button>
+        </div>
+
+        <ComparisonTable idA={idA} idB={idB} statusA={statusA} statusB={statusB} selectedTimeIso={selectedTimeIso} labelForPoint={labelForPoint} t={t} />
+
+        <h2 className="mt-6 text-sm font-semibold text-slate-700 dark:text-slate-200">{t("fjallabakResearchHistoryTitle")}</h2>
+        <div className="mt-2 grid grid-cols-1 gap-4 md:grid-cols-2">
+          <HistoryChart id={idA} label={labelForPoint(idA)} status={statusA} chartTimes={chartTimes} temperatureScale={temperatureScale} t={t} lang={lang} />
+          <HistoryChart id={idB} label={labelForPoint(idB)} status={statusB} chartTimes={chartTimes} temperatureScale={temperatureScale} t={t} lang={lang} />
+        </div>
+
+        <Disclosure testId="fjallabak-map-disclosure" summary={t("fjallabakResearchViewMap")} open={mapOpen} onToggle={setMapOpen} forceUnmount>
+          <FjallabakMap points={points} idA={idA} idB={idB} onPickPrimary={pickPrimary} t={t} labelForPoint={labelForPoint} />
+        </Disclosure>
+
+        <Disclosure testId="fjallabak-hourly-disclosure" summary={t("fjallabakResearchViewHourlyData")} open={tablesOpen} onToggle={setTablesOpen}>
+          <p className="text-xs italic text-slate-500 dark:text-slate-400">{t("fjallabakResearchPrecedingHourNote")}</p>
+          <div className="mt-2 grid grid-cols-1 gap-4 md:grid-cols-2">
+            <HourlyTable id={idA} label={labelForPoint(idA)} status={statusA} t={t} lang={lang} />
+            <HourlyTable id={idB} label={labelForPoint(idB)} status={statusB} t={t} lang={lang} />
           </div>
-        ))}
-      </div>
+        </Disclosure>
 
-      <div className="mt-2 text-center text-xs text-slate-500 dark:text-slate-400">{t("fjallabakResearchModeledHistory")} · {t("fjallabakResearchForecast")}</div>
-
-      <div className="mt-2 grid grid-cols-1 gap-4 md:grid-cols-2">
-        <HistoryBlock id={idA} label={idA ? labelForPoint(idA) : "—"} status={statusA} chartTimes={chartTimes} temperatureScale={temperatureScale} t={t} lang={lang} />
-        <HistoryBlock id={idB} label={idB ? labelForPoint(idB) : "—"} status={statusB} chartTimes={chartTimes} temperatureScale={temperatureScale} t={t} lang={lang} />
-      </div>
-
-      {anchor ? <p className="mt-4 text-center text-xs text-slate-400 dark:text-slate-500">anchor: {anchor}</p> : null}
+        <Disclosure testId="fjallabak-about-disclosure" summary={t("fjallabakResearchAboutData")} open={aboutOpen} onToggle={setAboutOpen}>
+          <div className="text-xs text-slate-500 dark:text-slate-400">
+            <p>{t("fjallabakResearchSource")}: Open-Meteo</p>
+            <p>{t("fjallabakResearchModelRunUnknown")}</p>
+            {anchor ? (
+              <p>
+                {t("fjallabakResearchAnchorLabel")}: {formatReykjavikHour(anchor, lang)}
+              </p>
+            ) : null}
+            {statusA?.status === "ok" ? (
+              <p>
+                {labelForPoint(idA)} — {t("fjallabakResearchFetchedAt")} {formatReykjavikHour(statusA.fetchedAt, lang)}
+              </p>
+            ) : null}
+            {statusB?.status === "ok" ? (
+              <p>
+                {labelForPoint(idB)} — {t("fjallabakResearchFetchedAt")} {formatReykjavikHour(statusB.fetchedAt, lang)}
+              </p>
+            ) : null}
+          </div>
+        </Disclosure>
+      </main>
     </div>
   );
 }
