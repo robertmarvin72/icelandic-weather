@@ -245,4 +245,32 @@ describe("FjallabakResearch", () => {
       expect(card).toHaveTextContent("—"); // the masked field shows a dash, not a fabricated value
     });
   });
+  it("uses identical temperature and time axes for different point temperatures and preserves them on swap", async () => {
+    const cold = fullHourly(START_ISO);
+    const warm = fullHourly(START_ISO);
+    cold.hourly.temperature_2m.fill(-10);
+    warm.hourly.temperature_2m.fill(-2);
+    stubFetch({ weatherResultsOverride: [
+      { id: "FB-07", status: "ok", fetchedAt: ANCHOR_ISO, anchor: ANCHOR_ISO, ...cold },
+      { id: "FB-08", status: "ok", fetchedAt: ANCHOR_ISO, anchor: ANCHOR_ISO, ...warm },
+    ] });
+    render(<FjallabakResearch />);
+    const a = await screen.findByTestId("fjallabak-chart-FB-07");
+    const b = await screen.findByTestId("fjallabak-chart-FB-08");
+    expect(a.dataset.min).toBe("-10");
+    expect(b.dataset.min).toBe(a.dataset.min);
+    expect(a.dataset.max).toBe("-2");
+    expect(b.dataset.max).toBe(a.dataset.max);
+    expect(a.querySelector("path").getAttribute("d")).not.toBe(b.querySelector("path").getAttribute("d"));
+    expect([...a.querySelectorAll("text")].map((el) => el.textContent)).toEqual([...b.querySelectorAll("text")].map((el) => el.textContent));
+    expect(a).toHaveTextContent("°C");
+    expect(a).toHaveTextContent("Tími á Íslandi");
+    expect(a.querySelectorAll("tspan")).toHaveLength(6);
+    fireEvent.change(screen.getAllByRole("combobox")[1], { target: { value: "FB-07" } });
+    expect(screen.getByTestId("fjallabak-chart-FB-07").dataset.min).toBe("-10");
+    expect(screen.getByTestId("fjallabak-chart-FB-08").dataset.max).toBe("-2");
+    fireEvent.click(screen.getByRole("button", { name: "EN" }));
+    expect(screen.getByTestId("fjallabak-chart-FB-07")).toHaveTextContent("Time in Iceland");
+  });
+
 });

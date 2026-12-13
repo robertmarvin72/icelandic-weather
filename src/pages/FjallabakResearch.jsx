@@ -17,6 +17,7 @@ import { usePageRouteProps } from "../hooks/usePageRouteProps";
 import { useThemeClass } from "../hooks/useThemeClass";
 import { useFjallabakResearch } from "../hooks/useFjallabakResearch";
 import FjallabakMap from "./FjallabakMap";
+import { buildExpectedUtcHours } from "../lib/fjallabakUtcTime";
 import {
   historyWindowIndices,
   indexOfTime,
@@ -99,12 +100,15 @@ function WeatherCardBody({ status, selectedTimeIso, t, lang }) {
   );
 }
 
-function HistoryBlock({ id, label, status, t, lang }) {
+function HistoryBlock({ id, label, status, chartTimes, temperatureScale, t, lang }) {
   if (status?.status !== "ok") return null;
   const indices = historyWindowIndices(status.hourly.time, status.anchor);
-  const temps = indices.map((i) => valueAtIndex(status.hourly.temperature_2m, i));
-  const { min, max } = seriesExtent(temps);
-  const path = svgPathFromSeries(temps, { width: 320, height: 80, min, max });
+  const temps = chartTimes.map((time) => valueAtIndex(status.hourly.temperature_2m, indexOfTime(status.hourly.time, time)));
+  const { min, max } = temperatureScale;
+  const plot = { left: 44, top: 14, width: 304, height: 100 };
+  const path = svgPathFromSeries(temps, { ...plot, min, max });
+  const temperatureTicks = [max, (min + max) / 2, min];
+  const timeTicks = [0, Math.floor((chartTimes.length - 1) / 2), chartTimes.length - 1];
 
   return (
     <div className="mt-4 rounded-lg border border-slate-200/70 p-3 dark:border-slate-800/70" data-testid={`fjallabak-history-${id}`}>
@@ -112,8 +116,36 @@ function HistoryBlock({ id, label, status, t, lang }) {
         {label} — {t("fjallabakResearchTempCurveTitle")}
       </h3>
       {path ? (
-        <svg viewBox="0 0 320 80" className="mt-1 h-20 w-full" aria-hidden="true">
-          <path d={path} fill="none" stroke="#0369a1" strokeWidth="2" />
+        <svg viewBox="0 0 360 168" className="mt-2 w-full text-slate-500 dark:text-slate-400" role="img" aria-label={`${label} — ${t("fjallabakResearchTempCurveTitle")}`} data-testid={`fjallabak-chart-${id}`} data-min={min} data-max={max}>
+          <text x="4" y="10" fontSize="11" fill="currentColor">°C</text>
+          {temperatureTicks.map((value) => {
+            const y = plot.top + ((max - value) / (max - min)) * plot.height;
+            return (
+              <g key={value}>
+                <line x1={plot.left} x2={plot.left + plot.width} y1={y} y2={y} stroke="currentColor" opacity="0.2" />
+                <text x={plot.left - 6} y={y + 4} textAnchor="end" fontSize="11" fill="currentColor">{Number(value.toFixed(1))}</text>
+              </g>
+            );
+          })}
+          {min < 0 && max > 0 ? (
+            <line x1={plot.left} x2={plot.left + plot.width} y1={plot.top + (max / (max - min)) * plot.height} y2={plot.top + (max / (max - min)) * plot.height} stroke="currentColor" strokeDasharray="3 3" opacity="0.6" />
+          ) : null}
+          <line x1={plot.left} x2={plot.left} y1={plot.top} y2={plot.top + plot.height} stroke="currentColor" />
+          <line x1={plot.left} x2={plot.left + plot.width} y1={plot.top + plot.height} y2={plot.top + plot.height} stroke="currentColor" />
+          <path transform={`translate(${plot.left},${plot.top})`} d={path} fill="none" stroke="#0369a1" strokeWidth="2" />
+          {timeTicks.map((index, tick) => {
+            const x = plot.left + (index / (chartTimes.length - 1)) * plot.width;
+            const [day, hour] = formatReykjavikHour(chartTimes[index], lang).split(", ");
+            return (
+              <g key={index}>
+                <line x1={x} x2={x} y1={plot.top + plot.height} y2={plot.top + plot.height + 4} stroke="currentColor" />
+                <text x={x} y={plot.top + plot.height + 16} textAnchor={tick === 0 ? "start" : tick === 2 ? "end" : "middle"} fontSize="11" fill="currentColor">
+                  <tspan x={x}>{day}</tspan><tspan x={x} dy="13">{hour}</tspan>
+                </text>
+              </g>
+            );
+          })}
+          <text x={plot.left + plot.width / 2} y="164" textAnchor="middle" fontSize="10" fill="currentColor">{t("fjallabakResearchChartTimeAxis")}</text>
         </svg>
       ) : (
         <p className="text-sm text-slate-500 dark:text-slate-400">{t("fjallabakResearchDataMissing")}</p>
@@ -182,6 +214,13 @@ export default function FjallabakResearch() {
 
   const statusA = weatherById[idA];
   const statusB = weatherById[idB];
+  const expectedHours = buildExpectedUtcHours(anchor) ?? [];
+  const chartTimes = historyWindowIndices(expectedHours, anchor).map((i) => expectedHours[i]);
+  const historyTemperatures = [statusA, statusB].flatMap((status) =>
+    status?.status === "ok" ? chartTimes.map((time) => valueAtIndex(status.hourly.temperature_2m, indexOfTime(status.hourly.time, time))) : []
+  );
+  const extent = seriesExtent(historyTemperatures);
+  const temperatureScale = { min: Math.floor(extent.min), max: Math.ceil(extent.max) };
   // H3: the displayed shared time comes directly from the hook's
   // canonical UTC timestamp -- it no longer depends on either point's
   // own data, so the slider/label still works even if both points error out.
@@ -275,8 +314,8 @@ export default function FjallabakResearch() {
       <div className="mt-2 text-center text-xs text-slate-500 dark:text-slate-400">{t("fjallabakResearchModeledHistory")} · {t("fjallabakResearchForecast")}</div>
 
       <div className="mt-2 grid grid-cols-1 gap-4 md:grid-cols-2">
-        <HistoryBlock id={idA} label={idA ? labelForPoint(idA) : "—"} status={statusA} t={t} lang={lang} />
-        <HistoryBlock id={idB} label={idB ? labelForPoint(idB) : "—"} status={statusB} t={t} lang={lang} />
+        <HistoryBlock id={idA} label={idA ? labelForPoint(idA) : "—"} status={statusA} chartTimes={chartTimes} temperatureScale={temperatureScale} t={t} lang={lang} />
+        <HistoryBlock id={idB} label={idB ? labelForPoint(idB) : "—"} status={statusB} chartTimes={chartTimes} temperatureScale={temperatureScale} t={t} lang={lang} />
       </div>
 
       {anchor ? <p className="mt-4 text-center text-xs text-slate-400 dark:text-slate-500">anchor: {anchor}</p> : null}
