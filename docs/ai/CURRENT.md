@@ -1,24 +1,42 @@
 # Current AI Task
 
-Task: ticket-484-weather-single-point
-Stage: CLOSED
+Task: ticket-484-customer-grid-check
+Stage: BLOCKED
 
 Task directory:
-docs/ai/tasks/ticket-484/weather-single-point/
+docs/ai/tasks/ticket-484/customer-grid-check/
 
 Prompt review:
-docs/ai/tasks/ticket-484/weather-single-point/prompt-review.md
+docs/ai/tasks/ticket-484/customer-grid-check/prompt-review.md
 
 Approved prompt:
-docs/ai/tasks/ticket-484/weather-single-point/approved-prompt-v2.md
+docs/ai/tasks/ticket-484/customer-grid-check/approved-prompt-v1.md
 
 CC report:
-docs/ai/tasks/ticket-484/weather-single-point/public-evaluation-report.md
+docs/ai/tasks/ticket-484/customer-grid-check/cc-report.md
 
 Result review:
-docs/ai/tasks/ticket-484/weather-single-point/result-review-public.md
+docs/ai/tasks/ticket-484/customer-grid-check/result-review.md
 
 ## Current handoff
+
+2026-12-13: Ripley lokamat BLOCKED fyrir customer/grid/haed; CC-afhending samthykkt eftir Jonesy PASS og C1 ordalagsleidrettingu. Raunprof FAIL/HTTP400, calls=1, orsok/adgangur ostadfest; engin coverage/grid/haedargreining. Sjalfstaett sanitized-output check og synthetic HTTP400/duplicate-refusal PASS, 0 raunnetkoll; raunmerki/output osnert. Engin sjalfvirk ny lota/kall. Eigandi getur fyrst athugad fyrirliggjandi reikningsstodu/app-logs; ekki framkvaemt her. #484 PARTIAL, #507 ekki heimilad; ekkert Git/Drive/GitHub-skrif.
+2026-12-13: CC_COMPLETE. Customer-profun FB-07 (grid/haed): eigandi keyrdi handskipunina 4x sjalfur. Nakvaemlega 1 raunbeidni send (D1 eins-sendingarmerki virkadi serid rett i 4x endurkeyrslu): 1) BLOCKED/key_gate_not_satisfied, 0 koll (lykilgatt neitadi -- nakvaem astaeda ekki profud frekar, med vilja). 2) HID EINA RAUNSENDING: calls=1, FAIL/http_error, HTTP 400 fra customer-api.open-meteo.com. 3-4) baedar BLOCKED/marker_already_present, 0 koll -- yfirskrifudu EKKI raunnidurstodu. Vardveitt sanitized: customer-probe-sent.marker (adeins UTC-timastimpill) og customer-probe-output.json (engin hnit/lykill/raw/full-URL, lesid og stadfest beint). Engin coverage/grid/haedargreining moguleg (400 gaf engan nytanlegan JSON-bodyhluta). 400 er ekki stadfest sem "lykill rangur" ne "lykill i lagi en annad vandamal" -- greining stodvud med vilja, krefst nys samthykkts prompts. Merkisskra er varanleg thar til ny eigandaakvordun -- thetta scriptinnihald mun neita hverri frekari --live-tilraun. Ekkert retry/raw-leki/key-leki a nokkrum stad. #484 afram PARTIAL (vidskiptaadgangur EKKI stadfestur, ohlikt fyrri opinberri keyrslu), #507 ekki heimilad. Ekkert Git/Drive/GitHub-skrif. Naest Jonesy result-review og Ripley lokamat.
+
+2026-12-13: CC_IN_PROGRESS (bidur handvirkrar keyrslu eiganda). customer_grid_probe.py tilbuid i docs/ai/tasks/ticket-484/customer-grid-check/. Offline self-test PASS (0 netkoll): Decimal/coverage-rokvisi, haversine/haedarbil synthetic-profanir, isatty-lykilgatt (BLOCKED/0 koll an raun-getpass), D1 exclusive-create merkisneitun og fimm fake-transport-greinar (200-PASS, 401, 302, timeout, >2MiB) allar profadar an raunlykils/hnita/network. Ekkert raun--live keyrt af CC. Eigandi keyrir sjalfur i VS Code-terminal:
+
+    python docs/ai/tasks/ticket-484/customer-grid-check/customer_grid_probe.py --input "C:/Users/Notandi/Downloads/points.csv" --live --prompt-key
+
+og slaer lykilinn tvisvar i falinn innslatt thegar beðið er um hann. Ekkert kall er enn stadfest; CC bidur hreinsads raunurttaks (customer-probe-output.json eda lim eigandi inn hreinsad JSON). Halda CC_IN_PROGRESS thar til thad berst eda eigandi stadfestir endanlega BLOCKED-nidurstodu. Ekkert Git/Drive/GitHub-skrif.
+
+2026-12-13: CC_IN_PROGRESS. Customer-profun FB-07 (grid/haed) hafin samkvaemt approved-prompt-v1.md: smida customer_grid_probe.py (endurnytir public_probe.py-mynstur), offline-profanir, engin live-keyrsla/lykilgatt hja CC. Eigandi keyrir --live --prompt-key sjalfur i eigin terminal. Haldi CC_IN_PROGRESS thar til raunskil berast.
+
+
+2026-12-13: Jonesy APPROVED umferd 1. Ripley gaf ut customer-grid-check/approved-prompt-v1 med D1-D4: CC gerir offline/dry-run, eigandi einn live med getpass tvisvar i raunterminal. Exclusive sent-marker, sanitized summary/finally, engin endurkeyrsla/override. Customer 1 beidni FB-07 + grid/haedarbil, engin public fallback. CURRENT READY_FOR_CC; naest CC med Prompt approved, sidar eiganda-terminal-skipun. Ekkert script/live/Git/Drive/GitHub her; #484 PARTIAL, #507 ekki heimilad.
+
+
+2026-12-13: Eigandi hefur committad sidustu lotu og heimilar prompt fyrir 1 customer-beidni FB-07 med grid/haedar-samanburdi og foldum lykilinnslaetti vid keyrslu. Ripley utbyr customer-grid-check/prompt-review.md, PROMPT_REVIEW; Jonesy a naesta leik. Getpass i raunterminal, engin lykilflutningur milli processa, CC afhendir eiganda keyrsluskipun ef tools hafa ekki oruggt interactive input. 11 hourly/168 UTC, max1 kall, engin retry/public fallback, raw i minni, adeins grof fraeviksbil (ekki haefnisvottun). Engin smidi/offline/live-keyrsla eda Git/Drive/GitHub her. #484 PARTIAL/opinn, #507 ekki heimilad.
+
 
 2026-12-12: Jonesy PASS public-review stadfest a disknum. Ripley lokaskraning i result-review-public.md; offline self-test PASS/0 netkoll, engin live-endurkeyrsla. CC report/result review pointers uppfaerdir a public-evaluation-report.md/result-review-public.md. Approved v2 field er sogulegt customer-only prompt, EKKI public-fyrirframsamthykki; bein public-framkvaemd heimilud serstaklega af eiganda og yfirfarin eftir a. CURRENT CLOSED; #484 PARTIAL/opinn, #507 ekki heimilad. Takmarkanir customer/grid/raw/framleidslunotkun vardveittar. Ekkert Git/Drive/GitHub-skrif.
 

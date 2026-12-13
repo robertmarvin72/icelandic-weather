@@ -1,0 +1,11 @@
+{
+  "point_id": "FB-07",
+  "host_path": "https://customer-api.open-meteo.com/v1/forecast",
+  "calls": 1,
+  "mode": "customer_grid_check",
+  "raw_retained": false,
+  "requested_at_utc": "2026-12-13T14:51:21.870968+00:00",
+  "verdict": "FAIL",
+  "error_class": "http_error",
+  "http_status": 400
+}
