@@ -69,3 +69,9 @@ Mælt er með að ljúka þessari tæknilegu rannsóknarlotu hér og varðveita 
 - [Public-prófun](weather-single-point/public-evaluation-report.md), [customer-greining og niðurstaða](customer-grid-check/http400-diagnosis.md), [Jonesy + Ripley lokamat](customer-grid-check/result-review-diagnostic.md).
 
 Sjálfstæð sannprófun þessarar skjalalotu: seed lesið sem UTF-8 JSON, 21 einstakt ID, allar geometry=null og REPORTED_UNVERIFIED; retained customer JSON HTTP200 og 1848 valid staðfest. Eldri CRS-/viðmiðareikningar og offline-próf ekki endurkeyrð núna; niðurstöður eignaðar fyrri skráðum yfirferðum. Ekkert apppróf/lint/build á við um þessa samantekt. Engin frumhnit, lyklar eða ný persónugögn skráð. GitHub/Drive óbreytt, ekkert stage/commit/push/deploy eða lokun GitHub-miða.
+
+## Viðbót eftir endurlestur Drive — 2026-12-13
+
+Eigandi benti á að nýta fyrst fyrirliggjandi gögn í stað frekara almenns samráðs. Endurlestur staðfestir að veðurþarfir, heimildir, 3–4 daga sögugluggi, tvær harðfennislýsingar og GPS-vinnsluheimild liggja þegar fyrir. Sheet merkir einnig tilkynnta notkun og eigin reynslu fyrir öll átta Fjallabaksheitin; óháð staðfesting og dagsetning eru annað mál en vöntun upplýsinga. Fyrri ráðlegging um almennan Jóns-spurningalista er því dregin til baka. Sjá [endurlestur](drive-evidence-recheck.md) og [uppfærð innri drög](fjallabak-draft-for-jon.md).
+
+Næst nýta afhent gögn í afmarkaða frumgerðarlýsingu og greina nauðsynlegar staðatengingar innan þess umfangs; ekki senda nýjar grunnspurningar eða gera ósamþykkta snjófærisvísa að skilyrði einfalds veðursamanburðar. PARTIAL helst, #507 ekki sjálfkrafa heimilað og engin GPS-hlutverk uppfærð án grundvallar.

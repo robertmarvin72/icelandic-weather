@@ -21,6 +21,8 @@ export default defineConfig({
       "src/**/*.test.js", "src/**/*.spec.js",
       "src/**/*.test.jsx", "src/**/*.spec.jsx",
       "api/**/*.test.js",
+      // Ticket #507 -- dev-only Fjallabak research plugin/middleware tests.
+      "dev/**/*.test.js",
       "google-apps-script/**/*.test.js",
       // Ticket 417 (#417) Round 2 — isolated, testable export-script
       // helpers (scripts/weatherVoiceShareExportLib.mjs). Importing this

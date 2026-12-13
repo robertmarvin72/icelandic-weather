@@ -1,10 +1,13 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import { VitePWA } from "vite-plugin-pwa";
+import { fjallabakResearchPlugin } from "./dev/fjallabakResearch/plugin.js";
 
 export default defineConfig({
   plugins: [
     react(),
+    // Ticket #507 -- dev-only (apply: "serve"), absent from `vite build`.
+    fjallabakResearchPlugin(),
     VitePWA({
       manifest: false,
       registerType: "autoUpdate",

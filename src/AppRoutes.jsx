@@ -1,4 +1,5 @@
 import { Route, Routes, useNavigate } from "react-router-dom";
+import { lazy, Suspense } from "react";
 
 import About from "./pages/About";
 import NotFound from "./pages/NotFound";
@@ -158,6 +159,27 @@ function ShareFallbackRoute() {
   return <ShareFallback {...pageProps} />;
 }
 
+// Ticket #507 — dev-only lazy import (D4). The `lazy(() => import(...))`
+// call is textually INSIDE the `import.meta.env.DEV ? ... : null`
+// expression (not just the <Route> JSX around it) so that Vite's
+// build-time replacement of `import.meta.env.DEV` with the literal
+// `false` lets esbuild/Rollup fully dead-code-eliminate this whole
+// branch for a production/preview build -- confirmed by the `dist/`
+// scan in cc-report.md to leave no FjallabakResearch*/FjallabakMapInner*
+// chunk in the build output at all (not merely an unreferenced one).
+const FjallabakResearchRoute = import.meta.env.DEV
+  ? (() => {
+      const FjallabakResearch = lazy(() => import("./pages/FjallabakResearch"));
+      return function FjallabakResearchRoute() {
+        return (
+          <Suspense fallback={null}>
+            <FjallabakResearch />
+          </Suspense>
+        );
+      };
+    })()
+  : null;
+
 function BlogRoute({ langOverride }) {
   const pageProps = usePageRouteProps();
   return <BlogIndex {...pageProps} lang={langOverride || pageProps.lang} />;
@@ -206,6 +228,12 @@ export default function AppRoutes({ HomeComponent }) {
       <Route path="/welcome" element={<WelcomeRoute />} />
       {/* Unlisted research route (#395) — not in navigation/sitemap. */}
       <Route path="/research/decision-quiz" element={<DecisionQuizResearch />} />
+      {/* Ticket #507 — dev-only Fjallabak research prototype (D4). Gated
+          behind import.meta.env.DEV AND a lazy import, so neither the
+          route nor the module/private manifest/dev-API client code is
+          present in a production/preview build: a direct request to this
+          path there falls through to the ordinary NotFound route below. */}
+      {FjallabakResearchRoute ? <Route path="/research/fjallabak" element={<FjallabakResearchRoute />} /> : null}
       <Route path="*" element={<NotFound />} />
     </Routes>
   );

@@ -6,6 +6,7 @@ import { landingTranslations } from "./translations.landing";
 import { researchQuizTranslations } from "./translations.researchQuiz";
 import { northernLightsTranslations } from "./translations.northernLights";
 import { winterRouteTranslations } from "./translations.winterRoute";
+import { fjallabakResearchTranslations } from "./translations.fjallabakResearch";
 
 export const translations = {
   en: {
@@ -17,6 +18,7 @@ export const translations = {
     ...researchQuizTranslations.en,
     ...northernLightsTranslations.en,
     ...winterRouteTranslations.en,
+    ...fjallabakResearchTranslations.en,
   },
 
   // Icelandic (Íslenska) -------------------------------------------------------------------------------------------------------------------
@@ -29,5 +31,6 @@ export const translations = {
     ...researchQuizTranslations.is,
     ...northernLightsTranslations.is,
     ...winterRouteTranslations.is,
+    ...fjallabakResearchTranslations.is,
   },
 };

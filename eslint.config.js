@@ -42,6 +42,18 @@ export default defineConfig([
     },
   },
 
+  // Ticket #507 — Vite dev-only research plugin/middleware (server-side
+  // Node ESM, never bundled into the browser build: apply: "serve" keeps
+  // it out of `vite build` entirely, see dev/fjallabakResearch/plugin.js).
+  {
+    files: ["dev/**/*.js"],
+    languageOptions: {
+      globals: {
+        ...globals.node,
+      },
+    },
+  },
+
   // Root-level Node config files (executed by their own tooling, not the browser bundle)
   {
     files: ["playwright.config.js"],

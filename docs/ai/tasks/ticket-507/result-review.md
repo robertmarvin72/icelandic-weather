@@ -1,0 +1,56 @@
+# #507 — Fjallabak research prototype — Jonesy result-review
+
+## Jonesy result-review v1 — 2026-12-13
+
+**Niðurstaða: PASS** með þremur skráningar-/orðalagsleiðréttingum (C1–C3) sem Ripley getur gert beint, og engum kröfum um nýja CC-lotu.
+- **A: PASS** (FB-07/FB-08, G2-regla virt, FB-08 með sýnilegan fyrirvara, hnit aðeins í git-hunsuðu manifest).
+- **B: smíðað og offline-sannað.** Dev-miðlag, kort/A-B, sameiginlegur tími, 96 klst. hitaferill/tafla, IS/EN.
+- **Live customer-veður: NOT_TESTED/BLOCKED, 0 sendingar** (lykill ekki í CC-ferli) — gild niðurstaða samkvæmt prompt; **raungögn hafa því ekki sést í þessu viðmóti enn.**
+- #484 áfram PARTIAL; #507 hefur nú innri frumgerð en er ekki lokað og ekkert í þessu er opinber útgáfa.
+
+Read-only rýni. Ég las `approved-prompt-v1.md`, `cc-report.md`, `point-selection.md`, `demo-guide.md` og allan nýjan kóða (`dev/fjallabakResearch/*`, hook, presentation, síða, kort, þýðingar, `AppRoutes.jsx`, `vite.config.js`, `vitest/eslint.config`). Ég sá hvorki hnit né lykil og sendi ekkert kall. Ég endurkeyrði **ekki** `npm run build`, lint né alla vitest-svítuna (repo/`node_modules` eru ekki í mínu umhverfi).
+
+### Hvað ég staðfesti sjálfur
+- **G1 (customer-only, process-env-only):** `resolveConfirmedAuth()` krefst `host === OPEN_METEO_CUSTOMER_HOST` **og** non-null `apiKey` úr `resolveOpenMeteoAuth()`; annars `key_missing` og fallið snýr við **áður** en `fetch` er kallað. Engin `loadEnv`/`dotenv`/`.env` í `vite.config.js` (aðeins import plugin-sins), engar `.env*` skrár opnaðar. Ég keyrði `core.js` í einangruðu Node-afriti með tilbúnum gögnum: `auth=null` → `key_missing`, 0 sendingar.
+- **G2:** `point-selection.md` notar nákvæmlega fyrri flokkun (FB-07 NEAR_REFERENCE, FB-08 AMBIGUOUS), engin ný fjarlægðar-/kortavinna, engin SV↔FB-tenging, engin hnit í tracked skrám (ég grep-aði allar nýjar tracked skrár: engin Íslands-hnit). Manifestið er 189 B og eina skráin í `.local-artifacts/ticket-507/` (engin `verify-*.marker`), `.local-artifacts/` er í `.gitignore`.
+- **G3:** `historyWindowIndices` = `(anchor−96h, anchor]`; ég staðfesti með eigin keyrslu að hún skilar nákvæmlega 96 raufum. Gluggaröðin í kóða er rétt; ég sannreyndi ekki orðalag merkinga í viðmóti orð fyrir orð.
+- **D1:** endapunktur `/__research/fjallabak/*` (utan `/api`-proxy), `apply: "serve"`, aðeins GET, aðeins ID úr manifest (400 `unknown_id` annars), hnit aðeins í loopback-JSON, aldrei í URL/query/log (`console.error` skráir aðeins `reason`-kóða). Route er skráð með `lazy()` **inni í** `import.meta.env.DEV`.
+- **D2:** `verificationBudget` notar exclusive-create (`wx`) merki per punkt; athugun og skráning gerast samstillt áður en `await`, svo samhliða beiðnir geta ekki báðar sent. Flaggið kemur aðeins úr `process.env`. Í prófunum mínum: önnur beiðni sama punkts → `verification_blocked`, 1 upstream-kall.
+- **D4 — ég skoðaði `dist/` sjálfur** (CC-byggingin, gerð eftir síðustu `AppRoutes.jsx`-breytingu): engin `FjallabakResearch*`/`FjallabakMapInner*` chunk í `dist/assets`. Í `index-*.js` og `.map`: 0 hit fyrir `__research`, `points-manifest`, `local-artifacts`, `OPEN_METEO_API_KEY`, `FJALLABAK_RESEARCH`; `sourcesContent` hefur engin leyndarmálamynstur; slóðarstrengurinn `research/fjallabak` er aðeins í `AppRoutes.jsx` sourcesContent (leyft samkvæmt D4). **Sjá C1 um eitt atriði sem skýrslan nefnir ekki.**
+- **Vitest/eslint-stillingar:** `vitest.config.js` tekur nú með `dev/**/*.test.js` og `eslint.config.js` hefur Node-hluta fyrir `dev/**` — samræmist skýrslunni; 56 ný próf skv. skýrslu (ég las síðuprófin, 10 talsins, og hluta `core.test.js`; endurkeyrði ekki). Hin fimm prófin sem falla (App.affiliateHolder, 4× Winter Route net-próf) eru skráð sem fyrirliggjandi í fyrri CURRENT-færslum.
+- **Demo-leiðbeiningar:** PowerShell 5.1-samhæf (`Read-Host -AsSecureString`, `[NetworkCredential]::new`, hver skipun í sér línu, `Remove-Variable`), loopback-slóð `http://localhost:5173/research/fjallabak`, engin `.env`.
+
+### Leiðréttingar (C — Ripley beint, engin ný CC-lota)
+- **C1 — D4-niðurstaðan er ófullkomin í skýrslu.** `translations.js` flytur `translations.fjallabakResearch.js` inn **statískt**, svo allur IS/EN-texti frumgerðarinnar (t.d. „Rannsóknarpunktur {id}“, „Fjallabak — veðursamanburður“, fyrirvarar um FB-08) er í **main production bundle** (`index-*.js` og sourcesContent). Þetta eru texta­strengir, engin hnit, lykill, manifest eða eining úr síðunni; D4 bannar það ekki beint. En „boolean = NEI“ í skýrslu er of sterkt orðað: leiðrétta í „engin eining, hnit, manifest eða lykill; en þýðingartexti frumgerðarinnar er í main bundle (~5 KB)“. Valkvætt (eigandi ákveður): hlaða textanum aðeins í DEV-greininni ef hann vill ekki að strengirnir sjáist í framleiðslu.
+- **C2 — Vörn gegn tímabundinni villu er fullyrt en ekki raunveruleg í demo-ham.** Kóðakommentið og prófið „allows a retry after a failure“ eiga við `cache.getOrFetch` með **kastandi** fetch-fall, en `fetchPointWeather` kastar aldrei: allar villur (timeout, 429, 5xx) skila `status: "error"` sem gildi og sú niðurstaða er geymd í minninu út líftíma dev-ferilsins. Ég staðfesti í eigin keyrslu: eitt tímabundið 500, svo önnur beiðni → sama villa, **1** upstream-kall. Afleiðing fyrir sýningu: ein tímabundin villa festir kortið í villuástandi þar til `npm run dev` er endurræst. Lagfæring (valkvæð, ein lína): skila ekki-ok niðurstöðu úr `cache` nema `verify`-ham; annars bæta setningunni „Ef villa birtist: endurræstu `npm run dev` í sömu skel“ í `demo-guide.md` og leiðrétta orðalag skýrslunnar.
+- **C3 — „Eldri gögn“ er ekki útfært.** Þýðingarlykillinn `fjallabakResearchOlderData` er skilgreindur en er hvergi notaður í síðu/hook. Prompt: „við þekktan glugga sem er liðinn sýna ‘Eldri gögn’“. Þar sem anchor og veðurgögn eru fryst fyrir líftíma dev-ferilsins getur sýningin sýnt gamla „núverandi“ spá eftir klukkustundir. Sótt-tími og anchor eru sýnileg, svo þetta er ekki villandi í reynd; lágmarkslagfæring er leiðbeiningarsetning í demo-guide („endurræstu dev-þjóninn fyrir ferskt kall“) eða banner þegar `now − anchor > 6 klst.`. Skýrslan á að segja berum orðum að þetta sé ekki útfært.
+
+### Athugasemdir (engin krefst leiðréttingar)
+- **N1 — Raungagnaleiðin er óprófuð end-to-end.** `fetch`→`response.json()`→`validateHourlySeries`→UI hefur aðeins verið keyrt gegn tilbúnum svörum. Fyrsta eigandakeyrsla er því raunprófið. Hún á að sýna 11 breytur/168 raufar fyrir bæði ID án villuspjalds; lág hætta, því customer-greiningarkallið í #484 skilaði 11 breytum × 168 raufum.
+- **N2 — Tímaásinn er veikari staðfestur en í customer-probe.** `validateHourlySeries` athugar fjölda/tvítekningu/röð en ekki að tímar séu samfelldir klukkustundir né að gluggi byrji fjórum UTC-dögum fyrir anchor; í mínu prófi voru bæði +5 daga færður ás og óreglulegt bil samþykkt (`ok: true`). Viðmótið notar sama vísi (`selectedIndex`) fyrir A og B án þess að bera saman tímamerki (acceptance 5 nefnir mismunandi A/B timestamps; prófin ná ekki til þess). Í reynd koma báðir punktar úr sömu beiðni og fastri glugga, svo hætta er lág; ef þetta er snert aftur: bera saman tímalistann við væntan lista eins og customer-probe gerir.
+- **N3 — Verification-ham: endurhleðsla gefur „blocked“.** Budget er athugað á undan cache, svo síða sem er endurhlaðin (eða tvö samhliða fetch) fær `verification_blocked` jafnvel þótt gögn séu í minni. Á aðeins við agent-verification-flaggið, ekki sýningu eiganda.
+- **N4 — Svar án stærðartaks.** `response.json()` er án 2 MiB þaks og tímamörk (8 s) ná ekki yfir lestur líkamans; prompt leyfði endurnotkun þaka en krafðist þess ekki. Ekki blocker fyrir loopback-dev.
+- **N5 — Redirect.** `fetch` fylgir redirect sjálfgefið; customer-host sendir engan, en ef svo væri færi `apikey` í query með. Lág hætta, valkvætt: `redirect: "error"`.
+- **N6 — Orsök fyrstu HTTP 400 í #484 er enn óþekkt.** Ef lykill er sleginn inn í demo-guide og fyrsta kall mistekst er rétt að skoða lykilinn (án þess að birta hann) áður en aðrar skýringar eru gefnar; ég fullyrði ekkert um orsök.
+
+### Hvað þetta segir og segir ekki
+- **Segir:** Tveir rekjanlegir rannsóknarpunktar eru valdir án nýrrar landfræðilegrar fullyrðingar; dev-only, loopback, customer-only, process-env-only gagnaleið er smíðuð og offline-prófuð; production-bygging inniheldur engin síðu-, miðlags-, manifest- né lykilgögn (aðeins þýðingartexta, sjá C1); G1–G3 og D1–D5 eru uppfyllt innan þess sem hægt er án lykils.
+- **Segir ekki:** að raun-customer-gögn birtist rétt í viðmótinu (óprófað), neitt um veðurfulltrúagæði/nákvæmni, snjófæri, aðkomu, öryggi, lögmæti eða hvort FB-08 sé innan Fjallabaks; ekkert um aðra punkta; ekkert GO fyrir opinbera útgáfu. #484 er áfram PARTIAL.
+
+### Næstu skref (eigandi)
+1. Eigandi keyrir demo-guide í eigin PowerShell-skel (lykill aðeins í þeirri skel) og opnar slóðina. **Væntanlegt:** bæði spjöld með gögnum, hitaferill og 96 raðir í töflu, FB-08 með fyrirvara. Ef villuspjald birtist: endurræsa `npm run dev` (sjá C2).
+2. Git er í höndum eiganda. Nýjar skrár **verða að fylgja saman**: `dev/fjallabakResearch/*`, `src/hooks/useFjallabakResearch.js`, `src/lib/fjallabakResearchPresentation*`, `src/pages/Fjallabak*`, `src/i18n/translations.fjallabakResearch.js`, ásamt breyttum `vite.config.js`, `src/AppRoutes.jsx`, `src/i18n/translations.js`, `vitest.config.js`, `eslint.config.js` — `vite.config.js` flytur nú inn `dev/…/plugin.js`, svo ef `dev/` vantar í commit brotnar Vercel-bygging. `.local-artifacts/` á **ekki** að fara í commit (er hunsað).
+
+### Handoff
+Ripley: lagfæra C1–C3 beint (skýrsla/demo-guide, eða eina línu í `core.js` fyrir C2 ef eigandi vill), skrá PASS með NOT_TESTED live, og láta eiganda taka ákvörðun um sýningu. Engin sjálfvirk ný lota. Ég hef ekkert stage/commit/push/deploy/GitHub-skrifað, ekki lokað #507 né #484 og ekki snert CURRENT.
+
+
+## Ripley lokamat v1 — 2026-12-13
+
+**REVISE — eitt afmarkað correctness-atriði, tími og gildissvið.** A samþykkt; smíði B að mestu til, live NOT_TESTED/BLOCKED, 0 köll. Jonesy C1–C3 skýrslu-/demo-leiðréttingar gerðar beint. Engin ný live-keyrsla eða vafra-/build-sönnun fullyrt hér.
+
+Sjálfstætt endurkeyrði Ripley 5 markvissar test-skrár: 56/56 PASS. Auk þess keyrði ég synthetic read-only check á validateHourlySeries: 168 stígandi tímamerki með einu hálftímagati, cloud_cover=150 og rain=-3 samþykkt sem ok:true. Þetta brýtur acceptance #4/#5, ekki optional hardening. WeatherCardBody notar sameiginlega selectedIndex á hvorn sjálfstæðan tímaás; indexOfTime er til en ekki notað þar. Því getur sameiginlegt val birt gildi frá mismunandi tímum, þrátt fyrir að framsetningin eigi að bera saman sömu klukkustund.
+
+Minnsta leiðrétting: valid UTC-hour röð/væntur 168-slot gluggi miðað við frozen anchor, timestamp-lookup á punkt fyrir valinn shared tíma, reject/mask ólögleg gildissvið og einingar, synthetic regression-próf. Ekki breyta punktum, kallaþaki, byggingarleið, cache/retry policy eða þýðingahleðslu. Hita-/úrkomusaga heldur samþykktum G3-glugga.
+
+Nýtt afmarkað prompt v2 í prompt-review.md til Jonesy; engin samþykkt v1 yfirskrifuð og enginn CC keyrir review-textann. CURRENT PROMPT_REVIEW meðan v2 bíður review, ekki READY_FOR_CC með óyfirfarna breytingu. Ekkert Git/Drive/GitHub/netkall. Fullsuite/lint/build frá CC eignað honum, ekki endurkeyrt núna.
