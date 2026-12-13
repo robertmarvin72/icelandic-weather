@@ -56,3 +56,8 @@ Leyfilegt sem rannsóknarniðurstaða: varðveita skýrsluna, óvissumat, aðgan
 **Minnsta leið til áframhalds:** gera raunverulegu points/probe-afritin aðgengileg einkageymt og samþykktan veðurlykil tiltækan í keyrsluumhverfi (ekki í spjalli/Git); eða eigandi velji sérstaklega annað afmarkað probe-/host-umfang. Lykill einn leysir ekki punkta-/scriptgatið. Nota tiltæka Drive/Sheets-tengingu til að loka seed/skjalahluta; opinber mörk/staðaval fá rekjanlega staðfestingu eða UNKNOWN. Síðan nýr bounded keyrsluhluti og nákvæmt GO/PARTIAL/NO-GO, ekki endurtekning sömu ókeyrðu review-lotu.
 
 CURRENT → CLOSED **fyrir þessa afmörkuðu afhendingu**, en **GitHub #484 skal áfram opinn** og rannsóknin PARTIAL þar til eftirstöðvar eru leystar eða eigandi samþykkir sérstaklega breytt lokunarumfang. Ekkert stage/commit/push/deploy/GitHub-skrif, engin ytri samskipti, engin ný gagnasókn/viðskiptaheimild eða #507-heimild framkvæmd hér.
+
+
+## Ripley — heildarlokamat 2026-12-13
+
+Núverandi samantekt allra lota er í [final-assessment.md](final-assessment.md). Niðurstaða #484 í heild: **PARTIAL**, ekki GO fyrir #507. Eldri aðgangs-/CRS-hindranir leystar með skráðum fyrirvörum; eitt public- og eitt customer-svar PASS. 5–10 staðfestir sleðastaðir og raunnotkunar-/aðkomustaðfesting ekki afhent. Þetta uppfærir heildarstöðu án endurskrifunar sögulegra niðurstaðna hér að ofan. Engin sjálfvirk framhaldsrannsókn eða GitHub-lokun.
