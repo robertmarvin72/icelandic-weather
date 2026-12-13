@@ -1,24 +1,72 @@
 # Current AI Task
 
-Task: ticket-484-csv-gpx-crs
+Task: ticket-484-weather-single-point
 Stage: CLOSED
 
 Task directory:
-docs/ai/tasks/ticket-484/csv-gpx-crs/
+docs/ai/tasks/ticket-484/weather-single-point/
 
 Prompt review:
-docs/ai/tasks/ticket-484/csv-gpx-crs/prompt-review.md
+docs/ai/tasks/ticket-484/weather-single-point/prompt-review.md
 
 Approved prompt:
-docs/ai/tasks/ticket-484/csv-gpx-crs/approved-prompt-v1.md
+docs/ai/tasks/ticket-484/weather-single-point/approved-prompt-v2.md
 
 CC report:
-docs/ai/tasks/ticket-484/csv-gpx-crs/cc-report.md
+docs/ai/tasks/ticket-484/weather-single-point/public-evaluation-report.md
 
 Result review:
-docs/ai/tasks/ticket-484/csv-gpx-crs/result-review.md
+docs/ai/tasks/ticket-484/weather-single-point/result-review-public.md
 
 ## Current handoff
+
+2026-12-12: Jonesy PASS public-review stadfest a disknum. Ripley lokaskraning i result-review-public.md; offline self-test PASS/0 netkoll, engin live-endurkeyrsla. CC report/result review pointers uppfaerdir a public-evaluation-report.md/result-review-public.md. Approved v2 field er sogulegt customer-only prompt, EKKI public-fyrirframsamthykki; bein public-framkvaemd heimilud serstaklega af eiganda og yfirfarin eftir a. CURRENT CLOSED; #484 PARTIAL/opinn, #507 ekki heimilad. Takmarkanir customer/grid/raw/framleidslunotkun vardveittar. Ekkert Git/Drive/GitHub-skrif.
+
+
+2026-12-12: Eigandi veitti serstakt ja fyrir midlun FB-07-hnita til api.open-meteo.com. Automatic review heimiladi thessa einu beidni. Ripley bein public-evaluation keyrsla PASS: HTTP200, 168 UTC-timar, 11 breytur/1848 gild gildi, 0 null/missing/invalid, units rett. Total live 1, engin retry, ekkert raw vardveitt, CSV obreytt. public-evaluation-report.md geymir actual results; public_probe.py offline/dry-run PASS. CURRENT CLOSED fyrir eina public-profun; fyrri customer-prompt/report-review pointers eru soguleg, ekki customer-PASS. #484 PARTIAL/opinn, #507 ekki heimilad. Ekkert Git/Drive/GitHub-skrif, stoppa her.
+
+
+2026-12-12: Public-evaluation raunkeyrsla HAFNAD af automatic approval review FYRIR process creation: nakvaem einkahnit FB-07 til opins hosts thurfa serstaka midlunarheimild. 0 live koll. Offline/sanitized dry-run PASS; public-evaluation-report.md skrair actual results. Ekkert workaround/retry; bid eftir eigandasamthykki fyrir thessari einu midlun. CURRENT BLOCKED; customer-v2 saga/pointers varðveitt.
+
+
+2026-12-12: Eigandi segir Profaðu allt sem þarf eftir umræðu um opinn host og heimilar beina framkvaemd Ripley. Afmarkad fravik fra CC-handoff: Ripley keyrir eitt public-evaluation kall FB-07, ekki customer-profun, engin lykilnotkun. Open-Meteo pricing nefnir evaluation/prototyping a free tier; ekki heimild fyrir framleidslunotkun. public_probe.py offline-check og dry-run PASS (0 netkoll). CURRENT CC_IN_PROGRESS fyrir thessa beinu keyrslu, engin ny review-lykkja.
+
+
+2026-12-12: Ripley lokamat v2 BLOCKED (rett stodvun samthykkt), afram 0 koll/ekkert script. Stadfest v2 varðveitir v1 og engin keyrsluskrá til endurprofunar. EKKI opna thridju lotu sjalfvirkt: skýra fyrst hvort CC er CLI/app og stadfesta lykil i rettu keyrsluumhverfi med eiganda. Engin varanleg env-stilling/leyfisvikun framkvaemd. CURRENT BLOCKED, #484 PARTIAL/opinn, #507 ekki heimilad. Ekkert Git/Drive/GitHub-skrif.
+
+2026-12-12: CC_COMPLETE. Enduropnun (v2) eins customer-vedurprofunar a FB-07: BLOCKED aftur, 0/1 koll. OPEN_METEO_API_KEY ENN ekki til stadar (boolean eingongu) i process.env -- athugad i node (runtime sem skriptid myndi keyra i) og PowerShell, ekki fleiri runtimes samkvaemt v2-leidbeiningu. Ekkert .env/dotenv/vercel-env-pull reynt, enginn lykill bedinn i spjalli. Ekkert script skrifad/snert, 0 netadgerdir, points.csv ekki lesid. Sama nakvaema naesta skref: lykillinn tharf ad vera i THVI process-umhverfi sem thessi CC-seta keyrir i, ekki annarri skel/flipa. Skil i cc-report-resume.md (fyrri cc-report.md obreytt). git diff --check hreint. Ekkert app/Drive/Git-adgerd, engin ny sjalfvirk lota hafin. #484 afram PARTIAL, #507 ekki heimilad. Naest Jonesy result-review (result-review-resume.md) og Ripley lokamat.
+
+2026-12-12: CC_IN_PROGRESS. Enduropnun (v2) eins customer-vedurprofunar a FB-07: stadfesti adgangsgatt a ny (boolean eingongu, process.env). Sama efnisumfang og v1 (hamark 1 FB-07 kall, engin retry/public fallback, raw adeins i minni). Skil i cc-report-resume.md, ekki yfirskrifa fyrri cc-report.md.
+
+
+2026-12-12: Eigandi segir lykill tilbúinn og heimilar enduropnun somu customer-profunar. Approved-prompt-v2 varðveitir Jonesy-approved v1-umfang obreytt, fyrri skyrslur osnortnar; ny skil cc-report-resume.md/result-review-resume.md. CURRENT READY_FOR_CC; CC boolean-stadfestir lykil i sinu ferli. Fyrri 0 koll, enn max 1 FB-07 kall alls, engin retry/public fallback/raw-vistun. Engin lykilathugun eda netbeidni her, ekkert Git/Drive/GitHub.
+
+
+2026-12-12: Ripley lokamat BLOCKED fyrir okeyrda vedurprofun; CC-afhending samthykkt sem rett stodvun (Jonesy PASS-sem-BLOCKED). Sjalfstaed boolean-athugun Ripley: lykill ekki i eigin ferlisumhverfi heldur. 0/1 koll, ekkert script/prof/raw. CURRENT BLOCKED; engin ny loop adur en eigandi gerir samthykktan lykil tiltaekan i rettu keyrsluumhverfi og heimilar enduropnun. Ekki public fallback/.env/Vercel-secrets. #484 PARTIAL/opinn, #507 ekki heimilad. Ekkert Git/Drive/GitHub-skrif.
+
+2026-12-12: CC_COMPLETE. Ein customer-vedurprofun a FB-07: BLOCKED, 0/1 koll. Adgangsgatt stodvadi lotuna ADUR en script var skrifad (eins og promptid krefst): OPEN_METEO_API_KEY er EKKI til stadar (boolean-athugun eingongu) i process.env hja CC, stadfest samhljoda i bash/node/python -- ekkert gildi/lengd prentad, ekkert .env/dotenv/vercel-env-pull reynt, enginn lykill bedinn i spjalli. Eigandastadfest Vercel Dev/Prod-staða er soguleg, EKKI sonnun um adgang hja CC -- ekki tulkud sem slik. Enginn public-host fallback notadur (ekki heimilt). Ekkert script skrifad, ekkert points.csv lesid (ekki thorf a thessu stigi), 0 netadgerdir. Nakvaemt naesta skref skrad: gera samthykktan lykil tiltaekan sem OPEN_METEO_API_KEY i keyrsluumhverfi rannsoknarferlisins med oruggri stadbundinni adferd (ekki lima i spjall, ekki ny lykil/askrift). git diff --check hreint. Ekkert app/Drive/Git-adgerd. #484 afram PARTIAL, #507 ekki heimilad. Naest Jonesy result-review og Ripley lokamat.
+
+2026-12-12: CC_IN_PROGRESS. Ein customer-vedurprofun a FB-07 hafin samkvaemt approved-prompt-v1.md: adgangsgatt fyrst (adeins boolean um OPEN_METEO_API_KEY i process.env, ekkert .env/dotenv/Vercel-secrets-lestur, enginn public-host fallback). Ef lykill vantar: BLOCKED, 0 koll, stoppa adur en script er smidad. Hamark 1 upstream-beidni, customer-api.open-meteo.com eingongu, raw adeins i minni.
+
+
+2026-12-12: Jonesy APPROVED med G1/D1-D4; Ripley gaf ut weather-single-point/approved-prompt-v1. 11 hourly grunnbreytur/1848 gildi; sunshine adeins med beinni hourly-skjolun fyrir live, annars sleppt fyrirfram. Process-env-only, max 1 customer-kall FB-07, engin redirect/retry/public fallback, raw i minni og skyr PASS/PARTIAL/BLOCKED/FAIL. CURRENT READY_FOR_CC; CC a naesta leik med Prompt approved. Engin key-check/script-smidi/live-kall/Git/Drive/GitHub her.
+
+
+2026-12-12: Eigandi heimilar einfalt rannsoknarscript i stad probe.py og ad byrja a einum punkti med samthykktum customer-adgangi. Ripley undirbyr weather-single-point prompt, PROMPT_REVIEW; Jonesy a naesta leik. FB-07, 12 hourly breytur/168 UTC timar, MAX 1 upstream-kall, engin retry/public fallback, missing-env-key -> BLOCKED/0 koll adur en script smidi hefst. Raw adeins i minni, sanitized skyrsla; engin rannsoknarkeyrsla/key-check, Git/Drive/GitHub-adgerd her. #484 PARTIAL/opinn, #507 ekki heimilad.
+
+
+2026-12-12: Ripley PASS eftir L1-leidrettingu: Landmannahellis-hellisvidmid ohaeft D2, utlokad. Sjalfstaed endurkeyrsla allra 10 gegn fjorum FI-GPS-vidmidum: FB-07 NEAR_REFERENCE, FB-08 AMBIGUOUS, 8 UNKNOWN. cc-report tafla/samantekt/DoD leidrett; CSV obreytt, engin hnit-output. CURRENT CLOSED; #484 PARTIAL/opinn, #507 ekki heimilad. Ekkert Git/Drive/GitHub-skrif.
+
+2026-12-12: CC_COMPLETE. FB-vidmidavorpun: COMPLETE. points.csv endurstadfest obreytt (604 baeti/8dd37726...). 5 opinber vidmid sott (hnit AÐEINS i minni, ALDREI i skyrslu): FI-skalasidur Hrafntinnusker/Alftavatn/Hvanngil/Landmannalaugar (gradur/tugamínútur, "GPS stadsetning", enginn datum-texti en GPS-merking samthykkt sem D2-jafngildi) + Wikipedia Landmannahellir (tugagradur beint, lysir HELLI, ekki skala -- thekkt takmorkun skrad). 5/6 heimildir + 1/3 leitir notadar. Haversine (R=6371.0088km) sjalfstaett profad fyrst med tilbunum ONON-raunhnitum (sama punktur->0, samhverfa, thekkt 1-gradu-fjarlaegd staemdi). NIDURSTADA 10 FB-punkta: 2 NEAR_REFERENCE (FB-04 Landmannahellir 2-10km, FB-07 Hrafntinnusker <2km), 1 AMBIGUOUS (FB-08, vid 10km-bilmork +-10%), 7 UNKNOWN (naestas vidmid >10km -- D3 forgangsrodunarvilla fannst og lagfaerd I EIGIN skripti adur en nidurstada var endanleg: ">10km" a alltaf ad vera UNKNOWN OHAD thvi hvort naestnaesta sé lika i sama bili). 0/10 NAME_SUPPORTED (vaenst, D4 -- schema hefur enga beina stadarmerkingu). Sjalfstaett endurreiknad FB-07 med ADSKILINNI adferd (spherical law of cosines i stad haversine) -- sama band stadfest. Hvorki hnit, nakvaemar fjarlaegdir, hra-radir ne track-innihald i skyrslu -- adeins relation/nofn/grof bil. Eigin skript skrifud/keyrd/eydd ur scratch. git diff --check hreint, mynsturleit hrein (einu "tolur" sem finnast eru R-fastinn ur sjalfu promptinu og tilbuni profunarfastinn ~111.195km, hvorugt raungildi). Ekkert reserve/zone-akvordun, GIS, GPX-endurlestur, nytt punktaval, vedurkall, outreach, Drive/Git-adgerd. points.csv obreytt/ekki afritad. #484 afram PARTIAL, #507 ekki heimilad. Naest Jonesy result-review og Ripley lokamat.
+
+2026-12-12: CC_IN_PROGRESS. FB-vidmidavorpun (fb-reference-mapping) hafin samkvaemt approved-prompt-v1.md: endurstadfesti points.csv hash fyrst, safna opinberum vidmidahnitum (<=6 heimildir/3 leitir, endurnyta fyrri A-lotu stadalysingar), reikna haversine-loftlinu i minni. Engin hnit (FB eda vidmid) i skyrslu -- adeins relation/grof bil. Ekkert vedur/app/Drive/Git-adgerd.
+
+
+2026-12-12: Jonesy APPROVED umferd 1. Ripley gaf ut fb-reference-mapping/approved-prompt-v1 med D1-D4, fyrst nothaeft vidmid, nafna/hlutverka/CRS-gatt, fast ±10% bilmörk og engin track-nafnavinnsla. CURRENT READY_FOR_CC; naest CC med Prompt approved. Engin vorpun/heimildasokn/Git/Drive/GitHub her. #484 PARTIAL, #507 ekki heimilad.
+
+
+2026-12-12: Eigandi vill halda afram med FB-stadatengingu. Ripley undirbyr fb-reference-mapping prompt, PROMPT_REVIEW; Jonesy a naesta leik. CRS nidurstada fyrri lotu endurnytt med fyrirvara, ekki endurtekid GPX/CRS-review. Afmarkad opinbert vidmidasafn fimm heita, 6 heimildir/3 leitir, stadbundin loftlinuvidmid i minni, grof birtingarbil og heidarlegt UNKNOWN/AMBIGUOUS. Engin rannsoknarkeyrsla/Git/Drive/GitHub her. #484 PARTIAL/opinn, #507 ekki heimilad.
+
 
 2026-12-12: Ripley PASS. Sjalfstaed Decimal/iterparse endurkeyrsla: allir 10 FB-punktar 0 exact/1 rounding-compatible match hver/0 jadar, ele ser rounding-compatible, CSV/GPX-hash stemma og obreyttir. CRS WGS84-tugagradutulkun leyst med GPX/námundunarfyrirvara fyrir thessa tiu, ekki maeling/vottad framleidsluaett; lodrett datum ekki stadfest (DoD-texti leidrettur). CURRENT CLOSED; naesta efnislega skref FB-vidmidavorpun, ekki hafid her. #484 PARTIAL/opinn, #507 ekki heimilad; ekkert Git/Drive/GitHub-skrif.
 
