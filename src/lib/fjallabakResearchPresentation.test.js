@@ -9,7 +9,8 @@ import {
   formatValueOrDash,
   svgPathFromSeries,
   seriesExtent,
-  assignPrimaryAndSecondary,
+  pickPairSlot,
+  canonicalPairKey,
 } from "./fjallabakResearchPresentation";
 import { buildExpectedUtcHours } from "./fjallabakUtcTime";
 
@@ -139,9 +140,46 @@ describe("seriesExtent", () => {
   });
 });
 
-describe("assignPrimaryAndSecondary", () => {
-  it("always returns two distinct ids from a two-element set, regardless of which is picked", () => {
-    expect(assignPrimaryAndSecondary("FB-07", ["FB-07", "FB-08"])).toEqual(["FB-07", "FB-08"]);
-    expect(assignPrimaryAndSecondary("FB-08", ["FB-07", "FB-08"])).toEqual(["FB-08", "FB-07"]);
+describe("pickPairSlot (#512 -- independent A/B selection across a >2 catalog)", () => {
+  it("picking a new point for A leaves B unchanged when it differs from B", () => {
+    expect(pickPairSlot("A", "FB-10", "FB-07", "FB-08")).toEqual({ a: "FB-10", b: "FB-08" });
+  });
+
+  it("picking a new point for B leaves A unchanged when it differs from A", () => {
+    expect(pickPairSlot("B", "FB-03", "FB-07", "FB-08")).toEqual({ a: "FB-07", b: "FB-03" });
+  });
+
+  it("picking A's new value equal to the current B swaps the two slots", () => {
+    expect(pickPairSlot("A", "FB-08", "FB-07", "FB-08")).toEqual({ a: "FB-08", b: "FB-07" });
+  });
+
+  it("picking B's new value equal to the current A swaps the two slots", () => {
+    expect(pickPairSlot("B", "FB-07", "FB-07", "FB-08")).toEqual({ a: "FB-08", b: "FB-07" });
+  });
+
+  it("works identically for an arbitrary pair, not just the FB-07/FB-08 default (e.g. FB-01/FB-10)", () => {
+    expect(pickPairSlot("A", "FB-06", "FB-01", "FB-10")).toEqual({ a: "FB-06", b: "FB-10" });
+    expect(pickPairSlot("A", "FB-10", "FB-01", "FB-10")).toEqual({ a: "FB-10", b: "FB-01" }); // swap
+  });
+
+  it("works identically for another arbitrary pair (FB-03/FB-06)", () => {
+    expect(pickPairSlot("B", "FB-09", "FB-03", "FB-06")).toEqual({ a: "FB-03", b: "FB-09" });
+    expect(pickPairSlot("B", "FB-03", "FB-03", "FB-06")).toEqual({ a: "FB-06", b: "FB-03" }); // swap
+  });
+
+  it("always returns two distinct slot values for any starting pair and any newId", () => {
+    const result = pickPairSlot("A", "FB-05", "FB-05", "FB-08"); // picking the already-current A value again
+    expect(result.a).not.toBe(result.b);
+  });
+});
+
+describe("canonicalPairKey", () => {
+  it("is order-independent", () => {
+    expect(canonicalPairKey("FB-07", "FB-08")).toBe(canonicalPairKey("FB-08", "FB-07"));
+  });
+
+  it("sorts ids so FB-01..FB-10 order correctly (string sort, zero-padded two-digit numbers)", () => {
+    expect(canonicalPairKey("FB-10", "FB-02")).toBe("FB-02|FB-10");
+    expect(canonicalPairKey("FB-09", "FB-10")).toBe("FB-09|FB-10");
   });
 });

@@ -35,15 +35,6 @@ import {
   seriesExtent,
 } from "../lib/fjallabakResearchPresentation";
 
-// G2 (approved-prompt-v1.md): FB-08's AMBIGUOUS reference-mapping result
-// is specifically the point this fixed two-point prototype must show the
-// "location within the area unverified" caveat for -- a product decision
-// already made for this exact research scope, not a general rule to
-// derive from arbitrary future manifest data. J3 (ux-ui): the caveat
-// follows this ID wherever it is rendered, not the A/B slot, so it
-// survives a swap automatically (every check below is id-based).
-const AREA_UNVERIFIED_POINT_ID = "FB-08";
-
 // #511: when the whole weather fetch itself failed (bad endpoint response,
 // network error, missing result) there is no per-point `status` object at
 // all -- previously this fell into the generic "no status yet" branch
@@ -98,11 +89,16 @@ function renderCell(row, status, idx, t) {
   return formatValueOrDash(row.get(status.hourly, idx), row.unit(status.hourlyUnits) ?? "", row.decimals);
 }
 
-function columnHeader(id, labelForPoint, t) {
+// #512 (N5): the caveat comes from the server catalog's own per-point
+// `areaUnverified` flag (derived from the #484 classification, see
+// point-audit.md) -- never a hardcoded point-ID constant. This follows
+// whichever point is rendered, so it survives an A/B swap or a switch to
+// a different pair automatically (every check here is id/flag-based).
+function columnHeader(point, labelForPoint, t) {
   return (
     <span>
-      {labelForPoint(id)}
-      {id === AREA_UNVERIFIED_POINT_ID ? (
+      {labelForPoint(point.id)}
+      {point.areaUnverified ? (
         <span className="mt-0.5 block text-[11px] font-normal normal-case text-amber-700 dark:text-amber-400">{t("fjallabakResearchAreaUnverified")}</span>
       ) : null}
     </span>
@@ -114,7 +110,7 @@ function columnHeader(id, labelForPoint, t) {
 // whole column (via a single rowSpan cell) -- never the same note or a
 // dash repeated down every row. The other point's own rows are completely
 // unaffected either way.
-function ComparisonTable({ idA, idB, statusA, statusB, weatherStatus, selectedTimeIso, labelForPoint, t, lang }) {
+function ComparisonTable({ pointA, pointB, statusA, statusB, weatherStatus, selectedTimeIso, labelForPoint, t, lang }) {
   const rows = fieldRows(t);
   const aOk = statusA?.status === "ok";
   const bOk = statusB?.status === "ok";
@@ -151,8 +147,8 @@ function ComparisonTable({ idA, idB, statusA, statusB, weatherStatus, selectedTi
         <thead>
           <tr className="text-left">
             <th className="w-0 pb-2 pr-2" />
-            <th className="pb-2 pr-2 font-medium text-slate-700 dark:text-slate-200">{columnHeader(idA, labelForPoint, t)}</th>
-            <th className="pb-2 font-medium text-slate-700 dark:text-slate-200">{columnHeader(idB, labelForPoint, t)}</th>
+            <th className="pb-2 pr-2 font-medium text-slate-700 dark:text-slate-200">{columnHeader(pointA, labelForPoint, t)}</th>
+            <th className="pb-2 font-medium text-slate-700 dark:text-slate-200">{columnHeader(pointB, labelForPoint, t)}</th>
           </tr>
         </thead>
         <tbody>
@@ -356,6 +352,8 @@ export default function FjallabakResearch() {
 
   const statusA = weatherById[idA];
   const statusB = weatherById[idB];
+  const pointA = points.find((p) => p.id === idA) ?? { id: idA, areaUnverified: false };
+  const pointB = points.find((p) => p.id === idB) ?? { id: idB, areaUnverified: false };
   const expectedHours = buildExpectedUtcHours(anchor) ?? [];
   const chartTimes = historyWindowIndices(expectedHours, anchor).map((i) => expectedHours[i]);
   const historyTemperatures = [statusA, statusB].flatMap((status) =>
@@ -437,8 +435,8 @@ export default function FjallabakResearch() {
         </div>
 
         <ComparisonTable
-          idA={idA}
-          idB={idB}
+          pointA={pointA}
+          pointB={pointB}
           statusA={statusA}
           statusB={statusB}
           weatherStatus={weatherStatus}

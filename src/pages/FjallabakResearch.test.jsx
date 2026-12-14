@@ -28,8 +28,24 @@ vi.mock("react-leaflet", () => ({
 }));
 
 const POINTS = [
-  { id: "FB-07", lat: 63.1, lon: -19.1, ele: 900 },
-  { id: "FB-08", lat: 63.9, lon: -19.3, ele: 700 },
+  { id: "FB-07", lat: 63.1, lon: -19.1, areaUnverified: false },
+  { id: "FB-08", lat: 63.9, lon: -19.3, areaUnverified: true },
+];
+
+// #512: the full ten-point production catalog, used only by the
+// production-path (`DEV=false`) tests below -- DEV's own manifest-backed
+// flow is unchanged and still only ever has the two points above.
+const CATALOG_TEN = [
+  { id: "FB-01", lat: 64.08, lon: -19.71, areaUnverified: true },
+  { id: "FB-02", lat: 63.82, lon: -20.02, areaUnverified: true },
+  { id: "FB-03", lat: 63.82, lon: -18.96, areaUnverified: true },
+  { id: "FB-04", lat: 64.09, lon: -19.08, areaUnverified: true },
+  { id: "FB-05", lat: 63.54, lon: -19.26, areaUnverified: true },
+  { id: "FB-06", lat: 63.82, lon: -19.52, areaUnverified: true },
+  { id: "FB-07", lat: 63.94, lon: -19.15, areaUnverified: false },
+  { id: "FB-08", lat: 63.93, lon: -18.88, areaUnverified: true },
+  { id: "FB-09", lat: 63.67, lon: -19.09, areaUnverified: true },
+  { id: "FB-10", lat: 63.6, lon: -19.15, areaUnverified: true },
 ];
 
 function hourlySeries(startIso, count) {
@@ -70,6 +86,24 @@ function stubFetch({ weatherResultsOverride } = {}) {
       return Promise.resolve({ ok: true, json: () => Promise.resolve({ anchor, results }) });
     }
     return Promise.reject(new Error(`unexpected fetch: ${u}`));
+  });
+}
+
+// #512: a production-mode (`DEV=false`) fetch stub for the single
+// `/api/fjallabak-research` endpoint. `weatherById` supplies a canned
+// `ok` result per id on demand so any pair can be requested; ids not
+// present there come back `key_missing`, same shape the real endpoint
+// would use for an id whose auth/upstream failed.
+function stubProductionFetch({ weatherById = {} } = {}) {
+  global.fetch = vi.fn((url) => {
+    const u = String(url);
+    if (!u.startsWith("/api/fjallabak-research")) {
+      return Promise.reject(new Error(`unexpected fetch in production mode: ${u}`));
+    }
+    const [, query] = u.split("?");
+    const ids = query ? new URLSearchParams(query).get("ids").split(",") : ["FB-07", "FB-08"];
+    const results = ids.map((id) => weatherById[id] ?? { id, status: "key_missing" });
+    return Promise.resolve({ ok: true, json: () => Promise.resolve({ points: CATALOG_TEN, anchor: ANCHOR_ISO, results }) });
   });
 }
 
@@ -373,7 +407,11 @@ describe("FjallabakResearch", () => {
     expect(screen.getByTestId("fjallabak-chart-FB-07")).toHaveTextContent("Time in Iceland");
   });
 
-  it("shortens the repeated point label in the A/B picker options to bare IDs, with one shared explanatory hint", async () => {
+  // #512/C3: the hint text used to name only FB-07/FB-08 and (per Jonesy's
+  // review) implicitly asserted confirmed area membership for a catalog
+  // that is now ten points (eight UNKNOWN, one AMBIGUOUS) -- it must read
+  // neutrally for any size catalog and never claim area membership.
+  it("shortens the repeated point label in the A/B picker options to bare IDs, with a NEUTRAL shared hint (no FB-07/FB-08-only claim, no area-membership assertion)", async () => {
     stubFetch();
     renderPage();
     await screen.findByTestId("fjallabak-research-page");
@@ -382,7 +420,15 @@ describe("FjallabakResearch", () => {
       const optionTexts = [...select.options].map((o) => o.textContent);
       expect(optionTexts).toEqual(["FB-07", "FB-08"]);
     }
-    expect(screen.getByText(/rannsóknarpunktar Fjallabaks/)).toBeInTheDocument();
+    expect(screen.getByText(/rannsóknarpunkta, ekki staðfestra nafngreindra staða/)).toBeInTheDocument();
+    expect(screen.getByText(/Svæðisaðild getur verið óstaðfest/)).toBeInTheDocument();
+    expect(screen.queryByText(/FB-07 \/ FB-08 eru afmarkaðir/)).toBe(null); // the old FB-07/FB-08-only wording is gone
+
+    fireEvent.click(screen.getByRole("button", { name: LANGUAGE_BUTTON_IS }));
+    await screen.findByText("Research prototype");
+    expect(screen.getByText(/research points, not confirmed named locations/)).toBeInTheDocument();
+    expect(screen.getByText(/Area membership may be unverified/)).toBeInTheDocument();
+    expect(screen.queryByText(/FB-07 \/ FB-08 are bounded/)).toBe(null); // the old FB-07/FB-08-only wording is gone
   });
 
   // #511/K4: the Open-Meteo attribution link must be visible WITHOUT
@@ -475,5 +521,210 @@ describe("FjallabakResearch", () => {
     await waitFor(() => expect(screen.getByTestId("fjallabak-comparison-table")).toHaveTextContent("1.0 °C"));
     expect(global.fetch).toHaveBeenCalledTimes(1);
     expect(global.fetch).toHaveBeenCalledWith("/api/fjallabak-research", expect.anything());
+  });
+});
+
+// #512: ten-point catalog, independent A/B selection, canonical-pair
+// fetching. Production-only (DEV's manifest-backed flow is unchanged,
+// M1) -- every test here forces `DEV=false`.
+describe("FjallabakResearch -- #512 ten-point catalog (production)", () => {
+  function okResult(id, overrides = {}) {
+    const fb = fullHourly(START_ISO);
+    return { id, status: "ok", fetchedAt: "2026-01-04T12:00:01Z", anchor: ANCHOR_ISO, hourly: fb.hourly, hourlyUnits: fb.hourlyUnits, ...overrides };
+  }
+
+  beforeEach(() => {
+    vi.stubEnv("DEV", false);
+    vi.stubEnv("MODE", "production");
+  });
+
+  it("renders all ten points as options in both A and B pickers", async () => {
+    stubProductionFetch({ weatherById: { "FB-07": okResult("FB-07"), "FB-08": okResult("FB-08") } });
+    renderPage();
+    await screen.findByTestId("fjallabak-research-page");
+    const selects = screen.getAllByRole("combobox");
+    for (const select of selects) {
+      const optionTexts = [...select.options].map((o) => o.textContent);
+      expect(optionTexts).toEqual(["FB-01", "FB-02", "FB-03", "FB-04", "FB-05", "FB-06", "FB-07", "FB-08", "FB-09", "FB-10"]);
+    }
+  });
+
+  it("picking a brand-new point for A keeps B unchanged, and fetches only that new pair (FB-01/FB-08)", async () => {
+    stubProductionFetch({
+      weatherById: { "FB-07": okResult("FB-07"), "FB-08": okResult("FB-08"), "FB-01": okResult("FB-01") },
+    });
+    renderPage();
+    await screen.findByTestId("fjallabak-research-page");
+    const callsAfterMount = global.fetch.mock.calls.length;
+
+    const selects = screen.getAllByRole("combobox");
+    fireEvent.change(selects[0], { target: { value: "FB-01" } });
+
+    await waitFor(() => expect(selects[1].value).toBe("FB-08")); // B unchanged
+    expect(selects[0].value).toBe("FB-01");
+    await waitFor(() => expect(global.fetch.mock.calls.length).toBe(callsAfterMount + 1)); // exactly one new fetch
+    const lastUrl = String(global.fetch.mock.calls.at(-1)[0]);
+    expect(lastUrl).toContain("ids=FB-01,FB-08");
+  });
+
+  it("works for an arbitrary pair not involving the default (FB-03/FB-06), and for FB-01/FB-10 with a same-value swap", async () => {
+    stubProductionFetch({
+      weatherById: {
+        "FB-07": okResult("FB-07"),
+        "FB-08": okResult("FB-08"),
+        "FB-01": okResult("FB-01"),
+        "FB-03": okResult("FB-03"),
+        "FB-06": okResult("FB-06"),
+        "FB-10": okResult("FB-10"),
+      },
+    });
+    renderPage();
+    await screen.findByTestId("fjallabak-research-page");
+
+    const selects = screen.getAllByRole("combobox");
+    fireEvent.change(selects[0], { target: { value: "FB-01" } });
+    await waitFor(() => expect(selects[0].value).toBe("FB-01"));
+    fireEvent.change(selects[1], { target: { value: "FB-10" } });
+    await waitFor(() => expect(selects[1].value).toBe("FB-10"));
+    // Picking A's current value (FB-01) again for A is a no-op pair-wise,
+    // but picking the CURRENT B (FB-10) for A must swap the two slots.
+    fireEvent.change(selects[0], { target: { value: "FB-10" } });
+    await waitFor(() => expect(selects[0].value).toBe("FB-10"));
+    expect(selects[1].value).toBe("FB-01"); // swapped, not reset
+
+    fireEvent.change(selects[0], { target: { value: "FB-03" } });
+    await waitFor(() => expect(selects[0].value).toBe("FB-03"));
+    fireEvent.change(selects[1], { target: { value: "FB-06" } });
+    await waitFor(() => expect(selects[1].value).toBe("FB-06"));
+    expect(selects[0].value).toBe("FB-03"); // untouched by B's own pick
+  });
+
+  it("swapping the SAME pair (A<->B) never triggers a new fetch", async () => {
+    stubProductionFetch({ weatherById: { "FB-07": okResult("FB-07"), "FB-08": okResult("FB-08") } });
+    renderPage();
+    await screen.findByTestId("fjallabak-research-page");
+    const callsAfterMount = global.fetch.mock.calls.length;
+
+    const selects = screen.getAllByRole("combobox");
+    fireEvent.change(selects[1], { target: { value: "FB-07" } }); // swap: B<-FB-07, A<-FB-08 (pickPairSlot swap rule)
+    await waitFor(() => expect(selects[1].value).toBe("FB-07"));
+    expect(selects[0].value).toBe("FB-08");
+
+    expect(global.fetch.mock.calls.length).toBe(callsAfterMount); // no new request for a same-pair swap
+  });
+
+  // #512/C2 regression -- the exact race Jonesy's review demonstrated: the
+  // pair-fetch effect used to depend on idA/idB separately, so swapping
+  // A/B WHILE that same pair's request was still in flight changed the
+  // effect's deps (even though the pair itself didn't), ran the effect's
+  // cleanup (aborting the in-flight fetch), and the re-run then bailed
+  // out early because the canonical key already matched -- leaving
+  // weatherStatus stuck on "loading" forever. This stub honours the real
+  // AbortSignal (the earlier stub didn't), so it can actually catch that.
+  it("a swap of the SAME pair while its request is still pending does NOT abort it, and the deferred response still lands correctly once it resolves", async () => {
+    const deferred = new Map(); // url -> { resolve, aborted }
+    let fetchCalls = 0;
+    global.fetch = vi.fn((url, { signal } = {}) => {
+      fetchCalls++;
+      const key = String(url);
+      const entry = { aborted: false, resolveFn: null };
+      const promise = new Promise((resolve, reject) => {
+        entry.resolveFn = resolve;
+        signal?.addEventListener("abort", () => {
+          entry.aborted = true;
+          reject(Object.assign(new Error("aborted"), { name: "AbortError" }));
+        });
+      });
+      deferred.set(key, entry);
+      return promise;
+    });
+
+    renderPage();
+    // Resolve the initial mount request immediately (default FB-07/FB-08 pair).
+    await waitFor(() => expect(deferred.size).toBe(1));
+    const mountUrl = [...deferred.keys()][0];
+    deferred.get(mountUrl).resolveFn({
+      ok: true,
+      json: () =>
+        Promise.resolve({
+          points: CATALOG_TEN,
+          anchor: ANCHOR_ISO,
+          results: [okResult("FB-07"), okResult("FB-08")],
+        }),
+    });
+    await screen.findByTestId("fjallabak-research-page");
+    await waitFor(() => expect(screen.getByTestId("fjallabak-comparison-table")).toHaveTextContent("1.0 °C"));
+
+    // Pick a brand-new pair (FB-01 into A) -- this starts a new, still-
+    // pending request for "FB-01|FB-08".
+    const selects = screen.getAllByRole("combobox");
+    fireEvent.change(selects[0], { target: { value: "FB-01" } });
+    await waitFor(() => expect(deferred.size).toBe(2));
+    const pairUrl = [...deferred.keys()].at(-1);
+    expect(fetchCalls).toBe(2);
+
+    // Swap A/B of that SAME pair WHILE its request is still pending.
+    fireEvent.change(selects[1], { target: { value: "FB-01" } }); // B<-FB-01 (current A) -> swap: A<-FB-08, B<-FB-01
+    await waitFor(() => expect(selects[1].value).toBe("FB-01"));
+    expect(selects[0].value).toBe("FB-08");
+
+    // The in-flight request must NOT have been aborted, and no extra
+    // fetch must have been issued for this same-pair swap.
+    expect(deferred.get(pairUrl).aborted).toBe(false);
+    expect(fetchCalls).toBe(2);
+
+    // Now resolve the deferred response -- it must land correctly (not
+    // stuck on "loading"), regardless of which slot each id ended up in.
+    deferred.get(pairUrl).resolveFn({
+      ok: true,
+      json: () =>
+        Promise.resolve({
+          points: CATALOG_TEN,
+          anchor: ANCHOR_ISO,
+          results: [okResult("FB-01"), okResult("FB-08")],
+        }),
+    });
+    await waitFor(() => expect(screen.getByTestId("fjallabak-comparison-table")).toHaveTextContent("1.0 °C"));
+    expect(screen.queryByText("Sæki veður…")).toBe(null); // never stuck loading
+  });
+
+  it("shows the unverified-area caveat for a newly-picked AMBIGUOUS/UNKNOWN point (FB-01) but never for FB-07 -- proves the flag is the catalog's own per-point field, not a hardcoded id", async () => {
+    stubProductionFetch({
+      weatherById: { "FB-07": okResult("FB-07"), "FB-08": okResult("FB-08"), "FB-01": okResult("FB-01") },
+    });
+    renderPage();
+    await screen.findByTestId("fjallabak-research-page");
+
+    const selects = screen.getAllByRole("combobox");
+    fireEvent.change(selects[0], { target: { value: "FB-01" } }); // A<-FB-01 (UNKNOWN), B stays FB-08 (AMBIGUOUS)
+    await waitFor(() => expect(selects[0].value).toBe("FB-01"));
+
+    const table = screen.getByTestId("fjallabak-comparison-table");
+    // Both columns carry the caveat here (neither point is FB-07) --
+    // confirms it is NOT hardcoded to the old fixed "FB-08" id, since
+    // FB-01 (never special-cased anywhere) shows it too.
+    const headerRow = table.querySelector("thead tr");
+    expect(headerRow.textContent.match(/Staðsetning innan svæðis ekki staðfest/g) ?? []).toHaveLength(2);
+
+    fireEvent.change(selects[1], { target: { value: "FB-07" } }); // B<-FB-07 (NEAR_REFERENCE); A (FB-01) unchanged
+    await waitFor(() => expect(selects[1].value).toBe("FB-07"));
+    const headerRowAfter = screen.getByTestId("fjallabak-comparison-table").querySelector("thead tr");
+    // Exactly one caveat now -- FB-01's column keeps it, FB-07's never does.
+    expect(headerRowAfter.textContent.match(/Staðsetning innan svæðis ekki staðfest/g) ?? []).toHaveLength(1);
+  });
+
+  it("renders up to ten markers on the map once opened, and clicking a neutral (non-A/B) marker assigns it to slot A per the same pickPairSlot rule", async () => {
+    stubProductionFetch({ weatherById: { "FB-07": okResult("FB-07"), "FB-08": okResult("FB-08") } });
+    renderPage();
+    await openDisclosure("Skoða kort");
+    await waitFor(() => expect(screen.getAllByTestId("rl-marker")).toHaveLength(10));
+
+    const markers = screen.getAllByTestId("rl-marker");
+    const fb03Marker = markers.find((m) => m.title.includes("FB-03"));
+    fireEvent.click(fb03Marker);
+
+    const selects = screen.getAllByRole("combobox");
+    await waitFor(() => expect(selects[0].value).toBe("FB-03"));
+    expect(selects[1].value).toBe("FB-08"); // B unchanged (FB-03 wasn't the current B)
   });
 });

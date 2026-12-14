@@ -133,12 +133,32 @@ export function seriesExtent(values) {
 }
 
 /**
- * Deterministic A/B assignment rule for exactly two points (#507 "velja
- * eina skýra reglu"): picking point `id` for the primary slot always
- * assigns the OTHER known point to the secondary slot, guaranteeing A and
- * B are never the same id, regardless of prior state.
+ * #512: independent A/B selection across a catalog of >= 2 points (this
+ * replaces #507's `assignPrimaryAndSecondary`, which assumed EXACTLY two
+ * known ids and always forced the other one into the opposite slot --
+ * that rule has no meaning once there are 10 candidates).
+ *
+ * Picking a new point for one slot leaves the OTHER slot's current value
+ * untouched, UNLESS the newly picked id is already sitting in that other
+ * slot -- in that one case the two slots swap (so A and B are never left
+ * showing the same id). No third point ever resets the slot it wasn't
+ * picked for.
  */
-export function assignPrimaryAndSecondary(pickedId, allIds) {
-  const other = allIds.find((id) => id !== pickedId) ?? pickedId;
-  return [pickedId, other];
+export function pickPairSlot(slot, newId, currentA, currentB) {
+  if (slot === "A") {
+    if (newId === currentB) return { a: newId, b: currentA }; // swap
+    return { a: newId, b: currentB };
+  }
+  if (newId === currentA) return { a: currentB, b: newId }; // swap
+  return { a: currentA, b: newId };
+}
+
+/**
+ * #512: the canonical (order-independent) cache/request key for a pair of
+ * ids -- sorted so that `FB-07`/`FB-08` and `FB-08`/`FB-07` (and the
+ * query-less default, which always resolves to the same default pair)
+ * land on the exact same server-side bucket/cache entry.
+ */
+export function canonicalPairKey(idX, idY) {
+  return [idX, idY].sort().join("|");
 }

@@ -9,6 +9,22 @@ function makeReq({ method = "GET", url = "/api/fjallabak-research" } = {}) {
   return { method, url, headers: { host: "localhost:3000" } };
 }
 
+// #512: every response (default or ?ids=) carries the FULL ten-point
+// catalog, never just the two requested -- checked by shape, never by
+// repeating the real (now-public) coordinate values in this test file.
+function expectFullCatalog(points) {
+  expect(points).toHaveLength(10);
+  const ids = points.map((p) => p.id);
+  expect(new Set(ids).size).toBe(10);
+  for (const p of points) {
+    expect(Object.keys(p).sort()).toEqual(["areaUnverified", "id", "lat", "lon"]);
+    expect(typeof p.lat).toBe("number");
+    expect(typeof p.lon).toBe("number");
+    expect(typeof p.areaUnverified).toBe("boolean");
+  }
+  expect(points.filter((p) => !p.areaUnverified).map((p) => p.id)).toEqual(["FB-07"]);
+}
+
 function makeRes() {
   return {
     statusCode: 200,
@@ -78,17 +94,51 @@ describe("/api/fjallabak-research -- method and query rejection (0 upstream call
     expect(global.fetch).not.toHaveBeenCalled();
   });
 
-  it("rejects ANY query string, known or not, with 400, zero fetches", async () => {
+  // #512: a single, exactly-spelled `ids=X,Y` pair of two distinct known
+  // ids is now the one accepted query form -- every other shape below is
+  // still rejected with 400 and 0 upstream calls, same as #511.
+  it("rejects every invalid query shape with 400, zero fetches", async () => {
     global.fetch = vi.fn();
     delete process.env.OPEN_METEO_API_KEY;
 
-    for (const url of ["/api/fjallabak-research?", "/api/fjallabak-research?ids=FB-07,FB-08", "/api/fjallabak-research?foo=bar"]) {
+    const invalidUrls = [
+      "/api/fjallabak-research?", // bare query delimiter
+      "/api/fjallabak-research?foo=bar", // unrelated param
+      "/api/fjallabak-research?ids=", // empty value
+      "/api/fjallabak-research?ids=FB-01,FB-02&foo=bar", // extra param alongside ids
+      "/api/fjallabak-research?ids=FB-01,FB-02&ids=FB-03,FB-04", // duplicated ids param
+      "/api/fjallabak-research?ids=FB-01", // only one id
+      "/api/fjallabak-research?ids=FB-01,FB-02,FB-03", // three ids
+      "/api/fjallabak-research?ids=FB-01,FB-01", // same id twice
+      "/api/fjallabak-research?ids=FB-01,FB-99", // unknown id
+      "/api/fjallabak-research?ids=fb-01,FB-02", // wrong case
+      "/api/fjallabak-research?ids=FB-01,%20FB-02", // whitespace after the comma
+      "/api/fjallabak-research?ids= FB-01,FB-02", // leading whitespace
+    ];
+    for (const url of invalidUrls) {
       const res = makeRes();
       await handler(makeReq({ url }), res);
-      expect(res.statusCode).toBe(400);
+      expect(res.statusCode, `expected 400 for ${url}`).toBe(400);
       expect(res.headers["Cache-Control"]).toBe("no-store");
     }
     expect(global.fetch).not.toHaveBeenCalled();
+  });
+
+  it("accepts the one valid ids=X,Y query form, any two distinct known ids, either order", async () => {
+    process.env.OPEN_METEO_API_KEY = "sentinel-fake-key";
+    const anchor = floorToUtcHourIso(new Date());
+    global.fetch = vi.fn(async () => ({ ok: true, json: async () => okUpstreamBody(anchor) }));
+
+    for (const url of [
+      "/api/fjallabak-research?ids=FB-01,FB-10",
+      "/api/fjallabak-research?ids=FB-10,FB-01", // reverse order, still valid
+      "/api/fjallabak-research?ids=FB-03%2CFB-06", // URL-encoded comma, equivalent to a literal one
+    ]) {
+      const res = makeRes();
+      await handler(makeReq({ url }), res);
+      expect(res.statusCode, `expected 200 for ${url}`).toBe(200);
+      expect(res.body.results).toHaveLength(2);
+    }
   });
 });
 
@@ -108,10 +158,7 @@ describe("/api/fjallabak-research -- customer-only auth gate", () => {
       { id: "FB-07", status: "key_missing" },
       { id: "FB-08", status: "key_missing" },
     ]);
-    expect(res.body.points).toEqual([
-      { id: "FB-07", lat: expect.any(Number), lon: expect.any(Number) },
-      { id: "FB-08", lat: expect.any(Number), lon: expect.any(Number) },
-    ]);
+    expectFullCatalog(res.body.points);
   });
 
   it("never uses the public host even if a key is somehow present there -- only confirmed customer-host auth triggers a fetch", async () => {
@@ -144,10 +191,7 @@ describe("/api/fjallabak-research -- projection and success path", () => {
     expect(global.fetch).toHaveBeenCalledTimes(2); // one per point, single pair-fetch
 
     expect(res.headers["Cache-Control"]).toBe("public, s-maxage=60, max-age=0");
-    expect(res.body.points).toEqual([
-      { id: "FB-07", lat: expect.any(Number), lon: expect.any(Number) },
-      { id: "FB-08", lat: expect.any(Number), lon: expect.any(Number) },
-    ]);
+    expectFullCatalog(res.body.points);
     for (const r of res.body.results) {
       expect(r.status).toBe("ok");
       expect(Object.keys(r).sort()).toEqual(["anchor", "fetchedAt", "hourly", "hourlyUnits", "id", "status"]);
@@ -215,5 +259,56 @@ describe("/api/fjallabak-research -- projection and success path", () => {
     expect(res.body.results.every((r) => r.status === "error")).toBe(true);
     const loggedText = JSON.stringify(consoleSpy.mock.calls);
     expect(loggedText).not.toContain("sentinel-fake-key");
+  });
+});
+
+describe("/api/fjallabak-research -- #512 canonical pair bucketing", () => {
+  it("the bare default and explicit FB-07/FB-08 (either order) all share the SAME bucket -- at most one real pair-fetch (2 calls) across all three", async () => {
+    process.env.OPEN_METEO_API_KEY = "sentinel-fake-key";
+    const anchor = floorToUtcHourIso(new Date());
+    global.fetch = vi.fn(async () => ({ ok: true, json: async () => okUpstreamBody(anchor) }));
+
+    await handler(makeReq(), makeRes());
+    await handler(makeReq({ url: "/api/fjallabak-research?ids=FB-07,FB-08" }), makeRes());
+    await handler(makeReq({ url: "/api/fjallabak-research?ids=FB-08,FB-07" }), makeRes());
+
+    expect(global.fetch).toHaveBeenCalledTimes(2); // ONE pair-fetch total, reused for all three requests
+  });
+
+  it("a different pair gets its own independent bucket -- never mixes results with another pair, and triggers its own upstream calls", async () => {
+    process.env.OPEN_METEO_API_KEY = "sentinel-fake-key";
+    const anchor = floorToUtcHourIso(new Date());
+    global.fetch = vi.fn(async () => ({ ok: true, json: async () => okUpstreamBody(anchor) }));
+
+    const resDefault = makeRes();
+    await handler(makeReq(), resDefault);
+    expect(resDefault.body.results.map((r) => r.id).sort()).toEqual(["FB-07", "FB-08"]);
+
+    const resOther = makeRes();
+    await handler(makeReq({ url: "/api/fjallabak-research?ids=FB-01,FB-02" }), resOther);
+    expect(resOther.body.results.map((r) => r.id).sort()).toEqual(["FB-01", "FB-02"]);
+
+    // Two distinct pairs -> two distinct pair-fetches (4 point-fetches total).
+    expect(global.fetch).toHaveBeenCalledTimes(4);
+  });
+
+  it("an error on one pair never affects a different pair's own fresh result", async () => {
+    process.env.OPEN_METEO_API_KEY = "sentinel-fake-key";
+    const anchor = floorToUtcHourIso(new Date());
+    let call = 0;
+    global.fetch = vi.fn(async () => {
+      call++;
+      if (call <= 2) return { ok: false, status: 500 }; // the FIRST pair requested fails outright
+      return { ok: true, json: async () => okUpstreamBody(anchor) }; // a later, DIFFERENT pair succeeds
+    });
+
+    const resFailing = makeRes();
+    await handler(makeReq({ url: "/api/fjallabak-research?ids=FB-05,FB-06" }), resFailing);
+    expect(resFailing.body.results.every((r) => r.status === "error")).toBe(true);
+
+    const resOk = makeRes();
+    await handler(makeReq({ url: "/api/fjallabak-research?ids=FB-09,FB-10" }), resOk);
+    expect(resOk.body.results.every((r) => r.status === "ok")).toBe(true);
+    expect(resOk.body.results.map((r) => r.id).sort()).toEqual(["FB-09", "FB-10"]);
   });
 });

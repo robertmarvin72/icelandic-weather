@@ -55,3 +55,21 @@ Allar breyttar skrár innan heimilaðs umfangs skv. skýrslu. Hvorki #511 né Gi
 Óháð keyrsla eftir breytingu: **134/134 próf í 11 skrám PASS**, **npm run lint PASS**, **npm run build PASS** (3060 modules; fyrirliggjandi chunk-size aðvörun). Byggingarleit yfir JS/HTML/sourcemaps skilaði 0 hitum fyrir customer-host, OPEN_METEO_API_KEY, FJALLABAK_RESEARCH_VERIFY, points-manifest og .local-artifacts. Þetta er afmörkuð leit, ekki fullyrðing um yfirgripsmikla leyndarmálaúttekt. Full svíta ekki endurkeyrð af Ripley; 5 full-suite bilanir eignaðar CC-skýrslu, ekki sjálfstætt staðfestar sem fyrirliggjandi hér.
 
 Ný raunvafraprófun/sími/production-refresh/CDN/noindex HTTP og customer-live eru **ekki sjálfstætt prófuð í þessari lotu**. Fyrri UX-sönnun og núverandi jsdom-próf eru ekki staðgengill fyrir post-deploy raunpróf. Engin veðurköll/lyklaaðgangur/deployment eða Git-/Drive-/GitHub-skrif. CURRENT CLOSED fyrir offline-innleiðingarlotuna, en #511 í heild áfram ólokið. Næst eigandi prófar staðbundið og stjórnar commit/push; eftir heimilaða birtingu þarf að staðfesta post-deploy gátlistann áður en #511 má loka.
+
+## Production-staðfesting — 2026-12-14
+
+Eigandi: **„Virkar á prod“** eftir staðbundna samþykkt og commit-message afhendingu. Þetta er eigandastaðfest raunvirkni, ekki sjálfstæð veðurgagnaprófun Ripley.
+
+Ripley gerði tvær raunverulegar HEAD-beiðnir án API-/veðurkalla: `https://www.eltumvedrid.is/research/fjallabak` → HTTP 200, `X-Robots-Tag: noindex`; forsíða `https://www.eltumvedrid.is/` → HTTP 200, enginn X-Robots-Tag. Route-specific noindex staðfest á production án áhrifa á forsíðu.
+
+Ekki prófað sérstaklega hér: sími, refresh, CDN-hit eða production-query-höfnun; þau eru ekki ályktuð af stuttri staðfestingu eiganda. Engin frekari app-breyting eða sjálfvirk lokun GitHub-miða. Fyrri offline PASS stendur; production-virkni er nú eigandastaðfest og noindex sjálfstætt staðfest.
+
+### Viðbót eiganda — sími
+
+2026-12-14: Eigandi staðfestir **„já virkar í síma“**. Production-virkni á síma er því eigandastaðfest. Sérstök refresh-/CDN-prófun er ekki fullyrt. Engin kóðabreyting eða GitHub-lokun framkvæmd.
+
+## Lokamat eftir production-samþykki eiganda — 2026-12-14
+
+**PASS fyrir afmarkað MVP #511; tilbúið til lokunar miðans af eiganda.** Eigandi staðfestir production-virkni, síma og nú sérstaklega „já endurhleðsla virkar líka“. Ripley hefur sjálfstætt staðfest HTTP 200/noindex á rannsóknarslóð og ekkert noindex á forsíðu. Fyrri 134/134 markviss próf, lint/build og review standa.
+
+Raun-CDN-hit og query-höfnun voru ekki sérstaklega endurprófuð á production; undirliggjandi takmarkanir per-instance cache og fyrri óstaðfest skilmálaatriði eru áfram skráð, ekki merkt sannreynd. Ekkert nýtt blocker fyrir samþykkt MVP er sýnt og engin frekari lota búin til. Engin GitHub-lokun, commit/push eða ný veðurköll framkvæmd hér.
