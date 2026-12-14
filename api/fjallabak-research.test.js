@@ -1,5 +1,6 @@
 // @vitest-environment node
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
+import { execFileSync } from "node:child_process";
 import handler from "./fjallabak-research.js";
 import { __resetFjallabakSnapshotCacheForTests } from "./_lib/fjallabakResearch/snapshotCache.js";
 import { buildExpectedUtcHours } from "../src/lib/fjallabakUtcTime.js";
@@ -310,5 +311,20 @@ describe("/api/fjallabak-research -- #512 canonical pair bucketing", () => {
     await handler(makeReq({ url: "/api/fjallabak-research?ids=FB-09,FB-10" }), resOk);
     expect(resOk.body.results.every((r) => r.status === "ok")).toBe(true);
     expect(resOk.body.results.map((r) => r.id).sort()).toEqual(["FB-09", "FB-10"]);
+  });
+});
+
+// Vitest resolves extensionless imports that native Node ESM rejects.
+describe("production Node ESM entrypoint", () => {
+  it("loads and rejects invalid requests without credentials or upstream calls", () => {
+    const script = `
+      globalThis.fetch = () => { throw new Error("unexpected upstream call"); };
+      const { default: handler } = await import(${JSON.stringify(new URL('./fjallabak-research.js', import.meta.url).href)});
+      const res = { setHeader() {}, status(code) { this.code = code; return this; },
+        json(body) { if (this.code !== 405 || body.error !== "method_not_allowed") throw new Error("bad response"); } };
+      await handler({ method: "POST" }, res);
+      console.log("NODE_HANDLER_OK");
+    `;
+    expect(execFileSync(process.execPath, ["--input-type=module", "-e", script], { encoding: "utf8" }).trim()).toBe("NODE_HANDLER_OK");
   });
 });

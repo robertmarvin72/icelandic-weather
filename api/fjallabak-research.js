@@ -31,14 +31,14 @@
 // dev/fjallabakResearch/plugin.js import the SAME logic, never a
 // duplicate. Production never imports from dev/. `canonicalPairKey` is
 // the same pure, DOM-free helper the client uses (src/lib/
-// fjallabakResearchPresentation.js) -- importing a client-safe src/lib
+// fjallabakPair.js) -- importing a dependency-free src/lib
 // module from server code is the same already-approved pattern as
 // core.js importing src/lib/fjallabakUtcTime.js.
 import { resolveOpenMeteoAuth } from "./_lib/openMeteoAuth.js";
 import { confirmCustomerAuth, fetchPointWeather, floorToUtcHourIso, HOURLY_VARIABLES } from "./_lib/fjallabakResearch/core.js";
 import { FJALLABAK_RESEARCH_POINTS, DEFAULT_PAIR_IDS } from "./_lib/fjallabakResearch/points.js";
 import { getOrRefreshSnapshot } from "./_lib/fjallabakResearch/snapshotCache.js";
-import { canonicalPairKey } from "../src/lib/fjallabakResearchPresentation.js";
+import { canonicalPairKey } from "../src/lib/fjallabakPair.js";
 
 const POINTS_BY_ID = new Map(FJALLABAK_RESEARCH_POINTS.map((p) => [p.id, p]));
 
