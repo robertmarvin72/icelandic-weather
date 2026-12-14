@@ -81,3 +81,7 @@ Lesnar/endurnotaðar beint fyrir þessa lotu (ekki endurrannsakaðar): `docs/ai/
 ## Niðurstaða
 
 Fjórir vísar hafa nothæfan, rekjanlegan grunn fyrir fund LÍV 14. janúar 2027 — sjá GO/PARTIAL/NO-GO per vísi í `interpretation-model-v0.1.md`. Engin production/app-breyting, engin live-köll, engin ný outreach.
+
+## Viðbót — samþykkt FB-07 customer-framboðsprófun, 2026-12-14
+
+Síðari sérstök prófun er nú PASS, sjá [gagnamat og lokamat](customer-probe/result-review.md) og [sanitized evidence](customer-probe/probe-output.json). Ein HTTP200 customer-sókn á FB07,14×168=2352 valid, réttar einingar/UTC ás og engin göt, sannar byggingarlegt framboð vindáttar/direct/diffuse fyrir þennan punkt/sókn. Fyrri „ekki raunprófað“ í rannsóknargagnaframboðstöflu er söguleg staða fyrir þessar3breytur; þetta er ekki nýtt GO fyrir veðurtúlkun eða production-samningsbreyting. Sunshine/modelrun/freshness/fulltrúagæði og söguleg færisprófun áfram óstaðfest. 1/1 tilraun notuð; engin endurkeyrsluheimild.
