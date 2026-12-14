@@ -40,3 +40,7 @@ Prior classification source: `docs/ai/tasks/ticket-484/fb-reference-mapping/cc-r
 ## Outcome
 
 **No blocker found.** All ten points pass source verification, coordinate/elevation validity, and publication authority. Proceeding to Step B/C (server catalog expansion, canonical-pair API, independent A/B UI) for all ten. Real weather-data quality for the eight new points remains **NOT_TESTED** — this round performs no live provider calls (see `cc-report.md`'s post-deploy checklist for the owner's later live verification plan).
+
+## Production-staðfesting eiganda — 2026-12-14
+
+Gengur framar NOT_TESTED í upprunalegri töflu hvað varðar handvirka virkni: eigandi staðfesti að fjögur umbeðin pör (FB01/02,03/04,05/06,09/10) virki og allir tíu sjáist á kortinu í síma. Nýju átta hafa því eigandastaðfesta production-virkni; engin sjálfstæð hrá-gagnaúttekt eða ný fulltrúagæðastaðfesting á veðri er ályktuð. Sjá result-review-fixes.md, heildarlokamat.

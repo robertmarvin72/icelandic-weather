@@ -40,3 +40,11 @@ Ferlishliðrun: CC greindi frá tímabundinni fjarlægingu einkamanifests þrát
 CURRENT CLOSED fyrir smíði/lagfæringar, **#512 í heild áfram PARTIAL** þar til nýju átta raungögnin eru staðfest. Næst eigandi getur prófað production-build með tilbúnum gögnum; plain npm run dev sýnir viljandi aðeins eldri tveggja-punkta DEV-safnið. Eftir eigandastýrða birtingu: velja 01/02,03/04,05/06,09/10 einu sinni hvert og staðfesta raunveður/gagnagöt, síma og kort. Engin ný provider-köll, key/.env-lestur, stage/commit/push/deploy/GitHub-/Drive-skrif hér.
 
 Kostnaðartakmörkun stendur: cache er per-par/per-instance; samfelld notkun allra 45 para getur kostað um 8640 customer-köll/24h per heitt instance, eitt par um192. Ekkert hard distributed quota. Þetta er ekki sjálfvirk sókn allra para.
+
+## Heildarlokamat #512 — production-samþykki — 2026-12-14
+
+**PASS fyrir umbeðið MVP; #512 tilbúið til lokunar eiganda.** Eftir afmarkaða Node ESM-lagfæringu (production-import-fix.md; native Node regression, 39/39 próf, lint/build PASS) staðfesti eigandi fyrst að production virkaði aftur. Eigandi hefur nú staðfest: **„Öll pörin virka og allir tíu punktarnir sjást á kortinu í síma.“** Þetta svar kemur eftir afmarkaðan prófunarlista 01/02,03/04,05/06,09/10 með veðri, tímaflakki og hitasögu; production-virkni nýju átta og kortsýn allra tíu á síma telst eigandastaðfest. Ekki fullyrt um mældan API-kallafjölda, tæmandi hráa 168-slot greiningu eða veðurfulltrúagæði í landslagi.
+
+Fyrri Jonesy PASS fyrir C1–C4 og Ripley 166/166 staðfesting standa. Fyrri NOT_TESTED/PARTIAL um eigandaprófun nýju punktanna er leyst af þessari production-samþykkt. Rannsóknarflokkanir UNKNOWN/AMBIGUOUS, fyrirvarar um svæðisaðild/færi/aðkomu, cache/kostnaðartakmörkun og aðrir áður skráðir óstaðfestir rekstrarþættir eru áfram óbreyttir; engin ný rannsóknar-/öryggisfullyrðing.
+
+Engin frekari lota nauðsynleg fyrir samþykkt MVP. CURRENT áfram CLOSED; engin GitHub-lokun, Git-skrif eða ný veðurköll framkvæmd af Ripley.

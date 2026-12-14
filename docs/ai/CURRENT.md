@@ -19,6 +19,8 @@ Result review:
 docs/ai/tasks/ticket-512/result-review-fixes.md
 
 ## Current handoff
+2026-12-14: Owner confirms production works after Node ESM fix, all four requested new-point test pairs work, and all ten markers are visible on mobile. Ripley records overall MVP PASS for #512, ready for owner-controlled GitHub closure; point-audit live status updated by addendum. Research uncertainty/cost limits retained, no raw-data/full-representativeness claim. CLOSED remains; no further loop/provider call/Git/GitHub/Drive action.
+
 2026-12-14: Owner reports production FUNCTION_INVOCATION_FAILED. Ripley reproduced native Node ESM ERR_MODULE_NOT_FOUND via extensionless transitive presentation import. Direct bounded fix: dependency-free shared fjallabakPair.js, API imports it explicitly; child-Node handler regression + existing tests 39/39 PASS, lint PASS. See production-import-fix.md. No third review loop; owner-requested production bugfix within #512. Deployment verification/eight live data checks still pending; no live/key/Git action.
 
 2026-12-14: Ripley PASS/CLOSED for #512 offline implementation/C1–C4 after Jonesy PASS. Independently reran 12 targeted files: 166/166 PASS and read changed code. Browser/lint/build evidence attributed to CC/Jonesy. No third loop. Recorded CC temporary private-manifest removal as unnecessary prompt violation (restored per Jonesy, no loss reported); not repeated. #512 overall PARTIAL pending eight new real-data checks and owner production/mobile acceptance. DEV intentionally remains two points, production branch ten. No live/key/Git/Drive/GitHub/deploy action.
