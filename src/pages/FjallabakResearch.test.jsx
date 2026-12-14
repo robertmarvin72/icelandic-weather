@@ -94,6 +94,7 @@ beforeEach(() => {
 });
 afterEach(() => {
   vi.restoreAllMocks();
+  vi.unstubAllEnvs();
 });
 
 describe("FjallabakResearch", () => {
@@ -382,5 +383,97 @@ describe("FjallabakResearch", () => {
       expect(optionTexts).toEqual(["FB-07", "FB-08"]);
     }
     expect(screen.getByText(/rannsóknarpunktar Fjallabaks/)).toBeInTheDocument();
+  });
+
+  // #511/K4: the Open-Meteo attribution link must be visible WITHOUT
+  // opening any disclosure -- the "Um gögnin" copy is supplementary, not
+  // the only place it appears.
+  it("shows a visible, LINKED Open-Meteo attribution without opening any disclosure", async () => {
+    stubFetch();
+    renderPage();
+    await screen.findByTestId("fjallabak-research-page");
+    expect(screen.getByTestId("fjallabak-about-disclosure")).not.toHaveAttribute("open");
+    const link = screen.getByRole("link", { name: "Open-Meteo" });
+    expect(link).toHaveAttribute("href", "https://open-meteo.com/");
+    expect(link).toHaveAttribute("target", "_blank");
+  });
+
+  // #511: a whole-fetch failure (bad response, network error) must show a
+  // real error at the points themselves, never the loading message
+  // forever -- the exact gap the approved prompt calls out by name.
+  it("shows a clear 'weather unavailable' note instead of an endless loading message when the weather call itself fails (points still loaded)", async () => {
+    global.fetch = vi.fn((url) => {
+      const u = String(url);
+      if (u.includes("/__research/fjallabak/points")) {
+        return Promise.resolve({ ok: true, json: () => Promise.resolve({ points: POINTS }) });
+      }
+      if (u.includes("/__research/fjallabak/weather")) {
+        return Promise.resolve({ ok: false, status: 502 });
+      }
+      return Promise.reject(new Error(`unexpected fetch: ${u}`));
+    });
+    renderPage();
+    await screen.findByTestId("fjallabak-research-page"); // points loaded fine
+    await waitFor(() => {
+      const table = screen.getByTestId("fjallabak-comparison-table");
+      expect(table).toHaveTextContent("Veðurgögn ekki tiltæk.");
+    });
+    expect(screen.queryByText("Sæki veður…")).toBe(null); // never stuck in loading
+  });
+
+  // #511/L2: a whole-pair stale fallback is shown with its REAL original
+  // fetch time, clearly marked as older data, never silently presented as
+  // current.
+  it("shows the 'older data' note with the real original fetch time when the server marks both points stale", async () => {
+    const fb07 = fullHourly(START_ISO);
+    const fb08 = fullHourly(START_ISO);
+    const STALE_FETCHED_AT = "2026-01-04T09:00:00Z";
+    stubFetch({
+      weatherResultsOverride: [
+        { id: "FB-07", status: "ok", fetchedAt: STALE_FETCHED_AT, anchor: ANCHOR_ISO, hourly: fb07.hourly, hourlyUnits: fb07.hourlyUnits, stale: true },
+        { id: "FB-08", status: "ok", fetchedAt: STALE_FETCHED_AT, anchor: ANCHOR_ISO, hourly: fb08.hourly, hourlyUnits: fb08.hourlyUnits, stale: true },
+      ],
+    });
+    renderPage();
+    await waitFor(() => {
+      const note = screen.getByTestId("fjallabak-stale-note");
+      expect(note).toHaveTextContent("Eldri gögn");
+      expect(note).toHaveTextContent("4. jan"); // human-readable, derived from the real stale fetchedAt
+    });
+  });
+
+  // #511: in a production build the page talks to ONE fixed, same-origin
+  // endpoint instead of the two DEV-only calls -- verified by forcing
+  // import.meta.env.DEV to false (the repo's own established pattern, see
+  // src/App.logoutWiring.test.jsx).
+  it("uses the single fixed /api/fjallabak-research endpoint in a production build (DEV=false)", async () => {
+    vi.stubEnv("DEV", false);
+    vi.stubEnv("MODE", "production");
+    const anchor = ANCHOR_ISO;
+    const fb07 = fullHourly(START_ISO);
+    global.fetch = vi.fn((url) => {
+      const u = String(url);
+      if (u === "/api/fjallabak-research") {
+        return Promise.resolve({
+          ok: true,
+          json: () =>
+            Promise.resolve({
+              points: POINTS,
+              anchor,
+              results: [
+                { id: "FB-07", status: "ok", fetchedAt: "2026-01-04T12:00:01Z", anchor, hourly: fb07.hourly, hourlyUnits: fb07.hourlyUnits },
+                { id: "FB-08", status: "key_missing" },
+              ],
+            }),
+        });
+      }
+      return Promise.reject(new Error(`unexpected fetch in production mode: ${u}`));
+    });
+
+    renderPage();
+    await screen.findByTestId("fjallabak-research-page");
+    await waitFor(() => expect(screen.getByTestId("fjallabak-comparison-table")).toHaveTextContent("1.0 °C"));
+    expect(global.fetch).toHaveBeenCalledTimes(1);
+    expect(global.fetch).toHaveBeenCalledWith("/api/fjallabak-research", expect.anything());
   });
 });

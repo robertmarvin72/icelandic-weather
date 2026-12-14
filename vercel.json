@@ -39,6 +39,24 @@
           "value": "connect-src 'self' https://script.google.com https://script.googleusercontent.com"
         }
       ]
+    },
+    {
+      "source": "/research/fjallabak",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    },
+    {
+      "source": "/research/fjallabak/",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
     }
   ]
 }

@@ -1,12 +1,15 @@
 // src/hooks/useFjallabakResearch.js
 //
-// Ticket #507 -- data/state hook for the dev-only Fjallabak research page.
-// Talks only to the dev-only `/__research/fjallabak/*` middleware
-// (dev/fjallabakResearch/plugin.js, apply: "serve" -- absent from any
-// production/preview build). Never reads/sends coordinates itself: the
-// `points` endpoint returns them in its JSON body (loopback only), the
-// `weather` endpoint is called with point IDs, never coordinates, in the
-// query string.
+// Ticket #507 -- data/state hook for the Fjallabak research page. Ticket
+// #511 made the page public: in a DEV build this still talks to the
+// dev-only `/__research/fjallabak/*` middleware (dev/fjallabakResearch/
+// plugin.js, two separate calls -- points, then weather); in a production
+// build it instead makes ONE call to the fixed, same-origin
+// `/api/fjallabak-research` endpoint, which already returns points +
+// anchor + weather together (api/fjallabak-research.js). Never reads/
+// sends coordinates itself: the server decides and returns them, this
+// hook only ever sends point IDs (DEV) or no parameters at all (production
+// -- the endpoint rejects any query string).
 //
 // H3 (regression fix, v2): the shared selected time is a canonical UTC
 // TIMESTAMP (`selectedTimeIso`), not an index into either point's own
@@ -17,14 +20,37 @@
 // index for `selectedTimeIso` independently (see FjallabakResearch.jsx);
 // swapping A/B never touches this state, so the selected time survives a
 // swap automatically.
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { assignPrimaryAndSecondary, defaultSliderTime, sliderTimes } from "../lib/fjallabakResearchPresentation";
 import { buildExpectedUtcHours } from "../lib/fjallabakUtcTime";
 
-const POINTS_URL = "/__research/fjallabak/points";
+const DEV_POINTS_URL = "/__research/fjallabak/points";
+const PRODUCTION_URL = "/api/fjallabak-research";
 
-function weatherUrl(ids) {
+function devWeatherUrl(ids) {
   return `/__research/fjallabak/weather?ids=${ids.map(encodeURIComponent).join(",")}`;
+}
+
+/**
+ * Applies one successfully-fetched `{points, anchor, results}` payload
+ * (same shape in DEV and production) to hook state. Shared so both
+ * fetch strategies below end up in exactly one place.
+ */
+function applyLoadedPayload(json, setters) {
+  const loaded = Array.isArray(json?.points) ? json.points : [];
+  if (loaded.length !== 2) {
+    setters.setPointsError("points_unavailable");
+    setters.setWeatherStatus("error");
+    return;
+  }
+  setters.setPoints(loaded);
+  setters.setIdA(loaded[0].id);
+  setters.setIdB(loaded[1].id);
+  setters.setAnchor(json.anchor ?? null);
+  const byId = {};
+  for (const r of json.results ?? []) byId[r.id] = r;
+  setters.setWeatherById(byId);
+  setters.setWeatherStatus("done");
 }
 
 export function useFjallabakResearch() {
@@ -36,58 +62,88 @@ export function useFjallabakResearch() {
   const [idA, setIdA] = useState(null);
   const [idB, setIdB] = useState(null);
   const [selectedTimeIso, setSelectedTimeIso] = useState(null);
-  const startedWeatherFetch = useRef(false);
 
+  // One effect, one AbortController covering the whole fetch chain (DEV's
+  // two sequential calls, or production's single call) -- a StrictMode
+  // double-invoke aborts the first attempt's controller and cleanly starts
+  // over, rather than leaving loading stuck or firing a second overlapping
+  // upstream round-trip.
   useEffect(() => {
     const controller = new AbortController();
-    (async () => {
-      try {
-        const res = await fetch(POINTS_URL, { signal: controller.signal });
-        if (!res.ok) {
-          setPointsError("points_unavailable");
-          return;
-        }
-        const json = await res.json();
-        const loaded = Array.isArray(json?.points) ? json.points : [];
-        if (loaded.length !== 2) {
-          setPointsError("points_unavailable");
-          return;
-        }
-        setPoints(loaded);
-        setIdA(loaded[0].id);
-        setIdB(loaded[1].id);
-      } catch (err) {
-        if (err?.name !== "AbortError") setPointsError("points_unavailable");
-      }
-    })();
-    return () => controller.abort();
-  }, []);
-
-  useEffect(() => {
-    if (!points || startedWeatherFetch.current) return;
-    startedWeatherFetch.current = true;
-
-    const controller = new AbortController();
+    const setters = { setPoints, setPointsError, setWeatherById, setWeatherStatus, setAnchor, setIdA, setIdB };
     setWeatherStatus("loading");
+
     (async () => {
+      if (!import.meta.env.DEV) {
+        try {
+          const res = await fetch(PRODUCTION_URL, { signal: controller.signal });
+          if (!res.ok) {
+            setPointsError("points_unavailable");
+            setWeatherStatus("error");
+            return;
+          }
+          applyLoadedPayload(await res.json(), setters);
+        } catch (err) {
+          if (err?.name !== "AbortError") {
+            setPointsError("points_unavailable");
+            setWeatherStatus("error");
+          }
+        }
+        return;
+      }
+
+      // DEV: two sequential calls. A failure before points are known
+      // (points fetch itself) surfaces as the full-page `pointsError`
+      // state; a failure AFTER points are already set (the weather call)
+      // only ever marks `weatherStatus` as `"error"`, leaving the already-
+      // loaded points/pickers on screen -- same distinction the original
+      // two-effect version made, preserved here in one effect.
+      let loadedPoints;
       try {
-        const res = await fetch(weatherUrl(points.map((p) => p.id)), { signal: controller.signal });
-        if (!res.ok) {
+        const pointsRes = await fetch(DEV_POINTS_URL, { signal: controller.signal });
+        if (!pointsRes.ok) {
+          setPointsError("points_unavailable");
           setWeatherStatus("error");
           return;
         }
-        const json = await res.json();
-        setAnchor(json.anchor ?? null);
+        const pointsJson = await pointsRes.json();
+        loadedPoints = Array.isArray(pointsJson?.points) ? pointsJson.points : [];
+        if (loadedPoints.length !== 2) {
+          setPointsError("points_unavailable");
+          setWeatherStatus("error");
+          return;
+        }
+      } catch (err) {
+        if (err?.name !== "AbortError") {
+          setPointsError("points_unavailable");
+          setWeatherStatus("error");
+        }
+        return;
+      }
+
+      setPoints(loadedPoints);
+      setIdA(loadedPoints[0].id);
+      setIdB(loadedPoints[1].id);
+
+      try {
+        const weatherRes = await fetch(devWeatherUrl(loadedPoints.map((p) => p.id)), { signal: controller.signal });
+        if (!weatherRes.ok) {
+          setWeatherStatus("error");
+          return;
+        }
+        const weatherJson = await weatherRes.json();
+        setAnchor(weatherJson.anchor ?? null);
         const byId = {};
-        for (const r of json.results ?? []) byId[r.id] = r;
+        for (const r of weatherJson.results ?? []) byId[r.id] = r;
         setWeatherById(byId);
         setWeatherStatus("done");
       } catch (err) {
         if (err?.name !== "AbortError") setWeatherStatus("error");
       }
     })();
+
     return () => controller.abort();
-  }, [points]);
+  }, []);
 
   const expectedHours = useMemo(() => (anchor ? buildExpectedUtcHours(anchor) : null), [anchor]);
   const sliderTimesList = useMemo(() => (expectedHours ? sliderTimes(expectedHours, anchor) : []), [expectedHours, anchor]);

@@ -1,12 +1,14 @@
 // src/pages/FjallabakResearch.jsx
 //
-// Ticket #507 -- dev-only Fjallabak research prototype. Reached only via
-// the DEV-gated, lazy-imported route in src/AppRoutes.jsx (absent from
-// any production/preview build). Talks only to the dev-only
-// `/__research/fjallabak/*` middleware (dev/fjallabakResearch/plugin.js)
-// for both the two research points and their weather. No login/paywall
-// -- this is a minimal internal demo shell -- but J1 (ux-ui round) now
-// requires the SAME shared Header/ServiceNav wrapper every other
+// Ticket #507 -- Fjallabak research weather comparison. Ticket #511 made
+// this a PUBLIC, unlisted route (direct URL only, no nav/sitemap entry;
+// owner-approved: docs/ai/tasks/ticket-511/coordinate-publication-approval.md).
+// In a DEV build this still talks to the dev-only `/__research/fjallabak/*`
+// middleware (dev/fjallabakResearch/plugin.js); in production it talks to
+// the single fixed, same-origin `/api/fjallabak-research` endpoint instead
+// -- see src/hooks/useFjallabakResearch.js for the DEV/production branch.
+// No login/paywall -- this is still a minimal demo shell -- but J1 (ux-ui
+// round) requires the SAME shared Header/ServiceNav wrapper every other
 // standalone service page (Route Weather) uses, so the page still has
 // site navigation and a single language control instead of its own.
 //
@@ -14,7 +16,7 @@
 // two weather-sampling research points (FB-07/FB-08), shared forecast
 // time, a side-by-side A/B comparison, a 96h modeled-history temperature
 // curve + hourly snow/rain table. No fixed route, no snow-condition
-// index, no ranking, no safety assessment, no new data/hook/auth change.
+// index, no ranking, no safety assessment, no new scoring/gating logic.
 import React, { useState } from "react";
 import { usePageRouteProps } from "../hooks/usePageRouteProps";
 import { useThemeClass } from "../hooks/useThemeClass";
@@ -42,8 +44,20 @@ import {
 // survives a swap automatically (every check below is id-based).
 const AREA_UNVERIFIED_POINT_ID = "FB-08";
 
-function PointStatusNote({ status, t }) {
-  if (!status) return <p className="text-sm text-slate-500 dark:text-slate-400">{t("fjallabakResearchLoadingWeather")}</p>;
+// #511: when the whole weather fetch itself failed (bad endpoint response,
+// network error, missing result) there is no per-point `status` object at
+// all -- previously this fell into the generic "no status yet" branch
+// below and rendered the LOADING message forever, never an error, since
+// nothing else ever updates `weatherById` after that point. `weatherStatus`
+// disambiguates the two: genuinely still loading vs. a real failure with
+// nothing more to wait for.
+function PointStatusNote({ status, weatherStatus, t }) {
+  if (!status) {
+    if (weatherStatus === "error") {
+      return <p className="text-sm text-red-700 dark:text-red-400">{t("fjallabakResearchWeatherUnavailable")}</p>;
+    }
+    return <p className="text-sm text-slate-500 dark:text-slate-400">{t("fjallabakResearchLoadingWeather")}</p>;
+  }
   if (status.status === "key_missing") return <p className="text-sm text-amber-700 dark:text-amber-400">{t("fjallabakResearchKeyMissing")}</p>;
   if (status.status === "verification_blocked") return <p className="text-sm text-amber-700 dark:text-amber-400">{t("fjallabakResearchVerificationBlocked")}</p>;
   if (status.status === "error" && status.errorClass === "invalid_time_axis") {
@@ -100,19 +114,39 @@ function columnHeader(id, labelForPoint, t) {
 // whole column (via a single rowSpan cell) -- never the same note or a
 // dash repeated down every row. The other point's own rows are completely
 // unaffected either way.
-function ComparisonTable({ idA, idB, statusA, statusB, selectedTimeIso, labelForPoint, t }) {
+function ComparisonTable({ idA, idB, statusA, statusB, weatherStatus, selectedTimeIso, labelForPoint, t, lang }) {
   const rows = fieldRows(t);
   const aOk = statusA?.status === "ok";
   const bOk = statusB?.status === "ok";
+  // #511/L2: the snapshot cache can serve a whole last-known-good pair as a
+  // fallback (flagged `stale: true` on both points together, never one
+  // point alone) when a refresh attempt failed/partial but the old pair is
+  // still within the server's max-stale window -- shown with its REAL,
+  // original fetch time, never implied to be current.
+  const staleFetchedAt = statusA?.stale ? statusA.fetchedAt : statusB?.stale ? statusB.fetchedAt : null;
   const aIdx = aOk ? indexOfTime(statusA.hourly.time, selectedTimeIso) : -1;
   const bIdx = bOk ? indexOfTime(statusB.hourly.time, selectedTimeIso) : -1;
   const aNeedsNote = !aOk || aIdx < 0;
   const bNeedsNote = !bOk || bIdx < 0;
-  const aNote = !aOk ? <PointStatusNote status={statusA} t={t} /> : <p className="text-sm text-slate-500 dark:text-slate-400">{t("fjallabakResearchDataMissing")}</p>;
-  const bNote = !bOk ? <PointStatusNote status={statusB} t={t} /> : <p className="text-sm text-slate-500 dark:text-slate-400">{t("fjallabakResearchDataMissing")}</p>;
+  const aNote = !aOk ? (
+    <PointStatusNote status={statusA} weatherStatus={weatherStatus} t={t} />
+  ) : (
+    <p className="text-sm text-slate-500 dark:text-slate-400">{t("fjallabakResearchDataMissing")}</p>
+  );
+  const bNote = !bOk ? (
+    <PointStatusNote status={statusB} weatherStatus={weatherStatus} t={t} />
+  ) : (
+    <p className="text-sm text-slate-500 dark:text-slate-400">{t("fjallabakResearchDataMissing")}</p>
+  );
 
   return (
-    <div className="mt-4 overflow-x-auto" data-testid="fjallabak-comparison-table">
+    <div className="mt-4" data-testid="fjallabak-comparison-table">
+      {staleFetchedAt ? (
+        <p className="mb-2 text-xs font-medium text-amber-700 dark:text-amber-400" data-testid="fjallabak-stale-note">
+          {t("fjallabakResearchOlderData")} — {t("fjallabakResearchFetchedAt")} {formatReykjavikHour(staleFetchedAt, lang)}
+        </p>
+      ) : null}
+      <div className="overflow-x-auto">
       <table className="w-full border-collapse text-xs sm:text-sm">
         <thead>
           <tr className="text-left">
@@ -145,6 +179,7 @@ function ComparisonTable({ idA, idB, statusA, statusB, selectedTimeIso, labelFor
           ))}
         </tbody>
       </table>
+      </div>
       <p className="mt-2 text-xs italic text-slate-500 dark:text-slate-400">{t("fjallabakResearchPrecedingHourNote")}</p>
       <p className="mt-1 text-xs italic text-slate-500 dark:text-slate-400">{t("fjallabakResearchVisibilityNote")}</p>
     </div>
@@ -339,6 +374,19 @@ export default function FjallabakResearch() {
         </span>
         <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">{t("fjallabakResearchLimitation")}</p>
 
+        {/* #511/K4: a visible, LINKED attribution next to the data itself
+            -- not hidden inside the closed "Um gögnin" disclosure below,
+            which only repeats it in unlinked text for readers who open it.
+            Open-Meteo's CC BY 4.0 licence requires this next to any
+            location its data is displayed, including commercial use. */}
+        <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">
+          {t("fjallabakResearchDataByOpenMeteo")}{" "}
+          <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer" className="underline-offset-2 hover:underline">
+            Open-Meteo
+          </a>
+          . {t("fjallabakResearchMaskedValuesNote")}
+        </p>
+
         <p className="mt-3 text-xs text-slate-500 dark:text-slate-400">{t("fjallabakResearchPointPickerHint")}</p>
         <div className="mt-1 flex flex-wrap gap-4">
           <label className="text-sm">
@@ -388,7 +436,17 @@ export default function FjallabakResearch() {
           </button>
         </div>
 
-        <ComparisonTable idA={idA} idB={idB} statusA={statusA} statusB={statusB} selectedTimeIso={selectedTimeIso} labelForPoint={labelForPoint} t={t} />
+        <ComparisonTable
+          idA={idA}
+          idB={idB}
+          statusA={statusA}
+          statusB={statusB}
+          weatherStatus={weatherStatus}
+          selectedTimeIso={selectedTimeIso}
+          labelForPoint={labelForPoint}
+          t={t}
+          lang={lang}
+        />
 
         <h2 className="mt-6 text-sm font-semibold text-slate-700 dark:text-slate-200">{t("fjallabakResearchHistoryTitle")}</h2>
         <div className="mt-2 grid grid-cols-1 gap-4 md:grid-cols-2">

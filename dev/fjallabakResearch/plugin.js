@@ -24,13 +24,22 @@
 // request (no header/query can toggle it). Ordinary owner demo use
 // (flag unset) relies solely on the per-process in-memory cache in
 // core.js -- no permanent marker, no cross-restart cap.
+//
+// #511, K5(iii): the shared validation/fetch core (core.js) now lives in
+// api/_lib/fjallabakResearch/ so that the new production endpoint
+// (api/fjallabak-research.js) and this DEV-only plugin import the exact
+// SAME logic, never a duplicate. This is DEV importing FROM api/_lib,
+// which is fine -- the reverse (production importing dev/) is forbidden
+// and does not happen anywhere in this codebase. DEV's own private
+// manifest flow, verification budget and process-lifetime anchor below
+// are all unchanged by this move.
 
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { resolveOpenMeteoAuth, OPEN_METEO_CUSTOMER_HOST } from "../../api/_lib/openMeteoAuth.js";
+import { resolveOpenMeteoAuth } from "../../api/_lib/openMeteoAuth.js";
 import { loadManifest } from "./manifest.js";
 import { createVerificationBudget } from "./verificationBudget.js";
-import { createWeatherCache, fetchPointWeather, getOrCreateAnchorIso } from "./core.js";
+import { confirmCustomerAuth, createWeatherCache, fetchPointWeather, getOrCreateAnchorIso } from "../../api/_lib/fjallabakResearch/core.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const MANIFEST_PATH = path.join(__dirname, "..", "..", ".local-artifacts", "ticket-507", "points-manifest.json");
@@ -42,14 +51,6 @@ function sendJson(res, status, body) {
   res.setHeader("Content-Type", "application/json");
   res.setHeader("Cache-Control", "no-store");
   res.end(JSON.stringify(body));
-}
-
-function resolveConfirmedAuth() {
-  const auth = resolveOpenMeteoAuth();
-  if (auth.host === OPEN_METEO_CUSTOMER_HOST && auth.apiKey) {
-    return { host: auth.host, apiKey: auth.apiKey };
-  }
-  return null;
 }
 
 export function fjallabakResearchPlugin() {
@@ -97,7 +98,7 @@ export function fjallabakResearchPlugin() {
             return;
           }
 
-          const auth = resolveConfirmedAuth();
+          const auth = confirmCustomerAuth(resolveOpenMeteoAuth());
           const verify = Boolean(process.env.FJALLABAK_RESEARCH_VERIFY);
           const anchorIso = getOrCreateAnchorIso();
 

@@ -1,16 +1,24 @@
-// dev/fjallabakResearch/core.js
+// api/_lib/fjallabakResearch/core.js
 //
-// Ticket #507 — pure, testable logic for the Fjallabak research dev-only
-// weather comparison. No fs/network access here (those live in
-// manifest.js, verificationBudget.js and plugin.js) so this module can be
-// unit-tested with plain synthetic values, never real coordinates/keys.
+// Ticket #507 -- pure, testable logic for the Fjallabak research weather
+// comparison, originally dev-only (dev/fjallabakResearch/core.js). Ticket
+// #511 (K5(iii)) moved it here so production code (api/fjallabak-research.js)
+// never imports from dev/ -- the DEV-only plugin (dev/fjallabakResearch/
+// plugin.js) now imports this SAME module instead of duplicating it, in
+// the other direction (dev importing from api/_lib is fine; the reverse,
+// production importing dev/, is forbidden). No fs/network access here
+// (that lives in manifest.js, verificationBudget.js, plugin.js and the new
+// api/fjallabak-research.js) so this module stays unit-testable with plain
+// synthetic values, never real coordinates/keys.
 //
 // H1 (regression fix, v2) -- all UTC-timestamp parsing/comparison here
 // goes through the one shared, client-safe helper in
 // src/lib/fjallabakUtcTime.js. This server-only module is allowed to
 // import that pure module (it has zero DOM/browser dependency); the
-// reverse must never happen (the client never imports from dev/).
-import { buildExpectedUtcHours, normalizeToCanonicalUtcIso, parseUtcIso } from "../../src/lib/fjallabakUtcTime.js";
+// reverse must never happen (the client never imports from dev/ or
+// api/_lib/).
+import { buildExpectedUtcHours, normalizeToCanonicalUtcIso, parseUtcIso } from "../../../src/lib/fjallabakUtcTime.js";
+import { OPEN_METEO_CUSTOMER_HOST } from "../openMeteoAuth.js";
 
 export const HOURLY_VARIABLES = [
   "temperature_2m",
@@ -72,10 +80,27 @@ export function floorToUtcHourIso(date = new Date()) {
 }
 
 /**
+ * #511 -- confirms an `auth` object (as returned by openMeteoAuth.js's
+ * `resolveOpenMeteoAuth()`) is BOTH the customer host AND a non-blank key.
+ * Anything else (missing key, the helper's own public-host fallback, its
+ * Production fail-closed branch) is treated uniformly as "no confirmed
+ * auth" -- callers must pass `null` onward to `fetchPointWeather`, which
+ * then returns `key_missing` with zero upstream requests. This is the one
+ * shared implementation (previously duplicated locally inside
+ * dev/fjallabakResearch/plugin.js) used identically by DEV and production.
+ */
+export function confirmCustomerAuth(auth) {
+  if (auth?.host === OPEN_METEO_CUSTOMER_HOST && auth?.apiKey) {
+    return { host: auth.host, apiKey: auth.apiKey };
+  }
+  return null;
+}
+
+/**
  * Builds the customer-host Open-Meteo URL for one point. `host`/`apiKey`
- * must already have passed the customer-only check (see plugin.js) --
- * this function does not itself validate them, only assembles the URL.
- * Never logged/returned to any caller with the apikey intact.
+ * must already have passed the customer-only check (see `confirmCustomerAuth`
+ * above) -- this function does not itself validate them, only assembles the
+ * URL. Never logged/returned to any caller with the apikey intact.
  */
 export function buildUpstreamUrl({ host, apiKey, lat, lon }) {
   const url = new URL(`${host}/v1/forecast`);
@@ -205,7 +230,14 @@ export function classifyFetchError(status, err) {
   return "unknown_error";
 }
 
-/** Per-process in-memory cache with in-flight de-dup (StrictMode-safe). */
+/**
+ * Per-process in-memory cache with in-flight de-dup (StrictMode-safe).
+ * DEV-only in practice -- #511/L1: production never injects this. There,
+ * `fetchPointWeather`'s `cache` param is a pure passthrough
+ * (`{ getOrFetch: (id, fn) => fn() }`); the pair-level TTL/backoff/
+ * max-stale/single-flight behaviour production actually needs lives in
+ * the separate `snapshotCache.js`, one level up the call stack.
+ */
 export function createWeatherCache() {
   const entries = new Map(); // id -> Promise<result>
 
@@ -232,7 +264,14 @@ export function createWeatherCache() {
 
 let cachedAnchorIso = null;
 
-/** Session-wide frozen anchor: computed once per dev-server process, shared by both points. */
+/**
+ * Session-wide frozen anchor: computed once per dev-server process, shared
+ * by both points. DEV-only (dev/fjallabakResearch/plugin.js) -- #511
+ * production never uses this: a frozen-for-process-lifetime anchor would
+ * eventually serve a stale/wrong UTC day in a long-lived warm instance.
+ * Production computes a fresh anchor per refresh attempt instead (see
+ * `floorToUtcHourIso` passed directly to `snapshotCache.js`).
+ */
 export function getOrCreateAnchorIso(now = () => new Date()) {
   if (!cachedAnchorIso) cachedAnchorIso = floorToUtcHourIso(now());
   return cachedAnchorIso;
@@ -245,13 +284,23 @@ export function resetAnchorForTests() {
 
 /**
  * Orchestrates one point's weather fetch: verification-budget gate (only
- * when `verify` is active), in-memory cache/dedup, upstream call, coverage
- * validation. `fetchImpl` is injectable (tests never hit the network).
+ * when `verify` is active -- #511/L1: production always passes
+ * `verify: false` and never imports verificationBudget.js at all), in-memory
+ * cache/dedup, upstream call, coverage validation. `fetchImpl` is injectable
+ * (tests never hit the network).
  *
- * `auth` must already be confirmed by the caller (G1: host ===
- * OPEN_METEO_CUSTOMER_HOST AND a non-blank apiKey) -- pass `null` for any
- * other case (missing key, public-host fallback, fail-closed). This
- * module never imports/duplicates that host/key decision itself.
+ * `auth` must already be confirmed by the caller (`confirmCustomerAuth`
+ * above: host === OPEN_METEO_CUSTOMER_HOST AND a non-blank apiKey) -- pass
+ * `null` for any other case (missing key, public-host fallback, fail-closed).
+ * This module never imports/duplicates that host/key decision itself.
+ *
+ * #511: the abort timer now covers the ENTIRE operation, including
+ * `response.json()` -- the original dev-only version cleared it as soon as
+ * the response headers resolved, leaving a slow/stalled body read
+ * completely unbounded. One try/finally around both the fetch and the body
+ * read closes that gap; behaviour for every already-covered case (ok
+ * response, HTTP error, network/abort error, invalid JSON, invalid axis)
+ * is unchanged.
  */
 export async function fetchPointWeather({ id, lat, lon, auth, verify, budget, cache, fetchImpl, anchorIso, timeoutMs = 8000 }) {
   if (!auth?.host || !auth?.apiKey) {
@@ -268,49 +317,54 @@ export async function fetchPointWeather({ id, lat, lon, auth, verify, budget, ca
   return cache.getOrFetch(id, async () => {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), timeoutMs);
-    let response;
     try {
       const url = buildUpstreamUrl({ host: auth.host, apiKey: auth.apiKey, lat, lon });
-      response = await fetchImpl(url, { signal: controller.signal });
+      const response = await fetchImpl(url, { signal: controller.signal });
+
+      if (!response.ok) {
+        return { id, status: "error", errorClass: classifyFetchError(response.status) };
+      }
+
+      let data;
+      try {
+        data = await response.json();
+      } catch (err) {
+        // #511: an abort firing WHILE the body is being read must still be
+        // classified as a timeout by the outer catch below, never masked
+        // as an ordinary JSON-parse failure.
+        if (err?.name === "AbortError") throw err;
+        return { id, status: "error", errorClass: "invalid_json" };
+      }
+
+      const coverage = validateHourlySeries({
+        hourly: data?.hourly,
+        hourlyUnits: data?.hourly_units,
+        utcOffsetSeconds: data?.utc_offset_seconds,
+        anchorIso,
+      });
+
+      // H2: an invalid time axis invalidates the WHOLE point -- no values
+      // or history are usable, reported as an ordinary point-level error
+      // (the other point's own data is unaffected by this).
+      if (!coverage.axisValid) {
+        return { id, status: "error", errorClass: "invalid_time_axis" };
+      }
+
+      return {
+        id,
+        status: "ok",
+        fetchedAt: new Date().toISOString(),
+        anchor: anchorIso,
+        hourly: coverage.maskedHourly,
+        hourlyUnits: data.hourly_units,
+        coverage,
+      };
     } catch (err) {
+      // Covers both a network/fetch-level failure AND an abort firing
+      // while `response.json()` was still reading the body (#511 fix).
       return { id, status: "error", errorClass: classifyFetchError(undefined, err) };
     } finally {
       clearTimeout(timer);
     }
-
-    if (!response.ok) {
-      return { id, status: "error", errorClass: classifyFetchError(response.status) };
-    }
-
-    let data;
-    try {
-      data = await response.json();
-    } catch {
-      return { id, status: "error", errorClass: "invalid_json" };
-    }
-
-    const coverage = validateHourlySeries({
-      hourly: data?.hourly,
-      hourlyUnits: data?.hourly_units,
-      utcOffsetSeconds: data?.utc_offset_seconds,
-      anchorIso,
-    });
-
-    // H2: an invalid time axis invalidates the WHOLE point -- no values
-    // or history are usable, reported as an ordinary point-level error
-    // (the other point's own data is unaffected by this).
-    if (!coverage.axisValid) {
-      return { id, status: "error", errorClass: "invalid_time_axis" };
-    }
-
-    return {
-      id,
-      status: "ok",
-      fetchedAt: new Date().toISOString(),
-      anchor: anchorIso,
-      hourly: coverage.maskedHourly,
-      hourlyUnits: data.hourly_units,
-      coverage,
-    };
   });
 }

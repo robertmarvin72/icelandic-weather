@@ -159,26 +159,25 @@ function ShareFallbackRoute() {
   return <ShareFallback {...pageProps} />;
 }
 
-// Ticket #507 — dev-only lazy import (D4). The `lazy(() => import(...))`
-// call is textually INSIDE the `import.meta.env.DEV ? ... : null`
-// expression (not just the <Route> JSX around it) so that Vite's
-// build-time replacement of `import.meta.env.DEV` with the literal
-// `false` lets esbuild/Rollup fully dead-code-eliminate this whole
-// branch for a production/preview build -- confirmed by the `dist/`
-// scan in cc-report.md to leave no FjallabakResearch*/FjallabakMapInner*
-// chunk in the build output at all (not merely an unreferenced one).
-const FjallabakResearchRoute = import.meta.env.DEV
-  ? (() => {
-      const FjallabakResearch = lazy(() => import("./pages/FjallabakResearch"));
-      return function FjallabakResearchRoute() {
-        return (
-          <Suspense fallback={null}>
-            <FjallabakResearch />
-          </Suspense>
-        );
-      };
-    })()
-  : null;
+// Ticket #507 — originally a dev-only lazy import (D4), gated behind
+// `import.meta.env.DEV` so the page/module was entirely absent from a
+// production/preview build. Ticket #511 makes this a PUBLIC, unlisted
+// route (owner-approved, see docs/ai/tasks/ticket-511/
+// coordinate-publication-approval.md): the build now intentionally
+// includes this page's client code (confirmed by the #511 cc-report's
+// dist/ scan -- only server-side auth/cache/private-manifest/dev-plugin
+// code stays excluded, never this UI). It stays a lazy, code-split chunk
+// (same `lazy(() => import(...))` pattern as before) purely for bundle
+// size, not for build exclusion -- and it is still reached only by a
+// direct URL: no entry in any navigation/sitemap.
+const FjallabakResearch = lazy(() => import("./pages/FjallabakResearch"));
+function FjallabakResearchRoute() {
+  return (
+    <Suspense fallback={null}>
+      <FjallabakResearch />
+    </Suspense>
+  );
+}
 
 function BlogRoute({ langOverride }) {
   const pageProps = usePageRouteProps();
@@ -228,12 +227,14 @@ export default function AppRoutes({ HomeComponent }) {
       <Route path="/welcome" element={<WelcomeRoute />} />
       {/* Unlisted research route (#395) — not in navigation/sitemap. */}
       <Route path="/research/decision-quiz" element={<DecisionQuizResearch />} />
-      {/* Ticket #507 — dev-only Fjallabak research prototype (D4). Gated
-          behind import.meta.env.DEV AND a lazy import, so neither the
-          route nor the module/private manifest/dev-API client code is
-          present in a production/preview build: a direct request to this
-          path there falls through to the ordinary NotFound route below. */}
-      {FjallabakResearchRoute ? <Route path="/research/fjallabak" element={<FjallabakResearchRoute />} /> : null}
+      {/* Ticket #507/#511 — public, unlisted Fjallabak research comparison.
+          Not in navigation/sitemap; direct URL + refresh only (see
+          vercel.json for the route-specific X-Robots-Tag: noindex header,
+          since this SPA rewrite would otherwise make the client-only
+          <meta> tag an unreliable signal for crawlers that never render
+          it). Talks only to the fixed, same-origin /api/fjallabak-research
+          endpoint in production -- never a caller-supplied host/URL. */}
+      <Route path="/research/fjallabak" element={<FjallabakResearchRoute />} />
       <Route path="*" element={<NotFound />} />
     </Routes>
   );

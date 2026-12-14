@@ -1,6 +1,8 @@
+// @vitest-environment node
 import { describe, it, expect, beforeEach } from "vitest";
 import {
   floorToUtcHourIso,
+  confirmCustomerAuth,
   buildUpstreamUrl,
   validateHourlySeries,
   historyWindowIndices,
@@ -10,9 +12,9 @@ import {
   resetAnchorForTests,
   fetchPointWeather,
   HOURLY_VARIABLES,
-  EXPECTED_SLOT_COUNT,
 } from "./core.js";
-import { buildExpectedUtcHours } from "../../src/lib/fjallabakUtcTime.js";
+import { OPEN_METEO_CUSTOMER_HOST, OPEN_METEO_PUBLIC_HOST } from "../openMeteoAuth.js";
+import { buildExpectedUtcHours } from "../../../src/lib/fjallabakUtcTime.js";
 
 const ANCHOR_ISO = "2026-01-07T06:00:00.000Z";
 
@@ -40,6 +42,29 @@ function makeFullHourly(anchorIso = ANCHOR_ISO) {
 describe("floorToUtcHourIso", () => {
   it("zeroes minutes/seconds/ms and keeps the hour", () => {
     expect(floorToUtcHourIso(new Date("2026-03-05T14:37:52.123Z"))).toBe("2026-03-05T14:00:00Z");
+  });
+});
+
+describe("confirmCustomerAuth (#511)", () => {
+  it("confirms a customer-host + non-blank key auth object", () => {
+    expect(confirmCustomerAuth({ host: OPEN_METEO_CUSTOMER_HOST, apiKey: "k", failClosed: false })).toEqual({
+      host: OPEN_METEO_CUSTOMER_HOST,
+      apiKey: "k",
+    });
+  });
+
+  it("rejects the public-host fallback even with a key present", () => {
+    expect(confirmCustomerAuth({ host: OPEN_METEO_PUBLIC_HOST, apiKey: null, failClosed: false })).toBe(null);
+  });
+
+  it("rejects a fail-closed result (host/apiKey both null)", () => {
+    expect(confirmCustomerAuth({ host: null, apiKey: null, failClosed: true })).toBe(null);
+  });
+
+  it("rejects a customer host with a blank/missing key", () => {
+    expect(confirmCustomerAuth({ host: OPEN_METEO_CUSTOMER_HOST, apiKey: "", failClosed: false })).toBe(null);
+    expect(confirmCustomerAuth(null)).toBe(null);
+    expect(confirmCustomerAuth(undefined)).toBe(null);
   });
 });
 
@@ -302,6 +327,23 @@ describe("fetchPointWeather", () => {
     expect(called).toBe(false);
   });
 
+  it("#511: accepts a null budget when verify is false (production never imports verificationBudget.js)", async () => {
+    const { hourly, hourlyUnits } = makeFullHourly();
+    const fetchImpl = () => Promise.resolve({ ok: true, json: () => Promise.resolve({ hourly, hourly_units: hourlyUnits, utc_offset_seconds: 0 }) });
+    const result = await fetchPointWeather({
+      id: "FB-07",
+      lat: 1,
+      lon: 2,
+      auth: { host: "https://customer-api.open-meteo.com", apiKey: "k" },
+      verify: false,
+      budget: null,
+      cache: createWeatherCache(),
+      fetchImpl,
+      anchorIso: ANCHOR_ISO,
+    });
+    expect(result.status).toBe("ok");
+  });
+
   it("verification mode: first attempt proceeds, second attempt for the same id is blocked with 0 calls", async () => {
     let callCount = 0;
     const { hourly, hourlyUnits } = makeFullHourly();
@@ -355,6 +397,41 @@ describe("fetchPointWeather", () => {
       fetchImpl,
       anchorIso: ANCHOR_ISO,
     });
+    expect(result).toEqual({ id: "FB-07", status: "error", errorClass: "timeout" });
+  });
+
+  it("#511: classifies a timeout that fires DURING response.json() (body-read), not just during the initial fetch", async () => {
+    let aborted = false;
+    const fetchImpl = (url, { signal }) =>
+      Promise.resolve({
+        ok: true,
+        json: () =>
+          new Promise((resolve, reject) => {
+            // The body "read" never resolves on its own; only the abort
+            // signal firing (because the timer kept running past the
+            // headers resolving) settles this promise -- this is exactly
+            // the gap the #511 fix closes (the old version cleared the
+            // timer as soon as `fetchImpl` resolved, before this point).
+            signal.addEventListener("abort", () => {
+              aborted = true;
+              reject(Object.assign(new Error("aborted"), { name: "AbortError" }));
+            });
+          }),
+      });
+
+    const result = await fetchPointWeather({
+      id: "FB-07",
+      lat: 1,
+      lon: 2,
+      auth: { host: "https://customer-api.open-meteo.com", apiKey: "k" },
+      verify: false,
+      budget: fakeBudget(),
+      cache: createWeatherCache(),
+      fetchImpl,
+      anchorIso: ANCHOR_ISO,
+      timeoutMs: 5,
+    });
+    expect(aborted).toBe(true);
     expect(result).toEqual({ id: "FB-07", status: "error", errorClass: "timeout" });
   });
 

@@ -56,6 +56,8 @@ export const fjallabakResearchTranslations = {
     fjallabakResearchViewHourlyData: "View hourly data",
     fjallabakResearchAboutData: "About the data",
     fjallabakResearchAnchorLabel: "Reference time",
+    fjallabakResearchDataByOpenMeteo: "Weather data by",
+    fjallabakResearchMaskedValuesNote: "Missing or out-of-range values are shown as — rather than estimated.",
   },
 
   is: {
@@ -108,5 +110,7 @@ export const fjallabakResearchTranslations = {
     fjallabakResearchViewHourlyData: "Skoða klukkustundagögn",
     fjallabakResearchAboutData: "Um gögnin",
     fjallabakResearchAnchorLabel: "Viðmiðunartími",
+    fjallabakResearchDataByOpenMeteo: "Veðurgögn frá",
+    fjallabakResearchMaskedValuesNote: "Gildi sem vantar eða eru utan eðlilegs sviðs eru sýnd sem — í stað þess að áætla þau.",
   },
 };

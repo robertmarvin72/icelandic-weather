@@ -8,7 +8,7 @@
 // plain `Date.parse`/`new Date(iso)` on an offset-less string, which the
 // JS spec interprets as HOST-LOCAL time, not UTC (confirmed wrong on any
 // non-UTC machine; see fjallabakUtcTime.js's own comment and
-// result-review.md). dev/fjallabakResearch/core.js is server-only and
+// result-review.md). api/_lib/fjallabakResearch/core.js is server-only and
 // imports this SAME src/lib helper -- the reverse (client importing
 // dev/) must never happen.
 //
@@ -35,7 +35,7 @@ export function historyWindowIndices(times, anchorIso) {
 
 /**
  * H3 (regression fix, v2): the forward-looking slider range is taken
- * from the EXPECTED 168-hour UTC list (dev/fjallabakResearch/core.js's
+ * from the EXPECTED 168-hour UTC list (api/_lib/fjallabakResearch/core.js's
  * `buildExpectedUtcHours`, passed in by the hook), never from either
  * point's own returned `hourly.time` -- so the slider still works even
  * when one point's axis is entirely invalid. Returns the timestamp

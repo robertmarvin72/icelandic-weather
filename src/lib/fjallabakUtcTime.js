@@ -2,7 +2,7 @@
 //
 // Ticket #507, H1 (regression fix) -- the ONE small UTC-parsing helper
 // every piece of code that reads `hourly.time` must go through: the
-// dev-only server core (dev/fjallabakResearch/core.js, which imports
+// dev-only server core (api/_lib/fjallabakResearch/core.js, which imports
 // this pure, dependency-free, client-safe module -- never the other way
 // around), the client presentation helpers, and the data hook.
 //
