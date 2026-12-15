@@ -728,3 +728,151 @@ describe("FjallabakResearch -- #512 ten-point catalog (production)", () => {
     expect(selects[1].value).toBe("FB-08"); // B unchanged (FB-03 wasn't the current B)
   });
 });
+
+// Ticket #514 -- closed-by-default "snowfall totals" disclosure. Client-only:
+// no new fetch, no hook/state/cache change. fullHourly() gives every point a
+// constant snowfall=1cm/hour, so a full N-hour window sums to exactly N.0cm
+// -- simple, deterministic values for assertions, not meant to be realistic.
+describe("FjallabakResearch -- #514 snowfall totals disclosure", () => {
+  it("is closed by default, opens to exactly four window rows (both IDs), and opening/closing sends 0 extra fetches", async () => {
+    stubFetch();
+    renderPage();
+    await waitFor(() => expect(screen.getByTestId("fjallabak-selected-hour").textContent).not.toBe("—"));
+    expect(screen.getByTestId("fjallabak-snowfall-disclosure")).not.toHaveAttribute("open");
+    const callsBefore = global.fetch.mock.calls.length;
+
+    await openDisclosure("Skoða snjókomusummur");
+    expect(screen.getByTestId("fjallabak-snowfall-disclosure")).toHaveAttribute("open");
+    const table = screen.getByTestId("fjallabak-snowfall-table");
+    expect(table.querySelectorAll("tbody tr").length).toBe(4);
+    for (const h of [24, 48, 72, 96]) expect(table).toHaveTextContent(`${h} klst.`);
+
+    fireEvent.click(screen.getByText("Skoða snjókomusummur"));
+    expect(screen.getByTestId("fjallabak-snowfall-disclosure")).not.toHaveAttribute("open");
+    expect(global.fetch.mock.calls.length).toBe(callsBefore); // open+close never fetches
+  });
+
+  it("shows a full sum with coverage for the OK point, a single status note (not four) for the non-ok point, the limitation text, and switches language", async () => {
+    stubFetch(); // FB-07 ok, FB-08 key_missing (default)
+    renderPage();
+    await openDisclosure("Skoða snjókomusummur");
+    const table = screen.getByTestId("fjallabak-snowfall-table");
+    expect(table).toHaveTextContent("96.0 cm");
+    expect(table).toHaveTextContent("(96/96 klst.)");
+    expect(table).toHaveTextContent("Enginn veðuraðgangur stilltur fyrir þennan punkt.");
+    const occurrences = table.textContent.match(/Enginn veðuraðgangur/g) ?? [];
+    expect(occurrences.length).toBe(1); // one rowSpan note, never once per row
+    expect(screen.getByTestId("fjallabak-snowfall-disclosure")).toHaveTextContent(
+      "Líkanreiknuð snjókoma er ekki snjódýpt, púður eða staðfest snjófæri."
+    );
+
+    fireEvent.click(screen.getByRole("button", { name: LANGUAGE_BUTTON_IS }));
+    await screen.findByText("Research prototype");
+    const tableEn = screen.getByTestId("fjallabak-snowfall-table");
+    expect(tableEn).toHaveTextContent("96.0 cm");
+    expect(tableEn).toHaveTextContent("(96/96h)");
+    expect(tableEn).toHaveTextContent("Modeled snowfall is not snow depth, powder, or confirmed travel conditions.");
+  });
+
+  it("stepping the shared time slider updates both columns' sums and still sends 0 extra fetches", async () => {
+    // Non-constant snowfall-by-hour-index so a 1-hour step in T actually
+    // changes every window's sum (drops the oldest hour, adds the newest).
+    const fb07 = fullHourly(START_ISO);
+    const fb08 = fullHourly(START_ISO);
+    fb07.hourly.snowfall = fb07.hourly.time.map((_, i) => i % 5);
+    fb08.hourly.snowfall = fb08.hourly.time.map((_, i) => i % 5);
+    stubFetch({
+      weatherResultsOverride: [
+        { id: "FB-07", status: "ok", fetchedAt: "2026-01-04T12:00:01Z", anchor: ANCHOR_ISO, ...fb07 },
+        { id: "FB-08", status: "ok", fetchedAt: "2026-01-04T12:00:01Z", anchor: ANCHOR_ISO, ...fb08 },
+      ],
+    });
+    renderPage();
+    await openDisclosure("Skoða snjókomusummur");
+    const table = screen.getByTestId("fjallabak-snowfall-table");
+    await waitFor(() => expect(table).toHaveTextContent("cm"));
+    const textBefore = table.textContent;
+    const callsBefore = global.fetch.mock.calls.length;
+
+    fireEvent.click(screen.getByRole("button", { name: /Næsta klukkustund/ }));
+    await waitFor(() => expect(screen.getByTestId("fjallabak-snowfall-table").textContent).not.toBe(textBefore));
+    expect(global.fetch.mock.calls.length).toBe(callsBefore);
+  });
+
+  it("an A/B swap keeps each point's own sum attached to its own id, not swapped or stale under the new header", async () => {
+    const cold = fullHourly(START_ISO);
+    const warm = fullHourly(START_ISO);
+    cold.hourly.snowfall.fill(2);
+    warm.hourly.snowfall.fill(5);
+    stubFetch({
+      weatherResultsOverride: [
+        { id: "FB-07", status: "ok", fetchedAt: ANCHOR_ISO, anchor: ANCHOR_ISO, ...cold },
+        { id: "FB-08", status: "ok", fetchedAt: ANCHOR_ISO, anchor: ANCHOR_ISO, ...warm },
+      ],
+    });
+    renderPage();
+    await openDisclosure("Skoða snjókomusummur");
+    const table = screen.getByTestId("fjallabak-snowfall-table");
+    await waitFor(() => expect(table).toHaveTextContent("192.0 cm")); // FB-07 (A): 96h * 2cm
+    expect(table).toHaveTextContent("480.0 cm"); // FB-08 (B): 96h * 5cm
+
+    fireEvent.change(screen.getAllByRole("combobox")[1], { target: { value: "FB-07" } }); // swap: B<-FB-07, A<-FB-08
+    await waitFor(() => expect(screen.getAllByRole("combobox")[1].value).toBe("FB-07"));
+    // Same two real sums still present, now under swapped columns -- never
+    // recomputed from a stale leftover, never dropped.
+    expect(table).toHaveTextContent("192.0 cm");
+    expect(table).toHaveTextContent("480.0 cm");
+  });
+
+  it("shows a PARTIAL row (missing-hour gap, no fabricated subtotal) and an UNKNOWN row (wrong unit) with real/expected hour counts", async () => {
+    const fb07 = fullHourly(START_ISO);
+    // #514: a genuine gap just below the anchor breaks every window's full
+    // coverage (all four windows end at/through the anchor).
+    const anchorIndex = fb07.hourly.time.findIndex((t) => Date.parse(t) === Date.parse(ANCHOR_ISO));
+    fb07.hourly.snowfall[anchorIndex - 1] = null;
+    const fb08 = fullHourly(START_ISO);
+    fb08.hourlyUnits.snowfall = "in"; // wrong unit -> unknown, never a cm-sum assertion
+    stubFetch({
+      weatherResultsOverride: [
+        { id: "FB-07", status: "ok", fetchedAt: "2026-01-04T12:00:01Z", anchor: ANCHOR_ISO, ...fb07 },
+        { id: "FB-08", status: "ok", fetchedAt: "2026-01-04T12:00:01Z", anchor: ANCHOR_ISO, ...fb08 },
+      ],
+    });
+    renderPage();
+    await openDisclosure("Skoða snjókomusummur");
+    const table = screen.getByTestId("fjallabak-snowfall-table");
+    await waitFor(() => expect(table).toHaveTextContent("Gögn vantar — 23/24 klst."));
+    expect(table).toHaveTextContent("Gögn ekki tiltæk — 0/24 klst.");
+    expect(table).not.toHaveTextContent("NaN");
+  });
+
+  it("the stale ('older data') pair state and the snowfall totals disclosure coexist without error", async () => {
+    const fb07 = fullHourly(START_ISO);
+    const fb08 = fullHourly(START_ISO);
+    const STALE_FETCHED_AT = "2026-01-04T09:00:00Z";
+    stubFetch({
+      weatherResultsOverride: [
+        { id: "FB-07", status: "ok", fetchedAt: STALE_FETCHED_AT, anchor: ANCHOR_ISO, ...fb07, stale: true },
+        { id: "FB-08", status: "ok", fetchedAt: STALE_FETCHED_AT, anchor: ANCHOR_ISO, ...fb08, stale: true },
+      ],
+    });
+    renderPage();
+    await waitFor(() => expect(screen.getByTestId("fjallabak-stale-note")).toBeInTheDocument());
+    await openDisclosure("Skoða snjókomusummur");
+    expect(screen.getByTestId("fjallabak-snowfall-table")).toHaveTextContent("96.0 cm");
+  });
+
+  it("an error-status point shows its ordinary error note in the snowfall table, never a summary under the new id", async () => {
+    stubFetch({
+      weatherResultsOverride: [
+        { id: "FB-07", status: "error", errorClass: "upstream_error" },
+        { id: "FB-08", status: "ok", ...fullHourly(START_ISO), fetchedAt: "2026-01-04T12:00:01Z", anchor: ANCHOR_ISO },
+      ],
+    });
+    renderPage();
+    await openDisclosure("Skoða snjókomusummur");
+    const table = screen.getByTestId("fjallabak-snowfall-table");
+    await waitFor(() => expect(table).toHaveTextContent("Ekki tókst að sækja veður fyrir þennan punkt."));
+    expect(table).toHaveTextContent("96.0 cm"); // FB-08's own real sum, unaffected
+  });
+});

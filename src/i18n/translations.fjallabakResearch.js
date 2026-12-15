@@ -58,6 +58,18 @@ export const fjallabakResearchTranslations = {
     fjallabakResearchAnchorLabel: "Reference time",
     fjallabakResearchDataByOpenMeteo: "Weather data by",
     fjallabakResearchMaskedValuesNote: "Missing or out-of-range values are shown as — rather than estimated.",
+
+    // #514 -- closed-by-default snowfall-totals disclosure.
+    fjallabakResearchViewSnowfallTotals: "View snowfall totals",
+    fjallabakResearchSnowfallIntro: "Modeled snowfall in windows ending at the selected time",
+    fjallabakResearchSnowfallContainsForecast: "Includes forecast",
+    fjallabakResearchSnowfallSourceUnknown: "Data origin unconfirmed",
+    fjallabakResearchSnowfallWindowLabel: "{h}h",
+    fjallabakResearchSnowfallCoverageSuffix: "({valid}/{expected}h)",
+    fjallabakResearchSnowfallPartial: "Data missing — {valid}/{expected}h",
+    fjallabakResearchSnowfallUnknown: "Data not available — {valid}/{expected}h",
+    fjallabakResearchSnowfallTinyPositive: "<0.1 cm",
+    fjallabakResearchSnowfallLimitation: "Modeled snowfall is not snow depth, powder, or confirmed travel conditions.",
   },
 
   is: {
@@ -112,5 +124,17 @@ export const fjallabakResearchTranslations = {
     fjallabakResearchAnchorLabel: "Viðmiðunartími",
     fjallabakResearchDataByOpenMeteo: "Veðurgögn frá",
     fjallabakResearchMaskedValuesNote: "Gildi sem vantar eða eru utan eðlilegs sviðs eru sýnd sem — í stað þess að áætla þau.",
+
+    // #514 -- lokuð sjálfgefið snjókomusummu-samantekt.
+    fjallabakResearchViewSnowfallTotals: "Skoða snjókomusummur",
+    fjallabakResearchSnowfallIntro: "Líkanreiknuð snjókoma í gluggum sem enda á völdum tíma",
+    fjallabakResearchSnowfallContainsForecast: "Inniheldur spá",
+    fjallabakResearchSnowfallSourceUnknown: "Gagnauppruni óstaðfestur",
+    fjallabakResearchSnowfallWindowLabel: "{h} klst.",
+    fjallabakResearchSnowfallCoverageSuffix: "({valid}/{expected} klst.)",
+    fjallabakResearchSnowfallPartial: "Gögn vantar — {valid}/{expected} klst.",
+    fjallabakResearchSnowfallUnknown: "Gögn ekki tiltæk — {valid}/{expected} klst.",
+    fjallabakResearchSnowfallTinyPositive: "<0,1 cm",
+    fjallabakResearchSnowfallLimitation: "Líkanreiknuð snjókoma er ekki snjódýpt, púður eða staðfest snjófæri.",
   },
 };

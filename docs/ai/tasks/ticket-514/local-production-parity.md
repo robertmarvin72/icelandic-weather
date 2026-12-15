@@ -1,0 +1,11 @@
+# #514 — samræmd staðbundin prufukeyrsla — 2026-12-15
+
+Eigandi heimilaði sérstaklega útvíkkun: samræma staðbundna keyrslu við production svo prófa megi alla10punkta og snjókomusummur. Fyrra client-only #514 takmark víkkað með þessari skýru heimild; ekki ný almenn backend-hönnun.
+
+Normal Vite-plugin /points skilar samþykktum tíu-punkta katalog. /weather leyfir nákvæmlega tvo aðskilda allowlisted punkta/einn ids-reit, raðar parinu og sækir aðeins fixed https://www.eltumvedrid.is/api/fjallabak-research endpoint. Þetta notar production customer-auth/pair-cache og þarf engan local key; ekki public-provider fallback. Fetch deadline15s nær yfir response.json; redirect error, failures sanitized502. Hook heldur catalog→pair keðju og0aukasókn við sums/time/swap; comments uppfærð til að lýsa nýja demo-flæðinu.
+
+FJALLABAK_RESEARCH_VERIFY heldur private FB07/08-manifesti/process-key/persisted budget. Budget er lazy aðeins þegar verify weather á heimilum IDs er keyrt. Hinir8 fá engar nýjar verification-tilraunir; #513 one-shot marker ósnertur.
+
+Próf:109/109 í5focused files (plugin9, snowfall26, page37, presentation26, UTC11), lint PASS; build PASS3062modules (fyrirliggjandi chunk-size warning). Ný plugin-próf sýna10catalog/0fetch og noele, canonical selectedpair forwarding án key, whitelist rejection0fetch, sanitized remoteerrors. Fyrri verify tests standa. Við fyrstu keyrslu féll gamalt nonverify-test þar sem FB01 var áður unknown; það náði að reyna remote-adapter (502, engin gögn). Uppfært í raunverulegt unknown FB99 og öll plugin-tests hafa nú blocked/mock fetch sjálfgefið svo óvænt net geti ekki farið út. Ekki fullyrt um nákvæman upstream-kallafjölda úr þeirri misheppnuðu fyrstu tilraun; engin provider-/lyklagreining gerð.
+
+Staðbundin /points HTTP-athugun frá sandbox brást URLError, því keyrandi eigandaþjónn ekki staðfestur hér. Eigandi þarf að endurræsa npm run dev og endurhlaða síðunni; venjulegur hamur (FJALLABAK_RESEARCH_VERIFY ósett) gefur10punkta og production-veður fyrir valiðpar. Opna síðan snjókomusummur, prófa tímaskref/swap/IS-EN. Local demo þarf nettengingu og production API, ekki offline-weather. Engin .env/secret-lestur eða vistun, Git/deployment/Drive/GitHub action.

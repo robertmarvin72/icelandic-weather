@@ -5,17 +5,12 @@
 // points with independent A/B selection across all of them (any two of
 // the ten may be compared, not just a fixed pair).
 //
-// In a DEV build this still talks to the dev-only `/__research/fjallabak/*`
-// middleware (dev/fjallabakResearch/plugin.js) -- UNCHANGED by #512 (M1):
-// DEV's private manifest still only ever has the original two points
-// (FB-07/FB-08), so independent A/B selection across a >2 catalog is only
-// ever exercised in a production build here. In production this hook
-// talks to the single fixed, same-origin `/api/fjallabak-research`
-// endpoint: a bare request (no query) returns the full ten-point catalog
-// plus the backwards-compatible default pair's weather; `?ids=X,Y`
-// returns the same full catalog plus that specific pair's weather only
-// (api/fjallabak-research.js). Never reads/sends coordinates itself: the
-// server decides and returns them.
+// DEV uses /__research/fjallabak/* as a local adapter: ordinary demo
+// returns all ten approved points and forwards selected weather pairs
+// to the production API/cache, without a local API key. Explicit verify
+// mode alone retains the private two-point manifest and old allowance.
+// Production calls /api/fjallabak-research directly. Both use the same
+// selected-pair payload; no raw provider credentials enter the browser.
 //
 // H3 (regression fix, v2): the shared selected time is a canonical UTC
 // TIMESTAMP (`selectedTimeIso`), not an index into either point's own
@@ -115,8 +110,7 @@ export function useFjallabakResearch() {
         return;
       }
 
-      // DEV: two sequential calls, UNCHANGED from #511/#507 (M1 -- DEV's
-      // private two-point manifest flow is not touched by #512). A
+      // DEV: catalog then selected weather through the local adapter. A
       // failure before points are known (points fetch itself) surfaces as
       // the full-page `pointsError` state; a failure AFTER points are
       // already set (the weather call) only ever marks `weatherStatus` as

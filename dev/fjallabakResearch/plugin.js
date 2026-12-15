@@ -1,39 +1,13 @@
-// dev/fjallabakResearch/plugin.js
-//
-// Ticket #507, D1 -- Vite dev-only middleware for the Fjallabak research
-// prototype. `apply: "serve"` keeps this ENTIRELY out of `vite build`
-// (confirmed by the build/dist scan in cc-report.md) -- it only exists
-// while `vite dev`/`npm run dev` is running. Mounted at `/__research/
-// fjallabak/...`, deliberately outside the existing `/api` proxy paths
-// (vite.config.js sends `/api/forecast` to the public host and `/api/*`
-// to a separate Vercel dev server -- neither is the right data path for
-// this research flow, see docs/ai/tasks/ticket-507/approved-prompt-v1.md).
-//
-// G1: customer-only + process-env-only. The key is read exclusively via
-// `resolveOpenMeteoAuth()` (api/_lib/openMeteoAuth.js, the SAME helper
-// api/forecast.js uses) evaluated against `process.env` at request time --
-// never `loadEnv`/`dotenv`/`.env*` files. This module requires BOTH
-// `host === OPEN_METEO_CUSTOMER_HOST` AND a non-blank `apiKey`; anything
-// else (missing key, or the helper's own public-host fallback, or its
-// Production fail-closed branch) is treated uniformly as `key_missing` --
-// zero upstream requests, no public-host fallback is ever used here.
-//
-// D2: the persisted verification budget (verificationBudget.js) only
-// engages when `process.env.FJALLABAK_RESEARCH_VERIFY` is truthy -- set
-// only by whoever starts this dev-server process, never by any client
-// request (no header/query can toggle it). Ordinary owner demo use
-// (flag unset) relies solely on the per-process in-memory cache in
-// core.js -- no permanent marker, no cross-restart cap.
-//
-// #511, K5(iii): the shared validation/fetch core (core.js) now lives in
-// api/_lib/fjallabakResearch/ so that the new production endpoint
-// (api/fjallabak-research.js) and this DEV-only plugin import the exact
-// SAME logic, never a duplicate. This is DEV importing FROM api/_lib,
-// which is fine -- the reverse (production importing dev/) is forbidden
-// and does not happen anywhere in this codebase. DEV's own private
-// manifest flow, verification budget and process-lifetime anchor below
-// are all unchanged by this move.
+// Local Fjallabak demo adapter (owner-approved #514 follow-up).
+// Normal npm run dev returns the ten public points and forwards only the
+// selected pair to the fixed production API, sharing its customer auth/cache.
+// No local key is needed; this is not a direct public Open-Meteo fallback.
+// Explicit FJALLABAK_RESEARCH_VERIFY mode retains the private two-point
+// manifest, process-only key and persisted budget; no new IDs gain attempts.
+// apply:serve keeps this middleware out of production builds.
 
+import { FJALLABAK_RESEARCH_POINTS } from "../../api/_lib/fjallabakResearch/points.js";
+import { canonicalPairKey } from "../../src/lib/fjallabakPair.js";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { resolveOpenMeteoAuth } from "../../api/_lib/openMeteoAuth.js";
@@ -55,7 +29,7 @@ function sendJson(res, status, body) {
 
 export function fjallabakResearchPlugin() {
   const cache = createWeatherCache();
-  const budget = createVerificationBudget({ dir: VERIFICATION_DIR });
+  let budget;
 
   return {
     name: "fjallabak-research-dev",
@@ -69,6 +43,44 @@ export function fjallabakResearchPlugin() {
         }
 
         const url = new URL(req.url, "http://localhost");
+
+        // Owner-approved local production parity (#514 follow-up): normal
+        // demo uses the public catalog and production data/cache. The private
+        // manifest and persisted verification allowance remain verify-only.
+        if (!process.env.FJALLABAK_RESEARCH_VERIFY) {
+          if (url.pathname === "/points" || url.pathname === "") {
+            sendJson(res, 200, { points: FJALLABAK_RESEARCH_POINTS });
+            return;
+          }
+          if (url.pathname !== "/weather") {
+            sendJson(res, 404, { error: "not_found" });
+            return;
+          }
+          const entries = [...url.searchParams.entries()];
+          const ids = (url.searchParams.get("ids") || "").split(",");
+          const known = new Set(FJALLABAK_RESEARCH_POINTS.map((p) => p.id));
+          if (entries.length !== 1 || entries[0][0] !== "ids" || ids.length !== 2 || ids[0] === ids[1] || ids.some((id) => !known.has(id))) {
+            sendJson(res, 400, { error: "unknown_id" });
+            return;
+          }
+          const query = new URLSearchParams({ ids: canonicalPairKey(...ids).split("|").join(",") });
+          // No local credential needed: fixed same-product production API,
+          // never a direct public-provider fallback or arbitrary proxy.
+          const controller = new AbortController();
+          const timer = setTimeout(() => controller.abort(), 15000);
+          try {
+            const response = await fetch(`https://www.eltumvedrid.is/api/fjallabak-research?${query}`, { signal: controller.signal, redirect: "error" });
+            if (!response.ok) throw new Error("unavailable");
+            const body = await response.json();
+            if (!Array.isArray(body.results) || body.results.length !== 2 || !body.anchor || body.results.some((r) => !ids.includes(r.id))) throw new Error("invalid_response");
+            sendJson(res, 200, body);
+          } catch {
+            sendJson(res, 502, { error: "weather_unavailable" });
+          } finally {
+            clearTimeout(timer);
+          }
+          return;
+        }
 
         if (url.pathname === "/points" || url.pathname === "") {
           const manifest = loadManifest(MANIFEST_PATH);
@@ -100,6 +112,7 @@ export function fjallabakResearchPlugin() {
 
           const auth = confirmCustomerAuth(resolveOpenMeteoAuth());
           const verify = Boolean(process.env.FJALLABAK_RESEARCH_VERIFY);
+          budget ??= createVerificationBudget({ dir: VERIFICATION_DIR });
           const anchorIso = getOrCreateAnchorIso();
 
           const results = await Promise.all(

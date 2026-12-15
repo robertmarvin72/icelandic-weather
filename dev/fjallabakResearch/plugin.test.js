@@ -21,7 +21,7 @@
 // data -- this file never reads any real path, in any environment, and
 // a verification-budget "marker write" is simply a mocked function call
 // that can be asserted on directly (no real fs write is possible here).
-import { describe, it, expect, vi, afterEach } from "vitest";
+import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { fjallabakResearchPlugin } from "./plugin.js";
 
 const SYNTHETIC_MANIFEST_POINTS = [
@@ -74,6 +74,10 @@ function makeRes() {
 const ORIGINAL_VERIFY = process.env.FJALLABAK_RESEARCH_VERIFY;
 const ORIGINAL_KEY = process.env.OPEN_METEO_API_KEY;
 const ORIGINAL_FETCH = global.fetch;
+
+beforeEach(() => {
+  vi.spyOn(globalThis, "fetch").mockRejectedValue(new Error("unexpected test network"));
+});
 
 afterEach(() => {
   if (ORIGINAL_VERIFY === undefined) delete process.env.FJALLABAK_RESEARCH_VERIFY;
@@ -160,11 +164,65 @@ describe("fjallabakResearchPlugin -- /weather, verify mode, M1 regression (synth
 
     const handler = captureMiddleware();
     const res = makeRes();
-    await handler(makeReq("/weather?ids=FB-07,FB-01"), res);
+    await handler(makeReq("/weather?ids=FB-07,FB-99"), res);
 
     expect(res.statusCode).toBe(400);
     expect(JSON.parse(res.body)).toEqual({ error: "unknown_id" });
     expect(fetchSpy).not.toHaveBeenCalled();
     expect(hasAttempted).not.toHaveBeenCalled(); // not verify mode anyway, but confirms it's never reached
+  });
+});
+
+
+describe("normal local demo production parity", () => {
+  it("returns all ten public points without private manifest or network", async () => {
+    delete process.env.FJALLABAK_RESEARCH_VERIFY;
+    const fetchSpy = vi.spyOn(globalThis, "fetch");
+    const res = makeRes();
+    await captureMiddleware()(makeReq("/points"), res);
+    const points = JSON.parse(res.body).points;
+    expect(points).toHaveLength(10);
+    expect(points.map((p) => p.id)).toContain("FB-01");
+    expect(points.map((p) => p.id)).toContain("FB-10");
+    expect(points.every((p) => !Object.hasOwn(p, "ele"))).toBe(true);
+    expect(fetchSpy).not.toHaveBeenCalled();
+    expect(recordAttempt).not.toHaveBeenCalled();
+  });
+
+  it("forwards just the selected canonical pair to the fixed production API without a local key", async () => {
+    delete process.env.FJALLABAK_RESEARCH_VERIFY;
+    delete process.env.OPEN_METEO_API_KEY;
+    const body = { anchor: "2026-12-15T12:00:00Z", results: [{ id: "FB-01", status: "ok" }, { id: "FB-10", status: "ok" }] };
+    global.fetch = vi.fn(async () => ({ ok: true, json: async () => body }));
+    const res = makeRes();
+    await captureMiddleware()(makeReq("/weather?ids=FB-10,FB-01"), res);
+    expect(res.statusCode).toBe(200);
+    expect(JSON.parse(res.body)).toEqual(body);
+    expect(global.fetch).toHaveBeenCalledTimes(1);
+    const [url, options] = global.fetch.mock.calls[0];
+    expect(url).toBe("https://www.eltumvedrid.is/api/fjallabak-research?ids=FB-01%2CFB-10");
+    expect(options.redirect).toBe("error");
+    expect(recordAttempt).not.toHaveBeenCalled();
+  });
+
+  it("rejects extra parameters and duplicate or unknown ids before forwarding", async () => {
+    delete process.env.FJALLABAK_RESEARCH_VERIFY;
+    global.fetch = vi.fn();
+    for (const query of ["ids=FB-01,FB-10&url=https://example.com", "ids=FB-01,FB-01", "ids=FB-99,FB-01", "ids=FB-01,FB-10&ids=FB-07,FB-08"]) {
+      const res = makeRes();
+      await captureMiddleware()(makeReq(`/weather?${query}`), res);
+      expect(res.statusCode).toBe(400);
+    }
+    expect(global.fetch).not.toHaveBeenCalled();
+  });
+
+  it("reports remote errors without exposing the remote exception", async () => {
+    delete process.env.FJALLABAK_RESEARCH_VERIFY;
+    global.fetch = vi.fn(async () => { throw new Error("sensitive exception"); });
+    const res = makeRes();
+    await captureMiddleware()(makeReq("/weather?ids=FB-01,FB-10"), res);
+    expect(res.statusCode).toBe(502);
+    expect(JSON.parse(res.body)).toEqual({ error: "weather_unavailable" });
+    expect(res.body).not.toContain("sensitive");
   });
 });
