@@ -19,6 +19,8 @@ Result review:
 docs/ai/tasks/ticket-514/result-review.md
 
 ## Current handoff
+2026-12-15: Owner confirms committed #514 works on production including snowfall totals/time/A-B swap/mobile/IS-EN, after local ten-point acceptance. Ripley overall MVP PASS, ready for owner-controlled issue closure; CLOSED retained. Prior109targeted/lint/build and Jonesy review stand; no new work loop/network/Git/GitHub/Drive action.
+
 2026-12-15: Owner explicitly authorizes local production parity to test ten points/totals. Direct bounded fix in dev plugin: normal local catalog10 + fixed production selected-pair proxy (no local key); verify mode retains private two-point budget. Added mock-network plugin regressions;109/109 tests, lint/build PASS. See ticket-514/local-production-parity.md including first stale test attempted adapter/502 and subsequent global network mock. Owner restart npm run dev and verify; existing instance inaccessible from sandbox, no live success claimed. No .env/key/Git/Drive/GitHub/deployment action.
 
 2026-12-14: Jonesy #514 result PASS; Ripley final PASS/CLOSED for implementation. Independently ran four targeted repo files100/100 PASS and read helper/UI wiring; scope status confirmed. Lint/build/browser14checks and nonUTC/mutation results attributed to CC/Jonesy, not rerun. No new blocker/loop. Next owner manual totals/time/swap/language check then owner Git and production/mobile acceptance. GitHub closure not automatic. No code/live/key/Git/Drive/GitHub/deploy action.

@@ -38,3 +38,9 @@ Segðu Ripley: „Jonesy búinn að reviewa CC“
 Samantekt24/48/72/96h er timestamp-based með full/partial/unknown, ekkert subtotal við skerta þekju, tiny-positive ekki rangt0, gluggar enda á völdum T og source-merki miðast við fetchedAt perpunkt. Engin ný sókn/API/hook/cache-breyting eða færisfullyrðing.
 
 CURRENT → CLOSED fyrir innleiðingarlotuna; GitHub-miði ekki lokaður sjálfkrafa. Næst eigandi prófar „Skoða snjókomusummur“, tímaskref, A/B swap og tungumál í staðbundnum vafra; síðan eigandastýrt commit/push og production/mobile-staðfesting. Það er ekki fullyrt prófað af Ripley með raungögnum hér. Engin live/key/.env/Git/Drive/GitHub/deployment aðgerð.
+
+## Heildarlokamat eftir production-samþykki — 2026-12-15
+
+**PASS — #514 tilbúið til lokunar eiganda.** Eigandi staðfesti fyrst alla tíu punkta og snjókomusummur staðbundið eftir sérstaklega heimilaða DEV-samræmingu (local-production-parity.md;109/109 próf, lint/build PASS). Eftir eigandastýrt commit staðfestir hann nú: **„Allt virkar á prod, líka tímaval, A/B-víxl, sími og IS/EN.“** Raun-production-notendaflæði er því eigandastaðfest; ekki ályktað af synthetic tests einum. Fyrri Jonesy PASS og Ripley helper/UI lokamat standa.
+
+Afhent24/48/72/96h líkanreiknaðarsummur með þekju og sögu/spásamhengi, ekki staðfest snjódýpt/púður/færi eða veðurnákvæmni. Engin frekari lota nauðsynleg fyrir samþykkt MVP. CURRENT áfram CLOSED. GitHub-miða ekki lokað af Ripley, engin ný net-/veður-/Git-/Drive-/GitHub-aðgerð.
