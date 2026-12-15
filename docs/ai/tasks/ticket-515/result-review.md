@@ -39,3 +39,9 @@ Segðu Ripley: „Jonesy búinn að reviewa CC“
 Fjórir timestamp-gluggar, rétt neikvæð min/max og nullöfgagildi við skerta þekju; eigið fetchedAt sourcecontext og óbreytt #514. Lægst/hæst lýsir hourly samples, ekki samfelldum mældum hita eða snjófæri. Engin nýAPI/hook/cache/DEV eða provider breytist. Optional N1–N3 hefja ekki nýja lotu.
 
 CURRENT→CLOSED fyrir innleiðingarlotuna; GitHub-miði ekki sjálfvirkt lokaður. Næst eigandi opnar „Skoða hitasamantekt“, staðfestir fjórarraðir/lægst-hæst, tímaskref/A-B/IS-EN/síma; síðan eigandastýrt Git og production-próf áður en miðinn lokast. Engin ný app-/net-/key/.env-/Git-/Drive-/GitHub-/deployment aðgerð í lokamati.
+
+## Heildarlokamat eftir production-samþykki — 2026-12-15
+
+**PASS — #515 tilbúið til lokunar eiganda.** Eigandi samþykkti staðbundna virkni, committaði og staðfesti síðan: **„Allt virkar á prod, líka tímaval, A/B-víxl, sími og IS/EN.“** Hitasamantekt/notendaflæði er því production-staðfest af eiganda. Fyrri Jonesy PASS og Ripley133/133 markviss próf standa; engin endurkeyrsla nauðsynleg eftir þessa staðfestingu.
+
+Afhent lægsta/hæsta líkanreiknaða hitagildi úr hourly sýnum í24/48/72/96h gluggum með coverage/source merkjum. Ekki mæld samfelld öfgagildi eða snjófæris-/harðfennisályktun. CURRENT áfram CLOSED, engin frekari lota fyrir samþykkt MVP og engin GitHub-lokun/Git-skrif/provider-köll af Ripley.
