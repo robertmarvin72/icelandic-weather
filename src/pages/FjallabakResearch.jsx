@@ -39,6 +39,11 @@ import {
   buildPointSnowfallSummary,
   classifySnowfallSumForDisplay,
 } from "../lib/fjallabakSnowfall";
+import {
+  TEMPERATURE_WINDOW_HOURS,
+  buildPointTemperatureSummary,
+  formatTemperatureForDisplay,
+} from "../lib/fjallabakTemperature";
 
 // #511: when the whole weather fetch itself failed (bad endpoint response,
 // network error, missing result) there is no per-point `status` object at
@@ -295,6 +300,110 @@ function SnowfallTotalsTable({ pointA, pointB, statusA, statusB, weatherStatus, 
   );
 }
 
+// #515: raw numeric/status data comes from the pure helper
+// (src/lib/fjallabakTemperature.js); this just renders it. N5 (Jonesy):
+// two short lines per cell (Min/Max), the coverage suffix shown once per
+// cell rather than once per line. Reuses the #514 coverage-suffix/
+// partial/unknown i18n strings verbatim (N6 -- see translations file).
+function TemperatureCell({ summary, t }) {
+  if (summary.status === "full") {
+    const coverage = t("fjallabakResearchSnowfallCoverageSuffix")
+      .replace("{valid}", summary.validHours)
+      .replace("{expected}", summary.expectedHours);
+    return (
+      <span>
+        <span className="block">
+          {t("fjallabakResearchTemperatureMin")}: {formatTemperatureForDisplay(summary.minC)}°C
+        </span>
+        <span className="block">
+          {t("fjallabakResearchTemperatureMax")}: {formatTemperatureForDisplay(summary.maxC)}°C {coverage}
+        </span>
+      </span>
+    );
+  }
+  const key = summary.status === "partial" ? "fjallabakResearchSnowfallPartial" : "fjallabakResearchSnowfallUnknown";
+  return <span>{t(key).replace("{valid}", summary.validHours).replace("{expected}", summary.expectedHours)}</span>;
+}
+
+function TemperatureTotalsTable({ pointA, pointB, statusA, statusB, weatherStatus, selectedTimeIso, labelForPoint, t }) {
+  const aOk = statusA?.status === "ok";
+  const bOk = statusB?.status === "ok";
+  // Same gating as SnowfallTotalsTable/ComparisonTable: a non-"ok" point
+  // never shows a leftover summary under the new id, only its ordinary
+  // status note.
+  const aSummary = aOk
+    ? buildPointTemperatureSummary({ hourly: statusA.hourly, hourlyUnits: statusA.hourlyUnits, fetchedAtIso: statusA.fetchedAt, endTimeIso: selectedTimeIso })
+    : null;
+  const bSummary = bOk
+    ? buildPointTemperatureSummary({ hourly: statusB.hourly, hourlyUnits: statusB.hourlyUnits, fetchedAtIso: statusB.fetchedAt, endTimeIso: selectedTimeIso })
+    : null;
+  const aNote = !aOk ? <PointStatusNote status={statusA} weatherStatus={weatherStatus} t={t} /> : null;
+  const bNote = !bOk ? <PointStatusNote status={statusB} weatherStatus={weatherStatus} t={t} /> : null;
+
+  // N6: reuses snowfallSourceNoteText unchanged -- the fetchedAt-based
+  // source-origin flag/text is identical for both features by design.
+  const sourceNotes = [
+    { point: pointA, ok: aOk, summary: aSummary },
+    { point: pointB, ok: bOk, summary: bSummary },
+  ]
+    .filter(({ ok, summary }) => ok && snowfallSourceNoteText(summary.source, t))
+    .map(({ point, summary }) => ({ id: point.id, text: snowfallSourceNoteText(summary.source, t) }));
+
+  return (
+    <div data-testid="fjallabak-temperature-table">
+      <p className="text-xs text-slate-500 dark:text-slate-400">{t("fjallabakResearchTemperatureIntro")}</p>
+      <div className="mt-2 overflow-x-auto">
+        <table className="w-full border-collapse text-xs sm:text-sm">
+          <thead>
+            <tr className="text-left">
+              <th className="w-0 pb-2 pr-2" />
+              <th className="pb-2 pr-2 font-medium text-slate-700 dark:text-slate-200">{columnHeader(pointA, labelForPoint, t)}</th>
+              <th className="pb-2 font-medium text-slate-700 dark:text-slate-200">{columnHeader(pointB, labelForPoint, t)}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {TEMPERATURE_WINDOW_HOURS.map((h, i) => (
+              <tr key={h} className="border-t border-slate-200/60 dark:border-slate-800/60">
+                <th scope="row" className="whitespace-nowrap py-1.5 pr-2 text-left font-normal text-slate-500 dark:text-slate-400">
+                  {t("fjallabakResearchSnowfallWindowLabel").replace("{h}", h)}
+                </th>
+                {i === 0 && !aOk ? (
+                  <td rowSpan={TEMPERATURE_WINDOW_HOURS.length} className="py-1.5 pr-2 align-top">
+                    {aNote}
+                  </td>
+                ) : aOk ? (
+                  <td className="py-1.5 pr-2">
+                    <TemperatureCell summary={aSummary.windows[h]} t={t} />
+                  </td>
+                ) : null}
+                {i === 0 && !bOk ? (
+                  <td rowSpan={TEMPERATURE_WINDOW_HOURS.length} className="py-1.5 align-top">
+                    {bNote}
+                  </td>
+                ) : bOk ? (
+                  <td className="py-1.5">
+                    <TemperatureCell summary={bSummary.windows[h]} t={t} />
+                  </td>
+                ) : null}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      {sourceNotes.length > 0 ? (
+        <div className="mt-2 space-y-1">
+          {sourceNotes.map((note) => (
+            <p key={note.id} className="text-xs text-slate-500 dark:text-slate-400">
+              {labelForPoint(note.id)}: {note.text}
+            </p>
+          ))}
+        </div>
+      ) : null}
+      <p className="mt-2 text-xs italic text-slate-500 dark:text-slate-400">{t("fjallabakResearchTemperatureLimitation")}</p>
+    </div>
+  );
+}
+
 function HistoryChart({ id, label, status, chartTimes, temperatureScale, t, lang }) {
   if (status?.status !== "ok") return null;
   const temps = chartTimes.map((time) => valueAtIndex(status.hourly.temperature_2m, indexOfTime(status.hourly.time, time)));
@@ -433,6 +542,7 @@ export default function FjallabakResearch() {
   const [tablesOpen, setTablesOpen] = useState(false);
   const [aboutOpen, setAboutOpen] = useState(false);
   const [snowfallOpen, setSnowfallOpen] = useState(false);
+  const [temperatureOpen, setTemperatureOpen] = useState(false);
 
   const labelForPoint = (id) => t("fjallabakResearchPointLabel").replace("{id}", id);
 
@@ -562,6 +672,19 @@ export default function FjallabakResearch() {
 
         <Disclosure testId="fjallabak-snowfall-disclosure" summary={t("fjallabakResearchViewSnowfallTotals")} open={snowfallOpen} onToggle={setSnowfallOpen}>
           <SnowfallTotalsTable
+            pointA={pointA}
+            pointB={pointB}
+            statusA={statusA}
+            statusB={statusB}
+            weatherStatus={weatherStatus}
+            selectedTimeIso={selectedTimeIso}
+            labelForPoint={labelForPoint}
+            t={t}
+          />
+        </Disclosure>
+
+        <Disclosure testId="fjallabak-temperature-disclosure" summary={t("fjallabakResearchViewTemperatureSummary")} open={temperatureOpen} onToggle={setTemperatureOpen}>
+          <TemperatureTotalsTable
             pointA={pointA}
             pointB={pointB}
             statusA={statusA}

@@ -876,3 +876,179 @@ describe("FjallabakResearch -- #514 snowfall totals disclosure", () => {
     expect(table).toHaveTextContent("96.0 cm"); // FB-08's own real sum, unaffected
   });
 });
+
+describe("FjallabakResearch -- #515 temperature summary disclosure", () => {
+  it("is closed by default, opens to exactly four window rows (both IDs), and opening/closing sends 0 extra fetches", async () => {
+    stubFetch();
+    renderPage();
+    await waitFor(() => expect(screen.getByTestId("fjallabak-selected-hour").textContent).not.toBe("—"));
+    expect(screen.getByTestId("fjallabak-temperature-disclosure")).not.toHaveAttribute("open");
+    const callsBefore = global.fetch.mock.calls.length;
+
+    await openDisclosure("Skoða hitasamantekt");
+    expect(screen.getByTestId("fjallabak-temperature-disclosure")).toHaveAttribute("open");
+    const table = screen.getByTestId("fjallabak-temperature-table");
+    expect(table.querySelectorAll("tbody tr").length).toBe(4);
+    for (const h of [24, 48, 72, 96]) expect(table).toHaveTextContent(`${h} klst.`);
+
+    fireEvent.click(screen.getByText("Skoða hitasamantekt"));
+    expect(screen.getByTestId("fjallabak-temperature-disclosure")).not.toHaveAttribute("open");
+    expect(global.fetch.mock.calls.length).toBe(callsBefore); // open+close never fetches
+  });
+
+  it("shows full min/max with coverage for the OK point, a single status note (not four) for the non-ok point, the limitation text, and switches language", async () => {
+    // fullHourly's default temperature_2m is a constant 1 -- make it vary
+    // so min != max and the test actually exercises both labels.
+    const fb07 = fullHourly(START_ISO);
+    fb07.hourly.temperature_2m = fb07.hourly.time.map((_, i) => (i % 7) - 3);
+    stubFetch({
+      weatherResultsOverride: [
+        { id: "FB-07", status: "ok", fetchedAt: "2026-01-04T12:00:01Z", anchor: ANCHOR_ISO, ...fb07 },
+        { id: "FB-08", status: "key_missing" },
+      ],
+    });
+    renderPage();
+    await openDisclosure("Skoða hitasamantekt");
+    const table = screen.getByTestId("fjallabak-temperature-table");
+    await waitFor(() => expect(table).toHaveTextContent("Lægst:"));
+    expect(table).toHaveTextContent("Lægst: -3.0°C");
+    expect(table).toHaveTextContent("Hæst: 3.0°C");
+    expect(table).toHaveTextContent("(96/96 klst.)");
+    expect(table).toHaveTextContent("Enginn veðuraðgangur stilltur fyrir þennan punkt.");
+    const occurrences = table.textContent.match(/Enginn veðuraðgangur/g) ?? [];
+    expect(occurrences.length).toBe(1); // one rowSpan note, never once per row
+    expect(screen.getByTestId("fjallabak-temperature-disclosure")).toHaveTextContent(
+      "Lofthiti staðfestir ekki snjófæri eða harðfenni."
+    );
+
+    fireEvent.click(screen.getByRole("button", { name: LANGUAGE_BUTTON_IS }));
+    await screen.findByText("Research prototype");
+    const tableEn = screen.getByTestId("fjallabak-temperature-table");
+    expect(tableEn).toHaveTextContent("Min: -3.0°C");
+    expect(tableEn).toHaveTextContent("Max: 3.0°C");
+    expect(tableEn).toHaveTextContent("(96/96h)");
+    expect(tableEn).toHaveTextContent("Air temperature does not confirm snow conditions or crust.");
+  });
+
+  it("normalizes a rounded negative-zero min/max display (e.g. -0.04°C) to 0.0°C, never a misleading -0.0°C", async () => {
+    const fb07 = fullHourly(START_ISO);
+    fb07.hourly.temperature_2m = fb07.hourly.time.map(() => -0.04);
+    stubFetch({
+      weatherResultsOverride: [
+        { id: "FB-07", status: "ok", fetchedAt: "2026-01-04T12:00:01Z", anchor: ANCHOR_ISO, ...fb07 },
+        { id: "FB-08", status: "key_missing" },
+      ],
+    });
+    renderPage();
+    await openDisclosure("Skoða hitasamantekt");
+    const table = screen.getByTestId("fjallabak-temperature-table");
+    await waitFor(() => expect(table).toHaveTextContent("Lægst: 0.0°C"));
+    expect(table).toHaveTextContent("Hæst: 0.0°C");
+    expect(table).not.toHaveTextContent("-0.0°C");
+  });
+
+  it("stepping the shared time slider updates both columns' min/max and still sends 0 extra fetches", async () => {
+    // Strictly increasing temperature-by-hour-index -- a cyclic series
+    // (e.g. i % N) would keep every window's min/max CONSTANT once the
+    // window exceeds the cycle length (every phase already present), so
+    // a monotonic series is used instead to guarantee a 1-hour step in T
+    // actually shifts both the min and the max.
+    const fb07 = fullHourly(START_ISO);
+    const fb08 = fullHourly(START_ISO);
+    fb07.hourly.temperature_2m = fb07.hourly.time.map((_, i) => i);
+    fb08.hourly.temperature_2m = fb08.hourly.time.map((_, i) => i);
+    stubFetch({
+      weatherResultsOverride: [
+        { id: "FB-07", status: "ok", fetchedAt: "2026-01-04T12:00:01Z", anchor: ANCHOR_ISO, ...fb07 },
+        { id: "FB-08", status: "ok", fetchedAt: "2026-01-04T12:00:01Z", anchor: ANCHOR_ISO, ...fb08 },
+      ],
+    });
+    renderPage();
+    await openDisclosure("Skoða hitasamantekt");
+    const table = screen.getByTestId("fjallabak-temperature-table");
+    await waitFor(() => expect(table).toHaveTextContent("°C"));
+    const textBefore = table.textContent;
+    const callsBefore = global.fetch.mock.calls.length;
+
+    fireEvent.click(screen.getByRole("button", { name: /Næsta klukkustund/ }));
+    await waitFor(() => expect(screen.getByTestId("fjallabak-temperature-table").textContent).not.toBe(textBefore));
+    expect(global.fetch.mock.calls.length).toBe(callsBefore);
+  });
+
+  it("an A/B swap keeps each point's own min/max attached to its own id, not swapped or stale under the new header", async () => {
+    const cold = fullHourly(START_ISO);
+    const warm = fullHourly(START_ISO);
+    cold.hourly.temperature_2m.fill(-8);
+    warm.hourly.temperature_2m.fill(12);
+    stubFetch({
+      weatherResultsOverride: [
+        { id: "FB-07", status: "ok", fetchedAt: ANCHOR_ISO, anchor: ANCHOR_ISO, ...cold },
+        { id: "FB-08", status: "ok", fetchedAt: ANCHOR_ISO, anchor: ANCHOR_ISO, ...warm },
+      ],
+    });
+    renderPage();
+    await openDisclosure("Skoða hitasamantekt");
+    const table = screen.getByTestId("fjallabak-temperature-table");
+    await waitFor(() => expect(table).toHaveTextContent("-8.0°C")); // FB-07 (A): constant -8°C
+    expect(table).toHaveTextContent("12.0°C"); // FB-08 (B): constant 12°C
+
+    fireEvent.change(screen.getAllByRole("combobox")[1], { target: { value: "FB-07" } }); // swap: B<-FB-07, A<-FB-08
+    await waitFor(() => expect(screen.getAllByRole("combobox")[1].value).toBe("FB-07"));
+    // Same two real extremes still present, now under swapped columns --
+    // never recomputed from a stale leftover, never dropped.
+    expect(table).toHaveTextContent("-8.0°C");
+    expect(table).toHaveTextContent("12.0°C");
+  });
+
+  it("shows a PARTIAL row (missing-hour gap, no fabricated extreme) and an UNKNOWN row (wrong unit) with real/expected hour counts", async () => {
+    const fb07 = fullHourly(START_ISO);
+    // A genuine gap just below the anchor breaks every window's full
+    // coverage (all four windows end at/through the anchor).
+    const anchorIndex = fb07.hourly.time.findIndex((t) => Date.parse(t) === Date.parse(ANCHOR_ISO));
+    fb07.hourly.temperature_2m[anchorIndex - 1] = null;
+    const fb08 = fullHourly(START_ISO);
+    fb08.hourlyUnits.temperature_2m = "K"; // wrong unit -> unknown, never a min/max assertion
+    stubFetch({
+      weatherResultsOverride: [
+        { id: "FB-07", status: "ok", fetchedAt: "2026-01-04T12:00:01Z", anchor: ANCHOR_ISO, ...fb07 },
+        { id: "FB-08", status: "ok", fetchedAt: "2026-01-04T12:00:01Z", anchor: ANCHOR_ISO, ...fb08 },
+      ],
+    });
+    renderPage();
+    await openDisclosure("Skoða hitasamantekt");
+    const table = screen.getByTestId("fjallabak-temperature-table");
+    await waitFor(() => expect(table).toHaveTextContent("Gögn vantar — 23/24 klst."));
+    expect(table).toHaveTextContent("Gögn ekki tiltæk — 0/24 klst.");
+    expect(table).not.toHaveTextContent("NaN");
+  });
+
+  it("the stale ('older data') pair state and the temperature summary disclosure coexist without error", async () => {
+    const fb07 = fullHourly(START_ISO);
+    const fb08 = fullHourly(START_ISO);
+    const STALE_FETCHED_AT = "2026-01-04T09:00:00Z";
+    stubFetch({
+      weatherResultsOverride: [
+        { id: "FB-07", status: "ok", fetchedAt: STALE_FETCHED_AT, anchor: ANCHOR_ISO, ...fb07, stale: true },
+        { id: "FB-08", status: "ok", fetchedAt: STALE_FETCHED_AT, anchor: ANCHOR_ISO, ...fb08, stale: true },
+      ],
+    });
+    renderPage();
+    await waitFor(() => expect(screen.getByTestId("fjallabak-stale-note")).toBeInTheDocument());
+    await openDisclosure("Skoða hitasamantekt");
+    expect(screen.getByTestId("fjallabak-temperature-table")).toHaveTextContent("1.0°C"); // fullHourly's default constant temp
+  });
+
+  it("an error-status point shows its ordinary error note in the temperature table, never a summary under the new id", async () => {
+    stubFetch({
+      weatherResultsOverride: [
+        { id: "FB-07", status: "error", errorClass: "upstream_error" },
+        { id: "FB-08", status: "ok", ...fullHourly(START_ISO), fetchedAt: "2026-01-04T12:00:01Z", anchor: ANCHOR_ISO },
+      ],
+    });
+    renderPage();
+    await openDisclosure("Skoða hitasamantekt");
+    const table = screen.getByTestId("fjallabak-temperature-table");
+    await waitFor(() => expect(table).toHaveTextContent("Ekki tókst að sækja veður fyrir þennan punkt."));
+    expect(table).toHaveTextContent("1.0°C"); // FB-08's own real value, unaffected
+  });
+});

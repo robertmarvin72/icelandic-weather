@@ -70,6 +70,16 @@ export const fjallabakResearchTranslations = {
     fjallabakResearchSnowfallUnknown: "Data not available — {valid}/{expected}h",
     fjallabakResearchSnowfallTinyPositive: "<0.1 cm",
     fjallabakResearchSnowfallLimitation: "Modeled snowfall is not snow depth, powder, or confirmed travel conditions.",
+
+    // #515 -- closed-by-default temperature-summary disclosure. Reuses
+    // the #514 window-label/coverage-suffix/partial/unknown/source-flag
+    // strings above verbatim (same text, not snow-specific) rather than
+    // duplicating identical translations under new keys.
+    fjallabakResearchViewTemperatureSummary: "View temperature summary",
+    fjallabakResearchTemperatureIntro: "Lowest/highest model-computed temperature from hourly values in windows ending at the selected time",
+    fjallabakResearchTemperatureMin: "Min",
+    fjallabakResearchTemperatureMax: "Max",
+    fjallabakResearchTemperatureLimitation: "Air temperature does not confirm snow conditions or crust.",
   },
 
   is: {
@@ -136,5 +146,15 @@ export const fjallabakResearchTranslations = {
     fjallabakResearchSnowfallUnknown: "Gögn ekki tiltæk — {valid}/{expected} klst.",
     fjallabakResearchSnowfallTinyPositive: "<0,1 cm",
     fjallabakResearchSnowfallLimitation: "Líkanreiknuð snjókoma er ekki snjódýpt, púður eða staðfest snjófæri.",
+
+    // #515 -- lokuð sjálfgefið hitasamantekt. Endurnýtir #514-strengina
+    // fyrir ofan (glugga-heiti/coverage/partial/unknown/upprunaflagg)
+    // óbreytta -- sami texti, ekki snjósértækur -- fremur en að tvöfalda
+    // samhljóða þýðingar undir nýjum lyklum.
+    fjallabakResearchViewTemperatureSummary: "Skoða hitasamantekt",
+    fjallabakResearchTemperatureIntro: "Lægsti/hæsti líkanreiknaði hiti úr klukkustundagildum í gluggum sem enda á völdum tíma",
+    fjallabakResearchTemperatureMin: "Lægst",
+    fjallabakResearchTemperatureMax: "Hæst",
+    fjallabakResearchTemperatureLimitation: "Lofthiti staðfestir ekki snjófæri eða harðfenni.",
   },
 };
