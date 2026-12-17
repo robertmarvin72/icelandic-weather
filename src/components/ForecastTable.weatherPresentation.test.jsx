@@ -23,6 +23,10 @@ function baseRow(overrides = {}) {
     tmax: 15,
     windMax: 5,
     windGust: null,
+    // Ticket #461 — explicit raw display fields (mirroring the legacy
+    // values); this file doesn't test wind cautions.
+    windMaxDisplay: 5,
+    windGustDisplay: null,
     rain: 0,
     ...overrides,
   };

@@ -10,8 +10,14 @@ import { translations } from "../i18n/translations";
 
 const t = (k) => translations.en[k] ?? k;
 
+// Ticket #461 — computeWarningsFromRow/the gust badge now read
+// windMaxDisplay/windGustDisplay, not legacy windMax/windGust. By default
+// mirror the legacy value into the display field (so every existing
+// threshold override here — e.g. `{ windMax: 18 }` — still exercises the
+// same boundary unchanged); pass `windMaxDisplay`/`windGustDisplay`
+// explicitly to test the two fields diverging.
 function makeRow(i, overrides = {}) {
-  return {
+  const base = {
     date: `2026-07-${String(i + 1).padStart(2, "0")}`,
     dayLabel: `Day ${i + 1}`,
     points: 50,
@@ -25,7 +31,16 @@ function makeRow(i, overrides = {}) {
     windMax: 5,
     windGust: null,
     rain: 0,
-    ...overrides,
+  };
+  const merged = { ...base, ...overrides };
+  return {
+    ...merged,
+    windMaxDisplay: Object.prototype.hasOwnProperty.call(overrides, "windMaxDisplay")
+      ? overrides.windMaxDisplay
+      : merged.windMax,
+    windGustDisplay: Object.prototype.hasOwnProperty.call(overrides, "windGustDisplay")
+      ? overrides.windGustDisplay
+      : merged.windGust,
   };
 }
 
@@ -180,5 +195,120 @@ describe("ForecastTable — IS dictionary exact labels", () => {
     const tr = screen.getAllByRole("button", { name: new RegExp(`^${tIs("day")} Day 1`) })[0];
     expect(tr.getAttribute("aria-label")).toContain(translations.is.routeWarningHigh);
     expect(tr.getAttribute("aria-label")).toContain(translations.is.routeWarnTypeWind);
+  });
+});
+
+// Ticket #461 (approved Option B) — proves computeWarningsFromRow/the gust
+// badge/gate use ONLY windMaxDisplay/windGustDisplay, in both directions,
+// strictly validated (no Number(x) coercion), independent of each other,
+// while the score pill/tooltip stay on the legacy weighted windMax.
+describe("ForecastTable — #461 raw display fields drive wind/gust cautions, legacy windMax/windGust do not", () => {
+  it("legacy windMax is HIGH but windMaxDisplay is below windWarn: no wind caution at all", () => {
+    const rows = [makeRow(0, { windMax: 20, windMaxDisplay: 5 })];
+    renderOpen(rows);
+    const tr = row(0);
+    expect(tr.getAttribute("aria-label")).toBe(`${t("day")} Day 1`);
+    expect(tr.querySelector("svg.lucide-triangle-alert")).toBeNull();
+    expect(tr.querySelector("svg.lucide-circle-alert")).toBeNull();
+  });
+
+  it("legacy windMax is calm but windMaxDisplay reaches windHigh: a real high wind caution appears", () => {
+    const rows = [makeRow(0, { windMax: 8.1, windMaxDisplay: 18 })];
+    renderOpen(rows);
+    const tr = row(0);
+    expect(tr.getAttribute("aria-label")).toContain(t("routeWarnTypeWind"));
+    expect(tr.querySelectorAll("svg.lucide-triangle-alert").length).toBeGreaterThan(0);
+  });
+
+  it("legacy windGust is HIGH but windGustDisplay is below gustWarn: no gust caution and no gust badge", () => {
+    const rows = [makeRow(0, { windGust: 27, windGustDisplay: 9.9 })];
+    renderOpen(rows);
+    const tr = row(0);
+    expect(tr.getAttribute("aria-label")).toBe(`${t("day")} Day 1`);
+    expect(within(tr).queryByText(/🌬/)).toBeNull();
+  });
+
+  it("legacy windGust is calm but windGustDisplay reaches gustHigh: a real high gust caution AND the gust badge appear, showing the raw value", () => {
+    const rows = [makeRow(0, { windGust: 9.9, windGustDisplay: 24 })];
+    renderOpen(rows);
+    const tr = row(0);
+    expect(tr.querySelectorAll("svg.lucide-triangle-alert").length).toBeGreaterThan(0);
+    expect(within(tr).getByText(/24\.0/)).toBeInTheDocument();
+  });
+
+  it("gust badge visibility gate uses strict numeric validation, not Number(x) coercion: a string windGustDisplay never shows a badge", () => {
+    const rows = [makeRow(0, { windGustDisplay: "20" })];
+    renderOpen(rows);
+    const tr = row(0);
+    // Number("20") === 20 would pass the OLD Number(x)-coercion gate; the
+    // new strict `typeof === "number"` check must reject it.
+    expect(within(tr).queryByText(/🌬/)).toBeNull();
+  });
+
+  it("null windGustDisplay never shows a badge or caution even though Number(null) === 0 would not have triggered the old gate either — explicit regression for the >=15 boundary with real null", () => {
+    const rows = [makeRow(0, { windGustDisplay: null })];
+    renderOpen(rows);
+    const tr = row(0);
+    expect(within(tr).queryByText(/🌬/)).toBeNull();
+    expect(tr.getAttribute("aria-label")).toBe(`${t("day")} Day 1`);
+  });
+
+  it("true zero windMaxDisplay is valid (not missing): no caution, and the wind cell shows 0, not a dash", () => {
+    const rows = [makeRow(0, { windMax: 0, windMaxDisplay: 0 })];
+    renderOpen(rows);
+    const tr = row(0);
+    expect(tr.getAttribute("aria-label")).toBe(`${t("day")} Day 1`);
+    const windCell = tr.querySelectorAll("td")[5]; // weather, day, tmin, tmax, wind
+    expect(windCell.textContent).toContain("0.0");
+    expect(windCell.textContent).not.toContain("—");
+  });
+
+  it("invalid (null) windMaxDisplay with a high legacy windMax: no wind caution, cell shows a dash, never borrows the weighted value", () => {
+    const rows = [makeRow(0, { windMax: 20, windMaxDisplay: null })];
+    renderOpen(rows);
+    const tr = row(0);
+    expect(tr.getAttribute("aria-label")).toBe(`${t("day")} Day 1`);
+    expect(within(tr).getByText("—")).toBeInTheDocument();
+  });
+
+  it("wind and gust display fields are independent: missing wind display does not suppress a real gust caution, and vice versa", () => {
+    const rows = [makeRow(0, { windMaxDisplay: null, windGustDisplay: 24 })];
+    renderOpen(rows);
+    const tr = row(0);
+    expect(tr.getAttribute("aria-label")).toContain(t("routeWarnTypeGust"));
+    expect(within(tr).getByText("—")).toBeInTheDocument(); // wind cell dash
+  });
+
+  it("rain caution is preserved unchanged when windMaxDisplay is missing (rain/temp axes untouched by this ticket)", () => {
+    const rows = [makeRow(0, { windMaxDisplay: null, rain: 15 })];
+    renderOpen(rows);
+    const tr = row(0);
+    expect(tr.getAttribute("aria-label")).toContain(t("routeWarnTypeRain"));
+  });
+
+  it("score tooltip still describes the legacy weighted windMax (with the new time-weighted clarification), not windMaxDisplay, on a divergent row", () => {
+    const rows = [makeRow(0, { windMax: 8.1, windMaxDisplay: 18 })];
+    renderOpen(rows);
+    const tr = row(0);
+    const tooltip = tr.querySelector("[title]").getAttribute("title");
+    expect(tooltip).toContain("8.1");
+    expect(tooltip).not.toContain("18.0");
+    expect(tooltip).toContain(t("forecastScoreTooltipWindNote"));
+  });
+
+  it("the main wind number cell reads windMaxDisplay, not the legacy windMax", () => {
+    const rows = [makeRow(0, { windMax: 8.1, windMaxDisplay: 18 })];
+    renderOpen(rows);
+    const tr = row(0);
+    expect(within(tr).getByText(/18\.0/)).toBeInTheDocument();
+    expect(within(tr).queryByText(/8\.1/)).toBeNull();
+  });
+
+  it("the shared daily-max/time-weighted explanatory note is visible whenever the table numbers are visible, not only inside the caution-gated source note", () => {
+    const rows = [makeRow(0)]; // no caution on this row at all
+    renderOpen(rows);
+    expect(screen.getByText(t("forecastWindDailyMaxNote"))).toBeInTheDocument();
+    // Source note itself still correctly absent (no caution anywhere)
+    expect(screen.queryByText(t("hazardSourceNoteHeading"))).toBeNull();
   });
 });

@@ -36,7 +36,11 @@ export const commonTranslations = {
     // Weather
     tempMin: "Temp min",
     tempMax: "Temp max",
-    windMax: "Max wind",
+    // Ticket #461 — period-explicit wording: this column shows the
+    // provider's own daily maximum (windMaxDisplay/windGustDisplay),
+    // which can differ from the time-weighted value scoring still uses
+    // (see forecastWindDailyMaxNote / forecastScoreTooltipWindNote).
+    windMax: "Daily max wind",
     rain: "Rain",
 
     tempMinShort: "Min",
@@ -285,7 +289,11 @@ export const commonTranslations = {
       "Many campsites are currently closed, but weather insights can still help you plan ahead or travel off-season.",
     winterModeActive: "Winter mode",
     winterModeTooltip: "Wind and precipitation weigh more than temperature during winter.",
-    windGust: "Wind gust",
+    // Ticket #461 — same period-explicit wording as windMax above.
+    windGust: "Daily max gust",
+    forecastWindDailyMaxNote:
+      "Wind and gust show the provider's own daily maximum. The score can use a time-weighted value instead.",
+    forecastScoreTooltipWindNote: "scoring input, can be time-weighted",
 
     termsTitle: "Terms and Disclaimer",
 
@@ -659,7 +667,7 @@ export const commonTranslations = {
     // Weather
     tempMin: "Minnsti hiti",
     tempMax: "Hæsti hiti",
-    windMax: "Mesti vindur",
+    windMax: "Mesti vindur dagsins",
     rain: "Regn",
 
     tempMinShort: "Lágm.",
@@ -895,7 +903,10 @@ export const commonTranslations = {
       "Mörg tjaldsvæði eru lokuð eins og er, en veðurgögnin hjálpa þér að skipuleggja ferðina eða ferðast utan háannatíma.",
     winterModeActive: "Vetrarhamur",
     winterModeTooltip: "Vindur og úrkoma vega þyngra en hitastig yfir vetrartímann.",
-    windGust: "Vindhviða",
+    windGust: "Mesta vindhviða dagsins",
+    forecastWindDailyMaxNote:
+      "Vindur og hviða sýna hæsta gildi sólarhringsins frá veitanda. Stigagjöf getur notað tímavegið gildi í staðinn.",
+    forecastScoreTooltipWindNote: "skorunargildi, getur verið tímavegið",
 
     top5DistanceFromUserNote: "Fjarlægð miðast við núverandi staðsetningu.",
     top5DistanceFromUserTooltip: "Fjarlægðir í þessum lista eru reiknaðar frá staðsetningu þinni.",

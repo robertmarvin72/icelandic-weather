@@ -1,0 +1,48 @@
+
+=== RC-01: isolated 18 m/s event at 03:00 vs 12:00 (sub-severe gust) (SYNTHETIC) ===
+  hour=3: weighted windMax (scoring input, unchanged) = 8.1 | raw provider daily max (proposed display) = 18 | windPenaltyPoints(weighted) = 1 | windPenaltyPoints(raw) = 10
+  hour=12: weighted windMax (scoring input, unchanged) = 18 | raw provider daily max (proposed display) = 18 | windPenaltyPoints(weighted) = 10 | windPenaltyPoints(raw) = 10
+  Expected (hand): 03:00 weighted 18*0.45=8.1; 12:00 weighted 18*1.0=18; raw daily max 18 both times.
+
+=== RC-02: severe night example (accepted review guidance) -- 25 m/s @03:00, gust 27 (SYNTHETIC) ===
+  raw wind=25 raw gust=27 (night, 03:00)
+  severity floor triggered: rawWind>=22 OR rawGust>=28 -> true (wind alone already crosses 22)
+  weighted windMax=21.25 weighted windGust=22.95
+  HAZARDS_V1 on WEIGHTED: wind=high gust=warn
+  HAZARDS_V1 on RAW:      wind=high gust=high
+  weatherVoice on WEIGHTED windMax: extreme_wind/wrecked/severity 3
+  weatherVoice on RAW windMax:      extreme_wind/wrecked/severity 3
+  Result: wind itself reaches 'high' both ways (21.25 and 25 both >= windHigh 18) and voice reaches extreme_wind/wrecked both ways (both > 15) -- unlike the milder #437 F-02 18 m/s case, this severe case does NOT flip tone/level. But GUST diverges: raw 27 >= gustHigh 24 -> 'high', while weighted 22.95 < 24 -> only 'warn' -- a real tier change from time-of-day weighting alone, on the gust axis.
+
+=== RC-03: daily-only fallback (no hourly data at all) (SYNTHETIC) ===
+  hourly=null -> row.windMax=22 row.windGust=30
+  Expected: falls straight to raw daily max/gust (22/30) -- no time-of-day weighting applied at all.
+  Match: windMax===dailyMax -> true, windGust===dailyGust -> true
+
+=== RC-04: partial-day gap -- null/NaN/boolean/string hourly values within an otherwise-present day (SYNTHETIC) ===
+  Case A (null at hour 5, 10 m/s elsewhere): row.windMax=10
+    Expected: null is coerced to 0 for THAT hour only, but the day's max is still driven by the other 10 m/s hours, so the gap is invisible in windMax.
+  Case B (NaN at hour 5, 10 m/s elsewhere): row.windMax=NaN (Number.isNaN=true)
+    Finding (F-05-adjacent, not previously demonstrated): a single NaN hourly value poisons the WHOLE day's windMax to NaN via Math.max(prev, NaN) -- unlike null/undefined, which are coerced to 0. Record only; no fix proposed here.
+  Case C (all-null hourly wind, hourly.time still present): row.windMax=0
+    Expected: every hour coerces null->0, so windMax=0 -- indistinguishable from a genuinely calm day. This is the hourly-present analogue of F-05's zero-default pattern (not a daily-fallback case, since hourly.time IS present and found=true).
+
+=== RC-05: true zero (genuinely calm day) (SYNTHETIC) ===
+  genuinely calm day: row.windMax=0 row.windGust=0 -- real 0 is valid, not missing.
+
+=== RC-06: absent daily field (windspeed_10m_max key missing entirely, no hourly) (SYNTHETIC) ===
+  field absent, no hourly fallback available: row.windMax=null row.windGust=null
+  Expected: null (missing), never 0 -- confirmed: windMax===null -> true
+
+=== RC-07: metric/imperial display formatting (existing convertWind/WIND_UNIT_LABEL, unchanged) (SYNTHETIC) ===
+  raw=18: metric=18 m/s | imperial=34.98912 kn
+  raw=0: metric=0 m/s | imperial=0 kn
+  raw=null: metric=null | imperial=null
+  Note: WIND_UNIT_LABEL.imperial is "kn" (knots), NOT mph -- existing, unchanged behavior; the proposed raw-daily-max display field reuses this exact pair, no new unit/conversion introduced.
+
+=== RC-08: homepage canonical decision surface (comparisonUtils) -- unaffected by the proposed slice (SYNTHETIC) ===
+  current.avgWind=10 nearby.avgWind=8.5 diff=1.5
+  classifyMetrics -> strength=decent primaryKey=wind
+  Unaffected by this proposal: this surface's avgWind input stays the weighted scoring windMax, exactly as today -- the proposed slice adds a presentation-only field elsewhere, it does not touch calcMetrics/classifyMetrics.
+
+All reference cases executed. See reference-cases.md for the written-up findings.

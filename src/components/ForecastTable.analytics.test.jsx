@@ -26,6 +26,11 @@ function makeRow(i) {
     tmax: 15,
     windMax: 5,
     windGust: null,
+    // Ticket #461 — explicit raw display fields (mirroring the legacy
+    // values) so this unrelated-behavior fixture keeps showing a normal
+    // wind number instead of "—"; this file doesn't test wind cautions.
+    windMaxDisplay: 5,
+    windGustDisplay: null,
     rain: 0,
   };
 }

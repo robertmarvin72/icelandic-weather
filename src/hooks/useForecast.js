@@ -16,6 +16,15 @@ function sleep(ms) {
   return new Promise((r) => setTimeout(r, ms));
 }
 
+// Ticket #461 — strict validity for the raw provider daily maximum
+// (presentation-only; never fed back into scoring). Missing key/slot,
+// null, undefined, string/boolean, NaN, Infinity and negative all become
+// null — never 0, never borrowed from the weighted windMax/windGust.
+// A genuine 0 stays 0.
+function validDailyMax(v) {
+  return typeof v === "number" && Number.isFinite(v) && v >= 0 ? v : null;
+}
+
 /**
  * useForecast
  * - Fetches and scores daily forecast for a site
@@ -158,7 +167,7 @@ function useForecast(lat, lon, opts = {}) {
     const baseRows = normalizeDailyToScoreInput(data.daily, data.hourly);
     if (baseRows.length === 0) return [];
 
-    return baseRows.map((row) => {
+    return baseRows.map((row, i) => {
       // scoreSiteDay reads only the untouched raw daily row (row.code stays
       // Open-Meteo's daily.weathercode) — summaryCode/summaryTextKey below
       // are computed separately, from hourly data, purely for display, and
@@ -173,10 +182,23 @@ function useForecast(lat, lon, opts = {}) {
         fallbackCode: row.code,
       });
 
+      // Ticket #461 — windMaxDisplay/windGustDisplay: the provider's own
+      // raw DAILY maximum, presentation-only, added after scoring exactly
+      // like summaryCode/summaryTextKey above. `baseRows` is a 1:1 map over
+      // `data.daily.time` (normalizeDailyToScoreInput), so index `i` here
+      // is the same day as `data.daily.windspeed_10m_max[i]` — never a
+      // different day, never derived from a partial hourly series. The
+      // existing `row.windMax`/`row.windGust` (time-weighted scoring
+      // input) are kept byte-for-byte unchanged below.
+      const windMaxDisplay = validDailyMax(data?.daily?.windspeed_10m_max?.[i]);
+      const windGustDisplay = validDailyMax(data?.daily?.windgusts_10m_max?.[i]);
+
       return {
         ...row,
         summaryCode,
         summaryTextKey,
+        windMaxDisplay,
+        windGustDisplay,
         class: s.finalClass,
         points: s.points,
         basePts: s.basePts,

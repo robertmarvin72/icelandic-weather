@@ -29,8 +29,13 @@ import {
 function computeWarningsFromRow(r) {
   const out = [];
 
-  const wind = typeof r?.windMax === "number" ? r.windMax : null;
-  const gust = typeof r?.windGust === "number" ? r.windGust : null;
+  // Ticket #461 (approved Option B) — wind/gust axes read the raw daily
+  // display fields (windMaxDisplay/windGustDisplay), not the time-weighted
+  // scoring windMax/windGust. windMaxDisplay/windGustDisplay are already
+  // strictly validated to a finite number >=0 or null in useForecast.js —
+  // no further coercion here. Rain/temperature axes are untouched.
+  const wind = typeof r?.windMaxDisplay === "number" ? r.windMaxDisplay : null;
+  const gust = typeof r?.windGustDisplay === "number" ? r.windGustDisplay : null;
   const rain = typeof r?.rain === "number" ? r.rain : null;
   const tmin = typeof r?.tmin === "number" ? r.tmin : null;
   const tmax = typeof r?.tmax === "number" ? r.tmax : null;
@@ -268,6 +273,16 @@ export default function ForecastTable({
         </div>
       )}
 
+      {/* Ticket #461 — visible alongside the wind/gust numbers whenever
+          they're shown (not hidden inside the collapsed HazardSourceNote,
+          which only renders when a caution exists), per the approved
+          prompt's explicit wording requirement. */}
+      {!loading && !error && (
+        <p className="mb-2 text-xs text-slate-500 dark:text-slate-400">
+          {t?.("forecastWindDailyMaxNote")}
+        </p>
+      )}
+
       {!loading && !error && (
         <div className="overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-700">
           <div className="overflow-x-auto">
@@ -381,7 +396,7 @@ export default function ForecastTable({
                             formatNumber(convertTemp(r.tmax, units)) ?? "?"
                           }${TEMP_UNIT_LABEL[units]}) Wind ${r.windPen} (${
                             formatNumber(convertWind(r.windMax, units)) ?? "?"
-                          } ${WIND_UNIT_LABEL[units]}) Rain ${r.rainPen} (${
+                          } ${WIND_UNIT_LABEL[units]}, ${t?.("forecastScoreTooltipWindNote") ?? "scoring input, can be time-weighted"}) Rain ${r.rainPen} (${
                             formatNumber(convertRain(r.rain, units)) ?? "?"
                           } ${RAIN_UNIT_LABEL[units]}) = ${r.points} → ${r.class}`}
                           className={
@@ -519,19 +534,25 @@ export default function ForecastTable({
                       <td className="py-2 pr-3">
                         <div className="flex items-center gap-2">
                           <span>
-                            {formatNumber(convertWind(r.windMax, units))} {WIND_UNIT_LABEL[units]}
+                            {formatNumber(convertWind(r.windMaxDisplay, units))}{" "}
+                            {WIND_UNIT_LABEL[units]}
                           </span>
 
-                          {r.windGust != null &&
-                          Number.isFinite(Number(r.windGust)) &&
-                          Number(r.windGust) >= 15 ? (
+                          {/* Ticket #461 (approved Option B) — strict numeric
+                              validation on windGustDisplay (base m/s, before
+                              unit conversion), never Number(x) coercion (that
+                              pattern would read Number(null) as 0 and show a
+                              badge for missing data). */}
+                          {typeof r.windGustDisplay === "number" &&
+                          Number.isFinite(r.windGustDisplay) &&
+                          r.windGustDisplay >= 15 ? (
                             <span
                               className="inline-flex items-center gap-1 text-xs font-semibold text-slate-500 dark:text-slate-300"
-                              title={`${t?.("windGust")}: ${formatNumber(convertWind(r.windGust, units))} ${WIND_UNIT_LABEL[units]}`}
+                              title={`${t?.("windGust")}: ${formatNumber(convertWind(r.windGustDisplay, units))} ${WIND_UNIT_LABEL[units]}`}
                             >
                               <span aria-hidden>🌬</span>
                               <span className="opacity-80">
-                                {formatNumber(convertWind(r.windGust, units))}{" "}
+                                {formatNumber(convertWind(r.windGustDisplay, units))}{" "}
                                 {WIND_UNIT_LABEL[units]}
                               </span>
                             </span>
