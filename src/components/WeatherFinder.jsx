@@ -3,7 +3,7 @@ import { useEffect, useMemo, useState } from "react";
 import { trackEvent } from "../lib/analytics";
 import { getFeatureLimit } from "../config/features";
 import { rankCalmest, rankDriest, rankWarmest } from "../lib/weatherFinderRanking";
-import { getTmaxWindowCompleteness } from "../lib/weatherFinderDisplay";
+import { getTmaxWindowCompleteness, getWindWindowCompleteness } from "../lib/weatherFinderDisplay";
 import { distanceKm } from "../utils/distance";
 import WeatherFinderCard from "./WeatherFinderCard";
 
@@ -81,6 +81,17 @@ export default function WeatherFinder({ siteList, scoresById, userLoc, entitleme
     const map = {};
     for (const site of sites) {
       map[site.id] = getTmaxWindowCompleteness(site.forecast, options.days);
+    }
+    return map;
+  }, [sites, options.days]);
+
+  // Ticket #461 — same by-site-id pattern as warmestCompletenessById above,
+  // for the "calmest" metric's windMax completeness. Presentation-only:
+  // never touches `ranked`'s own order, score, or metrics.
+  const calmestCompletenessById = useMemo(() => {
+    const map = {};
+    for (const site of sites) {
+      map[site.id] = getWindWindowCompleteness(site.forecast, options.days);
     }
     return map;
   }, [sites, options.days]);
@@ -231,7 +242,13 @@ export default function WeatherFinder({ siteList, scoresById, userLoc, entitleme
                 units={units}
                 t={t}
                 onSelect={typeof onSelectSite === "function" ? handleSelectResult : undefined}
-                completeness={mode === "warmest" ? warmestCompletenessById[result.id] : undefined}
+                completeness={
+                  mode === "warmest"
+                    ? warmestCompletenessById[result.id]
+                    : mode === "calmest"
+                      ? calmestCompletenessById[result.id]
+                      : undefined
+                }
               />
             ))}
           </div>

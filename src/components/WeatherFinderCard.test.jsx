@@ -191,10 +191,176 @@ describe("WeatherFinderCard — warmest mode (IS)", () => {
   });
 });
 
-describe("WeatherFinderCard — calmest/driest modes are unaffected by the #444 change", () => {
+// Ticket #461 — supersedes the old "calmest: exact pre-existing rendered
+// text, no period line, regardless of a completeness prop being passed"
+// test: that test deliberately pinned the old always-on, misleading "avg
+// wind" number (no completeness gating, no stated period) as the REQUIRED
+// behavior. calmest now uses the same completeness-gated pattern as
+// warmest (own label/testid, see getCalmestDisplay) — this block replaces
+// it with the new honest-label/period/insufficient-data behavior.
+describe("WeatherFinderCard — calmest mode, complete window (EN)", () => {
   const t = (k) => translations.en[k] ?? k;
 
-  it("calmest: exact pre-existing rendered text, no period line, regardless of a completeness prop being passed", () => {
+  it("shows the engine's unchanged avgWind value with the honest daily-max-wind label, plus the period line", () => {
+    render(
+      <WeatherFinderCard
+        result={baseResult()}
+        rank={1}
+        mode="calmest"
+        units="metric"
+        t={t}
+        completeness={{ complete: true, windowLength: 3 }}
+      />
+    );
+    expect(screen.getByText(/3\.4 m\/s — Average daily max wind/)).toBeInTheDocument();
+    expect(screen.getByText("First 3 forecast days, including today")).toBeInTheDocument();
+    expect(screen.queryByText("Insufficient data")).toBeNull();
+  });
+
+  it("imperial mode converts the same real avgWind value (existing ×2.237 formula, unchanged)", () => {
+    render(
+      <WeatherFinderCard
+        result={baseResult()}
+        rank={1}
+        mode="calmest"
+        units="imperial"
+        t={t}
+        completeness={{ complete: true, windowLength: 5 }}
+      />
+    );
+    // 3.4 * 2.237 = 7.6058 -> toFixed(1) = "7.6"
+    expect(screen.getByText(/7\.6 mph — Average daily max wind/)).toBeInTheDocument();
+    expect(screen.getByText("First 5 forecast days, including today")).toBeInTheDocument();
+  });
+
+  it("true zero avgWind is a valid, displayable value — never confused with missing/invalid", () => {
+    render(
+      <WeatherFinderCard
+        result={baseResult({ metrics: { avgWind: 0, avgTemp: 12.1, rainDays: 1 } })}
+        rank={1}
+        mode="calmest"
+        units="metric"
+        t={t}
+        completeness={{ complete: true, windowLength: 3 }}
+      />
+    );
+    expect(screen.getByText(/0\.0 m\/s — Average daily max wind/)).toBeInTheDocument();
+  });
+
+  it("a distinct gust value on result.metrics never replaces the displayed wind number", () => {
+    render(
+      <WeatherFinderCard
+        result={baseResult({ metrics: { avgWind: 3.4, avgGust: 19.9, avgTemp: 12.1, rainDays: 1 } })}
+        rank={1}
+        mode="calmest"
+        units="metric"
+        t={t}
+        completeness={{ complete: true, windowLength: 3 }}
+      />
+    );
+    expect(screen.getByText(/3\.4 m\/s — Average daily max wind/)).toBeInTheDocument();
+    expect(screen.queryByText(/19\.9/)).toBeNull();
+  });
+});
+
+describe("WeatherFinderCard — calmest mode, incomplete/invalid window (EN)", () => {
+  const t = (k) => translations.en[k] ?? k;
+
+  it("incomplete windMax coverage shows 'Insufficient data', never the 0-coerced engine avgWind", () => {
+    render(
+      <WeatherFinderCard
+        result={baseResult({ metrics: { avgWind: 0, avgTemp: 12.1, rainDays: 1 } })}
+        rank={1}
+        mode="calmest"
+        units="metric"
+        t={t}
+        completeness={{ complete: false, windowLength: 3 }}
+      />
+    );
+    expect(screen.getByText("Insufficient data")).toBeInTheDocument();
+    expect(screen.queryByText(/m\/s/)).toBeNull();
+    expect(screen.getByText("First 3 forecast days, including today")).toBeInTheDocument();
+  });
+
+  it("absent completeness prop fails closed to incomplete — never reads result.metrics.avgWind at all", () => {
+    render(
+      <WeatherFinderCard
+        result={baseResult({ metrics: { avgWind: 99, avgTemp: 12.1, rainDays: 1 } })}
+        rank={1}
+        mode="calmest"
+        units="metric"
+        t={t}
+      />
+    );
+    expect(screen.getByText("Insufficient data")).toBeInTheDocument();
+    expect(screen.queryByText(/99/)).toBeNull();
+  });
+
+  it("complete: true but no valid windowLength fails closed to Insufficient data, no period line", () => {
+    render(
+      <WeatherFinderCard
+        result={baseResult()}
+        rank={1}
+        mode="calmest"
+        units="metric"
+        t={t}
+        completeness={{ complete: true, windowLength: null }}
+      />
+    );
+    expect(screen.getByText("Insufficient data")).toBeInTheDocument();
+    expect(screen.queryByText(/3\.4/)).toBeNull();
+    expect(screen.queryByText(/forecast days/)).toBeNull();
+  });
+
+  it("complete windMax window but invalid final avgWind (NaN) still fails closed — card-boundary guard, not just the completeness helper", () => {
+    render(
+      <WeatherFinderCard
+        result={baseResult({ metrics: { avgWind: NaN, avgTemp: 12.1, rainDays: 1 } })}
+        rank={1}
+        mode="calmest"
+        units="metric"
+        t={t}
+        completeness={{ complete: true, windowLength: 3 }}
+      />
+    );
+    expect(screen.getByText("Insufficient data")).toBeInTheDocument();
+  });
+
+  it("incomplete with a valid windowLength still shows the period line (states the attempted window honestly)", () => {
+    render(
+      <WeatherFinderCard
+        result={baseResult()}
+        rank={1}
+        mode="calmest"
+        units="metric"
+        t={t}
+        completeness={{ complete: false, windowLength: 7 }}
+      />
+    );
+    expect(screen.getByText("Insufficient data")).toBeInTheDocument();
+    expect(screen.getByText("First 7 forecast days, including today")).toBeInTheDocument();
+  });
+});
+
+describe("WeatherFinderCard — calmest mode (IS)", () => {
+  const t = (k) => translations.is[k] ?? k;
+
+  it("complete window: Icelandic label and period line", () => {
+    render(
+      <WeatherFinderCard
+        result={baseResult()}
+        rank={1}
+        mode="calmest"
+        units="metric"
+        t={t}
+        completeness={{ complete: true, windowLength: 3 }}
+      />
+    );
+    expect(screen.getByText(/3\.4 m\/s — Meðaltal daglegra vindhámarka/)).toBeInTheDocument();
+    expect(screen.getByText("Fyrstu 3 spádagar, dagurinn í dag meðtalinn")).toBeInTheDocument();
+  });
+
+  it("incomplete window: 'Ófullnægjandi gögn', never a number", () => {
     render(
       <WeatherFinderCard
         result={baseResult()}
@@ -205,10 +371,12 @@ describe("WeatherFinderCard — calmest/driest modes are unaffected by the #444 
         completeness={{ complete: false, windowLength: 3 }}
       />
     );
-    expect(screen.getByText(/3\.4 m\/s avg wind/)).toBeInTheDocument();
-    expect(screen.queryByText(/forecast days/)).toBeNull();
-    expect(screen.queryByText("Insufficient data")).toBeNull();
+    expect(screen.getByText("Ófullnægjandi gögn")).toBeInTheDocument();
   });
+});
+
+describe("WeatherFinderCard — driest mode is unaffected by the #461 change", () => {
+  const t = (k) => translations.en[k] ?? k;
 
   it("driest: exact pre-existing rendered text, unaffected", () => {
     render(

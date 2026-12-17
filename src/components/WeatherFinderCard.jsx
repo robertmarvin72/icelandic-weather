@@ -45,6 +45,38 @@ function getWarmestDisplay({ result, completeness, isImperial, t }) {
   return { line: t("weatherFinderInsufficientData"), periodLine };
 }
 
+// Ticket #461 — same completeness-gated pattern as getWarmestDisplay above,
+// for "calmest": the engine's unchanged metrics.avgWind (weatherFinderRanking
+// .js's computeMetrics — NOT recomputed here) is only shown alongside a
+// verified-complete windMax window (getWindWindowCompleteness, built by the
+// parent from the SAME sites/options.days used for ranking); otherwise
+// weatherFinderInsufficientData, never a 0-coerced or NaN/Infinity value.
+// `completeness.complete` certifies windMax coverage only — a missing
+// windGust never withholds this number, and this never claims the rank
+// itself is reliable (the existing zero-coercion ranking limitation is
+// retained unchanged, see weather-finder/cc-report.md).
+function getCalmestDisplay({ result, completeness, isImperial, t }) {
+  const windowLength =
+    Number.isInteger(completeness?.windowLength) && completeness.windowLength > 0
+      ? completeness.windowLength
+      : null;
+
+  const periodLine =
+    windowLength != null
+      ? interpolate(t("weatherFinderPeriodLine"), { n: windowLength })
+      : null;
+
+  const avgWind = result?.metrics?.avgWind;
+  const validAvgWind = typeof avgWind === "number" && Number.isFinite(avgWind) && avgWind >= 0;
+
+  if (completeness?.complete === true && windowLength != null && validAvgWind) {
+    const val = isImperial ? `${(avgWind * 2.237).toFixed(1)} mph` : `${avgWind.toFixed(1)} m/s`;
+    return { line: `${val} — ${t("weatherFinderAvgWind")}`, periodLine };
+  }
+
+  return { line: t("weatherFinderInsufficientData"), periodLine };
+}
+
 export default function WeatherFinderCard({ result, rank, mode, units, t, onSelect, completeness }) {
   const isImperial = units === "imperial";
   // Ticket 415 (#415): only a real, non-empty result.id with a genuinely
@@ -53,16 +85,18 @@ export default function WeatherFinderCard({ result, rank, mode, units, t, onSele
   const canSelect = typeof onSelect === "function" && !!result?.id;
 
   let metricString;
-  let warmestPeriodLine = null;
+  let periodLine = null;
+  let metricTestId = null;
   if (mode === "calmest") {
-    const val = isImperial
-      ? `${(result.metrics.avgWind * 2.237).toFixed(1)} mph`
-      : `${result.metrics.avgWind.toFixed(1)} m/s`;
-    metricString = `${val} ${t("weatherFinderAvgWind")}`;
+    const display = getCalmestDisplay({ result, completeness, isImperial, t });
+    metricString = display.line;
+    periodLine = display.periodLine;
+    metricTestId = "weather-finder-calmest-metric";
   } else if (mode === "warmest") {
     const display = getWarmestDisplay({ result, completeness, isImperial, t });
     metricString = display.line;
-    warmestPeriodLine = display.periodLine;
+    periodLine = display.periodLine;
+    metricTestId = "weather-finder-warmest-metric";
   } else {
     const n = result.metrics.rainDays;
     const label = n === 1 ? t("weatherFinderRainDay") : t("weatherFinderRainDays");
@@ -86,9 +120,10 @@ export default function WeatherFinderCard({ result, rank, mode, units, t, onSele
     <div className="min-w-0 flex-1 truncate text-sm font-medium">{result.name}</div>
   );
 
-  // calmest/driest: EXACT pre-#444 markup, byte-for-byte unchanged structure
-  // and classes (J4/R1 correction explicitly requires these untouched).
-  if (mode !== "warmest") {
+  // driest: EXACT pre-#444/#461 markup, byte-for-byte unchanged structure
+  // and classes (J4/R1 correction explicitly requires this untouched;
+  // #461's approved prompt explicitly preserves driest behavior as-is).
+  if (mode === "driest") {
     return (
       <div className="flex items-center gap-3 rounded-lg px-3 py-2.5 odd:bg-slate-50 odd:dark:bg-slate-800/40">
         <div className="w-5 shrink-0 text-center text-xs font-bold text-slate-400 dark:text-slate-500">
@@ -102,7 +137,9 @@ export default function WeatherFinderCard({ result, rank, mode, units, t, onSele
     );
   }
 
-  // warmest only (correction v4, R1; desktop alignment fixed in v5, R3) —
+  // calmest/warmest (warmest: correction v4, R1; desktop alignment fixed in
+  // v5, R3; #461 explicitly authorizes reusing this same responsive
+  // name/metric/period layout for calmest's new honest wind label/period) —
   // the metric/period block no longer shares a row with the name below
   // `sm`: it drops to its own full-width line underneath, so the name
   // control keeps real width to render in (previously `max-w-[55%]` on the
@@ -122,15 +159,15 @@ export default function WeatherFinderCard({ result, rank, mode, units, t, onSele
         {nameControl}
       </div>
       <div
-        data-testid="weather-finder-warmest-metric"
+        data-testid={metricTestId}
         className="pl-8 text-left text-sm text-slate-600 dark:text-slate-300 sm:max-w-[55%] sm:shrink-0 sm:pl-0 sm:text-right"
       >
         <div>
           <span className="mr-1 text-xs" aria-hidden="true">{MODE_ICON[mode]}</span>{metricString}
         </div>
-        {warmestPeriodLine && (
+        {periodLine && (
           <div className="text-[11px] leading-tight text-slate-400 dark:text-slate-500">
-            {warmestPeriodLine}
+            {periodLine}
           </div>
         )}
       </div>

@@ -63,7 +63,21 @@ describe("WeatherFinderCard — Ticket 415 (#415): place-name is a real interact
   });
 
   it("the metric text still renders correctly alongside the interactive name", () => {
-    render(<WeatherFinderCard result={baseResult()} rank={1} mode="calmest" units="metric" t={t} onSelect={vi.fn()} />);
+    // Ticket #461 — calmest now gates its numeric wind value on completeness
+    // metadata (same as warmest); explicit complete metadata is passed here
+    // since this test's purpose is to verify the metric renders, not the
+    // insufficient-data fallback (selection-only tests above correctly omit it).
+    render(
+      <WeatherFinderCard
+        result={baseResult()}
+        rank={1}
+        mode="calmest"
+        units="metric"
+        t={t}
+        onSelect={vi.fn()}
+        completeness={{ complete: true, windowLength: 3 }}
+      />
+    );
     expect(screen.getByText(/3\.4 m\/s/)).toBeInTheDocument();
   });
 });

@@ -18,6 +18,14 @@ function isValidTmax(v) {
   return typeof v === "number" && Number.isFinite(v);
 }
 
+// Ticket #461 — same completeness-gating pattern as getTmaxWindowCompleteness
+// above, for the "calmest" metric's windMax (daily max wind speed, m/s).
+// Unlike tmax, a negative windMax is never valid — it rejects, same as
+// NaN/Infinity/string/boolean/null/undefined. A genuine 0 remains valid.
+function isValidWindMax(v) {
+  return typeof v === "number" && Number.isFinite(v) && v >= 0;
+}
+
 /**
  * getTmaxWindowCompleteness(forecastRows, days)
  * -> { complete: boolean, windowLength: number|null }
@@ -44,6 +52,37 @@ export function getTmaxWindowCompleteness(forecastRows, days) {
   // let a missing row through undetected.
   for (let i = 0; i < windowLength; i++) {
     if (!isValidTmax(forecastRows[i]?.tmax)) {
+      return { complete: false, windowLength };
+    }
+  }
+
+  return { complete: true, windowLength };
+}
+
+/**
+ * getWindWindowCompleteness(forecastRows, days)
+ * -> { complete: boolean, windowLength: number|null }
+ *
+ * Same contract and semantics as getTmaxWindowCompleteness, checked against
+ * each row's `windMax` instead of `tmax`. Completeness here answers "is the
+ * window weatherFinderRanking.js's computeMetrics averaged into
+ * metrics.avgWind actually complete and finite?" — it never recomputes
+ * avgWind itself, and never certifies gust (windGust) or rank (hazardDays)
+ * availability, only windMax.
+ */
+export function getWindWindowCompleteness(forecastRows, days) {
+  const windowLength = Number.isInteger(days) && days > 0 ? days : null;
+
+  if (windowLength == null) {
+    return { complete: false, windowLength: null };
+  }
+
+  if (!Array.isArray(forecastRows) || forecastRows.length < windowLength) {
+    return { complete: false, windowLength };
+  }
+
+  for (let i = 0; i < windowLength; i++) {
+    if (!isValidWindMax(forecastRows[i]?.windMax)) {
       return { complete: false, windowLength };
     }
   }

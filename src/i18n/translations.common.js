@@ -473,7 +473,14 @@ export const commonTranslations = {
     weatherFinderNoResultsHint: "Try increasing the radius or changing the time range.",
     weatherFinderUnlimited: "Unlimited",
     weatherFinderUpgradeForMore: "Upgrade to Pro to see all results",
-    weatherFinderAvgWind: "avg wind",
+    // Ticket #461 — weatherFinderAvgWind previously read "avg wind" next to
+    // a mean of daily MAXIMUM wind speeds (never a true average wind), and
+    // rendered unconditionally even with missing/zero-coerced days. The
+    // label now states what the number actually is; the value itself is
+    // only shown alongside a verified-complete window (same completeness
+    // gating as weatherFinderWarmestLabel below), else
+    // weatherFinderInsufficientData.
+    weatherFinderAvgWind: "Average daily max wind",
     // Ticket #444 — replaces the retired weatherFinderAvgTemp key (which
     // literally claimed an "avg temp" that was actually a mean of daily
     // highs with missing days coerced to 0°C). weatherFinderWarmestLabel
@@ -1085,7 +1092,7 @@ export const commonTranslations = {
     weatherFinderNoResultsHint: "Reyndu að auka radíus eða breyta tímabilinu.",
     weatherFinderUnlimited: "Ótakmarkað",
     weatherFinderUpgradeForMore: "Uppfærðu í Pro til að sjá fleiri niðurstöður",
-    weatherFinderAvgWind: "meðalvindur",
+    weatherFinderAvgWind: "Meðaltal daglegra vindhámarka",
     weatherFinderWarmestLabel: "Meðaltal hámarkshita",
     weatherFinderInsufficientData: "Ófullnægjandi gögn",
     weatherFinderPeriodLine: "Fyrstu {n} spádagar, dagurinn í dag meðtalinn",
