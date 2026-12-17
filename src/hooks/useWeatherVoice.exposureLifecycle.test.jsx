@@ -42,8 +42,16 @@ function fakeStorage(initial = {}) {
   };
 }
 
+// Ticket #461 (weather-voice slice) — mirror windMax into windMaxDisplay
+// by default so every existing fixture here keeps its original outcome.
 function row(date, overrides = {}) {
-  return { date, tmax: 16, windMax: 0, rain: 0, code: 0, ...overrides }; // excellent by default
+  const merged = { date, tmax: 16, windMax: 0, rain: 0, code: 0, ...overrides }; // excellent by default
+  return {
+    ...merged,
+    windMaxDisplay: Object.prototype.hasOwnProperty.call(overrides, "windMaxDisplay")
+      ? overrides.windMaxDisplay
+      : merged.windMax,
+  };
 }
 
 function Harness({ site, rows, requestedFor, storage, rng = () => 0, lang = "is" }) {

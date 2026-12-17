@@ -8,8 +8,16 @@ const NOW = Date.UTC(2026, 8, 8, 12, 0, 0); // Atlantic/Reykjavik has no DST -> 
 
 const SITE_A = { id: "site-a", name: "Þingvellir", lat: 64.1, lon: -21.9 };
 
+// Ticket #461 (weather-voice slice) — mirror windMax into windMaxDisplay
+// by default so every existing fixture here keeps its original outcome.
 function row(date, overrides = {}) {
-  return { date, tmax: 16, windMax: 0, rain: 0, code: 0, ...overrides }; // excellent by default
+  const merged = { date, tmax: 16, windMax: 0, rain: 0, code: 0, ...overrides }; // excellent by default
+  return {
+    ...merged,
+    windMaxDisplay: Object.prototype.hasOwnProperty.call(overrides, "windMaxDisplay")
+      ? overrides.windMaxDisplay
+      : merged.windMax,
+  };
 }
 
 function fakeStorage() {

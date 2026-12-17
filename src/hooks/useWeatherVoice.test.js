@@ -16,8 +16,19 @@ const NOW_DAY2 = Date.UTC(2026, 8, 9, 12, 0, 0);
 const SITE_A = { id: "site-a", lat: 64.1, lon: -21.9 };
 const SITE_B = { id: "site-b", lat: 65.5, lon: -18.1 };
 
+// Ticket #461 (weather-voice slice) — the real hook now reads
+// todayRow.windMaxDisplay, not legacy windMax. Mirroring windMax into
+// windMaxDisplay by default here keeps every existing fixture/outcome in
+// this file unchanged; a test proving the two fields diverge passes
+// windMaxDisplay explicitly (see useWeatherVoice.rawWind.test.js).
 function row(date, overrides = {}) {
-  return { date, tmax: 8, windMax: 4, rain: 0, code: 3, ...overrides }; // ordinary/silent by default
+  const merged = { date, tmax: 8, windMax: 4, rain: 0, code: 3, ...overrides }; // ordinary/silent by default
+  return {
+    ...merged,
+    windMaxDisplay: Object.prototype.hasOwnProperty.call(overrides, "windMaxDisplay")
+      ? overrides.windMaxDisplay
+      : merged.windMax,
+  };
 }
 
 const EXCELLENT_ROW = (date) => row(date, { tmax: 16, windMax: 0, rain: 0, code: 0 }); // excellent/excellent/0

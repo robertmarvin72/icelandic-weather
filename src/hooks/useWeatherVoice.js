@@ -167,7 +167,19 @@ export function useWeatherVoice({
 
   const engineResult = useMemo(() => {
     if (!todayRow) return { show: false };
-    return evaluateWeatherVoice({ tmax: todayRow.tmax, windMax: todayRow.windMax, rain: todayRow.rain, code: todayRow.code });
+    // Ticket #461 (weather-voice slice) — the engine's `windMax` argument
+    // is now the provider's own raw daily maximum (useForecast.js's
+    // windMaxDisplay), not the time-weighted scoring windMax. useForecast
+    // already strictly validates windMaxDisplay to a finite number >=0 or
+    // null (never a coerced 0, never borrowed from the weighted value),
+    // and the engine's own isValidInput already rejects null/invalid
+    // windMax with exactly {show:false} — so no additional hook-local
+    // validation is added here. tmax/rain/code are unchanged: rain stays
+    // the existing normalized (possibly time-weighted) daily value, not a
+    // raw-wind-style field. The engine parameter is still named `windMax`
+    // (its own existing contract) — only what the adapter passes for it
+    // has changed.
+    return evaluateWeatherVoice({ tmax: todayRow.tmax, windMax: todayRow.windMaxDisplay, rain: todayRow.rain, code: todayRow.code });
   }, [todayRow]);
 
   const episodeKey = useMemo(

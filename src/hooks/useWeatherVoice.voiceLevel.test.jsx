@@ -69,8 +69,17 @@ function viewedCalls() {
   return trackEvent.mock.calls.filter((c) => c[0] === "weather_voice_viewed");
 }
 
+// Ticket #461 (weather-voice slice) — mirror windMax into windMaxDisplay
+// by default so every existing fixture here keeps its original outcome
+// (the real hook now reads windMaxDisplay, not legacy windMax).
 function row(overrides) {
-  return { date: DAY1, tmax: 10, windMax: 5, rain: 15, code: 63, ...overrides };
+  const merged = { date: DAY1, tmax: 10, windMax: 5, rain: 15, code: 63, ...overrides };
+  return {
+    ...merged,
+    windMaxDisplay: Object.prototype.hasOwnProperty.call(overrides, "windMaxDisplay")
+      ? overrides.windMaxDisplay
+      : merged.windMax,
+  };
 }
 
 beforeEach(() => {

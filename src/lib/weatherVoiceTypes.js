@@ -41,7 +41,7 @@
  * integration must review explicitly before using this for "right now" UI.
  * @typedef {Object} WeatherVoiceInput
  * @property {number} tmax - Daily max temperature, Celsius. Negative values are valid and meaningful (winter days).
- * @property {number} windMax - Daily max wind speed, m/s. Time-weighted across the day when hourly data is available, else the provider's daily max (see forecastNormalize.js).
+ * @property {number} windMax - Daily max wind speed, m/s, as supplied by the caller — the engine itself is basis-agnostic and applies no weighting of its own. The homepage adapter (src/hooks/useWeatherVoice.js, ticket #461) passes the provider's own RAW daily maximum (useForecast.js's `windMaxDisplay`) per provider calendar day — never the time-weighted scoring value, never a current-hour or mean wind. Other callers (e.g. direct engine-level tests) may still pass forecastNormalize.js's time-weighted-or-daily-fallback `windMax`; both are valid "daily max wind speed in m/s" inputs to this same four-field contract.
  * @property {number} rain - Normalized effective daily precipitation, mm. Time-weighted accumulation when hourly data is available, else the provider's daily sum. This is precipitation, not guaranteed to be liquid rain — see `code` for family evidence.
  * @property {number} code - Raw provider daily WMO weather code (Open-Meteo `daily.weathercode[i]`, the same value as a normalized row's own `code` field). Unrelated to any derived `summaryCode`/`summaryTextKey` (#400/#402) — those are presentation-only and must never be passed here.
  */
