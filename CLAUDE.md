@@ -1,4 +1,4 @@
-# CLAUDE.md — CampCast
+# CLAUDE.md — Eltum Veðrið
 
 ## Owner directive — early-stage product, working MVP
 
@@ -92,6 +92,53 @@ icelandic-weather/
 
 Each campsite gets a numeric score from: temperature, wind penalty, rain penalty, season weighting. Full score computation is tier-independent; `useLeaderboardScores` ranks all scored sites, but the Top-sites _display_ is limited to 3 for Free / 5 for Pro (see `topSitesCount` in `src/config/features.js`).
 
+### Wind Data — Display vs Scoring
+
+Trace the actual caller/data path before interpreting a field named
+`windMax`, `windGust` or `avgWind`; identical names do not imply identical
+quantities. Preserve these boundaries established in #461:
+
+- `normalizeDailyToScoreInput` produces time-weighted wind/gust maxima when
+  matching hourly data exists, with provider daily-max fallback otherwise.
+  These legacy fields remain scoring/decision inputs, not unconditional
+  physical wind maxima or mean wind. Do not remove weighting, rename shared
+  fields globally or substitute display fields into decision logic.
+- `useForecast` adds `windMaxDisplay`/`windGustDisplay` **after** scoring from
+  the same provider calendar day's raw daily maxima. Valid means number,
+  finite and >=0; missing/invalid becomes null, genuine zero stays zero.
+  Never derive a full-day maximum from partial hourly coverage or fall back
+  to weighted fields when raw display data is missing.
+- `ForecastTable` displays these raw fields and uses them for its own
+  wind/gust cautions and gust visibility. Its score tooltip still describes
+  the actual scoring input. Keep periods and units explicit; wind and gust
+  are different quantities. These are app assessments, not official warnings.
+- `useWeatherVoice` passes today's `windMaxDisplay` into the engine's existing
+  `windMax` parameter. Engine thresholds/priority remain unchanged. Missing
+  raw wind silences the whole voice under its existing four-valid-fields
+  rule; do not rescue a joke/cold/rain result with weighted wind or zero.
+  Rain still uses its existing normalized input, not a new raw-rain field.
+- Weather Finder's rows come from `useLeaderboardScores` raw daily fields,
+  not that normalizer. Calmest displays the existing **average of daily wind
+  maxima**, never mean hourly wind, only for a complete valid first-N-day
+  wind window. Completeness comes from the same sites/effective day count
+  as ranking, keyed by site id; missing data withholds the number, not the
+  candidate. Coverage certifies the wind display, not gust availability or
+  ranking quality. Preserve its current unit conversion when editing copy.
+- Display corrections do not authorize scoring, ranking, candidate-selection,
+  stay/move/consider or safety-trigger changes. #461 explicitly approved the
+  table/voice input changes above; it did not migrate canonical decisions or
+  Route Planner. Table/voice and weighted decisions can still disagree.
+  Show concrete effects and get separate owner approval before changing a
+  decision/trigger basis. Do not silently synchronize these consumers.
+
+Deferred work is tracked in #516 (comparison display contract, linked #442),
+#517 (Route Planner wind/warning impact) and #518 (normalizer/Finder ranking
+missing-data policy). Finder's existing zero-default ranking remains a known
+limitation; hiding a missing display number does not fix ranking. These links
+are context, not implementation authorization. #462 owns wind/storm wording;
+#439 owns explanations. See `docs/ai/tasks/ticket-461/scope-assessment.md` for
+the recorded scope split; do not infer whole-product completion from #461.
+
 ### Feature Gating (`src/config/features.js`)
 
 Centralized free/pro feature definitions. `RequireFeature` component wraps gated UI. Pro features include wind direction, shelter index, advanced route planning, and campsite comparison (see `src/config/features.js` for the current full list, including Free/Pro limits such as Top-sites count and Weather Finder results; the separate free/pro campsite _list length_ — "full campsite list" — is covered under "Campsite Tiers" above, not a `FEATURES` entry).
@@ -156,6 +203,79 @@ Surfaces that show a stay/move/consider recommendation must read the canonical _
 - Core logic in `src/lib/relocationEngine.js` and `relocationService.js`
 - Narrative generation in `routePlannerNarrative.js`
 - On the homepage, `RoutePlannerCard` is a supporting-detail surface, not a second primary verdict/conversion surface — it must not show a competing stay/move/consider verdict or Upgrade CTA by default alongside `HomeDecisionCard`. Full verdict/paywall detail is behind a user-opened "Sjá nánar" (see details) disclosure, default collapsed. Internal Route Planner logic (`useRoutePlanner`, `deriveRoutePlannerSummary`, radius/window, entitlement, Free preview, candidate/scoring) is unaffected by this — it's a presentation-only change.
+
+### Route Weather
+
+- Public page `/route-weather` (Ferðaveður / Route Weather), implemented by
+  `src/pages/WinterRoute.jsx` and its map. It is separate from the Pro
+  campsite relocation planner. `/winter-route` has no alias/redirect after
+  #510; do not restore it without an owner decision. Use the shared header,
+  service navigation and global IS/EN preference, not duplicate language UI.
+- Preserve direct Frá/Til selection, supported route options and existing
+  legacy routeId handling. Sources: `server_data/winter-route-places.json`,
+  `src/lib/winterRoutePlaces.js`, `api/_lib/winterRoute/` and the geometry/data
+  handlers. Coverage record: `docs/ai/tasks/ticket-493/national-place-coverage.md`.
+  A selectable place, composed geometry, weather sampling and road-status
+  coverage are distinct; verify the relevant layer, not just the picker.
+- Alternative supported geometries are offered only within 100 km of the
+  shortest supported alternative (inclusive, same endpoints). Preserve the
+  existing global-minimum/deduplication policy, not a city-specific rule or
+  a second route around most of Iceland for a short trip. No ferry routing
+  or new routing/data acquisition implied by a UI task.
+- Forecast time is shared across all weather points; the slider/hour buttons
+  change the forecast only. Road conditions/notices remain the latest fetched
+  state, not predicted road conditions at the selected hour. No ETA,
+  per-point arrival time, departure advice or automatic playback.
+- Preserve source geometry/road-section identifiers (IDBUTUR), estimated
+  connector flags and uncertainty. Weather is sampled at points, not proven
+  continuously along every road section. Do not turn map proximity or an
+  estimated connector into verified road/notice membership or driving access.
+- Notices are visible directly. The optional full road-section list replaces
+  the narrower list, not a duplicate beneath it. Preserve #508 grouping rules
+  and original ungrouped detail: read the current grouping code/tests before
+  editing; do not merge across unverified gaps/estimated or missing-ID links.
+  Known road condition plus an additional code is not automatically unknown;
+  genuine missing data stays unknown. No own copy implying official certainty.
+
+### Fjallabak Research
+
+- `/research/fjallabak` is a public, unlisted/noindex **research prototype**,
+  not dev-only, login-gated or linked from navigation/sitemap by default.
+  Ten owner-approved FB-01–FB-10 points can be compared as any distinct A/B
+  pair; the map shows the full catalog. Preserve A/B swap and pair-change
+  request/stale-response guards. Coordinates are research samples, not verified
+  named destinations, trailheads, access rights or snowmobile routes.
+- Production uses fixed same-origin `/api/fjallabak-research` with approved
+  catalog ids (no arbitrary coordinates/host/URL). Core/catalog/cache live in
+  `api/_lib/fjallabakResearch/`; use `docs/open-meteo-auth.md` for canonical auth.
+  No public-provider fallback or browser credentials. Normal local `npm run dev`
+  uses `dev/fjallabakResearch/plugin.js` through `/__research/fjallabak/*`, with
+  ten-point catalog and production weather/cache forwarding, no local key.
+  It needs network access. Explicit verification mode has separate private
+  manifest/budget rules; do not invoke it for ordinary demos or revive #507's
+  historical two-point/key setup as current instructions.
+- A/B use the same selected UTC timestamp, exact lookup per point, not a
+  shared array index/nearest match. Use `fjallabakUtcTime.js`; do not parse
+  offset-less timestamps as browser-local time. Forecast/history are modeled
+  Open-Meteo data, not station measurements or confirmed snow conditions.
+- `fjallabakSnowfall.js` and `fjallabakTemperature.js` reuse fetched data for
+  24/48/72/96h windows ending at selected T. Each needs H exact hourly samples
+  at T-(H-1)h through T, not an index-clipped shorter window. Snowfall sums
+  represent (T-Hh,T]; temperature min/max are hourly-sample extrema, not a
+  continuous measured daily high/low, mean, thaw duration or crust classifier.
+  Partial/invalid windows withhold numeric summaries; missing is not zero.
+  Snowfall cm is not snow depth m, powder, riding conditions or avalanche risk.
+- History charts retain their fixed 96h window ending at the fetched anchor,
+  independent of selected forecast time; both plots use common time/temperature
+  scales. Preserve gaps and the distinction from selected-time summaries.
+  `fetchedAt`/anchor are not model issue time; do not claim known model freshness.
+  Preserve stale-data labels/cache/backoff, not silent refresh or new calls per
+  time step/disclosure. Missing access/data must not be presented as no snow.
+- No access/safety/rideability verdict, confirmed area membership, ETA or
+  automated route recommendation. Additional points/providers/derived snow
+  indicators require their own scope decision. Presenter explanation:
+  `docs/presentations/2027-01-14/fjallabak-leidarvisir.md`; current code/contracts
+  take precedence over historical research/demo reports.
 
 ### Weather Voice & Own Assessment
 
@@ -517,6 +637,7 @@ Git workflow:
 - Never run git push — the user always pushes manually
 - Show changes as diffs only, I manage git myself
 - Agents must not commit unless the owner explicitly authorizes it. See `docs/ai/README.md` for the canonical git and handoff workflow.
+- For validation/baseline comparisons, use read-only Git inspection and scratch copies. Do not use `git stash`, reset, checkout/restore of existing files, or index/worktree mutations to temporarily revert the owner's work without explicit authorization.
 
 Subagent git ops:
 

@@ -92,6 +92,16 @@ icelandic-weather/
 
 Each campsite gets a numeric score from: temperature, wind penalty, rain penalty, season weighting. Full score computation is tier-independent; `useLeaderboardScores` ranks all scored sites, but the Top-sites *display* is limited to 3 for Free / 5 for Pro (see `topSitesCount` in `src/config/features.js`).
 
+### Wind Data — Display vs Scoring
+
+Do not treat normalized `windMax`/`windGust` as raw weather quantities:
+they can be time-weighted scoring inputs. Homepage table and Tjaldur use
+the separate, validated raw daily maximum fields added after scoring;
+Weather Finder uses its own raw-daily rows and completeness-gated display.
+Never fall back from missing raw display data to a weighted value or calm.
+See CLAUDE.md → "Wind Data — Display vs Scoring" for the canonical contract
+and preserved recommendation/ranking boundaries (#461, #516–#518).
+
 ### Feature Gating (`src/config/features.js`)
 
 Centralized free/pro feature definitions. `RequireFeature` component wraps gated UI. Pro features include wind direction, shelter index, advanced route planning, and campsite comparison (see `src/config/features.js` for the current full list, including Free/Pro limits such as Top-sites count and Weather Finder results; the separate free/pro campsite *list length* — "full campsite list" — is covered under "Campsite Tiers" above, not a `FEATURES` entry).
@@ -119,6 +129,15 @@ Centralized free/pro feature definitions. `RequireFeature` component wraps gated
 - Pro feature — multi-day weather-based site relocation
 - Core logic in `src/lib/relocationEngine.js` and `relocationService.js`
 - Narrative generation in `routePlannerNarrative.js`
+
+### Route Weather and Fjallabak Research
+
+These are separate from the campsite relocation planner: `/route-weather`
+is the public road-route weather page; `/research/fjallabak` is the public,
+unlisted ten-point research comparison. The latter is not a snowmobile
+route planner or a verified snow/access assessment. Both use the shared
+IS/EN/site header conventions. See CLAUDE.md → "Route Weather" and
+"Fjallabak Research" for routing/data/time boundaries and local setup.
 
 ### Weather Voice & Own Assessment
 
@@ -416,6 +435,7 @@ Git workflow:
 - Never run git push — the user always pushes manually
 - Show changes as diffs only, I manage git myself
 - Agents must not commit unless the owner explicitly authorizes it. See `docs/ai/README.md` for the canonical git and handoff workflow.
+- For validation/baseline comparisons, use read-only Git inspection and scratch copies. Do not use `git stash`, reset, checkout/restore of existing files, or index/worktree mutations to temporarily revert the owner's work without explicit authorization.
 
 Subagent git ops:
 
