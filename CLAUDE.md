@@ -120,10 +120,17 @@ quantities. Preserve these boundaries established in #461:
 - Weather Finder's rows come from `useLeaderboardScores` raw daily fields,
   not that normalizer. Calmest displays the existing **average of daily wind
   maxima**, never mean hourly wind, only for a complete valid first-N-day
-  wind window. Completeness comes from the same sites/effective day count
-  as ranking, keyed by site id; missing data withholds the number, not the
-  candidate. Coverage certifies the wind display, not gust availability or
-  ranking quality. Preserve its current unit conversion when editing copy.
+  wind window. Display completeness (`getWindWindowCompleteness`) still
+  certifies the wind axis alone, keyed by site id from the same
+  sites/effective day count as ranking — it does not certify gust
+  availability. Separately (#518), Calmest's own ranking eligibility
+  (`weatherFinderRanking.js`'s `isCalmestWindGustEligible`/
+  `partitionCalmestEligibility`) requires BOTH wind AND gust valid over the
+  same window: an ineligible site is excluded from `rankCalmest`'s own
+  output, not merely hidden in the UI — it renders as a separate unranked
+  row (name + reason + period, no rank/score/wind number), capped by the
+  same existing Free/Pro result limit. Preserve its current unit conversion
+  when editing copy.
 - Display corrections do not authorize scoring, ranking, candidate-selection,
   stay/move/consider or safety-trigger changes. #461 explicitly approved the
   table/voice input changes above; it did not migrate canonical decisions or
@@ -133,9 +140,14 @@ quantities. Preserve these boundaries established in #461:
 
 Deferred work is tracked in #516 (comparison display contract, linked #442),
 #517 (Route Planner wind/warning impact) and #518 (normalizer/Finder ranking
-missing-data policy). Finder's existing zero-default ranking remains a known
-limitation; hiding a missing display number does not fix ranking. These links
-are context, not implementation authorization. #462 owns wind/storm wording;
+missing-data policy — part A, the hourly normalizer, remains unaddressed).
+#518 also shipped a bounded Calmest-only fix: Calmest no longer ranks a site
+on zero-coerced missing wind/gust (see above). Warmest/Driest still use the
+same `computeMetrics`/`toNum` zero-default behavior as before and are NOT
+fixed by this — hiding or excluding a missing display number there remains
+unaddressed, a known limitation. These links are context, not blanket
+implementation authorization for any further change. #462 owns wind/storm
+wording;
 #439 owns explanations. See `docs/ai/tasks/ticket-461/scope-assessment.md` for
 the recorded scope split; do not infer whole-product completion from #461.
 

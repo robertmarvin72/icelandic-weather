@@ -493,6 +493,20 @@ export const commonTranslations = {
     weatherFinderRainDay: "rain day",
     weatherFinderRadius: "Radius",
     weatherFinderDays: "Days",
+    // Ticket #518 (Calmest-only) — a site only receives a Calmest rank when
+    // its full selected window has BOTH valid wind AND gust data (see
+    // weatherFinderRanking.js's isCalmestWindGustEligible). An ineligible
+    // site appears here instead: no rank number, no composite score, no
+    // wind number (even if only gust is missing) — just its name, this
+    // reason, and the same period line ranked cards already show.
+    weatherFinderCalmestUnrankedHeading: "Unranked — insufficient data",
+    weatherFinderCalmestUnrankedReason: "Missing wind or gust data for this period",
+    // Shown once, above the (possibly empty) unranked group, only when
+    // ZERO sites in the current filtered list are Calmest-eligible but at
+    // least one filtered candidate exists at all (never shown together
+    // with the generic weatherFinderNoResults, which covers the separate
+    // case of no filtered candidates whatsoever).
+    weatherFinderCalmestNoRankableData: "No campsites have enough wind data to rank right now.",
     weatherFinderResultTitleCalmest: "Calmest nearby campsites",
     weatherFinderResultTitleWarmest: "Warmest nearby campsites",
     weatherFinderResultTitleDriest: "Driest nearby campsites",
@@ -1108,6 +1122,9 @@ export const commonTranslations = {
     weatherFinderRainDay: "regnsdagur",
     weatherFinderRadius: "Radíus",
     weatherFinderDays: "Dagar",
+    weatherFinderCalmestUnrankedHeading: "Óraðað — gögn vantar",
+    weatherFinderCalmestUnrankedReason: "Vantar vind- eða hviðugögn fyrir þetta tímabil",
+    weatherFinderCalmestNoRankableData: "Engir staðir hafa næg vindgögn til að raða núna.",
     weatherFinderResultTitleCalmest: "Rólegustu staðirnir í nágrenninu",
     weatherFinderResultTitleWarmest: "Hlýjustu tjaldsvæði í nágrenninu",
     weatherFinderResultTitleDriest: "Þurrstu tjaldsvæði í nágrenninu",

@@ -1,6 +1,6 @@
 // src/lib/weatherFinderRanking.test.js
 import { describe, it, expect } from "vitest";
-import { rankCalmest, rankWarmest, rankDriest } from "./weatherFinderRanking";
+import { rankCalmest, rankWarmest, rankDriest, partitionCalmestEligibility } from "./weatherFinderRanking";
 
 // ── Helpers ──────────────────────────────────────────────────────────────────
 
@@ -45,15 +45,22 @@ describe("rankCalmest", () => {
   });
 
   it("includes site exactly at maxDistanceKm boundary", () => {
+    // Ticket #518 — `days` is now required for Calmest eligibility (an
+    // invalid/missing day count fails closed, per the approved prompt);
+    // this test is about radius, not eligibility, so it supplies the same
+    // realistic days:3 value the real app always passes.
     const edge = makeSite({ id: "edge", distanceKm: 50 });
-    const result = rankCalmest([edge], { maxDistanceKm: 50 });
+    const result = rankCalmest([edge], { days: 3, maxDistanceKm: 50 });
     expect(result).toHaveLength(1);
   });
 
   it("excludes campsite with empty forecast array", () => {
+    // Ticket #518 — days:3 supplied (see boundary test above's comment);
+    // this test is about the empty-forecast exclusion, which happens via
+    // the shared presence filter regardless of eligibility.
     const good = makeSite({ id: "good" });
     const empty = { id: "empty", name: "Empty", distanceKm: 5, forecast: [] };
-    const result = rankCalmest([good, empty], {});
+    const result = rankCalmest([good, empty], { days: 3 });
     expect(result).toHaveLength(1);
     expect(result[0].id).toBe("good");
   });
@@ -61,7 +68,7 @@ describe("rankCalmest", () => {
   it("excludes campsite with missing forecast field", () => {
     const good = makeSite({ id: "good" });
     const noForecast = { id: "no", name: "No forecast", distanceKm: 5 };
-    const result = rankCalmest([good, noForecast], {});
+    const result = rankCalmest([good, noForecast], { days: 3 });
     expect(result).toHaveLength(1);
     expect(result[0].id).toBe("good");
   });
@@ -86,6 +93,154 @@ describe("rankCalmest", () => {
     expect(r.metrics).toHaveProperty("precipTotal");
     expect(r.metrics).toHaveProperty("rainDays");
     expect(r.metrics).toHaveProperty("hazardDays");
+  });
+});
+
+// ── rankCalmest — Ticket #518 wind+gust eligibility gate ──────────────────────
+
+describe("rankCalmest — #518 wind+gust eligibility (Calmest-only, rankWarmest/rankDriest unaffected)", () => {
+  it("A[10,null,10] with otherwise-valid gust no longer ranks; full B[8,8,8] does", () => {
+    const A = makeSite({ id: "a", forecast: [{ windMax: 10, windGust: 5 }, { windMax: null, windGust: 5 }, { windMax: 10, windGust: 5 }] });
+    const B = makeSite({ id: "b", forecast: makeDays({ windMax: 8, windGust: 8 }) });
+    const result = rankCalmest([A, B], { days: 3 });
+    expect(result.map((r) => r.id)).toEqual(["b"]);
+  });
+
+  it("all-missing wind+gust site is excluded entirely, never ranked at score 0", () => {
+    const allMissing = makeSite({ id: "missing", forecast: [{ windMax: null, windGust: null }, { windMax: null, windGust: null }, { windMax: null, windGust: null }] });
+    const result = rankCalmest([allMissing], { days: 3 });
+    expect(result).toEqual([]);
+  });
+
+  it("missing gust ONLY (wind complete) is unranked", () => {
+    const missingGustOnly = makeSite({ id: "gustless", forecast: [{ windMax: 5, windGust: null }, { windMax: 5, windGust: null }, { windMax: 5, windGust: null }] });
+    const result = rankCalmest([missingGustOnly], { days: 3 });
+    expect(result).toEqual([]);
+  });
+
+  it("missing wind ONLY (gust complete) is unranked (converse)", () => {
+    const missingWindOnly = makeSite({ id: "windless", forecast: [{ windMax: null, windGust: 5 }, { windMax: null, windGust: 5 }, { windMax: null, windGust: 5 }] });
+    const result = rankCalmest([missingWindOnly], { days: 3 });
+    expect(result).toEqual([]);
+  });
+
+  it("full true-0 on both axes is valid and ranked, not confused with missing", () => {
+    const trueZero = makeSite({ id: "calm", forecast: [{ windMax: 0, windGust: 0 }, { windMax: 0, windGust: 0 }, { windMax: 0, windGust: 0 }] });
+    const result = rankCalmest([trueZero], { days: 3 });
+    expect(result).toHaveLength(1);
+    expect(result[0].score).toBe(0);
+  });
+
+  it("full valid inputs produce exactly the same scores/order/ties as before this ticket (unaffected eligible-site behavior)", () => {
+    const calm = makeSite({ id: "calm", forecast: makeDays({ windMax: 3, windGust: 4 }) });
+    const windy = makeSite({ id: "windy", forecast: makeDays({ windMax: 15, windGust: 20 }) });
+    const tieA = makeSite({ id: "tieA", forecast: makeDays({ windMax: 6, windGust: 8 }) });
+    const tieB = makeSite({ id: "tieB", forecast: makeDays({ windMax: 6, windGust: 8 }) });
+    const result = rankCalmest([windy, calm, tieA, tieB], { days: 3 });
+    expect(result.map((r) => r.id)).toEqual(["calm", "tieA", "tieB", "windy"]);
+    expect(result[1].score).toBe(result[2].score); // stable tie, same score
+  });
+
+  it.each([
+    ["undefined", undefined],
+    ["zero", 0],
+    ["negative", -3],
+    ["non-integer", 2.5],
+    ["string", "3"],
+    ["NaN", NaN],
+  ])("invalid days (%s) fails closed — the site is excluded even though its own 3 days are fully valid", (_label, days) => {
+    const site = makeSite({ id: "a", forecast: makeDays({ windMax: 5, windGust: 5 }) });
+    const result = rankCalmest([site], { days });
+    expect(result).toEqual([]);
+  });
+
+  it("a forecast shorter than the requested window is excluded (sparse/short window fails closed)", () => {
+    const shortSite = makeSite({ id: "short", forecast: makeDays({ count: 2, windMax: 5, windGust: 5 }) });
+    const result = rankCalmest([shortSite], { days: 3 });
+    expect(result).toEqual([]);
+  });
+
+  it("the final (Nth) in-window row invalid excludes the site; an invalid row at N+1 is irrelevant", () => {
+    const badAtN = makeSite({
+      id: "badAtN",
+      forecast: [{ windMax: 5, windGust: 5 }, { windMax: 5, windGust: 5 }, { windMax: null, windGust: 5 }],
+    });
+    expect(rankCalmest([badAtN], { days: 3 })).toEqual([]);
+
+    const badAtNPlus1 = makeSite({
+      id: "badAtNPlus1",
+      forecast: [{ windMax: 5, windGust: 5 }, { windMax: 5, windGust: 5 }, { windMax: 5, windGust: 5 }, { windMax: null, windGust: null }],
+    });
+    expect(rankCalmest([badAtNPlus1], { days: 3 })).toHaveLength(1);
+  });
+
+  it.each([
+    ["string", "5"],
+    ["boolean", true],
+    ["NaN", NaN],
+    ["Infinity", Infinity],
+    ["negative", -1],
+  ])("wrong type/nonfinite/negative windMax (%s) excludes the site even with a valid gust", (_label, badValue) => {
+    const site = makeSite({ id: "a", forecast: [{ windMax: badValue, windGust: 5 }, { windMax: 5, windGust: 5 }, { windMax: 5, windGust: 5 }] });
+    expect(rankCalmest([site], { days: 3 })).toEqual([]);
+  });
+
+  it.each([
+    ["string", "5"],
+    ["boolean", true],
+    ["NaN", NaN],
+    ["Infinity", Infinity],
+    ["negative", -1],
+  ])("wrong type/nonfinite/negative windGust (%s) excludes the site even with a valid wind", (_label, badValue) => {
+    const site = makeSite({ id: "a", forecast: [{ windMax: 5, windGust: badValue }, { windMax: 5, windGust: 5 }, { windMax: 5, windGust: 5 }] });
+    expect(rankCalmest([site], { days: 3 })).toEqual([]);
+  });
+
+  it("rankWarmest/rankDriest are unaffected by an eligibility-failing wind+gust fixture", () => {
+    const ineligibleForCalmest = makeSite({
+      id: "a",
+      forecast: [{ windMax: null, windGust: null, tmax: 15, rain: 0 }, { windMax: null, windGust: null, tmax: 15, rain: 0 }, { windMax: null, windGust: null, tmax: 15, rain: 0 }],
+    });
+    expect(rankCalmest([ineligibleForCalmest], { days: 3 })).toEqual([]);
+    expect(rankWarmest([ineligibleForCalmest], { days: 3 })).toHaveLength(1);
+    expect(rankDriest([ineligibleForCalmest], { days: 3 })).toHaveLength(1);
+  });
+
+  it("does not mutate the input campsites/forecast and never produces duplicate identities", () => {
+    const sites = [
+      makeSite({ id: "a", forecast: [{ windMax: 5, windGust: null }, { windMax: 5, windGust: 5 }, { windMax: 5, windGust: 5 }] }),
+      makeSite({ id: "b", forecast: makeDays({ windMax: 6, windGust: 7 }) }),
+    ];
+    const original = JSON.parse(JSON.stringify(sites));
+    const result = rankCalmest(sites, { days: 3 });
+    expect(sites).toEqual(original);
+    const ids = result.map((r) => r.id);
+    expect(new Set(ids).size).toBe(ids.length);
+  });
+});
+
+describe("partitionCalmestEligibility", () => {
+  it("applies the same presence/radius filters as rankCalmest before splitting eligible/ineligible", () => {
+    const near = makeSite({ id: "near", distanceKm: 10, forecast: makeDays({ windMax: 5, windGust: 5 }) });
+    const far = makeSite({ id: "far", distanceKm: 100, forecast: makeDays({ windMax: 1, windGust: 1 }) });
+    const noForecast = { id: "none", name: "None", distanceKm: 5 };
+    const { eligible, ineligible } = partitionCalmestEligibility([near, far, noForecast], {
+      days: 3,
+      maxDistanceKm: 50,
+    });
+    // far and noForecast are filtered out entirely by the shared presence/
+    // radius filter — they must not reappear in EITHER group.
+    expect(eligible.map((s) => s.id)).toEqual(["near"]);
+    expect(ineligible).toEqual([]);
+  });
+
+  it("preserves filtered-list order for the ineligible group (never a fake secondary sort)", () => {
+    const a = makeSite({ id: "a", forecast: [{ windMax: null, windGust: null }, { windMax: null, windGust: null }, { windMax: null, windGust: null }] });
+    const b = makeSite({ id: "b", forecast: [{ windMax: null, windGust: null }, { windMax: null, windGust: null }, { windMax: null, windGust: null }] });
+    const c = makeSite({ id: "c", forecast: makeDays({ windMax: 5, windGust: 5 }) });
+    const { eligible, ineligible } = partitionCalmestEligibility([b, c, a], { days: 3 });
+    expect(eligible.map((s) => s.id)).toEqual(["c"]);
+    expect(ineligible.map((s) => s.id)).toEqual(["b", "a"]); // original filtered order, not re-sorted
   });
 });
 
@@ -207,9 +362,10 @@ describe("weatherFinderRanking — shared behavior", () => {
   });
 
   it("null/undefined entries in the campsites array are safely skipped", () => {
+    // Ticket #518 — days:3 supplied; see the boundary test's own comment above.
     const site = makeSite({ id: "ok" });
-    expect(() => rankCalmest([null, site, undefined], {})).not.toThrow();
-    const result = rankCalmest([null, site, undefined], {});
+    expect(() => rankCalmest([null, site, undefined], { days: 3 })).not.toThrow();
+    const result = rankCalmest([null, site, undefined], { days: 3 });
     expect(result).toHaveLength(1);
     expect(result[0].id).toBe("ok");
   });
@@ -224,8 +380,9 @@ describe("weatherFinderRanking — shared behavior", () => {
   });
 
   it("maxDistanceKm: null means no distance filter", () => {
+    // Ticket #518 — days:3 supplied; see the boundary test's own comment above.
     const farSite = makeSite({ id: "far", distanceKm: 9999 });
-    const result = rankCalmest([farSite], { maxDistanceKm: null });
+    const result = rankCalmest([farSite], { days: 3, maxDistanceKm: null });
     expect(result).toHaveLength(1);
   });
 });

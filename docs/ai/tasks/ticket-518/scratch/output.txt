@@ -1,0 +1,57 @@
+PASS A1 calm windMax
+PASS A1 calm windGust
+PASS A1 calm class
+PASS A2 h3 windMax
+PASS A2 h3 windPenaltyPoints
+PASS A2 h3 finalClass
+PASS A2 h12 windMax
+PASS A2 h12 windPenaltyPoints
+PASS A2 h12 finalClass
+PASS A3 fallback windMax === raw daily max
+PASS A3 fallback windGust === raw daily gust
+PASS A4a one-null-hour windMax (gap invisible)
+PASS A4b one-NaN-hour windMax poisoned
+PASS A4b poisoned windMax -> MAX wind penalty (10)
+PASS A4b poisoned day finalClass
+PASS A4b poisoned windMax -> gustPenaltyPoints silently 0 despite a large valid gust
+PASS A4c all-null-hours windMax
+PASS A4d missing-variable-array windMax
+PASS A5 true-zero windMax stays 0, not null
+PASS A6 absent daily field -> windMax null, never 0
+PASS A7a missing-wind-hour windMax stays 0 (indistinguishable from calm)
+PASS A7a severe gust alone still raises windGust via the 0.85 floor
+PASS A7a rain at the SAME hour is ALSO weighted by the gust-triggered floor (0.85), not its own night weight (0.45)
+PASS A7b severe wind alone raises windMax via the 0.85 floor
+PASS A7b missing-gust-hour windGust stays 0 despite the severe wind
+PASS A7b rain at the SAME hour is ALSO weighted by the wind-triggered floor (0.85)
+PASS A8 partial-day windMax reflects only the covered half, no incompleteness flag
+
+=== Section A: 27 checks passed ===
+PASS B1 order (A ranks ahead of B)
+PASS B1 A avgWind (0-coerced)
+PASS B1 A composite score
+PASS B1 B composite score
+PASS B1 A windMax completeness (display correctly says incomplete)
+PASS B1 B windMax completeness (display correctly says complete)
+PASS B2 order (C, fully missing, ranks ahead of D, a real site)
+PASS B2 C composite score (theoretical minimum)
+PASS B2 D composite score
+PASS B2 C windMax completeness (display correctly withholds a number)
+PASS B3 E and F score IDENTICALLY despite one having no real gust data at all
+PASS B3 E/F composite score
+PASS B3 E's windMax completeness says complete (gust is not checked at all)
+PASS B4 true-zero composite score equals B2's fully-missing score (0)
+PASS B4 true-zero windMax completeness is actually complete (valid, not missing)
+PASS B5 full-valid composite score
+PASS B6 rank silently uses only the 2 real days (avgWind=5), not flagged incomplete by the engine
+PASS B6 display completeness correctly calls this incomplete for the requested 5-day window
+PASS B7 hasHazard:true site ranks WORSE (higher score) than an otherwise-identical site
+PASS B7 J score includes the hazardDays*0.1 term
+PASS B7 K score has no hazard contribution
+PASS B8 warmest: missing-wind site scores HIGHER (0-coerced avgWind inflates it) despite identical temp
+PASS B8 warmest complete score
+PASS B8 warmest missing-wind score
+
+=== Section B: 24 checks passed ===
+
+=== TOTAL: 51 checks passed, 0 failed (script would have thrown and exited non-zero on any mismatch) ===

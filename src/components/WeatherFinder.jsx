@@ -1,11 +1,20 @@
 // src/components/WeatherFinder.jsx
-import { useEffect, useMemo, useState } from "react";
+import { Fragment, useEffect, useMemo, useState } from "react";
 import { trackEvent } from "../lib/analytics";
 import { getFeatureLimit } from "../config/features";
-import { rankCalmest, rankDriest, rankWarmest } from "../lib/weatherFinderRanking";
+import { rankCalmest, rankDriest, rankWarmest, partitionCalmestEligibility } from "../lib/weatherFinderRanking";
 import { getTmaxWindowCompleteness, getWindWindowCompleteness } from "../lib/weatherFinderDisplay";
 import { distanceKm } from "../utils/distance";
-import WeatherFinderCard from "./WeatherFinderCard";
+import WeatherFinderCard, { WeatherFinderUnrankedRow } from "./WeatherFinderCard";
+
+function interpolate(template, vars) {
+  if (typeof template !== "string") return "";
+  let out = template;
+  for (const [k, v] of Object.entries(vars || {})) {
+    out = out.replaceAll(`{${k}}`, String(v));
+  }
+  return out;
+}
 
 const INITIAL_VISIBLE_COUNT = 10;
 const MODES = ["calmest", "warmest", "driest"];
@@ -67,10 +76,54 @@ export default function WeatherFinder({ siteList, scoresById, userLoc, entitleme
     maxDistanceKm: userLoc ? effectiveRadius : null,
   }), [effectiveDays, effectiveRadius, userLoc]);
 
-  const ranked = useMemo(() => {
-    const rankFn = mode === "calmest" ? rankCalmest : mode === "warmest" ? rankWarmest : rankDriest;
-    return rankFn(sites, options).slice(0, resultsLimit);
-  }, [mode, sites, options, resultsLimit]);
+  // Ticket #518 (Calmest-only) — the SAME shared partition rankCalmest
+  // itself uses internally (weatherFinderRanking.js's
+  // partitionCalmestEligibility), called directly here so the UI's
+  // ranked/unranked split can never disagree with what rankCalmest actually
+  // returned. Computed unconditionally (cheap, pure) so hook order/count
+  // never depends on `mode` — only used when mode is "calmest" below.
+  const calmestPartition = useMemo(
+    () => partitionCalmestEligibility(sites, options),
+    [sites, options]
+  );
+
+  // Ticket #518 — single combined display list for ALL modes: warmest/
+  // driest are the exact unchanged `rankFn(sites, options).slice(0,
+  // resultsLimit)` wrapped as "ranked" items (byte-identical behavior to
+  // before this ticket); calmest fills the SAME existing resultsLimit cap
+  // with eligible ranked sites FIRST, then uses only the remaining slots
+  // for ineligible sites (in the partition's own filtered-list order) —
+  // never displacing a ranked site, never a fabricated rank for an
+  // ineligible one. showAll/INITIAL_VISIBLE_COUNT/hasMore below apply to
+  // this one already entitlement-capped list for every mode identically.
+  const displayItems = useMemo(() => {
+    if (mode === "warmest" || mode === "driest") {
+      const rankFn = mode === "warmest" ? rankWarmest : rankDriest;
+      return rankFn(sites, options)
+        .slice(0, resultsLimit)
+        .map((result, i) => ({ type: "ranked", result, rank: i + 1 }));
+    }
+
+    const rankedFull = rankCalmest(sites, options);
+    const rankedSlice = rankedFull.slice(0, resultsLimit);
+    const remainingSlots = Math.max(0, resultsLimit - rankedSlice.length);
+    const unrankedSlice = calmestPartition.ineligible.slice(0, remainingSlots);
+
+    return [
+      ...rankedSlice.map((result, i) => ({ type: "ranked", result, rank: i + 1 })),
+      ...unrankedSlice.map((site) => ({ type: "unranked", site })),
+    ];
+  }, [mode, sites, options, resultsLimit, calmestPartition]);
+
+  // Ticket #518 — distinguishes, for calmest only, "no filtered candidates
+  // at all" (existing weatherFinderNoResults applies, unchanged for every
+  // mode) from "candidates exist but none are rank-eligible" (a new,
+  // specific message, shown above the capped unranked group instead of a
+  // false no-results/empty state).
+  const calmestHasAnyFilteredCandidate =
+    calmestPartition.eligible.length + calmestPartition.ineligible.length > 0;
+  const calmestHasNoRankableData =
+    mode === "calmest" && calmestPartition.eligible.length === 0 && calmestHasAnyFilteredCandidate;
 
   // Ticket #444 (J5) — built from the SAME `sites`/`options.days` ranking
   // itself uses, keyed by stable site id (never by position in `ranked`,
@@ -96,8 +149,8 @@ export default function WeatherFinder({ siteList, scoresById, userLoc, entitleme
     return map;
   }, [sites, options.days]);
 
-  const visibleResults = showAll ? ranked : ranked.slice(0, INITIAL_VISIBLE_COUNT);
-  const hasMore = ranked.length > INITIAL_VISIBLE_COUNT;
+  const visibleItems = showAll ? displayItems : displayItems.slice(0, INITIAL_VISIBLE_COUNT);
+  const hasMore = displayItems.length > INITIAL_VISIBLE_COUNT;
 
   // Ticket 415 (#415): the owner-clarified selection behavior — activating a
   // visible result must match selecting a place in the top list exactly:
@@ -225,32 +278,57 @@ export default function WeatherFinder({ siteList, scoresById, userLoc, entitleme
       )}
 
       {/* Results */}
-      {ranked.length === 0 ? (
+      {displayItems.length === 0 ? (
         <div className="py-4 text-center">
           <div className="text-sm text-slate-500 dark:text-slate-400">{t("weatherFinderNoResults")}</div>
           <div className="mt-1 text-xs text-slate-400 dark:text-slate-500">{t("weatherFinderNoResultsHint")}</div>
         </div>
       ) : (
         <>
+          {calmestHasNoRankableData && (
+            <div className="mb-2 text-sm text-slate-500 dark:text-slate-400">
+              {t("weatherFinderCalmestNoRankableData")}
+            </div>
+          )}
           <div className="space-y-1.5">
-            {visibleResults.map((result, i) => (
-              <WeatherFinderCard
-                key={result.id}
-                result={result}
-                rank={i + 1}
-                mode={mode}
-                units={units}
-                t={t}
-                onSelect={typeof onSelectSite === "function" ? handleSelectResult : undefined}
-                completeness={
-                  mode === "warmest"
-                    ? warmestCompletenessById[result.id]
-                    : mode === "calmest"
-                      ? calmestCompletenessById[result.id]
-                      : undefined
-                }
-              />
-            ))}
+            {visibleItems.map((item, idx) => {
+              const isFirstUnranked =
+                item.type === "unranked" && (idx === 0 || visibleItems[idx - 1].type !== "unranked");
+              const key = item.type === "ranked" ? item.result.id : item.site.id;
+              return (
+                <Fragment key={key}>
+                  {isFirstUnranked && (
+                    <div className="pt-2 text-xs font-semibold uppercase tracking-wide text-slate-400 dark:text-slate-500">
+                      {t("weatherFinderCalmestUnrankedHeading")}
+                    </div>
+                  )}
+                  {item.type === "ranked" ? (
+                    <WeatherFinderCard
+                      result={item.result}
+                      rank={item.rank}
+                      mode={mode}
+                      units={units}
+                      t={t}
+                      onSelect={typeof onSelectSite === "function" ? handleSelectResult : undefined}
+                      completeness={
+                        mode === "warmest"
+                          ? warmestCompletenessById[item.result.id]
+                          : mode === "calmest"
+                            ? calmestCompletenessById[item.result.id]
+                            : undefined
+                      }
+                    />
+                  ) : (
+                    <WeatherFinderUnrankedRow
+                      result={{ id: item.site.id, name: item.site.name }}
+                      period={interpolate(t("weatherFinderPeriodLine"), { n: effectiveDays })}
+                      t={t}
+                      onSelect={typeof onSelectSite === "function" ? handleSelectResult : undefined}
+                    />
+                  )}
+                </Fragment>
+              );
+            })}
           </div>
 
           {hasMore && (
