@@ -276,6 +276,19 @@ export const routePlannerTranslations = {
     decisionCurrentBetterBody:
       "Conditions at your current campsite look better than at the nearby alternatives over the next few days.",
 
+    // Ticket #516 — compact raw-wind comparison line shown alongside the
+    // existing candidate identity (HomeDecisionCard's showCandidate
+    // section). "Here" labels the user's own current campsite; the
+    // candidate's own name is interpolated separately, reusing
+    // weatherFinderAvgWind/weatherFinderPeriodLine/weatherFinderInsufficientData
+    // (same honest contract as Weather Finder's calmest tab). The qualifier
+    // makes explicit that this descriptive number is independent from the
+    // recommendation above, which uses its own, unchanged scoring
+    // calculation — the two can disagree, by design.
+    decisionWindCompareHereLabel: "Here",
+    decisionWindCompareQualifier:
+      "This shows the provider's own daily max wind — the recommendation above uses its own scoring calculation and can differ.",
+
     // #396: move must read as the strongest, forecast-grounded action
     // signal — an explicit recommendation, not a neutral invitation.
     decisionMoveBodyWindowAware:
@@ -629,6 +642,10 @@ export const routePlannerTranslations = {
     decisionCurrentBetterTitle: "Haltu þig þar sem þú ert",
     decisionCurrentBetterBody:
       "Aðstæður á núverandi tjaldsvæði virðast betri en á nálægum valkostum næstu daga.",
+
+    decisionWindCompareHereLabel: "Hér",
+    decisionWindCompareQualifier:
+      "Þetta sýnir mesta vind dagsins frá veitanda — tillagan hér að ofan byggir á eigin stigagjöf og getur verið önnur.",
 
     decisionMoveBodyWindowAware:
       "Betra veður er líklegt hjá {site} næstu daga — mælt er með að færa sig þangað, jafnvel þótt núverandi tjaldsvæði skori hæst þessa vikuna.",

@@ -9,15 +9,21 @@ const MOCK_CURRENT = { id: "brochure-laugarvatn", name: "Laugarvatn", lat: 64.12
 const MOCK_NEARBY  = { id: "brochure-selfoss",    name: "Selfoss",     lat: 63.93, lon: -20.99 };
 const MOCK_SITE_LIST = [MOCK_CURRENT, MOCK_NEARBY];
 
+// Ticket #516 — fixed, explicitly-labeled EXAMPLE dates (never "today" —
+// this is a static marketing demo, not live/current weather). Three
+// consecutive calendar days are required for InstantComparison's honest
+// raw-wind display (comparisonWindDisplay.js) to establish its period;
+// windMax is reused unchanged as this demo's single raw-value source (no
+// separate weighted/raw distinction exists in this synthetic data).
 const MOCK_CURRENT_ROWS = [
-  { windMax: 9,   rain: 5,   tmax: 11 },
-  { windMax: 7,   rain: 3,   tmax: 12 },
-  { windMax: 8,   rain: 4,   tmax: 12 },
+  { date: "2026-06-10", windMax: 9,   rain: 5,   tmax: 11 },
+  { date: "2026-06-11", windMax: 7,   rain: 3,   tmax: 12 },
+  { date: "2026-06-12", windMax: 8,   rain: 4,   tmax: 12 },
 ];
 const MOCK_NEARBY_ROWS = [
-  { windMax: 2.5, rain: 0.5, tmax: 15 },
-  { windMax: 3.0, rain: 1.0, tmax: 14 },
-  { windMax: 3.5, rain: 0.5, tmax: 15 },
+  { date: "2026-06-10", windMax: 2.5, rain: 0.5, tmax: 15 },
+  { date: "2026-06-11", windMax: 3.0, rain: 1.0, tmax: 14 },
+  { date: "2026-06-12", windMax: 3.5, rain: 0.5, tmax: 15 },
 ];
 
 const MOCK_SCORES = {

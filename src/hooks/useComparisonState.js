@@ -7,6 +7,7 @@ import {
   scoreTier,
   metricCap,
 } from "../lib/comparisonUtils";
+import { getComparisonWindDisplay } from "../lib/comparisonWindDisplay";
 
 // Single source of truth for the metric-based comparison between the current
 // campsite and the best nearby candidate. Call once in App and pass the result
@@ -56,6 +57,26 @@ export function useComparisonState({
     return calcMetrics(nearbyRows);
   }, [best, scoresById]);
 
+  // Ticket #516 — presentation-only additive raw-wind display, entirely
+  // separate from calcMetrics/classifyMetrics above (which keep driving
+  // strength/direction/scoreDiff/tier unchanged). `rows` (this hook's own
+  // homepage param) carries the raw windMaxDisplay field; the nearby
+  // candidate's own scoresById rows are already raw-daily windMax — the
+  // field name per side is explicit here, never guessed. Memoized on the
+  // same identity-bearing inputs as nearbyMetrics above, so switching
+  // candidates (or a scoresById refresh for the same candidate) always
+  // recomputes rather than reusing a stale number.
+  const windDisplay = useMemo(() => {
+    if (!best) return null;
+    const nearbyRows = scoresById?.[best.site?.id]?.rows;
+    return getComparisonWindDisplay({
+      currentRows: rows,
+      currentField: "windMaxDisplay",
+      candidateRows: nearbyRows,
+      candidateField: "windMax",
+    });
+  }, [rows, best, scoresById]);
+
   const { strength, primaryKey, improvements, worseningsCount } = useMemo(
     () => classifyMetrics(currentMetrics, nearbyMetrics),
     [currentMetrics, nearbyMetrics]
@@ -85,5 +106,6 @@ export function useComparisonState({
     tier,
     showComparison,
     direction,
+    windDisplay,
   };
 }

@@ -456,6 +456,7 @@ function IcelandCampingWeatherApp({ page = "home" }) {
                 onUpgrade={startCheckout}
                 currentSiteId={siteId}
                 lang={lang}
+                units={units}
               />
 
               <WeatherVoiceCard

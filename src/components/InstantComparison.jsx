@@ -8,6 +8,7 @@ import {
   scoreTier,
   metricCap,
 } from "../lib/comparisonUtils";
+import { getComparisonWindDisplay } from "../lib/comparisonWindDisplay";
 
 function interpolate(template, vars) {
   if (typeof template !== "string") return "";
@@ -30,12 +31,15 @@ function distanceCategoryLabel(dist, t) {
 function buildDeltaText(primaryKey, current, nearby, t) {
   if (!primaryKey || !current || !nearby) return null;
   if (primaryKey === "wind") {
-    const curr = current.avgWind;
-    const near = nearby.avgWind;
-    if (curr == null || near == null || !isFinite(curr) || !isFinite(near) || curr <= 0) return null;
-    const pct = Math.round(((curr - near) / curr) * 100);
-    if (pct < 5) return null;
-    return interpolate(t("icWindDelta"), { pct });
+    // Ticket #516 — the wind-percentage delta is explicitly omitted in this
+    // MVP: it was computed from calcMetrics' decision-basis avgWind, which
+    // may now visibly diverge from the new raw display mean shown in the
+    // wind row below (see getComparisonWindDisplay/windDisplay) — a
+    // percentage built from one basis next to a number shown from another
+    // would misrepresent both. Decision classification (primaryKey/strength/
+    // badge) is unaffected; only this one derived percentage string is
+    // suppressed rather than shown with a mismatched basis.
+    return null;
   }
   if (primaryKey === "rain") {
     if (current.totalRain == null || nearby.totalRain == null) return null;
@@ -77,8 +81,19 @@ function MetricRow({ icon, value, unit }) {
   );
 }
 
-function SiteCard({ label, name, metrics, distanceText, muted, highlight, deltaText, t }) {
-  const windFmt = fmt(metrics?.avgWind);
+function SiteCard({
+  label,
+  name,
+  metrics,
+  distanceText,
+  muted,
+  highlight,
+  deltaText,
+  t,
+  windAvailable,
+  windMean,
+  windPeriodText,
+}) {
   const rainFmt = fmt(metrics?.totalRain);
   const tempFmt = fmt(metrics?.avgHighTemp);
 
@@ -103,7 +118,29 @@ function SiteCard({ label, name, metrics, distanceText, muted, highlight, deltaT
         </div>
       )}
       <div className="space-y-0.5">
-        <MetricRow icon="💨" value={windFmt} unit="m/s" />
+        {/* Ticket #516 — this is now an honest raw display mean (same
+            explicit 3-date window both sides, see windDisplay below), NOT
+            calcMetrics' decision-basis avgWind the row used to show. An
+            explicit insufficient-data label replaces the old silent
+            MetricRow null-suppression once the shared window is
+            established; the whole row (and its qualifier) is omitted only
+            when the window itself could not be established at all. */}
+        {windAvailable && (
+          <>
+            <div className="flex items-center gap-1.5 text-xs text-slate-600 dark:text-slate-300">
+              <span>💨</span>
+              <span>
+                {windMean != null
+                  ? `${fmt(windMean)} m/s`
+                  : t?.("weatherFinderInsufficientData") || "Insufficient data"}
+              </span>
+            </div>
+            <div className="pl-5 text-[10px] text-slate-400 dark:text-slate-500">
+              {t?.("weatherFinderAvgWind") || "Average daily max wind"}
+              {windPeriodText ? `, ${windPeriodText}` : ""}
+            </div>
+          </>
+        )}
         <MetricRow icon="🌧" value={rainFmt} unit="mm" />
         <MetricRow icon="🌡" value={tempFmt} unit="°C" />
         {/* Ticket #444 — clarifies this is a mean of available daily highs
@@ -215,6 +252,37 @@ export default function InstantComparison({
 
   const currentMetrics = externalState ? externalState.currentMetrics : localCurrentMetrics;
   const nearbyMetrics = externalState ? externalState.nearbyMetrics : localNearbyMetrics;
+
+  // Ticket #516 — presentation-only raw-wind display, separate from the
+  // decision metrics above. External mode (homepage, if ever wired) uses
+  // ONLY the additive comparisonState.windDisplay metadata, fail closed if
+  // missing — never computed from currentMetrics/nearbyMetrics.avgWind.
+  // Local/Brochure mode derives it directly from the same explicit raw
+  // `rows`/`scoresById[...].rows` already used for the decision metrics
+  // above, via the single shared field adapter "windMax" (Brochure's own
+  // synthetic demo rows carry no separate raw/weighted distinction).
+  const windDisplay = useMemo(() => {
+    if (externalState) return externalState.windDisplay ?? null;
+    if (!best) return null;
+    return getComparisonWindDisplay({
+      currentRows: rows,
+      currentField: "windMax",
+      candidateRows: scoresById?.[best.site?.id]?.rows,
+      candidateField: "windMax",
+    });
+  }, [externalState, best, rows, scoresById]);
+
+  const windAvailable = windDisplay?.dates != null;
+  // Ticket #516 R1 — the LOCAL (no externalState, i.e. Brochure's static
+  // demo) path must never claim its fixed example dates are "including
+  // today": that wording is only true for the real homepage forecast
+  // window. externalState (homepage) keeps the existing
+  // weatherFinderPeriodLine text unchanged.
+  const windPeriodText = windAvailable
+    ? externalState
+      ? interpolate(t("weatherFinderPeriodLine"), { n: windDisplay.dates.length })
+      : interpolate(t("icWindExamplePeriod"), { n: windDisplay.dates.length })
+    : null;
 
   const localClassification = useMemo(
     () => (externalState ? null : classifyMetrics(currentMetrics, nearbyMetrics)),
@@ -374,6 +442,9 @@ export default function InstantComparison({
           metrics={currentMetrics}
           muted
           t={t}
+          windAvailable={windAvailable}
+          windMean={windDisplay?.current?.mean}
+          windPeriodText={windPeriodText}
         />
 
         <div className="flex shrink-0 items-center justify-center gap-1.5 sm:flex-col">
@@ -391,6 +462,9 @@ export default function InstantComparison({
           highlight={isStrongOrDecent}
           deltaText={deltaText}
           t={t}
+          windAvailable={windAvailable}
+          windMean={windDisplay?.candidate?.mean}
+          windPeriodText={windPeriodText}
         />
       </div>
 

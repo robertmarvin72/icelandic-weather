@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useRef } from "react";
 import { HAZARDS_V1 } from "../config/hazards";
 import { getRouteVerdictMeta } from "../lib/routeVerdictMeta";
 import { trackEvent } from "../lib/analytics";
+import { convertWind, formatNumber, WIND_UNIT_LABEL } from "../lib/scoring";
 
 function hasRoughWeather(rows = []) {
   return rows.some((r) => {
@@ -47,6 +48,7 @@ export default function HomeDecisionCard({
   onCtaClick,
   currentSiteId = null,
   lang,
+  units = "metric",
   // Narrow, explicit isolation seam for the #395 research quiz route, which
   // renders this same real component with frozen fixtures and must emit no
   // production GA4 event (see src/pages/DecisionQuizResearch.jsx). Analytics
@@ -168,6 +170,21 @@ export default function HomeDecisionCard({
     showCandidate && best.distFromBase != null && isFinite(best.distFromBase)
       ? interpolate(t("icDistanceLabel"), { km: Math.round(best.distFromBase) })
       : null;
+
+  // Ticket #516 — compact, presentation-only raw-wind comparison line.
+  // Entirely additive: reads comparisonState.windDisplay only (never
+  // recomputed here, never derived from currentMetrics/nearbyMetrics), and
+  // only ever rendered inside the EXISTING showCandidate gate below — so a
+  // Free locked move/consider (showCandidate false) exposes neither this
+  // line nor the candidate identity, exactly as before. Missing/absent
+  // windDisplay (e.g. an older direct-card fixture) safely renders nothing,
+  // never a crash, never a fallback to the weighted decision metric.
+  const windDisplay = showCandidate ? (comparisonState?.windDisplay ?? null) : null;
+
+  function formatWindDisplay(mean) {
+    if (mean == null) return t("weatherFinderInsufficientData");
+    return `${formatNumber(convertWind(mean, units))} ${WIND_UNIT_LABEL[units]}`;
+  }
 
   // recommendation_viewed — unchanged: fires whenever the RAW engine verdict
   // settles on a new value (mirrors stay_recommended/move_recommended in
@@ -337,6 +354,24 @@ export default function HomeDecisionCard({
                   {label}
                 </span>
               ))}
+            </div>
+          )}
+
+          {windDisplay?.dates && (
+            <div className="mt-2 text-xs opacity-80">
+              <div>
+                <span className="font-medium">{t("decisionWindCompareHereLabel")}:</span>{" "}
+                {formatWindDisplay(windDisplay.current.mean)}
+                {"  ·  "}
+                <span className="font-medium">{best.site?.name}:</span>{" "}
+                {formatWindDisplay(windDisplay.candidate.mean)}
+                {"  — "} {t("weatherFinderAvgWind")}
+              </div>
+              <div className="mt-0.5 opacity-70">
+                {interpolate(t("weatherFinderPeriodLine"), { n: windDisplay.dates.length })}
+                {"  ·  "}
+                {t("decisionWindCompareQualifier")}
+              </div>
             </div>
           )}
 

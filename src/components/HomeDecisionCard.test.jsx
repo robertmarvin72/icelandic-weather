@@ -48,6 +48,18 @@ function makeCandidate({ distFromBase = 30, tier = 2, isStrongOrDecent = true } 
   };
 }
 
+const D1 = "2026-06-10";
+const D2 = "2026-06-11";
+const D3 = "2026-06-12";
+
+function makeWindDisplay({ currentMean = 9, candidateMean = 5, dates = [D1, D2, D3] } = {}) {
+  return {
+    dates,
+    current: { mean: currentMean, coverage: currentMean != null ? 3 : 0, dates },
+    candidate: { mean: candidateMean, coverage: candidateMean != null ? 3 : 0, dates },
+  };
+}
+
 function noCandidateState(direction = "no_candidate") {
   return {
     best: null,
@@ -517,6 +529,15 @@ describe("HomeDecisionCard — i18n key completeness (IS + EN)", () => {
     expect(tr("icReasonWarmer")).not.toBe("icReasonWarmer");
     expect(tr("icDistanceLabel")).not.toBe("icDistanceLabel");
   });
+
+  it.each(["is", "en"])("%s: #516's new decisionWindCompareHereLabel/decisionWindCompareQualifier resolve to real translated copy, and the reused weatherFinder* keys exist", (lang) => {
+    const tr = (k) => routePlannerTranslations[lang]?.[k] ?? commonTranslations[lang]?.[k] ?? k;
+    expect(tr("decisionWindCompareHereLabel")).not.toBe("decisionWindCompareHereLabel");
+    expect(tr("decisionWindCompareQualifier")).not.toBe("decisionWindCompareQualifier");
+    expect(tr("weatherFinderAvgWind")).not.toBe("weatherFinderAvgWind");
+    expect(tr("weatherFinderPeriodLine")).not.toBe("weatherFinderPeriodLine");
+    expect(tr("weatherFinderInsufficientData")).not.toBe("weatherFinderInsufficientData");
+  });
 });
 
 // ── #396: move/consider comprehension revision ──────────────────────────
@@ -821,6 +842,158 @@ describe("HomeDecisionCard — #396 new translation keys are complete for IS + E
       const template = routePlannerTranslations[lang].decisionMoveBodyWindowAware;
       expect(template).toContain("{site}");
       expect(template.replace("{site}", "Flúðir")).toContain("Flúðir");
+    }
+  });
+});
+
+// ── Ticket #516: additive raw-wind comparison line ──────────────────────
+
+describe("HomeDecisionCard — #516 raw-wind comparison line (additive)", () => {
+  beforeEach(() => vi.clearAllMocks());
+
+  // This file's shared `t = (k) => k` returns the raw key (same convention
+  // every other test in this file uses, e.g. `screen.getByText(/decisionLockedCta/)`)
+  // — real translated copy for the two new keys is checked separately in
+  // the i18n completeness block below.
+  it("Pro move: complete windDisplay shows both sides' mean + period + qualifier, candidate chips/title/CTA unchanged", () => {
+    renderCard({
+      routePlannerSummary: makeRoutePlanner("move"),
+      comparisonState: { ...makeCandidate(), windDisplay: makeWindDisplay() },
+      entitlements: { isPro: true },
+    });
+    expect(screen.getByText(/9\.0 m\/s/)).toBeInTheDocument();
+    expect(screen.getByText(/weatherFinderPeriodLine/)).toBeInTheDocument();
+    expect(screen.getByText(/decisionWindCompareQualifier/)).toBeInTheDocument();
+    expect(screen.getByText(/weatherFinderAvgWind/)).toBeInTheDocument();
+    // Existing candidate chips/title/CTA are untouched.
+    expect(screen.getByText("Nearby Site")).toBeInTheDocument();
+    expect(screen.getByText("icReasonCalmer")).toBeInTheDocument();
+    expect(screen.getByText("routeVerdictMoveTitle")).toBeInTheDocument();
+  });
+
+  it("one side incomplete: shows the insufficient-data key for that side only, the other side's number still renders", () => {
+    renderCard({
+      routePlannerSummary: makeRoutePlanner("move"),
+      comparisonState: { ...makeCandidate(), windDisplay: makeWindDisplay({ candidateMean: null }) },
+      entitlements: { isPro: true },
+    });
+    const line = screen.getByText(/weatherFinderAvgWind/);
+    expect(line.textContent).toContain("9.0 m/s");
+    expect(line.textContent).toContain("weatherFinderInsufficientData");
+  });
+
+  it("window could not be established (dates null) -> no wind line at all, no crash", () => {
+    renderCard({
+      routePlannerSummary: makeRoutePlanner("move"),
+      comparisonState: {
+        ...makeCandidate(),
+        windDisplay: { dates: null, current: { mean: null, coverage: 0, dates: null }, candidate: { mean: null, coverage: 0, dates: null } },
+      },
+      entitlements: { isPro: true },
+    });
+    expect(screen.queryByText(/weatherFinderPeriodLine/)).toBeNull();
+    expect(screen.queryByText(/weatherFinderInsufficientData/)).toBeNull();
+    // Candidate identity itself is unaffected by the wind line's own absence.
+    expect(screen.getByText("Nearby Site")).toBeInTheDocument();
+  });
+
+  it("missing windDisplay entirely (older direct-card fixture) -> no crash, no wind line, no fallback to currentMetrics/nearbyMetrics.avgWind", () => {
+    renderCard({
+      routePlannerSummary: makeRoutePlanner("move"),
+      comparisonState: makeCandidate(), // no windDisplay field at all
+      entitlements: { isPro: true },
+    });
+    expect(screen.queryByText(/m\/s/)).toBeNull();
+    expect(screen.queryByText(/weatherFinderPeriodLine/)).toBeNull();
+    expect(screen.getByText("Nearby Site")).toBeInTheDocument(); // candidate identity itself unaffected
+  });
+
+  it("Free move (locked): windDisplay present but showCandidate is false -> no wind line, no candidate identity anywhere", () => {
+    renderCard({
+      routePlannerSummary: makeRoutePlanner("move"),
+      comparisonState: { ...makeCandidate(), windDisplay: makeWindDisplay() },
+      entitlements: { isPro: false },
+    });
+    expect(document.body.textContent).not.toContain("Nearby Site");
+    expect(screen.queryByText(/m\/s/)).toBeNull();
+    expect(screen.queryByText(/weatherFinderPeriodLine/)).toBeNull();
+  });
+
+  it("Free consider (locked): same non-exposure as move", () => {
+    renderCard({
+      routePlannerSummary: makeRoutePlanner("consider"),
+      comparisonState: { ...makeCandidate(), windDisplay: makeWindDisplay() },
+      entitlements: { isPro: false },
+    });
+    expect(document.body.textContent).not.toContain("Nearby Site");
+    expect(screen.queryByText(/m\/s/)).toBeNull();
+  });
+
+  it("Free STAY (not locked): the descriptive wind line and candidate identity ARE shown — existing showCandidate gate, no new entitlement check", () => {
+    renderCard({
+      routePlannerSummary: makeRoutePlanner("stay"),
+      comparisonState: { ...makeCandidate(), windDisplay: makeWindDisplay() },
+      entitlements: { isPro: false },
+    });
+    expect(screen.getByText("Nearby Site")).toBeInTheDocument();
+    expect(screen.getByText(/9\.0 m\/s/)).toBeInTheDocument();
+  });
+
+  it("imperial units: converts both sides' mean via the existing convertWind/WIND_UNIT_LABEL contract (kn, not the Finder's mph)", () => {
+    renderCard({
+      routePlannerSummary: makeRoutePlanner("move"),
+      comparisonState: { ...makeCandidate(), windDisplay: makeWindDisplay({ currentMean: 10, candidateMean: 5 }) },
+      entitlements: { isPro: true },
+      units: "imperial",
+    });
+    // 10 * 1.94384 = 19.4384 -> toFixed(1) = "19.4"; 5 * 1.94384 = 9.7192 -> "9.7"
+    const line = screen.getByText(/weatherFinderAvgWind/);
+    expect(line.textContent).toContain("19.4 kn");
+    expect(line.textContent).toContain("9.7 kn");
+  });
+
+  it("default units (metric) is used when no units prop is supplied at all", () => {
+    renderCard({
+      routePlannerSummary: makeRoutePlanner("move"),
+      comparisonState: { ...makeCandidate(), windDisplay: makeWindDisplay() },
+      entitlements: { isPro: true },
+    });
+    expect(screen.getByText(/9\.0 m\/s/)).toBeInTheDocument();
+  });
+
+  it("true-zero mean on both sides displays 0.0, never confused with the insufficient-data key", () => {
+    renderCard({
+      routePlannerSummary: makeRoutePlanner("move"),
+      comparisonState: { ...makeCandidate(), windDisplay: makeWindDisplay({ currentMean: 0, candidateMean: 0 }) },
+      entitlements: { isPro: true },
+    });
+    const line = screen.getByText(/weatherFinderAvgWind/);
+    expect(line.textContent.match(/0\.0 m\/s/g)).toHaveLength(2);
+    expect(line.textContent).not.toContain("weatherFinderInsufficientData");
+  });
+
+  it("does not change canonical title/body/CTA copy or fire any new analytics event", () => {
+    renderCard({
+      routePlannerSummary: makeRoutePlanner("move"),
+      comparisonState: { ...makeCandidate(), windDisplay: makeWindDisplay() },
+      entitlements: { isPro: true },
+    });
+    expect(screen.getByText("routeVerdictMoveTitle")).toBeInTheDocument();
+    const eventNames = trackEvent.mock.calls.map((c) => c[0]);
+    expect(eventNames).not.toContain("decision_wind_compare_viewed");
+    // Only the pre-existing set of events may fire (regression guard —
+    // #516 adds no new CTA/event per the approved prompt).
+    const knownEvents = [
+      "recommendation_viewed",
+      "canonical_recommendation_viewed",
+      "comparison_viewed",
+      "better_nearby_found",
+      "better_location_locked_viewed",
+      "better_location_upgrade_clicked",
+      "homepage_instant_comparison_cta_click",
+    ];
+    for (const name of eventNames) {
+      expect(knownEvents).toContain(name);
     }
   });
 });

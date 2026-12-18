@@ -519,6 +519,14 @@ export const commonTranslations = {
     // Ticket #444 — clarifies the icon-only temperature row's own numeric
     // value (Brochure-only; the homepage canonical card never shows it).
     icTempQualifier: "Average daily high, up to 3 days",
+    // Ticket #516 R1 — InstantComparison's LOCAL (no externalState) path is
+    // Brochure's static marketing demo, whose fixed example dates are never
+    // "today" — reusing weatherFinderPeriodLine's "including today" wording
+    // there was a false, user-visible claim (Jonesy's result-review R1).
+    // This key is used ONLY on that local/demo path; the real homepage
+    // (externalState present) keeps weatherFinderPeriodLine unchanged, since
+    // that IS the real current forecast window there.
+    icWindExamplePeriod: "Example: {n} sample days",
     // Weather Voice card eyebrow label (standalone card, not the verdict card).
     weatherVoiceLabel: "TJALDUR SAYS",
     // Ticket 408 (#408) — Weather Voice optional CTA labels. All five map
@@ -1124,6 +1132,7 @@ export const commonTranslations = {
     icTempDelta: "{diff}°C hlýrra",
     icDistanceLabel: "~{km} km í beinni línu",
     icTempQualifier: "Meðaltal hámarkshita, allt að 3 dagar",
+    icWindExamplePeriod: "Dæmi: {n} dagar",
     // Weather Voice card eyebrow label (standalone card, not the verdict card).
     weatherVoiceLabel: "TJALDUR SEGIR",
     // Ticket 408 (#408) — Weather Voice optional CTA labels. See the EN
