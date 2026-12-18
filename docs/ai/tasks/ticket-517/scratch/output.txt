@@ -1,0 +1,50 @@
+PASS A1 calm control has no warnings any day
+PASS A1 calm control is not hazard-blocked
+PASS A1 calm control recommendation is move (temp/rain advantage alone)
+PASS A2 night (weighted) windMax day0
+PASS A2 day (weighted) windMax day0 equals the raw daily max (18)
+PASS A2 night day0 has NO warning (8.1 < windWarn 14)
+PASS A2 day day0 HAS a high wind warning (18 >= windHigh 18) even though the raw daily max is identical either way
+PASS A2 night is NOT hazard-blocked
+PASS A2 day IS hazard-blocked (candidate-only high-hazard day)
+PASS A2 day blocker mode is 'stay'
+PASS A2 night's own per-row recommendation is move
+PASS A2 day's own per-row recommendation is forced to stay by the blocker, despite the same temp/rain advantage as night
+PASS A2 engine's overall best pick is 'night', not 'day' (identical candidates but for the spike's hour)
+PASS A2 engine's overall verdict is MOVE (driven by the unblocked candidate)
+PASS A3 severe-night weighted windMax (25*0.85)
+PASS A3 severe-night weighted windGust (27*0.85)
+PASS A3 wind tier is 'high' under weighted (21.25 >= 18)
+PASS A3 gust tier is only 'warn' under weighted (22.95 < gustHigh 24) -- the raw gust (27) would be 'high' instead
+PASS A3 the day's OVERALL rank/blocker is unaffected by the gust-tier difference -- wind alone already saturates 'high'
+PASS A3 recommendation is forced to stay regardless (same outcome raw or weighted for THIS case)
+PASS A4 weighted windMax day0 (21.9*0.45, no severity floor engaged)
+PASS A4 weighted windGust day0 (27.9*0.45)
+PASS A4 weighted basis shows ZERO warnings this day (both axes well under threshold after night-weighting)
+PASS A4 candidate is NOT hazard-blocked under the current weighted basis
+PASS A4 current recommendation is move -- no blocker fires at all
+PASS A5 daily-fallback windMax equals the raw daily max directly (22)
+PASS A5 daily-fallback windGust equals the raw daily gust directly (27)
+PASS A5 daily-fallback day0 is already a high warning (no raw/weighted ambiguity when hourly is absent)
+PASS A6 all-null hourly day0 windMax coerced to 0 (matches a true-calm day)
+PASS A6 all-null hourly day0 has no warning
+PASS A7 one NaN hour poisons the entire day's windMax
+PASS A7 NaN-poisoned day shows NO wind warning at all (NaN >= threshold is always false) -- silently looks hazard-free
+PASS A7 that same day's points are nonetheless penalized (low score) by the unrelated scoring path
+PASS A8a candidate-only 2-day window downgrades move to consider (hand-reference reproduction)
+PASS A8b base has an EQUAL 2-day warned window (shared bad weather, different dates) -- the veto does not fire, 'move' stands
+
+=== Section A (real relocationEngine/decideCandidate integration): 35 checks passed ===
+PASS B1 original (weighted) decision for the sub-severe-night fixture is move
+PASS B1 counterfactual (raw-threshold warnings, SAME fixed points) flips the decision to stay via the high-hazard blocker
+PASS B1 counterfactual blocker mode is 'stay' (candidate-only high-hazard day)
+PASS B2 severe-night (25/27) counterfactual produces the SAME blocker/recommendation as the weighted original -- no effect for this case
+
+=== Section B (fixed-score counterfactual, hypothetical-input): 4 checks passed ===
+PASS C1 detectHazardWindow finds the 3-hour raw-hourly hazard streak
+PASS C1 detectHazardWindow classifies a 3-hour streak as 'roughWeather'
+PASS C2 a NaN hourly sample is silently treated as NON-hazardous here (typeof NaN is 'number', but NaN>=threshold is false) -- breaks the streak rather than erroring
+
+=== Section C (detectHazardWindow, raw-hourly narrative-only path): 3 checks passed ===
+
+=== TOTAL: 42 checks passed, 0 failed (script would have thrown and exited non-zero on any mismatch) ===

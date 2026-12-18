@@ -18,6 +18,7 @@ import {
   getStayReasonText,
   getHazardWindowNarrative,
   getRoughWeatherWindowText,
+  getWindCautionIncompleteText,
 } from "../lib/routePlannerNarrative";
 
 // Ticket #436 D3 — same per-day `warnings` the engine already attached to
@@ -955,6 +956,7 @@ export default function RoutePlannerCard({
   }
 
   const bestHazardBlockText = getHazardBlockText(best, t);
+  const bestWindCautionIncompleteText = getWindCautionIncompleteText(best, t);
   const bestStayReasonText = getStayReasonText(best, displayDecisionLower, t);
   const bestEscapeSuggestion = hideDestinationForFree
     ? null
@@ -1231,6 +1233,13 @@ export default function RoutePlannerCard({
             {showNoteNearVerdict && (
               <div className="mt-2">
                 <HazardSourceNote t={t} />
+                {/* Ticket #517 (raw-cautions) — one short, always-visible
+                    (not hover-only) explanation of the two different wind
+                    bases now in play: scoring stays time-weighted, while
+                    wind/gust cautions use the provider's daily maximum. */}
+                <p className="mt-1.5 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
+                  {t("routeWindCautionBasisNote")}
+                </p>
               </div>
             )}
 
@@ -1260,9 +1269,31 @@ export default function RoutePlannerCard({
               </div>
             ) : null}
 
+            {/* Ticket #517 (raw-cautions) — ONE visible, honest reason
+                when incomplete raw wind/gust caution data (base or
+                candidate) may have affected this result. Additive to any
+                other reason text above/below — a data-availability
+                limitation is never hidden behind a stronger blocker's own
+                text. */}
+            {bestWindCautionIncompleteText ? (
+              <div className="mt-2 text-xs font-medium text-amber-700 dark:text-amber-300">
+                {bestWindCautionIncompleteText}
+              </div>
+            ) : null}
+
             {!bestHazardBlockText && bestRoughWeatherWindowText ? (
               <div className={`mt-2 text-xs font-medium ${bestRoughWeatherWindowClass}`}>
                 {bestRoughWeatherWindowText}
+              </div>
+            ) : null}
+
+            {/* Ticket #517 (raw-cautions) — the daily-max caution above and
+                the hourly-duration narrative below now both commonly
+                appear together (wind/gust cautions are raw too); one short
+                clarifier that they describe different time windows. */}
+            {!bestHazardBlockText && bestRoughWeatherWindowText && shownHazardWindowNarrative ? (
+              <div className="mt-1 text-[11px] text-slate-500 dark:text-slate-400">
+                {t("routeWindCautionBasisDistinction")}
               </div>
             ) : null}
 

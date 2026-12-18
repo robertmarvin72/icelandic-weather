@@ -191,6 +191,17 @@ export const routePlannerTranslations = {
     routeHazardBlockerConsider: "A rough-weather day weakens this recommendation.",
     routeHazardBlockerShort: "Weather risk lowered this result.",
 
+    // Ticket #517 (raw-cautions) — wind/gust cautions now use the
+    // provider's own daily maximum (separate from the time-weighted
+    // scoring input); these three keys communicate that basis and its
+    // consequence when it affects the shown result.
+    routeWindCautionIncomplete:
+      "We don't have complete daily wind/gust data for this comparison, so a move isn't recommended.",
+    routeWindCautionBasisNote:
+      "Wind and gust cautions use the provider's daily maximum. Scoring is time-weighted for comfort and can differ — a good score can still be blocked by a caution.",
+    routeWindCautionBasisDistinction:
+      "The daily-max caution above and the hourly note below describe different time windows.",
+
     routeRoughWeatherWindowSingle: "⚠ Rough weather may affect {date}.",
     routeRoughWeatherWindowRange: "⚠ Rough weather window: {start} → {end} ({days} days).",
 
@@ -300,6 +311,14 @@ export const routePlannerTranslations = {
     // better option" without a weather qualifier.
     decisionConsiderLockedBody:
       "Weather may be a little better nearby, but not enough to recommend moving — worth comparing or keeping an eye on it.",
+    // Ticket #517 (raw-cautions) — the generic "not enough benefit" body
+    // above is MISLEADING when the real reason a move isn't recommended is
+    // missing wind/gust caution data, not a small difference. Used instead
+    // of decisionConsiderLockedBody/decisionConsiderBodyWindowAware
+    // whenever routePlannerSummary reports windCautionIncomplete, for both
+    // Free and Pro (no candidate name — safe for both tiers).
+    decisionConsiderBodyDataGap:
+      "We don't have complete daily wind/gust data for this comparison, so we can't confirm a move is worthwhile.",
     // move: canonical tone supports asserting a better spot exists.
     decisionLockedCta: "See why moving is recommended (Pro)",
     // consider: must stay hedged — compare/monitor wording, never a claim
@@ -563,6 +582,13 @@ export const routePlannerTranslations = {
     routeHazardBlockerConsider: "Dagur með slæmu veðri veikir þessa ráðleggingu.",
     routeHazardBlockerShort: "Veðuráhætta dró úr niðurstöðunni.",
 
+    routeWindCautionIncomplete:
+      "Vantar fullnægjandi vind-/hviðugögn fyrir þennan samanburð, svo ekki er mælt með flutningi.",
+    routeWindCautionBasisNote:
+      "Vind- og hviðuaðgát notar hæsta dagsgildi frá veitanda. Stigagjöf er tímavegin fyrir þægindi og getur verið önnur — góð stigagjöf getur samt verið stöðvuð af aðgát.",
+    routeWindCautionBasisDistinction:
+      "Dagshámarks-aðgátin hér fyrir ofan og klukkustundamerkið hér fyrir neðan lýsa ólíkum tímabilum.",
+
     routeRoughWeatherWindowSingle: "⚠ Slæmt veður gæti haft áhrif {date}.",
     routeRoughWeatherWindowRange:
       "⚠ Slæmt veður gæti verið framundan: {start} → {end} ({days} dagar).",
@@ -653,6 +679,8 @@ export const routePlannerTranslations = {
       "Betra veður er líklegt í nágrenninu — mælt er með að færa sig næstu daga.",
     decisionConsiderLockedBody:
       "Veðrið gæti verið aðeins betra í nágrenninu, en ekki nóg til að mæla með að færa sig — vert að bera saman eða fylgjast með.",
+    decisionConsiderBodyDataGap:
+      "Okkur vantar fullnægjandi vind-/hviðugögn fyrir þennan samanburð, svo við getum ekki staðfest að flutningur borgi sig.",
     // move: canonical tónn leyfir að fullyrða að betri staður sé til.
     decisionLockedCta: "Sjá af hverju mælt er með að færa sig (Pro)",
     // consider: verður að vera hedged — aldrei "fannst"/staðreynd um betri stað.

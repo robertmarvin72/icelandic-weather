@@ -194,6 +194,43 @@ describe("HomeDecisionCard — consider branch (hedged)", () => {
   });
 });
 
+// Ticket #517 (raw-cautions): the generic "not enough benefit" consider
+// body is misleading when the real reason is incomplete wind/gust data,
+// not a small score difference.
+describe("HomeDecisionCard — #517 consider branch: windCautionIncomplete data-gap body", () => {
+  beforeEach(() => vi.clearAllMocks());
+
+  it("Free: uses the shared data-gap body instead of decisionConsiderLockedBody when windCautionIncomplete is true", () => {
+    renderCard({
+      routePlannerSummary: { ...makeRoutePlanner("consider"), windCautionIncomplete: true },
+      comparisonState: makeCandidate(),
+      entitlements: { isPro: false },
+    });
+    expect(screen.getByText("decisionConsiderBodyDataGap")).toBeDefined();
+    expect(screen.queryByText("decisionConsiderLockedBody")).toBeNull();
+  });
+
+  it("Pro: uses the shared data-gap body instead of decisionConsiderBodyWindowAware when windCautionIncomplete is true", () => {
+    renderCard({
+      routePlannerSummary: { ...makeRoutePlanner("consider"), windCautionIncomplete: true },
+      comparisonState: makeCandidate(),
+      entitlements: { isPro: true },
+    });
+    expect(screen.getByText("decisionConsiderBodyDataGap")).toBeDefined();
+    expect(screen.queryByText("decisionConsiderBodyWindowAware")).toBeNull();
+  });
+
+  it("falls back to the original bodies when windCautionIncomplete is false/absent (no regression)", () => {
+    renderCard({
+      routePlannerSummary: makeRoutePlanner("consider"),
+      comparisonState: makeCandidate(),
+      entitlements: { isPro: false },
+    });
+    expect(screen.getByText("decisionConsiderLockedBody")).toBeDefined();
+    expect(screen.queryByText("decisionConsiderBodyDataGap")).toBeNull();
+  });
+});
+
 describe("HomeDecisionCard — no-candidate branch", () => {
   beforeEach(() => vi.clearAllMocks());
 

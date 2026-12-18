@@ -24,6 +24,13 @@ export function deriveRoutePlannerSummary({
     ? (Array.isArray(sites) ? sites : []).find((s) => s?.id === best?.siteId) || best?.site || null
     : null;
 
+  // Ticket #517 (raw-cautions) — propagated so the canonical homepage
+  // summary and supporting details can communicate the limitation when it
+  // affects the selected result. Read directly from the engine's own
+  // `best` row (relocationEngine already lifts this to its top level too);
+  // never recomputed here.
+  const windCautionIncomplete = !!(best?.windCautionIncomplete ?? result?.windCautionIncomplete);
+
   const summary = {
     ready: !!result,
     verdict: decisionLower,
@@ -31,6 +38,7 @@ export function deriveRoutePlannerSummary({
     isPro,
     radiusKm: effectiveRadiusKm,
     windowDays: effectiveWindowDays,
+    windCautionIncomplete,
     candidate: candidateSite
       ? {
           id: candidateSite?.id || best?.siteId || null,

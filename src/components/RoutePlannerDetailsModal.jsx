@@ -494,6 +494,13 @@ export default function RoutePlannerDetailsModal({
                 told not to render its own, so there is never a duplicate. */}
             <div className="mt-3">
               <HazardSourceNote t={t} className="mb-3" />
+              {/* Ticket #517 (raw-cautions) — same short, always-visible
+                  explanation as the card's own summary: scoring stays
+                  time-weighted, wind/gust cautions use the provider's
+                  daily maximum. */}
+              <p className="mb-3 -mt-1.5 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
+                {t?.("routeWindCautionBasisNote")}
+              </p>
               <RouteCompareTable
                 t={t}
                 lang={lang}

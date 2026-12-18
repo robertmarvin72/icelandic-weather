@@ -91,6 +91,19 @@ export function buildRouteNarrative({
   return parts.filter(Boolean);
 }
 
+// Ticket #517 (raw-cautions) — ONE visible, honest reason when the
+// selected candidate's recommendation may have been affected by
+// incomplete raw wind/gust caution data (base OR candidate window). This
+// is a data-availability limitation, never a weather-severity claim — the
+// text must not read as "calm"/"low risk".
+export function getWindCautionIncompleteText(candidateRow, t) {
+  if (!candidateRow?.windCautionIncomplete) return null;
+  return (
+    t("routeWindCautionIncomplete") ||
+    "Vantar fullnægjandi vind-/hviðugögn fyrir þetta tímabil, svo flutningsráðlegging er ekki gefin."
+  );
+}
+
 export function getRoughWeatherWindowText(candidateRow, t, formatDate, interpolate) {
   const rw = candidateRow?.roughWeatherWindow;
   if (!rw?.hasWindow || !rw?.startDate || !rw?.endDate) return null;

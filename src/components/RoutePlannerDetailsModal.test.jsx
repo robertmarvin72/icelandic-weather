@@ -85,6 +85,19 @@ describe("RoutePlannerDetailsModal — single HazardSourceNote (F2)", () => {
   });
 });
 
+// Ticket #517 (raw-cautions) — the same short scoring-vs-caution basis
+// explanation as RoutePlannerCard's own, shown once, right after the
+// modal's single HazardSourceNote, before RouteCompareTable.
+describe("RoutePlannerDetailsModal — #517 raw wind caution basis note", () => {
+  it("renders once, right after HazardSourceNote, before the day-by-day table", () => {
+    render(<RoutePlannerDetailsModal open candidate={candidate()} t={t} lang="en" onClose={vi.fn()} />);
+    expect(screen.getAllByText(t("routeWindCautionBasisNote"))).toHaveLength(1);
+
+    fireEvent.click(screen.getByText(t("routeDetailsShowAdvanced")));
+    expect(screen.getAllByText(t("routeWindCautionBasisNote"))).toHaveLength(1); // still exactly one after opening the advanced table
+  });
+});
+
 describe("RoutePlannerDetailsModal — routeRisk uses the Car icon, never a site-caution icon", () => {
   it("HIGH route risk: Car icon renders in the route-risk block", () => {
     // The modal renders via createPortal(..., document.body), so icon

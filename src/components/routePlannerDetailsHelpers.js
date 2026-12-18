@@ -171,11 +171,18 @@ export function getWarningTypeLabel(type, t) {
   }
 }
 
+// Ticket #517 (raw-cautions) — wind/gust warning values are now the raw
+// provider daily maximum (m/s); explicit units distinguish this from the
+// unitless penalty-point tables elsewhere. Rain/temp warnings keep their
+// existing unitless title (out of this ticket's scope).
+const WARNING_VALUE_UNIT = { wind: "m/s", gust: "m/s" };
+
 export function getWarningBadges(warnings, t) {
   if (!Array.isArray(warnings) || warnings.length === 0) return [];
 
   return warnings.map((warning, idx) => {
     const label = getWarningTypeLabel(warning.type, t);
+    const unit = WARNING_VALUE_UNIT[warning.type];
 
     return {
       key: `${warning.type}_${idx}`,
@@ -187,7 +194,7 @@ export function getWarningBadges(warnings, t) {
         warning.level === "high"
           ? "bg-rose-100 text-rose-800 dark:bg-rose-950/40 dark:text-rose-200"
           : "bg-amber-100 text-amber-800 dark:bg-amber-950/40 dark:text-amber-200",
-      title: `${label}: ${fmt(warning.value, 0)}`,
+      title: `${label}: ${fmt(warning.value, 0)}${unit ? ` ${unit}` : ""}`,
     };
   });
 }

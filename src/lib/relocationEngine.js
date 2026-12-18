@@ -71,6 +71,61 @@ function sliceWindow(scoredDays, startDateISO, days) {
   return slice;
 }
 
+// Ticket #517 (raw-cautions) — data boundary. Validates ONE raw provider
+// daily value: typeof number, finite, >= 0. A genuine 0 is valid;
+// null/undefined/string/boolean/NaN/Infinity/negative are not.
+function isValidRawCautionValue(v) {
+  return typeof v === "number" && Number.isFinite(v) && v >= 0;
+}
+
+// Builds a Map(dateKey -> {windMaxRaw, windGustRaw}) from the RAW
+// `daily.windspeed_10m_max`/`daily.windgusts_10m_max` fields, keyed by the
+// exact `daily.time` date — entirely independent of
+// normalizeDailyToScoreInput's own weighted windMax/windGust (scoring
+// input, untouched). A date that appears more than once in `daily.time` is
+// ambiguous and is excluded from the map entirely (unavailable), never
+// positionally substituted or resolved by first/last occurrence. Never
+// derives a day's maximum from partial hourly data and never falls back to
+// the weighted value.
+function buildRawCautionByDate(daily) {
+  const times = Array.isArray(daily?.time) ? daily.time : [];
+  const winds = Array.isArray(daily?.windspeed_10m_max) ? daily.windspeed_10m_max : [];
+  const gusts = Array.isArray(daily?.windgusts_10m_max) ? daily.windgusts_10m_max : [];
+
+  const seenCount = new Map();
+  const firstValue = new Map();
+
+  for (let i = 0; i < times.length; i++) {
+    const dateKey = String(times[i] ?? "").slice(0, 10);
+    if (!dateKey) continue;
+    seenCount.set(dateKey, (seenCount.get(dateKey) || 0) + 1);
+    if (!firstValue.has(dateKey)) {
+      firstValue.set(dateKey, {
+        windMaxRaw: isValidRawCautionValue(winds[i]) ? winds[i] : null,
+        windGustRaw: isValidRawCautionValue(gusts[i]) ? gusts[i] : null,
+      });
+    }
+  }
+
+  const map = new Map();
+  for (const [dateKey, count] of seenCount) {
+    if (count > 1) continue; // ambiguous duplicate date -> unavailable
+    map.set(dateKey, firstValue.get(dateKey));
+  }
+  return map;
+}
+
+// Window-level raw wind/gust-caution completeness: requires BOTH axes
+// valid for EVERY one of the `requiredDays` requested days — not merely
+// the (possibly shorter) rows `sliceWindow` happened to return. This is
+// caution-data AVAILABILITY, never a weather-severity or confidence score.
+function isWindowCautionComplete(windowDays, requiredDays) {
+  if (!Array.isArray(windowDays) || windowDays.length !== requiredDays) return false;
+  return windowDays.every(
+    (d) => isValidRawCautionValue(d?.windMaxRaw) && isValidRawCautionValue(d?.windGustRaw)
+  );
+}
+
 function weightedAvg(values, weights) {
   let num = 0;
   let den = 0;
@@ -166,8 +221,15 @@ function computeDayWarnings(d, cfg) {
   const hz = cfg?.hazards || {};
   const out = [];
 
-  const wind = typeof d?.windMax === "number" ? d.windMax : null;
-  const gust = typeof d?.windGust === "number" ? d.windGust : null;
+  // Ticket #517 (raw-cautions) — wind/gust axes now read the validated
+  // RAW provider daily maxima (windMaxRaw/windGustRaw, attached AFTER
+  // scoring by buildRawCautionByDate below), never the legacy weighted
+  // windMax/windGust scoring input. rain/temp axes are unchanged. A strict
+  // finite check (not just typeof) means an invalid/NaN raw value can
+  // never silently pass as a number here — windMaxRaw/windGustRaw are
+  // already null-or-finite by construction, but this stays defensive.
+  const wind = typeof d?.windMaxRaw === "number" && Number.isFinite(d.windMaxRaw) ? d.windMaxRaw : null;
+  const gust = typeof d?.windGustRaw === "number" && Number.isFinite(d.windGustRaw) ? d.windGustRaw : null;
   const rain = typeof d?.rain === "number" ? d.rain : null;
 
   // NOTE: relocationEngine day objects currently have tmax, but not tmin.
@@ -224,8 +286,15 @@ function pickExplainDay(d, cfg) {
 
     tmax: d?.tmax ?? null,
     rain: d?.rain ?? null,
+    // Legacy weighted scoring input — UNCHANGED, still what scored points above.
     windMax: d?.windMax ?? null,
     windGust: d?.windGust ?? null,
+    // Ticket #517 (raw-cautions) — the SEPARATE, validated raw provider
+    // daily maxima the new warnings below are actually computed from.
+    // null means unavailable for this exact date, never a silent fallback
+    // to windMax/windGust above.
+    windMaxRaw: typeof d?.windMaxRaw === "number" ? d.windMaxRaw : null,
+    windGustRaw: typeof d?.windGustRaw === "number" ? d.windGustRaw : null,
 
     season: d?.season ?? null,
 
@@ -475,10 +544,19 @@ export function getCandidateHazardBlocker(windowDays, badDayScoreThreshold = 4.5
   };
 }
 
-export function decideCandidate({ windowDays, deltaVsBase, distanceKm }) {
+// Ticket #517 (raw-cautions) — `windCautionIncomplete` defaults to `false`
+// for direct/legacy calls (old hand fixtures that never set it are treated
+// as complete, preserving their existing expected branches); the real
+// engine (relocationEngine above) ALWAYS computes and passes an explicit
+// true/false value, never omits it.
+export function decideCandidate({ windowDays, deltaVsBase, distanceKm, windCautionIncomplete = false }) {
   const counts = getDayCounts(windowDays, 0.75);
   const requiredDelta = requiredDeltaForDistance(distanceKm);
-  const hazardImproved = hasHazardImprovement(windowDays);
+  // Unknown/incomplete caution data must never manufacture an "improvement"
+  // by comparing a known warning against an incomplete base/candidate
+  // window — forced false here rather than trusting whatever
+  // hasHazardImprovement would otherwise compute from a partial warning set.
+  const hazardImproved = windCautionIncomplete ? false : hasHazardImprovement(windowDays);
   const hazardBlocker = getCandidateHazardBlocker(windowDays, 4.5);
   const roughWeatherWindow = getRoughWeatherWindow(windowDays);
 
@@ -574,6 +652,21 @@ export function decideCandidate({ windowDays, deltaVsBase, distanceKm }) {
     }
   }
 
+  // Ticket #517 (raw-cautions) — conservative missing-data cap, applied
+  // LAST, after every existing blocker/veto above: incomplete raw wind/
+  // gust caution data (base OR candidate) must never allow a final MOVE.
+  // An existing STAY is retained as-is (nothing to cap); an existing
+  // "consider" is already capped enough. Reuses the exact same
+  // "consider"/routeAggregateSlight constants every other downgrade above
+  // already uses — never a new aggregate type — so recommendationRank
+  // below is computed from the truly final, capped recommendation and
+  // unknown data can never remain ranked as MOVE internally.
+  if (windCautionIncomplete && recommendation === "move") {
+    recommendation = "consider";
+    aggregateType = "slight";
+    aggregateKey = "routeAggregateSlight";
+  }
+
   const recommendationRank =
     recommendation === "move"
       ? 3
@@ -602,6 +695,8 @@ export function decideCandidate({ windowDays, deltaVsBase, distanceKm }) {
     candidateHasBadScoreDay: hazardBlocker.candidateHasBadScoreDay,
     baseHasSameOrWorseBadScoreSameDay: hazardBlocker.baseHasSameOrWorseBadScoreSameDay,
     candidateOnlyBadScoreDay: hazardBlocker.candidateOnlyBadScoreDay,
+
+    windCautionIncomplete,
   };
 }
 
@@ -638,8 +733,23 @@ export function relocationEngine(input) {
     const daysWithShelter = normalized.map((d) => ({ ...d, shelter }));
 
     const scored = scoreDaysWithRainStreak(daysWithShelter, { wetThresholdMm: cfg.wetThresholdMm });
-    const windowDays = sliceWindow(scored, startDateISO, days);
+
+    // Ticket #517 (raw-cautions) — attach the validated raw daily wind/gust
+    // caution fields AFTER scoring, aligned by exact date. normalizeDaily
+    // ToScoreInput/scoreDaysWithRainStreak/aggregateSiteWindow above never
+    // see these fields; the legacy windMax/windGust (weighted scoring
+    // input) on `scored` are untouched.
+    const rawCautionByDate = buildRawCautionByDate(daily);
+    const scoredWithRawCaution = scored.map((d) => {
+      const dateKey = String(d?.date ?? "").slice(0, 10);
+      const rc = rawCautionByDate.get(dateKey);
+      return { ...d, windMaxRaw: rc ? rc.windMaxRaw : null, windGustRaw: rc ? rc.windGustRaw : null };
+    });
+
+    const windowDays = sliceWindow(scoredWithRawCaution, startDateISO, days);
     if (!windowDays) return null;
+
+    const windCautionComplete = isWindowCautionComplete(windowDays, days);
 
     const hazardWindow = detectHazardWindow({
       hourly,
@@ -657,6 +767,7 @@ export function relocationEngine(input) {
       windowDays,
       shelter,
       hazardWindow,
+      windCautionComplete,
     };
   }
 
@@ -741,10 +852,18 @@ export function relocationEngine(input) {
       (d) => Array.isArray(d?.warnings) && d.warnings.some((w) => w?.level === "warn")
     );
 
+    // Ticket #517 (raw-cautions) — window-level completeness, BOTH sides:
+    // if either the base's OR this candidate's requested wind/gust-caution
+    // window is incomplete, the conservative no-MOVE cap below applies.
+    // The production engine ALWAYS computes and passes this explicitly —
+    // never inferred/omitted.
+    const windCautionIncomplete = !baseScore?.windCautionComplete || !sc.windCautionComplete;
+
     const decision = decideCandidate({
       windowDays: windowDaysExplained,
       deltaVsBase,
       distanceKm: d,
+      windCautionIncomplete,
     });
 
     const row = {
@@ -784,6 +903,12 @@ export function relocationEngine(input) {
       aggregateType: decision.aggregateType,
       aggregateKey: decision.aggregateKey,
       recommendationRank: decision.recommendationRank,
+
+      // Ticket #517 (raw-cautions) — propagated so UI/summary can
+      // communicate the limitation when it affects the selected result.
+      windCautionIncomplete,
+      baseWindCautionComplete: !!baseScore?.windCautionComplete,
+      candidateWindCautionComplete: !!sc.windCautionComplete,
     };
 
     ranked.push(row);
@@ -815,6 +940,10 @@ export function relocationEngine(input) {
       recommendation: row.recommendation,
       aggregateType: row.aggregateType,
       aggregateKey: row.aggregateKey,
+
+      windCautionIncomplete: row.windCautionIncomplete,
+      baseWindCautionComplete: row.baseWindCautionComplete,
+      candidateWindCautionComplete: row.candidateWindCautionComplete,
     };
   }
 
@@ -875,6 +1004,14 @@ export function relocationEngine(input) {
     hazardImproved: !!best?.hazardImproved,
     hazardWindow: best?.hazardWindow ?? null,
 
+    // Ticket #517 (raw-cautions) — true whenever the SELECTED (best)
+    // result's recommendation may have been affected by incomplete raw
+    // wind/gust caution data on the base or that candidate's requested
+    // window. Surfaced at the top level (same pattern as hazardImproved/
+    // hazardWindow above, both also lifted from `best`) so
+    // deriveRoutePlannerSummary/UI don't need to reach into `ranked`.
+    windCautionIncomplete: !!best?.windCautionIncomplete,
+
     ranked,
 
     explain: {
@@ -884,6 +1021,7 @@ export function relocationEngine(input) {
         totalRaw: baseTotalRaw,
         worstDay: baseScore?.worstDay ?? 0,
         hazardWindow: baseScore?.hazardWindow ?? null,
+        windCautionComplete: !!baseScore?.windCautionComplete,
         windowDays: (baseScore?.windowDays || []).map((d) => pickExplainDay(d, cfg)),
       },
       candidates: explainCandidates,

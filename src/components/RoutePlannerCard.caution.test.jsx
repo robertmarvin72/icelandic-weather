@@ -345,3 +345,81 @@ describe("RoutePlannerCard — contextual route-risk badge labels (F-D, correcti
     expect(screen.getByRole("button", { name: "Áhætta á leið: Miðlungs" })).toBeInTheDocument();
   });
 });
+
+// Ticket #517 (raw-cautions): three additive UI elements — the short
+// scoring-vs-caution basis note (sibling of HazardSourceNote), the
+// windCautionIncomplete data-gap reason line, and the basis-distinction
+// note between the raw-caution rough-window text and the raw-hourly
+// hazard-window narrative.
+describe("RoutePlannerCard — #517 raw wind caution basis note / data-gap reason / basis distinction", () => {
+  it("basis note renders as a sibling of HazardSourceNote whenever showNoteNearVerdict is true (no alternatives, routeRisk HIGH)", () => {
+    // Same fixture as the D1 "HIGH route risk only, no alternatives" test:
+    // with no top3 candidates, the alt-section note never fires, so the
+    // verdict-block note (and its new basis-note sibling) is the one shown.
+    setUp({ top3: [], best: null, decisionLower: "stay", routeRiskData: { routeRisk: "HIGH" } });
+    expandVerdict();
+    expect(screen.getAllByText(translations.en.hazardSourceNoteHeading)).toHaveLength(1);
+    expect(screen.getByText(translations.en.routeWindCautionBasisNote)).toBeInTheDocument();
+  });
+
+  it("no basis note when showNoteNearVerdict is false (no indicator at all)", () => {
+    const c = candidate({ hasHighWarning: false, hasWarning: false });
+    setUp({ top3: [c], best: c, decisionLower: "move", routeRiskData: { routeRisk: "LOW" } });
+    expandVerdict();
+    expect(screen.queryByText(translations.en.routeWindCautionBasisNote)).toBeNull();
+  });
+
+  it("windCautionIncomplete renders the data-gap reason line additively alongside a hazard-block reason", () => {
+    const c = candidate({
+      hazardBlocked: true,
+      hazardBlockMode: "stay",
+      windCautionIncomplete: true,
+    });
+    setUp({ top3: [c], best: c, decisionLower: "stay", routeRiskData: null, isPro: true });
+    expandVerdict();
+    expect(screen.getByText(translations.en.routeHazardBlockerStay)).toBeInTheDocument();
+    expect(screen.getByText(translations.en.routeWindCautionIncomplete)).toBeInTheDocument();
+  });
+
+  it("no data-gap reason line when windCautionIncomplete is false/absent", () => {
+    const c = candidate();
+    setUp({ top3: [c], best: c, decisionLower: "move", routeRiskData: null, isPro: true });
+    expandVerdict();
+    expect(screen.queryByText(translations.en.routeWindCautionIncomplete)).toBeNull();
+  });
+
+  it("basis-distinction note appears only when the rough-window (raw-caution) text and the raw-hourly hazard-window narrative are BOTH shown, and no hazard blocker is present", () => {
+    const c = candidate({
+      hazardBlocked: false,
+      roughWeatherWindow: { hasWindow: true, startDate: "2026-10-20", endDate: "2026-10-21", dayCount: 2 },
+      hazardWindow: { type: "roughWeather" },
+    });
+    setUp({ top3: [c], best: c, decisionLower: "consider", routeRiskData: null, isPro: true });
+    expandVerdict();
+    expect(screen.getByText(/2 days/)).toBeInTheDocument(); // interpolated rough-window text rendered
+    expect(screen.getByText(translations.en.routeWindCautionBasisDistinction)).toBeInTheDocument();
+  });
+
+  it("no basis-distinction note when only the rough-window text is shown (no hazard-window narrative)", () => {
+    const c = candidate({
+      hazardBlocked: false,
+      roughWeatherWindow: { hasWindow: true, startDate: "2026-10-20", endDate: "2026-10-21", dayCount: 2 },
+    });
+    setUp({ top3: [c], best: c, decisionLower: "consider", routeRiskData: null, isPro: true });
+    expandVerdict();
+    expect(screen.queryByText(translations.en.routeWindCautionBasisDistinction)).toBeNull();
+  });
+
+  it("no basis-distinction note when a hazard blocker text is present instead (hazard blocker takes precedence over the rough-window branch entirely)", () => {
+    const c = candidate({
+      hazardBlocked: true,
+      hazardBlockMode: "stay",
+      roughWeatherWindow: { hasWindow: true, startDate: "2026-10-20", endDate: "2026-10-21", dayCount: 2 },
+      hazardWindow: { type: "roughWeather" },
+    });
+    setUp({ top3: [c], best: c, decisionLower: "stay", routeRiskData: null, isPro: true });
+    expandVerdict();
+    expect(screen.getByText(translations.en.routeHazardBlockerStay)).toBeInTheDocument();
+    expect(screen.queryByText(translations.en.routeWindCautionBasisDistinction)).toBeNull();
+  });
+});

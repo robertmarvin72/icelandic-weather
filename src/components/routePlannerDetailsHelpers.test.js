@@ -41,7 +41,17 @@ describe("getWarningBadges", () => {
   it("uses getWarningTypeLabel for the label and includes it in the title", () => {
     const badges = getWarningBadges([{ type: "gust", level: "high", value: 25 }], t);
     expect(badges[0].label).toBe(getWarningTypeLabel("gust", t));
-    expect(badges[0].title).toBe(`${getWarningTypeLabel("gust", t)}: 25`);
+    // Ticket #517 (raw-cautions) — wind/gust values are now the raw daily
+    // maximum (m/s); the title states explicit units.
+    expect(badges[0].title).toBe(`${getWarningTypeLabel("gust", t)}: 25 m/s`);
+  });
+
+  it("wind warnings also get explicit m/s units; rain/temp warnings do not (out of this ticket's scope)", () => {
+    const [wind] = getWarningBadges([{ type: "wind", level: "high", value: 20 }], t);
+    expect(wind.title).toBe(`${getWarningTypeLabel("wind", t)}: 20 m/s`);
+
+    const [rain] = getWarningBadges([{ type: "rain", level: "warn", value: 13 }], t);
+    expect(rain.title).toBe(`${getWarningTypeLabel("rain", t)}: 13`);
   });
 
   it("gives high and warn distinct className tones", () => {

@@ -110,16 +110,25 @@ export default function HomeDecisionCard({
 
     if (verdict === "consider") {
       const meta = getRouteVerdictMeta(verdict);
+      // Ticket #517 (raw-cautions) — the generic "not enough benefit" body
+      // below is misleading when the real reason a move isn't recommended
+      // is incomplete wind/gust caution data, not a small score
+      // difference. One shared, candidate-name-free body (safe for both
+      // Free and Pro) replaces it whenever the engine reports this.
+      const dataGap = !!routePlannerSummary?.windCautionIncomplete;
       return {
         tone: "consider",
         title: t(meta.titleKey),
-        body: isPro
-          ? (
-              t("decisionConsiderBodyWindowAware") ||
-              "Weather conditions may be slightly better at {site} over the next few days, but not enough for us to recommend moving — worth comparing."
-            ).replace("{site}", candidateName)
-          : t("decisionConsiderLockedBody") ||
-            "Weather may be a little better nearby, but not enough to recommend moving — worth comparing or keeping an eye on it.",
+        body: dataGap
+          ? t("decisionConsiderBodyDataGap") ||
+            "We don't have complete daily wind/gust data for this comparison, so we can't confirm a move is worthwhile."
+          : isPro
+            ? (
+                t("decisionConsiderBodyWindowAware") ||
+                "Weather conditions may be slightly better at {site} over the next few days, but not enough for us to recommend moving — worth comparing."
+              ).replace("{site}", candidateName)
+            : t("decisionConsiderLockedBody") ||
+              "Weather may be a little better nearby, but not enough to recommend moving — worth comparing or keeping an eye on it.",
         painLine: t("routePainConsiderBody"),
         badge: t("decisionConsiderStrengthBadge") || "Worth a look",
         locked: !isPro,

@@ -131,16 +131,23 @@ quantities. Preserve these boundaries established in #461:
   row (name + reason + period, no rank/score/wind number), capped by the
   same existing Free/Pro result limit. Preserve its current unit conversion
   when editing copy.
+- Route Planner campsite cautions (#517) now read validated raw provider
+  daily maxima `windMaxRaw`/`windGustRaw`, attached after scoring by exact
+  date. `computeDayWarnings` uses these fields with unchanged thresholds;
+  legacy weighted `windMax`/`windGust` still drive scoring, so good points can
+  coexist with raw-high caution and a blocked move. Never restore weighted
+  caution input or raw-to-weighted fallback to make the surfaces agree.
 - Display corrections do not authorize scoring, ranking, candidate-selection,
-  stay/move/consider or safety-trigger changes. #461 explicitly approved the
-  table/voice input changes above; it did not migrate canonical decisions or
-  Route Planner. Table/voice and weighted decisions can still disagree.
+  stay/move/consider or safety-trigger changes. #461 approved the table/voice
+  changes; #517 separately approved raw planner cautions and the missing-data
+  cap below. Canonical comparison metrics remain on their existing basis.
   Show concrete effects and get separate owner approval before changing a
   decision/trigger basis. Do not silently synchronize these consumers.
 
-Deferred work is tracked in #516 (comparison display contract, linked #442),
-#517 (Route Planner wind/warning impact) and #518 (normalizer/Finder ranking
-missing-data policy — part A, the hourly normalizer, remains unaddressed).
+#516 shipped the separate comparison wind display contract (linked #442);
+#517 shipped the raw planner-caution basis and missing-data cap below.
+Deferred #518 part A (hourly normalizer missing-data policy) remains
+unaddressed, independently of these display/caution fixes.
 #518 also shipped a bounded Calmest-only fix: Calmest no longer ranks a site
 on zero-coerced missing wind/gust (see above). Warmest/Driest still use the
 same `computeMetrics`/`toNum` zero-default behavior as before and are NOT
@@ -214,6 +221,17 @@ Surfaces that show a stay/move/consider recommendation must read the canonical _
 - Pro feature — multi-day weather-based site relocation
 - Core logic in `src/lib/relocationEngine.js` and `relocationService.js`
 - Narrative generation in `routePlannerNarrative.js`
+- Wind/gust caution data is distinct from scoring (#517): raw daily maxima
+  attached post-score by exact date, unchanged caution thresholds. If either
+  base or candidate lacks valid wind/gust for the whole requested window,
+  `windCautionIncomplete` disables hazard-improvement claims and caps a final
+  MOVE to CONSIDER; existing STAY/strong known blockers remain. Unknown is
+  never calm or LOW. Preserve the propagated reason in summary/details and
+  the explanation of good weighted points versus raw-high caution.
+- `detectHazardWindow` remains raw-hourly duration/narrative only; `routeRisk`
+  remains a separate raw-daily route-point assessment. Neither is the same
+  as the planner's warning-based rough-weather window. Don't merge them or
+  change scoring/normalization to make their outputs match.
 - On the homepage, `RoutePlannerCard` is a supporting-detail surface, not a second primary verdict/conversion surface — it must not show a competing stay/move/consider verdict or Upgrade CTA by default alongside `HomeDecisionCard`. Full verdict/paywall detail is behind a user-opened "Sjá nánar" (see details) disclosure, default collapsed. Internal Route Planner logic (`useRoutePlanner`, `deriveRoutePlannerSummary`, radius/window, entitlement, Free preview, candidate/scoring) is unaffected by this — it's a presentation-only change.
 
 ### Route Weather
