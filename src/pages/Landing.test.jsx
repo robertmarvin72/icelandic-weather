@@ -1,8 +1,9 @@
 import React from "react";
 import { describe, it, expect, beforeAll } from "vitest";
-import { render, screen, within } from "@testing-library/react";
+import { render, screen, within, fireEvent } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import Landing from "./Landing";
+import { landingTranslations } from "../i18n/translations.landing";
 
 // jsdom has no IntersectionObserver — needed by framer-motion's whileInView
 // sections on this page. Minimal stub, test-environment only.
@@ -66,5 +67,26 @@ describe("Landing — hero page CTAs point at canonical eltumvedrid.is (not camp
     expect(nav.getByText("How it works").getAttribute("href")).toBe("#how-it-works");
     expect(nav.getByText("Why").getAttribute("href")).toBe("#why-campcast");
     expect(nav.getByText("Screenshots").getAttribute("href")).toBe("#screenshots");
+  });
+});
+
+// Ticket #462 — the "Move" hero advisor mock's risk line (landingAdvisorMoveExtra)
+// used to read "stormy period"/"stormaskeið". Confirms the new bilingual
+// wording actually renders in this illustrative hero context, in both
+// languages via the page's own language toggle.
+describe("Landing — hero 'Move' advisor mock risk line (Ticket 462 wording)", () => {
+  it("EN (default): shows the new 'rough weather' wording, not the old 'storm period' text", () => {
+    renderLanding();
+    // Variant 3 ("Move") renders twice on the page: the hero mock and the
+    // matching screenshot card further down, both with this same risk line.
+    expect(screen.getAllByText(landingTranslations.en.landingAdvisorMoveExtra).length).toBeGreaterThan(0);
+    expect(screen.queryByText(/storm period/i)).toBeNull();
+  });
+
+  it("IS (after toggling language): shows the new wording, not the old 'stormaskeið' text", () => {
+    renderLanding();
+    fireEvent.click(screen.getAllByText("IS")[0]);
+    expect(screen.getAllByText(landingTranslations.is.landingAdvisorMoveExtra).length).toBeGreaterThan(0);
+    expect(screen.queryByText(/stormaskeið/i)).toBeNull();
   });
 });

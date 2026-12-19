@@ -7,6 +7,7 @@ import { deriveRoutePlannerSummary } from "../lib/routePlannerSummary";
 import { useRoutePlanner } from "../hooks/useRoutePlanner";
 import { useFreeRecommendation } from "../hooks/useFreeRecommendation";
 import { isFeatureAvailable } from "../config/features";
+import { translations } from "../i18n/translations";
 
 vi.mock("../lib/analytics", () => ({ trackEvent: vi.fn() }));
 vi.mock("../lib/routePlannerSummary", () => ({ deriveRoutePlannerSummary: vi.fn() }));
@@ -502,5 +503,105 @@ describe("RoutePlannerCard — supporting-detail disclosure (UX Miði)", () => {
     renderCard({ isPro: false, decisionLower: "move", expand: false });
     const calls = trackEvent.mock.calls.filter(([name]) => name === "travel_advisor_free_used");
     expect(calls.length).toBe(1);
+  });
+});
+
+// Ticket #462 — the local buildRouteNarrative() used to append
+// ` á ${baseSite.name}.` to the hazard-window narrative line unconditionally.
+// This proves the fix: the narrative line renders as a standalone, complete
+// sentence — no hardcoded "á", no appended base/candidate site name — while
+// window-type SELECTION (best's window wins over base's, unchanged) is
+// preserved. Real translations are used here (not the identity t from the
+// other describe blocks above) so the exact rendered sentence can be
+// checked against the live dictionary.
+describe("RoutePlannerCard — hazard window narrative carrier, standalone sentence (Ticket 462)", () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    window.localStorage.setItem("campcast_route_disclaimer_seen", "true");
+  });
+
+  function renderWithHazardWindows({
+    t,
+    bestHazardWindowType = null,
+    baseHazardWindowType = null,
+    decisionLower = "stay",
+  }) {
+    const candidate = {
+      ...CANDIDATE,
+      hazardWindow: bestHazardWindowType ? { type: bestHazardWindowType } : null,
+    };
+
+    deriveRoutePlannerSummary.mockReturnValue({
+      top3: [candidate],
+      best: candidate,
+      decisionLower,
+      summary: {
+        ready: true,
+        verdict: decisionLower,
+        candidate: { id: candidate.siteId, name: candidate.siteName, distanceKm: candidate.distanceKm },
+      },
+    });
+
+    useRoutePlanner.mockReturnValue({
+      loading: false,
+      error: "",
+      result: {
+        ranked: [candidate],
+        recommendation: decisionLower,
+        explain: {
+          base: { hazardWindow: baseHazardWindowType ? { type: baseHazardWindowType } : null },
+        },
+      },
+      routeRiskData: null,
+      routeRiskLoading: false,
+    });
+
+    useFreeRecommendation.mockReturnValue({ hasFreeUsed: false, markFreeUsed: vi.fn() });
+
+    const props = baseProps({ entitlements: { isPro: true }, t, lang: t === tIs ? "is" : "en" });
+    const result = render(<RoutePlannerCard {...props} />);
+    fireEvent.click(result.getByText(t("travelAdvisorShowDetails")));
+    return result;
+  }
+
+  const tEn = (k) => translations.en[k] ?? k;
+  const tIs = (k) => translations.is[k] ?? k;
+
+  it.each([
+    ["EN", tEn],
+    ["IS", tIs],
+  ])(
+    "%s: different base/candidate window types — candidate's window type still wins (unchanged selection), rendered as a standalone sentence",
+    (_label, t) => {
+      renderWithHazardWindows({ t, bestHazardWindowType: "passingStorm", baseHazardWindowType: "stormyPeriod" });
+
+      const expectedText = t("routeHazardWindowPassingStorm");
+      const line = screen.getByText(expectedText);
+      expect(line.textContent).toBe(expectedText);
+
+      // Old bug: appended " á Base Camp." (the base site's name) to the line.
+      expect(screen.queryByText(/á Base Camp/)).toBeNull();
+      expect(screen.queryByText(t("routeHazardWindowStormyPeriod"))).toBeNull();
+    }
+  );
+
+  it.each([
+    ["EN", tEn],
+    ["IS", tIs],
+  ])("%s: base-only window (candidate has none) renders the base's sentence standalone", (_label, t) => {
+    renderWithHazardWindows({ t, bestHazardWindowType: null, baseHazardWindowType: "roughWeather" });
+
+    const expectedText = t("routeHazardWindowRoughWeather");
+    const line = screen.getByText(expectedText);
+    expect(line.textContent).toBe(expectedText);
+    expect(screen.queryByText(/á Base Camp/)).toBeNull();
+  });
+
+  it("no-window case: neither base nor candidate has a hazard window — no hazard narrative line renders", () => {
+    renderWithHazardWindows({ t: tEn, bestHazardWindowType: null, baseHazardWindowType: null });
+
+    expect(screen.queryByText(tEn("routeHazardWindowPassingStorm"))).toBeNull();
+    expect(screen.queryByText(tEn("routeHazardWindowRoughWeather"))).toBeNull();
+    expect(screen.queryByText(tEn("routeHazardWindowStormyPeriod"))).toBeNull();
   });
 });

@@ -179,7 +179,7 @@ test.describe("Ticket #461 (weather-voice slice) — homepage Tjaldur raw daily 
 
     await expect(
       page.getByText(
-        "Mjög hvassviðri er í spánni. Aðstæður geta verið varasamar. Athugaðu opinberar veðurviðvaranir áður en þú leggur af stað."
+        "Mjög mikill vindur er í spánni. Aðstæður geta verið varasamar. Athugaðu opinberar veðurviðvaranir áður en þú leggur af stað."
       )
     ).toBeVisible({ timeout: 15000 });
 

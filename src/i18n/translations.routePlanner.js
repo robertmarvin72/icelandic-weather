@@ -226,7 +226,7 @@ export const routePlannerTranslations = {
     impactWintry: "Snow or freezing rain adds risk and makes camp tasks harder.",
     impactShelter: "Natural shelter reduces felt wind and improves overall comfort.",
 
-    routeEscapeStormTitle: "🚐 Escape the storm",
+    routeEscapeStormTitle: "🚐 Explore nearby weather options",
     routeEscapeStormBody: "Better conditions may be available nearby.",
     routeEscapeStormDestination: "{km} km → {site}",
     routeEscapeStormBaseWindow: "Hazardous weather may affect {place}.",
@@ -269,9 +269,9 @@ export const routePlannerTranslations = {
 
     routeDisclaimerConfirm: "I understand",
 
-    routeHazardWindowPassingStorm: "A short passing storm is expected.",
+    routeHazardWindowPassingStorm: "A short spell of rough weather is expected.",
     routeHazardWindowRoughWeather: "Rough weather may persist for several hours.",
-    routeHazardWindowStormyPeriod: "A longer stormy period is expected in this window.",
+    routeHazardWindowStormyPeriod: "A longer spell of rough weather is expected in this window.",
 
     routeNarrativeBetterNearby: "Better conditions may be nearby: {destination}.",
     routeNarrativeRouteRiskHigh: "Road conditions on the way may currently be difficult.",
@@ -620,7 +620,7 @@ export const routePlannerTranslations = {
     impactWintry: "Snjór eða frárigning bætir við áhættu og gerir tjaldlíf erfiðara.",
     impactShelter: "Náttúrulegt skjól dregur úr fundnum vindi og eykur þægindi.",
 
-    routeEscapeStormTitle: "🚐 Forðastu óveðrið",
+    routeEscapeStormTitle: "🚐 Skoðaðu veðurkosti í nágrenninu",
     routeEscapeStormBody: "Betri aðstæður gætu verið í nágrenninu.",
     routeEscapeStormDestination: "{km} km → {site}",
     routeEscapeStormBaseWindow: "Slæmt veður gæti haft áhrif á {place}.",
@@ -661,9 +661,9 @@ export const routePlannerTranslations = {
 
     routeDisclaimerConfirm: "Ég skil",
 
-    routeHazardWindowPassingStorm: "Stuttur veðurskafli gæti gengið yfir.",
+    routeHazardWindowPassingStorm: "Stuttur veðurskafli er í spánni.",
     routeHazardWindowRoughWeather: "Slæmt veður gæti staðið yfir í nokkrar klukkustundir.",
-    routeHazardWindowStormyPeriod: "Lengra stormaskeið er líklegt á þessu tímabili.",
+    routeHazardWindowStormyPeriod: "Langvinnt slæmt veður er líklegt á þessu tímabili.",
 
     routeNarrativeBetterNearby: "Betri aðstæður gætu verið í nágrenninu: {destination}.",
     routeNarrativeRouteRiskHigh: "Aðstæður á leiðinni gætu þó verið erfiðar núna.",

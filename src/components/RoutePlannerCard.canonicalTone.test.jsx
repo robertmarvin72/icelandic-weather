@@ -33,9 +33,9 @@ const SITE = { id: "base-site", name: "Base Camp", lat: 64.1, lon: -21.9 };
 // routeEscapeStormCalmerNearby sentence (plus an optional base-window
 // line) — never .body or the destination line. Literal strings, not
 // dictionary lookups, per the "avoid tautology" instruction.
-const EN_ESCAPE_TITLE = "🚐 Escape the storm";
+const EN_ESCAPE_TITLE = "🚐 Explore nearby weather options";
 const EN_ESCAPE_CALMER = "Calmer conditions may be available nearby.";
-const IS_ESCAPE_TITLE = "🚐 Forðastu óveðrið";
+const IS_ESCAPE_TITLE = "🚐 Skoðaðu veðurkosti í nágrenninu";
 const IS_ESCAPE_CALMER = "Rólegra veður gæti verið í nágrenninu.";
 
 // G5: base warning data as consumed by baseSliceDays — result.explain.base

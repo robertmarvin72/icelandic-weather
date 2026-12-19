@@ -40,12 +40,13 @@ export function getHazardWindowNarrative(candidate, t) {
 
   switch (hw.type) {
     case "passingStorm":
-      return t?.("routeHazardWindowPassingStorm") || "A short passing storm is expected.";
+      return t?.("routeHazardWindowPassingStorm") || "A short spell of rough weather is expected.";
     case "roughWeather":
       return t?.("routeHazardWindowRoughWeather") || "Rough weather may persist for several hours.";
     case "stormyPeriod":
       return (
-        t?.("routeHazardWindowStormyPeriod") || "A longer stormy period is expected in this window."
+        t?.("routeHazardWindowStormyPeriod") ||
+        "A longer spell of rough weather is expected in this window."
       );
     default:
       return null;

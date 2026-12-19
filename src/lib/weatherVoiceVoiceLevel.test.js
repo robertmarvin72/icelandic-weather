@@ -51,13 +51,13 @@ const APPROVED_SAFETY = {
   safety_extreme_wind: {
     condition: "extreme_wind",
     voice_level: "serious",
-    text_is: "Mjög hvassviðri er í spánni. Aðstæður geta verið varasamar. Athugaðu opinberar veðurviðvaranir áður en þú leggur af stað.",
+    text_is: "Mjög mikill vindur er í spánni. Aðstæður geta verið varasamar. Athugaðu opinberar veðurviðvaranir áður en þú leggur af stað.",
     text_en: "Very strong winds are forecast. Conditions may be hazardous. Check official weather warnings before setting out.",
   },
   safety_strong_wind: {
     condition: "strong_wind",
     voice_level: "cautious",
-    text_is: "Hvassviðri er í spánni. Skoðaðu aðstæður vel áður en þú ákveður næsta áfangastað.",
+    text_is: "Mikill vindur er í spánni. Skoðaðu aðstæður vel áður en þú ákveður næsta áfangastað.",
     text_en: "Strong winds are forecast. Check conditions carefully before choosing your next destination.",
   },
   safety_heavy_rain: {

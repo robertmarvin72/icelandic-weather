@@ -138,7 +138,7 @@ export const landingTranslations = {
     landingAdvisorConsiderExtra: "Better conditions are nearby — moving could be worth it",
 
     landingAdvisorMoveRisk: "Route risk: Medium",
-    landingAdvisorMoveExtra: "A longer storm period is likely on Route 1 toward Laugardalur.",
+    landingAdvisorMoveExtra: "A longer spell of rough weather is likely on Route 1 toward Laugardalur.",
 
     landingHeroUrgency: "In Iceland, the weather 20 minutes away can be completely different.",
     landingHeroNoSignup: "No signup required",
@@ -344,7 +344,7 @@ export const landingTranslations = {
     landingAdvisorConsiderExtra: "Betri aðstæður eru nálægt — það gæti borgað sig að færa sig",
 
     landingAdvisorMoveRisk: "Áhætta á leið: Miðlungs",
-    landingAdvisorMoveExtra: "Lengra stormaskeið er líklegt á Þjóðvegi 1 til Laugardal.",
+    landingAdvisorMoveExtra: "Langvinnt slæmt veður er líklegt á Þjóðvegi 1 til Laugardal.",
     landingHeroUrgency: "Veðrið 20 mínútum í burtu getur verið allt öðruvísi.",
     landingHeroNoSignup: "Engin skráning nauðsynleg",
     landingFinalCta: "Athuga veður nálægt þér",

@@ -909,7 +909,7 @@ export default function RoutePlannerCard({
       .replace(/ campsite$/i, "")
       .trim();
     return {
-      title: t("routeEscapeStormTitle") || "🚐 Escape the storm",
+      title: t("routeEscapeStormTitle") || "🚐 Explore nearby weather options",
       body: t("routeEscapeStormBody") || "Better weather nearby",
       destinationLine: interpolate(t("routeEscapeStormDestination"), {
         km: Number.isFinite(candidateRow?.distanceKm) ? Math.round(candidateRow.distanceKm) : "—",
@@ -922,7 +922,6 @@ export default function RoutePlannerCard({
   }
 
   function buildRouteNarrative({
-    baseSite,
     best,
     shownHazardWindowNarrative,
     bestEscapeSuggestion,
@@ -932,9 +931,7 @@ export default function RoutePlannerCard({
   }) {
     const parts = [];
 
-    if (shownHazardWindowNarrative && baseSite?.name) {
-      parts.push(`${shownHazardWindowNarrative} á ${baseSite.name}.`);
-    } else if (shownHazardWindowNarrative) {
+    if (shownHazardWindowNarrative) {
       parts.push(shownHazardWindowNarrative);
     }
 
@@ -996,7 +993,6 @@ export default function RoutePlannerCard({
   const shownHazardWindowNarrative = bestHazardWindowNarrative || baseHazardWindowNarrative;
 
   const routeNarrativeLines = buildRouteNarrative({
-    baseSite,
     best,
     shownHazardWindowNarrative,
     bestEscapeSuggestion,
