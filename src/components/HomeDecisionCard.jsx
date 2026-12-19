@@ -64,6 +64,22 @@ export default function HomeDecisionCard({
     const verdict = String(routePlannerSummary?.verdict || "").toLowerCase();
     const candidateName = routePlannerSummary?.candidate?.name || t("nearbyCampsite");
 
+    // Ticket #518A, Accepted resolution B — an unavailable base scoring
+    // window takes precedence over comparisonState's similar/current_better
+    // override (and every other branch below): no candidate identity, no
+    // move/stay-claiming CTA, no partial-average comparison can override it.
+    if (verdict === "unavailable") {
+      return {
+        tone: "unavailable",
+        title:
+          t("decisionScoringUnavailableTitle") || "Not enough data to compare right now",
+        body:
+          t("decisionScoringUnavailableBody") ||
+          "We don't have enough valid wind/gust data for your campsite to compare it with nearby options right now.",
+        painLine: null,
+      };
+    }
+
     if (comparisonState?.showComparison) {
       const { direction } = comparisonState;
 
@@ -158,7 +174,10 @@ export default function HomeDecisionCard({
   // other candidate source — comparisonState.best (selectBestCandidate,
   // radius-filtered) is the only source, exactly as before.
   const best = comparisonState?.best ?? null;
-  const showCandidate = best != null && !model.locked;
+  // Ticket #518A — the neutral "unavailable" tone must never show a
+  // candidate identity (comparisonState is a separate, independent metric
+  // that doesn't know about the engine's scoring-unavailable marker).
+  const showCandidate = model.tone !== "unavailable" && best != null && !model.locked;
 
   const reasonLabels = {
     wind: t("icReasonCalmer"),
@@ -314,7 +333,9 @@ export default function HomeDecisionCard({
       ? "border-emerald-200/60 bg-emerald-50 text-emerald-950 dark:border-emerald-900/60 dark:bg-emerald-950/30 dark:text-emerald-100"
       : model.tone === "consider"
         ? "border-amber-200/60 bg-amber-50 text-amber-950 dark:border-amber-900/60 dark:bg-amber-950/30 dark:text-amber-100"
-        : "border-sky-200 bg-sky-50 text-sky-950 dark:border-sky-900/60 dark:bg-sky-950/30 dark:text-sky-100";
+        : model.tone === "unavailable"
+          ? "border-slate-200 bg-slate-50 text-slate-900 dark:border-slate-700 dark:bg-slate-800/40 dark:text-slate-100"
+          : "border-sky-200 bg-sky-50 text-sky-950 dark:border-sky-900/60 dark:bg-sky-950/30 dark:text-sky-100";
 
   return (
     <div className={`mb-3 rounded-2xl border px-4 py-3 shadow-sm ${classes}`}>
@@ -326,7 +347,9 @@ export default function HomeDecisionCard({
                 ? "bg-emerald-500"
                 : model.tone === "consider"
                   ? "bg-amber-500"
-                  : "bg-sky-500"
+                  : model.tone === "unavailable"
+                    ? "bg-slate-400"
+                    : "bg-sky-500"
             }`}
           />
         </div>

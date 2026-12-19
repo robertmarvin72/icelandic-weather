@@ -1,4 +1,13 @@
 // src/lib/forecastNormalize.js
+
+// Ticket #518A — a measured wind/gust sample must be a number, finite and
+// >= 0. Real 0 is valid. Null, undefined, missing/sparse/short arrays
+// (read as undefined), strings, booleans, negative and non-finite values
+// are all unavailable, never coerced into a measured value here.
+function isValidMeasurement(v) {
+  return typeof v === "number" && Number.isFinite(v) && v >= 0;
+}
+
 export function normalizeDailyToScoreInput(daily, hourly = null) {
   if (!daily?.time || !Array.isArray(daily.time)) return [];
 
@@ -32,6 +41,13 @@ export function normalizeDailyToScoreInput(daily, hourly = null) {
     let windGust = null;
     let rain = 0;
     let found = false;
+    // Ticket #518A — true until ANY matching hourly sample for this date is
+    // invalid on that axis. One bad sample marks the WHOLE day's axis
+    // unavailable (never a purported maximum computed over only the
+    // remaining valid samples) — independent per axis, and independent of
+    // rain's own existing (unchanged) coercion below.
+    let windValid = true;
+    let gustValid = true;
 
     let precipStartHour = null;
     let precipEndHour = null;
@@ -48,6 +64,18 @@ export function normalizeDailyToScoreInput(daily, hourly = null) {
       if (!ts.startsWith(date)) continue;
 
       found = true;
+
+      // Ticket #518A — per-sample axis validity, read from the ORIGINAL
+      // provider values (before any coercion below). Rain's own existing
+      // `Number(x ?? 0)` coercion and the severe-floor/weighting math for
+      // wind/gust are intentionally left exactly as they were — this is a
+      // documented, retained limitation (an invalid sample can still
+      // influence the severe-floor/rain-weight coupling the same way it
+      // always has), not something this ticket fixes. Only the FINAL
+      // returned windMax/windGust for the day is overridden to null below
+      // when the axis is invalid.
+      if (!isValidMeasurement(winds[j])) windValid = false;
+      if (!isValidMeasurement(gusts[j])) gustValid = false;
 
       const hour = Number(ts.slice(11, 13));
       let weight = getTimeWeight(hour);
@@ -95,6 +123,8 @@ export function normalizeDailyToScoreInput(daily, hourly = null) {
     return {
       windMax,
       windGust,
+      windValid,
+      gustValid,
       rain,
       precipStartHour,
       precipEndHour,
@@ -113,13 +143,47 @@ export function normalizeDailyToScoreInput(daily, hourly = null) {
       temperature_2m_max?.[i] ?? null
     );
 
+    // Ticket #518A — normalizer-origin wind/gust availability. When matching
+    // hourly samples exist (`weighted` non-null), they are used EXCLUSIVELY
+    // — valid or not — and never fall back to the raw daily maximum via `??`
+    // (the collision the approved prompt explicitly calls out): a day with
+    // unusable hourly samples is unavailable, not silently rescued by the
+    // daily field. Only when there are NO matching hourly samples at all do
+    // we fall back to the existing daily field, each axis validated
+    // independently; a genuine 0 stays 0, everything else becomes
+    // explicitly unavailable rather than coerced.
+    let windMax;
+    let windGust;
+    let windUnavailable;
+    let gustUnavailable;
+
+    if (weighted) {
+      windUnavailable = !weighted.windValid;
+      gustUnavailable = !weighted.gustValid;
+      windMax = weighted.windValid ? weighted.windMax : null;
+      windGust = weighted.gustValid ? weighted.windGust : null;
+    } else {
+      const dailyWind = windspeed_10m_max?.[i];
+      const dailyGust = windgusts_10m_max?.[i];
+      windUnavailable = !isValidMeasurement(dailyWind);
+      gustUnavailable = !isValidMeasurement(dailyGust);
+      windMax = windUnavailable ? null : dailyWind;
+      windGust = gustUnavailable ? null : dailyGust;
+    }
+
     return {
       date,
       tmax: temperature_2m_max?.[i] ?? null,
       tmin: temperature_2m_min?.[i] ?? null,
       rain: weighted?.rain ?? precipitation_sum?.[i] ?? null,
-      windMax: weighted?.windMax ?? windspeed_10m_max?.[i] ?? null,
-      windGust: weighted?.windGust ?? windgusts_10m_max?.[i] ?? null,
+      windMax,
+      windGust,
+      // Ticket #518A — normalizer-origin unavailable flags. `false` for
+      // every existing caller/fixture that never had an invalid sample;
+      // scoreSiteDay only withholds a day's score when one of these is
+      // explicitly true, never from windMax/windGust being null alone.
+      windUnavailable,
+      gustUnavailable,
       windDir: winddirection_10m_dominant?.[i] ?? null,
       code: weathercode?.[i] ?? null,
       precipStartHour: weighted?.precipStartHour ?? null,

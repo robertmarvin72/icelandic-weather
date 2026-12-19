@@ -142,6 +142,13 @@ export async function getRelocationRecommendation(baseSiteId, sites, opts = {}) 
       candidatesScored: res?.debug?.candidatesScored ?? null,
     });
 
+    // Ticket #518A, non-blocking accepted note — an explicitly unavailable
+    // base scoring window cannot be improved by trying a larger radius (the
+    // base itself, not the candidate pool, is what's unscoreable), so this
+    // minimal early exit avoids redundant repeated engine calls. Scoreable-
+    // window radius behavior below is otherwise unchanged.
+    if (res?.scoringUnavailable) break;
+
     if (bestDelta >= minDeltaToConsider) break;
   }
 

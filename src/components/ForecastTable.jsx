@@ -111,7 +111,13 @@ export default function ForecastTable({
   t,
   onSelectDay,
 }) {
-  const totalPoints = useMemo(() => rows.reduce((s, r) => s + (r.points ?? 0), 0), [rows]);
+  // Ticket #518A — a displayed-period total containing a withheld day is
+  // itself unavailable: never sum/average fewer days or silently add a
+  // zero for the missing one.
+  const totalPoints = useMemo(() => {
+    if (rows.some((r) => r.points == null)) return null;
+    return rows.reduce((s, r) => s + (r.points ?? 0), 0);
+  }, [rows]);
 
   const availability = useMemo(() => {
     if (!site?.id) return null;
@@ -253,7 +259,7 @@ export default function ForecastTable({
         <span className="inline-flex items-center rounded-full bg-white/80 dark:bg-slate-900/70 glass px-3 py-1 shadow-sm border border-slate-200 dark:border-slate-600">
           {t?.("total")} (7 {t?.("days")}):
           <span className="ml-2 font-semibold">
-            {totalPoints} {t?.("pts")}
+            {totalPoints == null ? "—" : `${totalPoints} ${t?.("pts") ?? ""}`}
           </span>
         </span>
         {availability?.isClosed && availability?.mode === "seasonal" && (
@@ -329,6 +335,10 @@ export default function ForecastTable({
                   // comes from the same coherent `displayCode`.
                   const weatherKey = r.summaryTextKey ?? presentation.textKey;
 
+                  // Ticket #518A — a withheld (scoring-unavailable) day must
+                  // never render as a numeric score, a translated valid
+                  // class, or a literal "null" inside the tooltip.
+                  const scoringUnavailable = r.points == null;
                   const warnings = computeWarningsFromRow(r);
                   const hasHigh = rowHasHighWarning(warnings);
                   const hasWarn = rowHasWarning(warnings);
@@ -392,24 +402,31 @@ export default function ForecastTable({
                         )}
 
                         <span
-                          title={`Base ${r.basePts} (Temp ${
-                            formatNumber(convertTemp(r.tmax, units)) ?? "?"
-                          }${TEMP_UNIT_LABEL[units]}) Wind ${r.windPen} (${
-                            formatNumber(convertWind(r.windMax, units)) ?? "?"
-                          } ${WIND_UNIT_LABEL[units]}, ${t?.("forecastScoreTooltipWindNote") ?? "scoring input, can be time-weighted"}) Rain ${r.rainPen} (${
-                            formatNumber(convertRain(r.rain, units)) ?? "?"
-                          } ${RAIN_UNIT_LABEL[units]}) = ${r.points} → ${r.class}`}
+                          title={
+                            scoringUnavailable
+                              ? t?.("forecastScoreUnavailable") ||
+                                "Not enough wind/gust data to score this day."
+                              : `Base ${r.basePts} (Temp ${
+                                  formatNumber(convertTemp(r.tmax, units)) ?? "?"
+                                }${TEMP_UNIT_LABEL[units]}) Wind ${r.windPen} (${
+                                  formatNumber(convertWind(r.windMax, units)) ?? "?"
+                                } ${WIND_UNIT_LABEL[units]}, ${t?.("forecastScoreTooltipWindNote") ?? "scoring input, can be time-weighted"}) Rain ${r.rainPen} (${
+                                  formatNumber(convertRain(r.rain, units)) ?? "?"
+                                } ${RAIN_UNIT_LABEL[units]}) = ${r.points} → ${r.class}`
+                          }
                           className={
                             "relative z-10 inline-flex flex-col items-center justify-center gap-0.5 rounded-full px-2 py-2 text-[9px] font-semibold cursor-help w-14 h-14 text-center " +
-                            (r.class === "Best"
-                              ? "bg-green-100 text-green-800"
-                              : r.class === "Good"
-                                ? "bg-emerald-100 text-emerald-800"
-                                : r.class === "Ok"
-                                  ? "bg-yellow-100 text-yellow-800"
-                                  : r.class === "Fair"
-                                    ? "bg-amber-100 text-amber-800"
-                                    : "bg-red-100 text-red-800")
+                            (scoringUnavailable
+                              ? "bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400"
+                              : r.class === "Best"
+                                ? "bg-green-100 text-green-800"
+                                : r.class === "Good"
+                                  ? "bg-emerald-100 text-emerald-800"
+                                  : r.class === "Ok"
+                                    ? "bg-yellow-100 text-yellow-800"
+                                    : r.class === "Fair"
+                                      ? "bg-amber-100 text-amber-800"
+                                      : "bg-red-100 text-red-800")
                           }
                         >
                           {presentation.isUnknown ? (
@@ -429,7 +446,7 @@ export default function ForecastTable({
                             />
                           )}
 
-                          <span>{t?.(r.class?.toLowerCase?.()) ?? r.class}</span>
+                          <span>{scoringUnavailable ? "—" : (t?.(r.class?.toLowerCase?.()) ?? r.class)}</span>
 
                           {(hasHigh || hasWarn) && (
                             <span

@@ -751,6 +751,15 @@ export function relocationEngine(input) {
 
     const windCautionComplete = isWindowCautionComplete(windowDays, days);
 
+    // Ticket #518A — true when any day in the REQUESTED window carries the
+    // normalizer-origin scoring-unavailable flag (scoreSiteDay withheld
+    // that day's score because its wind or gust input was invalid/missing).
+    // Entirely independent of windCautionComplete above (#517's own raw
+    // daily-caution signal) — a day can have complete, high raw caution
+    // data while its separate weighted SCORING input is unavailable, or
+    // vice versa.
+    const windowScoringIncomplete = windowDays.some((d) => d?.flags?.scoringUnavailable === true);
+
     const hazardWindow = detectHazardWindow({
       hourly,
       startDateISO,
@@ -768,11 +777,75 @@ export function relocationEngine(input) {
       shelter,
       hazardWindow,
       windCautionComplete,
+      windowScoringIncomplete,
     };
   }
 
   // Base score
   const baseScore = scoreOneSite(base);
+
+  // Ticket #518A — an unavailable base scoring window (either the base's
+  // forecast was wholly unusable, scoreOneSite returning null — the
+  // existing unusable-forecast condition — or its requested window
+  // contains a withheld scoring day) makes the WHOLE comparison
+  // unavailable. Per the accepted resolution, this returns a distinct
+  // neutral marker (scoringUnavailable, verdict "UNAVAILABLE") with
+  // recommendation/bestSiteId explicitly null — never a fabricated
+  // baseTotal=0 and never a stay/move/consider verdict computed against a
+  // fake zero baseline. The candidate loop below never runs in this case.
+  if (!baseScore || baseScore.windowScoringIncomplete) {
+    return {
+      verdict: "UNAVAILABLE",
+      scoringUnavailable: true,
+      baseSiteId,
+      startDateISO,
+      days,
+      radiusKm,
+
+      baseTotal: null,
+      baseTotalRaw: null,
+      bestSiteId: null,
+      bestTotal: null,
+      bestTotalRaw: null,
+
+      delta: null,
+      stayRecommended: false,
+
+      recommendation: null,
+      aggregateType: null,
+      aggregateKey: null,
+      betterDays: 0,
+      sameDays: 0,
+      worseDays: 0,
+      requiredDelta: 0,
+      hazardImproved: false,
+      hazardWindow: baseScore?.hazardWindow ?? null,
+      windCautionIncomplete: false,
+
+      ranked: [],
+
+      explain: {
+        base: {
+          siteId: baseSiteId,
+          total: null,
+          totalRaw: null,
+          worstDay: baseScore?.worstDay ?? null,
+          hazardWindow: baseScore?.hazardWindow ?? null,
+          windCautionComplete: !!baseScore?.windCautionComplete,
+          windowDays: Array.isArray(baseScore?.windowDays)
+            ? baseScore.windowDays.map((d) => pickExplainDay(d, cfg))
+            : [],
+        },
+        candidates: {},
+      },
+
+      debug: {
+        candidatesPreselected: 0,
+        candidatesScored: 0,
+      },
+    };
+  }
+
   const baseTotal = baseScore?.total ?? 0;
   const baseTotalRaw = baseScore?.totalRaw ?? 0;
 
@@ -808,7 +881,11 @@ export function relocationEngine(input) {
 
   for (const { site, d } of candidates) {
     const sc = scoreOneSite(site);
-    if (!sc) continue;
+    // Ticket #518A — reuses the existing unusable-forecast exclusion path:
+    // a candidate whose requested window contains a withheld scoring day
+    // is skipped exactly like one whose forecast couldn't be scored at
+    // all. No new candidate-selection criteria, no fabricated score.
+    if (!sc || sc.windowScoringIncomplete) continue;
 
     // ✅ Use RAW for delta so it doesn't flatline at 0 when both clamp to 0
     const deltaVsBase = sc.totalRaw - baseTotalRaw;

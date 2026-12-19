@@ -75,7 +75,7 @@ describe("useForecast — #461 windMaxDisplay/windGustDisplay (raw daily maxima,
     expect(result.current.rows[0].windMax).toBe(22);
   });
 
-  it("a NaN-poisoned legacy windMax (RC-04 Case B) does not contaminate windMaxDisplay — it stays the valid raw daily number", async () => {
+  it("a NaN-poisoned legacy windMax (RC-04 Case B, now #518A-corrected) does not contaminate windMaxDisplay — it stays the valid raw daily number", async () => {
     const date = "2026-05-05";
     const daily = {
       time: [date],
@@ -97,7 +97,12 @@ describe("useForecast — #461 windMaxDisplay/windGustDisplay (raw daily maxima,
     const { result } = renderHook(() => useForecast(1, 1));
     await waitFor(() => expect(result.current.rows.length).toBe(1));
 
-    expect(Number.isNaN(result.current.rows[0].windMax)).toBe(true); // pre-existing, unchanged behavior
+    // Ticket #518A — previously this NaN-poisoned sample silently produced
+    // a NaN windMax (pre-existing bug, now fixed): a single invalid hourly
+    // sample now makes the whole day's normalizer-origin windMax explicitly
+    // unavailable (null + windUnavailable flag), never a poisoned number.
+    expect(result.current.rows[0].windMax).toBeNull();
+    expect(result.current.rows[0].windUnavailable).toBe(true);
     expect(result.current.rows[0].windMaxDisplay).toBe(15); // unaffected — reads daily field directly
   });
 

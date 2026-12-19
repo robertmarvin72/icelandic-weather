@@ -357,6 +357,50 @@ describe("RoutePlannerCard — Miði 6 analytics", () => {
   });
 });
 
+// Ticket #518A — an unavailable base scoring window (decisionLower
+// "unavailable") is a distinct neutral state: an accurate reason line, no
+// candidate identity, no verdict/CTA, and neither stay_recommended nor
+// move_recommended fires for it (the existing effect only checks the
+// literal strings "stay"/"move").
+describe("RoutePlannerCard — #518A neutral scoringUnavailable state", () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    window.localStorage.setItem("campcast_route_disclaimer_seen", "true");
+  });
+
+  it("Pro: shows the neutral reason line, no candidate name, no verdict title, no CTA", () => {
+    renderCard({ isPro: true, decisionLower: "unavailable", withCandidate: false });
+    expect(screen.getByText("routePlannerScoringUnavailable")).toBeDefined();
+    expect(screen.queryByText("Flúðir")).toBeNull();
+    expect(screen.queryByText("routeVerdictMoveTitle")).toBeNull();
+    expect(screen.queryByText("routeVerdictConsiderTitle")).toBeNull();
+    expect(screen.queryByText("routeVerdictStayTitle")).toBeNull();
+  });
+
+  it("Free: same neutral reason line, no ProLock/FreeUsedLock substitution, no upgrade CTA", () => {
+    renderCard({ isPro: false, decisionLower: "unavailable", withCandidate: false });
+    expect(screen.getByText("routePlannerScoringUnavailable")).toBeDefined();
+    expect(screen.queryByText("proUpgrade")).toBeNull();
+    expect(screen.queryByText("freeRecommendationCta")).toBeNull();
+  });
+
+  it("neither stay_recommended nor move_recommended fires for the unavailable state", () => {
+    renderCard({ isPro: true, decisionLower: "unavailable", withCandidate: false });
+    const stayCalls = trackEvent.mock.calls.filter(([name]) => name === "stay_recommended");
+    const moveCalls = trackEvent.mock.calls.filter(([name]) => name === "move_recommended");
+    expect(stayCalls.length).toBe(0);
+    expect(moveCalls.length).toBe(0);
+  });
+
+  it("does not fire travel_advisor_destination_locked for the unavailable state", () => {
+    renderCard({ isPro: false, decisionLower: "unavailable", withCandidate: false });
+    const calls = trackEvent.mock.calls.filter(
+      ([name]) => name === "travel_advisor_destination_locked"
+    );
+    expect(calls.length).toBe(0);
+  });
+});
+
 describe("RoutePlannerCard — supporting-detail disclosure (UX Miði)", () => {
   beforeEach(() => {
     vi.clearAllMocks();

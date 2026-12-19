@@ -40,7 +40,14 @@ async function fetchForecastAndScore({ lat, lon }) {
     return { ...r, class: s.finalClass, points: s.points, season: s.season };
   });
 
-  const score = rows.reduce((sum, r) => sum + (r.points ?? 0), 0);
+  // Ticket #518A — a weekly total containing a withheld (scoring-
+  // unavailable) day is itself unavailable: `score` becomes null rather
+  // than silently treating the missing day's points as 0. `hasScore` below
+  // (typeof fdata.score === "number") already falls back to the existing
+  // no-score gray "…" pin treatment for a non-numeric score — no new pin
+  // state needed.
+  const hasWithheldDay = rows.some((r) => r?.points == null);
+  const score = hasWithheldDay ? null : rows.reduce((sum, r) => sum + (r.points ?? 0), 0);
   return { score, rows };
 }
 

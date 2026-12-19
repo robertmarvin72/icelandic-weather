@@ -294,6 +294,9 @@ export const commonTranslations = {
     forecastWindDailyMaxNote:
       "Wind and gust show the provider's own daily maximum. The score can use a time-weighted value instead.",
     forecastScoreTooltipWindNote: "scoring input, can be time-weighted",
+    // Ticket #518A — shown instead of the normal score tooltip when a day's
+    // wind/gust scoring input was invalid/missing, never a numeric score.
+    forecastScoreUnavailable: "Not enough wind/gust data to score this day.",
 
     termsTitle: "Terms and Disclaimer",
 
@@ -936,6 +939,7 @@ export const commonTranslations = {
     forecastWindDailyMaxNote:
       "Vindur og hviða sýna hæsta gildi sólarhringsins frá veitanda. Stigagjöf getur notað tímavegið gildi í staðinn.",
     forecastScoreTooltipWindNote: "skorunargildi, getur verið tímavegið",
+    forecastScoreUnavailable: "Ekki nægjanleg vind-/hviðugögn til að meta þennan dag.",
 
     top5DistanceFromUserNote: "Fjarlægð miðast við núverandi staðsetningu.",
     top5DistanceFromUserTooltip: "Fjarlægðir í þessum lista eru reiknaðar frá staðsetningu þinni.",

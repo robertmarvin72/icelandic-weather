@@ -137,17 +137,52 @@ quantities. Preserve these boundaries established in #461:
   legacy weighted `windMax`/`windGust` still drive scoring, so good points can
   coexist with raw-high caution and a blocked move. Never restore weighted
   caution input or raw-to-weighted fallback to make the surfaces agree.
+- `normalizeDailyToScoreInput` (#518A) distinguishes missing/invalid
+  wind/gust from a measured zero end to end on the normalizer-driven
+  scoring path. A measured sample must be a number, finite and >= 0; real
+  0 is valid. Any invalid hourly sample makes that day's whole axis
+  (`windMax`/`windGust`) `null` with an explicit `windUnavailable`/
+  `gustUnavailable` flag — never a purported maximum over the remaining
+  valid samples, and never a silent fallback to the raw daily field when
+  matching hourly data exists. With no matching hourly data, the existing
+  daily fallback is validated the same way, per axis. `scoreSiteDay` reads
+  these flags directly off its input row and withholds the WHOLE day's
+  score/class (`points`/`pointsRaw`/`total`/`totalRaw`/`finalClass` all
+  `null`, `flags.scoringUnavailable: true`) when either axis is flagged —
+  guarded ONLY on this explicit flag, never a blanket null-input rule, so
+  every caller that never sets it (leaderboard/Finder's own separate raw-
+  daily path, included) keeps its exact prior null-input-as-calm behavior
+  unchanged. `scoreDaysWithRainStreak` preserves the withholding instead
+  of reconstructing a numeric total; `ForecastTable`'s displayed-period
+  total and `MapView`'s weekly score become unavailable (`—` / the
+  existing no-score pin) rather than summing fewer days. Route Planner
+  skips a candidate whose requested window contains a withheld day
+  (reusing the existing unusable-forecast exclusion path); an unavailable
+  BASE window makes `relocationEngine` return a distinct neutral marker
+  (`scoringUnavailable: true`, `verdict: "UNAVAILABLE"`, `bestSiteId`/
+  `recommendation` both `null`) propagated through
+  `deriveRoutePlannerSummary` (`verdict: "unavailable"`) to
+  `HomeDecisionCard`/`RoutePlannerCard` — no candidate identity, no stay/
+  move-claiming CTA, and it takes precedence over any `comparisonState`
+  similar/current_better override. This is a SEPARATE, independent signal
+  from #517's own raw-caution-completeness (`windCautionIncomplete`) — a
+  day can have complete, high raw caution data while its weighted scoring
+  input is unavailable, or vice versa; never redefine one to mean the
+  other. `calcMetrics`/`comparisonUtils.js`, `routeRisk.js`, the raw-hourly
+  hazard narrative, and Weather Finder's Warmest/Driest/Calmest ranking
+  formulas are unchanged by this.
 - Display corrections do not authorize scoring, ranking, candidate-selection,
   stay/move/consider or safety-trigger changes. #461 approved the table/voice
   changes; #517 separately approved raw planner cautions and the missing-data
-  cap below. Canonical comparison metrics remain on their existing basis.
+  cap below; #518A separately approved the normalizer availability behavior
+  above. Canonical comparison metrics remain on their existing basis.
   Show concrete effects and get separate owner approval before changing a
   decision/trigger basis. Do not silently synchronize these consumers.
 
 #516 shipped the separate comparison wind display contract (linked #442);
-#517 shipped the raw planner-caution basis and missing-data cap below.
-Deferred #518 part A (hourly normalizer missing-data policy) remains
-unaddressed, independently of these display/caution fixes.
+#517 shipped the raw planner-caution basis and missing-data cap below;
+#518 part A (hourly normalizer missing-data policy, above) is now shipped
+too, independently of these display/caution fixes.
 #518 also shipped a bounded Calmest-only fix: Calmest no longer ranks a site
 on zero-coerced missing wind/gust (see above). Warmest/Driest still use the
 same `computeMetrics`/`toNum` zero-default behavior as before and are NOT
@@ -232,6 +267,17 @@ Surfaces that show a stay/move/consider recommendation must read the canonical _
   remains a separate raw-daily route-point assessment. Neither is the same
   as the planner's warning-based rough-weather window. Don't merge them or
   change scoring/normalization to make their outputs match.
+- Scoring availability (#518A) is distinct from #517's raw-caution signal
+  above: a candidate with a withheld scoring day (invalid/missing wind or
+  gust under `normalizeDailyToScoreInput`'s own validity rules) is excluded
+  from `ranked`; an unavailable BASE window makes the whole engine return a
+  neutral `scoringUnavailable`/`"UNAVAILABLE"` result (no `bestSiteId`, no
+  recommendation) instead of a fabricated zero baseline. `deriveRoutePlannerSummary`
+  surfaces this as `verdict: "unavailable"`, which both `HomeDecisionCard`
+  and `RoutePlannerCard.displayDecisionLower` must render as a distinct
+  neutral state — no candidate identity, no stay/move-claiming CTA — taking
+  precedence over any `comparisonState` override. Neither `stay_recommended`
+  nor `move_recommended` fires for it.
 - On the homepage, `RoutePlannerCard` is a supporting-detail surface, not a second primary verdict/conversion surface — it must not show a competing stay/move/consider verdict or Upgrade CTA by default alongside `HomeDecisionCard`. Full verdict/paywall detail is behind a user-opened "Sjá nánar" (see details) disclosure, default collapsed. Internal Route Planner logic (`useRoutePlanner`, `deriveRoutePlannerSummary`, radius/window, entitlement, Free preview, candidate/scoring) is unaffected by this — it's a presentation-only change.
 
 ### Route Weather

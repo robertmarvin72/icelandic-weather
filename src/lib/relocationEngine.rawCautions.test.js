@@ -56,6 +56,35 @@ function buildForecast({ startISO, days, tmax, rain, dailyWind, dailyGust, hourl
   };
 }
 
+// Ticket #518A note: appends full-day, flat-valid hourly coverage (5 m/s
+// wind, 6 m/s gust, every hour) for every date in `daily.time`, so SCORING
+// stays available via the hourly path regardless of whatever the RAW
+// `daily.windspeed_10m_max`/`windgusts_10m_max` fields carry. Several
+// tests below deliberately make the raw daily field invalid/missing to
+// exercise #517's own raw-caution completeness signal — this must not
+// also trigger #518A's separate, unrelated scoring-unavailable exclusion
+// (candidate skipped / base neutral marker), which is the real, intended
+// #518A behavior exercised in its own dedicated test file.
+function withScoringHourlyCoverage(forecast) {
+  const dates = Array.isArray(forecast?.daily?.time) ? forecast.daily.time : [];
+  const hourlyTime = [];
+  const hourlyWind = [];
+  const hourlyGust = [];
+  const hourlyRain = [];
+  for (const date of dates) {
+    for (let h = 0; h < 24; h++) {
+      hourlyTime.push(`${date}T${String(h).padStart(2, "0")}:00`);
+      hourlyWind.push(5);
+      hourlyGust.push(6);
+      hourlyRain.push(0);
+    }
+  }
+  return {
+    ...forecast,
+    hourly: { time: hourlyTime, windspeed_10m: hourlyWind, windgusts_10m: hourlyGust, precipitation: hourlyRain },
+  };
+}
+
 const START = "2026-07-02";
 const DAYS = 3;
 const BASE_SITE = { id: "base", name: "Base", lat: 64.145, lon: -21.875 };
@@ -248,7 +277,10 @@ describe("relocationEngine — #517 raw cautions: completeness, invalid values, 
       windspeed_10m_max: time.map((_, i) => (i === 2 ? null : 5)), // day index 2 is the 3rd (last requested) day
       windgusts_10m_max: time.map(() => 6),
     };
-    const out = runEngine([shortWindow], { [BASE_SITE.id]: BASE_WORSE_FORECAST, [shortWindow.id]: { daily: dailyMissingLast } });
+    const out = runEngine([shortWindow], {
+      [BASE_SITE.id]: BASE_WORSE_FORECAST,
+      [shortWindow.id]: withScoringHourlyCoverage({ daily: dailyMissingLast }),
+    });
     const row = out.ranked.find((r) => r.siteId === "shortwindow");
     expect(row.candidateWindCautionComplete).toBe(false);
     expect(row.windCautionIncomplete).toBe(true);
@@ -258,7 +290,10 @@ describe("relocationEngine — #517 raw cautions: completeness, invalid values, 
       ...dailyMissingLast,
       windspeed_10m_max: time.map((_, i) => (i === 3 ? null : 5)),
     };
-    const out2 = runEngine([shortWindow], { [BASE_SITE.id]: BASE_WORSE_FORECAST, [shortWindow.id]: { daily: dailyInvalidLater } });
+    const out2 = runEngine([shortWindow], {
+      [BASE_SITE.id]: BASE_WORSE_FORECAST,
+      [shortWindow.id]: withScoringHourlyCoverage({ daily: dailyInvalidLater }),
+    });
     const row2 = out2.ranked.find((r) => r.siteId === "shortwindow");
     expect(row2.candidateWindCautionComplete).toBe(true);
     expect(row2.windCautionIncomplete).toBe(false);
@@ -282,7 +317,10 @@ describe("relocationEngine — #517 raw cautions: completeness, invalid values, 
       windspeed_10m_max: [badValue, 5, 5],
       windgusts_10m_max: [6, 6, 6],
     };
-    const out = runEngine([candidate], { [BASE_SITE.id]: BASE_WORSE_FORECAST, [candidate.id]: { daily } });
+    const out = runEngine([candidate], {
+      [BASE_SITE.id]: BASE_WORSE_FORECAST,
+      [candidate.id]: withScoringHourlyCoverage({ daily }),
+    });
     const row = out.ranked.find((r) => r.siteId === "invalid");
     expect(row.windowDays[0].windMaxRaw).toBeNull();
     expect(row.windowDays[0].warnings.some((w) => w.type === "wind")).toBe(false);
@@ -299,7 +337,10 @@ describe("relocationEngine — #517 raw cautions: completeness, invalid values, 
       windspeed_10m_max: [10, 20, 5],
       windgusts_10m_max: [6, 6, 6],
     };
-    const out = runEngine([candidate], { [BASE_SITE.id]: BASE_WORSE_FORECAST, [candidate.id]: { daily } });
+    const out = runEngine([candidate], {
+      [BASE_SITE.id]: BASE_WORSE_FORECAST,
+      [candidate.id]: withScoringHourlyCoverage({ daily }),
+    });
     const row = out.ranked.find((r) => r.siteId === "dup");
     // sliceWindow finds the FIRST occurrence of startDateISO by date match,
     // so windowDays[0] is still the duplicated date — but its raw caution
@@ -317,15 +358,20 @@ describe("relocationEngine — #517 raw cautions: completeness, invalid values, 
       // windspeed_10m_max entirely absent from `daily`
       windgusts_10m_max: [6, 6, 6],
     };
+    // Hourly covers ALL 3 requested days (not just day0) so days1-2 also
+    // stay scoring-available under #518A — this test is specifically about
+    // day0's raw-vs-weighted distinction, not about #518A's exclusion.
     const hourlyTime = [];
     const hourlyWind = [];
     const hourlyGust = [];
     const hourlyRain = [];
-    for (let h = 0; h < 24; h++) {
-      hourlyTime.push(`${time[0]}T${String(h).padStart(2, "0")}:00`);
-      hourlyWind.push(20); // would weight to a real, nonzero windMax
-      hourlyGust.push(10);
-      hourlyRain.push(0);
+    for (const date of time) {
+      for (let h = 0; h < 24; h++) {
+        hourlyTime.push(`${date}T${String(h).padStart(2, "0")}:00`);
+        hourlyWind.push(date === time[0] ? 20 : 5); // day0 real spike; other days a calm filler
+        hourlyGust.push(date === time[0] ? 10 : 6);
+        hourlyRain.push(0);
+      }
     }
     const out = runEngine([candidate], {
       [BASE_SITE.id]: BASE_WORSE_FORECAST,
@@ -350,7 +396,10 @@ describe("relocationEngine — #517 raw cautions: unknown data never fabricates 
       windspeed_10m_max: [20, null, 5], // day0 known high, day1 unknown
       windgusts_10m_max: [10, 6, 6],
     };
-    const out = runEngine([candidate], { [BASE_SITE.id]: BASE_WORSE_FORECAST, [candidate.id]: { daily } });
+    const out = runEngine([candidate], {
+      [BASE_SITE.id]: BASE_WORSE_FORECAST,
+      [candidate.id]: withScoringHourlyCoverage({ daily }),
+    });
     const row = out.ranked.find((r) => r.siteId === "mixedknown");
     expect(row.windowDays[0].warnings.some((w) => w.type === "wind" && w.level === "high")).toBe(true); // retained
     expect(row.windowDays[1].warnings.length).toBe(0); // unknown day: no warning, no fabricated calm claim either
@@ -377,7 +426,10 @@ describe("relocationEngine — #517 raw cautions: unknown data never fabricates 
       windspeed_10m_max: Array.from({ length: 10 }, (_, i) => (i === 0 ? null : 20)),
       windgusts_10m_max: new Array(10).fill(6),
     };
-    const out = runEngine([candidate], { [BASE_SITE.id]: { daily: baseDaily }, [candidate.id]: { daily: candidateDaily } });
+    const out = runEngine([candidate], {
+      [BASE_SITE.id]: withScoringHourlyCoverage({ daily: baseDaily }),
+      [candidate.id]: { daily: candidateDaily },
+    });
     const row = out.ranked.find((r) => r.siteId === "improve");
     expect(row.baseWindCautionComplete).toBe(false);
     expect(row.hazardImproved).toBe(false); // forced false -- never fabricated from the incomplete base window
@@ -394,7 +446,10 @@ describe("relocationEngine — #517 raw cautions: unknown data never fabricates 
       windspeed_10m_max: [5, null, 5], // day1 incomplete
       windgusts_10m_max: [6, 6, 6],
     };
-    const out = runEngine([candidate], { [BASE_SITE.id]: BASE_WORSE_FORECAST, [candidate.id]: { daily } });
+    const out = runEngine([candidate], {
+      [BASE_SITE.id]: BASE_WORSE_FORECAST,
+      [candidate.id]: withScoringHourlyCoverage({ daily }),
+    });
     const row = out.ranked.find((r) => r.siteId === "capped");
     expect(row.windCautionIncomplete).toBe(true);
     expect(row.recommendation).toBe("consider"); // capped from what would otherwise be "move"
@@ -411,7 +466,10 @@ describe("relocationEngine — #517 raw cautions: unknown data never fabricates 
       windspeed_10m_max: [25, null, 5], // day0 known HIGH (candidate-only, base calm), day1 unknown
       windgusts_10m_max: [10, 6, 6],
     };
-    const out = runEngine([candidate], { [BASE_SITE.id]: BASE_WORSE_FORECAST, [candidate.id]: { daily } });
+    const out = runEngine([candidate], {
+      [BASE_SITE.id]: BASE_WORSE_FORECAST,
+      [candidate.id]: withScoringHourlyCoverage({ daily }),
+    });
     const row = out.ranked.find((r) => r.siteId === "blocked");
     expect(row.windCautionIncomplete).toBe(true); // data is ALSO incomplete
     expect(row.hazardBlocked).toBe(true);
@@ -429,7 +487,10 @@ describe("relocationEngine — #517 raw cautions: unknown data never fabricates 
       windspeed_10m_max: [null, 15, 15], // day0 unknown, days1-2 real warn-level
       windgusts_10m_max: [6, 6, 6],
     };
-    const out = runEngine([candidate], { [BASE_SITE.id]: BASE_WORSE_FORECAST, [candidate.id]: { daily } });
+    const out = runEngine([candidate], {
+      [BASE_SITE.id]: BASE_WORSE_FORECAST,
+      [candidate.id]: withScoringHourlyCoverage({ daily }),
+    });
     const row = out.ranked.find((r) => r.siteId === "nostreak");
     // Only days1-2 (2 real warn days) count toward the rough window, not 3.
     expect(row.roughWeatherWindow.dayCount).toBe(2);
@@ -536,7 +597,11 @@ describe("relocationEngine — #517 raw cautions: multi-candidate engine case", 
       [BASE_SITE.id]: BASE_WORSE_FORECAST,
       [highRaw.id]: { daily: highRawDaily },
       [calm.id]: { daily: calmDaily },
-      [incomplete.id]: { daily: incompleteDaily },
+      // Ticket #518A: hourly coverage keeps this candidate's SCORING
+      // complete (so #517's own cap — present in ranked, recommendation
+      // downgraded — is what's being exercised here, not #518A's separate
+      // exclusion-from-ranked behavior, which has its own dedicated tests).
+      [incomplete.id]: withScoringHourlyCoverage({ daily: incompleteDaily }),
       [farAway.id]: { daily: farDaily },
     });
 

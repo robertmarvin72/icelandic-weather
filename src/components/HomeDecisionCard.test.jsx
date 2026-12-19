@@ -231,6 +231,71 @@ describe("HomeDecisionCard — #517 consider branch: windCautionIncomplete data-
   });
 });
 
+// Ticket #518A — an unavailable base scoring window (routePlannerSummary
+// verdict "unavailable") is a distinct neutral tone: no candidate
+// identity, no move/stay-claiming CTA, and it takes precedence over every
+// comparisonState override (Accepted resolution B).
+describe("HomeDecisionCard — #518A neutral scoringUnavailable tone", () => {
+  beforeEach(() => vi.clearAllMocks());
+
+  it("renders the neutral title/body, no candidate, no CTA, even with an otherwise-attractive comparisonState candidate", () => {
+    renderCard({
+      routePlannerSummary: { ...makeRoutePlanner("unavailable"), verdict: "unavailable" },
+      comparisonState: makeCandidate(),
+      entitlements: { isPro: true },
+    });
+    expect(screen.getByText("decisionScoringUnavailableTitle")).toBeDefined();
+    expect(screen.getByText("decisionScoringUnavailableBody")).toBeDefined();
+    expect(screen.queryByText("Nearby Site")).toBeNull();
+    expect(screen.queryByText(/decisionLockedCta|decisionConsiderLockedCta/)).toBeNull();
+    expect(screen.queryByText(/icReasonCalmer|icReasonDrier/)).toBeNull();
+  });
+
+  it("Free: still no candidate/CTA for the neutral tone (no accidental lock-CTA leak)", () => {
+    renderCard({
+      routePlannerSummary: { ...makeRoutePlanner("unavailable"), verdict: "unavailable" },
+      comparisonState: makeCandidate(),
+      entitlements: { isPro: false },
+      onUpgrade: vi.fn(),
+    });
+    expect(screen.getByText("decisionScoringUnavailableTitle")).toBeDefined();
+    expect(screen.queryByText(/decisionLockedCta|decisionConsiderLockedCta/)).toBeNull();
+    expect(screen.queryByText("Nearby Site")).toBeNull();
+  });
+
+  it("takes precedence over comparisonState direction=similar (which would otherwise override to stay)", () => {
+    renderCard({
+      routePlannerSummary: { ...makeRoutePlanner("unavailable"), verdict: "unavailable" },
+      comparisonState: { ...noCandidateState(), showComparison: true, direction: "similar" },
+      entitlements: { isPro: true },
+    });
+    expect(screen.getByText("decisionScoringUnavailableTitle")).toBeDefined();
+    expect(screen.queryByText("decisionSimilarTitle")).toBeNull();
+  });
+
+  it("takes precedence over comparisonState direction=current_better", () => {
+    renderCard({
+      routePlannerSummary: { ...makeRoutePlanner("unavailable"), verdict: "unavailable" },
+      comparisonState: { ...noCandidateState(), showComparison: true, direction: "current_better" },
+      entitlements: { isPro: true },
+    });
+    expect(screen.getByText("decisionScoringUnavailableTitle")).toBeDefined();
+    expect(screen.queryByText("decisionCurrentBetterTitle")).toBeNull();
+  });
+
+  it("does not fire stay_recommended-style claims: canonical_recommendation_viewed still reports recommendation_type 'unavailable', not 'stay'", () => {
+    renderCard({
+      routePlannerSummary: { ...makeRoutePlanner("unavailable"), verdict: "unavailable", ready: true },
+      comparisonState: makeCandidate(),
+      entitlements: { isPro: true },
+    });
+    expect(trackEvent).toHaveBeenCalledWith(
+      "canonical_recommendation_viewed",
+      expect.objectContaining({ recommendation_type: "unavailable", raw_verdict: "unavailable" })
+    );
+  });
+});
+
 describe("HomeDecisionCard — no-candidate branch", () => {
   beforeEach(() => vi.clearAllMocks());
 

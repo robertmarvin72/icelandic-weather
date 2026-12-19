@@ -195,6 +195,22 @@ export function scoreDaysWithRainStreak(days, opts = {}) {
     const rainStreak = streak;
     const rainStreakPen = rainStreakPenaltyPoints(rainStreak);
 
+    // Ticket #518A — a withheld day (scoreSiteDay already returned null
+    // score fields because windUnavailable/gustUnavailable was set) must
+    // stay withheld here too. Rain/streak bookkeeping is independent of
+    // wind availability and keeps running normally (it can still affect a
+    // LATER day's own streak penalty), but this wrapper must never
+    // reconstruct a numeric score/class for the withheld day itself from
+    // the 0-fallback below.
+    if (row?.flags?.scoringUnavailable) {
+      return {
+        ...row,
+        wetDay: wet,
+        rainStreak,
+        rainStreakPen,
+      };
+    }
+
     // ✅ Apply streak penalty to RAW points (not the clamped points)
     const rawBefore =
       typeof row.pointsRaw === "number"
@@ -302,7 +318,51 @@ function getPrecipTimingMultiplier({ rain }) {
 // tmin (unused, like shelter/rainStreak — accepted here because callers pass
 // the full day-row shape; not part of the current scoring formula) is kept
 // in the destructuring, renamed, to preserve the accepted input shape.
-export function scoreSiteDay({ tmax, rain, windMax, windGust, date, shelter, tmin: _tmin, weatherCode, code }) {
+//
+// Ticket #518A — windUnavailable/gustUnavailable are explicit, normalizer-
+// origin flags (default false, so every existing caller that never sets
+// them keeps its exact current behavior, including its own retained
+// null-input-as-calm limitation). Guarding on these flags — not on
+// windMax/windGust being null — is deliberate: a blanket null-input rule
+// would also change unrelated callers (leaderboard/Finder) that legitimately
+// pass null today. Either flag true withholds the WHOLE day's score/class,
+// not just the wind/gust component, because basePts/shelter/pleasantness
+// all assume a completed day.
+export function scoreSiteDay({
+  tmax,
+  rain,
+  windMax,
+  windGust,
+  date,
+  shelter,
+  tmin: _tmin,
+  weatherCode,
+  code,
+  windUnavailable = false,
+  gustUnavailable = false,
+}) {
+  const season = getSeasonForDate(date);
+
+  if (windUnavailable || gustUnavailable) {
+    return {
+      totalRaw: null,
+      total: null,
+      components: null,
+      flags: { scoringUnavailable: true },
+
+      basePts: null,
+      windPen: null,
+      rainPen: null,
+      gustPen: null,
+      pointsRaw: null,
+      points: null,
+      finalClass: null,
+      season,
+      tempWeight: getSeasonConfig(season).tempWeight,
+      precipTimingMultiplier: null,
+    };
+  }
+
   // Align engine precision with the 1-decimal UI display (formatNumber).
   // Prevents contradictory scores when two sites render identically in the UI.
   const _tmax = round1(tmax);
@@ -310,7 +370,6 @@ export function scoreSiteDay({ tmax, rain, windMax, windGust, date, shelter, tmi
   const _windMax = round1(windMax);
   const _windGust = round1(windGust);
 
-  const season = getSeasonForDate(date);
   const cfg = getSeasonConfig(season);
 
   const baseRaw = basePointsFromTemp(_tmax, season);

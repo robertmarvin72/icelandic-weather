@@ -335,6 +335,9 @@ export default function RoutePlannerCard({
   // intentionally keeps using the raw decisionLower (the true engine
   // verdict), not this display-adjusted value.
   const displayDecisionLower = useMemo(() => {
+    // Ticket #518A, Accepted resolution B — neutral base scoring
+    // unavailability takes precedence over every comparisonState override.
+    if (decisionLower === "unavailable") return "unavailable";
     if (comparisonState?.showComparison) {
       const { direction } = comparisonState;
       if (direction === "similar" || direction === "current_better") return "stay";
@@ -468,6 +471,22 @@ export default function RoutePlannerCard({
         </div>
         <div className="text-xs text-red-600 mt-2">
           Base site not found (ID mismatch between lists).
+        </div>
+      </div>
+    );
+  }
+
+  // Ticket #518A, Accepted resolution A — an unavailable base scoring
+  // window is a distinct neutral state: an accurate reason line, no
+  // candidate identity, no verdict, and (per the lastDecisionRef effect
+  // above, which only fires on the literal strings "stay"/"move") neither
+  // stay_recommended nor move_recommended for this decisionLower value.
+  if (decisionLower === "unavailable") {
+    return (
+      <div className="rounded-2xl border border-slate-200 dark:border-slate-700 p-5 shadow-sm bg-white dark:bg-slate-900">
+        <div className="text-base font-bold mb-1">{t("travelAdvisorTitle")}</div>
+        <div className="text-sm text-slate-600 dark:text-slate-300">
+          {t("routePlannerScoringUnavailable")}
         </div>
       </div>
     );

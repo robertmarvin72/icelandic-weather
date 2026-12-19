@@ -22,7 +22,26 @@ const LOW = { id: "low", lat: 64.0, lon: -21.3 };
 
 const TIME = ["2026-07-10", "2026-07-11", "2026-07-12"];
 
+// Ticket #518A note: hourly coverage is included for every day so the
+// normalizer's SCORING input (windMax/windGust) stays fully valid and
+// unaffected by windMaxMissingDay below — that flag only corrupts the raw
+// `daily.windspeed_10m_max` field relocationEngine's buildRawCautionByDate
+// reads directly for #517's own raw-caution completeness signal (a day with
+// matching hourly samples never falls back to the daily field for scoring,
+// so this cannot also withhold that day's score under #518A).
 function dailyFixture({ tmax, rain, windMax, windMaxMissingDay = null }) {
+  const hourlyTime = [];
+  const hourlyWind = [];
+  const hourlyGust = [];
+  const hourlyRain = [];
+  for (const date of TIME) {
+    for (let h = 0; h < 24; h++) {
+      hourlyTime.push(`${date}T${String(h).padStart(2, "0")}:00`);
+      hourlyWind.push(windMax);
+      hourlyGust.push(Math.min(windMax + 2, 10));
+      hourlyRain.push(rain / 24);
+    }
+  }
   return {
     daily: {
       time: TIME,
@@ -31,6 +50,7 @@ function dailyFixture({ tmax, rain, windMax, windMaxMissingDay = null }) {
       windspeed_10m_max: TIME.map((_, i) => (windMaxMissingDay === i ? null : windMax)),
       windgusts_10m_max: TIME.map(() => Math.min(windMax + 2, 10)),
     },
+    hourly: { time: hourlyTime, windspeed_10m: hourlyWind, windgusts_10m: hourlyGust, precipitation: hourlyRain },
   };
 }
 

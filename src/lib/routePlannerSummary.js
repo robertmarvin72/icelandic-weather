@@ -7,6 +7,31 @@ export function deriveRoutePlannerSummary({
   isPreview,
   isPro,
 }) {
+  // Ticket #518A — an unavailable base scoring window (relocationEngine's
+  // own distinct neutral marker) must produce a distinct neutral verdict
+  // here too, never silently default to "stay" via the `|| "stay"`
+  // fallback below (which would read as a real, confident recommendation).
+  // No candidate identity, no top3 entries, no override applies.
+  if (result?.scoringUnavailable) {
+    const summary = {
+      ready: !!result,
+      verdict: "unavailable",
+      scoringUnavailable: true,
+      isPreview,
+      isPro,
+      radiusKm: effectiveRadiusKm,
+      windowDays: effectiveWindowDays,
+      windCautionIncomplete: false,
+      candidate: null,
+    };
+    return {
+      top3: [],
+      best: null,
+      decisionLower: "unavailable",
+      summary,
+    };
+  }
+
   const top3 = Array.isArray(result?.ranked) ? result.ranked.slice(0, 3) : [];
 
   const best = top3[0] || null;

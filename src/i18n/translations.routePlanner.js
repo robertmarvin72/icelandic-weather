@@ -11,6 +11,14 @@ export const routePlannerTranslations = {
     routeVerdictStayTitle: "Stay put",
     routeVerdictStayBody: "Conditions nearby do not look meaningfully better.",
 
+    // Ticket #518A — neutral verdict for an unavailable base scoring
+    // window: never a stay/move/consider claim, never a candidate identity.
+    decisionScoringUnavailableTitle: "Not enough data to compare right now",
+    decisionScoringUnavailableBody:
+      "We don't have enough valid wind/gust data for your campsite to compare it with nearby options right now.",
+    routePlannerScoringUnavailable:
+      "We don't have enough valid wind/gust data for your campsite to compare it with nearby options for the selected days.",
+
     routeVerdictConsiderTitle: "Consider moving",
     routeVerdictConsiderBody: "There may be a slightly better option nearby.",
 
@@ -410,6 +418,12 @@ export const routePlannerTranslations = {
     routeVerdictStayTitle: "Best að vera kyrr í bili",
     routeVerdictStayBody:
       "Aðstæður í nágrenninu virðast ekki nógu mikið betri til að það borgi sig að færa sig.",
+
+    decisionScoringUnavailableTitle: "Ekki nægar upplýsingar til samanburðar núna",
+    decisionScoringUnavailableBody:
+      "Okkur vantar nægjanleg vind-/hviðugögn fyrir tjaldsvæðið þitt til að bera það saman við staði í nágrenninu núna.",
+    routePlannerScoringUnavailable:
+      "Okkur vantar nægjanleg vind-/hviðugögn fyrir tjaldsvæðið þitt til að bera það saman við staði í nágrenninu fyrir valda daga.",
 
     routeVerdictConsiderTitle: "Íhugaðu að færa þig",
     routeVerdictConsiderBody: "Það gæti verið aðeins betri kostur í nágrenninu.",

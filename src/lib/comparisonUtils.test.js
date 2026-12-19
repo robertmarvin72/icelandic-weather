@@ -21,6 +21,23 @@ describe("calcMetrics", () => {
     expect(m.totalRain).toBeCloseTo(6);
     expect(m.avgHighTemp).toBeCloseTo(14);
   });
+
+  // Ticket #518A — calcMetrics itself is explicitly unchanged by this
+  // ticket, but its existing finite-day-filter behavior must still
+  // correctly exclude a row whose windMax is null because the normalizer
+  // flagged that day's wind unavailable (rather than averaging it in as a
+  // silent 0). This is the SAME retained partial-average limitation #518A
+  // leaves alone — confirmed here with the shape #518A's rows now produce.
+  it("a row with windMax: null (normalizer-origin unavailable day) is excluded from the average, not averaged in as 0", () => {
+    const rows = [
+      { windMax: 4, rain: 1, tmax: 14 },
+      { windMax: null, rain: 3, tmax: 16, windUnavailable: true },
+      { windMax: 8, rain: 2, tmax: 12 },
+    ];
+    const m = calcMetrics(rows);
+    expect(m.avgWind).toBeCloseTo(6); // (4+8)/2, the null day excluded entirely
+    expect(m.totalRain).toBeCloseTo(6); // rain itself is unaffected by #518A
+  });
 });
 
 // --- classifyMetrics ---------------------------------------------------
