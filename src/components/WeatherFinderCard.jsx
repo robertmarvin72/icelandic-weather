@@ -110,17 +110,20 @@ function NameControl({ result, t, onSelect }) {
   );
 }
 
-// Ticket #518 (Calmest-only) — a site whose forecast failed the Calmest
-// wind+gust eligibility gate (weatherFinderRanking.js's
-// partitionCalmestEligibility) never receives a rank number, composite
-// score, or ANY numeric wind value — even when only gust is missing and
-// wind itself is present/complete (withholding the number entirely avoids
-// it being mistaken for a ranked-complete card, per the approved prompt).
-// Reuses the exact same NameControl as ranked cards, so selection/callback
-// behavior is byte-identical between the two groups — only the metric
-// column differs. `period` is the same weatherFinderPeriodLine text ranked
-// Calmest cards already show for the same effective window.
-export function WeatherFinderUnrankedRow({ result, period, t, onSelect }) {
+// Ticket #518 (Calmest-only, extended to Warmest/Driest below) — a site
+// whose forecast failed the active mode's eligibility gate
+// (weatherFinderRanking.js's partitionCalmestEligibility/
+// partitionWarmestEligibility/partitionDriestEligibility) never receives a
+// rank number, composite score, or ANY numeric metric value — even when
+// only one required input is missing and the others are present/complete
+// (withholding the number entirely avoids it being mistaken for a ranked-
+// complete card, per the approved prompt). Reuses the exact same
+// NameControl as ranked cards, so selection/callback behavior is byte-
+// identical across every group. `period` is the same weatherFinderPeriodLine
+// text ranked cards already show for the same effective window. `reason`
+// defaults to Calmest's own existing, unchanged string — Warmest/Driest
+// callers pass the new generic mode-accurate reason instead (#518).
+export function WeatherFinderUnrankedRow({ result, period, reason, t, onSelect }) {
   // Same responsive name/metric-column split as the ranked calmest/warmest
   // card (flex-col below `sm`, flex-row at `sm`+): the reason text is not
   // short ("Missing wind or gust data for this period" / its IS equivalent)
@@ -134,7 +137,7 @@ export function WeatherFinderUnrankedRow({ result, period, t, onSelect }) {
         <NameControl result={result} t={t} onSelect={onSelect} />
       </div>
       <div className="pl-8 text-left text-xs text-slate-400 dark:text-slate-500 sm:max-w-[55%] sm:shrink-0 sm:pl-0 sm:text-right">
-        <div>{t("weatherFinderCalmestUnrankedReason")}</div>
+        <div>{reason ?? t("weatherFinderCalmestUnrankedReason")}</div>
         {period && <div className="text-[11px] leading-tight">{period}</div>}
       </div>
     </div>

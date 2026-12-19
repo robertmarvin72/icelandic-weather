@@ -510,6 +510,15 @@ export const commonTranslations = {
     // with the generic weatherFinderNoResults, which covers the separate
     // case of no filtered candidates whatsoever).
     weatherFinderCalmestNoRankableData: "No campsites have enough wind data to rank right now.",
+    // Ticket #518 (Warmest/Driest) — same unranked-group pattern as Calmest
+    // above, extended to the other two modes. A single generic reason/no-
+    // rankable message (not wind/gust-specific) is used for both, since
+    // Warmest can be missing temperature/rain/wind and Driest can be
+    // missing rain/wind — never claim a specific axis is missing when it
+    // might not be the actual cause. Calmest's own strings above are
+    // unchanged and not reused here.
+    weatherFinderUnrankedReasonGeneric: "Insufficient data to rank for this period",
+    weatherFinderNoRankableDataGeneric: "No campsites have enough data to rank right now.",
     weatherFinderResultTitleCalmest: "Calmest nearby campsites",
     weatherFinderResultTitleWarmest: "Warmest nearby campsites",
     weatherFinderResultTitleDriest: "Driest nearby campsites",
@@ -1122,13 +1131,15 @@ export const commonTranslations = {
     weatherFinderWarmestLabel: "Meðaltal hámarkshita",
     weatherFinderInsufficientData: "Ófullnægjandi gögn",
     weatherFinderPeriodLine: "Fyrstu {n} spádagar, dagurinn í dag meðtalinn",
-    weatherFinderRainDays: "regnsdagar",
-    weatherFinderRainDay: "regnsdagur",
+    weatherFinderRainDays: "regndagar",
+    weatherFinderRainDay: "regndagur",
     weatherFinderRadius: "Radíus",
     weatherFinderDays: "Dagar",
     weatherFinderCalmestUnrankedHeading: "Óraðað — gögn vantar",
     weatherFinderCalmestUnrankedReason: "Vantar vind- eða hviðugögn fyrir þetta tímabil",
     weatherFinderCalmestNoRankableData: "Engir staðir hafa næg vindgögn til að raða núna.",
+    weatherFinderUnrankedReasonGeneric: "Ófullnægjandi gögn til að raða fyrir þetta tímabil",
+    weatherFinderNoRankableDataGeneric: "Engir staðir hafa næg gögn til að raða núna.",
     weatherFinderResultTitleCalmest: "Rólegustu staðirnir í nágrenninu",
     weatherFinderResultTitleWarmest: "Hlýjustu tjaldsvæði í nágrenninu",
     weatherFinderResultTitleDriest: "Þurrstu tjaldsvæði í nágrenninu",

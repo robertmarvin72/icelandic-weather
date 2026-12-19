@@ -2,7 +2,14 @@
 import { Fragment, useEffect, useMemo, useState } from "react";
 import { trackEvent } from "../lib/analytics";
 import { getFeatureLimit } from "../config/features";
-import { rankCalmest, rankDriest, rankWarmest, partitionCalmestEligibility } from "../lib/weatherFinderRanking";
+import {
+  rankCalmest,
+  rankDriest,
+  rankWarmest,
+  partitionCalmestEligibility,
+  partitionWarmestEligibility,
+  partitionDriestEligibility,
+} from "../lib/weatherFinderRanking";
 import { getTmaxWindowCompleteness, getWindWindowCompleteness } from "../lib/weatherFinderDisplay";
 import { distanceKm } from "../utils/distance";
 import WeatherFinderCard, { WeatherFinderUnrankedRow } from "./WeatherFinderCard";
@@ -33,6 +40,29 @@ const RESULT_TITLE_KEY = {
   calmest: "weatherFinderResultTitleCalmest",
   warmest: "weatherFinderResultTitleWarmest",
   driest: "weatherFinderResultTitleDriest",
+};
+
+// Ticket #518 (Warmest/Driest) — generalizes the Calmest-only mode dispatch
+// to all three modes. Calmest's own rank/partition/reason/no-rankable-data
+// strings are unchanged (same functions, same exact keys); Warmest/Driest
+// now reuse the identical combined ranked+unranked mechanism with their own
+// rank/partition functions and a single generic (not wind/gust-specific)
+// reason/no-rankable-data message.
+const RANK_FN = { calmest: rankCalmest, warmest: rankWarmest, driest: rankDriest };
+const PARTITION_FN = {
+  calmest: partitionCalmestEligibility,
+  warmest: partitionWarmestEligibility,
+  driest: partitionDriestEligibility,
+};
+const UNRANKED_REASON_KEY = {
+  calmest: "weatherFinderCalmestUnrankedReason",
+  warmest: "weatherFinderUnrankedReasonGeneric",
+  driest: "weatherFinderUnrankedReasonGeneric",
+};
+const NO_RANKABLE_DATA_KEY = {
+  calmest: "weatherFinderCalmestNoRankableData",
+  warmest: "weatherFinderNoRankableDataGeneric",
+  driest: "weatherFinderNoRankableDataGeneric",
 };
 
 export default function WeatherFinder({ siteList, scoresById, userLoc, entitlements, units, t, onUpgrade, onSelectSite }) {
@@ -76,54 +106,46 @@ export default function WeatherFinder({ siteList, scoresById, userLoc, entitleme
     maxDistanceKm: userLoc ? effectiveRadius : null,
   }), [effectiveDays, effectiveRadius, userLoc]);
 
-  // Ticket #518 (Calmest-only) — the SAME shared partition rankCalmest
-  // itself uses internally (weatherFinderRanking.js's
-  // partitionCalmestEligibility), called directly here so the UI's
-  // ranked/unranked split can never disagree with what rankCalmest actually
-  // returned. Computed unconditionally (cheap, pure) so hook order/count
-  // never depends on `mode` — only used when mode is "calmest" below.
-  const calmestPartition = useMemo(
-    () => partitionCalmestEligibility(sites, options),
-    [sites, options]
+  // Ticket #518 (Calmest, extended to Warmest/Driest below) — the SAME
+  // shared partition each rankFn uses internally (weatherFinderRanking.js's
+  // partitionCalmestEligibility/partitionWarmestEligibility/
+  // partitionDriestEligibility), called directly here so the UI's
+  // ranked/unranked split can never disagree with what the real rank
+  // function actually returned. One active-mode partition, keyed on
+  // mode/sites/options — never three separately-computed partitions.
+  const activePartition = useMemo(
+    () => (PARTITION_FN[mode] || partitionCalmestEligibility)(sites, options),
+    [mode, sites, options]
   );
 
-  // Ticket #518 — single combined display list for ALL modes: warmest/
-  // driest are the exact unchanged `rankFn(sites, options).slice(0,
-  // resultsLimit)` wrapped as "ranked" items (byte-identical behavior to
-  // before this ticket); calmest fills the SAME existing resultsLimit cap
-  // with eligible ranked sites FIRST, then uses only the remaining slots
-  // for ineligible sites (in the partition's own filtered-list order) —
-  // never displacing a ranked site, never a fabricated rank for an
-  // ineligible one. showAll/INITIAL_VISIBLE_COUNT/hasMore below apply to
-  // this one already entitlement-capped list for every mode identically.
+  // Ticket #518 — single combined display list for ALL THREE modes:
+  // eligible ranked sites fill the existing resultsLimit cap FIRST, then
+  // the remaining slots only are filled with ineligible sites (in the
+  // partition's own filtered-list order) — never displacing a ranked site,
+  // never a fabricated rank for an ineligible one. showAll/
+  // INITIAL_VISIBLE_COUNT/hasMore below apply to this one already
+  // entitlement-capped list for every mode identically.
   const displayItems = useMemo(() => {
-    if (mode === "warmest" || mode === "driest") {
-      const rankFn = mode === "warmest" ? rankWarmest : rankDriest;
-      return rankFn(sites, options)
-        .slice(0, resultsLimit)
-        .map((result, i) => ({ type: "ranked", result, rank: i + 1 }));
-    }
-
-    const rankedFull = rankCalmest(sites, options);
+    const rankFn = RANK_FN[mode] || rankCalmest;
+    const rankedFull = rankFn(sites, options);
     const rankedSlice = rankedFull.slice(0, resultsLimit);
     const remainingSlots = Math.max(0, resultsLimit - rankedSlice.length);
-    const unrankedSlice = calmestPartition.ineligible.slice(0, remainingSlots);
+    const unrankedSlice = activePartition.ineligible.slice(0, remainingSlots);
 
     return [
       ...rankedSlice.map((result, i) => ({ type: "ranked", result, rank: i + 1 })),
       ...unrankedSlice.map((site) => ({ type: "unranked", site })),
     ];
-  }, [mode, sites, options, resultsLimit, calmestPartition]);
+  }, [mode, sites, options, resultsLimit, activePartition]);
 
-  // Ticket #518 — distinguishes, for calmest only, "no filtered candidates
-  // at all" (existing weatherFinderNoResults applies, unchanged for every
-  // mode) from "candidates exist but none are rank-eligible" (a new,
-  // specific message, shown above the capped unranked group instead of a
+  // Ticket #518 — distinguishes "no filtered candidates at all" (existing
+  // weatherFinderNoResults applies, unchanged for every mode) from
+  // "candidates exist but none are rank-eligible for the active mode" (a
+  // mode-aware message, shown above the capped unranked group instead of a
   // false no-results/empty state).
-  const calmestHasAnyFilteredCandidate =
-    calmestPartition.eligible.length + calmestPartition.ineligible.length > 0;
-  const calmestHasNoRankableData =
-    mode === "calmest" && calmestPartition.eligible.length === 0 && calmestHasAnyFilteredCandidate;
+  const hasAnyFilteredCandidate =
+    activePartition.eligible.length + activePartition.ineligible.length > 0;
+  const hasNoRankableData = activePartition.eligible.length === 0 && hasAnyFilteredCandidate;
 
   // Ticket #444 (J5) — built from the SAME `sites`/`options.days` ranking
   // itself uses, keyed by stable site id (never by position in `ranked`,
@@ -285,9 +307,9 @@ export default function WeatherFinder({ siteList, scoresById, userLoc, entitleme
         </div>
       ) : (
         <>
-          {calmestHasNoRankableData && (
+          {hasNoRankableData && (
             <div className="mb-2 text-sm text-slate-500 dark:text-slate-400">
-              {t("weatherFinderCalmestNoRankableData")}
+              {t(NO_RANKABLE_DATA_KEY[mode])}
             </div>
           )}
           <div className="space-y-1.5">
@@ -322,6 +344,7 @@ export default function WeatherFinder({ siteList, scoresById, userLoc, entitleme
                     <WeatherFinderUnrankedRow
                       result={{ id: item.site.id, name: item.site.name }}
                       period={interpolate(t("weatherFinderPeriodLine"), { n: effectiveDays })}
+                      reason={t(UNRANKED_REASON_KEY[mode])}
                       t={t}
                       onSelect={typeof onSelectSite === "function" ? handleSelectResult : undefined}
                     />

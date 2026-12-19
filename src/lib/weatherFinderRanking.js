@@ -80,6 +80,84 @@ function isValidWindGustAxisValue(v) {
   return typeof v === "number" && Number.isFinite(v) && v >= 0;
 }
 
+// Ticket #518 (Warmest/Driest) — temperature validity is distinct from the
+// wind/gust/rain rule above: negative and zero are both valid measurements
+// (a cold or freezing day is not "missing"). Only non-number/non-finite
+// values (null/undefined/string/boolean/NaN/Infinity) are invalid.
+function isValidTempValue(v) {
+  return typeof v === "number" && Number.isFinite(v);
+}
+
+// Ticket #518 (Warmest/Driest) — which raw forecast-row fields each mode's
+// own formula actually reads, and how each is validated. Calmest's own
+// isCalmestWindGustEligible/partitionCalmestEligibility above are left
+// completely untouched (same exported contract, same exact behavior) —
+// this is a separate, generalized predicate for the other two modes only.
+const MODE_REQUIRED_FIELDS = {
+  warmest: [
+    ["tmax", isValidTempValue],
+    ["rain", isValidWindGustAxisValue],
+    ["windMax", isValidWindGustAxisValue],
+  ],
+  driest: [
+    ["rain", isValidWindGustAxisValue],
+    ["windMax", isValidWindGustAxisValue],
+  ],
+};
+
+// Same first-N-row window convention as isCalmestWindGustEligible: a
+// missing/sparse forecast or an invalid day count fails closed; rows at or
+// after index `days` are never inspected (irrelevant). Every field this
+// mode's formula actually uses must be valid on EVERY window day — gust is
+// never required by either mode, and Driest never requires temperature,
+// matching their formulas below exactly.
+function isFinderModeEligible(mode, forecast, days) {
+  const fields = MODE_REQUIRED_FIELDS[mode];
+  if (!fields) return true;
+
+  const windowLength = Number.isInteger(days) && days > 0 ? days : null;
+  if (windowLength == null) return false;
+  if (!Array.isArray(forecast) || forecast.length < windowLength) return false;
+
+  for (let i = 0; i < windowLength; i++) {
+    const row = forecast[i];
+    for (const [field, isValid] of fields) {
+      if (!isValid(row?.[field])) return false;
+    }
+  }
+  return true;
+}
+
+// Ticket #518 (Warmest/Driest) — same shared-partition pattern as
+// partitionCalmestEligibility: applies the SAME presence/radius filter
+// every rank function already uses (filterSites), then splits into
+// eligible/ineligible for the given mode, preserving filtered-list order
+// in both groups. rankWarmest/rankDriest below call these directly, and
+// the Finder UI calls the SAME exported functions to build its own
+// ranked/unranked display, so ranking and the UI partition can never
+// disagree.
+export function partitionWarmestEligibility(campsites, options = {}) {
+  const filtered = filterSites(campsites, options);
+  const eligible = [];
+  const ineligible = [];
+  for (const site of filtered) {
+    if (isFinderModeEligible("warmest", site.forecast, options.days)) eligible.push(site);
+    else ineligible.push(site);
+  }
+  return { eligible, ineligible };
+}
+
+export function partitionDriestEligibility(campsites, options = {}) {
+  const filtered = filterSites(campsites, options);
+  const eligible = [];
+  const ineligible = [];
+  for (const site of filtered) {
+    if (isFinderModeEligible("driest", site.forecast, options.days)) eligible.push(site);
+    else ineligible.push(site);
+  }
+  return { eligible, ineligible };
+}
+
 // Ticket #518 (Calmest-only) — full-window wind+gust eligibility predicate.
 // Distinct from weatherFinderDisplay.js's getWindWindowCompleteness, which
 // certifies windMax DISPLAY only (wind axis alone, kept unchanged) — this
@@ -145,9 +223,18 @@ export function rankCalmest(campsites, options = {}) {
 
 // Higher score = warmer conditions.
 // score = avgTemp * 0.7 - precipDays * 0.2 - avgWind * 0.1
+//
+// Ticket #518 (Warmest) — only sites with a full-window valid tmax, rain
+// AND windMax (see partitionWarmestEligibility/isFinderModeEligible above)
+// are scored/ranked at all; an ineligible site is excluded from this
+// function's own returned array, not merely hidden in the UI afterward.
+// Gust is NOT a Warmest input and is never required. For eligible sites,
+// the composite score/metrics/sort are byte-for-byte the same computation
+// as before this ticket — only WHICH sites are scored has changed.
 export function rankWarmest(campsites, options = {}) {
+  const { eligible } = partitionWarmestEligibility(campsites, options);
   const results = [];
-  for (const site of filterSites(campsites, options)) {
+  for (const site of eligible) {
     const m = computeMetrics(site.forecast, options.days);
     if (!m) continue;
     const score = m.avgTemp * 0.7 - m.rainDays * 0.2 - m.avgWind * 0.1;
@@ -158,9 +245,16 @@ export function rankWarmest(campsites, options = {}) {
 
 // Lower score = drier conditions.
 // score = precipTotal * 0.6 + rainDays * 0.3 + avgWind * 0.1
+//
+// Ticket #518 (Driest) — only sites with a full-window valid rain AND
+// windMax (see partitionDriestEligibility/isFinderModeEligible above) are
+// scored/ranked at all. Temperature/gust missing alone never excludes a
+// Driest site, since neither contributes to its formula. Same otherwise-
+// unchanged eligible-site computation as rankWarmest above.
 export function rankDriest(campsites, options = {}) {
+  const { eligible } = partitionDriestEligibility(campsites, options);
   const results = [];
-  for (const site of filterSites(campsites, options)) {
+  for (const site of eligible) {
     const m = computeMetrics(site.forecast, options.days);
     if (!m) continue;
     const score = m.precipTotal * 0.6 + m.rainDays * 0.3 + m.avgWind * 0.1;

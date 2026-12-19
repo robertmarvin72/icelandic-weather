@@ -130,7 +130,24 @@ quantities. Preserve these boundaries established in #461:
   output, not merely hidden in the UI — it renders as a separate unranked
   row (name + reason + period, no rank/score/wind number), capped by the
   same existing Free/Pro result limit. Preserve its current unit conversion
-  when editing copy.
+  when editing copy. Warmest and Driest now have the SAME generalized
+  eligibility (`weatherFinderRanking.js`'s `partitionWarmestEligibility`/
+  `partitionDriestEligibility`, both built on the shared
+  `isFinderModeEligible` predicate, own exported contract per mode): Warmest
+  requires `tmax` (finite, negative/zero valid), `rain` and `windMax` valid
+  over the full window; Driest requires `rain` and `windMax` only — neither
+  mode ever requires gust, and Driest never requires temperature. An
+  ineligible site is excluded from `rankWarmest`/`rankDriest`'s own output
+  the same way as Calmest, rendered via the same `WeatherFinderUnrankedRow`
+  with a shared generic (not wind/gust-specific) reason/no-rankable-data
+  message — Calmest's own unranked strings are unchanged. A missing daily
+  wind field alone can leave a site entirely unranked for Warmest AND
+  Driest (both use `windMax`), not just Calmest. Required-input
+  completeness is not completeness of every returned metric: an eligible
+  Driest result's own unused `avgTemp`/`avgGust` (not inputs to its
+  formula) still retain `computeMetrics`/`toNum`'s legacy zero-default —
+  this is a retained, explicitly out-of-scope limitation, not something
+  this fix addresses; never present such an unused metric as measured.
 - Route Planner campsite cautions (#517) now read validated raw provider
   daily maxima `windMaxRaw`/`windGustRaw`, attached after scoring by exact
   date. `computeDayWarnings` uses these fields with unchanged thresholds;
@@ -183,13 +200,16 @@ quantities. Preserve these boundaries established in #461:
 #517 shipped the raw planner-caution basis and missing-data cap below;
 #518 part A (hourly normalizer missing-data policy, above) is now shipped
 too, independently of these display/caution fixes.
-#518 also shipped a bounded Calmest-only fix: Calmest no longer ranks a site
-on zero-coerced missing wind/gust (see above). Warmest/Driest still use the
-same `computeMetrics`/`toNum` zero-default behavior as before and are NOT
-fixed by this — hiding or excluding a missing display number there remains
-unaddressed, a known limitation. These links are context, not blanket
-implementation authorization for any further change. #462 owns wind/storm
-wording;
+#518 shipped a Calmest-only fix (Calmest no longer ranks a site on zero-
+coerced missing wind/gust) and a later, separate Warmest/Driest fix (same
+exclusion-from-ranking pattern for each mode's own required inputs — see
+above); both are bounded to their own mode's formula. Unused per-mode
+metrics (e.g. a Driest card's own avgTemp/avgGust) still use the same
+`computeMetrics`/`toNum` zero-default behavior as before and are NOT fixed
+by this — hiding or excluding a missing display number for an unused
+metric remains unaddressed, a known limitation. These links are context,
+not blanket implementation authorization for any further change. #462 owns
+wind/storm wording;
 #439 owns explanations. See `docs/ai/tasks/ticket-461/scope-assessment.md` for
 the recorded scope split; do not infer whole-product completion from #461.
 

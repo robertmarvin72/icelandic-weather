@@ -1,6 +1,13 @@
 // src/lib/weatherFinderRanking.test.js
 import { describe, it, expect } from "vitest";
-import { rankCalmest, rankWarmest, rankDriest, partitionCalmestEligibility } from "./weatherFinderRanking";
+import {
+  rankCalmest,
+  rankWarmest,
+  rankDriest,
+  partitionCalmestEligibility,
+  partitionWarmestEligibility,
+  partitionDriestEligibility,
+} from "./weatherFinderRanking";
 
 // ── Helpers ──────────────────────────────────────────────────────────────────
 
@@ -196,14 +203,22 @@ describe("rankCalmest — #518 wind+gust eligibility (Calmest-only, rankWarmest/
     expect(rankCalmest([site], { days: 3 })).toEqual([]);
   });
 
-  it("rankWarmest/rankDriest are unaffected by an eligibility-failing wind+gust fixture", () => {
-    const ineligibleForCalmest = makeSite({
+  it("Ticket #518 (Warmest/Driest) supersedes the old 'unaffected by missing wind+gust' invariant for WIND specifically: a windMax-missing fixture now excludes Warmest/Driest too (both require windMax), while a GUST-only-missing fixture (valid tmax/rain/windMax) still never excludes them — gust is not a Warmest/Driest input", () => {
+    const missingWindAndGust = makeSite({
       id: "a",
       forecast: [{ windMax: null, windGust: null, tmax: 15, rain: 0 }, { windMax: null, windGust: null, tmax: 15, rain: 0 }, { windMax: null, windGust: null, tmax: 15, rain: 0 }],
     });
-    expect(rankCalmest([ineligibleForCalmest], { days: 3 })).toEqual([]);
-    expect(rankWarmest([ineligibleForCalmest], { days: 3 })).toHaveLength(1);
-    expect(rankDriest([ineligibleForCalmest], { days: 3 })).toHaveLength(1);
+    expect(rankCalmest([missingWindAndGust], { days: 3 })).toEqual([]);
+    expect(rankWarmest([missingWindAndGust], { days: 3 })).toEqual([]); // now also excluded: windMax is required
+    expect(rankDriest([missingWindAndGust], { days: 3 })).toEqual([]); // now also excluded: windMax is required
+
+    const gustOnlyMissing = makeSite({
+      id: "b",
+      forecast: [{ windMax: 5, windGust: null, tmax: 15, rain: 0 }, { windMax: 5, windGust: null, tmax: 15, rain: 0 }, { windMax: 5, windGust: null, tmax: 15, rain: 0 }],
+    });
+    expect(rankCalmest([gustOnlyMissing], { days: 3 })).toEqual([]); // Calmest still excludes (needs gust too)
+    expect(rankWarmest([gustOnlyMissing], { days: 3 })).toHaveLength(1); // gust alone never excludes Warmest
+    expect(rankDriest([gustOnlyMissing], { days: 3 })).toHaveLength(1); // gust alone never excludes Driest
   });
 
   it("does not mutate the input campsites/forecast and never produces duplicate identities", () => {
@@ -244,6 +259,294 @@ describe("partitionCalmestEligibility", () => {
   });
 });
 
+// ── rankWarmest/rankDriest — Ticket #518 missing-input eligibility ───────────
+
+describe("rankWarmest — #518 missing-input eligibility (tmax + rain + windMax required; gust NOT required)", () => {
+  it("full-valid fixture gives EXACT previous score/metrics/order, including negative and zero tmax, true-zero rain/wind, rain exactly 1mm, and ties", () => {
+    const warm = makeSite({ id: "warm", forecast: makeDays({ tmax: 18, rain: 0, windMax: 2 }) });
+    const cold = makeSite({ id: "cold", forecast: makeDays({ tmax: -5, rain: 0, windMax: 0 }) });
+    const rainyAtThreshold = makeSite({ id: "rainy1mm", forecast: makeDays({ tmax: 10, rain: 1, windMax: 3 }) });
+    const zeroTemp = makeSite({ id: "zerotemp", forecast: makeDays({ tmax: 0, rain: 0, windMax: 0 }) });
+    const tieA = makeSite({ id: "tieA", forecast: makeDays({ tmax: 10, rain: 0, windMax: 5 }) });
+    const tieB = makeSite({ id: "tieB", forecast: makeDays({ tmax: 10, rain: 0, windMax: 5 }) });
+
+    const result = rankWarmest([warm, cold, rainyAtThreshold, zeroTemp, tieA, tieB], { days: 3 });
+    expect(result.map((r) => r.id)).toEqual(["warm", "tieA", "tieB", "rainy1mm", "zerotemp", "cold"]);
+    expect(result[1].score).toBe(result[2].score); // stable tie
+    // Hand-computed, unchanged formula: avgTemp*0.7 - rainDays*0.2 - avgWind*0.1
+    const warmRow = result.find((r) => r.id === "warm");
+    expect(warmRow.score).toBeCloseTo(18 * 0.7 - 0 * 0.2 - 2 * 0.1, 10);
+    const coldRow = result.find((r) => r.id === "cold");
+    expect(coldRow.score).toBeCloseTo(-5 * 0.7 - 0 * 0.2 - 0 * 0.1, 10);
+    const rainyRow = result.find((r) => r.id === "rainy1mm");
+    expect(rainyRow.metrics.rainDays).toBe(3); // exactly 1mm counts as a rain day (>=1 threshold)
+  });
+
+  it.each([
+    ["tmax", { tmax: null }],
+    ["rain", { rain: null }],
+    ["windMax", { windMax: null }],
+  ])("missing %s alone excludes the site (independently, one at a time)", (_label, override) => {
+    const site = makeSite({
+      id: "a",
+      forecast: makeDays({ tmax: 15, rain: 0, windMax: 3 }).map((d) => ({ ...d, ...override })),
+    });
+    expect(rankWarmest([site], { days: 3 })).toEqual([]);
+  });
+
+  it("missing windGust alone does NOT exclude (gust is not a Warmest input)", () => {
+    const site = makeSite({
+      id: "a",
+      forecast: makeDays({ tmax: 15, rain: 0, windMax: 3, windGust: null }),
+    });
+    expect(rankWarmest([site], { days: 3 })).toHaveLength(1);
+  });
+
+  // Note: badValue is applied via object-spread override (not passed
+  // through makeDays' own destructured parameters), since a destructured
+  // default parameter substitutes its default for an explicit `undefined`
+  // argument — the override below sets the literal property value.
+  it.each([
+    ["undefined", undefined],
+    ["string", "15"],
+    ["boolean", true],
+    ["NaN", NaN],
+    ["Infinity", Infinity],
+  ])("invalid-type tmax (%s) excludes the site", (_label, badValue) => {
+    const site = makeSite({
+      id: "a",
+      forecast: makeDays({ tmax: 15, rain: 0, windMax: 3 }).map((d) => ({ ...d, tmax: badValue })),
+    });
+    expect(rankWarmest([site], { days: 3 })).toEqual([]);
+  });
+
+  it.each([
+    ["undefined", undefined],
+    ["string", "2"],
+    ["boolean", true],
+    ["NaN", NaN],
+    ["Infinity", Infinity],
+    ["negative", -1],
+  ])("invalid-type rain (%s) excludes the site", (_label, badValue) => {
+    const site = makeSite({
+      id: "a",
+      forecast: makeDays({ tmax: 15, rain: 0, windMax: 3 }).map((d) => ({ ...d, rain: badValue })),
+    });
+    expect(rankWarmest([site], { days: 3 })).toEqual([]);
+  });
+
+  it.each([
+    ["undefined", undefined],
+    ["string", "2"],
+    ["boolean", true],
+    ["NaN", NaN],
+    ["Infinity", Infinity],
+    ["negative", -1],
+  ])("invalid-type windMax (%s) excludes the site", (_label, badValue) => {
+    const site = makeSite({
+      id: "a",
+      forecast: makeDays({ tmax: 15, rain: 0, windMax: 3 }).map((d) => ({ ...d, windMax: badValue })),
+    });
+    expect(rankWarmest([site], { days: 3 })).toEqual([]);
+  });
+
+  it("a forecast shorter than the requested window is excluded (sparse/short window fails closed)", () => {
+    const site = makeSite({ id: "short", forecast: makeDays({ count: 2, tmax: 15, rain: 0, windMax: 3 }) });
+    expect(rankWarmest([site], { days: 3 })).toEqual([]);
+  });
+
+  it("the final (Nth) in-window row invalid excludes the site; an invalid row at N+1 is irrelevant", () => {
+    const badAtN = makeSite({
+      id: "badAtN",
+      forecast: [
+        { tmax: 15, rain: 0, windMax: 3 },
+        { tmax: 15, rain: 0, windMax: 3 },
+        { tmax: null, rain: 0, windMax: 3 },
+      ],
+    });
+    expect(rankWarmest([badAtN], { days: 3 })).toEqual([]);
+
+    const badAtNPlus1 = makeSite({
+      id: "badAtNPlus1",
+      forecast: [
+        { tmax: 15, rain: 0, windMax: 3 },
+        { tmax: 15, rain: 0, windMax: 3 },
+        { tmax: 15, rain: 0, windMax: 3 },
+        { tmax: null, rain: null, windMax: null },
+      ],
+    });
+    expect(rankWarmest([badAtNPlus1], { days: 3 })).toHaveLength(1);
+  });
+
+  it("all days invalid vs true zero: true zero ranks, all-invalid is excluded entirely (never ranked at a fabricated 0)", () => {
+    const trueZero = makeSite({ id: "zero", forecast: makeDays({ tmax: 0, rain: 0, windMax: 0 }) });
+    const allInvalid = makeSite({ id: "invalid", forecast: makeDays({ tmax: null, rain: null, windMax: null }) });
+    const result = rankWarmest([trueZero, allInvalid], { days: 3 });
+    expect(result.map((r) => r.id)).toEqual(["zero"]);
+  });
+
+  it("no missing-input site can acquire a favorable score/rank: an ineligible site never appears in the returned array at all", () => {
+    const ineligible = makeSite({ id: "ineligible", forecast: makeDays({ tmax: 99, rain: 0, windMax: null }) });
+    const eligible = makeSite({ id: "eligible", forecast: makeDays({ tmax: 1, rain: 0, windMax: 1 }) });
+    const result = rankWarmest([ineligible, eligible], { days: 3 });
+    expect(result.map((r) => r.id)).toEqual(["eligible"]);
+  });
+
+  it("does not mutate the input and never produces duplicate identities", () => {
+    const sites = [
+      makeSite({ id: "a", forecast: makeDays({ tmax: 15, rain: 0, windMax: null }) }),
+      makeSite({ id: "b", forecast: makeDays({ tmax: 10, rain: 0, windMax: 3 }) }),
+    ];
+    const original = JSON.parse(JSON.stringify(sites));
+    const result = rankWarmest(sites, { days: 3 });
+    expect(sites).toEqual(original);
+    const ids = result.map((r) => r.id);
+    expect(new Set(ids).size).toBe(ids.length);
+  });
+});
+
+describe("rankDriest — #518 missing-input eligibility (rain + windMax required; temperature/gust NOT required)", () => {
+  it("full-valid fixture gives EXACT previous score/metrics/order, including true-zero rain/wind, rain exactly 1mm, and ties", () => {
+    const dry = makeSite({ id: "dry", forecast: makeDays({ rain: 0, windMax: 2 }) });
+    const wet = makeSite({ id: "wet", forecast: makeDays({ rain: 10, windMax: 2 }) });
+    const rainyAtThreshold = makeSite({ id: "rainy1mm", forecast: makeDays({ rain: 1, windMax: 3 }) });
+    const tieA = makeSite({ id: "tieA", forecast: makeDays({ rain: 2, windMax: 5 }) });
+    const tieB = makeSite({ id: "tieB", forecast: makeDays({ rain: 2, windMax: 5 }) });
+
+    const result = rankDriest([dry, wet, rainyAtThreshold, tieA, tieB], { days: 3 });
+    expect(result.map((r) => r.id)).toEqual(["dry", "rainy1mm", "tieA", "tieB", "wet"]);
+    expect(result[2].score).toBe(result[3].score); // stable tie
+    const dryRow = result.find((r) => r.id === "dry");
+    expect(dryRow.score).toBeCloseTo(0 * 0.6 + 0 * 0.3 + 2 * 0.1, 10);
+  });
+
+  it.each([
+    ["rain", { rain: null }],
+    ["windMax", { windMax: null }],
+  ])("missing %s alone excludes the site (independently)", (_label, override) => {
+    const site = makeSite({ id: "a", forecast: makeDays({ rain: 0, windMax: 3 }).map((d) => ({ ...d, ...override })) });
+    expect(rankDriest([site], { days: 3 })).toEqual([]);
+  });
+
+  it("missing temperature alone does NOT exclude (temperature is not a Driest input)", () => {
+    const site = makeSite({ id: "a", forecast: makeDays({ rain: 0, windMax: 3, tmax: null }) });
+    expect(rankDriest([site], { days: 3 })).toHaveLength(1);
+  });
+
+  it("missing windGust alone does NOT exclude (gust is not a Driest input)", () => {
+    const site = makeSite({ id: "a", forecast: makeDays({ rain: 0, windMax: 3, windGust: null }) });
+    expect(rankDriest([site], { days: 3 })).toHaveLength(1);
+  });
+
+  // Note: badValue is applied via object-spread override, not through
+  // makeDays' own destructured parameters — see the equivalent rankWarmest
+  // comment above for why.
+  it.each([
+    ["undefined", undefined],
+    ["string", "2"],
+    ["boolean", true],
+    ["NaN", NaN],
+    ["Infinity", Infinity],
+    ["negative", -1],
+  ])("invalid-type rain (%s) excludes the site", (_label, badValue) => {
+    const site = makeSite({
+      id: "a",
+      forecast: makeDays({ rain: 0, windMax: 3 }).map((d) => ({ ...d, rain: badValue })),
+    });
+    expect(rankDriest([site], { days: 3 })).toEqual([]);
+  });
+
+  it.each([
+    ["undefined", undefined],
+    ["string", "2"],
+    ["boolean", true],
+    ["NaN", NaN],
+    ["Infinity", Infinity],
+    ["negative", -1],
+  ])("invalid-type windMax (%s) excludes the site", (_label, badValue) => {
+    const site = makeSite({
+      id: "a",
+      forecast: makeDays({ rain: 0, windMax: 3 }).map((d) => ({ ...d, windMax: badValue })),
+    });
+    expect(rankDriest([site], { days: 3 })).toEqual([]);
+  });
+
+  it("a forecast shorter than the requested window is excluded (sparse/short window fails closed)", () => {
+    const site = makeSite({ id: "short", forecast: makeDays({ count: 2, rain: 0, windMax: 3 }) });
+    expect(rankDriest([site], { days: 3 })).toEqual([]);
+  });
+
+  it("the final (Nth) in-window row invalid excludes the site; an invalid row at N+1 is irrelevant", () => {
+    const badAtN = makeSite({
+      id: "badAtN",
+      forecast: [{ rain: 0, windMax: 3 }, { rain: 0, windMax: 3 }, { rain: null, windMax: 3 }],
+    });
+    expect(rankDriest([badAtN], { days: 3 })).toEqual([]);
+
+    const badAtNPlus1 = makeSite({
+      id: "badAtNPlus1",
+      forecast: [
+        { rain: 0, windMax: 3 },
+        { rain: 0, windMax: 3 },
+        { rain: 0, windMax: 3 },
+        { rain: null, windMax: null },
+      ],
+    });
+    expect(rankDriest([badAtNPlus1], { days: 3 })).toHaveLength(1);
+  });
+
+  it("all days invalid vs true zero: true zero ranks, all-invalid is excluded entirely", () => {
+    const trueZero = makeSite({ id: "zero", forecast: makeDays({ rain: 0, windMax: 0 }) });
+    const allInvalid = makeSite({ id: "invalid", forecast: makeDays({ rain: null, windMax: null }) });
+    const result = rankDriest([trueZero, allInvalid], { days: 3 });
+    expect(result.map((r) => r.id)).toEqual(["zero"]);
+  });
+
+  it("no missing-input site can acquire a favorable (low) score: an ineligible site never appears in the returned array", () => {
+    const ineligible = makeSite({ id: "ineligible", forecast: makeDays({ rain: 0, windMax: null }) });
+    const eligible = makeSite({ id: "eligible", forecast: makeDays({ rain: 5, windMax: 5 }) });
+    const result = rankDriest([ineligible, eligible], { days: 3 });
+    expect(result.map((r) => r.id)).toEqual(["eligible"]);
+  });
+
+  it("does not mutate the input and never produces duplicate identities", () => {
+    const sites = [
+      makeSite({ id: "a", forecast: makeDays({ rain: 0, windMax: null }) }),
+      makeSite({ id: "b", forecast: makeDays({ rain: 0, windMax: 3 }) }),
+    ];
+    const original = JSON.parse(JSON.stringify(sites));
+    const result = rankDriest(sites, { days: 3 });
+    expect(sites).toEqual(original);
+    const ids = result.map((r) => r.id);
+    expect(new Set(ids).size).toBe(ids.length);
+  });
+});
+
+describe("partitionWarmestEligibility / partitionDriestEligibility", () => {
+  it("apply the same presence/radius filters as their rank functions before splitting eligible/ineligible", () => {
+    const near = makeSite({ id: "near", distanceKm: 10, forecast: makeDays({ tmax: 10, rain: 0, windMax: 3 }) });
+    const far = makeSite({ id: "far", distanceKm: 100, forecast: makeDays({ tmax: 10, rain: 0, windMax: 3 }) });
+    const noForecast = { id: "none", name: "None", distanceKm: 5 };
+
+    const warmest = partitionWarmestEligibility([near, far, noForecast], { days: 3, maxDistanceKm: 50 });
+    expect(warmest.eligible.map((s) => s.id)).toEqual(["near"]);
+    expect(warmest.ineligible).toEqual([]);
+
+    const driest = partitionDriestEligibility([near, far, noForecast], { days: 3, maxDistanceKm: 50 });
+    expect(driest.eligible.map((s) => s.id)).toEqual(["near"]);
+    expect(driest.ineligible).toEqual([]);
+  });
+
+  it("preserve filtered-list order for the ineligible group (never a fake secondary sort)", () => {
+    const a = makeSite({ id: "a", forecast: makeDays({ tmax: null, rain: 0, windMax: 3 }) });
+    const b = makeSite({ id: "b", forecast: makeDays({ tmax: null, rain: 0, windMax: 3 }) });
+    const c = makeSite({ id: "c", forecast: makeDays({ tmax: 10, rain: 0, windMax: 3 }) });
+    const { eligible, ineligible } = partitionWarmestEligibility([b, c, a], { days: 3 });
+    expect(eligible.map((s) => s.id)).toEqual(["c"]);
+    expect(ineligible.map((s) => s.id)).toEqual(["b", "a"]);
+  });
+});
+
 // ── rankWarmest ───────────────────────────────────────────────────────────────
 
 describe("rankWarmest", () => {
@@ -269,9 +572,13 @@ describe("rankWarmest", () => {
   });
 
   it("excludes campsite with empty forecast array", () => {
+    // Ticket #518 — days:3 supplied (an invalid/missing day count now also
+    // fails eligibility closed for Warmest, same as Calmest); this test is
+    // about the empty-forecast exclusion, which happens via the shared
+    // presence filter regardless of eligibility.
     const good = makeSite({ id: "good" });
     const empty = { id: "empty", name: "Empty", distanceKm: 5, forecast: [] };
-    const result = rankWarmest([good, empty], {});
+    const result = rankWarmest([good, empty], { days: 3 });
     expect(result).toHaveLength(1);
     expect(result[0].id).toBe("good");
   });
@@ -279,7 +586,7 @@ describe("rankWarmest", () => {
   it("excludes campsite with null forecast", () => {
     const good = makeSite({ id: "good" });
     const nullFc = { id: "null", name: "Null", distanceKm: 5, forecast: null };
-    const result = rankWarmest([good, nullFc], {});
+    const result = rankWarmest([good, nullFc], { days: 3 });
     expect(result).toHaveLength(1);
     expect(result[0].id).toBe("good");
   });
@@ -318,9 +625,11 @@ describe("rankDriest", () => {
   });
 
   it("excludes campsite with empty forecast array", () => {
+    // Ticket #518 — days:3 supplied; see rankWarmest's own equivalent
+    // test's comment above for why.
     const good = makeSite({ id: "good" });
     const empty = { id: "empty", name: "Empty", distanceKm: 5, forecast: [] };
-    const result = rankDriest([good, empty], {});
+    const result = rankDriest([good, empty], { days: 3 });
     expect(result).toHaveLength(1);
     expect(result[0].id).toBe("good");
   });
@@ -328,7 +637,7 @@ describe("rankDriest", () => {
   it("excludes campsite with no forecast property", () => {
     const good = makeSite({ id: "good" });
     const noField = { id: "no", name: "No field", distanceKm: 5 };
-    const result = rankDriest([good, noField], {});
+    const result = rankDriest([good, noField], { days: 3 });
     expect(result).toHaveLength(1);
     expect(result[0].id).toBe("good");
   });
