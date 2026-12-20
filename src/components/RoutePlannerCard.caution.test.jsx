@@ -8,7 +8,7 @@
 // which mocks it) so D2's two-hosts-at-once case can be exercised.
 import React from "react";
 import { describe, it, expect, vi, beforeEach } from "vitest";
-import { render, screen, fireEvent } from "@testing-library/react";
+import { render, screen, fireEvent, within } from "@testing-library/react";
 import RoutePlannerCard from "./RoutePlannerCard";
 import { translations } from "../i18n/translations";
 import { useRoutePlanner } from "../hooks/useRoutePlanner";
@@ -143,8 +143,14 @@ describe("RoutePlannerCard — D1 note placement", () => {
     const c = candidate({ hasHighWarning: false, hasWarning: false });
     setUp({ top3: [c], best: c, decisionLower: "move", routeRiskData: { routeRisk: "UNKNOWN" } });
     expandVerdict();
-    expect(screen.getByText(translations.en.routeRiskUnknownDetail)).toBeInTheDocument();
-    expect(screen.queryByText(translations.en.routeRiskLow, { exact: false })).toBeNull();
+    const unknownNote = screen.getByText(translations.en.routeRiskUnknownDetail);
+    expect(unknownNote).toBeInTheDocument();
+    // Scoped to the verdict card itself (Ticket #439's ScoreExplanation
+    // disclosure is a sibling placed after this card and may legitimately
+    // use the word "low" in unrelated prose — e.g. "never shown as low" —
+    // so an unscoped screen-wide query would false-positive on it).
+    const verdictCard = unknownNote.closest('[class*="rounded-xl"]');
+    expect(within(verdictCard).queryByText(translations.en.routeRiskLow, { exact: false })).toBeNull();
   });
 
   it("partial-coverage HIGH still shows the caution box with a partial-data qualifier and the source note", () => {

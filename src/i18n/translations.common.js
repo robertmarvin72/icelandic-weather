@@ -106,25 +106,32 @@ export const commonTranslations = {
     dailySummaryDryEarlyRainLater: "Dry early, rain later",
     dailySummaryBriefShowers: "Brief showers, otherwise dry",
 
-    // Score explanation
-    scoreExplanationTitle: "How camping conditions are scored",
+    // Score/assessment explanation (Ticket #439)
+    scoreExplanationTitle: "What does the assessment mean?",
 
-    scoreExplanationIntro:
-      "Chase the Weather gives each day a score from 0 to 10 based on weather conditions at the campsite.",
+    scoreExplanationWhatHeading: "What the score means",
+    scoreExplanationWhatBody:
+      "Each day's score (0–10) estimates camping comfort from the forecast — temperature, wind and gusts, rain, season, and shelter where the app has that input. It is not a wind reading, a probability, or an official warning. Trip planning compares an uncapped version of the same score; a day missing wind/gust data shows \"—\", never 0.",
 
-    scoreExplanation_Temperature: "Temperature",
+    scoreExplanationClassesHeading: "Classes and wind/gust figures",
+    scoreExplanationClassesBody:
+      "The wind/gust shown elsewhere as today's forecast maximum can differ from the (sometimes time-weighted) figure the score itself uses. A good score can still come with a high-wind caution or a blocked move suggestion — neither is an official warning, and this is camping comfort, not road risk.",
 
-    scoreExplanation_Wind: "Wind",
+    scoreExplanationDistanceHeading: "Minimum difference and distance",
+    scoreExplanationDistanceBody:
+      "A move suggestion needs a real points gain across several days, not a fixed temperature or wind change — and the bar rises with distance: nearby sites need only a small average gain, farther ones need clearly more. When your current site has weather cautions the other site avoids, a smaller gain can be enough, even farther away. A thin one-day edge is not enough on its own. Shown distances are straight-line, not driving distance.",
 
-    scoreExplanation_Rain: "Rain",
+    scoreExplanationShelterHeading: "Shelter",
+    scoreExplanationShelterBody:
+      "Shelter is handled differently depending on where you see it. Trip planning can add a small bonus only when a campsite has shelter data on file; the main table never does. A separate Pro \"Shelter index\" estimates average wind and direction stability — it is not part of any score. Missing shelter data is not a measured, unsheltered site.",
 
-    scoreExplanationFinalTitle: "Final score",
+    scoreExplanationTotalsHeading: "Totals differ by view",
+    scoreExplanationTotalsBody:
+      "The table's total adds up each shown day's score (unavailable if any day is missing). Trip planning's multi-day total is a weighted average favoring the nearest days, with a safeguard if one day scores very low — neither is a single day's 0–10 figure.",
 
-    scoreExplanationFinalText:
-      "The score starts from temperature and is adjusted based on wind and precipitation. The final result is always kept between 0 and 10.",
-
-    scoreExplanationOutro:
-      "Higher scores generally mean calmer and more comfortable camping conditions.",
+    scoreExplanationAdviceHeading: "Our own suggestion, not a safety check",
+    scoreExplanationAdviceBody:
+      "Stay/move/consider is this app's own suggestion, not a certified travel-safety check — unknown road risk is never shown as low, and \"not enough data\" is never shown as stay. For official weather warnings, see the separate source note where it appears. Tent, caravan and RV needs can differ; the app does not provide a vehicle-specific safety assessment.",
 
     // Misc UI
     loadingMoreCampsites: "Loading more campsites…",
@@ -771,23 +778,32 @@ export const commonTranslations = {
     dailySummaryDryEarlyRainLater: "Þurrt framan af, rigning síðar",
     dailySummaryBriefShowers: "Stuttar skúrir, annars þurrt",
 
-    // Stigaskýring
-    scoreExplanationTitle: "Hvernig aðstæðurnar eru metnar",
+    // Stigaskýring / mat (Ticket #439)
+    scoreExplanationTitle: "Hvað þýðir matið?",
 
-    scoreExplanationIntro:
-      "Eltum Veðrið gefur hverjum degi einkunn frá 0 til 10 byggt á veðuraðstæðum á tjaldsvæðinu.",
+    scoreExplanationWhatHeading: "Hvað einkunnin þýðir",
+    scoreExplanationWhatBody:
+      "Einkunn dagsins (0–10) metur þægindi í útilegu út frá spánni — hitastigi, vindi, hviðum, rigningu, árstíð og skjóli þar sem appið hefur þær upplýsingar. Þetta er hvorki vindhraði, líkindatala né opinber viðvörun. Ferðaráðgjafinn ber saman óheftu útgáfuna af sömu einkunn; vanti vind-/hviðugögn fyrir dag birtist „—“, aldrei 0.",
 
-    scoreExplanationFinalTitle: "Lokaeinkunn",
+    scoreExplanationClassesHeading: "Flokkar og vind-/hviðutölur",
+    scoreExplanationClassesBody:
+      "Vindur/hviða sem birtist annars staðar sem spáður hámarksvindur dagsins getur verið önnur tala en sú (stundum vegin eftir tíma dags) sem einkunnin sjálf notar. Góð einkunn getur samt fylgt viðvörun vegna mikils vinds eða því að færsla sé ekki ráðlögð — hvorugt er opinber viðvörun, og þetta snýst um þægindi í útilegu, ekki áhættu á akstursleið.",
 
-    scoreExplanationFinalText:
-      "Einkunnin byggir fyrst og fremst á hitastigi og er síðan aðlöguð eftir vindi og úrkomu. Lokaeinkunnin er alltaf á bilinu 0 til 10.",
+    scoreExplanationDistanceHeading: "Lágmarksmunur og fjarlægð",
+    scoreExplanationDistanceBody:
+      "Tillaga um að færa sig krefst raunverulegs stigamunar yfir nokkra daga, ekki fastrar hita- eða vindbreytingar — og krafan hækkar með fjarlægð: nálægir staðir þurfa aðeins litla meðaltalshækkun, fjarlægari staðir þurfa greinilega meira. Ef aðgátarmerkingar vegna veðurs eru á núverandi stað en ekki hinum getur minni stigamunur dugað, jafnvel þótt hinn staðurinn sé fjær. Lítill munur einn daginn nægir ekki einn og sér. Fjarlægðir sem birtast eru beinar loftlínur, ekki akstursfjarlægð.",
 
-    scoreExplanationOutro:
-      "Hærri einkunn þýðir yfirleitt rólegri og þægilegri aðstæður til útilegu.",
+    scoreExplanationShelterHeading: "Skjól",
+    scoreExplanationShelterBody:
+      "Skjól er meðhöndlað ólíkt eftir því hvar þú sérð það. Ferðaráðgjafinn getur bætt litlu við einkunnina þegar tjaldsvæði á skráð skjólsgögn; aðaltaflan gerir það aldrei. Sérstök „Skjólvísitala“ (Pro) metur meðalvind og stöðugleika vindáttar — hún er ekki hluti af neinni einkunn. Vanti skjólsgögn þýðir það ekki að staðurinn sé mælanlega óskýldur.",
 
-    scoreExplanation_Hiti: "Hiti",
-    scoreExplanation_Vindur: "Vindur",
-    scoreExplanation_Rigning: "Úrkoma",
+    scoreExplanationTotalsHeading: "Heildartölur eru ólíkar eftir sýn",
+    scoreExplanationTotalsBody:
+      "Heildartala í töflunni leggur saman einkunn hvers sýnds dags (ótiltæk ef einhvern dag vantar). Heildartala ferðaráðgjafans er vegið meðaltal sem leggur mesta áherslu á næstu daga, með varúðarreglu ef einn dagur fær mjög lága einkunn — hvorugt er stök tala á bilinu 0–10.",
+
+    scoreExplanationAdviceHeading: "Eigin tillaga appsins, ekki öryggisúttekt",
+    scoreExplanationAdviceBody:
+      "Vera/færa/íhuga er tillaga appsins sjálfs, ekki vottuð ferðaöryggisúttekt — óþekkt áhætta á akstursleið birtist aldrei sem lítil, og „ekki nóg af gögnum“ birtist aldrei sem óbreytt ráð. Fyrir opinberar veðurviðvaranir, sjá athugasemdina um upprunann þar sem hún birtist. Þarfir tjalds, hjólhýsis og húsbíls geta verið ólíkar; appið veitir ekki ökutækjasértækt öryggismat.",
 
     // Misc UI
     loadingMoreCampsites: "Hleð fleiri stöðum…",

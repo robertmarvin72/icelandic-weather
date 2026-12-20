@@ -312,3 +312,15 @@ describe("ForecastTable — #461 raw display fields drive wind/gust cautions, le
     expect(screen.queryByText(t("hazardSourceNoteHeading"))).toBeNull();
   });
 });
+
+// Ticket #439 — the table keeps its existing "What does the assessment
+// mean?" entrypoint (ScoreExplanation), present regardless of caution state.
+describe("ForecastTable — assessment-explanation entrypoint (Ticket #439)", () => {
+  it("the disclosure is present (closed by default) even with no caution on any row", () => {
+    const rows = [makeRow(0)];
+    renderOpen(rows);
+    const summary = screen.getByText(t("scoreExplanationTitle"));
+    expect(summary).toBeInTheDocument();
+    expect(summary.closest("details").open).toBe(false);
+  });
+});

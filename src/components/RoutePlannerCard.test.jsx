@@ -605,3 +605,30 @@ describe("RoutePlannerCard — hazard window narrative carrier, standalone sente
     expect(screen.queryByText(tEn("routeHazardWindowStormyPeriod"))).toBeNull();
   });
 });
+
+// Ticket #439 — the planner's own expanded verdict section (reachable by
+// both Free and Pro, never only inside gated destination content) reuses
+// the same ScoreExplanation disclosure as the forecast table.
+describe("RoutePlannerCard — assessment-explanation entrypoint (Ticket #439)", () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    window.localStorage.setItem("campcast_route_disclaimer_seen", "true");
+  });
+
+  it("Free: the disclosure is present (closed by default) once the verdict is expanded", () => {
+    renderCard({ isPro: false, decisionLower: "move" });
+    const summary = screen.getByText("scoreExplanationTitle");
+    expect(summary).toBeInTheDocument();
+    expect(summary.closest("details").open).toBe(false);
+  });
+
+  it("Pro: the disclosure is present the same way, regardless of tone", () => {
+    renderCard({ isPro: true, decisionLower: "stay" });
+    expect(screen.getByText("scoreExplanationTitle")).toBeInTheDocument();
+  });
+
+  it("is not shown while the verdict is collapsed", () => {
+    renderCard({ isPro: false, decisionLower: "move", expand: false });
+    expect(screen.queryByText("scoreExplanationTitle")).toBeNull();
+  });
+});

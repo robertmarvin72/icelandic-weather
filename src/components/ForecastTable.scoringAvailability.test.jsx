@@ -75,10 +75,20 @@ describe("ForecastTable — #518A withheld-day score display", () => {
     expect(dayButton.textContent).not.toContain("—");
   });
 
+  // Ticket #439's ScoreExplanation disclosure (a sibling `<details>` in this
+  // same panel) legitimately uses the word "Total" in its own unrelated
+  // prose ("Totals differ by view"/"the table's total adds up..."), so an
+  // unscoped `{ exact: false }` query now matches it too. Scope to the
+  // match that is NOT inside any `<details>` — the real total line never
+  // is one — rather than weakening the assertion itself.
+  function realTotalLine() {
+    return screen.getAllByText(t("total"), { exact: false }).find((el) => !el.closest("details")).closest("span");
+  }
+
   it("the displayed 7-day total shows '—' when any row is withheld, never a sum of fewer days or a silent zero", () => {
     const rows = [makeRow(0, { points: 7 }), withheldRow(1), makeRow(2, { points: 8 })];
     renderOpen(rows);
-    const totalLine = screen.getByText(t("total"), { exact: false }).closest("span");
+    const totalLine = realTotalLine();
     expect(totalLine.textContent).toContain("—");
     expect(totalLine.textContent).not.toContain("15"); // 7+8, the silently-wrong fewer-days sum
   });
@@ -86,7 +96,7 @@ describe("ForecastTable — #518A withheld-day score display", () => {
   it("all-valid rows still sum normally (parity, total unaffected)", () => {
     const rows = [makeRow(0, { points: 7 }), makeRow(1, { points: 8 })];
     renderOpen(rows);
-    const totalLine = screen.getByText(t("total"), { exact: false }).closest("span");
+    const totalLine = realTotalLine();
     expect(totalLine.textContent).toContain("15");
   });
 });

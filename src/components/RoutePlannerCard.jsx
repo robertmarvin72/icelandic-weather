@@ -7,6 +7,7 @@ import { getRouteVerdictMeta } from "../lib/routeVerdictMeta";
 import RoutePlannerDetailsModal from "./RoutePlannerDetailsModal";
 import AnimatedPill from "./AnimatedPill";
 import HazardSourceNote from "./HazardSourceNote";
+import ScoreExplanation from "./ScoreExplanation";
 import { getWarningTypeLabel } from "./routePlannerDetailsHelpers";
 import { cautionLevelLabel } from "../lib/cautionLabel";
 import { isFeatureAvailable } from "../config/features";
@@ -1361,6 +1362,12 @@ export default function RoutePlannerCard({
               </ul>
             )}
           </div>
+
+          {/* Ticket #439 — same assessment-explanation disclosure as the
+              forecast table, reused here so Free and Pro both have a
+              planner-context entrypoint (never inside gated destination
+              content). */}
+          <ScoreExplanation t={t} />
 
           {/* Top alternatives / Preview single best */}
           <div>
