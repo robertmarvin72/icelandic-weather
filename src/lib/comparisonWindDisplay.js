@@ -14,6 +14,19 @@
 //   - homepage/current rows (useForecast output)   -> field "windMaxDisplay"
 //   - nearby/candidate rows (useLeaderboardScores)  -> field "windMax" (already raw-daily)
 //   - Brochure/local synthetic demo rows            -> field "windMax" (single demo source)
+//
+// Ticket #442 — the exports below this point (computeComparisonSideTemp,
+// computeComparisonSideRain, getComparisonMetricsDisplay) are ADDITIVE
+// siblings reusing the exact same shared-window/exact-date-matching rules
+// as the wind functions above. Nothing above this point is modified — the
+// #516 wind exports/behavior/tests are untouched byte-for-byte. Field
+// adapters are explicit here too:
+//   - homepage/current temp   -> "tmax" (raw daily max, never weighted)
+//   - homepage/current rain   -> "precipitationDisplay" (new additive
+//     useForecast field, raw daily.precipitation_sum; row.rain itself stays
+//     the normalized/possibly-time-weighted scoring input, untouched)
+//   - nearby/candidate temp   -> "tmax" (useLeaderboardScores, already raw-daily)
+//   - nearby/candidate rain   -> "rain" (useLeaderboardScores, already raw-daily)
 
 const ONE_DAY_MS = 24 * 60 * 60 * 1000;
 
@@ -149,5 +162,133 @@ export function getComparisonWindDisplay({ currentRows, currentField, candidateR
     dates,
     current: computeComparisonSideWind(currentRows, dates, currentField),
     candidate: computeComparisonSideWind(candidateRows, dates, candidateField),
+  };
+}
+
+// Temperature validity: any finite number is valid, including negative and
+// zero — unlike wind/rain, there is no lower bound at 0.
+function isValidRawTemp(v) {
+  return typeof v === "number" && Number.isFinite(v);
+}
+
+// Precipitation validity: same rule as wind (finite, >= 0; a genuine 0 mm
+// day is valid, never missing).
+function isValidRawPrecip(v) {
+  return typeof v === "number" && Number.isFinite(v) && v >= 0;
+}
+
+/**
+ * computeComparisonSideTemp(rows, dates, field)
+ * -> { mean: number|null, coverage: number, dates: string[]|null }
+ *
+ * Same per-date exact-match/duplicate-fails-closed rule as
+ * computeComparisonSideWind, but with temperature's own validity (negative
+ * and zero are valid) and its own aggregation (mean of the 3 daily highs).
+ */
+export function computeComparisonSideTemp(rows, dates, field) {
+  if (!Array.isArray(dates) || dates.length !== 3 || !field) {
+    return { mean: null, coverage: 0, dates: Array.isArray(dates) ? dates : null };
+  }
+
+  const values = dates.map((targetDate) => {
+    if (!Array.isArray(rows)) return null;
+    let matches = 0;
+    let val;
+    for (const row of rows) {
+      if (row?.date === targetDate) {
+        matches++;
+        val = row?.[field];
+      }
+    }
+    if (matches !== 1) return null; // missing OR duplicate date -> invalid for this date
+    return isValidRawTemp(val) ? val : null;
+  });
+
+  const valid = values.filter((v) => v != null);
+  if (valid.length === 3) {
+    const mean = valid.reduce((a, b) => a + b, 0) / 3;
+    return { mean, coverage: 3, dates };
+  }
+  return { mean: null, coverage: valid.length, dates };
+}
+
+/**
+ * computeComparisonSideRain(rows, dates, field)
+ * -> { total: number|null, coverage: number, dates: string[]|null }
+ *
+ * Same per-date exact-match/duplicate-fails-closed rule as
+ * computeComparisonSideWind, but SUMS the 3 raw daily totals (never
+ * averages) and uses precipitation's own validity (>= 0).
+ */
+export function computeComparisonSideRain(rows, dates, field) {
+  if (!Array.isArray(dates) || dates.length !== 3 || !field) {
+    return { total: null, coverage: 0, dates: Array.isArray(dates) ? dates : null };
+  }
+
+  const values = dates.map((targetDate) => {
+    if (!Array.isArray(rows)) return null;
+    let matches = 0;
+    let val;
+    for (const row of rows) {
+      if (row?.date === targetDate) {
+        matches++;
+        val = row?.[field];
+      }
+    }
+    if (matches !== 1) return null; // missing OR duplicate date -> invalid for this date
+    return isValidRawPrecip(val) ? val : null;
+  });
+
+  const valid = values.filter((v) => v != null);
+  if (valid.length === 3) {
+    const total = valid.reduce((a, b) => a + b, 0);
+    return { total, coverage: 3, dates };
+  }
+  return { total: null, coverage: valid.length, dates };
+}
+
+/**
+ * getComparisonMetricsDisplay({ currentRows, currentTempField, currentRainField, candidateRows, candidateTempField, candidateRainField })
+ * -> { dates: string[]|null, current: { temp, rain }, candidate: { temp, rain } }
+ *
+ * Establishes the SAME shared window as getComparisonWindDisplay (from
+ * `currentRows` only) and computes both sides' temperature/precipitation
+ * strictly against those exact 3 dates. If the window itself cannot be
+ * established, every side/metric reports null/0 — never an invented or
+ * independently-chosen period.
+ */
+export function getComparisonMetricsDisplay({
+  currentRows,
+  currentTempField,
+  currentRainField,
+  candidateRows,
+  candidateTempField,
+  candidateRainField,
+}) {
+  const dates = establishComparisonWindowDates(currentRows);
+  if (!dates) {
+    return {
+      dates: null,
+      current: {
+        temp: { mean: null, coverage: 0, dates: null },
+        rain: { total: null, coverage: 0, dates: null },
+      },
+      candidate: {
+        temp: { mean: null, coverage: 0, dates: null },
+        rain: { total: null, coverage: 0, dates: null },
+      },
+    };
+  }
+
+  return {
+    dates,
+    current: {
+      temp: computeComparisonSideTemp(currentRows, dates, currentTempField),
+      rain: computeComparisonSideRain(currentRows, dates, currentRainField),
+    },
+    candidate: {
+      temp: computeComparisonSideTemp(candidateRows, dates, candidateTempField),
+      rain: computeComparisonSideRain(candidateRows, dates, candidateRainField),
+    },
   };
 }

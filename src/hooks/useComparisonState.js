@@ -7,7 +7,7 @@ import {
   scoreTier,
   metricCap,
 } from "../lib/comparisonUtils";
-import { getComparisonWindDisplay } from "../lib/comparisonWindDisplay";
+import { getComparisonWindDisplay, getComparisonMetricsDisplay } from "../lib/comparisonWindDisplay";
 
 // Single source of truth for the metric-based comparison between the current
 // campsite and the best nearby candidate. Call once in App and pass the result
@@ -20,6 +20,11 @@ export function useComparisonState({
   scoresById,
   radiusKm = 50,
   routePlannerSummary,
+  // Ticket #442 (C2) — the current site's useForecast `requestedFor` seam
+  // (#408), reusing the same stale-rows rule Weather Voice already applies.
+  // Purely a display-pairing guard for the new comparison table below; it
+  // changes no selection, scoring, or existing #516 windDisplay behavior.
+  requestedFor = null,
 }) {
   // Local fallback candidate selection (used when routePlannerSummary is not ready).
   const localBest = useMemo(
@@ -77,6 +82,43 @@ export function useComparisonState({
     });
   }, [rows, best, scoresById]);
 
+  // Ticket #442 — same additive, presentation-only pattern as windDisplay
+  // above: temperature (mean of the 3 raw daily highs) and precipitation
+  // (sum of the 3 raw daily totals), the SAME shared exact-date window.
+  // Current side reads "tmax" (already raw) and the new "precipitationDisplay"
+  // field (row.rain itself stays the normalized scoring input, untouched).
+  const metricsDisplay = useMemo(() => {
+    if (!best) return null;
+    const nearbyRows = scoresById?.[best.site?.id]?.rows;
+    return getComparisonMetricsDisplay({
+      currentRows: rows,
+      currentTempField: "tmax",
+      currentRainField: "precipitationDisplay",
+      candidateRows: nearbyRows,
+      candidateTempField: "tmax",
+      candidateRainField: "rain",
+    });
+  }, [rows, best, scoresById]);
+
+  // Ticket #442 (C2) — when requestedFor is not supplied at all, callers
+  // that don't track staleness (e.g. direct-fixture tests) are treated as
+  // fresh, exactly as before this ticket. When it IS supplied, the current
+  // side's new display values/name are withheld unless it matches this
+  // exact site's coordinates — the #408 stale-rows guard Weather Voice
+  // already uses, reused here for display only.
+  const currentPairingFresh =
+    requestedFor == null
+      ? true
+      : !!(
+          site &&
+          Number.isFinite(requestedFor.lat) &&
+          Number.isFinite(requestedFor.lon) &&
+          requestedFor.lat === site.lat &&
+          requestedFor.lon === site.lon
+        );
+
+  const currentSiteName = site?.name ?? null;
+
   const { strength, primaryKey, improvements, worseningsCount } = useMemo(
     () => classifyMetrics(currentMetrics, nearbyMetrics),
     [currentMetrics, nearbyMetrics]
@@ -107,5 +149,8 @@ export function useComparisonState({
     showComparison,
     direction,
     windDisplay,
+    metricsDisplay,
+    currentPairingFresh,
+    currentSiteName,
   };
 }

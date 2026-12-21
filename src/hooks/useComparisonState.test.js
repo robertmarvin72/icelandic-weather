@@ -181,6 +181,70 @@ describe("useComparisonState — windDisplay (#516 additive field)", () => {
     expect(result.current.windDisplay.candidate.mean).toBeCloseTo(20);
   });
 
+  // Ticket #442 C7 — real-hook decision-invariance. Adding metricsDisplay/
+  // currentPairingFresh/currentSiteName (and the new optional requestedFor
+  // param) must not change a single decision field, with a night-weighted
+  // current-rain fixture specifically (the exact scenario the new
+  // precipitationDisplay field exists to NOT influence). Frozen fixtures
+  // prove no row/array mutation either.
+  it("C7: decision fields are deep-equal with vs without the new fields; input rows are not mutated", () => {
+    const nightWeightedRow = (date, rawPrecip) =>
+      Object.freeze({
+        date,
+        tmax: 10,
+        rain: rawPrecip * 0.45, // simulates a night-weighted normalized value, deliberately lower than the raw total
+        precipitationDisplay: rawPrecip,
+        windMax: 5,
+        windMaxDisplay: 5,
+      });
+    const rows = Object.freeze([
+      nightWeightedRow(D1, 20),
+      nightWeightedRow(D2, 20),
+      nightWeightedRow(D3, 20),
+    ]);
+    const nearbyRows = Object.freeze([
+      Object.freeze({ date: D1, tmax: 8, rain: 1, windMax: 4 }),
+      Object.freeze({ date: D2, tmax: 8, rain: 1, windMax: 4 }),
+      Object.freeze({ date: D3, tmax: 8, rain: 1, windMax: 4 }),
+    ]);
+
+    const args = baseArgs({
+      rows,
+      scoresById: Object.freeze({ "nearby-site": Object.freeze({ score: 60, rows: nearbyRows }) }),
+    });
+
+    const withoutNewField = renderHook(() => useComparisonState(args)).result.current;
+    const withNewField = renderHook(() =>
+      useComparisonState({ ...args, requestedFor: { lat: SITE.lat, lon: SITE.lon } })
+    ).result.current;
+
+    for (const key of [
+      "best",
+      "currentMetrics",
+      "nearbyMetrics",
+      "strength",
+      "primaryKey",
+      "improvements",
+      "scoreDiff",
+      "tier",
+      "direction",
+    ]) {
+      expect(withNewField[key]).toEqual(withoutNewField[key]);
+    }
+
+    // The new fields themselves exist and are genuinely additive/correct —
+    // not merely "equal because both are undefined".
+    expect(withNewField.metricsDisplay).not.toBeNull();
+    expect(withNewField.metricsDisplay.current.rain.total).toBe(60); // raw 20+20+20, not the weighted 9+9+9
+    expect(withNewField.currentPairingFresh).toBe(true);
+    expect(withNewField.currentSiteName).toBe("Current Site");
+
+    // No mutation of the frozen input rows/objects (would throw in strict
+    // mode if the hook attempted to write to them).
+    expect(rows[0].precipitationDisplay).toBe(20);
+    expect(nearbyRows[0].rain).toBe(1);
+  });
+
   it("a scoresById refresh for the SAME candidate id still recomputes (new reference, not stale)", () => {
     const { result, rerender } = renderHook(
       (args) => useComparisonState(args),
@@ -202,5 +266,143 @@ describe("useComparisonState — windDisplay (#516 additive field)", () => {
       })
     );
     expect(result.current.windDisplay.candidate.mean).toBeCloseTo(9);
+  });
+});
+
+function dayFull(date, { tmax = 10, rain = 0, precipitationDisplay = rain, windMax = 10, windMaxDisplay = windMax } = {}) {
+  return { date, tmax, rain, precipitationDisplay, windMax, windMaxDisplay };
+}
+
+describe("useComparisonState — metricsDisplay (#442 additive field)", () => {
+  it("hand case: current precipitationDisplay [2,0,10]=12mm total, tmax mean 10; candidate rain [1,1,1]=3mm total, tmax mean 8", () => {
+    const { result } = renderHook(() =>
+      useComparisonState(
+        baseArgs({
+          rows: [
+            dayFull(D1, { tmax: 10, precipitationDisplay: 2 }),
+            dayFull(D2, { tmax: 10, precipitationDisplay: 0 }),
+            dayFull(D3, { tmax: 10, precipitationDisplay: 10 }),
+          ],
+          scoresById: {
+            "nearby-site": {
+              score: 60,
+              rows: [
+                { date: D1, tmax: 8, rain: 1, windMax: 4 },
+                { date: D2, tmax: 8, rain: 1, windMax: 4 },
+                { date: D3, tmax: 8, rain: 1, windMax: 4 },
+              ],
+            },
+          },
+        })
+      )
+    );
+    const md = result.current.metricsDisplay;
+    expect(md.dates).toEqual([D1, D2, D3]);
+    expect(md.current.temp.mean).toBeCloseTo(10);
+    expect(md.current.rain.total).toBe(12);
+    expect(md.candidate.temp.mean).toBeCloseTo(8);
+    expect(md.candidate.rain.total).toBe(3);
+  });
+
+  it("current row.rain (normalized/weighted) stays unaffected — decision currentMetrics.totalRain uses rain, not precipitationDisplay", () => {
+    const { result } = renderHook(() =>
+      useComparisonState(
+        baseArgs({
+          rows: [
+            dayFull(D1, { rain: 2, precipitationDisplay: 20 }),
+            dayFull(D2, { rain: 2, precipitationDisplay: 20 }),
+            dayFull(D3, { rain: 2, precipitationDisplay: 20 }),
+          ],
+        })
+      )
+    );
+    expect(result.current.metricsDisplay.current.rain.total).toBe(60); // raw sum
+    expect(result.current.currentMetrics.totalRain).toBe(6); // unchanged decision input (sum of normalized rain)
+  });
+
+  it("no candidate -> metricsDisplay is null, same as windDisplay", () => {
+    const { result } = renderHook(() =>
+      useComparisonState(baseArgs({ scoresById: { "nearby-site": { score: 41, rows: [] } } }))
+    );
+    expect(result.current.metricsDisplay).toBeNull();
+  });
+
+  it("window cannot be established -> metricsDisplay.dates is null, neither side/metric shows a number", () => {
+    const { result } = renderHook(() =>
+      useComparisonState(
+        baseArgs({
+          rows: [dayFull("not-a-date"), dayFull(D2), dayFull(D3)],
+        })
+      )
+    );
+    const md = result.current.metricsDisplay;
+    expect(md.dates).toBeNull();
+    expect(md.current.temp.mean).toBeNull();
+    expect(md.current.rain.total).toBeNull();
+  });
+
+  it("switching candidates recomputes metricsDisplay — no stale previous candidate number", () => {
+    const { result, rerender } = renderHook((args) => useComparisonState(args), {
+      initialProps: baseArgs({
+        scoresById: {
+          "nearby-site": { score: 60, rows: [{ date: D1, tmax: 8, rain: 1 }, { date: D2, tmax: 8, rain: 1 }, { date: D3, tmax: 8, rain: 1 }] },
+        },
+      }),
+    });
+    expect(result.current.metricsDisplay.candidate.temp.mean).toBeCloseTo(8);
+
+    const OTHER_SITE = { id: "other-site", name: "Other Site", lat: 64.2, lon: -21.2 };
+    rerender(
+      baseArgs({
+        siteList: [SITE, OTHER_SITE],
+        scoresById: {
+          "other-site": { score: 90, rows: [{ date: D1, tmax: 20, rain: 0 }, { date: D2, tmax: 20, rain: 0 }, { date: D3, tmax: 20, rain: 0 }] },
+        },
+      })
+    );
+    expect(result.current.best.site.id).toBe("other-site");
+    expect(result.current.metricsDisplay.candidate.temp.mean).toBeCloseTo(20);
+  });
+});
+
+describe("useComparisonState — currentPairingFresh / currentSiteName (#442 C2)", () => {
+  it("requestedFor not supplied at all -> currentPairingFresh defaults to true (same as before this ticket)", () => {
+    const { result } = renderHook(() => useComparisonState(baseArgs()));
+    expect(result.current.currentPairingFresh).toBe(true);
+    expect(result.current.currentSiteName).toBe("Current Site");
+  });
+
+  it("requestedFor matches the current site's coordinates -> fresh", () => {
+    const { result } = renderHook(() =>
+      useComparisonState(baseArgs({ requestedFor: { lat: SITE.lat, lon: SITE.lon } }))
+    );
+    expect(result.current.currentPairingFresh).toBe(true);
+  });
+
+  it("requestedFor does NOT match the current site's coordinates (stale rows from a just-changed site) -> not fresh", () => {
+    const { result } = renderHook(() =>
+      useComparisonState(baseArgs({ requestedFor: { lat: 1, lon: 1 } }))
+    );
+    expect(result.current.currentPairingFresh).toBe(false);
+    // Decision fields themselves are untouched by this display-only guard.
+    expect(result.current.best).not.toBeNull();
+  });
+
+  it("requestedFor is null (not yet resolved, e.g. before first fetch) -> treated as fresh, not stale", () => {
+    const { result } = renderHook(() => useComparisonState(baseArgs({ requestedFor: null })));
+    expect(result.current.currentPairingFresh).toBe(true);
+  });
+
+  it("currentSiteName reflects the real site.name, never a hardcoded placeholder", () => {
+    const { result } = renderHook(() =>
+      useComparisonState(baseArgs({ site: { ...SITE, name: "Þingvellir" } }))
+    );
+    expect(result.current.currentSiteName).toBe("Þingvellir");
+  });
+
+  it("no site at all -> currentSiteName is null, currentPairingFresh is still true (nothing to mismatch)", () => {
+    const { result } = renderHook(() => useComparisonState(baseArgs({ site: null })));
+    expect(result.current.currentSiteName).toBeNull();
+    expect(result.current.currentPairingFresh).toBe(true);
   });
 });

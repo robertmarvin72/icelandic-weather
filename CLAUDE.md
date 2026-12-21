@@ -196,7 +196,25 @@ quantities. Preserve these boundaries established in #461:
   Show concrete effects and get separate owner approval before changing a
   decision/trigger basis. Do not silently synchronize these consumers.
 
-#516 shipped the separate comparison wind display contract (linked #442);
+#516 shipped the separate comparison wind display contract. #442 extended it:
+HomeDecisionCard's homepage candidate comparison now shows a compact table
+(wind/temperature/precipitation, same shared exact-3-date window as #516's
+wind display, `comparisonWindDisplay.js`'s additive `computeComparisonSideTemp`/
+`computeComparisonSideRain`/`getComparisonMetricsDisplay`), with current-site
+temperature read from the already-raw `tmax` and a new additive
+`precipitationDisplay` row field (raw daily `precipitation_sum`, added in
+`useForecast.js` after scoring, same pattern as `windMaxDisplay`/`windGustDisplay`;
+`row.rain` itself stays the normalized/time-weighted scoring input,
+untouched). Candidate-side temperature/rain reuse `useLeaderboardScores`'
+own already-raw `tmax`/`rain`. None of this is fed into `calcMetrics`,
+`classifyMetrics`, `selectBestCandidate`, scoring, or ranking. The rain
+comfort chip's presentation is now the neutral "Precipitation comparison"/
+"Úrkomusamanburður" via a new local key; the shared `icReasonDrier` key
+itself is untouched (Brochure/InstantComparison keep their own wording).
+#442 also added a display-only `currentPairingFresh`/`currentSiteName` pair
+to `useComparisonState` (reusing the #408 `requestedFor` stale-rows seam)
+so the table never pairs a freshly-rendered site name with still-stale
+rows; this changes no selection/fetch policy.
 #517 shipped the raw planner-caution basis and missing-data cap below;
 #518 part A (hourly normalizer missing-data policy, above) is now shipped
 too, independently of these display/caution fixes.

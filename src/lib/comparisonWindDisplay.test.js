@@ -8,6 +8,9 @@ import {
   establishComparisonWindowDates,
   computeComparisonSideWind,
   getComparisonWindDisplay,
+  computeComparisonSideTemp,
+  computeComparisonSideRain,
+  getComparisonMetricsDisplay,
 } from "./comparisonWindDisplay";
 
 function row(date, windMax) {
@@ -261,5 +264,333 @@ describe("getComparisonWindDisplay", () => {
     expect(result.current.mean).toBeCloseTo(9);
     expect(result.candidate.mean).toBeNull();
     expect(result.candidate.coverage).toBe(0);
+  });
+});
+
+// Ticket #442 — additive siblings. Field adapters here follow the real
+// callers: current/home rows use "tmax" (raw) and "precipitationDisplay"
+// (new additive field); candidate/nearby rows use "tmax" and "rain" (both
+// already raw-daily via useLeaderboardScores).
+function metricRow(date, { tmax = 10, precipitationDisplay = 0, rain = 0 } = {}) {
+  return { date, tmax, precipitationDisplay, rain };
+}
+
+describe("computeComparisonSideTemp", () => {
+  it("hand case: [6,12,9] -> mean 9.0, coverage 3", () => {
+    const rows = [metricRow(D1, { tmax: 6 }), metricRow(D2, { tmax: 12 }), metricRow(D3, { tmax: 9 })];
+    const result = computeComparisonSideTemp(rows, DATES, "tmax");
+    expect(result.mean).toBeCloseTo(9);
+    expect(result.coverage).toBe(3);
+  });
+
+  it("negative and zero temperatures are valid, never treated as missing", () => {
+    const rows = [metricRow(D1, { tmax: -5 }), metricRow(D2, { tmax: 0 }), metricRow(D3, { tmax: -1 })];
+    const result = computeComparisonSideTemp(rows, DATES, "tmax");
+    expect(result.mean).toBeCloseTo(-2);
+    expect(result.coverage).toBe(3);
+  });
+
+  it("invalid/non-numeric values (null/undefined/string/boolean/NaN/Infinity) fail closed per-date — note: unlike wind/rain, a negative number is itself VALID here", () => {
+    // Object-spread override (not the metricRow() param itself) so an
+    // explicit `undefined` isn't silently replaced by the helper's own
+    // default parameter value.
+    const badValues = [null, undefined, "9", true, NaN, Infinity, -Infinity];
+    for (const bad of badValues) {
+      const rows = [
+        { ...metricRow(D1), tmax: bad },
+        metricRow(D2, { tmax: 12 }),
+        metricRow(D3, { tmax: 9 }),
+      ];
+      const result = computeComparisonSideTemp(rows, DATES, "tmax");
+      expect(result.mean, `tmax=${String(bad)}`).toBeNull();
+      expect(result.coverage, `tmax=${String(bad)}`).toBe(2);
+    }
+  });
+
+  it("missing one date or a duplicate date fails closed the same way as wind", () => {
+    const missing = [metricRow(D1, { tmax: 6 }), metricRow(D3, { tmax: 9 })];
+    expect(computeComparisonSideTemp(missing, DATES, "tmax").coverage).toBe(2);
+
+    const duplicate = [metricRow(D1, { tmax: 6 }), metricRow(D1, { tmax: 99 }), metricRow(D2, { tmax: 12 }), metricRow(D3, { tmax: 9 })];
+    expect(computeComparisonSideTemp(duplicate, DATES, "tmax").coverage).toBe(2);
+  });
+
+  it("shuffled row order still aligns correctly by date, not position", () => {
+    const rows = [metricRow(D3, { tmax: 9 }), metricRow(D1, { tmax: 6 }), metricRow(D2, { tmax: 12 })];
+    expect(computeComparisonSideTemp(rows, DATES, "tmax").mean).toBeCloseTo(9);
+  });
+
+  it("non-array rows / missing dates / missing field -> coverage 0, mean null, no throw", () => {
+    expect(computeComparisonSideTemp(null, DATES, "tmax")).toEqual({ mean: null, coverage: 0, dates: DATES });
+    expect(computeComparisonSideTemp([metricRow(D1), metricRow(D2), metricRow(D3)], null, "tmax")).toEqual({
+      mean: null,
+      coverage: 0,
+      dates: null,
+    });
+    expect(computeComparisonSideTemp([metricRow(D1), metricRow(D2), metricRow(D3)], DATES, undefined)).toEqual({
+      mean: null,
+      coverage: 0,
+      dates: DATES,
+    });
+  });
+});
+
+describe("computeComparisonSideRain", () => {
+  it("hand case: [2,0,10] -> SUM 12.0 (not a mean), coverage 3", () => {
+    const rows = [
+      metricRow(D1, { precipitationDisplay: 2 }),
+      metricRow(D2, { precipitationDisplay: 0 }),
+      metricRow(D3, { precipitationDisplay: 10 }),
+    ];
+    const result = computeComparisonSideRain(rows, DATES, "precipitationDisplay");
+    expect(result.total).toBe(12);
+    expect(result.coverage).toBe(3);
+  });
+
+  it("true 0 on all 3 days sums to 0, not missing", () => {
+    const rows = [
+      metricRow(D1, { precipitationDisplay: 0 }),
+      metricRow(D2, { precipitationDisplay: 0 }),
+      metricRow(D3, { precipitationDisplay: 0 }),
+    ];
+    const result = computeComparisonSideRain(rows, DATES, "precipitationDisplay");
+    expect(result.total).toBe(0);
+    expect(result.coverage).toBe(3);
+  });
+
+  it("a negative value is invalid (unlike temperature) and fails closed for that date", () => {
+    const rows = [
+      metricRow(D1, { precipitationDisplay: -1 }),
+      metricRow(D2, { precipitationDisplay: 5 }),
+      metricRow(D3, { precipitationDisplay: 5 }),
+    ];
+    const result = computeComparisonSideRain(rows, DATES, "precipitationDisplay");
+    expect(result.total).toBeNull();
+    expect(result.coverage).toBe(2);
+  });
+
+  it("missing one date or a duplicate date fails closed the same way as wind", () => {
+    const missing = [metricRow(D1, { precipitationDisplay: 2 }), metricRow(D3, { precipitationDisplay: 10 })];
+    expect(computeComparisonSideRain(missing, DATES, "precipitationDisplay").coverage).toBe(2);
+
+    const duplicate = [
+      metricRow(D1, { precipitationDisplay: 2 }),
+      metricRow(D1, { precipitationDisplay: 99 }),
+      metricRow(D2, { precipitationDisplay: 0 }),
+      metricRow(D3, { precipitationDisplay: 10 }),
+    ];
+    expect(computeComparisonSideRain(duplicate, DATES, "precipitationDisplay").coverage).toBe(2);
+  });
+
+  it("candidate's own raw rain field ('rain') is read independently of the current side's field name ('precipitationDisplay')", () => {
+    const candidateRows = [metricRow(D1, { rain: 1 }), metricRow(D2, { rain: 2 }), metricRow(D3, { rain: 3 })];
+    const result = computeComparisonSideRain(candidateRows, DATES, "rain");
+    expect(result.total).toBe(6);
+  });
+
+  it("non-array rows / missing dates / missing field -> coverage 0, total null, no throw", () => {
+    expect(computeComparisonSideRain(undefined, DATES, "precipitationDisplay")).toEqual({
+      total: null,
+      coverage: 0,
+      dates: DATES,
+    });
+  });
+});
+
+describe("getComparisonMetricsDisplay", () => {
+  function fullRows(tmaxValues, rainValues, rainField, dates = DATES) {
+    return dates.map((d, i) => metricRow(d, { tmax: tmaxValues[i], [rainField]: rainValues[i] }));
+  }
+
+  it("hand case end-to-end: both wet (current 12mm total vs candidate 10mm), mixed temp advantage", () => {
+    const currentRows = fullRows([10, 10, 10], [4, 4, 4], "precipitationDisplay");
+    const candidateRows = fullRows([12, 12, 12], [3.33, 3.33, 3.34], "rain");
+    const result = getComparisonMetricsDisplay({
+      currentRows,
+      currentTempField: "tmax",
+      currentRainField: "precipitationDisplay",
+      candidateRows,
+      candidateTempField: "tmax",
+      candidateRainField: "rain",
+    });
+    expect(result.dates).toEqual(DATES);
+    expect(result.current.temp.mean).toBeCloseTo(10);
+    expect(result.candidate.temp.mean).toBeCloseTo(12);
+    expect(result.current.rain.total).toBeCloseTo(12);
+    expect(result.candidate.rain.total).toBeCloseTo(10);
+  });
+
+  it("both sides at true 0 rain and the same temp — no false insufficiency, no false superiority signal from this helper alone", () => {
+    const currentRows = fullRows([5, 5, 5], [0, 0, 0], "precipitationDisplay");
+    const candidateRows = fullRows([5, 5, 5], [0, 0, 0], "rain");
+    const result = getComparisonMetricsDisplay({
+      currentRows,
+      currentTempField: "tmax",
+      currentRainField: "precipitationDisplay",
+      candidateRows,
+      candidateTempField: "tmax",
+      candidateRainField: "rain",
+    });
+    expect(result.current.rain.total).toBe(0);
+    expect(result.candidate.rain.total).toBe(0);
+    expect(result.current.temp.mean).toBe(result.candidate.temp.mean);
+  });
+
+  it("tiny vs large temperature difference, both fully valid", () => {
+    const currentRows = fullRows([10, 10, 10], [0, 0, 0], "precipitationDisplay");
+    const tiny = fullRows([10.1, 10.1, 10.1], [0, 0, 0], "rain");
+    const large = fullRows([25, 25, 25], [0, 0, 0], "rain");
+    const tinyResult = getComparisonMetricsDisplay({
+      currentRows,
+      currentTempField: "tmax",
+      currentRainField: "precipitationDisplay",
+      candidateRows: tiny,
+      candidateTempField: "tmax",
+      candidateRainField: "rain",
+    });
+    const largeResult = getComparisonMetricsDisplay({
+      currentRows,
+      currentTempField: "tmax",
+      currentRainField: "precipitationDisplay",
+      candidateRows: large,
+      candidateTempField: "tmax",
+      candidateRainField: "rain",
+    });
+    expect(tinyResult.candidate.temp.mean).toBeCloseTo(10.1);
+    expect(largeResult.candidate.temp.mean).toBeCloseTo(25);
+  });
+
+  it("negative current temperature alongside a valid candidate — mixed-advantage shape, both sides independently valid", () => {
+    const currentRows = fullRows([-3, -3, -3], [0, 0, 0], "precipitationDisplay");
+    const candidateRows = fullRows([2, 2, 2], [5, 5, 5], "rain");
+    const result = getComparisonMetricsDisplay({
+      currentRows,
+      currentTempField: "tmax",
+      currentRainField: "precipitationDisplay",
+      candidateRows,
+      candidateTempField: "tmax",
+      candidateRainField: "rain",
+    });
+    expect(result.current.temp.mean).toBeCloseTo(-3);
+    expect(result.candidate.temp.mean).toBeCloseTo(2);
+    expect(result.current.rain.total).toBe(0);
+    expect(result.candidate.rain.total).toBe(15);
+  });
+
+  it("missing/invalid temp on one side and missing/invalid rain on the other — each metric withheld independently, never both forced null together", () => {
+    const currentRows = [
+      metricRow(D1, { tmax: null, precipitationDisplay: 1 }),
+      metricRow(D2, { tmax: 5, precipitationDisplay: 1 }),
+      metricRow(D3, { tmax: 5, precipitationDisplay: 1 }),
+    ];
+    const candidateRows = [
+      metricRow(D1, { tmax: 8, rain: -1 }),
+      metricRow(D2, { tmax: 8, rain: 2 }),
+      metricRow(D3, { tmax: 8, rain: 2 }),
+    ];
+    const result = getComparisonMetricsDisplay({
+      currentRows,
+      currentTempField: "tmax",
+      currentRainField: "precipitationDisplay",
+      candidateRows,
+      candidateTempField: "tmax",
+      candidateRainField: "rain",
+    });
+    expect(result.current.temp.mean).toBeNull(); // current temp withheld (one invalid date)
+    expect(result.current.rain.total).toBe(3); // current rain still complete
+    expect(result.candidate.temp.mean).toBeCloseTo(8); // candidate temp still complete
+    expect(result.candidate.rain.total).toBeNull(); // candidate rain withheld (negative date invalid)
+  });
+
+  it("shifted/shuffled candidate dates never silently compare a different period — at least one date misses for that side", () => {
+    const currentRows = fullRows([10, 10, 10], [1, 1, 1], "precipitationDisplay");
+    const shiftedCandidate = [
+      metricRow("2026-06-11", { tmax: 8, rain: 1 }),
+      metricRow("2026-06-12", { tmax: 8, rain: 1 }),
+      metricRow("2026-06-13", { tmax: 8, rain: 1 }),
+    ]; // D1 (06-10) absent
+    const result = getComparisonMetricsDisplay({
+      currentRows,
+      currentTempField: "tmax",
+      currentRainField: "precipitationDisplay",
+      candidateRows: shiftedCandidate,
+      candidateTempField: "tmax",
+      candidateRainField: "rain",
+    });
+    expect(result.candidate.temp.mean).toBeNull();
+    expect(result.candidate.rain.total).toBeNull();
+    expect(result.candidate.temp.coverage).toBe(2); // only D2/D3 happen to overlap
+  });
+
+  it("duplicate date within the SAME side's own rows fails closed for that date only", () => {
+    const currentRows = [
+      metricRow(D1, { tmax: 10, precipitationDisplay: 1 }),
+      metricRow(D1, { tmax: 99, precipitationDisplay: 99 }), // duplicate D1
+      metricRow(D2, { tmax: 10, precipitationDisplay: 1 }),
+      metricRow(D3, { tmax: 10, precipitationDisplay: 1 }),
+    ];
+    const candidateRows = fullRows([8, 8, 8], [1, 1, 1], "rain");
+    const result = getComparisonMetricsDisplay({
+      currentRows,
+      currentTempField: "tmax",
+      currentRainField: "precipitationDisplay",
+      candidateRows,
+      candidateTempField: "tmax",
+      candidateRainField: "rain",
+    });
+    expect(result.current.temp.mean).toBeNull();
+    expect(result.current.rain.total).toBeNull();
+  });
+
+  it("month/year rollover window still matches both sides correctly", () => {
+    const rollover = ["2026-12-30", "2026-12-31", "2027-01-01"];
+    const currentRows = fullRows([0, 1, 2], [1, 2, 3], "precipitationDisplay", rollover);
+    const candidateRows = fullRows([5, 6, 7], [0, 0, 0], "rain", rollover);
+    const result = getComparisonMetricsDisplay({
+      currentRows,
+      currentTempField: "tmax",
+      currentRainField: "precipitationDisplay",
+      candidateRows,
+      candidateTempField: "tmax",
+      candidateRainField: "rain",
+    });
+    expect(result.dates).toEqual(rollover);
+    expect(result.current.temp.mean).toBeCloseTo(1);
+    expect(result.current.rain.total).toBe(6);
+    expect(result.candidate.temp.mean).toBeCloseTo(6);
+    expect(result.candidate.rain.total).toBe(0);
+  });
+
+  it("window cannot be established (invalid current dates) -> neither side nor metric claims a number", () => {
+    const currentRows = [metricRow("bad", { tmax: 10 }), metricRow(D2, { tmax: 10 }), metricRow(D3, { tmax: 10 })];
+    const candidateRows = fullRows([8, 8, 8], [1, 1, 1], "rain");
+    const result = getComparisonMetricsDisplay({
+      currentRows,
+      currentTempField: "tmax",
+      currentRainField: "precipitationDisplay",
+      candidateRows,
+      candidateTempField: "tmax",
+      candidateRainField: "rain",
+    });
+    expect(result.dates).toBeNull();
+    expect(result.current.temp.mean).toBeNull();
+    expect(result.current.rain.total).toBeNull();
+    expect(result.candidate.temp.mean).toBeNull();
+    expect(result.candidate.rain.total).toBeNull();
+  });
+
+  it("does not mutate the input row arrays/objects", () => {
+    const currentRows = Object.freeze(fullRows([10, 10, 10], [1, 1, 1], "precipitationDisplay").map((r) => Object.freeze(r)));
+    const candidateRows = Object.freeze(fullRows([8, 8, 8], [1, 1, 1], "rain").map((r) => Object.freeze(r)));
+    expect(() =>
+      getComparisonMetricsDisplay({
+        currentRows,
+        currentTempField: "tmax",
+        currentRainField: "precipitationDisplay",
+        candidateRows,
+        candidateTempField: "tmax",
+        candidateRainField: "rain",
+      })
+    ).not.toThrow();
   });
 });

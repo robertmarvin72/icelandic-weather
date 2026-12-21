@@ -10,6 +10,15 @@ import { test, expect } from "@playwright/test";
 // all, so every /api/* response here is fully mocked via page.route()
 // before navigation, entirely synthetic, no live weather call.
 //
+// Ticket #442 (C5) — the first test.describe below (homepage
+// HomeDecisionCard) is UPDATED in place to assert the new compact
+// comparison TABLE (wind + temperature + precipitation, real site names)
+// that replaced #516's wind-only line, reusing this same already-complete
+// 7-day fixture per C5's own instruction ("the new multi-day mocked
+// fixture must be complete"). The second test.describe (Brochure/
+// InstantComparison) is completely UNTOUCHED — that demo is out of this
+// ticket's scope.
+//
 // Two synthetic campsites:
 //  - "Current Camp" (selected/home site): day 0 has an isolated 18 m/s
 //    wind event at 03:00 with the rest of the day calm — same RC-01-style
@@ -178,8 +187,8 @@ async function gotoHome(page) {
 const CANONICAL_TITLES_EN = /^(Stay put|Move camp|Consider moving)$/;
 const CANONICAL_TITLES_IS = /^(Best að vera kyrr í bili|Færðu þig|Íhugaðu að færa þig)$/;
 
-test.describe("Ticket #516 — homepage candidate comparison wind display, real app wiring, production build", () => {
-  test("EN desktop: raw-vs-weighted divergence — compact wind line shows the real raw means for both sides, canonical recommendation still renders, no crash", async ({
+test.describe("Ticket #516/#442 — homepage candidate comparison table (wind/temp/precipitation), real app wiring, production build", () => {
+  test("EN desktop: complete table shows real raw means/totals for both sides, both real site names, period caption + qualifier, canonical recommendation still renders, no crash", async ({
     page,
   }) => {
     await primeStorage(page, { lang: "en" });
@@ -188,27 +197,39 @@ test.describe("Ticket #516 — homepage candidate comparison wind display, real 
     await gotoHome(page);
 
     // The canonical decision card still renders a real recommendation —
-    // unaffected by the new wind line (not asserting which one, since the
-    // real routePlannerSummary engine, not mocked here, decides the exact
+    // unaffected by the new table (not asserting which one, since the real
+    // routePlannerSummary engine, not mocked here, decides the exact
     // verdict independently of this comparison's own candidate selection).
     await expect(page.getByText(CANONICAL_TITLES_EN)).toBeVisible({ timeout: 15000 });
 
-    // Candidate identity + compact wind line, scoped to the decision card
+    // Candidate identity + comparison table, scoped to the decision card
     // (avoids matching "Candidate Camp" if it also appears elsewhere, e.g.
     // the leaderboard/map/weather finder further down the page).
     const candidateNameChip = page.getByText("Candidate Camp").first();
     await expect(candidateNameChip).toBeVisible({ timeout: 15000 });
     const card = candidateNameChip.locator("xpath=ancestor::div[contains(@class,'rounded-2xl')][1]");
 
-    // Raw daily max for day0 is 18 m/s; days1-2 are 9 m/s each ->
-    // mean (18+9+9)/3 = 12.0 — the real raw mean, not the much milder
+    // Wind: raw daily max day0=18, days1-2=9 each -> mean (18+9+9)/3=12.0;
+    // candidate (4+4+4)/3=4.0 — the real raw mean, not the much milder
     // time-weighted decision value this exact fixture produces elsewhere.
     await expect(card).toContainText("12.0 m/s");
-    // Candidate's own raw mean: (4+4+4)/3 = 4.0.
     await expect(card).toContainText("4.0 m/s");
-    await expect(card).toContainText("Average daily max wind");
-    await expect(card).toContainText("First 3 forecast days, including today");
-    await expect(card).toContainText("recommendation above uses its own scoring calculation");
+    // Temperature: current raw daily highs [4,2,2] -> mean 2.7°C; candidate
+    // [15,15,15] -> mean 15.0°C.
+    await expect(card).toContainText("2.7 °C");
+    await expect(card).toContainText("15.0 °C");
+    // Precipitation: current raw daily totals [0,8,8] -> SUM 16.0mm;
+    // candidate [0,0,0] -> SUM 0.0mm (the wet-vs-dry case).
+    await expect(card).toContainText("16.0 mm");
+    await expect(card).toContainText("0.0 mm");
+    // Both real site names appear as column headers, never "Here".
+    await expect(card).toContainText("Current Camp");
+    await expect(card.getByText("Here", { exact: true })).toHaveCount(0);
+    await expect(card).toContainText("3-day forecast comparison");
+    await expect(card).toContainText("values summarize the shown 3-day period");
+    // Wet-case (16mm vs 0mm) rain chip uses the neutral label, never a dry/win claim.
+    await expect(card).toContainText("Precipitation comparison");
+    await expect(card).not.toContainText("Drier");
 
     await page.screenshot({
       path: "outputs/ticket-516-browser-evidence/divergence-en-desktop.png",
@@ -216,7 +237,7 @@ test.describe("Ticket #516 — homepage candidate comparison wind display, real 
     });
   });
 
-  test("IS phone 375: same divergence fixture, Icelandic copy, decision card itself adds no horizontal overflow", async ({
+  test("IS phone 375: same complete fixture, Icelandic copy, decision card itself adds no horizontal overflow", async ({
     page,
   }) => {
     await primeStorage(page, { lang: "is" });
@@ -232,8 +253,13 @@ test.describe("Ticket #516 — homepage candidate comparison wind display, real 
 
     await expect(card).toContainText("12.0 m/s");
     await expect(card).toContainText("4.0 m/s");
-    await expect(card).toContainText("Meðaltal daglegra vindhámarka");
-    await expect(card).toContainText("Fyrstu 3 spádagar, dagurinn í dag meðtalinn");
+    await expect(card).toContainText("2.7 °C");
+    await expect(card).toContainText("15.0 °C");
+    await expect(card).toContainText("16.0 mm");
+    await expect(card).toContainText("0.0 mm");
+    await expect(card).toContainText("Current Camp");
+    await expect(card).toContainText("3 daga samanburður á veðurspá");
+    await expect(card).toContainText("Úrkomusamanburður");
 
     // This card's own container must not introduce NEW horizontal overflow
     // at 375px — scoped to the decision card itself, not
@@ -250,7 +276,7 @@ test.describe("Ticket #516 — homepage candidate comparison wind display, real 
     });
   });
 
-  test("EN desktop: candidate's raw wind missing on one of the 3 days -> candidate side shows Insufficient data, current side still shows its own real number", async ({
+  test("EN desktop: candidate's raw wind missing on one of the 3 days -> only the wind cell shows Insufficient data; temp/precipitation (unaffected metrics) still render their own real numbers", async ({
     page,
   }) => {
     await primeStorage(page, { lang: "en" });
@@ -264,9 +290,13 @@ test.describe("Ticket #516 — homepage candidate comparison wind display, real 
     await expect(candidateNameChip).toBeVisible({ timeout: 15000 });
     const card = candidateNameChip.locator("xpath=ancestor::div[contains(@class,'rounded-2xl')][1]");
 
-    await expect(card).toContainText("12.0 m/s"); // current side unaffected
-    await expect(card).toContainText("Insufficient data"); // candidate side fails closed
+    await expect(card).toContainText("12.0 m/s"); // current wind unaffected
+    await expect(card).toContainText("Insufficient data"); // candidate wind fails closed
     await expect(card).not.toContainText("4.0 m/s"); // never shows a partial-window mean
+    // Temperature/precipitation are independent metrics — the candidate's
+    // own missing wind field never withholds them.
+    await expect(card).toContainText("15.0 °C");
+    await expect(card).toContainText("0.0 mm");
 
     await page.screenshot({
       path: "outputs/ticket-516-browser-evidence/raw-missing-en-desktop.png",

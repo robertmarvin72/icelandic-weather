@@ -2,7 +2,43 @@ import React, { useEffect, useMemo, useRef } from "react";
 import { HAZARDS_V1 } from "../config/hazards";
 import { getRouteVerdictMeta } from "../lib/routeVerdictMeta";
 import { trackEvent } from "../lib/analytics";
-import { convertWind, formatNumber, WIND_UNIT_LABEL } from "../lib/scoring";
+import {
+  convertWind,
+  convertTemp,
+  convertRain,
+  formatNumber,
+  WIND_UNIT_LABEL,
+  TEMP_UNIT_LABEL,
+  RAIN_UNIT_LABEL,
+} from "../lib/scoring";
+
+// Ticket #442 (C1) — src/utils/date.js's formatDay parses as UTC midnight
+// but formats WITHOUT an explicit timeZone, so Intl.DateTimeFormat renders
+// it in the runtime's local timezone (a different calendar day west of
+// UTC). Deliberately NOT reused here; this reads only the UTC date
+// components, same technique as RoutePlannerCard's own
+// formatShortDateLabel, so the label never drifts across timezones. The
+// formatDay bug itself is out of scope — reported, not fixed, here.
+const COMPARISON_WEEKDAY_SHORT_EN = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+const COMPARISON_WEEKDAY_SHORT_IS = ["Sun", "Mán", "Þri", "Mið", "Fim", "Fös", "Lau"];
+
+function formatComparisonDateUTC(iso, lang) {
+  if (!iso) return "";
+  try {
+    const d = new Date(`${iso}T00:00:00Z`);
+    const isIcelandic = String(lang || "")
+      .toLowerCase()
+      .startsWith("is");
+    const weekday = (isIcelandic ? COMPARISON_WEEKDAY_SHORT_IS : COMPARISON_WEEKDAY_SHORT_EN)[
+      d.getUTCDay()
+    ];
+    const day = String(d.getUTCDate()).padStart(2, "0");
+    const month = String(d.getUTCMonth() + 1).padStart(2, "0");
+    return `${weekday} ${day}/${month}`;
+  } catch {
+    return String(iso).slice(5);
+  }
+}
 
 function hasRoughWeather(rows = []) {
   return rows.some((r) => {
@@ -179,9 +215,15 @@ export default function HomeDecisionCard({
   // that doesn't know about the engine's scoring-unavailable marker).
   const showCandidate = model.tone !== "unavailable" && best != null && !model.locked;
 
+  // Ticket #442 (item 8/C4) — the rain chip's PRESENTATION only is now the
+  // neutral "Precipitation comparison" label, via a NEW local key. The
+  // legacy decision metrics behind `improvements` (classifyMetrics, 2mm
+  // threshold) are completely unchanged, and the shared `icReasonDrier`
+  // key itself is untouched — Brochure/InstantComparison keep rendering
+  // their own existing "Drier" text.
   const reasonLabels = {
     wind: t("icReasonCalmer"),
-    rain: t("icReasonDrier"),
+    rain: t("comparisonPrecipitationNeutral"),
     temp: t("icReasonWarmer"),
   };
 
@@ -199,19 +241,56 @@ export default function HomeDecisionCard({
       ? interpolate(t("icDistanceLabel"), { km: Math.round(best.distFromBase) })
       : null;
 
-  // Ticket #516 — compact, presentation-only raw-wind comparison line.
-  // Entirely additive: reads comparisonState.windDisplay only (never
-  // recomputed here, never derived from currentMetrics/nearbyMetrics), and
-  // only ever rendered inside the EXISTING showCandidate gate below — so a
-  // Free locked move/consider (showCandidate false) exposes neither this
-  // line nor the candidate identity, exactly as before. Missing/absent
-  // windDisplay (e.g. an older direct-card fixture) safely renders nothing,
-  // never a crash, never a fallback to the weighted decision metric.
+  // Ticket #442 — compact, presentation-only comparison table (wind, temp,
+  // precipitation). Entirely additive: reads comparisonState.windDisplay/
+  // metricsDisplay only (never recomputed here, never derived from
+  // currentMetrics/nearbyMetrics), and only ever rendered inside the
+  // EXISTING showCandidate gate — so a Free locked move/consider
+  // (showCandidate false) exposes neither this table nor the candidate
+  // identity, exactly as #516's wind-only line did before it. Missing
+  // fields (an older direct-card fixture) safely render nothing, never a
+  // crash, never a fallback to the weighted decision metric.
   const windDisplay = showCandidate ? (comparisonState?.windDisplay ?? null) : null;
+  const metricsDisplay = showCandidate ? (comparisonState?.metricsDisplay ?? null) : null;
+  const comparisonDates = metricsDisplay?.dates ?? windDisplay?.dates ?? null;
 
-  function formatWindDisplay(mean) {
-    if (mean == null) return t("weatherFinderInsufficientData");
-    return `${formatNumber(convertWind(mean, units))} ${WIND_UNIT_LABEL[units]}`;
+  // Ticket #442 (C2) — currentPairingFresh defaults to true when a caller
+  // doesn't track it at all (e.g. an older/direct-fixture test), so only
+  // callers that EXPLICITLY mark the current rows as stale ever withhold
+  // this side's name/values.
+  const currentValuesVisible = comparisonState?.currentPairingFresh !== false;
+  const currentSiteName = currentValuesVisible ? (comparisonState?.currentSiteName ?? null) : null;
+
+  const comparisonRows = [
+    {
+      key: "wind",
+      label: t("comparisonTableWindRow"),
+      current: windDisplay ? windDisplay.current.mean : null,
+      candidate: windDisplay ? windDisplay.candidate.mean : null,
+      convert: convertWind,
+      unit: WIND_UNIT_LABEL[units],
+    },
+    {
+      key: "temp",
+      label: t("comparisonTableTempRow"),
+      current: metricsDisplay ? metricsDisplay.current.temp.mean : null,
+      candidate: metricsDisplay ? metricsDisplay.candidate.temp.mean : null,
+      convert: convertTemp,
+      unit: TEMP_UNIT_LABEL[units],
+    },
+    {
+      key: "rain",
+      label: t("comparisonTableRainRow"),
+      current: metricsDisplay ? metricsDisplay.current.rain.total : null,
+      candidate: metricsDisplay ? metricsDisplay.candidate.rain.total : null,
+      convert: convertRain,
+      unit: RAIN_UNIT_LABEL[units],
+    },
+  ];
+
+  function formatComparisonCell(value, convert, unit) {
+    if (value == null) return null;
+    return `${formatNumber(convert(value, units))} ${unit}`;
   }
 
   // recommendation_viewed — unchanged: fires whenever the RAW engine verdict
@@ -389,21 +468,64 @@ export default function HomeDecisionCard({
             </div>
           )}
 
-          {windDisplay?.dates && (
+          {comparisonDates && (
             <div className="mt-2 text-xs opacity-80">
-              <div>
-                <span className="font-medium">{t("decisionWindCompareHereLabel")}:</span>{" "}
-                {formatWindDisplay(windDisplay.current.mean)}
-                {"  ·  "}
-                <span className="font-medium">{best.site?.name}:</span>{" "}
-                {formatWindDisplay(windDisplay.candidate.mean)}
-                {"  — "} {t("weatherFinderAvgWind")}
-              </div>
-              <div className="mt-0.5 opacity-70">
-                {interpolate(t("weatherFinderPeriodLine"), { n: windDisplay.dates.length })}
-                {"  ·  "}
-                {t("decisionWindCompareQualifier")}
-              </div>
+              <table className="w-full max-w-full table-fixed border-collapse text-left">
+                <caption className="mb-1 text-left text-[11px] font-medium opacity-70">
+                  {interpolate(t("comparisonTableCaption"), {
+                    start: formatComparisonDateUTC(comparisonDates[0], lang),
+                    end: formatComparisonDateUTC(comparisonDates[2], lang),
+                  })}
+                </caption>
+                <thead>
+                  <tr className="border-b border-current/10">
+                    <th scope="col" className="sr-only py-1 pr-2 font-medium">
+                      {t("comparisonTableFactorHeader")}
+                    </th>
+                    <th scope="col" className="truncate py-1 pr-2 font-medium">
+                      {currentValuesVisible
+                        ? currentSiteName || t("comparisonTableCurrentSiteFallback")
+                        : t("comparisonTablePairingUpdating")}
+                    </th>
+                    <th scope="col" className="truncate py-1 font-medium">
+                      {best.site?.name}
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {comparisonRows.map((row) => (
+                    <tr key={row.key} className="border-b border-current/5 last:border-0">
+                      <th scope="row" className="py-1 pr-2 font-normal opacity-80">
+                        {row.label}
+                      </th>
+                      <td className="py-1 pr-2">
+                        {currentValuesVisible ? (
+                          formatComparisonCell(row.current, row.convert, row.unit) ?? (
+                            <span>
+                              {"— "}
+                              <span className="sr-only">{t("weatherFinderInsufficientData")}</span>
+                            </span>
+                          )
+                        ) : (
+                          <span>
+                            {"— "}
+                            <span className="sr-only">{t("comparisonTablePairingUpdating")}</span>
+                          </span>
+                        )}
+                      </td>
+                      <td className="py-1">
+                        {formatComparisonCell(row.candidate, row.convert, row.unit) ?? (
+                          <span>
+                            {"— "}
+                            <span className="sr-only">{t("weatherFinderInsufficientData")}</span>
+                          </span>
+                        )}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              <div className="mt-1 opacity-70">{t("comparisonTableQualifier")}</div>
             </div>
           )}
 

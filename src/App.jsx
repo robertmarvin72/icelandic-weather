@@ -378,6 +378,10 @@ function IcelandCampingWeatherApp({ page = "home" }) {
     scoresById,
     radiusKm: 50,
     routePlannerSummary,
+    // Ticket #442 (C2) — same #408 stale-rows seam already passed to
+    // useWeatherVoice above; reused here so the new comparison table never
+    // pairs a freshly-rendered site name with a still-old site's rows.
+    requestedFor,
   });
 
   const booting = useBooting(loading, rows.length);

@@ -308,6 +308,22 @@ export const routePlannerTranslations = {
     decisionWindCompareQualifier:
       "This shows the provider's own daily max wind — the recommendation above uses its own scoring calculation and can differ.",
 
+    // Ticket #442 — replaces the #516 wind-only line above with a compact
+    // accessible table (wind + temperature + precipitation, same shared
+    // 3-date window, real site names instead of "Here"). The two keys
+    // above are left in place (unused by this table) rather than deleted,
+    // since removing them is outside this ticket's scope.
+    comparisonTableCaption: "3-day forecast comparison: {start}\u2013{end}",
+    comparisonTableFactorHeader: "Factor",
+    comparisonTableCurrentSiteFallback: "Your campsite",
+    comparisonTableWindRow: "Wind (avg. daily max)",
+    comparisonTableTempRow: "Average daily high",
+    comparisonTableRainRow: "Total precipitation",
+    comparisonTablePairingUpdating: "Updating for the newly selected campsite\u2026",
+    comparisonTableQualifier:
+      "These values summarize the shown 3-day period; the stay/move suggestion above also weighs other forecast factors.",
+    comparisonPrecipitationNeutral: "Precipitation comparison",
+
     // #396: move must read as the strongest, forecast-grounded action
     // signal — an explicit recommendation, not a neutral invitation.
     decisionMoveBodyWindowAware:
@@ -686,6 +702,17 @@ export const routePlannerTranslations = {
     decisionWindCompareHereLabel: "Hér",
     decisionWindCompareQualifier:
       "Þetta sýnir mesta vind dagsins frá veitanda — tillagan hér að ofan byggir á eigin stigagjöf og getur verið önnur.",
+
+    comparisonTableCaption: "3 daga samanburður á veðurspá: {start}\u2013{end}",
+    comparisonTableFactorHeader: "Þáttur",
+    comparisonTableCurrentSiteFallback: "Þitt tjaldsvæði",
+    comparisonTableWindRow: "Vindur (meðaltal dagshámarks)",
+    comparisonTableTempRow: "Meðaltal dagshámarkshita",
+    comparisonTableRainRow: "Úrkoma samtals",
+    comparisonTablePairingUpdating: "Að uppfæra fyrir nývalið tjaldsvæði\u2026",
+    comparisonTableQualifier:
+      "Þessar tölur taka saman valið 3 daga tímabil; tillagan hér að ofan tekur einnig mið af öðrum veðurþáttum.",
+    comparisonPrecipitationNeutral: "Úrkomusamanburður",
 
     decisionMoveBodyWindowAware:
       "Betra veður er líklegt hjá {site} næstu daga — mælt er með að færa sig þangað, jafnvel þótt núverandi tjaldsvæði skori hæst þessa vikuna.",

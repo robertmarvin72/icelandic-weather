@@ -193,12 +193,21 @@ function useForecast(lat, lon, opts = {}) {
       const windMaxDisplay = validDailyMax(data?.daily?.windspeed_10m_max?.[i]);
       const windGustDisplay = validDailyMax(data?.daily?.windgusts_10m_max?.[i]);
 
+      // Ticket #442 — precipitationDisplay: the provider's own raw DAILY
+      // total, presentation-only, added after scoring exactly like
+      // windMaxDisplay/windGustDisplay above. row.rain (scoreSiteDay's own
+      // input, normalized/possibly time-weighted via
+      // normalizeDailyToScoreInput) is kept byte-for-byte unchanged below —
+      // this is an ADDITIVE sibling field, never a substitution.
+      const precipitationDisplay = validDailyMax(data?.daily?.precipitation_sum?.[i]);
+
       return {
         ...row,
         summaryCode,
         summaryTextKey,
         windMaxDisplay,
         windGustDisplay,
+        precipitationDisplay,
         class: s.finalClass,
         points: s.points,
         basePts: s.basePts,
