@@ -21,7 +21,7 @@ export default function Success({ theme = "dark", t }) {
       plan: planRef.current || "unknown",
       billingCycle: planRef.current || "unknown",
       status: "active",
-      source: readCheckoutSource(),
+      ui_source: readCheckoutSource(),
     });
   }, [status]);
 
@@ -103,7 +103,7 @@ export default function Success({ theme = "dark", t }) {
 
   async function openPortal() {
     if (portalLoading) return;
-    trackEvent("cancellation_started", { source: "success_page", currentTier: "pro" });
+    trackEvent("cancellation_started", { ui_source: "success_page", currentTier: "pro" });
     setPortalLoading(true);
     setPortalError("");
 

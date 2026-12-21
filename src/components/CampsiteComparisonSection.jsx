@@ -113,7 +113,7 @@ function LockedComparisonCard({ t, onUpgrade, lang }) {
         <button
           type="button"
           onClick={() => {
-            trackEvent("comparison_upgrade_clicked", { lang, source: "comparison" });
+            trackEvent("comparison_upgrade_clicked", { lang, ui_source: "comparison" });
             if (typeof onUpgrade === "function") onUpgrade("comparison");
           }}
           className="
@@ -366,7 +366,7 @@ export default function CampsiteComparisonSection({ siteList, t, lang, currentSi
   useEffect(() => {
     if (viewedRef.current) return;
     viewedRef.current = true;
-    trackEvent("comparison_feature_viewed", { lang, isPro, source: "homepage" });
+    trackEvent("comparison_feature_viewed", { lang, isPro, ui_source: "homepage" });
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Fire once per unique (siteA, siteB) pair when both are selected, for

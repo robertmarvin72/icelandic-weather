@@ -543,15 +543,16 @@ describe("WeatherVoiceShareDialog — Ticket 417 (#417): Facebook sharing", () =
     expect(link.getAttribute("rel")).toEqual(expect.stringContaining("noreferrer"));
   });
 
-  it("fires tjaldur_facebook_share_clicked with exactly {mood, language, source} on click, never weather_voice_share_clicked", () => {
+  it("fires tjaldur_facebook_share_clicked with exactly {mood, language, ui_source, voice_level} on click, never weather_voice_share_clicked, no source key (Ticket #505)", () => {
     renderDialog();
     fireEvent.click(screen.getByText("weatherVoiceShareChoiceFacebook"));
 
     expect(trackEvent).toHaveBeenCalledTimes(1);
     const [name, payload] = trackEvent.mock.calls[0];
     expect(name).toBe("tjaldur_facebook_share_clicked");
-    expect(Object.keys(payload).sort()).toEqual(["language", "mood", "source", "voice_level"]);
-    expect(payload).toEqual({ mood: "excellent", language: "is", source: "homepage_decision", voice_level: "sarcastic" });
+    expect(Object.keys(payload).sort()).toEqual(["language", "mood", "ui_source", "voice_level"]);
+    expect(payload).toEqual({ mood: "excellent", language: "is", ui_source: "homepage_decision", voice_level: "sarcastic" });
+    expect(payload).not.toHaveProperty("source");
   });
 
   it("repeated intentional clicks each count once", () => {

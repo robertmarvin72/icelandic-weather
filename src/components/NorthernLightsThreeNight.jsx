@@ -239,7 +239,7 @@ export default function NorthernLightsThreeNight({
       days_ahead: target?.daysAhead ?? null,
       forecast_status: target ? forecastStatusFor(target) : "loading",
       user_tier: interactionTier,
-      source: surface,
+      ui_source: surface,
       business_model_experiment: NL_FREE_EXPERIMENT_ID,
     });
   }
@@ -267,7 +267,7 @@ export default function NorthernLightsThreeNight({
       location_id: locationId,
       selected_date: selectedSlot.date,
       days_ahead: selectedSlot.daysAhead,
-      source: surface,
+      ui_source: surface,
       user_tier: interactionTier,
       business_model_experiment: NL_FREE_EXPERIMENT_ID,
     });
@@ -360,7 +360,7 @@ export default function NorthernLightsThreeNight({
       days_ahead: multiNight.comparison.daysAhead,
       forecast_status: "success",
       user_tier: tier,
-      source: surface,
+      ui_source: surface,
       business_model_experiment: NL_FREE_EXPERIMENT_ID,
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps

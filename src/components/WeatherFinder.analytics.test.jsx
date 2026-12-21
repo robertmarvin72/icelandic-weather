@@ -178,14 +178,16 @@ describe("WeatherFinder — Miði 8A: weather_finder_upgrade_clicked", () => {
     expect(trackEvent).not.toHaveBeenCalled();
   });
 
-  it("Free: fires weather_finder_upgrade_clicked with canonical source/tier/mode on click", () => {
+  it("Free: fires weather_finder_upgrade_clicked with canonical ui_source/tier/mode on click (Ticket #505: renamed from source, no source key)", () => {
     renderFinder({ entitlements: freeEntitlements });
     fireEvent.click(screen.getByText("weatherFinderUpgradeForMore"));
     expect(trackEvent).toHaveBeenCalledWith("weather_finder_upgrade_clicked", {
-      source: "weather_finder",
+      ui_source: "weather_finder",
       userTier: "free",
       mode: "calmest",
     });
+    const payload = trackEvent.mock.calls.find((c) => c[0] === "weather_finder_upgrade_clicked")[1];
+    expect(payload).not.toHaveProperty("source");
   });
 
   it("Free: checkout attribution (onUpgrade) still fires alongside the analytics event, exactly once each", () => {

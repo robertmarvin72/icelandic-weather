@@ -307,7 +307,7 @@ describe("homepage analytics", () => {
     }
   });
 
-  it("night_selected carries source=homepage and exact metadata, once per genuine different-date selection; same-date clicks fire nothing", async () => {
+  it("night_selected carries ui_source=homepage (no source key) and exact metadata, once per genuine different-date selection; same-date clicks fire nothing (Ticket #505: renamed from source)", async () => {
     renderApp("/", { lang: "en" });
     await waitFor(() => expect(screen.getByTestId("nl3-result")).toBeInTheDocument());
     expect(events("northern_lights_night_selected")).toHaveLength(0);
@@ -319,12 +319,13 @@ describe("homepage analytics", () => {
     expect(events("northern_lights_night_selected")).toEqual([
       [
         "northern_lights_night_selected",
-        { selected_date: D1, days_ahead: 1, forecast_status: "success", user_tier: "free", source: "homepage", business_model_experiment: NL_FREE_EXPERIMENT_ID },
+        { selected_date: D1, days_ahead: 1, forecast_status: "success", user_tier: "free", ui_source: "homepage", business_model_experiment: NL_FREE_EXPERIMENT_ID },
       ],
     ]);
+    expect(events("northern_lights_night_selected")[0][1]).not.toHaveProperty("source");
   });
 
-  it("the recommendation CTA counts as a selection (source=homepage); following the details link is navigation, not a selection", async () => {
+  it("the recommendation CTA counts as a selection (ui_source=homepage, no source key); following the details link is navigation, not a selection (Ticket #505: renamed from source)", async () => {
     renderApp("/", { lang: "en" });
     await waitFor(() => expect(screen.getByTestId("nl3-result")).toBeInTheDocument());
     fireEvent.click(screen.getByRole("button", { name: /Tomorrow night/ }));
@@ -332,7 +333,8 @@ describe("homepage analytics", () => {
 
     fireEvent.click(screen.getByRole("button", { name: "See tonight" })); // recommendation CTA -> different date
     expect(events("northern_lights_night_selected")).toHaveLength(2);
-    expect(events("northern_lights_night_selected")[1][1]).toMatchObject({ selected_date: D0, source: "homepage" });
+    expect(events("northern_lights_night_selected")[1][1]).toMatchObject({ selected_date: D0, ui_source: "homepage" });
+    expect(events("northern_lights_night_selected")[1][1]).not.toHaveProperty("source");
 
     const before = events("northern_lights_night_selected").length;
     fireEvent.click(screen.getByTestId("nl3-details-link"));
@@ -340,7 +342,7 @@ describe("homepage analytics", () => {
     expect(events("northern_lights_night_selected")).toHaveLength(before); // navigation only
   });
 
-  it("best_night_viewed records source=homepage once", async () => {
+  it("best_night_viewed records ui_source=homepage once, no source key (Ticket #505: renamed from source)", async () => {
     renderApp("/", { lang: "en" });
     await waitFor(() => expect(events("northern_lights_best_night_viewed")).toHaveLength(1));
     expect(events("northern_lights_best_night_viewed")[0][1]).toEqual({
@@ -348,9 +350,10 @@ describe("homepage analytics", () => {
       days_ahead: 0,
       forecast_status: "success",
       user_tier: "free",
-      source: "homepage",
+      ui_source: "homepage",
       business_model_experiment: NL_FREE_EXPERIMENT_ID,
     });
+    expect(events("northern_lights_best_night_viewed")[0][1]).not.toHaveProperty("source");
   });
 
   it("holds exposure events while entitlement loading is unresolved, then records the real tier", async () => {
@@ -476,7 +479,7 @@ describe("landing query handling", () => {
     expect(screen.getByTestId("loc")).toHaveTextContent(landingPath(D2));
   });
 
-  it("user selection replaces the query (no history entry), preserves unrelated params, and fires one source=landing event", async () => {
+  it("user selection replaces the query (no history entry), preserves unrelated params, and fires one ui_source=landing event, no source key (Ticket #505: renamed from source; unrelated utm_source URL param untouched)", async () => {
     renderApp("/", {}, ["/", `/en/northern-lights?utm_source=news&date=${D1}`]);
     await waitFor(() => expect(screen.getByTestId("nl3-result")).toBeInTheDocument());
     expect(pressed()).toHaveTextContent(/Tomorrow night/);
@@ -487,9 +490,10 @@ describe("landing query handling", () => {
     expect(events("northern_lights_night_selected")).toEqual([
       [
         "northern_lights_night_selected",
-        { selected_date: D2, days_ahead: 2, forecast_status: "success", user_tier: "free", source: "landing", business_model_experiment: NL_FREE_EXPERIMENT_ID },
+        { selected_date: D2, days_ahead: 2, forecast_status: "success", user_tier: "free", ui_source: "landing", business_model_experiment: NL_FREE_EXPERIMENT_ID },
       ],
     ]);
+    expect(events("northern_lights_night_selected")[0][1]).not.toHaveProperty("source");
     expect(auroraCalls()).toHaveLength(3);
 
     // REPLACE semantics: one back step leaves the landing page entirely.

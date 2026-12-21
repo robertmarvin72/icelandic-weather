@@ -205,9 +205,9 @@ export default function NorthernLightsCard({ t, lang, entitlements, onUpgrade, t
     // Intentionally distinct from northern_lights_upgrade_clicked below:
     // separate semantic layers, both allowed to fire from the same click.
     if (variant === "landing") {
-      trackEvent("northern_lights_landing_cta_clicked", { lang, tier: "free", placement: "card", source });
+      trackEvent("northern_lights_landing_cta_clicked", { lang, tier: "free", placement: "card", ui_source: source });
     }
-    trackEvent("northern_lights_upgrade_clicked", { lang, source, tier: "free" });
+    trackEvent("northern_lights_upgrade_clicked", { lang, ui_source: source, tier: "free" });
     if (typeof onUpgrade === "function") onUpgrade(source);
   }
 

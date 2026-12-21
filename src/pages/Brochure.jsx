@@ -82,7 +82,7 @@ export default function Brochure() {
   }, [search]);
 
   const handleComparisonCta = useCallback(() => {
-    trackEvent("brochure_comparison_cta_click", { lang, source: "brochure_comparison" });
+    trackEvent("brochure_comparison_cta_click", { lang, ui_source: "brochure_comparison" });
     navigate(ctaTo);
   }, [lang, ctaTo, navigate]);
 

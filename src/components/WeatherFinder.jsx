@@ -378,7 +378,7 @@ export default function WeatherFinder({ siteList, scoresById, userLoc, entitleme
             type="button"
             onClick={() => {
               trackEvent("weather_finder_upgrade_clicked", {
-                source: "weather_finder",
+                ui_source: "weather_finder",
                 userTier: "free",
                 mode,
               });

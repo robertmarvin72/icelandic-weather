@@ -59,7 +59,7 @@ function emitFacebookShareClicked(snapshot) {
     trackEvent("tjaldur_facebook_share_clicked", {
       mood: snapshot.mood,
       language: snapshot.language,
-      source: SURFACE_HOMEPAGE_DECISION,
+      ui_source: SURFACE_HOMEPAGE_DECISION,
       voice_level: snapshot.voiceLevel,
     });
   } catch {

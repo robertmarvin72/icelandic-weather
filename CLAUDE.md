@@ -281,7 +281,7 @@ Surfaces that show a stay/move/consider recommendation must read the canonical _
 
 ### Analytics Source vs. Checkout Attribution
 
-`trackEvent()` "source" properties (which UI surface/action fired the event) and `/api/checkout`'s `upgrade_source` (which feature/context led to checkout) are two independent semantic layers — the same or a different string per case is fine, not a bug. `upgrade_source` is attribution-only: it must never affect entitlement, price, plan selection, pass vs. subscription, or refund/revocation.
+`trackEvent()`'s `ui_source` properties (which UI surface/action fired the event — renamed from `source` by Ticket #505 to avoid a possible naming collision with GA4's built-in `source`/`medium` dimensions; an effect on acquisition attribution remains unproven. The rename is payload-key-only, never applied to `upgrade_source`/`checkout_source`/UTM/query handling) and `/api/checkout`'s `upgrade_source` (which feature/context led to checkout) are two independent semantic layers — the same or a different string per case is fine, not a bug. `upgrade_source` is attribution-only: it must never affect entitlement, price, plan selection, pass vs. subscription, or refund/revocation.
 
 ### Internationalization
 

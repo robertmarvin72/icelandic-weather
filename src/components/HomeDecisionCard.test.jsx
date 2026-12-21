@@ -374,6 +374,21 @@ describe("HomeDecisionCard — analytics, exactly-once per mount, no duplication
     expect(calls).toHaveLength(1);
   });
 
+  // Ticket #505 (C1/C2) — recommendation_viewed's UI-context analytics key
+  // is now ui_source, not source.
+  it("recommendation_viewed carries ui_source: 'decision_recommendation', never a source key", () => {
+    renderCard({
+      routePlannerSummary: makeRoutePlanner("move"),
+      comparisonState: makeCandidate(),
+      entitlements: { isPro: false },
+    });
+    const call = trackEvent.mock.calls.find((c) => c[0] === "recommendation_viewed");
+    expect(call[1]).toEqual(
+      expect.objectContaining({ ui_source: "decision_recommendation" })
+    );
+    expect(call[1]).not.toHaveProperty("source");
+  });
+
   it("comparison_viewed fires exactly once on mount", () => {
     renderCard({
       routePlannerSummary: makeRoutePlanner("move"),

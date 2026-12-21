@@ -196,10 +196,13 @@ describe("NorthernLightsThreeNight — analytics", () => {
       days_ahead: 1,
       forecast_status: "success",
       user_tier: "free",
-      source: "landing",
+      ui_source: "landing",
       business_model_experiment: NL_FREE_EXPERIMENT_ID,
     });
-    expect(trackEvent.mock.calls.filter((c) => c[0] === "northern_lights_night_selected")).toHaveLength(1);
+    const calls = trackEvent.mock.calls.filter((c) => c[0] === "northern_lights_night_selected");
+    expect(calls).toHaveLength(1);
+    // Ticket #505: renamed from source -> ui_source; no source key remains.
+    expect(calls[0][1]).not.toHaveProperty("source");
   });
 
   it("repeat-clicking the already-selected tab does not re-fire northern_lights_night_selected", async () => {

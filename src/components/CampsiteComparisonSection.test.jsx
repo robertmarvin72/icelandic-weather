@@ -44,8 +44,10 @@ describe("CampsiteComparisonSection — upgrade_source threading (Miði 7b)", ()
 
     expect(trackEvent).toHaveBeenCalledWith("comparison_upgrade_clicked", {
       lang: "is",
-      source: "comparison",
+      ui_source: "comparison",
     });
+    const payload = trackEvent.mock.calls.find((c) => c[0] === "comparison_upgrade_clicked")[1];
+    expect(payload).not.toHaveProperty("source");
     expect(onUpgrade).toHaveBeenCalledTimes(1);
     expect(onUpgrade).toHaveBeenCalledWith("comparison");
   });

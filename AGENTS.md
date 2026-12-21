@@ -172,7 +172,7 @@ The shared candidate-selection/radius logic both surfaces rely on:
 - Plausible has been fully removed — do not reintroduce
 - Checkout source attribution: `src/lib/checkoutSource.js`
 - Source persists via sessionStorage key: `"checkout_source"`
-- `upgrade_source` (checkout attribution) is a separate semantic layer from analytics `source` props — attribution-only, must never affect entitlement/price/plan.
+- `upgrade_source` (checkout attribution) is a separate semantic layer from analytics `ui_source` event-payload fields (Ticket #505 — renamed from `source` to avoid colliding with GA4's own built-in acquisition-dimension naming; the rename changed only the GA event-parameter key, never the checkout layer) — attribution-only, must never affect entitlement/price/plan.
 - Core homepage funnel: `homepage_loaded`, `homepage_hero_cta_click`, `comparison_viewed`, `better_nearby_found`, `stay_recommended`, `move_recommended`
 - Core monetization funnel: `pricing_page_viewed`, `subscription_cta_clicked`, `checkout_started`, `checkout_completed`
 

@@ -232,7 +232,7 @@ describe("Ticket #431 v2 — northern_lights_location_selected: the real aurora 
     await waitFor(() => expect(screen.getByTestId("nl-map-container")).toBeInTheDocument());
   }
 
-  it("fires exactly once, with correct location_id/selected_date/days_ahead/source metadata, only on an actual marker click", async () => {
+  it("fires exactly once, with correct location_id/selected_date/days_ahead/ui_source metadata, only on an actual marker click, no source key (Ticket #505: renamed from source)", async () => {
     await openDetailsWithMap();
     expect(trackEvent.mock.calls.some((c) => c[0] === "northern_lights_location_selected")).toBe(false); // map exposure alone never fires it
 
@@ -242,11 +242,13 @@ describe("Ticket #431 v2 — northern_lights_location_selected: the real aurora 
       location_id: AURORA_CANDIDATE_LOCATION_IDS[1],
       selected_date: "2026-09-25",
       days_ahead: 0,
-      source: "landing",
+      ui_source: "landing",
       user_tier: "free",
       business_model_experiment: NL_FREE_EXPERIMENT_ID,
     });
-    expect(trackEvent.mock.calls.filter((c) => c[0] === "northern_lights_location_selected")).toHaveLength(1);
+    const calls = trackEvent.mock.calls.filter((c) => c[0] === "northern_lights_location_selected");
+    expect(calls).toHaveLength(1);
+    expect(calls[0][1]).not.toHaveProperty("source");
   });
 
   it("records 'unknown' tier for a marker click that happens before entitlement resolution completes", async () => {
@@ -267,10 +269,12 @@ describe("Ticket #431 v2 — northern_lights_location_selected: the real aurora 
     );
   });
 
-  it("source=homepage when mounted on that surface", async () => {
+  it("ui_source=homepage when mounted on that surface, never a source key (Ticket #505: renamed from source)", async () => {
     await openDetailsWithMap({ surface: "homepage" });
     fireEvent.click(screen.getByTestId(`marker-${AURORA_CANDIDATE_LOCATION_IDS[0]}`));
-    expect(trackEvent).toHaveBeenCalledWith("northern_lights_location_selected", expect.objectContaining({ source: "homepage" }));
+    const call = trackEvent.mock.calls.find((c) => c[0] === "northern_lights_location_selected");
+    expect(call[1]).toEqual(expect.objectContaining({ ui_source: "homepage" }));
+    expect(call[1]).not.toHaveProperty("source");
   });
 
   it("generic map wiring is preserved: the real locations/selectedId props still reach the map unchanged", async () => {

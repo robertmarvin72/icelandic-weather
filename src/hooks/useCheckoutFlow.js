@@ -35,7 +35,7 @@ export function useCheckoutFlow({ me, navigate, openLoginModal, pushToast, t, re
     }
 
     trackEvent("cancellation_started", {
-      source: "app",
+      ui_source: "app",
       currentTier: me?.entitlements?.pro ? "pro" : "free",
     });
 

@@ -309,7 +309,7 @@ export default function HomeDecisionCard({
       recommendation_type: rawVerdict,
       better_location_found: rawVerdict !== "stay",
       current_campsite_id: currentSiteId ?? null,
-      source: "decision_recommendation",
+      ui_source: "decision_recommendation",
       userTier: isPro ? "pro" : "free",
     });
   }, [routePlannerSummary?.ready, rawVerdict, currentSiteId, isPro, disableAnalytics]);

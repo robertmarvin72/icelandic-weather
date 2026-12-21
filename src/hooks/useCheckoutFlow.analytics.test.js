@@ -4,6 +4,8 @@ import { useCheckoutFlow } from "./useCheckoutFlow";
 
 vi.mock("../lib/analytics", () => ({ trackEvent: vi.fn() }));
 
+import { trackEvent } from "../lib/analytics";
+
 const meLoggedIn = {
   user: { email: "test@example.com" },
   entitlements: { pro: false },
@@ -88,5 +90,30 @@ describe("startCheckout src attribution", () => {
     const { result } = renderHook(() => useCheckoutFlow(args));
     await result.current.startCheckout("weekly_ranking");
     expect(args.navigate).not.toHaveBeenCalled();
+  });
+});
+
+// Ticket #505 (C1) — openBillingPortal's own cancellation_started event
+// (previously zero dedicated test coverage) carries the same source ->
+// ui_source rename.
+describe("openBillingPortal cancellation_started analytics (Ticket #505)", () => {
+  beforeEach(() => vi.clearAllMocks());
+
+  it("fires cancellation_started with ui_source: 'app' and no source key", async () => {
+    const fetchMock = vi.fn(async () => ({ ok: false, status: 500, json: async () => ({}) }));
+    vi.stubGlobal("fetch", fetchMock);
+
+    const args = makeHookArgs({ me: { user: { email: "pro@example.com" }, entitlements: { pro: true } } });
+    const { result } = renderHook(() => useCheckoutFlow(args));
+    await result.current.openBillingPortal();
+
+    expect(trackEvent).toHaveBeenCalledWith("cancellation_started", {
+      ui_source: "app",
+      currentTier: "pro",
+    });
+    const payload = trackEvent.mock.calls.find((c) => c[0] === "cancellation_started")[1];
+    expect(payload).not.toHaveProperty("source");
+
+    vi.unstubAllGlobals();
   });
 });

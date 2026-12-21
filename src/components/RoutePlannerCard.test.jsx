@@ -285,27 +285,31 @@ describe("RoutePlannerCard — Miði 6 analytics", () => {
     expect(calls.length).toBe(1);
   });
 
-  it("fires travel_advisor_upgrade_clicked with source=preview_cta and recommendation_type on CTA click", () => {
+  it("fires travel_advisor_upgrade_clicked with ui_source=preview_cta and recommendation_type on CTA click (Ticket #505: renamed from source, no source key)", () => {
     const { onUpgrade } = renderCard({ isPro: false, decisionLower: "move" });
     fireEvent.click(screen.getByText("travelAdvisorMoveCta"));
 
     expect(trackEvent).toHaveBeenCalledWith("travel_advisor_upgrade_clicked", {
-      source: "preview_cta",
+      ui_source: "preview_cta",
       recommendation_type: "move",
       userTier: "free",
     });
+    const payload = trackEvent.mock.calls.find((c) => c[0] === "travel_advisor_upgrade_clicked")[1];
+    expect(payload).not.toHaveProperty("source");
     expect(onUpgrade).toHaveBeenCalledTimes(1);
     expect(onUpgrade).toHaveBeenCalledWith("travel_advisor");
   });
 
-  it("fires travel_advisor_upgrade_clicked with source=free_used_lock when Free already used their run", () => {
+  it("fires travel_advisor_upgrade_clicked with ui_source=free_used_lock when Free already used their run (Ticket #505: renamed from source, no source key)", () => {
     const { onUpgrade } = renderCard({ isPro: false, decisionLower: "move", hasFreeUsed: true });
     fireEvent.click(screen.getByText("freeRecommendationCta"));
 
     expect(trackEvent).toHaveBeenCalledWith("travel_advisor_upgrade_clicked", {
-      source: "free_used_lock",
+      ui_source: "free_used_lock",
       userTier: "free",
     });
+    const payload = trackEvent.mock.calls.find((c) => c[0] === "travel_advisor_upgrade_clicked")[1];
+    expect(payload).not.toHaveProperty("source");
     expect(onUpgrade).toHaveBeenCalledTimes(1);
     expect(onUpgrade).toHaveBeenCalledWith("travel_advisor");
   });
@@ -318,7 +322,7 @@ describe("RoutePlannerCard — Miði 6 analytics", () => {
     expect(names).not.toContain("travel_advisor_daily_limit_reached");
   });
 
-  it("fires travel_advisor_upgrade_clicked with source=pro_lock when the feature is fully locked (no preview), and onUpgrade still runs", () => {
+  it("fires travel_advisor_upgrade_clicked with ui_source=pro_lock when the feature is fully locked (no preview), and onUpgrade still runs (Ticket #505: renamed from source, no source key)", () => {
     // Two mockReturnValueOnce calls, not a persistent mockReturnValue: the
     // "Sjá nánar" click below triggers a rerender, and isFeatureAvailable is
     // called on every render (before the collapse-state early return), so the
@@ -349,9 +353,13 @@ describe("RoutePlannerCard — Miði 6 analytics", () => {
     fireEvent.click(screen.getByText("proUpgrade"));
 
     expect(trackEvent).toHaveBeenCalledWith("travel_advisor_upgrade_clicked", {
-      source: "pro_lock",
+      ui_source: "pro_lock",
       userTier: "free",
     });
+    const proLockPayload = trackEvent.mock.calls.find(
+      ([name]) => name === "travel_advisor_upgrade_clicked"
+    )[1];
+    expect(proLockPayload).not.toHaveProperty("source");
     expect(trackEvent.mock.calls.filter(([name]) => name === "travel_advisor_upgrade_clicked")).toHaveLength(1);
     expect(onUpgrade).toHaveBeenCalledTimes(1);
     expect(onUpgrade).toHaveBeenCalledWith("travel_advisor");

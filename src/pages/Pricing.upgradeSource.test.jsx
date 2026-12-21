@@ -20,6 +20,8 @@ vi.mock("../lib/checkoutSource", () => ({
 }));
 vi.mock("../lib/analytics", () => ({ trackEvent: vi.fn() }));
 
+import { trackEvent } from "../lib/analytics";
+
 const t = (k) => k;
 
 // Logged in, free (not pro) — every plan button stays clickable.
@@ -72,5 +74,19 @@ describe("Pricing — upgrade_source threading to /api/checkout (Miði 7b)", () 
     expect(body.upgrade_source).toBe("travel_advisor");
     // Existing fields must still be present/unaffected.
     expect(typeof body.plan).toBe("string");
+
+    // Ticket #505 (C1/item 4) — the SAME checkout attempt's own GA event
+    // (subscription_cta_clicked) emits ui_source with the exact same
+    // resolveCheckoutSource() value, while the /api/checkout body above
+    // keeps upgrade_source completely unaffected and gains no new
+    // ui_source/source request key.
+    expect(trackEvent).toHaveBeenCalledWith(
+      "subscription_cta_clicked",
+      expect.objectContaining({ ui_source: "travel_advisor" })
+    );
+    const ctaPayload = trackEvent.mock.calls.find((c) => c[0] === "subscription_cta_clicked")[1];
+    expect(ctaPayload).not.toHaveProperty("source");
+    expect(body).not.toHaveProperty("ui_source");
+    expect(body).not.toHaveProperty("source");
   });
 });

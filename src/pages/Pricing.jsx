@@ -46,7 +46,7 @@ export default function Pricing({ onClose, lang = "is", theme = "dark", t, me })
     if (viewFiredRef.current) return;
     viewFiredRef.current = true;
     trackEvent("pricing_page_viewed", {
-      source: params.get("src") || "direct",
+      ui_source: params.get("src") || "direct",
       lang,
       isPro: proActive,
     });
@@ -108,7 +108,7 @@ export default function Pricing({ onClose, lang = "is", theme = "dark", t, me })
     trackEvent("subscription_cta_clicked", {
       plan: chosenPlan,
       billingCycle: chosenPlan,
-      source,
+      ui_source: source,
       lang,
     });
 
@@ -218,7 +218,7 @@ export default function Pricing({ onClose, lang = "is", theme = "dark", t, me })
         plan: chosenPlan,
         billingCycle: chosenPlan,
         priceIdType: "paddle",
-        source,
+        ui_source: source,
       });
       window.location.assign(json.url);
     } catch (e) {

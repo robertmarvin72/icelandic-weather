@@ -113,7 +113,7 @@ function ProLock({ t, me, onUpgrade }) {
       <button
         type="button"
         onClick={() => {
-          trackEvent("travel_advisor_upgrade_clicked", { source: "pro_lock", userTier: "free" });
+          trackEvent("travel_advisor_upgrade_clicked", { ui_source: "pro_lock", userTier: "free" });
           if (typeof onUpgrade === "function") onUpgrade("travel_advisor");
         }}
         className="
@@ -145,7 +145,7 @@ function FreeUsedLock({ t, me, onUpgrade }) {
         type="button"
         onClick={() => {
           trackEvent("travel_advisor_upgrade_clicked", {
-            source: "free_used_lock",
+            ui_source: "free_used_lock",
             userTier: "free",
           });
           if (typeof onUpgrade === "function") onUpgrade("travel_advisor");
@@ -1641,7 +1641,7 @@ export default function RoutePlannerCard({
                   type="button"
                   onClick={() => {
                     trackEvent("travel_advisor_upgrade_clicked", {
-                      source: "preview_cta",
+                      ui_source: "preview_cta",
                       recommendation_type: displayDecisionLower,
                       userTier: "free",
                     });

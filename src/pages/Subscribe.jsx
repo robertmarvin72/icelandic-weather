@@ -110,7 +110,7 @@ export default function Subscribe({ onClose, theme = "dark", t }) {
     trackEvent("subscription_cta_clicked", {
       plan,
       billingCycle: plan,
-      source,
+      ui_source: source,
       lang: typeof localStorage !== "undefined" ? (localStorage.getItem("lang") || "is") : "is",
     });
 
@@ -163,7 +163,7 @@ export default function Subscribe({ onClose, theme = "dark", t }) {
         plan,
         billingCycle: plan,
         priceIdType: "paddle",
-        source,
+        ui_source: source,
       });
       // Redirect to Paddle checkout
       window.location.assign(json.url);
