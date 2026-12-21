@@ -1,0 +1,42 @@
+{
+  "queuedCommands": [
+    [
+      "js",
+      "2026-12-21T21:16:38.720Z"
+    ],
+    [
+      "config",
+      "G-TEST000000"
+    ],
+    [
+      "event",
+      "recommendation_viewed",
+      {
+        "recommendation_type": "move",
+        "better_location_found": true,
+        "current_campsite_id": "fake-site-id",
+        "source": "decision_recommendation",
+        "userTier": "pro"
+      }
+    ],
+    [
+      "event",
+      "subscription_cta_clicked",
+      {
+        "plan": "monthly",
+        "billingCycle": "monthly",
+        "source": "decision_recommendation",
+        "lang": "is"
+      }
+    ],
+    [
+      "event",
+      "comparison_feature_viewed",
+      {
+        "lang": "is",
+        "isPro": false,
+        "source": "homepage"
+      }
+    ]
+  ]
+}
