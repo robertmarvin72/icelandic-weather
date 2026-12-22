@@ -58,6 +58,8 @@ import {
 } from "../lib/winterRoadRuns";
 import { winterRouteSurfaceDisplayCategory, winterRouteUnknownAdditionCode } from "../lib/winterRouteRoadConditionCodes";
 import WinterRouteMap from "./WinterRouteMap";
+import WinterRouteEndpointPicker from "./WinterRouteEndpointPicker";
+import { useWinterRouteEndpointSelection } from "../hooks/useWinterRouteEndpointSelection";
 import {
   WINTER_ROUTE_OPTIONS,
   DEFAULT_WINTER_ROUTE_ID,
@@ -69,6 +71,7 @@ import {
   WINTER_ROUTE_GROUP_WESTFJORDS,
   WINTER_ROUTE_GROUP_OTHER,
   WINTER_ROUTE_GROUP_GENERAL,
+  isKnownWinterRoutePlaceId,
   winterRoutePlaceName,
   winterRoutePlaceMatchesSearch,
 } from "../lib/winterRoutePlaces";
@@ -1717,6 +1720,11 @@ function WinterRouteGeometrySection({ t, lang, onAppliedChange }) {
 
   function handleSubmit(e) {
     e.preventDefault();
+    // Ticket #526, C2 -- a map-driven draft can hold the empty sentinel
+    // (or, in principle, a stale id) on either side; guard here, before
+    // setApplied/any request, so an incomplete/invalid draft can never
+    // apply or fetch, from Enter, the button, or a programmatic submit.
+    if (!isKnownWinterRoutePlaceId(draftFrom) || !isKnownWinterRoutePlaceId(draftTo)) return;
     setApplied({ from: draftFrom, to: draftTo });
 
     // C1 -- same-place guard for the two new fixed-route-only ids (vik/
@@ -1743,8 +1751,38 @@ function WinterRouteGeometrySection({ t, lang, onAppliedChange }) {
   }
 
   function handleSwap() {
+    // Ticket #526 correction (D1, N1) -- decided synchronously from the
+    // PRE-swap draft values, before they're exchanged below: if the map
+    // picker has a target armed and swapping moves the empty/unconfirmed
+    // side to the other letter, the armed target must follow it so the
+    // next click fills the actually-empty side instead of overwriting the
+    // one swap just filled. A complete pair's swap (both known) and a
+    // both-empty reset's swap are deliberately left untouched.
+    endpointSelection.onSwap(draftFrom, draftTo);
     setDraftFrom(draftTo);
     setDraftTo(draftFrom);
+  }
+
+  // Ticket #526 -- the map endpoint picker's own selection-contract state
+  // machine (armed target/new-pair-vs-edit), lifted here (not owned by
+  // the picker itself) so the existing text PlaceFields below can also
+  // disarm it on a matching commit ("mixed text/map selection must
+  // complete the same pending pair") without this hook ever touching the
+  // id VALUES itself -- those stay exactly draftFrom/draftTo.
+  const endpointSelection = useWinterRouteEndpointSelection({ onSetFrom: setDraftFrom, onSetTo: setDraftTo });
+
+  // Ticket #526 -- text-field commits stay otherwise byte-identical to
+  // the existing setDraftFrom/setDraftTo (typing/focus/blur/Escape/Enter
+  // behavior from #509 is completely untouched); the only addition is
+  // telling the picker's own armed state that ITS currently-armed side,
+  // if any, was just confirmed by text instead of a map click.
+  function handleDraftFromTextCommit(id) {
+    setDraftFrom(id);
+    endpointSelection.disarmIfMatches("A");
+  }
+  function handleDraftToTextCommit(id) {
+    setDraftTo(id);
+    endpointSelection.disarmIfMatches("B");
   }
 
   function handleSelectOption(optionId) {
@@ -1761,7 +1799,15 @@ function WinterRouteGeometrySection({ t, lang, onAppliedChange }) {
   const currentKey = applied ? `${applied.from}|${applied.to}|${currentOption ?? ""}` : null;
   const isCurrentLoading = requestState.loading && requestState.key === currentKey;
   const view = !requestState.loading && requestState.key === currentKey ? requestState.result : null;
-  const submitDisabled = requestState.loading && requestState.key === `${draftFrom}|${draftTo}|`;
+  // Ticket #526, C2 -- disabled both while a matching request is in
+  // flight (existing behavior) AND whenever the draft is incomplete/
+  // invalid (the map picker's own empty sentinel, or any id outside the
+  // frozen 57-id set), so the old prefilled B can never be submitted by
+  // accident while a map selection is only half-made.
+  const submitDisabled =
+    (requestState.loading && requestState.key === `${draftFrom}|${draftTo}|`) ||
+    !isKnownWinterRoutePlaceId(draftFrom) ||
+    !isKnownWinterRoutePlaceId(draftTo);
 
   // P8(a) -- ring pairs are only data-eligible once the geometry response
   // itself carries a resolved selectedOption (south|north); that value
@@ -1960,6 +2006,8 @@ function WinterRouteGeometrySection({ t, lang, onAppliedChange }) {
 
   return (
     <div ref={sectionRef} className="mt-6">
+      {/* Ticket #526 -- one short intro sentence above the form. */}
+      <p className="mb-3 text-sm text-slate-600 dark:text-slate-300">{t("winterRouteChooseIntro")}</p>
       <form onSubmit={handleSubmit} className="grid grid-cols-1 gap-3 sm:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]">
         <PlaceField
           idPrefix="winter-route-from"
@@ -1967,7 +2015,7 @@ function WinterRouteGeometrySection({ t, lang, onAppliedChange }) {
           searchLabel={t("winterRouteFromSearchLabel")}
           noResultsText={t("winterRouteNoSearchResults")}
           value={draftFrom}
-          onChange={setDraftFrom}
+          onChange={handleDraftFromTextCommit}
           lang={lang}
           t={t}
         />
@@ -1995,7 +2043,7 @@ function WinterRouteGeometrySection({ t, lang, onAppliedChange }) {
           searchLabel={t("winterRouteToSearchLabel")}
           noResultsText={t("winterRouteNoSearchResults")}
           value={draftTo}
-          onChange={setDraftTo}
+          onChange={handleDraftToTextCommit}
           lang={lang}
           t={t}
         />
@@ -2009,10 +2057,26 @@ function WinterRouteGeometrySection({ t, lang, onAppliedChange }) {
         </button>
       </form>
 
+      {/* Ticket #526 -- the new map endpoint picker, below the form. */}
+      <WinterRouteEndpointPicker
+        from={draftFrom}
+        to={draftTo}
+        applied={applied}
+        armedTarget={endpointSelection.armedTarget}
+        onSelectId={endpointSelection.selectId}
+        onArmNewPair={endpointSelection.armNewPair}
+        onArmEdit={endpointSelection.armEdit}
+        onReset={endpointSelection.reset}
+        onConfirmPair={(f, toId) => {
+          setDraftFrom(f);
+          setDraftTo(toId);
+        }}
+        lang={lang}
+        t={t}
+      />
+
       <div role="status" aria-live="polite" className="mt-4 rounded-xl border border-slate-200/70 bg-white/70 px-4 py-3 dark:border-slate-800/70 dark:bg-slate-900/70">
-        {!applied ? (
-          <p className="text-sm text-slate-500 dark:text-slate-400">{t("winterRouteIdleHint")}</p>
-        ) : !draftMatchesApplied ? (
+        {!applied ? null : !draftMatchesApplied ? (
           <p className="text-sm text-slate-600 dark:text-slate-300">{t("winterRouteSelectionChangedNotice")}</p>
         ) : isCurrentLoading ? (
           <p className="text-sm text-slate-500 dark:text-slate-400">{t("winterRouteGeometryLoading")}</p>

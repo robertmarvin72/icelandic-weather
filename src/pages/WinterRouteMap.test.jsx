@@ -77,6 +77,11 @@ vi.mock("react-leaflet", () => ({
     fitBounds: (bounds, opts) => fitBoundsCalls.push({ bounds, opts }),
     invalidateSize: vi.fn(),
   }),
+  // Ticket #526 -- this file also renders the full WinterRoute page, which
+  // now always mounts the new endpoint picker too; its own zoom-tier
+  // visibility uses useMapEvent (a no-op here is enough for this file's
+  // own scope -- the picker's own dedicated test file exercises it for real).
+  useMapEvent: () => {},
 }));
 
 function selectWinterRoutePlace(input, placeId) {

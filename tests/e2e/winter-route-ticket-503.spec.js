@@ -43,7 +43,7 @@ test.describe("WinterRoute (/route-weather) — Ticket #503 Búðardalur<->Hólm
 
     await selectPlace(page, "Frá", "budardalur");
     await selectPlace(page, "Til", "holmavik");
-    await page.getByRole("button", { name: "Sýna leið" }).click();
+    await page.getByRole("button", { name: "Sýna ferðaveður" }).click();
 
     await expect(page.getByText("Veður og færð eru tengd á fjórum skilgreindum punktum/köflum fyrir þessa leið.")).toBeVisible({ timeout: 15000 });
     expect(dataRequests).toBe(1);
@@ -78,7 +78,7 @@ test.describe("WinterRoute (/route-weather) — Ticket #503 Búðardalur<->Hólm
 
     await selectPlace(page, "Frá", "holmavik");
     await selectPlace(page, "Til", "budardalur");
-    await page.getByRole("button", { name: "Sýna leið" }).click();
+    await page.getByRole("button", { name: "Sýna ferðaveður" }).click();
 
     await expect(page.getByText("Veður og færð eru tengd á fjórum skilgreindum punktum/köflum fyrir þessa leið.")).toBeVisible({ timeout: 15000 });
     expect(dataRequests).toBe(1);
@@ -97,7 +97,7 @@ test.describe("WinterRoute (/route-weather) — Ticket #503 Búðardalur<->Hólm
 
     await selectPlace(page, "Frá", "budardalur");
     await selectPlace(page, "Til", "holmavik");
-    await page.getByRole("button", { name: "Sýna leið" }).click();
+    await page.getByRole("button", { name: "Sýna ferðaveður" }).click();
     await expect(page.getByText("Veður og færð eru tengd á fjórum skilgreindum punktum/köflum fyrir þessa leið.")).toBeVisible({ timeout: 15000 });
     expect(dataRequests).toBe(1);
 
@@ -122,7 +122,7 @@ test.describe("WinterRoute (/route-weather) — Ticket #503 Búðardalur<->Hólm
 
     await selectPlace(page, "From", "budardalur");
     await selectPlace(page, "To", "holmavik");
-    await page.getByRole("button", { name: "Show route" }).click();
+    await page.getByRole("button", { name: "Show route weather" }).click();
 
     await expect(page.getByText("Weather and road conditions are connected at four defined points/sections for this route.")).toBeVisible({ timeout: 15000 });
 
@@ -144,7 +144,7 @@ test.describe("WinterRoute (/route-weather) — Ticket #503 Búðardalur<->Hólm
     await page.setViewportSize({ width: 1280, height: 900 });
     await gotoPage(page);
 
-    await page.getByRole("button", { name: "Sýna leið" }).click();
+    await page.getByRole("button", { name: "Sýna ferðaveður" }).click();
     await expect(page.getByText("Leiðargrunnur; veður og færð fyrir þessa leið eru ekki enn tengd.")).toBeVisible();
     expect(dataRequests).toBe(0);
   });

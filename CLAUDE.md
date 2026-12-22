@@ -331,6 +331,24 @@ Surfaces that show a stay/move/consider recommendation must read the canonical _
   handlers. Coverage record: `docs/ai/tasks/ticket-493/national-place-coverage.md`.
   A selectable place, composed geometry, weather sampling and road-status
   coverage are distinct; verify the relevant layer, not just the picker.
+- #526 added a map endpoint picker (desktop inline below the From/To form,
+  collapsing to a "Breyta leið"/"Change route" toggle once a route is
+  submitted; phone opens the same toggle as a full-viewport transactional
+  dialog — stage changes locally, only "Nota val"/"Use selection" commits
+  them, Cancel/Escape/backdrop discards). It is endpoints-only: no preview
+  route line: the existing result map is still the only place a route is
+  actually drawn. `src/lib/winterRouteEndpointCoordinates.js` is a small,
+  independently-maintained WGS84 projection of the same 57 ids
+  `winterRoutePlaces.js` already lists (56 straight from `server_data/
+  winter-route-places.json`'s own `coordinates`, `flokalundur` alone
+  re-projected from `westfjords-region-combined.json`'s EPSG:3057 x/y via
+  the existing `winterRouteProjectToWgs84`) — never a live import of that
+  JSON into the bundle. Markers are route access points, not confirmed
+  town centres/driving access, same distinction `winterRouteAccessPointDisclaimer`
+  already states; the picker reuses that string rather than a new one.
+  `useWinterRouteEndpointSelection.js` owns the armed-target state machine
+  (new-pair clears the other side; explicit edit-A/edit-B preserves it);
+  text-field commits and map clicks share the same draft id state.
 - Alternative supported geometries are offered only within 100 km of the
   shortest supported alternative (inclusive, same endpoints). Preserve the
   existing global-minimum/deduplication policy, not a city-specific rule or

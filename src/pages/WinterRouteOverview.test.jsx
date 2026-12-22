@@ -40,6 +40,9 @@ vi.mock("react-leaflet", () => ({
   Popup: ({ children }) => <div data-testid="map-popup">{children}</div>,
   ZoomControl: () => <div data-testid="map-zoom-control" />,
   useMap: () => ({ fitBounds: vi.fn(), invalidateSize: vi.fn() }),
+  // Ticket #526 -- the new endpoint picker's own zoom-tier visibility
+  // uses useMapEvent; a no-op here is enough for this file's own scope.
+  useMapEvent: () => {},
 }));
 
 function pad2(n) {

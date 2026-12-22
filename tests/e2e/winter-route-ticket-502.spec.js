@@ -44,7 +44,7 @@ test.describe("WinterRoute (/route-weather) — Ticket #502 Velja staði Frá/Ti
     await expect(page.getByLabel("Til", { exact: true })).toHaveValue("selfoss");
     expect(geometryRequests).toBe(0);
 
-    await page.getByRole("button", { name: "Sýna leið" }).click();
+    await page.getByRole("button", { name: "Sýna ferðaveður" }).click();
     await expect(page.getByText("Leiðargrunnur; veður og færð fyrir þessa leið eru ekki enn tengd.")).toBeVisible();
     await expect(page.getByRole("radio", { name: "Stutta leiðin" })).toHaveAttribute("aria-checked", "true");
     await expect(page.getByRole("radio", { name: "Langa leiðin um Hringveginn" })).toBeVisible();
@@ -64,7 +64,7 @@ test.describe("WinterRoute (/route-weather) — Ticket #502 Velja staði Frá/Ti
 
     await selectPlace(page, "Frá", "budardalur");
     await selectPlace(page, "Til", "holmavik");
-    await page.getByRole("button", { name: "Sýna leið" }).click();
+    await page.getByRole("button", { name: "Sýna ferðaveður" }).click();
 
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Búðardalur → Hólmavík");
     await expect(page.getByText(/Um: Gilsfjörður, Þröskuldar/)).toBeVisible();
@@ -81,7 +81,7 @@ test.describe("WinterRoute (/route-weather) — Ticket #502 Velja staði Frá/Ti
 
     await selectPlace(page, "Frá", "budardalur");
     await selectPlace(page, "Til", "talknafjordur");
-    await page.getByRole("button", { name: "Sýna leið" }).click();
+    await page.getByRole("button", { name: "Sýna ferðaveður" }).click();
 
     await expect(page.getByText("Hluti leiðarinnar er áætluð tenging milli varðveittra vegkafla, ekki bein mæling.")).toBeVisible();
     await expect(page.getByText("Leiðin endar nálægt staðnum, ekki í bænum sjálfum.")).toBeVisible();
@@ -95,7 +95,7 @@ test.describe("WinterRoute (/route-weather) — Ticket #502 Velja staði Frá/Ti
 
     await selectPlace(page, "Frá", "selfoss");
     await selectPlace(page, "Til", "selfoss");
-    await page.getByRole("button", { name: "Sýna leið" }).click();
+    await page.getByRole("button", { name: "Sýna ferðaveður" }).click();
 
     await expect(page.getByText("Sami staður valinn — engin leið til að sýna.")).toBeVisible();
     await page.screenshot({ path: "docs/ai/tasks/ticket-502/evidence/selfoss-same-place-desktop-is.png", fullPage: true });
@@ -107,13 +107,13 @@ test.describe("WinterRoute (/route-weather) — Ticket #502 Velja staði Frá/Ti
     await gotoPage(page);
 
     await selectPlace(page, "Til", "budardalur");
-    await page.getByRole("button", { name: "Sýna leið" }).click();
+    await page.getByRole("button", { name: "Sýna ferðaveður" }).click();
     await expect(page.getByText("Engin leið er í leiðargrunninum fyrir þessa tvo staði ennþá.")).toBeVisible();
     await page.screenshot({ path: "docs/ai/tasks/ticket-502/evidence/rvk-budardalur-unsupported-desktop-is.png", fullPage: true });
 
     await selectPlace(page, "Frá", "flokalundur");
     await selectPlace(page, "Til", "selfoss");
-    await page.getByRole("button", { name: "Sýna leið" }).click();
+    await page.getByRole("button", { name: "Sýna ferðaveður" }).click();
     await expect(page.getByText("Engin leið er í leiðargrunninum fyrir þessa tvo staði ennþá.")).toBeVisible();
     await expect(page.getByText(/unknown_place_id/)).toHaveCount(0);
     await page.screenshot({ path: "docs/ai/tasks/ticket-502/evidence/flokalundur-selfoss-400-desktop-is.png", fullPage: true });
@@ -182,7 +182,7 @@ test.describe("WinterRoute (/route-weather) — Ticket #502 Velja staði Frá/Ti
 
     await selectPlace(page, "Frá", "budardalur");
     await selectPlace(page, "Til", "holmavik");
-    await page.getByRole("button", { name: "Sýna leið" }).click();
+    await page.getByRole("button", { name: "Sýna ferðaveður" }).click();
     await expect(page.getByText(/Um: Gilsfjörður, Þröskuldar/)).toBeVisible();
 
     await page.getByRole("button", { name: "Fastar veðurleiðir" }).click();

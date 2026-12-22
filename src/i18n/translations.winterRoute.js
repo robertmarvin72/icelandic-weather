@@ -1161,13 +1161,44 @@ export const winterRouteTranslations = {
     // swap control between the From/To fields; kept under the SAME key
     // (only the value changed) so no caller/test needs a key rename.
     winterRouteSwapLabel: "Swap origin and destination",
-    winterRouteShowRouteButton: "Show route",
+    // Ticket #526 -- one short intro sentence above the From/To form.
+    winterRouteChooseIntro: "Choose two places to see weather and road conditions along the route.",
+    // Ticket #526 -- relabeled from the plain "Show route" (the page now
+    // also shows road notices, not only a route line); key unchanged so
+    // no caller/test needs a rename, only the value.
+    winterRouteShowRouteButton: "Show route weather",
     winterRouteRetryButton: "Try again",
-    winterRouteSelectionChangedNotice: "Your selection has changed — press “Show route” to see the new result.",
-    winterRouteIdleHint: "Choose From and To, then press “Show route”.",
+    winterRouteSelectionChangedNotice: "Your selection has changed — press “Show route weather” to see the new result.",
+    // Ticket #526 -- winterRouteIdleHint (the paragraph beneath the
+    // button) is removed entirely: it was redundant once the intro
+    // sentence above the form already explains the flow, and the key had
+    // no other caller.
     winterRouteGeometryLoading: "Finding a route…",
     winterRouteNoRouteYet: "There is no route in the route base for these two places yet.",
     winterRouteGenericError: "Something went wrong.",
+
+    // Ticket #526 -- the new map endpoint picker (desktop inline below the
+    // form; phone dialog opened via the same toggle, relabeled once a
+    // route has been submitted). Endpoints-only (no preview line, C3).
+    winterRouteEndpointPickerHeading: "Choose places on the map",
+    winterRouteEndpointPickerChooseOnMap: "Choose on map",
+    winterRouteEndpointPickerChangeRoute: "Change route",
+    winterRouteEndpointPickerLoading: "Loading map…",
+    winterRouteEndpointPickerChooseA: "Choose starting point (A)",
+    winterRouteEndpointPickerChooseB: "Choose destination (B)",
+    winterRouteEndpointPickerNewPair: "New pair",
+    winterRouteEndpointPickerEditA: "Edit A",
+    winterRouteEndpointPickerEditB: "Edit B",
+    winterRouteEndpointPickerReset: "Clear selection",
+    winterRouteEndpointPickerSummary: "A: {from} · B: {to}",
+    winterRouteEndpointPickerUnconfirmed: "not chosen yet",
+    winterRouteEndpointPickerDialogTitle: "Choose places on the map",
+    winterRouteEndpointPickerUseSelection: "Use selection",
+    winterRouteEndpointPickerCancel: "Cancel",
+    winterRouteEndpointPickerIncompleteNote: "Choose both A and B to use this selection.",
+    winterRouteEndpointPickerMarkerA: "A — {name}",
+    winterRouteEndpointPickerMarkerB: "B — {name}",
+    winterRouteEndpointPickerMapUnavailable: "The map could not be loaded right now. You can still search and choose places by typing above.",
     // Ticket #493 ring-option-limit -- shown only when a previously
     // selected (now stale/old-link) long Ring Road option is excluded by
     // the owner-approved 100km rule. v4 (C2, F1/N3): the UI never switches
@@ -2400,13 +2431,34 @@ export const winterRouteTranslations = {
     winterRouteGroupGeneralLabel: "Tengistaðir",
     winterRouteNoSearchResults: "Enginn staður fannst með þessari leit.",
     winterRouteSwapLabel: "Víxla upphafsstað og áfangastað",
-    winterRouteShowRouteButton: "Sýna leið",
+    winterRouteChooseIntro: "Veldu tvo staði til að sjá veður og færð á leiðinni.",
+    winterRouteShowRouteButton: "Sýna ferðaveður",
     winterRouteRetryButton: "Reyna aftur",
-    winterRouteSelectionChangedNotice: "Valið hefur breyst — smelltu á „Sýna leið“ til að sjá nýja niðurstöðu.",
-    winterRouteIdleHint: "Veldu Frá og Til, og smelltu á „Sýna leið“.",
+    winterRouteSelectionChangedNotice: "Valið hefur breyst — smelltu á „Sýna ferðaveður“ til að sjá nýja niðurstöðu.",
     winterRouteGeometryLoading: "Leitar að leið…",
     winterRouteNoRouteYet: "Engin leið er í leiðargrunninum fyrir þessa tvo staði ennþá.",
     winterRouteGenericError: "Eitthvað fór úrskeiðis.",
+
+    // Ticket #526 -- sjá samsvarandi EN athugasemd að ofan.
+    winterRouteEndpointPickerHeading: "Veldu staði á korti",
+    winterRouteEndpointPickerChooseOnMap: "Velja á korti",
+    winterRouteEndpointPickerChangeRoute: "Breyta leið",
+    winterRouteEndpointPickerLoading: "Hleð korti…",
+    winterRouteEndpointPickerChooseA: "Veldu upphafsstað (A)",
+    winterRouteEndpointPickerChooseB: "Veldu áfangastað (B)",
+    winterRouteEndpointPickerNewPair: "Nýtt val",
+    winterRouteEndpointPickerEditA: "Breyta A",
+    winterRouteEndpointPickerEditB: "Breyta B",
+    winterRouteEndpointPickerReset: "Hreinsa val",
+    winterRouteEndpointPickerSummary: "A: {from} · B: {to}",
+    winterRouteEndpointPickerUnconfirmed: "óvalið ennþá",
+    winterRouteEndpointPickerDialogTitle: "Veldu staði á korti",
+    winterRouteEndpointPickerUseSelection: "Nota val",
+    winterRouteEndpointPickerCancel: "Hætta við",
+    winterRouteEndpointPickerIncompleteNote: "Veldu bæði A og B til að nota þetta val.",
+    winterRouteEndpointPickerMarkerA: "A — {name}",
+    winterRouteEndpointPickerMarkerB: "B — {name}",
+    winterRouteEndpointPickerMapUnavailable: "Ekki tókst að hlaða kortinu núna. Þú getur samt leitað og valið staði með því að skrifa hér fyrir ofan.",
     winterRouteOptionOutsideLimitNotice: "Lengri leiðin er meira en 100 km lengri en styttri leiðin og er því ekki í boði fyrir þessa tvo staði. Veldu styttri leiðina hér að neðan.",
     winterRouteShowShorterRouteButton: "Sýna styttri leið",
     winterRouteSamePlaceMessage: "Sami staður valinn — engin leið til að sýna.",
