@@ -1,5 +1,5 @@
 // src/MapView.jsx
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { MapContainer, TileLayer, Marker, Popup, CircleMarker, useMap } from "react-leaflet";
 import L from "leaflet";
 import { getForecast } from "./lib/forecastCache";
@@ -213,6 +213,34 @@ export default function MapView({
 }) {
   const isAuroraMode = mode === "aurora";
 
+  // Ticket #466 — root cause (confirmed via a real-Chromium DOM-mutation +
+  // JS call-stack trace, docs/ai/tasks/ticket-466/cc-report.md): the
+  // per-marker `position={[site.lat, site.lon]}` prop was a brand-new array
+  // reference on EVERY MapView render (including a render triggered by an
+  // UNRELATED site's own forecast completing). react-leaflet's own Marker
+  // update logic calls `marker.setLatLng(props.position)` whenever the
+  // `position` prop reference changes — even to the exact same lat/lon —
+  // and `setLatLng` fires Leaflet's `move` event. `leaflet.markercluster`
+  // (via react-leaflet-cluster) listens for that event on every clustered
+  // marker to recompute its cluster bucket (`_childMarkerMoved`), which
+  // physically removes and re-adds the marker's underlying layer — tearing
+  // down (and recreating) its bound Popup in the process. This is why an
+  // ALREADY-OPEN, UNRELATED site's popup visibly closed then reopened the
+  // moment any other site's forecast state changed. Caching the position
+  // array by its actual lat/lon VALUE (not creating a fresh one unless the
+  // coordinate genuinely changed) stops react-leaflet from ever seeing a
+  // "changed" position for a site that didn't move, so `setLatLng`/the
+  // cluster-move cascade is never triggered for a no-op coordinate.
+  const positionCacheRef = useRef(new Map());
+  function getStablePosition(siteId, lat, lon) {
+    const key = `${lat}|${lon}`;
+    const cached = positionCacheRef.current.get(siteId);
+    if (cached && cached.key === key) return cached.position;
+    const position = [lat, lon];
+    positionCacheRef.current.set(siteId, { key, position });
+    return position;
+  }
+
   const [forecastById, setForecastById] = useState({});
   const [loadingById, setLoadingById] = useState({});
   const [errorById, setErrorById] = useState({});
@@ -313,7 +341,51 @@ export default function MapView({
     });
   };
 
+  // Ticket #466 — a second, closely-related defect surfaced only once the
+  // churn above stopped masking it: switching the selected marker (A -> B)
+  // left A's own already-open popup sitting open alongside B's new one
+  // (confirmed in real Chromium: `.leaflet-popup` resolved to 2 elements
+  // after clicking B). Previously, the SAME unconditional re-render churn
+  // that caused the flicker bug ALSO happened to tear down and rebuild
+  // every marker (and therefore its popup binding) on every click, which
+  // accidentally "closed" the old popup as a side effect — Leaflet's own
+  // documented `autoClose` behavior was never actually what closed it.
+  // Fixing the churn without this companion fix would make "switching
+  // sites" visibly worse than before, so this is a direct, necessary
+  // consequence of the fix above, not separate new scope: explicitly
+  // close the PREVIOUSLY selected marker's own popup the moment selection
+  // moves to a different site — real, user-driven dismissal of a NON-
+  // selected marker's popup (via its own close control or background
+  // click) is untouched, since this only ever fires on a genuine
+  // selectedId change, never otherwise.
+  const markerRefsRef = useRef(new Map());
+  const prevSelectedIdRef = useRef(selectedId);
+  useEffect(() => {
+    const prevId = prevSelectedIdRef.current;
+    if (prevId !== selectedId && prevId != null) {
+      markerRefsRef.current.get(prevId)?.closePopup();
+    }
+    prevSelectedIdRef.current = selectedId;
+  }, [selectedId]);
+
   const selectedSite = campsites.find((c) => c.id === selectedId);
+  // Ticket #466 — the former inline `[selectedSite.lat, selectedSite.lon]`
+  // literal was a brand-new array reference on every MapView render (any
+  // unrelated state update, e.g. another site's forecast completing),
+  // which made FlyTo's own `useEffect(() => ..., [position, map])` re-fire
+  // `map.flyTo(...)` for a selection that never actually changed. Memoized
+  // on the selected site's own identity/coordinates so the reference (and
+  // therefore the effect) only changes for a genuine new selection or a
+  // real coordinate change — never a same-selection rerender.
+  // Deliberately keyed on the selected site's own id/lat/lon, not the
+  // `selectedSite` object reference itself (recomputed every render from
+  // `campsites.find(...)`) — that reference changing alone must never
+  // invalidate this memo.
+  const flyToPosition = useMemo(
+    () => (selectedSite ? [selectedSite.lat, selectedSite.lon] : null),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [selectedSite?.id, selectedSite?.lat, selectedSite?.lon]
+  );
 
   async function loadForecast(site) {
     if (loadingById[site.id] || forecastById[site.id]) return;
@@ -356,7 +428,7 @@ export default function MapView({
           }}
         />
 
-        {selectedSite && <FlyTo position={[selectedSite.lat, selectedSite.lon]} />}
+        {flyToPosition && <FlyTo position={flyToPosition} />}
 
         {userLocation && (
           <CircleMarker
@@ -405,7 +477,11 @@ export default function MapView({
             return (
               <Marker
                 key={site.id}
-                position={[site.lat, site.lon]}
+                ref={(instance) => {
+                  if (instance) markerRefsRef.current.set(site.id, instance);
+                  else markerRefsRef.current.delete(site.id);
+                }}
+                position={getStablePosition(site.id, site.lat, site.lon)}
                 icon={icon}
                 siteId={site.id}
                 zIndexOffset={isSelected ? 1000 : 0}
