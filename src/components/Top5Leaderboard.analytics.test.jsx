@@ -181,6 +181,51 @@ function renderLeaderboardCollapsed(overrides = {}) {
   );
 }
 
+describe("Top5Leaderboard — native site-name selection control (Ticket #467, C1/C2)", () => {
+  beforeEach(() => vi.clearAllMocks());
+
+  it("exposes a native <button type=\"button\"> whose accessible name is the site name itself (label-in-name)", () => {
+    renderLeaderboard();
+    const btn = screen.getByRole("button", { name: "Site 1" });
+    expect(btn.tagName).toBe("BUTTON");
+    expect(btn.getAttribute("type")).toBe("button");
+  });
+
+  it("the button carries the existing selectOnMap hint via title, not folded into the accessible name", () => {
+    renderLeaderboard();
+    const btn = screen.getByRole("button", { name: "Site 1" });
+    expect(btn.getAttribute("title")).toBe("selectOnMap");
+  });
+
+  // Real native Enter/Space key activation of a <button> is proven in
+  // tests/e2e/map-best-sites-selection-ticket-467.spec.js's real-Chromium
+  // ENphone keyboard test — jsdom's fireEvent.keyDown does not itself
+  // dispatch a native click for a button, so it is not used here as proof
+  // of keyboard activation. fireEvent.click IS a legitimate jsdom proxy for
+  // "however the button was activated, exactly one click bubbles to the
+  // row" (C1), since it dispatches a real, bubbling click Event just as a
+  // browser's own Enter/Space-triggered synthetic click does.
+  it("clicking the button produces exactly ONE weekly_ranking_site_clicked and ONE onSelectSite call — bubbling to the unchanged row handler, never a second one", () => {
+    const { onSelectSite } = renderLeaderboard();
+    const btn = screen.getByRole("button", { name: "Site 1" });
+    fireEvent.click(btn);
+    expect(trackEvent).toHaveBeenCalledOnce();
+    expect(trackEvent).toHaveBeenCalledWith("weekly_ranking_site_clicked", {
+      siteId: "site-1",
+      siteName: "Site 1",
+      rank: 1,
+    });
+    expect(onSelectSite).toHaveBeenCalledOnce();
+    expect(onSelectSite).toHaveBeenCalledWith("site-1");
+  });
+
+  it("locked rows expose no button — Tab/Enter/Space can never select a locked site", () => {
+    renderLeaderboard({ top5: makeTop5(5) }); // Free: 3 visible + 2 locked
+    // 3 visible rows => 3 selection buttons total, none from the 2 locked rows.
+    expect(screen.getAllByRole("button", { name: /^Site \d$/ })).toHaveLength(3);
+  });
+});
+
 describe("Top5Leaderboard — supporting-detail disclosure (UX Miði #376)", () => {
   beforeEach(() => vi.clearAllMocks());
 

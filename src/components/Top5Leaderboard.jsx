@@ -287,7 +287,25 @@ export default function Top5Leaderboard({
                   </td>
                   <td className="px-3 py-2 font-medium text-slate-800 dark:text-slate-100">
                     <div className="flex items-center gap-2">
-                      <span>{item.site.name}</span>
+                      {/* Ticket #467 — native, keyboard-focusable selection
+                          control. No own onClick: a native button's click
+                          (from mouse, tap, or a browser's own Enter/Space
+                          activation) bubbles up to this unchanged `tr`
+                          handler, so every activation path still produces
+                          exactly one onSelectSite call and one
+                          weekly_ranking_site_clicked event, never two. The
+                          button's accessible name is its own visible text
+                          (the site name itself — trivially label-in-name
+                          compliant); the existing `selectOnMap` hint is
+                          attached separately via `title`, not folded into
+                          the name. */}
+                      <button
+                        type="button"
+                        title={t?.("selectOnMap")}
+                        className="rounded text-left font-medium text-slate-800 hover:underline focus-ring dark:text-slate-100"
+                      >
+                        {item.site.name}
+                      </button>
 
                       {idx === 0 && (
                         <span className="inline-flex items-center leading-none rounded-full px-2 py-0.5 text-[11px] font-medium bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-200">
