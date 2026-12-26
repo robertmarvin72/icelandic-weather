@@ -13,6 +13,12 @@ export default function CampsitePicker({
   const [open, setOpen] = useState(false);
   const [q, setQ] = useState("");
   const panelRef = useRef(null);
+  // Ticket #470 (C3): real Chromium confirmed focus lands on <body> after
+  // pick/Escape/Close (the open dialog's contents unmount, taking whatever
+  // had focus with them). Same ref-based-return pattern as Toolbar's
+  // settingsToggleRef / ServiceNav's toggleRef. Not applied on the outside-
+  // click close path, since that's a pointer interaction, not a keyboard one.
+  const triggerRef = useRef(null);
 
   const today = useMemo(() => new Date(), []);
 
@@ -63,7 +69,10 @@ export default function CampsitePicker({
   useEffect(() => {
     if (!open) return;
     function onKey(e) {
-      if (e.key === "Escape") setOpen(false);
+      if (e.key === "Escape") {
+        setOpen(false);
+        triggerRef.current?.focus();
+      }
     }
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
@@ -73,11 +82,13 @@ export default function CampsitePicker({
     onSelectSite(id);
     setOpen(false);
     setQ("");
+    triggerRef.current?.focus();
   };
 
   return (
     <div className="relative z-20" ref={panelRef}>
       <button
+        ref={triggerRef}
         type="button"
         onClick={() => setOpen((v) => !v)}
         className="px-4 py-2 rounded-xl border border-slate-300 bg-white shadow-sm focus-ring smooth
@@ -106,11 +117,14 @@ export default function CampsitePicker({
                      rounded-2xl border border-slate-200 bg-white shadow-lg p-3
                      dark:bg-slate-900 dark:border-slate-700"
         >
+          {/* Ticket #470 (C3): explicit localized aria-label instead of
+              relying solely on placeholder (a fallback-only naming source). */}
           <input
             autoFocus
             value={q}
             onChange={(e) => setQ(e.target.value)}
             placeholder={placeholder}
+            aria-label={placeholder}
             className="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white shadow-sm
                        text-slate-900 dark:bg-slate-950 dark:border-slate-700 dark:text-slate-100"
           />
@@ -158,7 +172,10 @@ export default function CampsitePicker({
           <div className="mt-2 flex justify-end">
             <button
               type="button"
-              onClick={() => setOpen(false)}
+              onClick={() => {
+                setOpen(false);
+                triggerRef.current?.focus();
+              }}
               className="px-3 py-2 rounded-xl text-sm border border-slate-300
                          dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800/60"
             >

@@ -192,7 +192,13 @@ describe("Toolbar logout row", () => {
 // #435: presentation contract for the settings row (uniform controls, logout group owns its divider).
 describe("Toolbar settings row layout (#435)", () => {
   const panel = () => document.getElementById("toolbar-settings-panel");
-  const langTitle = () => translations.en["toolbar.toggleLanguage"] ?? "toolbar.toggleLanguage";
+  // Ticket #470 (C1/C2): "toolbar.toggleLanguage" was a proven raw-key leak
+  // (no such translation key ever existed, so the real useT hook rendered
+  // the literal key string as this button's title). Now reuses the existing
+  // navToggleLanguage key — same one ServiceNav's own language button uses.
+  const langTitle = () => translations.en.navToggleLanguage;
+  const unitsImperialLabel = () => `°C — ${translations.en.unitsSwitchToImperialLabel}`;
+  const themeToDarkLabel = () => translations.en.themeSwitchToDarkLabel;
 
   beforeEach(() => {
     vi.clearAllMocks();
@@ -211,9 +217,9 @@ describe("Toolbar settings row layout (#435)", () => {
 
     const seq = [
       screen.getByTestId("pwa-sentinel"),
-      screen.getByRole("button", { name: "Switch to imperial units" }),
+      screen.getByRole("button", { name: unitsImperialLabel() }),
       screen.getByTitle(langTitle()),
-      screen.getByRole("button", { name: "Switch to dark mode" }),
+      screen.getByRole("button", { name: themeToDarkLabel() }),
       screen.getByTestId("dev-pro-toggle-sentinel"),
       logoutButton("en"),
     ];
@@ -255,9 +261,9 @@ describe("Toolbar settings row layout (#435)", () => {
     render(<Toolbar {...props("en", { onToggleUnits, onToggleLanguage, onToggleTheme })} />);
     openSettings("en");
 
-    const units = screen.getByRole("button", { name: "Switch to imperial units" });
+    const units = screen.getByRole("button", { name: unitsImperialLabel() });
     const lang = screen.getByTitle(langTitle());
-    const theme = screen.getByRole("button", { name: "Switch to dark mode" });
+    const theme = screen.getByRole("button", { name: themeToDarkLabel() });
     for (const b of [units, lang, theme]) expect(b.getAttribute("type")).toBe("button");
 
     fireEvent.click(units);

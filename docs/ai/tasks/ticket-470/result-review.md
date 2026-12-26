@@ -1,0 +1,34 @@
+# #470 — Jonesy result review v1
+
+**Verdict: REVISE (narrow, 2 conditions).** The delivered code changes are correct and well tested; the two conditions are a measurement the approved prompt required and the report got wrong. No app file outside the named surface changed. I did not touch Git, .env or any live service.
+
+## What I verified independently
+
+- Staged and overlaid the delivered files in my sandbox (vitest 4 + jsdom): `Toolbar.test`, `Toolbar.logout.test`, `Toolbar.a11yControls.test`, `CampsitePicker.focusReturn.test` → 66/66 pass (a 5th existing file, `CampsitePicker.test.jsx`, is unchanged and was not in my overlay).
+- Mutation testing against the real components (restored and `cmp`-verified afterwards): 9 of 11 mutants killed — raw-key tooltip back (M1), English location aria-label (M2), units name without the °C/°F symbol (M3), orphan `htmlFor="site"` label back (M4), English theme label (M5), no focus return on Escape (M8), none on pick (M9), no search-input name (M10). Two survived in unit tests: hero CTA back to `emerald-600` (M6, guarded only by the e2e) and globe emoji no longer `aria-hidden` (M7).
+- Source: the raw-key leak (`toolbar.toggleLanguage` exists in no translation file, real `useT` returns the key), the orphan label, English names, focus-lost-to-`<body>` after Escape/pick/Close and the hero CTA 3.67:1 are all real. I re-derived the CTA numbers from Tailwind v4's oklch values: emerald-600 3.67:1, emerald-700 5.37:1 (matches the report; the code comment in `Toolbar.jsx` says ~5.48, harmless). Select callback still fires once with the exact id; `ServiceNav`, `PageHeader`, `index.css` untouched.
+- Scope: in `src/` only `Toolbar.jsx`, `CampsitePicker.jsx`, `translations.common.js` (8 IS/EN pairs, parity tested) and the four test files changed, plus the new e2e spec and 5 evidence PNGs. `dist/` and `test-results/` are build/run output; owner should check `git status` before committing.
+- I read the 6-test e2e spec in full (real `keyboard.press("Tab")`, `toBeInViewport()` for the phone check, route-stubbed APIs/tiles/geolocation, `unexpectedRequests` asserted empty). I could NOT run it: it needs the full app and I do not run the app. Treat the e2e as read-reviewed, not re-executed.
+
+## Conditions (REVISE)
+
+**R1 — Winter-mode badge text fails 1.4.3 in light mode and the report says it passes.** `Toolbar.jsx` renders the badge (`❄ Winter mode` / `❄ Vetrarhamur`) with `text-xs font-medium text-sky-300 dark:text-sky-400`. Sky-300 on the white/near-white toolbar backdrop is about **1.67:1** (my computation from the oklch value; sky-400 in dark is fine at ~8:1 on slate-900). It is visible in CC's own screenshot `is-phone-settings-open.png` ("Vetrarhamur" is pale blue). The report row "Hero subtitle / winter-hint … 4.56:1 passes" only measured the `text-slate-500` hint line above it, not this badge. It shows October–April (browser-local), i.e. now. Required: measure it with the existing contrast helper and darken the light-mode class minimally (e.g. `text-sky-700`, about 5.8:1 on white; keep the dark class unless measured otherwise), add one assertion (e2e computed contrast ≥ 4.5 in light with the winter condition forced, or a unit class check plus the measurement in the report), and correct the report row. One class, one test, no redesign.
+
+**R2 — Correct the focus-ring claim in `cc-report.md` (report-only, no code change required).** The report says the winning `.focus-ring` ring "still passes focus-visibility/contrast" but gives no ratio, and the approved prompt required a reported pair/ratio for necessary indicators (3:1). From CC's own recorded value (sky-500 at 50% opacity, 2px ring plus 1px offset), the ring measures about **1.67:1 on white and 1.64:1 on slate-50 (light), and about 2.57:1 on slate-900 (dark)**. That is below 3:1. It affects the picker trigger, the location button and every settings-panel control (units/language/theme/PWA/logout), and every other `.focus-ring` caller site-wide. Because the cure is the global utility (C4 reserves that), CC should NOT change `index.css` in this lot. Required: replace the "passes" wording with the measured ratios, mark it as an open separate-scope finding with the owner decision (for reference, a solid sky-600 would be about 4:1 on white and 4.4:1 on slate-900; sky-700 is about 5.9:1 on white but only 3.05:1 on slate-900), and keep the duplicate-utility note. The controls that use native `outline: auto` (hero CTA, settings toggle, ServiceNav, Brand) are fine and unaffected.
+
+## Non-blocking notes
+
+- N1: e2e test 2 asserts the light-mode hero CTA contrast inside `if (/Explore the weather/.test(info.text))` within an 8-Tab loop; if the CTA is not reached the assertion is silently skipped. The dark-mode assertion is unconditional. Make the light one unconditional if R1 touches the spec anyway.
+- N2: the language button's accessible name is just "EN"/"IS" (globe hidden); its purpose is only in the `title` (exposed as description). Label-in-name is satisfied, but unlike units there is no unit test pinning the name (M7 survived). Optional.
+- N3: Pro smoke only re-asserts names under a Pro `/api/me`; there is no gating on this surface, so that is adequate.
+- N4: the claimed full-suite result (9439 passed / 7 failed, the failures being `api/_lib/winterRoute/*NetworkRoute` timeouts) was not re-run by me; it is unrelated to the touched files.
+- Limits stay explicit: automatic scanner NOT_RUN, NVDA/VoiceOver NOT_TESTED, whole issue #470 PARTIAL; lot PASS (after R1/R2) is not issue closure.
+
+## Round note
+
+This is review round 1 of this deliverable; the conditions are deliberately narrow so one short CC pass should close them.
+
+
+## Ripley final assessment v1 — REVISE (R1/R2 only)
+
+Read approved v1/C1–C6, report, Jonesy result and touched-source summary. Independently ran `npx vitest run src/components/Toolbar.test.jsx src/components/Toolbar.logout.test.jsx src/components/Toolbar.a11yControls.test.jsx src/components/CampsitePicker.focusReturn.test.jsx`: **4 files/66 tests PASS**. The accepted functional corrections stay; tests do not prove winter-badge or authored-ring contrast. Agree with demonstrated R1 and report error R2. No PASS/whole-issue closure yet. Prepared the bounded v2 correction prompt in prompt-review.md for Jonesy: winter-badge light contrast plus focused proof, remeasure/correct authored-ring claim without a global CSS fix, unconditional existing light-CTA assertion if spec touched. Existing ring remains an open finding requiring separate owner scope decision, not silently waived or fixed. CC's broad-suite/timeouts/lint/build/browser evidence remains attributed; no independent browser/contrast rerun by Ripley this turn. Scanner/AT gaps and whole-issue PARTIAL stand. No app/Git/live/settings/external writes. v1 history/prompt immutable; next Jonesy reviews correction prompt, then Ripley issues approved v2 before CC executes.

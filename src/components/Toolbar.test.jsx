@@ -169,14 +169,19 @@ describe("Toolbar — homepage_hero_cta_click / homepage_primary_cta_clicked ana
   });
 
   it("no event fires on theme/language/units toggles or other unrelated controls", () => {
+    // Ticket #470 (C1): these three names were a proven defect — hardcoded
+    // English shown even when lang="is". Updated to the real, now-localized
+    // IS accessible names; the callback-firing assertion below (unchanged)
+    // still proves the click reaches the control either way.
     vi.useFakeTimers();
     vi.setSystemTime(new Date("2026-01-15T12:00:00.000Z"));
+    const dict = translations.is;
     render(<Toolbar {...realTProps("is")} />);
     fireEvent.click(screen.getByText("⚙", { exact: false }));
-    fireEvent.click(screen.getByLabelText("Switch to imperial units"));
-    fireEvent.click(screen.getByTitle("Toggle dark mode"));
+    fireEvent.click(screen.getByLabelText(`°C — ${dict.unitsSwitchToImperialLabel}`));
+    fireEvent.click(screen.getByTitle(dict.toggleThemeTitle));
     fireEvent.click(screen.getByText(/🌐/));
-    fireEvent.click(screen.getByLabelText("Use my current location"));
+    fireEvent.click(screen.getByLabelText(dict.myLocation));
     expect(trackEvent).not.toHaveBeenCalled();
   });
 

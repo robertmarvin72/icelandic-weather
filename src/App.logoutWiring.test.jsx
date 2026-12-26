@@ -423,9 +423,11 @@ describe("App — Ticket #506: shared service nav reaches the homepage and /abou
     const nav = screen.getByRole("navigation");
     expect(within(nav).getByRole("link", { name: "Tjaldsvæði" })).toHaveAttribute("aria-current", "page");
     expect(within(nav).queryByRole("button", { name: "Breyta tungumáli" })).toBeNull();
-    // The homepage's own single existing control, unaffected.
+    // The homepage's own single existing control, unaffected. Ticket #470
+    // wrapped the decorative globe glyph in aria-hidden, so the accessible
+    // name is now just the visible language code ("EN" while lang is "is").
     await openSettings("is");
-    expect(screen.getByRole("button", { name: /🌐/ })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /EN/ })).toBeInTheDocument();
   });
 
   it("/about: the nav renders but nothing is marked active", async () => {
