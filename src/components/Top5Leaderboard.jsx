@@ -5,7 +5,6 @@ import LoadingShimmer from "./LoadingShimmer";
 import ScoreLegend from "./ScoreLegend";
 import { scorePillClass } from "../ui/scoreStyles";
 import { convertDistanceKm, formatNumber, DIST_UNIT_LABEL } from "../lib/scoring";
-import { oppositeCompass } from "../lib/windUtils";
 import { translateCompass } from "../lib/compassUtils";
 import RequireFeature from "./RequireFeature";
 import { getFeatureLimit } from "../config/features";
@@ -14,6 +13,15 @@ function shelterPillClass(score) {
   if (score < 30) return "shelter-pill--bad";
   if (score <= 70) return "shelter-pill--fair";
   return "shelter-pill--good";
+}
+
+function interpolate(template, vars) {
+  if (typeof template !== "string") return "";
+  let out = template;
+  for (const [k, v] of Object.entries(vars || {})) {
+    out = out.replaceAll(`{${k}}`, String(v));
+  }
+  return out;
 }
 
 export default function Top5Leaderboard({
@@ -29,6 +37,16 @@ export default function Top5Leaderboard({
   shelter,
   windDir,
 
+  // Ticket #469 (C1) — which site windDir/shelter actually describe, and
+  // whether that forecast genuinely matches the currently selected site
+  // (derived from App's existing useForecast requestedFor seam). A tap
+  // that selects a new site can arrive well before (or, on failure, long
+  // after never) that site's own forecast resolves — until it does,
+  // windDir/shelter are still the PREVIOUS site's real values, so they
+  // must never be shown paired with the new site's name.
+  selectedSiteName = null,
+  selectedSiteForecastMatches = false,
+
   // props for CTA + messaging
   me,
   onUpgrade,
@@ -38,7 +56,12 @@ export default function Top5Leaderboard({
 
   userLocationLabel,
 }) {
-  const sheltered = windDir?.compass ? oppositeCompass(windDir.compass) : null;
+  // Ticket #469 (C1) — treat windDir/shelter as unavailable whenever they
+  // don't (yet, or ever) belong to the currently selected site, rather than
+  // pairing a stale value with the new site's name. Every other reference
+  // below reads these, never the raw props.
+  const safeWindDir = selectedSiteForecastMatches ? windDir : null;
+  const safeShelter = selectedSiteForecastMatches ? shelter : null;
 
   // Top 3 vs Top 5 gating
   const visibleCount = getFeatureLimit("topSitesCount", entitlements) ?? 3;
@@ -85,29 +108,37 @@ export default function Top5Leaderboard({
   const isYearly = isPro && plan === "yearly";
 
   // Reusable (Pro) display blocks
+  // Ticket #469 (C3) — the former second "sheltered from" pill
+  // (oppositeCompass of the forecast wind direction) never established an
+  // actual sheltered location or side of a tent; it was also "—" for all 8
+  // intermediate 16-point directions (oppositeCompass only maps the 8
+  // primary ones) and, in Icelandic, the PRIMARY pill itself showed the
+  // raw English code for those same 8 directions (translateCompass has the
+  // same 8-point-only map) — reported as a limitation below, not fixed
+  // here. Removed rather than relabelled: a single, honestly-labelled
+  // "wind FROM {direction}" value (see the windLabel copy change) is the
+  // smallest truthful presentation.
   const windDisplay = (
     <div className="wind-row">
       <span className="wind-pill wind-pill--wind">
-        {windDir ? translateCompass(windDir.compass, lang) : "—"}
-      </span>
-
-      <span className="wind-arrow">→</span>
-
-      <span className="wind-pill wind-pill--shelter" title={t("shelteredFrom")}>
-        {sheltered ? translateCompass(sheltered, lang) : "—"}
+        {safeWindDir ? translateCompass(safeWindDir.compass, lang) : "—"}
       </span>
     </div>
   );
 
+  // Ticket #469 (C4) — the visible "72 / 100" text is unchanged; the
+  // accessible name now includes that same number (not just the High/
+  // Medium/Low word alone, which previously replaced it entirely via
+  // aria-label).
   const shelterDisplay = (
     <div className="flex items-center justify-end">
-      {shelter ? (
+      {safeShelter ? (
         <span
-          className={`shelter-pill ${shelterPillClass(shelter.score)}`}
-          title={`${t("shelterTooltipPrefix")}: ${t(`shelter${shelter.label}`)}`}
-          aria-label={`${t(`shelter${shelter.label}`)}`}
+          className={`shelter-pill ${shelterPillClass(safeShelter.score)}`}
+          title={`${t("shelterTooltipPrefix")}: ${t(`shelter${safeShelter.label}`)}`}
+          aria-label={`${safeShelter.score} / 100 — ${t(`shelter${safeShelter.label}`)}`}
         >
-          {shelter.score} / 100
+          {safeShelter.score} / 100
         </span>
       ) : (
         "—"
@@ -121,8 +152,6 @@ export default function Top5Leaderboard({
       <span className="opacity-70 text-xs">🔒 {t("seePro")}</span>
       <div className="wind-row">
         <span className="wind-pill wind-pill--wind">—</span>
-        <span className="wind-arrow">→</span>
-        <span className="wind-pill wind-pill--shelter">—</span>
       </div>
     </div>
   );
@@ -131,7 +160,10 @@ export default function Top5Leaderboard({
     <div className="flex items-center gap-2">
       <span className="opacity-70 text-xs">🔒 {t("seePro")}</span>
       <div className="flex items-center justify-end">
-        <span className="shelter-pill shelter-pill--fair" aria-label={t("seePro")}>
+        {/* Ticket #469 (C4) — the accessible name now includes the same
+            visible "— / 100" (genuinely unavailable, not a real value)
+            alongside the "See Pro" context, instead of replacing it. */}
+        <span className="shelter-pill shelter-pill--fair" aria-label={`— / 100 — ${t("seePro")}`}>
           — / 100
         </span>
       </div>
@@ -459,13 +491,32 @@ export default function Top5Leaderboard({
       <div className="mt-3 rounded-xl border border-slate-200 dark:border-slate-700 p-3">
         <div className="text-sm font-semibold mb-2">{t("windDirectionShelterTitle")}</div>
 
+        {/* Ticket #469 (step 2) — Pro already sees real values below, so
+            the Free-only "unlock/open" wording (windDirectionShelterSubtitle
+            — IS literally says "Opnaðu..."/"Open...") would address static
+            data as a nonexistent control; Pro gets a purely descriptive
+            line instead. The redundant hardcoded Icelandic-only Pro sales
+            sentence that used to sit here (shown even to Pro/EN users) is
+            removed rather than translated — it only ever repeated what the
+            subtitle below already says. */}
         <div className="text-xs text-slate-600 dark:text-slate-300 mb-2">
-          {t("windDirectionShelterSubtitle")}
+          {isPro ? t("weeklyRankingWindShelterProSubtitle") : t("windDirectionShelterSubtitle")}
         </div>
 
-        <div className="text-xs text-slate-500 dark:text-slate-400 mb-3">
-          Í Pro færðu vindátt + skjólstuðul.
-        </div>
+        {/* Ticket #469 (C1) — identifies which site's forecast this is, or
+            says plainly that it's still updating, rather than ever
+            pairing the newly selected site's name with another site's
+            stale values. */}
+        {isPro && selectedSiteName && selectedSiteForecastMatches && (
+          <div className="text-xs text-slate-500 dark:text-slate-400 mb-3">
+            {interpolate(t("weeklyRankingWindShelterForSite"), { site: selectedSiteName })}
+          </div>
+        )}
+        {isPro && !selectedSiteForecastMatches && (
+          <div className="text-xs text-slate-500 dark:text-slate-400 mb-3">
+            {t("weeklyRankingWindShelterUpdating")}
+          </div>
+        )}
 
         <div className="grid gap-2">
           <div className="flex items-center justify-between gap-3">
@@ -498,6 +549,22 @@ export default function Top5Leaderboard({
             </RequireFeature>
           </div>
         </div>
+
+        {/* Ticket #469 (C2/C4) — essential meaning as always-reachable
+            visible text (native <details>, works on tap/Enter/Space, same
+            accessible disclosure pattern as ScoreExplanation.jsx), never
+            title-only. Shown for both tiers: Free can still read what the
+            Pro feature actually means before upgrading. */}
+        <details className="mt-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white/60 dark:bg-slate-900/40 px-3 py-2">
+          <summary className="cursor-pointer select-none text-xs font-semibold text-slate-700 dark:text-slate-200">
+            {t("weeklyRankingWindShelterExplainTitle")}
+          </summary>
+          <div className="mt-2 text-xs text-slate-600 dark:text-slate-300 space-y-2 leading-relaxed">
+            <p>{t("weeklyRankingWindShelterExplainWind")}</p>
+            <p>{t("weeklyRankingWindShelterExplainIndex")}</p>
+            <p>{t("weeklyRankingWindShelterExplainPeriod")}</p>
+          </div>
+        </details>
       </div>
 
       </div>

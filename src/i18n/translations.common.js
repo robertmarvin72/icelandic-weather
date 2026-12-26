@@ -153,7 +153,7 @@ export const commonTranslations = {
     windDirectionShelterTitle: "Wind direction & shelter (Pro)",
     windDirectionShelterSubtitle:
       "Unlock wind direction and a shelter score to pick calmer campsites.",
-    windLabel: "WIND",
+    windLabel: "WIND FROM",
     shelterLabel: "SHELTER",
     shelteredFrom: "sheltered from",
     shelterHigh: "High",
@@ -161,6 +161,24 @@ export const commonTranslations = {
     shelterLow: "Low",
     seePro: "See Pro",
     shelterTooltipPrefix: "Shelter",
+
+    // Ticket #469 — block-specific copy for Top5Leaderboard's Wind
+    // direction & shelter section: a non-actionable, descriptive subtitle
+    // for Pro users (who already see real values below, so "unlock" reads
+    // as a nonexistent control), context for which site's forecast is
+    // shown, and a visible explanation of what the wind pill and the
+    // shelter index actually mean/measure (never title-only).
+    weeklyRankingWindShelterProSubtitle:
+      "Wind direction and the shelter index for the campsite's forecast.",
+    weeklyRankingWindShelterForSite: "For {site}.",
+    weeklyRankingWindShelterUpdating: "Updating for the newly selected campsite…",
+    weeklyRankingWindShelterExplainTitle: "What do wind direction and the shelter index mean?",
+    weeklyRankingWindShelterExplainWind:
+      "The wind pill shows the direction the week's wind is forecast to blow FROM, weighted toward the windier days.",
+    weeklyRankingWindShelterExplainIndex:
+      "The shelter index (0\u2013100) is a calculated index \u2014 higher means a calmer, steadier forecast. It's based on the average of each day's highest wind speed, plus how steady the wind direction stays across the forecast. It is not a measurement of terrain or local shelter, and it has no effect on campsite scores or recommendations.",
+    weeklyRankingWindShelterExplainPeriod:
+      "Based on the forecast days available for this site (up to 7, starting today).",
 
     // Toasts / retry
     retrying: "Retrying…",
@@ -825,7 +843,7 @@ export const commonTranslations = {
     windDirectionShelterTitle: "Vindátt og skjól",
     windDirectionShelterSubtitle:
       "Opnaðu vindátt og skjólstuðul til að velja skjólmeiri tjaldsvæði.",
-    windLabel: "VINDUR",
+    windLabel: "VINDUR FRÁ",
     shelterLabel: "SKJÓL",
     shelteredFrom: "skjól frá",
     shelterHigh: "Mikið skjól",
@@ -833,6 +851,19 @@ export const commonTranslations = {
     shelterLow: "Lítið skjól",
     seePro: "Sjá Pro",
     shelterTooltipPrefix: "Skjól",
+
+    // Ticket #469 — sjá ensku útgáfuna fyrir samhengi.
+    weeklyRankingWindShelterProSubtitle:
+      "Vindátt og skjólstuðull fyrir tjaldsvæðið sem er valið.",
+    weeklyRankingWindShelterForSite: "Fyrir {site}.",
+    weeklyRankingWindShelterUpdating: "Uppfæri fyrir nývalið tjaldsvæði…",
+    weeklyRankingWindShelterExplainTitle: "Hvað þýða vindátt og skjólstuðull?",
+    weeklyRankingWindShelterExplainWind:
+      "Vindreiturinn sýnir áttina sem vindur vikunnar er spáð að blása FRÁ, vegið eftir vindasömustu dögunum.",
+    weeklyRankingWindShelterExplainIndex:
+      "Skjólstuðullinn (0\u2013100) er reiknaður stuðull \u2014 því hærri, því rólegri og stöðugri spá. Hann byggir á meðaltali hæsta vinds hvers dags, auk þess hversu stöðug vindáttin helst yfir spátímabilið. Hann er ekki mæling á landslagi eða raunverulegu skjóli og hefur engin áhrif á einkunnir eða ráðleggingar tjaldsvæða.",
+    weeklyRankingWindShelterExplainPeriod:
+      "Byggt á þeim spádögum sem eru tiltækir fyrir þennan stað (allt að 7, frá og með deginum í dag).",
 
     // Toasts / retry
     retrying: "Reyni aftur…",

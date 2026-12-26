@@ -290,6 +290,21 @@ function IcelandCampingWeatherApp({ page = "home" }) {
     return gate.available ? shelter : null;
   }, [shelter, entitlements]);
 
+  // Ticket #469 (C1) — windDir/shelter above describe whichever forecast
+  // useForecast's own `requestedFor` seam says actually resolved, not
+  // necessarily `site` (the just-selected site): between a tap and that
+  // site's own response (or permanently, if that fetch fails), they are
+  // still the PREVIOUS site's values. Top5Leaderboard needs to know this to
+  // avoid ever pairing the newly selected site's name with another site's
+  // stale numbers — derived from the existing requestedFor seam only, no
+  // new request and no useForecast change.
+  const selectedSiteForecastMatches = !!(
+    site &&
+    requestedFor &&
+    site.lat === requestedFor.lat &&
+    site.lon === requestedFor.lon
+  );
+
   const rowsWithDay = useMemo(
     () => rows.map((r) => ({ ...r, dayLabel: formatDay(r.date, lang) })),
     [rows, lang]
@@ -576,6 +591,8 @@ function IcelandCampingWeatherApp({ page = "home" }) {
                     t={t}
                     shelter={gatedShelter}
                     windDir={gatedWindDir}
+                    selectedSiteName={site?.name ?? null}
+                    selectedSiteForecastMatches={selectedSiteForecastMatches}
                     proUntil={me?.entitlements?.proUntil ?? null}
                     subscription={me?.subscription ?? null}
                     onManageSubscription={openBillingPortal}
