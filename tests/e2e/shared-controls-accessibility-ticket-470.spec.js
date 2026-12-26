@@ -525,7 +525,10 @@ test.describe("Shared header controls accessibility — Ticket #470", () => {
     await trigger.focus();
     await page.keyboard.press("Enter");
     await expect(dialog).toBeVisible();
-    const closeButton = dialog.getByRole("button", { name: "Close" });
+    // exact: true — the verification lot's closed-status sr-only text
+    // ("Closed (winter) <site>") now substring-collides with "Close" on
+    // winter dates, since every non-all-year fixture site reads closed.
+    const closeButton = dialog.getByRole("button", { name: "Close", exact: true });
     await closeButton.focus();
     await page.keyboard.press("Enter");
     await expect(dialog).toBeHidden();
@@ -596,7 +599,9 @@ test.describe("Shared header controls accessibility — Ticket #470", () => {
     const dialog = page.locator('[role="dialog"]');
     await expect(dialog).toBeVisible();
     await expect(dialog.getByRole("textbox", { name: "Leita að tjaldsvæðum…" })).toBeVisible();
-    await page.getByRole("button", { name: "Loka" }).tap();
+    // exact: true — same substring collision as above ("Lokað (vetur) ..."
+    // vs "Loka").
+    await page.getByRole("button", { name: "Loka", exact: true }).tap();
     await expect(dialog).toBeHidden();
     await expect(pickerTrigger).toBeFocused();
 

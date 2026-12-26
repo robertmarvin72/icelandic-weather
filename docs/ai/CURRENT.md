@@ -1,24 +1,39 @@
 # Current AI Task
 
-Task: ticket-470-shared-focus-ring-contrast
+Task: ticket-470-screen-reader-automated-verification
 Stage: CLOSED
 
 Task directory:
-docs/ai/tasks/ticket-470/focus-ring/
+docs/ai/tasks/ticket-470/verification/
 
 Prompt review:
-docs/ai/tasks/ticket-470/focus-ring/prompt-review.md
+docs/ai/tasks/ticket-470/verification/prompt-review.md
 
 Approved prompt:
-docs/ai/tasks/ticket-470/focus-ring/approved-prompt-v1.md
+docs/ai/tasks/ticket-470/verification/approved-prompt-v1.md
 
 CC report:
-docs/ai/tasks/ticket-470/focus-ring/cc-report.md
+docs/ai/tasks/ticket-470/verification/cc-report.md
 
 Result review:
-docs/ai/tasks/ticket-470/focus-ring/result-review.md
+docs/ai/tasks/ticket-470/verification/result-review.md
 
 ## Current handoff
+
+Owner explicitly omits automatic accessibility scan: effort too high. No installation/Lighthouse/scanner work or automatic revival; NOT_RUN by owner scope choice, not verified PASS. Existing code fixes/checks retained; no additional testing requested or started. Actual reader remains unverified, not automatically queued. Any further verification needs new owner request. CLOSED workflow stays; no issue/Git/external action. #505 parked.
+
+Ripley bounded PASS for verification gate + C4 closed-status accessible-text fix after Jonesy PASS; actual reader/scanner verification and whole #470 PARTIAL. Independently8files95testsPASS; one direct scoped N1 test-selector correction (/Beta Camp/ negative logout guard) preserves leak detection with status prefix. Reader NOT_TESTED/scanner NOT_RUN, no install/launch; next owner actual Narrator script observations + DevTools current-state accessibility audit or explicit named-tool authorization. Tool-path absence/DevTools limits qualified, browser/mutation/lint/build attributed. CLOSED bounded workflow, not issue closure or completed AT certification. No product edit by Ripley, only test-line/docs; no Git/live/settings/external actions. #505 parked.
+
+2026-12-26: CC completed ticket-470-screen-reader-automated-verification per verification/approved-prompt-v1.md (C1-C5). Tool-availability gate first: NVDA absent (PATH, both Program Files locations, uninstall registry), Narrator present but has no capturable speech log/viewer CC can read, so per C1 it was NOT launched and the reader branch is NOT_TESTED (not merely skipped silently -- owner manual Narrator script provided, reusing/extending the first lot's own). Scanner gate per C2: no local axe-core anywhere on disk (including transitively via package-lock), no global scanner (npm ls -g shows only claude-code/vercel), no eslint-plugin-jsx-a11y configured -- scanner branch NOT_RUN, smallest owner decision given concretely (Chrome DevTools Lighthouse Accessibility Snapshot mode, no install; or authorize @axe-core/playwright as a named dev dependency). Performed the C4 tree-level check regardless, since it needs no reader/scanner: confirmed in real Chromium ariaSnapshot that the campsite picker's closed-status lock icon is aria-hidden on both the trigger and every closed row, so their accessible names were just the site name with zero indication of closed status -- a demonstrated, reproducible WCAG 1.3.1 gap, verified against the real availability.js winter-gate logic (today's real date), not assumed from the date alone. Fixed minimally: added one sr-only span per occurrence in CampsitePicker.jsx using the existing, previously-unused availabilityClosedBadge key ("Closed (winter)"/"Lokað (vetur)"), no availability logic/data/handler/layout change. New CampsitePicker.closedStatusName.test.jsx (6/6 pass, real merged IS/EN translations, accname-aware assertions distinguishing from a naive textContent check which would wrongly pass even pre-fix since it ignores aria-hidden), mutation-proof verified against a read-only git-show scratch copy of the real pre-fix component (1/1, then deleted). Also recorded, not fixed (no reader/scanner barrier shown): the language button's accessible name is just EN/IS with its switch purpose only in title, and the winter-hint info icon is a non-focusable span merging into surrounding text. Found and fixed one collateral regression: the first lot's own e2e spec's button-name matchers for Close/Loka needed exact:true since the new sr-only text now substring-collides with those words on winter dates. Full regression: 6 unit files/76 tests pass, 4 e2e specs (17+8+2 = 27 tests) pass, with one pre-existing unrelated Sentry-telemetry flake in an unmodified #467 spec file confirmed to pass alone (same recurring gap as both prior #470 lots). Lint clean, build succeeds. Lot status PARTIAL (not BLOCKED -- the C4 path is reader/scanner-independent and produced real, demonstrated, fixed, regression-tested work); whole #470 still NOT recommended for closure, remaining scope stated explicitly (real reader pass, real scanner pass, #473/#475/#476/#478/#505 all still out of scope). Owner manual Narrator checklist (8 steps, required name/role/state per step, real EN/IS strings) delivered in the report. No app changes beyond the one demonstrated fix, no new dependency, no Git writes. CC_COMPLETE. Next: Jonesy verification/result-review.md, then Ripley.
+
+
+2026-12-26: CC set CC_IN_PROGRESS for ticket-470-screen-reader-automated-verification (verification/approved-prompt-v1.md, C1-C5). Starting with the tool-availability gate per C1/C2 before any other work: checking for an installed/capturable screen reader (NVDA with speech viewer/log, or Windows Narrator as an explicitly-labeled substitute) and for an automatic scanner in this order -- local axe-core on disk (including transitive node_modules), then globally installed scanners (npm ls -g), then the smallest owner-decision fallback (Chrome DevTools Lighthouse Snapshot mode, no install). No reader will be launched without a concrete way to capture its actual spoken output. Will not build a new tool/harness for an unavailable branch; each unavailable branch gets an honest NOT_RUN/NOT_TESTED verdict with the smallest concrete owner decision, and any independently-available branch proceeds. No app code changes unless a reproducible, tree-confirmed or scanner+manually-verified barrier is found within the named homepage header/picker/settings/one-Top5-row scope. No Git writes.
+
+
+Ripley read verification Jonesy v1 APPROVED C1–C5; issued verification/approved-prompt-v1.md. No reader launch without capturable speech; local/transitive scanner then global gate, otherwise owner DevTools/manual option without installs. Separate WCAG/best-practice and out-of-scope landmark findings. Tree-confirmed missing existing closed-status accessible text may be minimally corrected, no availability-data/logic change. Both branches unavailable→BLOCKED checklist/stop, one branch→PARTIAL. READY_FOR_CC; next owner → CC: “Prompt approved”. Whole470 not closed; #505 parked. No app edits/tests/live/Git/external actions.
+
+Owner reports focus-ring lot committed/pushed and production phone/IS/EN working; authorizes bounded real-reader + automatic scanner verification, code only on confirmed barrier. Ripley read prior results/workflow and limited local tool inventory (NVDA PATH/common paths absent, no identified repo scanner). Draft verification/prompt-review.md starts with existing-tool availability gate, separate actual speech evidence from ariaSnapshot, no installs/remote scripts/dependency or OS-settings changes; unavailable branch honestly NOT_RUN/NOT_TESTED, concrete owner decision, independent branch continues. Named homepage header/picker/settings + brief Top5 smoke only, preserve algorithms/access/advice. PROMPT_REVIEW; next owner → Jonesy: Initial prompt tilbúið. No app edits/tests/live/Git/external writes; whole470 remains PARTIAL, #505 parked. Prior history preserved.
+
 
 Ripley final PASS for bounded shared-ring lot after Jonesy PASS; whole #470 PARTIAL. Independently9files127testsPASS. Only production index.css: one utility, opaque sky600, ring/offset/focus semantics unchanged. CC/Jonesy measured >=3 pairs/browser/arithmetic/lint/build evidence attributed; missing spec clock/dark assertion, focus round-trip/probe and #467 telemetry failure limits retained, no optional loop. CC rerun overwrote prior #467/#470 PNG evidence, noted provenance. Former ring OPEN finding resolved on measured surfaces only; scanner NOT_RUN/NVDA-VoiceOver NOT_TESTED remain. CLOSED workflow; next owner local light/dark Tab ring/action + phone IS/EN check, then owner Git/prod. No app/Git/live/settings/external actions; #505 parked.
 

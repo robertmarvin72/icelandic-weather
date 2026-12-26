@@ -100,9 +100,17 @@ export default function CampsitePicker({
       >
         <span className="truncate max-w-[220px] inline-flex items-center gap-2">
           {selectedClosed ? (
-            <span aria-hidden title="Closed">
-              🔒
-            </span>
+            <>
+              <span aria-hidden title="Closed">
+                🔒
+              </span>
+              {/* Ticket #470 (verification, C4): the lock is aria-hidden and
+                  visual-only, so the trigger's accessible name was just the
+                  site name with no indication it's closed (a confirmed 1.3.1
+                  gap, tree-verified) -- sr-only text restores it without
+                  touching availability logic/layout. */}
+              <span className="sr-only">{t?.("availabilityClosedBadge")}</span>
+            </>
           ) : null}
           <span>{selected?.name || t?.("selectCampsite")}</span>
         </span>
@@ -150,14 +158,21 @@ export default function CampsitePicker({
                       >
                         <div className="font-medium text-slate-900 dark:text-slate-100 inline-flex items-center gap-2">
                           {closed ? (
-                            <span
-                              aria-hidden
-                              title={
-                                t?.("availabilityMostOpenInMay") || "Most campsites open in May."
-                              }
-                            >
-                              🔒
-                            </span>
+                            <>
+                              <span
+                                aria-hidden
+                                title={
+                                  t?.("availabilityMostOpenInMay") || "Most campsites open in May."
+                                }
+                              >
+                                🔒
+                              </span>
+                              {/* Ticket #470 (verification, C4): same gap as
+                                  the trigger above -- this row's own closed
+                                  status was visual-only (aria-hidden lock +
+                                  hover title). */}
+                              <span className="sr-only">{t?.("availabilityClosedBadge")}</span>
+                            </>
                           ) : null}
                           <span>{s.name}</span>
                         </div>

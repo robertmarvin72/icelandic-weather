@@ -309,7 +309,7 @@ describe("App logout wiring (real useMe/useCampsites/PageHeader/Toolbar/useLogou
     expect(campsiteCalls().length).toBe(baseline + 1);
     expect(JSON.parse(localStorage.getItem("lastSite"))).toBe("site-a");
     fireEvent.click(screen.getByRole("button", { name: /Alpha Camp/ }));
-    expect(screen.queryByRole("button", { name: /^Beta Camp/ })).toBeNull();
+    expect(screen.queryByRole("button", { name: /Beta Camp/ })).toBeNull();
   });
 
   it("free-eligible lastSite is kept through the Pro-to-Free reload", async () => {
