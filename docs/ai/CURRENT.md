@@ -1,24 +1,37 @@
 # Current AI Task
 
-Task: ticket-470-homepage-shared-controls-accessibility
+Task: ticket-470-shared-focus-ring-contrast
 Stage: CLOSED
 
 Task directory:
-docs/ai/tasks/ticket-470/
+docs/ai/tasks/ticket-470/focus-ring/
 
 Prompt review:
-docs/ai/tasks/ticket-470/prompt-review.md
+docs/ai/tasks/ticket-470/focus-ring/prompt-review.md
 
 Approved prompt:
-docs/ai/tasks/ticket-470/approved-prompt-v2.md
+docs/ai/tasks/ticket-470/focus-ring/approved-prompt-v1.md
 
 CC report:
-docs/ai/tasks/ticket-470/cc-report.md
+docs/ai/tasks/ticket-470/focus-ring/cc-report.md
 
 Result review:
-docs/ai/tasks/ticket-470/result-review-v2.md
+docs/ai/tasks/ticket-470/focus-ring/result-review.md
 
 ## Current handoff
+
+Ripley final PASS for bounded shared-ring lot after Jonesy PASS; whole #470 PARTIAL. Independently9files127testsPASS. Only production index.css: one utility, opaque sky600, ring/offset/focus semantics unchanged. CC/Jonesy measured >=3 pairs/browser/arithmetic/lint/build evidence attributed; missing spec clock/dark assertion, focus round-trip/probe and #467 telemetry failure limits retained, no optional loop. CC rerun overwrote prior #467/#470 PNG evidence, noted provenance. Former ring OPEN finding resolved on measured surfaces only; scanner NOT_RUN/NVDA-VoiceOver NOT_TESTED remain. CLOSED workflow; next owner local light/dark Tab ring/action + phone IS/EN check, then owner Git/prod. No app/Git/live/settings/external actions; #505 parked.
+
+2026-12-26: CC completed ticket-470-shared-focus-ring-contrast per focus-ring/approved-prompt-v1.md (C1-C5). Reconfirmed the authored-ring consumer inventory via rg (picker trigger, Toolbar location/settings-panel controls sharing one panel surface, Top5Leaderboard site button, NotFound link light-only, DevProToggle dev-only) and the real applied definition (the later sky-500/50 ring-offset-1 in src/index.css, the earlier sky-500/60 ring-offset-2 confirmed still dead). Consolidated to ONE @utility focus-ring, same class/width/offset/focus-visible/outline-none, only the ring color changed from translucent sky-500/50 to opaque sky-600 -- no dark: variant needed. Measured real settled ring/offset box-shadow layers in real Chromium via real native Tab/Shift+Tab (never locator.focus() alone), identifying layers by GEOMETRY (x=0,y=0,blur=0,spread>0; smaller spread=offset, larger=ring) rather than by color function, with fail-loud color parsing (oklch/oklab/rgb/color(), throws on anything unparsed) -- this matters because the new opaque ring serializes the same oklch(...) function family the old translucent one did. Measured against the real composited PARENT backdrop (not the focused element's own possibly-opaque background, which the first attempt at this got wrong for the picker trigger/DevProToggle/NotFound before being caught and fixed) for all five consumers in light+dark where applicable: picker trigger 3.96/4.64, settings control 3.84/4.57, Top5 rank-1 tinted row 3.87/4.33 (rank-2 untinted also checked: 3.84/4.14), NotFound light-only 3.84, DevProToggle 3.84/4.57 -- every pair clears 3:1, plus ring-vs-white-offset-gap at a flat 4.02:1 in both themes (confirmed the gap color itself doesn't change under dark). Also checked and confirmed no clipping: the focused element plus its full 3px ring stays inside the viewport and inside every overflow-clipping ancestor, including Top5's own overflow-hidden table wrapper, via real bounding-box arithmetic. Mutation proof: an initial attempt to override the live element's own box-shadow via inline style (even with !important) did NOT take effect -- discovered a real CSS Cascade Layers + !important interaction where an unlayered !important declaration doesn't simply win -- switched to a clean, reversible, classless off-screen sibling probe element sharing the same real backdrop, reproducing the former ring's exact geometry/color, confirmed it measures 1.66-1.67:1 (genuinely fails), then removed; no file touched. Updated the first lot's own shared-controls-accessibility-ticket-470.spec.js per C5: its ring helper now uses the same geometry-based detection (the old color-function-based one was fragile against an opaque ring), and its two "stays OPEN" annotation-only sections are now real >=3 assertions -- no other assertion (badge/CTA/names/focus/callbacks) touched. New tests/e2e/focus-ring-contrast-ticket-470.spec.js (11/11 pass) with 7 evidence screenshots. Regression: 9 unit files/127 tests pass; existing e2e specs (first-lot spec 6/6, #467 selection 13/14 with one pre-existing unrelated Sentry-telemetry flake in an unmodified file confirmed to pass alone, #446 legend 2/2) all intact -- no scoring/ranking/selection/legend change. Lint clean, build succeeds. Resolves the OPEN finding for every measured surface; not a site-wide WCAG claim. Scanner still NOT_RUN, NVDA/VoiceOver still NOT_TESTED (unchanged, CSS-only color change). Whole #470 remains PARTIAL. No new dependency, no Git writes, no full suite rerun (targeted per scope). CC_COMPLETE. Next: Jonesy focus-ring/result-review.md, then Ripley.
+
+
+2026-12-26: CC set CC_IN_PROGRESS for the new bounded follow-on ticket-470-shared-focus-ring-contrast (focus-ring/approved-prompt-v1.md, C1-C5). This resolves the OPEN finding left by the completed first #470 lot: the authored .focus-ring utility's translucent sky-500/50 ring measured ~1.6-2.6:1 against real backdrops, below the 3:1 non-text-contrast minimum. Plan: consolidate index.css's two duplicate @utility focus-ring definitions into one, change only the ring color to an opaque token (sky-600 candidate, to be verified by real measurement, not assumed), keep the existing 2px ring/focus-visible/outline-none/class name/offset behavior otherwise. Will measure real settled, geometry-identified (not color-function-identified) ring and offset layers via real native Tab/Shift+Tab in real Chromium, fail loudly on any unparsed color, across the five authorized consumers (CampsitePicker trigger, Toolbar location/settings-panel controls on the same panel, a Top5Leaderboard site row button on its real row background using 2-3 site fixtures, NotFound's link light-only, DevProToggle inspected as a dev-only consumer) in light and dark where applicable, asserting ring-vs-offset-gap AND ring-vs-outer-backdrop both >=3:1, plus clipping/viewport checks and a reversible inline-style mutation proof that the old translucent ring still fails. Will update the first lot's e2e spec's now-false "intentionally open" ring annotations without weakening any other existing assertion. No scoring/ranking/entitlement/layout/copy change, no new dependency, no Git writes, no third review round for the already-completed first lot.
+
+
+Ripley read focus-ring Jonesy v1 APPROVED C1–C5; issued focus-ring/approved-prompt-v1.md. Corrected picker-trigger-only/native-outline inventory and NotFound light-only status; incorporated geometry-based fail-loud ring/offset parsing, actual gap/backdrop >=3 pairs and clipping checks, real Top5 row/native Tab/class-independent old-ring mutation, single utility CSS boundary. READY_FOR_CC; next owner → CC: “Prompt approved”. Whole #470 PARTIAL/scanner+AT pending, #505 parked. No app edits/tests/live/Git/external actions.
+
+Owner reports prior #470 lot committed/pushed and production phone/IS/EN working; explicitly authorizes shared-ring follow-on. Ripley read duplicate utilities/current consumer inventory and prior OPEN measured ratios; prepared focus-ring/prompt-review.md: one shared definition/opaque measured color, minimal offset only if necessary, real native-keyboard/composited light/dark contrast >=3 for representative actual surfaces, unchanged handlers/logic/layout. New bounded deliverable (not third round for prior completed lot). PROMPT_REVIEW; next owner → Jonesy: Initial prompt tilbúið. Prior lot artifacts retained, whole #470 not closed/scanner+AT verification pending; #505 parked. No app edits/tests/live/Git/external writes.
+
 
 Ripley final v2 PASS for bounded #470 first lot/correction after Jonesy v2 PASS; whole #470 PARTIAL, do not close issue. Independently6files85testsPASS (Toolbar/picker/App logout). Badge-only light shade correction and report supersession accepted; CC/Jonesy browser/contrast/mutation/lint/build evidence attributed, original dark-measurement defect disclosed/corrected. Authored global focus-ring below3:1 remains OPEN pending owner scope decision; scanner NOT_RUN and NVDA/VoiceOver NOT_TESTED. CLOSED workflow only; next owner local picker keyboard focus-return/settings/winter badge light/dark IS/EN phone check, then owner Git. No third review loop, no automatic global fix/ticket. No app/Git/live/settings/external action; #505 parked.
 

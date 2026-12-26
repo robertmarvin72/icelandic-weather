@@ -192,25 +192,61 @@ window.__compositeOver = compositeOver;
 window.__luminance = luminance;
 window.__ratio = ratio;
 window.__effectiveBg = effectiveBg;
-// Correction (v2, R2): the settled .focus-ring box-shadow's ring layer is
-// an oklab(...) function with nonzero spread (the other box-shadow layers
-// from shadow-sm etc. have zero spread), composited against the real
-// surface behind the control (not the bare page background).
+// Correction (focus-ring follow-on, C2): the original version of this
+// helper identified the ring layer by its color FUNCTION (/^oklab\\(/),
+// which only matched because the old ring was a translucent color-mix
+// result. The new opaque sky-600 ring serializes as oklch(...), which that
+// regex would silently miss, returning ringLayer:null and risking an
+// assertion that passes or fails for the wrong reason. Layers are now
+// identified by GEOMETRY instead: Tailwind's ring/offset box-shadow layers
+// are the ones with x=0, y=0, blur=0 and spread>0 (the offset layer has the
+// smaller spread, the ring layer the larger); any other apparent shadow
+// layer (e.g. the component's own shadow-sm) is excluded by that same
+// geometric test. Parsing fails loudly (throws) on any unparsed color or if
+// no candidate layer is found, rather than defaulting to black/transparent.
+function splitBoxShadowLayers(boxShadow) {
+  if (!boxShadow || boxShadow === 'none') return [];
+  const layers = [];
+  let depth = 0, start = 0;
+  for (let i = 0; i < boxShadow.length; i++) {
+    const c = boxShadow[i];
+    if (c === '(') depth++;
+    else if (c === ')') depth--;
+    else if (c === ',' && depth === 0) { layers.push(boxShadow.slice(start, i).trim()); start = i + 1; }
+  }
+  layers.push(boxShadow.slice(start).trim());
+  return layers;
+}
+function parseShadowLayer(layer) {
+  const m = layer.match(/^(inset\\s+)?(.+?)\\s+(-?[\\d.]+)px\\s+(-?[\\d.]+)px\\s+(-?[\\d.]+)px\\s+(-?[\\d.]+)px$/);
+  if (!m) throw new Error('parseShadowLayer: unparsed box-shadow layer: ' + layer);
+  return { inset: !!m[1], color: m[2], x: parseFloat(m[3]), y: parseFloat(m[4]), blur: parseFloat(m[5]), spread: parseFloat(m[6]) };
+}
 window.__measureRingContrast = function(el) {
   const cs = getComputedStyle(el);
-  const layers = cs.boxShadow.split(/,(?![^(]*\\))/).map((s) => s.trim());
-  const ringLayer = layers.find((l) => /^oklab\\(/.test(l) && !/\\s0px 0px 0px 0px$/.test(l));
-  if (!ringLayer) return { boxShadow: cs.boxShadow, ringLayer: null };
-  const colorMatch = ringLayer.match(/^(oklab\\([^)]+\\))/);
-  const ringColor = parseColor(colorMatch[1]);
-  const panel = el.closest(".backdrop-blur-sm, #toolbar-settings-panel") || el.parentElement;
-  const panelBg = effectiveBg(panel);
-  const composited = compositeOver(ringColor, panelBg);
+  const layers = splitBoxShadowLayers(cs.boxShadow).map(parseShadowLayer);
+  const candidates = layers.filter((l) => !l.inset && l.x === 0 && l.y === 0 && l.blur === 0 && l.spread > 0);
+  if (candidates.length === 0) throw new Error('__measureRingContrast: no ring/offset candidate layers found in: ' + cs.boxShadow);
+  candidates.sort((a, b) => a.spread - b.spread);
+  const offsetLayer = candidates[0];
+  const ringLayer = candidates[candidates.length - 1];
+  const offsetColor = parseColor(offsetLayer.color);
+  const ringColor = parseColor(ringLayer.color);
+  // The ring/offset sit OUTSIDE the element's own border box, over whatever
+  // is actually behind/around it (the PARENT's composited background) —
+  // never the focused element's own possibly-opaque background.
+  if (!el.parentElement) throw new Error('__measureRingContrast: element has no parent to measure the real outer backdrop against');
+  const panelBg = effectiveBg(el.parentElement);
+  const ringOverGap = compositeOver(ringColor, offsetColor);
+  const ringOverBg = compositeOver(ringColor, panelBg);
   return {
     boxShadow: cs.boxShadow,
-    ringLayer,
+    ringLayer: ringLayer.color + ' spread=' + ringLayer.spread,
+    offsetColor,
+    ringColor,
     panelBg: panelBg.map((n) => Math.round(n * 100) / 100),
-    contrastVsPanel: Math.round(ratio(luminance(composited), luminance(panelBg)) * 100) / 100,
+    contrastVsGap: Math.round(ratio(luminance(ringOverGap), luminance(offsetColor)) * 100) / 100,
+    contrastVsPanel: Math.round(ratio(luminance(ringOverBg), luminance(panelBg)) * 100) / 100,
   };
 };
 `;
@@ -330,7 +366,10 @@ test.describe("Shared header controls accessibility — Ticket #470", () => {
     expect(locationIdx).toBeGreaterThan(pickerIdx);
     expect(settingsIdx).toBeGreaterThan(locationIdx);
 
-    // Correction (v2, R2): picker-trigger ring vs its real backdrop (light).
+    // Focus-ring follow-on: picker-trigger ring vs its real backdrop (light).
+    // Now a real pass assertion — the shared .focus-ring utility's ring is
+    // opaque sky-600 (was a translucent sky-500/50 that measured ~1.6-2.6:1,
+    // below 3:1; see docs/ai/tasks/ticket-470/focus-ring/cc-report.md).
     const pickerTriggerForRing = page.getByRole("button", { name: /Alpha Camp|Select campsite/ }).first();
     await pickerTriggerForRing.focus();
     await page.waitForTimeout(260);
@@ -340,6 +379,8 @@ test.describe("Shared header controls accessibility — Ticket #470", () => {
       description: `picker trigger ring (light): ${JSON.stringify(pickerRingLight)}`,
     });
     console.log("[ring-contrast] picker trigger (light):", JSON.stringify(pickerRingLight));
+    expect(pickerRingLight.contrastVsGap).toBeGreaterThanOrEqual(3);
+    expect(pickerRingLight.contrastVsPanel).toBeGreaterThanOrEqual(3);
 
     // Open settings via real keyboard (Enter), then confirm the raw-key
     // regression and the localized units/theme names, in both themes.
@@ -364,11 +405,9 @@ test.describe("Shared header controls accessibility — Ticket #470", () => {
     const themeFocus = await measureFocused(page);
     expect(themeFocus.focusVisible).toBe(true);
 
-    // Correction (v2, R2): re-measure the settled .focus-ring color against
-    // its REAL composited backdrop (the toolbar panel / settings panel
-    // surface it's actually drawn over), not the page alone. This finding
-    // stays OPEN (below 3:1) — reported here, not fixed; no index.css or
-    // ring-class change in this correction.
+    // Focus-ring follow-on: settled .focus-ring color against its REAL
+    // composited backdrop (the settings panel surface it's actually drawn
+    // over), not the page alone. Now a real pass assertion.
     await unitsButton.focus();
     await page.waitForTimeout(260);
     const settingsRing = await unitsButton.evaluate((el) => window.__measureRingContrast(el));
@@ -377,6 +416,8 @@ test.describe("Shared header controls accessibility — Ticket #470", () => {
       description: `settings control ring (light): ${JSON.stringify(settingsRing)}`,
     });
     console.log("[ring-contrast] settings control (light):", JSON.stringify(settingsRing));
+    expect(settingsRing.contrastVsGap).toBeGreaterThanOrEqual(3);
+    expect(settingsRing.contrastVsPanel).toBeGreaterThanOrEqual(3);
 
     await page.screenshot({ path: "docs/ai/tasks/ticket-470/evidence/en-desktop-light-tab-sequence.png" });
 
@@ -405,8 +446,9 @@ test.describe("Shared header controls accessibility — Ticket #470", () => {
     const badgeDarkInfo = await badgeDarkLocator.evaluate((el) => window.__a11yMeasure(el));
     expect(badgeDarkInfo.contrast).toBeGreaterThanOrEqual(4.5);
 
-    // Correction (v2, R2): ring-vs-backdrop in dark, same two controls.
-    // Settings is still open (toggling theme doesn't close it).
+    // Focus-ring follow-on: ring-vs-backdrop in dark, same two controls.
+    // Settings is still open (toggling theme doesn't close it). Now real
+    // pass assertions (opaque sky-600 ring needs no dark: variant).
     const pickerTriggerDark = page.getByRole("button", { name: /Alpha Camp|Select campsite/ }).first();
     await pickerTriggerDark.focus();
     await page.waitForTimeout(260);
@@ -416,6 +458,8 @@ test.describe("Shared header controls accessibility — Ticket #470", () => {
       type: "ring-contrast-picker-dark",
       description: `picker trigger ring (dark): ${JSON.stringify(pickerRingDark)}`,
     });
+    expect(pickerRingDark.contrastVsGap).toBeGreaterThanOrEqual(3);
+    expect(pickerRingDark.contrastVsPanel).toBeGreaterThanOrEqual(3);
 
     await expect(page.locator("#toolbar-settings-panel")).toBeVisible();
     const unitsButtonDark = page.getByRole("button", { name: /°C — Switch to imperial units/ });
@@ -427,6 +471,8 @@ test.describe("Shared header controls accessibility — Ticket #470", () => {
       type: "ring-contrast-settings-dark",
       description: `settings control ring (dark): ${JSON.stringify(settingsRingDark)}`,
     });
+    expect(settingsRingDark.contrastVsGap).toBeGreaterThanOrEqual(3);
+    expect(settingsRingDark.contrastVsPanel).toBeGreaterThanOrEqual(3);
 
     // Close settings; its own controls must not be reachable while hidden.
     await settingsToggle.focus();

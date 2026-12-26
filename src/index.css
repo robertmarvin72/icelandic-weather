@@ -29,11 +29,6 @@
   @apply rounded-2xl border border-slate-200 bg-white shadow-sm;
 }
 
-/* Focus outline helper for buttons/inputs */
-@utility focus-ring {
-  @apply outline-none focus-visible:ring-2 focus-visible:ring-sky-500/60 focus-visible:ring-offset-2;
-}
-
 /* Sticky table header */
 @utility table-sticky {
   thead th {
@@ -353,9 +348,18 @@
    for buttons, rows, and interactive elements
 ───────────────────────────────────────────────── */
 
-/* Shared focus ring for buttons, inputs, links */
+/* Shared focus ring for buttons, inputs, links.
+   Ticket #470 (focus-ring follow-on): this used to be duplicated (a second,
+   dead @utility focus-ring also lived near the top of this file with a
+   translucent sky-500/60 ring-offset-2 that Tailwind's cascade never
+   actually applied) and the ring that DID apply was a translucent
+   sky-500/50, which measured ~1.6-2.6:1 against real composited consumer
+   backdrops -- below the 3:1 WCAG 1.4.11 minimum. Opaque sky-600 measured
+   >=3:1 against every consumer surface checked (see
+   docs/ai/tasks/ticket-470/focus-ring/cc-report.md). Ring width/offset/
+   focus-visible/outline-none behavior and the class name are unchanged. */
 @utility focus-ring {
-  @apply outline-none focus-visible:ring-2 focus-visible:ring-sky-500/50 focus-visible:ring-offset-1;
+  @apply outline-none focus-visible:ring-2 focus-visible:ring-sky-600 focus-visible:ring-offset-1;
 }
 
 /* Smooth transition defaults */
