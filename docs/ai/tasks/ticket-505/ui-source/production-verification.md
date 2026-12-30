@@ -45,3 +45,8 @@ First seven complete days after verified deployment, using the confirmed GA4 pro
 - No collection-period results exist yet; do not report zero suspicious sessions now. If rows persist, the rename has not established a solution: propose a bounded follow-up rather than another naming change. If they disappear, that supports the hypothesis without proving causality. Older tabs/caches, low traffic, mixed versions and processing delay remain limitations. Historical rows are not repaired by this change.
 
 Payload verification is **PASS**. The acquisition comparison remains **pending**; #505 stays open. No reminder/automation or follow-up investigation was created.
+
+
+## Follow-up on 2026-12-30
+
+Seven-day acquisition check recorded in acquisition-comparison-2026-12-30.md: 44 sessions, decision_recommendation / (not set) 4, homepage / (not set) 1, standalone (not set) 14. Internal labels persist; acquisition resolution is not established. #505 remains open. This supersedes only the earlier statement that collection-period results do not yet exist; historical payload evidence remains unchanged. Preferred processing-buffer recheck remains December 31.
