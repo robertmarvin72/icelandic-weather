@@ -302,12 +302,17 @@ export default function Top5Leaderboard({
       {top5.length > 0 && (
         <div className="overflow-hidden rounded-xl border border-slate-200 dark:border-slate-700">
           <table className="w-full text-sm text-left">
-            <thead className="bg-slate-100/80 backdrop-blur-sm text-slate-700 dark:bg-slate-900/80 dark:text-slate-300">
+            <thead className="bg-slate-100/80 backdrop-blur-sm text-slate-700 dark:bg-slate-900/80 dark:text-slate-300 [&_th]:align-top">
               <tr>
                 <th className="px-3 py-2 font-semibold w-10 text-center">#</th>
                 <th className="px-3 py-2 font-semibold">{t("campsite")}</th>
                 <th className="px-3 py-2 font-semibold text-right">{t("distance")}</th>
-                <th className="px-3 py-2 font-semibold text-right">{t("score")}</th>
+                <th className="px-3 py-2 font-semibold text-right">
+                  <span>{t("score")}</span>
+                  <span className="block text-[10px] font-normal text-slate-400 dark:text-slate-500">
+                    / 70
+                  </span>
+                </th>
               </tr>
             </thead>
 
@@ -416,6 +421,26 @@ export default function Top5Leaderboard({
       )}
 
       <div className="mt-3 text-xs text-slate-500 dark:text-slate-300">{t?.("sortedBy")}</div>
+
+      {/* Ticket #471 — essential weekly-score meaning/max must not depend on
+          hover. One shared native <details>/<summary> OUTSIDE the table/
+          <tr> (so no event reaches the row click handler), reachable by
+          touch and by keyboard (Tab -> Enter/Space, native semantics) with
+          a visible focus ring. The pill itself keeps its bare integer text
+          node (existing assertions/zero-as-genuine-zero depend on it); the
+          "/ 70" reference lives in the column header instead. Copy is
+          deliberately narrow: what higher/lower means, and the actual
+          window/max the code computes (up to 7 loaded days, not a
+          guaranteed complete week) — see V1 in approved-prompt-v1.md. */}
+      <details className="mt-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white/60 dark:bg-slate-900/40 px-3 py-2">
+        <summary className="cursor-pointer select-none rounded text-xs font-semibold text-slate-700 dark:text-slate-200 focus-ring">
+          {t?.("weeklyScoreExplainTitle") ?? "What does this score mean?"}
+        </summary>
+        <div className="mt-2 text-xs text-slate-600 dark:text-slate-300 space-y-2 leading-relaxed">
+          <p>{t?.("weeklyScoreExplainMeaning")}</p>
+          <p>{t?.("weeklyScoreExplainWindow")}</p>
+        </div>
+      </details>
 
       <hr />
 

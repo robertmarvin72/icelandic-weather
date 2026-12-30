@@ -191,6 +191,17 @@ export const commonTranslations = {
     weeklyRankingWindShelterExplainPeriod:
       "Based on the forecast days available for this site (up to 7, starting today).",
 
+    // Ticket #471 — shared, always-reachable (touch/keyboard, not hover-only)
+    // explanation of the weekly score shown in the Best-sites ranking table.
+    // Deliberately narrow: states what the number means and the actual
+    // window/max the code computes, nothing about colour-category cutoffs,
+    // data-completeness checking, or a guaranteed full week.
+    weeklyScoreExplainTitle: "What does this score mean?",
+    weeklyScoreExplainMeaning:
+      "A higher score means better modeled camping-weather comfort. It's a modeled estimate \u2014 not a wind speed reading, an official warning, or a safety guarantee.",
+    weeklyScoreExplainWindow:
+      "The number adds up each forecast day's score (0\u201310) for the days the app has loaded for this campsite, up to 7, for a maximum of 70.",
+
     // Toasts / retry
     retrying: "Retrying…",
     retry: "Retry",
@@ -889,6 +900,13 @@ export const commonTranslations = {
       "Skjólstuðullinn (0\u2013100) er reiknaður stuðull \u2014 því hærri, því rólegri og stöðugri spá. Hann byggir á meðaltali hæsta vinds hvers dags, auk þess hversu stöðug vindáttin helst yfir spátímabilið. Hann er ekki mæling á landslagi eða raunverulegu skjóli og hefur engin áhrif á einkunnir eða ráðleggingar tjaldsvæða.",
     weeklyRankingWindShelterExplainPeriod:
       "Byggt á þeim spádögum sem eru tiltækir fyrir þennan stað (allt að 7, frá og með deginum í dag).",
+
+    // Ticket #471 — sjá ensku útgáfuna fyrir samhengi.
+    weeklyScoreExplainTitle: "Hvað þýðir þessi einkunn?",
+    weeklyScoreExplainMeaning:
+      "Hærri einkunn þýðir betri metin veðurþægindi fyrir tjaldferð. Þetta er metið gildi \u2014 ekki vindmæling, opinber viðvörun eða öryggistrygging.",
+    weeklyScoreExplainWindow:
+      "Talan leggur saman einkunn (0\u201310) hvers spádags sem appið hefur hlaðið fyrir þennan stað, allt að 7 dögum, að hámarki 70 stig.",
 
     // Toasts / retry
     retrying: "Reyni aftur…",

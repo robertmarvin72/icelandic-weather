@@ -1,22 +1,38 @@
 # Current AI Task
 
-Task: ticket-433-verified-admin-user-management
+Task: ticket-471-touch-keyboard-score-explanations
 Stage: CLOSED
 
 Task directory:
-docs/ai/tasks/ticket-433/admin-ui/
+docs/ai/tasks/ticket-471/
 
 Prompt review:
-docs/ai/tasks/ticket-433/admin-ui/prompt-review.md
+docs/ai/tasks/ticket-471/prompt-review.md
 
 Approved prompt:
-docs/ai/tasks/ticket-433/admin-ui/approved-prompt-v1.md
+docs/ai/tasks/ticket-471/approved-prompt-v1.md
 
 CC report:
-docs/ai/tasks/ticket-433/admin-ui/cc-report.md
+docs/ai/tasks/ticket-471/cc-report.md
 
 Result review:
-docs/ai/tasks/ticket-433/admin-ui/result-review.md
+docs/ai/tasks/ticket-471/result-review.md
+
+## Current handoff
+
+Ripley final PASS after Jonesy PASS; independently 7 component suites/96 tests PASS and production diff inspected. No further code edits. Browser/wider/lint/build evidence attributed to CC. Existing IS 375px card viewport overflow and limited keyboard traversal evidence explicitly retained in result-review.md, not claimed solved. Implementation review CLOSED only; next owner local/phone/ISEN/keyboard acceptance before Git and issue closure. #505 remains parked for Dec31 recheck.
+
+## Implementation handoff history
+
+2026-12-30: CC set CC_COMPLETE for ticket-471-touch-keyboard-score-explanations (approved-prompt-v1.md, V1-V6). Read-first audit confirmed Ripley/Jonesy's source observations exactly (pill title was the only "/70" source; ScoreLegend/ScoreExplanation untouched surfaces; forecast_days="7" x clamped 0-10 points = real max 70, not a guaranteed complete week). Fixed the actual gap only: Top5Leaderboard.jsx's score column header now shows a separate, muted, always-visible "/ 70" reference outside the pill (pill's own bare-integer text node unchanged, zero-as-genuine-zero preserved); one new shared native <details>/<summary> added OUTSIDE the <table>/<tr> (after the sortedBy line, before the CTA/status block) with the existing focus-ring utility class, explaining in truthful IS/EN copy that higher=better modeled comfort and that the number sums up to 7 loaded days' 0-10 scores for a max of 70 -- no "complete/verified 7 days", no "0 means worst weather", no gap-checking claim, no fixed/"today" date claim, color-cutoffs or #439 parenthetical reused, per V1. ScoreLegend.jsx/ScoreExplanation.jsx were read but not opened for editing; scoring.js/useLeaderboardScores.js/forecastCache.js/ranking/access untouched; no new dependency. 3 new i18n keys (weeklyScoreExplainTitle/Meaning/Window) added to both en/is in translations.common.js. New jsdom suite Top5Leaderboard.scoreExplain.test.jsx (15/15): key parity/content, native-details-outside-table markup, focus-ring class, event isolation (disclosure toggle fires zero weekly_ranking_site_clicked, a real row click still fires exactly one), visible "/70" text, genuine-zero pill, Free locked rows unaffected. All 6 pre-existing Top5/ScoreLegend/ScoreExplanation suites rerun unmodified, 81/81 still pass. Targeted regression npx vitest run src/components src/i18n src/hooks src/ui = 84/84 files, 1304/1304 tests (one transient unrelated NorthernLightsCard flake confirmed non-reproducing on isolated rerun and full-group rerun). Lint clean, build succeeds. New real-Chromium tests/e2e/score-explanation-ticket-471.spec.js (4/4): IS phone tap/read/close with wrapper+details clipping checks, EN desktop real Tab->Enter/Space with a measured visible focus-ring layer, EN-at-375px clipping stress, Pro genuine-zero-score pill plus analytics isolation -- per V4, this is the only keyboard/focus-ring evidence, jsdom click is not presented as keyboard proof. Pre-existing tests/e2e/focus-ring-contrast-ticket-470.spec.js rerun 11/11 pass (confirms row-button ring/layout unaffected); tests/e2e/map-best-sites-selection-ticket-467.spec.js rerun 3x, 6/6 pass on two runs, one run's 2 failures confirmed as the same already-documented pre-existing non-deterministic Sentry-telemetry-leak flake (different test fails each time, identical Sentry URL, spec unmodified). No scoring/ranking/advice/access/network/backend/GA4/auth/payment change, no Git/live/external actions, no subagents. Stopping for Jonesy/Ripley review.
+
+## Previous task history
+
+## Current handoff
+
+Jonesy prompt review v1 APPROVED with binding V1–V6. Ripley issued ticket-471/approved-prompt-v1.md incorporating all six; READY_FOR_CC. Next CC: "Prompt approved". Preserve bare score pills; expose /70 separately, add one native shared disclosure outside rows with focus-ring and truthful loaded/cached up-to-seven-day copy. Existing ScoreLegend/ScoreExplanation unchanged; actual keyboard/touch/clipping proof in stubbed Chromium, real IS/EN strings, Free locked rows and genuine zero fixture. No scoring/ranking/advice/access changes. No app implementation/tests/live/Git mutations by Ripley in this handoff. #505 remains parked for Dec31 recheck.
+
+## Previous task history
 
 ## Current handoff
 
