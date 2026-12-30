@@ -63,7 +63,10 @@ describe("Þórshöfn approved endpoint",()=>{
  expect(fetch).not.toHaveBeenCalled();const r=res();await geometryHandler({method:'GET',query:{from:'thorshofn',to:'hella',option:'thorshofn:west85:kaldakinn:via-akureyri'}},r);expect(r.body.status).toBe('unsupported');expect(classifyWinterRouteGeometryResponse({httpStatus:200,payload:r.body,applied:{from:'thorshofn',to:'hella',option:'thorshofn:west85:kaldakinn:via-akureyri'}}).outcome).toBe('option_outside_distance_limit');
  });
  it.each([
- ...['raufarhofn','kopasker','reykjahlid-myvatn','husavik','akureyri','dalvik','siglufjordur','olafsfjordur','reykjavik-raudavatn','egilsstadir','saudarkrokur','stykkisholmur'].flatMap(other=>[false,true].map(reverseFirst=>[other,reverseFirst,null])),
+ ...['raufarhofn','kopasker','reykjahlid-myvatn','husavik','akureyri','dalvik','siglufjordur','olafsfjordur','reykjavik-raudavatn','egilsstadir','saudarkrokur'].flatMap(other=>[false,true].map(reverseFirst=>[other,reverseFirst,null])),
+ // Keep each CPU-heavy Stykkisholmur option within its own test budget.
+ // Both directions, both cache orders and repeated-request assertions remain.
+ ...resolveThorshofnOptions('thorshofn','stykkisholmur').offered.flatMap(option=>[false,true].map(reverseFirst=>['stykkisholmur',reverseFirst,option])),
  ...resolveThorshofnOptions('thorshofn','bildudalur').offered.flatMap(option=>[false,true].map(reverseFirst=>['bildudalur',reverseFirst,option]))
  ])("%s reverse-first=%s option=%s: marked weather, cache and display",async(other,reverseFirst,onlyOption)=>{
  const oldKey=process.env.OPEN_METEO_API_KEY;process.env.OPEN_METEO_API_KEY='test-key';
