@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { upload } from "@vercel/blob/client";
 import { useAdminBlogPosts } from "../hooks/useAdminBlogPosts";
+import { useAdminUsers } from "../hooks/useAdminUsers";
 import { useLanguage } from "../hooks/useLanguage";
 import { useT } from "../hooks/useT";
 import { BlogContent } from "./BlogPostPage";
@@ -1064,12 +1065,320 @@ function PublishedPostRow({ post, pairedPost, onEdit }) {
   );
 }
 
+const ACCESS_LABELS = {
+  free: "Free",
+  paid: "Paid",
+  manual: "Temporary",
+  paid_and_manual: "Paid + Temporary",
+};
+
+function formatGrantDate(value) {
+  if (!value) return "—";
+  try {
+    return new Date(value).toLocaleString();
+  } catch {
+    return value;
+  }
+}
+
+// Ticket #433, Step B — bounded user list inside the existing admin
+// dashboard. Grant/revoke reuse the exact server-side validation the local
+// CLI (scripts/proGrantLib.mjs) already uses; this UI is not a paid
+// transaction (no Paddle/checkout involved).
+function GrantForm({ onConfirm, onCancel, submitting }) {
+  const [localDateTime, setLocalDateTime] = useState("");
+  const [reason, setReason] = useState("");
+  const [formError, setFormError] = useState("");
+
+  function handleConfirm() {
+    if (!localDateTime) {
+      setFormError("Pick an expiry date/time.");
+      return;
+    }
+    const parsed = new Date(localDateTime);
+    if (Number.isNaN(parsed.getTime())) {
+      setFormError("Invalid date/time.");
+      return;
+    }
+    if (!reason.trim()) {
+      setFormError("A reason is required.");
+      return;
+    }
+    setFormError("");
+    onConfirm(parsed.toISOString(), reason.trim());
+  }
+
+  return (
+    <div className="mt-3 rounded-2xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-700 dark:bg-slate-800/60">
+      <FieldLabel>Access until</FieldLabel>
+      <input
+        type="datetime-local"
+        value={localDateTime}
+        onChange={(e) => setLocalDateTime(e.target.value)}
+        disabled={submitting}
+        className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 outline-none focus:border-slate-500 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+      />
+      <div className="mt-3">
+        <FieldLabel>Reason</FieldLabel>
+        <TextInput
+          value={reason}
+          onChange={(e) => setReason(e.target.value)}
+          placeholder="e.g. SVEF reviewer access"
+          disabled={submitting}
+        />
+      </div>
+      {formError ? <p className="mt-2 text-sm text-rose-600 dark:text-rose-400">{formError}</p> : null}
+      <div className="mt-3 flex gap-2">
+        <button
+          type="button"
+          onClick={handleConfirm}
+          disabled={submitting}
+          className="rounded-xl bg-slate-900 px-4 py-2 text-sm font-medium text-white disabled:cursor-not-allowed disabled:opacity-60 dark:bg-white dark:text-slate-950"
+        >
+          {submitting ? "Granting…" : "Confirm grant"}
+        </button>
+        <button
+          type="button"
+          onClick={onCancel}
+          disabled={submitting}
+          className="rounded-xl border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
+        >
+          Cancel
+        </button>
+      </div>
+    </div>
+  );
+}
+
+function UsersSection() {
+  const { users, loading, mutatingId, error, load, grantPro, revokePro } = useAdminUsers();
+  const [filterTerm, setFilterTerm] = useState("");
+  const [showAll, setShowAll] = useState(false);
+  const [grantingForId, setGrantingForId] = useState(null);
+  const [loaded, setLoaded] = useState(false);
+
+  useEffect(() => {
+    if (!loaded) {
+      setLoaded(true);
+      load();
+    }
+  }, [loaded, load]);
+
+  const hasFilterTerm = filterTerm.trim().length > 0;
+
+  // Owner feedback: don't dump the whole user table by default — only show
+  // results once the admin starts typing a filter, with an explicit way to
+  // see everything if they really want to.
+  const filteredUsers = useMemo(() => {
+    const term = filterTerm.trim().toLowerCase();
+    if (!term) return showAll ? users : [];
+    return users.filter(
+      (u) => u.email.toLowerCase().includes(term) || u.id.toLowerCase().includes(term)
+    );
+  }, [users, filterTerm, showAll]);
+
+  async function handleGrantConfirm(userId, expiresAtIso, reason) {
+    const result = await grantPro(userId, expiresAtIso, reason);
+    if (result.ok) setGrantingForId(null);
+  }
+
+  async function handleRevoke(userId) {
+    await revokePro(userId);
+  }
+
+  return (
+    <Card title="Users" subtitle="Filter by email or user id. Grant/revoke temporary Pro access.">
+      <input
+        type="text"
+        value={filterTerm}
+        onChange={(e) => setFilterTerm(e.target.value)}
+        placeholder="Filter by email or user id"
+        className="mb-4 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 outline-none focus:border-slate-500 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+      />
+
+      {error ? (
+        <div className="mb-3 rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700 dark:border-rose-900/60 dark:bg-rose-950/30 dark:text-rose-300">
+          {error}
+        </div>
+      ) : null}
+
+      {loading ? (
+        <p className="text-sm text-slate-500 dark:text-slate-400">Loading users…</p>
+      ) : !hasFilterTerm && !showAll ? (
+        <div className="flex items-center justify-between gap-2">
+          <p className="text-sm text-slate-500 dark:text-slate-400">
+            Start typing above to find a user, or:
+          </p>
+          <button
+            type="button"
+            onClick={() => setShowAll(true)}
+            className="rounded-xl border border-slate-300 px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
+          >
+            Show all {users.length} users
+          </button>
+        </div>
+      ) : filteredUsers.length === 0 ? (
+        <p className="text-sm text-slate-500 dark:text-slate-400">
+          {users.length === 0 ? "No users found." : "No users match this filter."}
+        </p>
+      ) : (
+        <>
+          <div className="mb-2 flex items-center justify-between gap-2">
+            <p className="text-xs text-slate-500 dark:text-slate-400">
+              Showing {filteredUsers.length} of {users.length} loaded users.
+            </p>
+            {showAll && !hasFilterTerm ? (
+              <button
+                type="button"
+                onClick={() => setShowAll(false)}
+                className="text-xs font-medium text-slate-500 underline-offset-2 hover:underline dark:text-slate-400"
+              >
+                Hide list
+              </button>
+            ) : null}
+          </div>
+          <ul className="divide-y divide-slate-200 dark:divide-slate-800">
+            {filteredUsers.map((u) => (
+            <li key={u.id} className="py-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <div className="text-sm font-medium text-slate-900 dark:text-slate-100">{u.email}</div>
+                  <div className="text-xs text-slate-500 dark:text-slate-400">
+                    {u.id} · joined {formatGrantDate(u.createdAt)}
+                  </div>
+                </div>
+                <div className="flex items-center gap-2">
+                  <span className="rounded-full border border-slate-300 px-2 py-0.5 text-xs font-medium text-slate-700 dark:border-slate-600 dark:text-slate-300">
+                    {ACCESS_LABELS[u.accessSource] || u.accessSource}
+                  </span>
+                  {u.manualGrant ? (
+                    <span className="text-xs text-slate-500 dark:text-slate-400">
+                      {u.manualGrant.revokedAt
+                        ? `revoked ${formatGrantDate(u.manualGrant.revokedAt)}`
+                        : `until ${formatGrantDate(u.manualGrant.expiresAt)}`}
+                    </span>
+                  ) : null}
+                  {u.manual ? (
+                    <button
+                      type="button"
+                      onClick={() => handleRevoke(u.id)}
+                      disabled={mutatingId === u.id}
+                      className="rounded-xl border border-rose-300 px-3 py-1.5 text-xs font-medium text-rose-700 hover:bg-rose-50 disabled:cursor-not-allowed disabled:opacity-60 dark:border-rose-900/60 dark:text-rose-300 dark:hover:bg-rose-950/30"
+                    >
+                      Revoke
+                    </button>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => setGrantingForId(grantingForId === u.id ? null : u.id)}
+                      className="rounded-xl border border-slate-300 px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
+                    >
+                      Grant temporary Pro
+                    </button>
+                  )}
+                </div>
+              </div>
+
+              {grantingForId === u.id ? (
+                <GrantForm
+                  submitting={mutatingId === u.id}
+                  onCancel={() => setGrantingForId(null)}
+                  onConfirm={(expiresAtIso, reason) => handleGrantConfirm(u.id, expiresAtIso, reason)}
+                />
+              ) : null}
+            </li>
+            ))}
+          </ul>
+        </>
+      )}
+    </Card>
+  );
+}
+
+// Ticket #433, Step A — shown whenever /api/admin returns the uniform
+// 403 admin_verification_required code (never a separate "you are/aren't
+// an admin" signal — see api/_lib/adminAuth.js). A normal ADMIN_EMAILS
+// session alone is not enough; this form collects the separate
+// ADMIN_ACCESS_PASSWORD secret via api/admin-verify.js.
+function AdminPasswordChallenge({ onVerified }) {
+  const [password, setPassword] = useState("");
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState("");
+
+  async function handleSubmit(e) {
+    e.preventDefault();
+    setSubmitting(true);
+    setError("");
+
+    try {
+      const res = await fetch("/api/admin-verify", {
+        method: "POST",
+        credentials: "include",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "verify", password }),
+      });
+      const json = await res.json().catch(() => ({}));
+
+      if (!res.ok || !json?.ok) {
+        setError(
+          res.status === 429
+            ? "Too many attempts. Please wait a few minutes and try again."
+            : "Incorrect password."
+        );
+        return;
+      }
+
+      await onVerified();
+    } catch {
+      setError("Network error. Please try again.");
+    } finally {
+      setPassword("");
+      setSubmitting(false);
+    }
+  }
+
+  return (
+    <main className="min-h-screen bg-soft-grid text-slate-900 dark:bg-slate-950 dark:text-slate-100">
+      <div className="mx-auto max-w-md px-4 py-16">
+        <div className="rounded-3xl border border-slate-200/70 bg-white/75 p-6 shadow-sm backdrop-blur dark:border-slate-800/80 dark:bg-slate-900/75">
+          <h1 className="text-xl font-semibold">Admin verification required</h1>
+          <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">
+            Enter the admin access password to continue.
+          </p>
+          <form onSubmit={handleSubmit} className="mt-4">
+            <FieldLabel>Password</FieldLabel>
+            <TextInput
+              type="password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              autoComplete="off"
+              disabled={submitting}
+            />
+            {error ? (
+              <p className="mt-2 text-sm text-rose-600 dark:text-rose-400">{error}</p>
+            ) : null}
+            <button
+              type="submit"
+              disabled={submitting || !password}
+              className="mt-4 w-full rounded-xl bg-slate-900 px-4 py-3 text-sm font-medium text-white disabled:cursor-not-allowed disabled:opacity-60 dark:bg-white dark:text-slate-950"
+            >
+              {submitting ? "Verifying…" : "Verify"}
+            </button>
+          </form>
+        </div>
+      </div>
+    </main>
+  );
+}
+
 export default function AdminDashboard() {
   const [state, setState] = useState({
     loading: true,
     error: "",
     data: null,
+    needsVerification: false,
   });
+  const [reloadToken, setReloadToken] = useState(0);
 
   const {
     posts,
@@ -1099,6 +1408,13 @@ export default function AdminDashboard() {
 
         const json = await res.json().catch(() => ({}));
 
+        if (res.status === 403 && json?.error === "admin_verification_required") {
+          if (!cancelled) {
+            setState({ loading: false, error: "", data: null, needsVerification: true });
+          }
+          return;
+        }
+
         if (!res.ok || !json?.ok) {
           throw new Error(json?.error || "Failed to load admin summary");
         }
@@ -1108,6 +1424,7 @@ export default function AdminDashboard() {
             loading: false,
             error: "",
             data: json,
+            needsVerification: false,
           });
         }
       } catch (err) {
@@ -1116,6 +1433,7 @@ export default function AdminDashboard() {
             loading: false,
             error: err?.message || "Failed to load admin summary",
             data: null,
+            needsVerification: false,
           });
         }
       }
@@ -1126,7 +1444,13 @@ export default function AdminDashboard() {
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [reloadToken]);
+
+  async function handleVerified() {
+    setState({ loading: true, error: "", data: null, needsVerification: false });
+    setReloadToken((n) => n + 1);
+    await reloadPosts();
+  }
 
   async function handleGenerated() {
     await reloadPosts();
@@ -1174,6 +1498,10 @@ export default function AdminDashboard() {
     );
   }
 
+  if (state.needsVerification) {
+    return <AdminPasswordChallenge onVerified={handleVerified} />;
+  }
+
   if (state.error) {
     return (
       <main className="min-h-screen bg-soft-grid text-slate-900 dark:bg-slate-950 dark:text-slate-100">
@@ -1204,9 +1532,26 @@ export default function AdminDashboard() {
               </p>
             </div>
 
-            <div className="grid grid-cols-2 gap-3 md:w-[340px]">
-              <SummaryPill label="Users" value={users.total} />
-              <SummaryPill label="Active Pro" value={pro.active} />
+            <div className="flex flex-col items-end gap-3">
+              <div className="grid grid-cols-2 gap-3 md:w-[340px]">
+                <SummaryPill label="Users" value={users.total} />
+                <SummaryPill label="Active Pro" value={pro.active} />
+              </div>
+              <button
+                type="button"
+                onClick={async () => {
+                  await fetch("/api/admin-verify", {
+                    method: "POST",
+                    credentials: "include",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ action: "lock" }),
+                  }).catch(() => {});
+                  setState({ loading: false, error: "", data: null, needsVerification: true });
+                }}
+                className="text-xs font-medium text-slate-500 underline-offset-2 hover:underline dark:text-slate-400"
+              >
+                Lock admin
+              </button>
             </div>
           </div>
         </header>
@@ -1230,6 +1575,10 @@ export default function AdminDashboard() {
             <StatRow label="Lifetime" value={formatMoney(revenue.lifetime)} muted />
           </Card>
         </div>
+
+        <section className="mt-8">
+          <UsersSection />
+        </section>
 
         <section className="mt-8">
           <div className="mb-4 flex gap-2">

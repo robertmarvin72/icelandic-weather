@@ -15,10 +15,14 @@ vi.mock("postgres", () => ({
   },
 }));
 
-vi.mock("./_lib/getMe.js", () => ({ getMeFromRequest: vi.fn() }));
+vi.mock("./_lib/adminAuth.js", () => ({
+  verifyAdminRequest: vi.fn(),
+  isAllowedAdminOrigin: vi.fn(() => true),
+}));
 vi.mock("./_lib/buildBlogPrompt.js", () => ({ buildBlogPrompt: vi.fn(), BLOG_POST_TYPES: [] }));
 
-import { getMeFromRequest } from "./_lib/getMe.js";
+import { verifyAdminRequest } from "./_lib/adminAuth.js";
+import { verifiedAdminResult, UNVERIFIED_ADMIN_RESULT } from "./_lib/test/adminAuthTestHelpers.js";
 import handler from "./admin.js";
 
 const ADMIN_EMAIL = "admin@example.com";
@@ -31,12 +35,17 @@ function makeRes() {
   const res = {
     statusCode: 200,
     body: null,
+    headers: {},
     status(code) {
       this.statusCode = code;
       return this;
     },
     json(payload) {
       this.body = payload;
+      return this;
+    },
+    setHeader(name, value) {
+      this.headers[name] = value;
       return this;
     },
   };
@@ -80,8 +89,8 @@ beforeEach(() => {
 });
 
 describe("createBlogPost — auth guard", () => {
-  it("rejects with 403 when the requester is not an admin", async () => {
-    getMeFromRequest.mockResolvedValue({ user: { email: "not-admin@example.com" } });
+  it("rejects with 403 when the requester is not verified (no session)", async () => {
+    verifyAdminRequest.mockResolvedValue(UNVERIFIED_ADMIN_RESULT);
 
     const req = makeReq({ action: "createBlogPost", title: "T", content: "C", language: "is" });
     const res = makeRes();
@@ -89,22 +98,28 @@ describe("createBlogPost — auth guard", () => {
 
     expect(res.statusCode).toBe(403);
     expect(res.body.ok).toBe(false);
+    expect(res.body.error).toBe("admin_verification_required");
   });
 
-  it("rejects with 403 when there is no session at all", async () => {
-    getMeFromRequest.mockResolvedValue(null);
+  // Negative control (S1/S10): a typed admin email alone — an ORDINARY
+  // session, no verified admin proof — must still be denied. The old
+  // "not-admin@example.com" check is subsumed by verifyAdminRequest's own
+  // allowlist re-check; this is the case that actually matters now.
+  it("rejects with 403 for an admin email that has only an ordinary session (no verified proof)", async () => {
+    verifyAdminRequest.mockResolvedValue(UNVERIFIED_ADMIN_RESULT);
 
     const req = makeReq({ action: "createBlogPost", title: "T", content: "C", language: "is" });
     const res = makeRes();
     await handler(req, res);
 
     expect(res.statusCode).toBe(403);
+    expect(sqlQueue.idx).toBe(0);
   });
 });
 
 describe("createBlogPost — validation", () => {
   beforeEach(() => {
-    getMeFromRequest.mockResolvedValue({ user: { email: ADMIN_EMAIL } });
+    verifyAdminRequest.mockResolvedValue(verifiedAdminResult(ADMIN_EMAIL));
   });
 
   it("rejects missing title", async () => {
@@ -146,7 +161,7 @@ describe("createBlogPost — validation", () => {
 
 describe("createBlogPost — valid create", () => {
   beforeEach(() => {
-    getMeFromRequest.mockResolvedValue({ user: { email: ADMIN_EMAIL } });
+    verifyAdminRequest.mockResolvedValue(verifiedAdminResult(ADMIN_EMAIL));
   });
 
   it("creates a draft, single-language row with source_type='manual' and no counterpart insert", async () => {
@@ -210,7 +225,7 @@ describe("createBlogPost — valid create", () => {
 
 describe("generateDraft — unaffected regression check", () => {
   it("unknown action still returns 400 (router registration didn't break existing dispatch)", async () => {
-    getMeFromRequest.mockResolvedValue({ user: { email: ADMIN_EMAIL } });
+    verifyAdminRequest.mockResolvedValue(verifiedAdminResult(ADMIN_EMAIL));
     const req = makeReq({ action: "notARealAction" });
     const res = makeRes();
     await handler(req, res);

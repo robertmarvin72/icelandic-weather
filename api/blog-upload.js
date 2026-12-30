@@ -1,6 +1,5 @@
 import { handleUpload } from "@vercel/blob/client";
-import { isAdminEmail } from "./_lib/admin.js";
-import { getMeFromRequest } from "./_lib/getMe.js";
+import { verifyAdminRequest, isAllowedAdminOrigin } from "./_lib/adminAuth.js";
 
 const ALLOWED_MEDIA_MIME_TYPES = ["image/jpeg", "image/png", "image/webp"];
 const MAX_MEDIA_SIZE_BYTES = 10 * 1024 * 1024;
@@ -33,14 +32,20 @@ export default async function handler(req, res) {
       onBeforeGenerateToken: async (pathname) => {
         // Browser trust boundary — this callback only runs for the
         // "blob.generate-client-token" event, which originates from the
-        // admin's own authenticated (cookied) browser request. requireAdmin()
-        // itself writes directly to `res`, which would conflict with
-        // handleUpload()'s own response handling here — so we call the same
-        // two primitives requireAdmin is built from instead, and let the
-        // outer catch block below produce the single canonical response.
-        const me = await getMeFromRequest(req);
-        const email = me?.user?.email;
-        if (!email || !isAdminEmail(email)) {
+        // admin's own authenticated (cookied) browser request (never the
+        // server-to-server upload-completed callback — that event never
+        // reaches this callback at all, so the origin/proof check below
+        // never touches it). requireAdmin() itself writes directly to
+        // `res`, which would conflict with handleUpload()'s own response
+        // handling here — so we call the same shared, res-agnostic guard
+        // (api/_lib/adminAuth.js) instead, and let the outer catch block
+        // below produce the single canonical response.
+        if (!isAllowedAdminOrigin(req)) {
+          throw new Error("Forbidden");
+        }
+
+        const { verified } = await verifyAdminRequest(req);
+        if (!verified) {
           throw new Error("Forbidden");
         }
 

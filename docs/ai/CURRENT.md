@@ -1,24 +1,37 @@
 # Current AI Task
 
-Task: ticket-433-temporary-admin-pro-access
+Task: ticket-433-verified-admin-user-management
 Stage: CLOSED
 
 Task directory:
-docs/ai/tasks/ticket-433/
+docs/ai/tasks/ticket-433/admin-ui/
 
 Prompt review:
-docs/ai/tasks/ticket-433/prompt-review.md
+docs/ai/tasks/ticket-433/admin-ui/prompt-review.md
 
 Approved prompt:
-docs/ai/tasks/ticket-433/approved-prompt-v2.md
+docs/ai/tasks/ticket-433/admin-ui/approved-prompt-v1.md
 
 CC report:
-docs/ai/tasks/ticket-433/cc-report.md
+docs/ai/tasks/ticket-433/admin-ui/cc-report.md
 
 Result review:
-docs/ai/tasks/ticket-433/result-review.md
+docs/ai/tasks/ticket-433/admin-ui/result-review.md
 
 ## Current handoff
+
+Ripley final PASS after Jonesy PASS and direct N1/N2 corrections: active/future pass query parity and exact localhost recognition, regression assertions, blank example password and public-blog rollout smoke. Independently 8 files/152 tests PASS; targeted lint and build PASS. Implementation review CLOSED only; #433 issue remains open pending owner operational acceptance. Next owner tests /admin verification → Users filter → exact target temporary grant/revoke and ordinary blog workflow after required SQL/config setup; no real credentials/grants/deploy performed here. Latest-200 browse limit and unchanged ordinary-email impersonation remain explicit in result-review.md.
+
+## Prior handoff history
+2026-12-30: CC set CC_COMPLETE for ticket-433-verified-admin-user-management (admin-ui/approved-prompt-v1.md, S1-S11). Both gates delivered. Step A: new shared api/_lib/adminAuth.js (verifyAdminRequest/verifyAdminPassword/isAllowedAdminOrigin/cookie+throttle/revocation) wired into requireAdmin's 9 existing api/admin.js action call sites AND api/blog-upload.js's onBeforeGenerateToken (one guard, no second parallel check); new api/admin-verify.js (verify/lock actions); new docs/auth/sql/admin_auth.sql (admin_proof, admin_auth_throttle -- NOT APPLIED); api/logout.js now also revokes/clears the admin proof via combined Set-Cookie; AdminDashboard.jsx shows a password-challenge gate purely on the uniform 403 admin_verification_required code, plus a Lock admin control. Step A's own test gate (api/_lib/adminAuth.test.js, api/admin-verify.test.js, api/admin.authGuard.test.js's S1 table-driven check across all 9 actions + blog-upload token generation, plus updated existing admin/blog-upload/logout/AdminDashboard tests with the required negative controls) passed before Step B code began. Step B: bounded listUsers/grantUserPro/revokeUserPro POST actions added to the existing /api/admin dispatcher, reusing scripts/proGrantLib.mjs's own validateExpiry/validateReason/resolveUser/applyGrant/applyRevoke unchanged (CLI itself untouched); new api/_lib/accessStatus.js (deriveEffectiveAccess) is a separate, session-independent reimplementation of getMe.js's own paid/manual rules for the bulk list -- getMe.js itself was NOT touched, and a mandatory 16-case parity test (api/_lib/accessStatus.parity.test.js) proves the two never diverge; getMe.test.js/getMe.manualGrant.test.js rerun unchanged. New Users tab UI (src/hooks/useAdminUsers.js + AdminDashboard.jsx). Evidence: 273 new/updated tests across 20 files all green; full regression npx vitest run api/ = 5629/5633 (4 failures are pre-existing unrelated winterRoute network-timeout flakes, confirmed untouched by this round) and src/ = 3871/3871; lint clean; build succeeds; one real-Chromium e2e spec (tests/e2e/admin-verification-ticket-433.spec.js, 2/2 passing) covers password challenge -> verified dashboard -> user search/grant/revoke -> lock admin, plus a phone viewport. Full narrative, exact SQL, rollout runbook, and the explicit restated residual email-login-impersonation risk (unchanged, not fixed by this round) are in docs/ai/tasks/ticket-433/admin-ui/cc-report.md. No live SQL/secret/config mutation, no Git writes, no subagents. Stopping for Jonesy/Ripley review.
+
+
+2026-12-30: CC set CC_IN_PROGRESS for ticket-433-verified-admin-user-management (admin-ui/approved-prompt-v1.md, S1-S11). Two-gate scope: Step A (one shared verifyAdminRequest guard reused by requireAdmin's 9 existing admin-action call sites + blog-upload.js's onBeforeGenerateToken, session-bound hashed proof token with its own cookie/throttle/origin/rotation rules per S2-S7) must pass its own test gate before Step B (a bounded Users tab inside the existing blog AdminDashboard: paginated/searchable list using one canonical effective-access helper shared with getMe's own rules, plus grant/update/revoke wired through scripts/proGrantLib.mjs's existing pure validators, target always an exact UUID from the body, granted_by always the verified server-side admin identity) begins. Starting the read-only audit now: api/login-email.js, api/_lib/getMe.js, api/admin.js (requireAdmin + all 9 action branches + the public-blog GET branches), api/_lib/admin.js, api/blog-upload.js's onBeforeGenerateToken, logout/cookie helpers, AdminDashboard and its hooks, existing SQL conventions, useMe's client Pro metadata, and scripts/proGrantLib.mjs's pure validators -- before writing any code. No live DB/SQL/secret/config changes, no production auth probe, no Git writes; ordinary customer email login stays unchanged and its recipient-impersonation limitation stays explicit, not claimed fixed.
+
+
+Jonesy prompt review v1 APPROVED with binding S1–S11. Ripley incorporated them into admin-ui/approved-prompt-v1.md; READY_FOR_CC. Next CC: "Prompt approved". Step A shared verified-admin guard, exact session-bound short-lived proof, durable throttle, host-only Strict cookie, rotation/version and origin checks must pass before Step B bounded users/grant/revoke UI. Existing public blog/cron and paid rules preserved. Owner reported existing manual grant table applied; new auth SQL/config remain unapplied artifacts. Ordinary customer email impersonation remains explicitly unresolved. No implementation, live calls, SQL/config changes, Git mutations or issue closure in this handoff; #505 parked.
+
+
 
 Ripley final PASS433 implementation after Jonesy PASS-with-notes. Direct N1 calendar validation and N2 PricingInfoRoute paid guard corrections/tests; independently10files131testsPASS, JS lint/build/offline helpPASS. No production DB/schema/grant/deploy, SQL unapplied. N3/N4 limits retained, wider/browser/mutation evidence attributed. Risk corrected: login issues session for typed email without inbox proof; local CLI does not fix recipient impersonation. CLOSED implementation only; owner separate schema/deploy/real-grant authorization needed, not issue closure yet. No Git/live/external actions, #505 parked.
 

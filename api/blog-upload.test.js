@@ -10,9 +10,13 @@ vi.mock("@vercel/blob/client", () => ({
   }),
 }));
 
-vi.mock("./_lib/getMe.js", () => ({ getMeFromRequest: vi.fn() }));
+vi.mock("./_lib/adminAuth.js", () => ({
+  verifyAdminRequest: vi.fn(),
+  isAllowedAdminOrigin: vi.fn(() => true),
+}));
 
-import { getMeFromRequest } from "./_lib/getMe.js";
+import { verifyAdminRequest, isAllowedAdminOrigin } from "./_lib/adminAuth.js";
+import { verifiedAdminResult, UNVERIFIED_ADMIN_RESULT } from "./_lib/test/adminAuthTestHelpers.js";
 import { handleUpload } from "@vercel/blob/client";
 import handler from "./blog-upload.js";
 
@@ -58,7 +62,7 @@ describe("blog-upload — method guard", () => {
 
 describe("blog-upload — wiring", () => {
   it("passes request/body through to handleUpload and returns its response", async () => {
-    getMeFromRequest.mockResolvedValue({ user: { email: ADMIN_EMAIL } });
+    verifyAdminRequest.mockResolvedValue(verifiedAdminResult(ADMIN_EMAIL));
     const req = makeReq({ type: "blob.generate-client-token", payload: {} });
     const res = makeRes();
     await handler(req, res);
@@ -71,7 +75,7 @@ describe("blog-upload — wiring", () => {
   });
 
   it("does not pass an explicit token — relies on the SDK's own BLOB_READ_WRITE_TOKEN env default, never echoes a secret itself", async () => {
-    getMeFromRequest.mockResolvedValue({ user: { email: ADMIN_EMAIL } });
+    verifyAdminRequest.mockResolvedValue(verifiedAdminResult(ADMIN_EMAIL));
     const req = makeReq({});
     const res = makeRes();
     await handler(req, res);
@@ -80,7 +84,7 @@ describe("blog-upload — wiring", () => {
   });
 
   it("does not pass onUploadCompleted — blog_media is never persisted from the Vercel-infra callback in v1", async () => {
-    getMeFromRequest.mockResolvedValue({ user: { email: ADMIN_EMAIL } });
+    verifyAdminRequest.mockResolvedValue(verifiedAdminResult(ADMIN_EMAIL));
     const req = makeReq({});
     const res = makeRes();
     await handler(req, res);
@@ -91,7 +95,7 @@ describe("blog-upload — wiring", () => {
 
 describe("blog-upload — onBeforeGenerateToken (browser trust boundary)", () => {
   it("throws Forbidden for a non-admin session — auth decision itself is exercised, not mocked away", async () => {
-    getMeFromRequest.mockResolvedValue({ user: { email: "not-admin@example.com" } });
+    verifyAdminRequest.mockResolvedValue(UNVERIFIED_ADMIN_RESULT);
     const res = makeRes();
     await handler(makeReq({}), res);
 
@@ -101,7 +105,20 @@ describe("blog-upload — onBeforeGenerateToken (browser trust boundary)", () =>
   });
 
   it("throws Forbidden when there is no session at all", async () => {
-    getMeFromRequest.mockResolvedValue(null);
+    verifyAdminRequest.mockResolvedValue(UNVERIFIED_ADMIN_RESULT);
+    const res = makeRes();
+    await handler(makeReq({}), res);
+
+    await expect(
+      capturedOptions.current.onBeforeGenerateToken("blog-media/photo.jpg", null, false)
+    ).rejects.toThrow("Forbidden");
+  });
+
+  // S6 — even a verified admin is rejected if the request fails the
+  // origin/CSRF check; the token-generation step is gated by both.
+  it("throws Forbidden when the origin/CSRF check fails, even for a verified admin", async () => {
+    verifyAdminRequest.mockResolvedValue(verifiedAdminResult(ADMIN_EMAIL));
+    isAllowedAdminOrigin.mockReturnValueOnce(false);
     const res = makeRes();
     await handler(makeReq({}), res);
 
@@ -111,7 +128,7 @@ describe("blog-upload — onBeforeGenerateToken (browser trust boundary)", () =>
   });
 
   it("succeeds for an admin and returns the content-type/size constraints", async () => {
-    getMeFromRequest.mockResolvedValue({ user: { email: ADMIN_EMAIL } });
+    verifyAdminRequest.mockResolvedValue(verifiedAdminResult(ADMIN_EMAIL));
     const res = makeRes();
     await handler(makeReq({}), res);
 
@@ -122,7 +139,7 @@ describe("blog-upload — onBeforeGenerateToken (browser trust boundary)", () =>
   });
 
   it("rejects a pathname outside the blog-media/ namespace even for an admin", async () => {
-    getMeFromRequest.mockResolvedValue({ user: { email: ADMIN_EMAIL } });
+    verifyAdminRequest.mockResolvedValue(verifiedAdminResult(ADMIN_EMAIL));
     const res = makeRes();
     await handler(makeReq({}), res);
 

@@ -38,8 +38,13 @@ export function setSessionCookie(res, token, requestHost) {
 // Domain-scoped variant and the host-only variant, because a cookie set with a
 // Domain attribute is not removed by a host-only expiry, and vice versa. Every
 // variant keeps the logout attributes (Path=/, HttpOnly, SameSite=Lax,
-// Max-Age=0, Secure in production). The header is always an array.
-export function clearSessionCookie(res, requestHost) {
+// Max-Age=0, Secure in production).
+//
+// Exported as a pure array-builder (no res write) too, because logout also
+// needs to clear the separate admin-proof cookie (api/_lib/adminAuth.js) in
+// the SAME Set-Cookie header call — a second res.setHeader("Set-Cookie", ...)
+// call would overwrite this one rather than append to it.
+export function sessionCookieClearVariants(requestHost) {
   const secure = process.env.NODE_ENV === "production";
   const domain = cookieDomain(requestHost);
 
@@ -56,6 +61,9 @@ export function clearSessionCookie(res, requestHost) {
       .filter(Boolean)
       .join("; ");
 
-  const variants = domain ? [expire(domain), expire(null)] : [expire(null)];
-  res.setHeader("Set-Cookie", variants);
+  return domain ? [expire(domain), expire(null)] : [expire(null)];
+}
+
+export function clearSessionCookie(res, requestHost) {
+  res.setHeader("Set-Cookie", sessionCookieClearVariants(requestHost));
 }

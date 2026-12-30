@@ -1,6 +1,7 @@
 import postgres from "postgres";
 import crypto from "crypto";
-import { clearSessionCookie } from "./_lib/setCookie.js";
+import { sessionCookieClearVariants } from "./_lib/setCookie.js";
+import { adminProofClearCookieString, revokeAdminProofsForSessionToken } from "./_lib/adminAuth.js";
 
 const sql = postgres(process.env.POSTGRES_URL, { ssl: "require" });
 
@@ -41,13 +42,27 @@ export default async function handler(req, res) {
         where token_hash = ${tokenHash}
           and revoked_at is null
       `;
+      // Step A (#433) — a regular logout also invalidates any admin proof
+      // bound to this session. Errors inside are already swallowed/logged
+      // there, so this never blocks the ordinary logout flow below.
+      await revokeAdminProofsForSessionToken(rawToken);
     }
 
-    clearSessionCookie(res, req.headers?.host);
+    setCombinedClearCookies(res, req.headers?.host);
     res.status(200).json({ ok: true });
   } catch {
-    // still clear cookie even if revoke fails
-    clearSessionCookie(res, req.headers?.host);
+    // still clear cookies even if revoke fails
+    setCombinedClearCookies(res, req.headers?.host);
     res.status(200).json({ ok: true, note: "Cookie cleared; revoke may have failed" });
   }
+}
+
+// Clears the session cookie AND the separate admin-proof cookie in a single
+// Set-Cookie header call — a second res.setHeader("Set-Cookie", ...) call
+// would overwrite the first rather than append to it.
+function setCombinedClearCookies(res, requestHost) {
+  res.setHeader("Set-Cookie", [
+    ...sessionCookieClearVariants(requestHost),
+    adminProofClearCookieString(requestHost),
+  ]);
 }

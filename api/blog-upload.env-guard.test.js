@@ -11,9 +11,13 @@
 // (including its synchronous, network-free token-presence check) runs.
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 
-vi.mock("./_lib/getMe.js", () => ({ getMeFromRequest: vi.fn() }));
+vi.mock("./_lib/adminAuth.js", () => ({
+  verifyAdminRequest: vi.fn(),
+  isAllowedAdminOrigin: vi.fn(() => true),
+}));
 
-import { getMeFromRequest } from "./_lib/getMe.js";
+import { verifyAdminRequest } from "./_lib/adminAuth.js";
+import { UNVERIFIED_ADMIN_RESULT } from "./_lib/test/adminAuthTestHelpers.js";
 import handler from "./blog-upload.js";
 
 function makeReq(body) {
@@ -58,14 +62,14 @@ describe("blog-upload — real SDK boundary: BLOB_READ_WRITE_TOKEN missing from 
     expect(res.statusCode).toBe(400);
     expect(res.body.error).toMatch(/read-write token/i);
     // Never reached onBeforeGenerateToken — token resolution fails first.
-    expect(getMeFromRequest).not.toHaveBeenCalled();
+    expect(verifyAdminRequest).not.toHaveBeenCalled();
   });
 });
 
 describe("blog-upload — real SDK boundary: BLOB_READ_WRITE_TOKEN present", () => {
   it("proceeds past token resolution into the real onBeforeGenerateToken auth check, and correctly rejects an unauthenticated request", async () => {
     process.env.BLOB_READ_WRITE_TOKEN = "vercel_blob_rw_test_0000000000000000";
-    getMeFromRequest.mockResolvedValue(null);
+    verifyAdminRequest.mockResolvedValue(UNVERIFIED_ADMIN_RESULT);
 
     const req = makeReq({ type: "blob.generate-client-token", payload: { pathname: "blog-media/x.jpg", clientPayload: null, multipart: false } });
     const res = makeRes();
@@ -74,6 +78,6 @@ describe("blog-upload — real SDK boundary: BLOB_READ_WRITE_TOKEN present", () 
     expect(res.statusCode).toBe(403);
     expect(res.body).toEqual({ ok: false, error: "Forbidden" });
     // Proves execution reached the real onBeforeGenerateToken this time.
-    expect(getMeFromRequest).toHaveBeenCalledOnce();
+    expect(verifyAdminRequest).toHaveBeenCalledOnce();
   });
 });

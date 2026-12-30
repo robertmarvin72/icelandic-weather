@@ -15,11 +15,15 @@ vi.mock("postgres", () => ({
   },
 }));
 
-vi.mock("./_lib/getMe.js", () => ({ getMeFromRequest: vi.fn() }));
+vi.mock("./_lib/adminAuth.js", () => ({
+  verifyAdminRequest: vi.fn(),
+  isAllowedAdminOrigin: vi.fn(() => true),
+}));
 vi.mock("./_lib/buildBlogPrompt.js", () => ({ buildBlogPrompt: vi.fn(), BLOG_POST_TYPES: [] }));
 vi.mock("@vercel/blob", () => ({ head: vi.fn() }));
 
-import { getMeFromRequest } from "./_lib/getMe.js";
+import { verifyAdminRequest } from "./_lib/adminAuth.js";
+import { verifiedAdminResult, UNVERIFIED_ADMIN_RESULT } from "./_lib/test/adminAuthTestHelpers.js";
 import { head } from "@vercel/blob";
 import handler from "./admin.js";
 
@@ -33,12 +37,17 @@ function makeRes() {
   return {
     statusCode: 200,
     body: null,
+    headers: {},
     status(code) {
       this.statusCode = code;
       return this;
     },
     json(payload) {
       this.body = payload;
+      return this;
+    },
+    setHeader(name, value) {
+      this.headers[name] = value;
       return this;
     },
   };
@@ -87,8 +96,19 @@ beforeEach(() => {
 });
 
 describe("createBlogMedia — auth guard", () => {
-  it("rejects a non-admin with 403", async () => {
-    getMeFromRequest.mockResolvedValue({ user: { email: "not-admin@example.com" } });
+  it("rejects a non-verified requester with 403", async () => {
+    verifyAdminRequest.mockResolvedValue(UNVERIFIED_ADMIN_RESULT);
+    const req = makeReq({ action: "createBlogMedia", url: "https://x.blob.vercel-storage.com/blog-media/a.jpg" });
+    const res = makeRes();
+    await handler(req, res);
+    expect(res.statusCode).toBe(403);
+    expect(head).not.toHaveBeenCalled();
+  });
+
+  // Negative control (S1/S10): a typed admin email alone — an ORDINARY
+  // session, no verified admin proof — must still be denied.
+  it("rejects an admin email with only an ordinary session (no verified proof)", async () => {
+    verifyAdminRequest.mockResolvedValue(UNVERIFIED_ADMIN_RESULT);
     const req = makeReq({ action: "createBlogMedia", url: "https://x.blob.vercel-storage.com/blog-media/a.jpg" });
     const res = makeRes();
     await handler(req, res);
@@ -99,7 +119,7 @@ describe("createBlogMedia — auth guard", () => {
 
 describe("createBlogMedia — validation", () => {
   beforeEach(() => {
-    getMeFromRequest.mockResolvedValue({ user: { email: ADMIN_EMAIL } });
+    verifyAdminRequest.mockResolvedValue(verifiedAdminResult(ADMIN_EMAIL));
   });
 
   it("rejects a missing url", async () => {
@@ -113,7 +133,7 @@ describe("createBlogMedia — validation", () => {
 
 describe("createBlogMedia — untrusted client metadata is not accepted as-is", () => {
   beforeEach(() => {
-    getMeFromRequest.mockResolvedValue({ user: { email: ADMIN_EMAIL } });
+    verifyAdminRequest.mockResolvedValue(verifiedAdminResult(ADMIN_EMAIL));
   });
 
   it("rejects a url that head() can't find in our store (forged/external URL)", async () => {
@@ -180,7 +200,7 @@ describe("createBlogMedia — untrusted client metadata is not accepted as-is", 
 
 describe("createBlogMedia — valid create", () => {
   beforeEach(() => {
-    getMeFromRequest.mockResolvedValue({ user: { email: ADMIN_EMAIL } });
+    verifyAdminRequest.mockResolvedValue(verifiedAdminResult(ADMIN_EMAIL));
   });
 
   it("persists media with blog_post_id = null for a pre-save upload", async () => {
@@ -219,7 +239,7 @@ describe("createBlogMedia — valid create", () => {
 
 describe("generateDraft/updateBlogPost — unaffected regression check", () => {
   it("unrelated action still dispatches normally", async () => {
-    getMeFromRequest.mockResolvedValue({ user: { email: ADMIN_EMAIL } });
+    verifyAdminRequest.mockResolvedValue(verifiedAdminResult(ADMIN_EMAIL));
     const req = makeReq({ action: "notARealAction" });
     const res = makeRes();
     await handler(req, res);

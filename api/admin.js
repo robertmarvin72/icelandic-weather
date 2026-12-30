@@ -1,9 +1,18 @@
 import { randomUUID } from "crypto";
-import { isAdminEmail } from "./_lib/admin.js";
-import { getMeFromRequest } from "./_lib/getMe.js";
+import { verifyAdminRequest, isAllowedAdminOrigin } from "./_lib/adminAuth.js";
+import { deriveEffectiveAccess } from "./_lib/accessStatus.js";
 import { buildBlogPrompt, BLOG_POST_TYPES } from "./_lib/buildBlogPrompt.js";
 import { head } from "@vercel/blob";
 import postgres from "postgres";
+import {
+  CliError,
+  validateExpiry,
+  validateReason,
+  resolveUser,
+  applyGrant,
+  applyRevoke,
+  isSchemaNotAppliedError,
+} from "../scripts/proGrantLib.mjs";
 
 const ALLOWED_MEDIA_MIME_TYPES = ["image/jpeg", "image/png", "image/webp"];
 const BLOG_MEDIA_PATHNAME_PREFIX = "blog-media/";
@@ -86,11 +95,11 @@ function normalizeBlogMedia(row) {
 }
 
 async function requireAdmin(req, res) {
-  const me = await getMeFromRequest(req);
-  const email = me?.user?.email;
+  const { verified, me } = await verifyAdminRequest(req);
 
-  if (!email || !isAdminEmail(email)) {
-    res.status(403).json({ ok: false, error: "Forbidden" });
+  if (!verified) {
+    res.setHeader("Cache-Control", "private, no-store");
+    res.status(403).json({ ok: false, error: "admin_verification_required" });
     return null;
   }
 
@@ -1392,6 +1401,220 @@ async function handleDeleteBlogPost(req, res) {
 }
 
 /* =========================
+   USERS (Ticket #433, Step B) — bounded list + temporary Pro grant/revoke.
+   Reuses the CLI's own pure validators/db-ops (scripts/proGrantLib.mjs) —
+   never a second, independently-diverging implementation. The CLI itself
+   is unchanged by this. user_pro_grant is reported by the owner as already
+   applied — no CREATE TABLE here.
+========================= */
+
+const USER_ID_SHAPE_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+// Bumped from the original 50 (owner feedback, live testing): the admin UI
+// now does client-side live filtering over one fetched page rather than
+// exact-match server search, so the bound needs to comfortably cover the
+// current real user count (114 at the time of this change) — still a
+// bounded page, not an unbounded dump.
+const USERS_LIST_LIMIT = 200;
+
+async function handleListUsers(req, res) {
+  try {
+    const me = await requireAdmin(req, res);
+    if (!me) return;
+
+    res.setHeader("Cache-Control", "private, no-store");
+
+    const { search, offset } = req.body || {};
+    const safeOffset = Number.isInteger(offset) && offset >= 0 ? offset : 0;
+    const trimmedSearch = typeof search === "string" ? search.trim() : "";
+
+    let userRows;
+    if (trimmedSearch && USER_ID_SHAPE_RE.test(trimmedSearch)) {
+      userRows = await sql`
+        select id, email, created_at from app_user
+        where id = ${trimmedSearch}
+        order by created_at desc, id
+        limit ${USERS_LIST_LIMIT} offset ${safeOffset}
+      `;
+    } else if (trimmedSearch) {
+      const normalized = trimmedSearch.toLowerCase();
+      userRows = await sql`
+        select id, email, created_at from app_user
+        where lower(trim(email)) = ${normalized}
+        order by created_at desc, id
+        limit ${USERS_LIST_LIMIT} offset ${safeOffset}
+      `;
+    } else {
+      userRows = await sql`
+        select id, email, created_at from app_user
+        order by created_at desc, id
+        limit ${USERS_LIST_LIMIT} offset ${safeOffset}
+      `;
+    }
+
+    if (userRows.length === 0) {
+      return res.status(200).json({ ok: true, users: [] });
+    }
+
+    const ids = userRows.map((u) => u.id);
+
+    const subRows = await sql`
+      select user_id, status, current_period_end
+      from user_subscription
+      where user_id = any(${ids})
+    `;
+    const passRows = await sql`
+      select user_id, status, access_end
+      from user_pass
+      where user_id = any(${ids})
+        and status = 'active'
+        and access_end > now()
+      order by access_end desc
+    `;
+
+    // Fails closed for the manual portion ONLY — same established pattern
+    // as getMe.js's own manual-grant lookup (api/_lib/getMe.js).
+    let manualRows = [];
+    try {
+      manualRows = await sql`
+        select user_id, expires_at, revoked_at
+        from user_pro_grant
+        where user_id = any(${ids})
+      `;
+    } catch (err) {
+      console.error(
+        `[admin/listUsers] manual grant lookup failed; treating all as no manual grant. code=${err?.code || "unknown"}`
+      );
+      manualRows = [];
+    }
+
+    const subByUser = new Map(subRows.map((r) => [r.user_id, r]));
+    const passByUser = new Map();
+    for (const r of passRows) {
+      if (!passByUser.has(r.user_id)) passByUser.set(r.user_id, r); // most recent (order by access_end desc)
+    }
+    const manualByUser = new Map(manualRows.map((r) => [r.user_id, r]));
+
+    const users = userRows.map((u) => {
+      const sub = subByUser.get(u.id) || null;
+      const passRow = passByUser.get(u.id) || null;
+      const manualGrant = manualByUser.get(u.id) || null;
+      const access = deriveEffectiveAccess({ sub, passRow, manualGrant });
+
+      return {
+        id: u.id,
+        email: u.email,
+        createdAt: u.created_at,
+        pro: access.pro,
+        paid: access.paid,
+        manual: access.manual,
+        accessSource: access.accessSource,
+        manualGrant: manualGrant
+          ? { expiresAt: manualGrant.expires_at, revokedAt: manualGrant.revoked_at }
+          : null,
+      };
+    });
+
+    return res.status(200).json({ ok: true, users });
+  } catch (err) {
+    console.error("[admin/listUsers] failed", err);
+    return res.status(500).json({ ok: false, error: "Failed to load users" });
+  }
+}
+
+async function handleGrantUserPro(req, res) {
+  try {
+    const me = await requireAdmin(req, res);
+    if (!me) return;
+
+    res.setHeader("Cache-Control", "private, no-store");
+
+    const { userId, expiresAt, reason } = req.body || {};
+
+    if (typeof userId !== "string" || !USER_ID_SHAPE_RE.test(userId)) {
+      return res.status(400).json({ ok: false, error: "userId must be an exact user id, not an email" });
+    }
+
+    let parsedExpiry;
+    let validatedReason;
+    try {
+      parsedExpiry = validateExpiry(expiresAt);
+      validatedReason = validateReason(reason);
+    } catch (err) {
+      if (err instanceof CliError) {
+        return res.status(400).json({ ok: false, error: err.message });
+      }
+      throw err;
+    }
+
+    try {
+      await resolveUser(sql, userId);
+    } catch (err) {
+      if (err instanceof CliError) {
+        return res.status(404).json({ ok: false, error: err.message });
+      }
+      throw err;
+    }
+
+    let row;
+    try {
+      row = await applyGrant(sql, {
+        userId,
+        expiresAt: parsedExpiry,
+        reason: validatedReason,
+        operator: me.user.email,
+      });
+    } catch (err) {
+      if (isSchemaNotAppliedError(err)) {
+        return res.status(500).json({ ok: false, error: "Pro grant schema is not applied" });
+      }
+      throw err;
+    }
+
+    return res.status(200).json({
+      ok: true,
+      grant: { userId: row.user_id, expiresAt: row.expires_at, revokedAt: row.revoked_at },
+    });
+  } catch (err) {
+    console.error("[admin/grantUserPro] failed", err);
+    return res.status(500).json({ ok: false, error: "Failed to grant temporary Pro access" });
+  }
+}
+
+async function handleRevokeUserPro(req, res) {
+  try {
+    const me = await requireAdmin(req, res);
+    if (!me) return;
+
+    res.setHeader("Cache-Control", "private, no-store");
+
+    const { userId } = req.body || {};
+
+    if (typeof userId !== "string" || !USER_ID_SHAPE_RE.test(userId)) {
+      return res.status(400).json({ ok: false, error: "userId must be an exact user id, not an email" });
+    }
+
+    let row;
+    try {
+      row = await applyRevoke(sql, userId);
+    } catch (err) {
+      if (isSchemaNotAppliedError(err)) {
+        return res.status(500).json({ ok: false, error: "Pro grant schema is not applied" });
+      }
+      throw err;
+    }
+
+    // Idempotent: null means already revoked (or never granted) — still ok.
+    return res.status(200).json({
+      ok: true,
+      revokedAt: row?.revoked_at || null,
+    });
+  } catch (err) {
+    console.error("[admin/revokeUserPro] failed", err);
+    return res.status(500).json({ ok: false, error: "Failed to revoke temporary Pro access" });
+  }
+}
+
+/* =========================
    MAIN HANDLER
 ========================= */
 
@@ -1415,6 +1638,11 @@ export default async function handler(req, res) {
   }
 
   if (req.method === "POST") {
+    if (!isAllowedAdminOrigin(req)) {
+      res.setHeader("Cache-Control", "private, no-store");
+      return res.status(403).json({ ok: false, error: "admin_verification_required" });
+    }
+
     const { action } = req.body || {};
 
     if (action === "generateDraft") {
@@ -1439,6 +1667,18 @@ export default async function handler(req, res) {
 
     if (action === "deleteBlogPost") {
       return handleDeleteBlogPost(req, res);
+    }
+
+    if (action === "listUsers") {
+      return handleListUsers(req, res);
+    }
+
+    if (action === "grantUserPro") {
+      return handleGrantUserPro(req, res);
+    }
+
+    if (action === "revokeUserPro") {
+      return handleRevokeUserPro(req, res);
     }
 
     return res.status(400).json({ ok: false, error: "Unknown action" });

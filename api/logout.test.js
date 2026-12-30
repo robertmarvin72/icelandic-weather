@@ -18,7 +18,19 @@ vi.mock("postgres", () => ({
   },
 }));
 
+// api/_lib/adminAuth.js's own admin-proof revocation/cookie-string format
+// (#433 Step A, S3) is exercised by adminAuth's own dedicated tests — here
+// it's mocked to a fixed sentinel so this file stays focused on logout's
+// own session-revoke/cookie behavior: that it's called, and that its
+// result is appended to the SAME combined Set-Cookie header.
+const ADMIN_PROOF_CLEAR_SENTINEL = "cc_admin_proof=__cleared__";
+vi.mock("./_lib/adminAuth.js", () => ({
+  revokeAdminProofsForSessionToken: vi.fn(async () => {}),
+  adminProofClearCookieString: vi.fn(() => ADMIN_PROOF_CLEAR_SENTINEL),
+}));
+
 const { default: handler } = await import("./logout.js");
+const { revokeAdminProofsForSessionToken } = await import("./_lib/adminAuth.js");
 
 // ── helpers ─────────────────────────────────────────────────────────────────
 
@@ -79,6 +91,7 @@ describe("api/logout", () => {
   beforeEach(() => {
     sqlState.calls = [];
     sqlState.shouldThrow = false;
+    revokeAdminProofsForSessionToken.mockClear();
   });
 
   afterEach(() => {
@@ -103,8 +116,18 @@ describe("api/logout", () => {
     expect(sqlState.calls[0].values).toEqual([sha256(SESSION_TOKEN)]);
     expect(sqlState.calls[0].values).not.toContain(SESSION_TOKEN);
 
+    // Step A (#433, S3) — a regular logout also invalidates any admin proof
+    // bound to this exact raw session token.
+    expect(revokeAdminProofsForSessionToken).toHaveBeenCalledWith(SESSION_TOKEN);
+
     expect(res.status).toHaveBeenCalledWith(200);
     expect(res.body).toEqual({ ok: true });
+  });
+
+  it("does not attempt to revoke an admin proof when there is no session cookie", async () => {
+    await runHandler({ cookie: "theme=dark", host: "campcast.is" });
+
+    expect(revokeAdminProofsForSessionToken).not.toHaveBeenCalled();
   });
 
   it("decodes URL-encoded cookie values before hashing", async () => {
@@ -135,16 +158,18 @@ describe("api/logout", () => {
     expect(res.setHeader.mock.calls[0][1]).toEqual([
       expireVariant({ domain: ".campcast.is" }),
       expireVariant(),
+      ADMIN_PROOF_CLEAR_SENTINEL,
     ]);
   });
 
-  it("calls setHeader exactly once with an array on the success path", async () => {
+  it("calls setHeader exactly once with a combined array (session + admin-proof) on the success path", async () => {
     const res = await runHandler({ cookie: `cc_session=${SESSION_TOKEN}`, host: "eltumvedrid.is" });
 
     expect(res.setHeader).toHaveBeenCalledTimes(1);
     expect(res.setHeader).toHaveBeenCalledWith("Set-Cookie", [
       expireVariant({ domain: ".eltumvedrid.is" }),
       expireVariant(),
+      ADMIN_PROOF_CLEAR_SENTINEL,
     ]);
   });
 
@@ -166,8 +191,8 @@ describe("api/logout", () => {
         const res = await runHandler({ cookie: `cc_session=${SESSION_TOKEN}`, host });
 
         const expected = domains.length
-          ? [expireVariant({ domain: domains[0] }), expireVariant()]
-          : [expireVariant()];
+          ? [expireVariant({ domain: domains[0] }), expireVariant(), ADMIN_PROOF_CLEAR_SENTINEL]
+          : [expireVariant(), ADMIN_PROOF_CLEAR_SENTINEL];
         expect(res.setHeader.mock.calls[0][1]).toEqual(expected);
       });
     }
@@ -176,7 +201,7 @@ describe("api/logout", () => {
       const res = await runHandler({ cookie: `cc_session=${SESSION_TOKEN}` });
 
       expect(res.status).toHaveBeenCalledWith(200);
-      expect(res.setHeader.mock.calls[0][1]).toEqual([expireVariant()]);
+      expect(res.setHeader.mock.calls[0][1]).toEqual([expireVariant(), ADMIN_PROOF_CLEAR_SENTINEL]);
     });
   });
 
@@ -189,6 +214,7 @@ describe("api/logout", () => {
       expect(res.setHeader.mock.calls[0][1]).toEqual([
         expireVariant({ domain: ".campcast.is", secure: true }),
         expireVariant({ secure: true }),
+        ADMIN_PROOF_CLEAR_SENTINEL,
       ]);
     });
 
@@ -200,8 +226,11 @@ describe("api/logout", () => {
       expect(res.setHeader.mock.calls[0][1]).toEqual([
         expireVariant({ domain: ".campcast.is" }),
         expireVariant(),
+        ADMIN_PROOF_CLEAR_SENTINEL,
       ]);
-      expect(res.setHeader.mock.calls[0][1].every((v) => !v.includes("Secure"))).toBe(true);
+      expect(
+        res.setHeader.mock.calls[0][1].slice(0, 2).every((v) => !v.includes("Secure"))
+      ).toBe(true);
     });
   });
 });
