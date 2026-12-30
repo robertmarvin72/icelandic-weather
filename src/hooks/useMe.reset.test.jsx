@@ -2,18 +2,34 @@ import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { renderHook, act, waitFor } from "@testing-library/react";
 import { useMe } from "./useMe";
 
+// Ticket #433 — useMe's normalized shape now includes paid/manual/
+// manualUntil/accessSource alongside the original pro/proUntil.
 const ANONYMOUS = {
   ok: true,
   user: null,
   subscription: null,
-  entitlements: { pro: false, proUntil: null },
+  entitlements: {
+    pro: false,
+    proUntil: null,
+    paid: false,
+    manual: false,
+    manualUntil: null,
+    accessSource: "free",
+  },
 };
 
 const PRO_BODY = {
   ok: true,
   user: { id: "u1", email: "camper@example.com" },
   subscription: { status: "active" },
-  entitlements: { pro: true, proUntil: "2030-01-01T00:00:00.000Z" },
+  entitlements: {
+    pro: true,
+    proUntil: "2030-01-01T00:00:00.000Z",
+    paid: true,
+    manual: false,
+    manualUntil: null,
+    accessSource: "paid",
+  },
 };
 
 function deferred() {

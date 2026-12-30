@@ -314,6 +314,12 @@ export const commonTranslations = {
 
     proUntil: "Pro until",
     proManageHint: "Manage your subscription and invoices.",
+    // Ticket #433 — manual (operator-granted) temporary Pro access is not a
+    // Paddle subscription/pass, so it gets its own truthful copy with no
+    // "manage subscription" billing action.
+    proActiveManual: "Temporary Pro access",
+    proManualUntil: "Access until",
+    proManualHint: "This is a temporary access grant, not a paid subscription.",
 
     availabilityClosedUntilMay: "Most campsites are closed during winter (often until May).",
     availabilityOpenSeason: "Open during the summer season.",
@@ -992,6 +998,9 @@ export const commonTranslations = {
     // Billing portal
     proUntil: "Pro gilt til",
     proManageHint: "Stjórnaðu áskrift og kvittunum.",
+    proActiveManual: "Tímabundinn Pro aðgangur",
+    proManualUntil: "Aðgangur til",
+    proManualHint: "Þetta er tímabundinn aðgangur, ekki greidd áskrift.",
     manageSubscription: "Stjórna",
     billingPortal: "Greiðslusíða",
     openingBillingPortal: "Opna greiðslugátt…",

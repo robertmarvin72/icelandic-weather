@@ -1,7 +1,19 @@
 // api/me.js
 import { getMeFromRequest } from "./_lib/getMe.js";
 
+// Ticket #433 — this response depends on the request's own session cookie
+// (and now a manually-granted, time-limited access window), so it must
+// never be cached or shared across users/requests — every branch below,
+// including the method-not-allowed and error branches, sets the same
+// private/no-store + Vary: Cookie pair already used by /api/campsites.
+function setPrivateNoStoreHeaders(res) {
+  res.setHeader("Cache-Control", "private, no-store");
+  res.setHeader("Vary", "Cookie");
+}
+
 export default async function handler(req, res) {
+  setPrivateNoStoreHeaders(res);
+
   if (req.method !== "GET") {
     res.status(405).json({ ok: false, error: "Method not allowed" });
     return;
@@ -16,7 +28,14 @@ export default async function handler(req, res) {
         ok: true,
         user: null,
         subscription: null,
-        entitlements: { pro: false, proUntil: null },
+        entitlements: {
+          pro: false,
+          proUntil: null,
+          paid: false,
+          manual: false,
+          manualUntil: null,
+          accessSource: "free",
+        },
       });
       return;
     }

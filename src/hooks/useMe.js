@@ -5,7 +5,14 @@ const ANONYMOUS_ME = {
   ok: true,
   user: null,
   subscription: null,
-  entitlements: { pro: false, proUntil: null },
+  entitlements: {
+    pro: false,
+    proUntil: null,
+    paid: false,
+    manual: false,
+    manualUntil: null,
+    accessSource: "free",
+  },
 };
 
 /**
@@ -48,14 +55,23 @@ export function useMe() {
       const json = await res.json().catch(() => null);
       if (epoch !== epochRef.current) return null;
 
-      // Normalize to a stable shape even if the server misbehaves
+      // Normalize to a stable shape even if the server misbehaves.
+      // Ticket #433 — paid falls back to pro for an older/partial server
+      // response (e.g. mid-rollout) so a real paid user is never
+      // misclassified as not-paid by a newer client reading the new field.
+      const pro = !!json?.entitlements?.pro;
+      const paid = json?.entitlements?.paid ?? pro;
       const normalized = {
         ok: !!json?.ok,
         user: json?.user ?? null,
         subscription: json?.subscription ?? null,
         entitlements: {
-          pro: !!json?.entitlements?.pro,
+          pro,
           proUntil: json?.entitlements?.proUntil ?? null,
+          paid: !!paid,
+          manual: !!json?.entitlements?.manual,
+          manualUntil: json?.entitlements?.manualUntil ?? null,
+          accessSource: json?.entitlements?.accessSource ?? (pro ? "paid" : "free"),
         },
       };
 
@@ -69,7 +85,14 @@ export function useMe() {
         ok: false,
         user: null,
         subscription: null,
-        entitlements: { pro: false, proUntil: null },
+        entitlements: {
+          pro: false,
+          proUntil: null,
+          paid: false,
+          manual: false,
+          manualUntil: null,
+          accessSource: "free",
+        },
       });
       return null;
     } finally {

@@ -97,6 +97,20 @@ export default function Top5Leaderboard({
     });
   }, [isPro, lockedTop.length, lang]);
 
+  // Ticket #433 — a manual (operator-granted) temporary Pro access window
+  // is not a Paddle subscription/pass: no fictional "Manage subscription"
+  // billing-portal action, and the expiry shown must be the real manual
+  // grant end, not a stale/absent paid date. A user with BOTH a real paid
+  // source and a manual grant ("mixed") keeps the exact existing paid
+  // controls below, unchanged.
+  // Falls back to isPro when `paid` is genuinely absent (an older/partial
+  // me shape that predates this ticket) — same fallback useMe.js's own
+  // normalization already applies — so only an EXPLICIT paid:false (the
+  // real manual-only case) ever shows the temporary-access copy below.
+  const isPaidAccess = me?.entitlements?.paid ?? isPro;
+  const isManualOnly = isPro && !isPaidAccess;
+  const manualUntil = me?.entitlements?.manualUntil ?? null;
+
   // Subscription status
   const subStatus = (subscription?.status || "").toLowerCase();
   const isCanceled = subStatus === "canceled" || subStatus === "cancelled";
@@ -406,7 +420,28 @@ export default function Top5Leaderboard({
       <hr />
 
       {/* ✅ CTA / Status */}
-      {isPro ? (
+      {isManualOnly ? (
+        <div className="mt-3 rounded-xl border border-slate-200 dark:border-slate-700 p-3 text-sm">
+          <div className="font-semibold">{t?.("proActiveManual") ?? "Temporary Pro access"}</div>
+
+          {manualUntil && (
+            <div className="text-slate-600 dark:text-slate-300">
+              {t?.("proManualUntil") ?? "Access until"}{" "}
+              <span className="font-semibold">
+                {new Date(manualUntil).toLocaleDateString(lang === "is" ? "is-IS" : "en-US", {
+                  year: "numeric",
+                  month: "short",
+                  day: "2-digit",
+                })}
+              </span>
+            </div>
+          )}
+
+          <div className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+            {t?.("proManualHint") ?? "This is a temporary access grant, not a paid subscription."}
+          </div>
+        </div>
+      ) : isPro ? (
         <div className="mt-3 rounded-xl border border-slate-200 dark:border-slate-700 p-3 text-sm">
           <div className="flex items-center justify-between gap-3">
             <div>

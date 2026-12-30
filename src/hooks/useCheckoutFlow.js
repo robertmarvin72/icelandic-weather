@@ -13,7 +13,12 @@ export function useCheckoutFlow({ me, navigate, openLoginModal, pushToast, t, re
       return;
     }
 
-    if (me?.entitlements?.pro) {
+    // Ticket #433 (D4): paid ?? pro — a manual-only grant must still be able
+    // to reach checkout (it is not a paid subscription/pass to be blocked
+    // by "already Pro"). `paid` is undefined only for an older/partial
+    // server response, where falling back to `pro` keeps today's exact
+    // behavior for every real paid user.
+    if (me?.entitlements?.paid ?? me?.entitlements?.pro) {
       pushToast({
         type: "success",
         title: t?.("proActive") ?? "Pro",
@@ -34,9 +39,12 @@ export function useCheckoutFlow({ me, navigate, openLoginModal, pushToast, t, re
       return;
     }
 
+    // Ticket #433 (D4): same paid ?? pro guard as the "already Pro" check
+    // above, so this analytics tier label isn't skewed by a manual-only
+    // grant either.
     trackEvent("cancellation_started", {
       ui_source: "app",
-      currentTier: me?.entitlements?.pro ? "pro" : "free",
+      currentTier: (me?.entitlements?.paid ?? me?.entitlements?.pro) ? "pro" : "free",
     });
 
     try {

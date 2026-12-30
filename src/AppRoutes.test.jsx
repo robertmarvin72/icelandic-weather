@@ -1,6 +1,6 @@
 import React from "react";
-import { describe, it, expect, vi } from "vitest";
-import { render, screen } from "@testing-library/react";
+import { describe, it, expect, vi, afterEach } from "vitest";
+import { render, screen, fireEvent } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import AppRoutes from "./AppRoutes";
 
@@ -19,13 +19,16 @@ import AppRoutes from "./AppRoutes";
 vi.mock("./hooks/usePageRouteProps", () => ({
   usePageRouteProps: () => ({ t: (k) => k, lang: "en", theme: "light" }),
 }));
-vi.mock("./hooks/useMe", () => ({ useMe: () => ({ me: null }) }));
+const accessFixture = vi.hoisted(() => ({ me: null }));
+vi.mock("./hooks/useMe", () => ({ useMe: () => ({ me: accessFixture.me }) }));
 vi.mock("./hooks/useToast", () => ({ useToast: () => ({ pushToast: () => {} }) }));
 
 vi.mock("./pages/About", () => ({ default: () => <div data-testid="page-about" /> }));
 vi.mock("./pages/NotFound", () => ({ default: () => <div data-testid="page-notfound" /> }));
 vi.mock("./pages/Pricing", () => ({ default: () => <div data-testid="page-pricing" /> }));
-vi.mock("./pages/PricingInfo", () => ({ default: () => <div data-testid="page-pricing-info" /> }));
+vi.mock("./pages/PricingInfo", () => ({ default: ({ onUpgrade }) => (
+  <div data-testid="page-pricing-info"><button onClick={onUpgrade}>Upgrade</button></div>
+) }));
 vi.mock("./pages/PrivacyPage", () => ({ default: () => <div data-testid="page-privacy" /> }));
 vi.mock("./pages/RefundPage", () => ({ default: () => <div data-testid="page-refund" /> }));
 vi.mock("./pages/Subscribe", () => ({ default: () => <div data-testid="page-subscribe" /> }));
@@ -182,4 +185,26 @@ describe("AppRoutes — Ticket #510: /route-weather (renamed from /winter-route)
     renderAt("/route-weather");
     expect(screen.getByTestId("page-winter-route")).toBeInTheDocument();
   });
+});
+
+
+describe("#433 PricingInfo route purchase access", () => {
+  afterEach(() => { accessFixture.me = null; });
+
+  it("allows manual-only Pro to continue to pricing", () => {
+    accessFixture.me = { user: { email: "reviewer@example.com" }, entitlements: { pro: true, paid: false, manual: true } };
+    renderAt("/pricing-info");
+    fireEvent.click(screen.getByRole("button", { name: "Upgrade" }));
+    expect(screen.getByTestId("page-pricing")).toBeInTheDocument();
+  });
+
+  it.each([{ pro: true, paid: true }, { pro: true, paid: true, manual: true }, { pro: true }])(
+    "retains existing purchase guard for paid or older responses: %j", (entitlements) => {
+      accessFixture.me = { user: { email: "paid@example.com" }, entitlements };
+      renderAt("/pricing-info");
+      fireEvent.click(screen.getByRole("button", { name: "Upgrade" }));
+      expect(screen.getByTestId("page-pricing-info")).toBeInTheDocument();
+      expect(screen.queryByTestId("page-pricing")).not.toBeInTheDocument();
+    }
+  );
 });

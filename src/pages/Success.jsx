@@ -52,7 +52,12 @@ export default function Success({ theme = "dark", t }) {
         const json = await res.json().catch(() => null);
         if (!alive) return false;
 
-        if (res.ok && json?.entitlements?.pro) {
+        // Ticket #433 (D4): paid ?? pro — a manual-only grant must never
+        // flip this page to "active" or fire checkout_completed (no
+        // payment was actually received). Falls back to pro only for an
+        // older/partial server response, so a real paid user's existing
+        // behavior here is unchanged.
+        if (res.ok && (json?.entitlements?.paid ?? json?.entitlements?.pro)) {
           if (json?.subscription?.plan) planRef.current = json.subscription.plan;
           setStatus("active");
           setIsPolling(false);

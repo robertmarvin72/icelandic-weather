@@ -123,8 +123,15 @@ export async function getMeFromRequest(req) {
   const passProActive = !!passUntil;
 
   const proActive = subProActive || passProActive;
+  const paid = proActive; // Ticket #433 — this is the pre-existing "paid" computation, unchanged.
 
-  // proUntil reflects the latest access end across subscription and pass
+  // proUntil reflects the latest access end across subscription and pass.
+  // NOTE (Ticket #433, characterized not fixed): this is NOT gated by
+  // subProActive/passProActive — subUntil is `sub?.current_period_end`
+  // regardless of whether that subscription is actually active, so an
+  // expired/canceled subscription with no pass can leave proUntil holding a
+  // stale (possibly past) date even though pro is false. Preserved
+  // byte-for-byte below for the no-active-manual-grant branch.
   const subUntil = sub?.current_period_end || null;
   let proUntil;
   if (subUntil && passUntil) {
@@ -133,12 +140,75 @@ export async function getMeFromRequest(req) {
     proUntil = subUntil || passUntil;
   }
 
+  // Ticket #433 — manual (operator-granted) temporary Pro access. Wrapped
+  // in its own try/catch so a missing/broken user_pro_grant table (e.g. the
+  // schema hasn't been applied yet) fails CLOSED for manual access only —
+  // it must never throw out of getMeFromRequest and lock out session/paid
+  // access computed above. No Promise.all: this stays a fourth sequential
+  // query, after sub/pass, exactly as the other three.
+  let manualRow = null;
+  try {
+    const manualRows = await sql`
+      select expires_at, reason, granted_by, granted_at
+      from user_pro_grant
+      where user_id = ${user.id}
+        and revoked_at is null
+        and expires_at > now()
+      limit 1
+    `;
+    manualRow = manualRows[0] || null;
+  } catch (err) {
+    // Sanitized diagnostic only — never the raw error object (could include
+    // connection details), never thrown further.
+    console.error(
+      `[getMe] manual grant lookup failed (user_id=${user.id}); treating as no manual grant. code=${err?.code || "unknown"}`
+    );
+    manualRow = null;
+  }
+
+  const manual = !!manualRow;
+  const manualUntil = manualRow?.expires_at || null;
+
+  // Effective pro: paid OR manual. proUntil, when manual is active, must
+  // reflect only genuinely ACTIVE source ends (never the stale quirk
+  // above) — a manual grant must not inherit a contaminating stale paid
+  // date, and vice versa.
+  const pro = paid || manual;
+
+  let effectiveProUntil;
+  if (manual) {
+    const activeSubUntil = subProActive ? subUntil : null;
+    const activePassUntil = passProActive ? passUntil : null;
+    let activePaidUntil;
+    if (activeSubUntil && activePassUntil) {
+      activePaidUntil =
+        new Date(activePassUntil) > new Date(activeSubUntil) ? activePassUntil : activeSubUntil;
+    } else {
+      activePaidUntil = activeSubUntil || activePassUntil;
+    }
+    if (manualUntil && activePaidUntil) {
+      effectiveProUntil =
+        new Date(manualUntil) > new Date(activePaidUntil) ? manualUntil : activePaidUntil;
+    } else {
+      effectiveProUntil = manualUntil || activePaidUntil;
+    }
+  } else {
+    effectiveProUntil = proUntil;
+  }
+
+  const accessSource = paid && manual ? "paid_and_manual" : paid ? "paid" : manual ? "manual" : "free";
+
   return {
     user,
     subscription: sub ? { ...sub, plan } : null,
     entitlements: {
-      pro: !!proActive,
-      proUntil,
+      // Whitelisted shape only — never leak reason/granted_by/raw grant rows.
+      pro: !!pro,
+      proUntil: effectiveProUntil,
+      paid: !!paid,
+      manual,
+      manualUntil,
+      accessSource,
     },
   };
 }

@@ -75,7 +75,7 @@ function PricingInfoRoute() {
       return;
     }
 
-    if (me?.entitlements?.pro) {
+    if (me?.entitlements?.paid ?? me?.entitlements?.pro) {
       pushToast({
         type: "success",
         title: t("proActive"),
