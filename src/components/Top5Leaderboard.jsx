@@ -522,11 +522,23 @@ export default function Top5Leaderboard({
                 </div>
               )}
 
+              {/* Ticket #473 — ranking-local hint: names what the billing
+                  portal actually shows (payments/invoices/payment details,
+                  evidenced by api/billing-portal.js's own no-subscription_ids
+                  session request), never a promised "manage subscription"
+                  function the general overview link isn't established to
+                  offer for every paid user. The shared proManageHint key
+                  above is unchanged for other surfaces. */}
               <div className="text-xs text-slate-500 dark:text-slate-400 mt-1">
-                {t?.("proManageHint") ?? "Manage your subscription and invoices."}
+                {t?.("weeklyRankingBillingPortalHint") ?? "View payments and invoices and update payment details."}
               </div>
             </div>
 
+            {/* Ticket #473 — the visible label now names the destination
+                ("Open billing portal"/"Opna greiðslusíðu") instead of the
+                ambiguous shared "Manage" action, matching its own visible
+                text, accessible name and title. focus-ring added (this
+                button previously relied only on the browser default). */}
             <button
               type="button"
               onClick={() => typeof onManageSubscription === "function" && onManageSubscription()}
@@ -535,10 +547,11 @@ export default function Top5Leaderboard({
                 border border-slate-300 bg-white text-slate-900
                 hover:bg-slate-50
                 dark:border-slate-600 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800
+                focus-ring
               "
               title={t?.("billingPortal") ?? "Billing portal"}
             >
-              {t?.("manageSubscription") ?? "Manage"}
+              {t?.("weeklyRankingOpenBillingPortal") ?? "Open billing portal"}
             </button>
           </div>
         </div>

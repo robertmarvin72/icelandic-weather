@@ -325,6 +325,16 @@ export const commonTranslations = {
 
     proUntil: "Pro until",
     proManageHint: "Manage your subscription and invoices.",
+    // Ticket #473 — ranking-local billing action/hint for Top5Leaderboard
+    // only (the shared manageSubscription/proManageHint/billingPortal keys
+    // above are left unchanged for Success.jsx/useCheckoutFlow.js). The
+    // button names the destination, not a promised function: the actual
+    // Paddle customer-portal session (api/billing-portal.js) is created
+    // with no subscription_ids, so whether the general overview page it
+    // returns offers subscription change/cancellation for this customer is
+    // not established by anything in this app's own code.
+    weeklyRankingOpenBillingPortal: "Open billing portal",
+    weeklyRankingBillingPortalHint: "View payments and invoices and update payment details.",
     // Ticket #433 — manual (operator-granted) temporary Pro access is not a
     // Paddle subscription/pass, so it gets its own truthful copy with no
     // "manage subscription" billing action.
@@ -1023,6 +1033,14 @@ export const commonTranslations = {
     // Billing portal
     proUntil: "Pro gilt til",
     proManageHint: "Stjórnaðu áskrift og kvittunum.",
+    // Ticket #473 — sértækt fyrir Top5Leaderboard, sameiginlegu lyklarnir
+    // (manageSubscription/proManageHint/billingPortal) breytast ekki annars
+    // staðar. "Greiðslusíðu" fylgir sama orði og billingPortal lykillinn
+    // ("Greiðslusíða") notar nú þegar — ekki sama orð og sameiginlega
+    // hleðslu-skilaboðið openingBillingPortal ("Opna greiðslugátt…"), sjá
+    // cc-report.md.
+    weeklyRankingOpenBillingPortal: "Opna greiðslusíðu",
+    weeklyRankingBillingPortalHint: "Sjáðu greiðslur og reikninga og uppfærðu greiðsluupplýsingar.",
     proActiveManual: "Tímabundinn Pro aðgangur",
     proManualUntil: "Aðgangur til",
     proManualHint: "Þetta er tímabundinn aðgangur, ekki greidd áskrift.",

@@ -1,5 +1,31 @@
 # Current AI Task
 
+Task: ticket-473-ranking-billing-status-copy
+Stage: CLOSED
+
+Task directory:
+docs/ai/tasks/ticket-473/
+
+Prompt review:
+docs/ai/tasks/ticket-473/prompt-review.md
+
+Approved prompt:
+docs/ai/tasks/ticket-473/approved-prompt-v1.md
+
+CC report:
+docs/ai/tasks/ticket-473/cc-report.md
+
+Result review:
+docs/ai/tasks/ticket-473/result-review.md
+
+## Current handoff
+
+#473 implementation lot CLOSED — Jonesy PASS round1; Ripley PASS after independent application diff review and 8 focused suites, 99/99 tests passing (--no-file-parallelism). Paid billing action/hint uses reviewed local IS/EN wording; Free/manual/mixed/status/callback/payment/access/weather unchanged. CC browser/lint/build evidence not rerun by Ripley. Owner next: Bestu staðirnir expanded paid/Free/manual state copy, IS/EN and phone readability; owner Git/production acceptance and issue closure. Real phone/production/portal not verified by agents. Enlarged-text overflow limitation documented, no claim of resolution or new scope. No Git mutations/external writes. #505 remains parked Jan1–7 observation, proposed Jan10 read, no automation/campaign/probe.
+
+## Previous task snapshot — #472 owner closed
+
+# Current AI Task
+
 Task: ticket-472-accessible-weather-source-info
 Stage: CLOSED
 
