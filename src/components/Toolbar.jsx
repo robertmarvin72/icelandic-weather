@@ -139,8 +139,8 @@ export default function Toolbar({
         </div>
 
         {/* Primary selector + settings toggle — grouped in right column */}
-        <div className="relative z-30 flex flex-col items-end gap-1 self-start">
-          <div className="flex flex-wrap items-center gap-2 rounded-2xl border border-slate-200/80 bg-white/70 px-3 py-2.5 shadow-sm backdrop-blur-sm dark:border-slate-700/80 dark:bg-slate-900/70">
+        <div className="relative z-30 flex max-w-full flex-col items-end gap-1 self-start">
+          <div className="max-w-full flex flex-wrap items-center gap-2 rounded-2xl border border-slate-200/80 bg-white/70 px-3 py-2.5 shadow-sm backdrop-blur-sm dark:border-slate-700/80 dark:bg-slate-900/70">
             {/* Ticket #470 (C3): the old sr-only "Campsite" label's htmlFor="site"
                 pointed at no real element (CampsitePicker's own trigger is a
                 button, not an input with id="site") and was hardcoded English.

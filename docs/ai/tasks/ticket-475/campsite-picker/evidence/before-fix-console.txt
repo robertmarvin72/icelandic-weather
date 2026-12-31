@@ -1,0 +1,155 @@
+
+Running 16 tests using 16 workers
+
+[1A[2K[1/16] [chromium] › tests\e2e\site-comparison-width-ticket-475.spec.js:432:3 › Site comparison width/enlarged-text — Ticket #475 (third bounded lot) › 375 EN, Pro, expanded hourly: FULL descendant containment, no sibling overlap, hourly winner name not clipped
+[1A[2K[2/16] [chromium] › tests\e2e\site-comparison-width-ticket-475.spec.js:394:3 › Site comparison width/enlarged-text — Ticket #475 (third bounded lot) › 375 IS, Pro, expanded hourly: FULL descendant containment (date, summary, every factor label/value/winner, expand control, hourly time/description, both legend entries, both picker triggers), no overlap, genuine zero rain shown
+[1A[2K[3/16] [chromium] › tests\e2e\site-comparison-width-ticket-475.spec.js:456:3 › Site comparison width/enlarged-text — Ticket #475 (third bounded lot) › 320 spot check (narrow viewport, NOT zoom): card/results still contained
+[1A[2K[4/16] [chromium] › tests\e2e\site-comparison-width-ticket-475.spec.js:506:5 › Site comparison width/enlarged-text — Ticket #475 (third bounded lot) › 640 CSS-px @ deviceScaleFactor 2 (emulated 200% browser-zoom layout, labeled simulation), IS, Pro, expanded hourly: LOCAL acceptance — FULL descendant containment (card/results, date/summary/factor/expand/hourly, both legend entries, both picker triggers)
+[1A[2K[5/16] [chromium] › tests\e2e\site-comparison-width-ticket-475.spec.js:476:3 › Site comparison width/enlarged-text — Ticket #475 (third bounded lot) › Desktop 1280 (W3 — no regression): two selector columns side by side, sensible date/value/winner associations, unchanged before/after
+[1A[2K[6/16] [chromium] › tests\e2e\site-comparison-width-ticket-475.spec.js:546:5 › Site comparison width/enlarged-text — Ticket #475 (third bounded lot) › 640 CSS-px @ deviceScaleFactor 2 (emulated 200% browser-zoom layout, labeled simulation), IS: CampsitePicker popup/trigger containment for BOTH A and B, reachability unaffected
+[1A[2K[7/16] [chromium] › tests\e2e\site-comparison-width-ticket-475.spec.js:546:5 › Site comparison width/enlarged-text — Ticket #475 (third bounded lot) › 640 CSS-px @ deviceScaleFactor 2 (emulated 200% browser-zoom layout, labeled simulation), EN: CampsitePicker popup/trigger containment for BOTH A and B, reachability unaffected
+[1A[2K[8/16] [chromium] › tests\e2e\site-comparison-width-ticket-475.spec.js:596:3 › Site comparison width/enlarged-text — Ticket #475 (third bounded lot) › 640 CSS-px, NON-mobile cross-check (W1): documentElement.clientWidth === window.innerWidth === 640, CampsitePicker popup/trigger still contained
+[1A[2K[9/16] [chromium] › tests\e2e\site-comparison-width-ticket-475.spec.js:689:3 › Site comparison width/enlarged-text — Ticket #475 (third bounded lot) › 375 text-only 200% simulation: CampsitePicker trigger (vs. card AND fixed design viewport) and popup (BOTH A and B, vs. fixed design viewport) containment, reachability unaffected
+[1A[2K[10/16] [chromium] › tests\e2e\site-comparison-width-ticket-475.spec.js:506:5 › Site comparison width/enlarged-text — Ticket #475 (third bounded lot) › 640 CSS-px @ deviceScaleFactor 2 (emulated 200% browser-zoom layout, labeled simulation), EN, Pro, expanded hourly: LOCAL acceptance — FULL descendant containment (card/results, date/summary/factor/expand/hourly, both legend entries, both picker triggers)
+[1A[2K[11/16] [chromium] › tests\e2e\site-comparison-width-ticket-475.spec.js:627:3 › Site comparison width/enlarged-text — Ticket #475 (third bounded lot) › 375 text-only 200% simulation (root font-size doubled, labeled simulation — not real browser/text zoom), EN, Pro, expanded hourly: LOCAL acceptance — representative text doubles; FULL descendant containment against the fixed 375 design width; section's own page-overflow contribution isolated by hiding it
+[1A[2K[12/16] [chromium] › tests\e2e\site-comparison-width-ticket-475.spec.js:822:3 › Site comparison width/enlarged-text — Ticket #475 (third bounded lot) › Real Tab from a known start reaches both picker triggers and the day-expand control; Enter/Space act once; focus stays visible/in-bounds; picker focus-return preserved
+[1A[2K[13/16] [chromium] › tests\e2e\site-comparison-width-ticket-475.spec.js:742:3 › Site comparison width/enlarged-text — Ticket #475 (third bounded lot) › Picker trigger: intentional name truncation classified separately (not a failure); trigger itself stays contained; full identity available in the legend and the open popup
+[1A[2K[14/16] [chromium] › tests\e2e\site-comparison-width-ticket-475.spec.js:771:3 › Site comparison width/enlarged-text — Ticket #475 (third bounded lot) › Free (preview already used): locked card contained, no overlap; Free (first use): live results render same as Pro
+[1A[2K[15/16] [chromium] › tests\e2e\site-comparison-width-ticket-475.spec.js:870:3 › Site comparison width/enlarged-text — Ticket #475 (third bounded lot) › Touch (IS phone): tap both picker triggers to select A/B, tap day expand/collapse
+[1A[2K[16/16] [chromium] › tests\e2e\site-comparison-width-ticket-475.spec.js:796:3 › Site comparison width/enlarged-text — Ticket #475 (third bounded lot) › Free (not yet used preview): a real comparison still renders unclipped, same as Pro
+[1A[2K  1) [chromium] › tests\e2e\site-comparison-width-ticket-475.spec.js:596:3 › Site comparison width/enlarged-text — Ticket #475 (third bounded lot) › 640 CSS-px, NON-mobile cross-check (W1): documentElement.clientWidth === window.innerWidth === 640, CampsitePicker popup/trigger still contained 
+
+    Error: [2mexpect([22m[31mreceived[39m[2m).[22mtoBeLessThanOrEqual[2m([22m[32mexpected[39m[2m)[22m
+
+    Expected: <= [32m641[39m
+    Received:    [31m653[39m
+
+      618 |     await expect(dialog).toBeVisible();
+      619 |     const dialogRect = await dialog.evaluate((el) => window.__geom.rectOf(el));
+    > 620 |     expect(dialogRect.right).toBeLessThanOrEqual(641);
+          |                              ^
+      621 |     await dialog.getByRole("button", { name: "Close", exact: true }).click();
+      622 |     await expect(dialog).toBeHidden();
+      623 |
+        at c:\Users\Notandi\forritun\icelandic-weather\tests\e2e\site-comparison-width-ticket-475.spec.js:620:30
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\site-comparison-width-tick-a1efa-pup-trigger-still-contained-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\site-comparison-width-tick-a1efa-pup-trigger-still-contained-chromium\error-context.md
+
+
+[1A[2K[chromium] › tests\e2e\site-comparison-width-ticket-475.spec.js:627:3 › Site comparison width/enlarged-text — Ticket #475 (third bounded lot) › 375 text-only 200% simulation (root font-size doubled, labeled simulation — not real browser/text zoom), EN, Pro, expanded hourly: LOCAL acceptance — representative text doubles; FULL descendant containment against the fixed 375 design width; section's own page-overflow contribution isolated by hiding it
+[#475 comparison overflow attribution] {"withSection":601,"withSectionHidden":601,"designWidth":375}
+
+[1A[2K  2) [chromium] › tests\e2e\site-comparison-width-ticket-475.spec.js:689:3 › Site comparison width/enlarged-text — Ticket #475 (third bounded lot) › 375 text-only 200% simulation: CampsitePicker trigger (vs. card AND fixed design viewport) and popup (BOTH A and B, vs. fixed design viewport) containment, reachability unaffected 
+
+    Error: First campsite trigger: right past the card
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBeLessThanOrEqual[2m([22m[32mexpected[39m[2m)[22m
+
+    Expected: <= [32m344[39m
+    Received:    [31m399.125[39m
+
+      705 |       const triggerRect = await trigger.evaluate((el) => window.__geom.rectOf(el));
+      706 |       test.info().annotations.push({ type: `text-only-sim-trigger-${label}`, description: JSON.stringify({ triggerRect, cardRect }) });
+    > 707 |       expect(triggerRect.right, `${label} trigger: right past the card`).toBeLessThanOrEqual(cardRect.right + 1);
+          |                                                                          ^
+      708 |       expect(triggerRect.right, `${label} trigger: right past the fixed 375 design viewport`).toBeLessThanOrEqual(376);
+      709 |       expect(triggerRect.left, `${label} trigger: left of viewport`).toBeGreaterThanOrEqual(-1);
+      710 |     }
+        at c:\Users\Notandi\forritun\icelandic-weather\tests\e2e\site-comparison-width-ticket-475.spec.js:707:74
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\site-comparison-width-tick-0b9a2-ent-reachability-unaffected-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\site-comparison-width-tick-0b9a2-ent-reachability-unaffected-chromium\error-context.md
+
+
+[1A[2K  3) [chromium] › tests\e2e\site-comparison-width-ticket-475.spec.js:546:5 › Site comparison width/enlarged-text — Ticket #475 (third bounded lot) › 640 CSS-px @ deviceScaleFactor 2 (emulated 200% browser-zoom layout, labeled simulation), EN: CampsitePicker popup/trigger containment for BOTH A and B, reachability unaffected 
+
+    Error: Second campsite popup: right past viewport
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBeLessThanOrEqual[2m([22m[32mexpected[39m[2m)[22m
+
+    Expected: <= [32m641[39m
+    Received:    [31m653[39m
+
+      584 |
+      585 |         expect(dialogRect.left, `${label} popup: left of viewport`).toBeGreaterThanOrEqual(-1);
+    > 586 |         expect(dialogRect.right, `${label} popup: right past viewport`).toBeLessThanOrEqual(clientWidth + 1);
+          |                                                                         ^
+      587 |       }
+      588 |
+      589 |       expect(unexpectedRequests).toEqual([]);
+        at c:\Users\Notandi\forritun\icelandic-weather\tests\e2e\site-comparison-width-ticket-475.spec.js:586:73
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\site-comparison-width-tick-22d93-d-B-reachability-unaffected-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\site-comparison-width-tick-22d93-d-B-reachability-unaffected-chromium\error-context.md
+
+
+[1A[2K  4) [chromium] › tests\e2e\site-comparison-width-ticket-475.spec.js:627:3 › Site comparison width/enlarged-text — Ticket #475 (third bounded lot) › 375 text-only 200% simulation (root font-size doubled, labeled simulation — not real browser/text zoom), EN, Pro, expanded hourly: LOCAL acceptance — representative text doubles; FULL descendant containment against the fixed 375 design width; section's own page-overflow contribution isolated by hiding it 
+
+    Error: text-only-sim-trigger-a: clipped/sticks out — {"self":{"top":334.5,"left":73,"right":399.125,"bottom":408.5,"width":326.125,"height":74},"boundary":{"top":-78.5,"left":32,"right":343,"bottom":2868.5,"width":311,"height":2947}}
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBe[2m([22m[32mexpected[39m[2m) // Object.is equality[22m
+
+    Expected: [32mtrue[39m
+    Received: [31mfalse[39m
+
+      204 |   const insideViewportH = result.self.left >= -1 && result.self.right <= viewportWidth + 1;
+      205 |   test.info().annotations.push({ type: `contained-${label}`, description: JSON.stringify({ ...result, card, boundary, containedByBoundary, insideViewportH }) });
+    > 206 |   expect(containedByBoundary, `${label}: clipped/sticks out — ${JSON.stringify({ self: result.self, boundary })}`).toBe(true);
+          |                                                                                                                    ^
+      207 |   expect(insideViewportH, `${label}: extends horizontally outside the viewport — ${JSON.stringify(result.self)}`).toBe(true);
+      208 | }
+      209 |
+        at assertContained (c:\Users\Notandi\forritun\icelandic-weather\tests\e2e\site-comparison-width-ticket-475.spec.js:206:116)
+        at checkTriggersContained (c:\Users\Notandi\forritun\icelandic-weather\tests\e2e\site-comparison-width-ticket-475.spec.js:319:3)
+        at checkAllDescendants (c:\Users\Notandi\forritun\icelandic-weather\tests\e2e\site-comparison-width-ticket-475.spec.js:334:3)
+        at c:\Users\Notandi\forritun\icelandic-weather\tests\e2e\site-comparison-width-ticket-475.spec.js:670:5
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\site-comparison-width-tick-a9fb3-ution-isolated-by-hiding-it-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\site-comparison-width-tick-a9fb3-ution-isolated-by-hiding-it-chromium\error-context.md
+
+
+[1A[2K  5) [chromium] › tests\e2e\site-comparison-width-ticket-475.spec.js:546:5 › Site comparison width/enlarged-text — Ticket #475 (third bounded lot) › 640 CSS-px @ deviceScaleFactor 2 (emulated 200% browser-zoom layout, labeled simulation), IS: CampsitePicker popup/trigger containment for BOTH A and B, reachability unaffected 
+
+    Error: Seinna tjaldsvæði popup: right past viewport
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBeLessThanOrEqual[2m([22m[32mexpected[39m[2m)[22m
+
+    Expected: <= [32m641[39m
+    Received:    [31m653[39m
+
+      584 |
+      585 |         expect(dialogRect.left, `${label} popup: left of viewport`).toBeGreaterThanOrEqual(-1);
+    > 586 |         expect(dialogRect.right, `${label} popup: right past viewport`).toBeLessThanOrEqual(clientWidth + 1);
+          |                                                                         ^
+      587 |       }
+      588 |
+      589 |       expect(unexpectedRequests).toEqual([]);
+        at c:\Users\Notandi\forritun\icelandic-weather\tests\e2e\site-comparison-width-ticket-475.spec.js:586:73
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\site-comparison-width-tick-d3ab4-d-B-reachability-unaffected-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\site-comparison-width-tick-d3ab4-d-B-reachability-unaffected-chromium\error-context.md
+
+
+[1A[2K  5 failed
+    [chromium] › tests\e2e\site-comparison-width-ticket-475.spec.js:546:5 › Site comparison width/enlarged-text — Ticket #475 (third bounded lot) › 640 CSS-px @ deviceScaleFactor 2 (emulated 200% browser-zoom layout, labeled simulation), EN: CampsitePicker popup/trigger containment for BOTH A and B, reachability unaffected 
+    [chromium] › tests\e2e\site-comparison-width-ticket-475.spec.js:546:5 › Site comparison width/enlarged-text — Ticket #475 (third bounded lot) › 640 CSS-px @ deviceScaleFactor 2 (emulated 200% browser-zoom layout, labeled simulation), IS: CampsitePicker popup/trigger containment for BOTH A and B, reachability unaffected 
+    [chromium] › tests\e2e\site-comparison-width-ticket-475.spec.js:596:3 › Site comparison width/enlarged-text — Ticket #475 (third bounded lot) › 640 CSS-px, NON-mobile cross-check (W1): documentElement.clientWidth === window.innerWidth === 640, CampsitePicker popup/trigger still contained 
+    [chromium] › tests\e2e\site-comparison-width-ticket-475.spec.js:627:3 › Site comparison width/enlarged-text — Ticket #475 (third bounded lot) › 375 text-only 200% simulation (root font-size doubled, labeled simulation — not real browser/text zoom), EN, Pro, expanded hourly: LOCAL acceptance — representative text doubles; FULL descendant containment against the fixed 375 design width; section's own page-overflow contribution isolated by hiding it 
+    [chromium] › tests\e2e\site-comparison-width-ticket-475.spec.js:689:3 › Site comparison width/enlarged-text — Ticket #475 (third bounded lot) › 375 text-only 200% simulation: CampsitePicker trigger (vs. card AND fixed design viewport) and popup (BOTH A and B, vs. fixed design viewport) containment, reachability unaffected 
+  11 passed (16.9s)

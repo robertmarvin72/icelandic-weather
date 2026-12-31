@@ -1,0 +1,98 @@
+
+Running 12 tests using 4 workers
+
+[1A[2K[1/12] [chromium] › tests\e2e\site-comparison-width-ticket-475.spec.js:351:3 › Site comparison width/enlarged-text — Ticket #475 (third bounded lot) › 320 spot check (narrow viewport, NOT zoom): card/results still contained
+[1A[2K[2/12] [chromium] › tests\e2e\site-comparison-width-ticket-475.spec.js:371:3 › Site comparison width/enlarged-text — Ticket #475 (third bounded lot) › Desktop 1280 (W3 — no regression): two selector columns side by side, sensible date/value/winner associations, unchanged before/after
+[1A[2K[3/12] [chromium] › tests\e2e\site-comparison-width-ticket-475.spec.js:310:3 › Site comparison width/enlarged-text — Ticket #475 (third bounded lot) › 375 EN, Pro + expanded hourly: card/results containment, no sibling overlap (date/result/expand, factor label/value/winner), hourly winner name not clipped
+[1A[2K[4/12] [chromium] › tests\e2e\site-comparison-width-ticket-475.spec.js:264:3 › Site comparison width/enlarged-text — Ticket #475 (third bounded lot) › 375 IS, Pro: card/results-wrapper containment, no overlap, long name not clipped (legend + winner), genuine zero rain shown
+[1A[2K[5/12] [chromium] › tests\e2e\site-comparison-width-ticket-475.spec.js:399:5 › Site comparison width/enlarged-text — Ticket #475 (third bounded lot) › 640 CSS-px @ deviceScaleFactor 2 (emulated 200% browser-zoom layout, labeled simulation), EN, Pro: card/results containment; both A/B popups measured against the fixed viewport, search/results/close reachable
+[1A[2K[6/12] [chromium] › tests\e2e\site-comparison-width-ticket-475.spec.js:399:5 › Site comparison width/enlarged-text — Ticket #475 (third bounded lot) › 640 CSS-px @ deviceScaleFactor 2 (emulated 200% browser-zoom layout, labeled simulation), IS, Pro: card/results containment; both A/B popups measured against the fixed viewport, search/results/close reachable
+[1A[2K[7/12] [chromium] › tests\e2e\site-comparison-width-ticket-475.spec.js:451:3 › Site comparison width/enlarged-text — Ticket #475 (third bounded lot) › 375 text-only 200% simulation (root font-size doubled, labeled simulation — not real browser/text zoom), Pro: representative text doubles; card-bound containment (fixed design width) proves fit; section's own page-overflow contribution isolated by hiding it; both popups measured
+[1A[2K[8/12] [chromium] › tests\e2e\site-comparison-width-ticket-475.spec.js:529:3 › Site comparison width/enlarged-text — Ticket #475 (third bounded lot) › Picker trigger: intentional name truncation classified separately (not a failure); trigger itself stays contained; full identity available in the legend and the open popup
+[1A[2K[chromium] › tests\e2e\site-comparison-width-ticket-475.spec.js:451:3 › Site comparison width/enlarged-text — Ticket #475 (third bounded lot) › 375 text-only 200% simulation (root font-size doubled, labeled simulation — not real browser/text zoom), Pro: representative text doubles; card-bound containment (fixed design width) proves fit; section's own page-overflow contribution isolated by hiding it; both popups measured
+[#475 comparison overflow attribution] {"withSection":601,"withSectionHidden":601,"designWidth":375}
+
+[1A[2K  1) [chromium] › tests\e2e\site-comparison-width-ticket-475.spec.js:399:5 › Site comparison width/enlarged-text — Ticket #475 (third bounded lot) › 640 CSS-px @ deviceScaleFactor 2 (emulated 200% browser-zoom layout, labeled simulation), IS, Pro: card/results containment; both A/B popups measured against the fixed viewport, search/results/close reachable 
+
+    Error: Seinna tjaldsvæði popup: right past viewport
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBeLessThanOrEqual[2m([22m[32mexpected[39m[2m)[22m
+
+    Expected: <= [32m641[39m
+    Received:    [31m653[39m
+
+      442 |         // the fixed configured viewport.
+      443 |         expect(dialogRect.left, `${label} popup: left of viewport`).toBeGreaterThanOrEqual(-1);
+    > 444 |         expect(dialogRect.right, `${label} popup: right past viewport`).toBeLessThanOrEqual(vw + 1);
+          |                                                                         ^
+      445 |       }
+      446 |
+      447 |       expect(unexpectedRequests).toEqual([]);
+        at C:\Users\Notandi\forritun\icelandic-weather\tests\e2e\site-comparison-width-ticket-475.spec.js:444:73
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\site-comparison-width-tick-bb852-rch-results-close-reachable-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\site-comparison-width-tick-bb852-rch-results-close-reachable-chromium\error-context.md
+
+
+[1A[2K[9/12] [chromium] › tests\e2e\site-comparison-width-ticket-475.spec.js:558:3 › Site comparison width/enlarged-text — Ticket #475 (third bounded lot) › Free (preview already used): locked card contained, no overlap; Free (first use): live results render same as Pro
+[1A[2K  2) [chromium] › tests\e2e\site-comparison-width-ticket-475.spec.js:399:5 › Site comparison width/enlarged-text — Ticket #475 (third bounded lot) › 640 CSS-px @ deviceScaleFactor 2 (emulated 200% browser-zoom layout, labeled simulation), EN, Pro: card/results containment; both A/B popups measured against the fixed viewport, search/results/close reachable 
+
+    Error: Second campsite popup: right past viewport
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBeLessThanOrEqual[2m([22m[32mexpected[39m[2m)[22m
+
+    Expected: <= [32m641[39m
+    Received:    [31m653[39m
+
+      442 |         // the fixed configured viewport.
+      443 |         expect(dialogRect.left, `${label} popup: left of viewport`).toBeGreaterThanOrEqual(-1);
+    > 444 |         expect(dialogRect.right, `${label} popup: right past viewport`).toBeLessThanOrEqual(vw + 1);
+          |                                                                         ^
+      445 |       }
+      446 |
+      447 |       expect(unexpectedRequests).toEqual([]);
+        at C:\Users\Notandi\forritun\icelandic-weather\tests\e2e\site-comparison-width-ticket-475.spec.js:444:73
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\site-comparison-width-tick-b3a67-rch-results-close-reachable-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\site-comparison-width-tick-b3a67-rch-results-close-reachable-chromium\error-context.md
+
+
+[1A[2K[10/12] [chromium] › tests\e2e\site-comparison-width-ticket-475.spec.js:583:3 › Site comparison width/enlarged-text — Ticket #475 (third bounded lot) › Free (not yet used preview): a real comparison still renders unclipped, same as Pro
+[1A[2K  3) [chromium] › tests\e2e\site-comparison-width-ticket-475.spec.js:451:3 › Site comparison width/enlarged-text — Ticket #475 (third bounded lot) › 375 text-only 200% simulation (root font-size doubled, labeled simulation — not real browser/text zoom), Pro: representative text doubles; card-bound containment (fixed design width) proves fit; section's own page-overflow contribution isolated by hiding it; both popups measured 
+
+    Error: First campsite popup: right past the fixed 375 design viewport
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBeLessThanOrEqual[2m([22m[32mexpected[39m[2m)[22m
+
+    Expected: <= [32m376[39m
+    Received:    [31m410.5[39m
+
+      514 |
+      515 |       expect(dialogRect.left, `${label} popup: left of design viewport`).toBeGreaterThanOrEqual(-1);
+    > 516 |       expect(dialogRect.right, `${label} popup: right past the fixed 375 design viewport`).toBeLessThanOrEqual(376);
+          |                                                                                            ^
+      517 |     }
+      518 |
+      519 |     await page.screenshot({ path: "docs/ai/tasks/ticket-475/site-comparison/evidence/text-only-200pct-simulation.png", fullPage: true });
+        at C:\Users\Notandi\forritun\icelandic-weather\tests\e2e\site-comparison-width-ticket-475.spec.js:516:92
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\site-comparison-width-tick-16844-ing-it-both-popups-measured-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\site-comparison-width-tick-16844-ing-it-both-popups-measured-chromium\error-context.md
+
+
+[1A[2K[11/12] [chromium] › tests\e2e\site-comparison-width-ticket-475.spec.js:657:3 › Site comparison width/enlarged-text — Ticket #475 (third bounded lot) › Touch (IS phone): tap both picker triggers to select A/B, tap day expand/collapse
+[1A[2K[12/12] [chromium] › tests\e2e\site-comparison-width-ticket-475.spec.js:609:3 › Site comparison width/enlarged-text — Ticket #475 (third bounded lot) › Real Tab from a known start reaches both picker triggers and the day-expand control; Enter/Space act once; focus stays visible/in-bounds; picker focus-return preserved
+[1A[2K  3 failed
+    [chromium] › tests\e2e\site-comparison-width-ticket-475.spec.js:399:5 › Site comparison width/enlarged-text — Ticket #475 (third bounded lot) › 640 CSS-px @ deviceScaleFactor 2 (emulated 200% browser-zoom layout, labeled simulation), EN, Pro: card/results containment; both A/B popups measured against the fixed viewport, search/results/close reachable 
+    [chromium] › tests\e2e\site-comparison-width-ticket-475.spec.js:399:5 › Site comparison width/enlarged-text — Ticket #475 (third bounded lot) › 640 CSS-px @ deviceScaleFactor 2 (emulated 200% browser-zoom layout, labeled simulation), IS, Pro: card/results containment; both A/B popups measured against the fixed viewport, search/results/close reachable 
+    [chromium] › tests\e2e\site-comparison-width-ticket-475.spec.js:451:3 › Site comparison width/enlarged-text — Ticket #475 (third bounded lot) › 375 text-only 200% simulation (root font-size doubled, labeled simulation — not real browser/text zoom), Pro: representative text doubles; card-bound containment (fixed design width) proves fit; section's own page-overflow contribution isolated by hiding it; both popups measured 
+  9 passed (30.1s)

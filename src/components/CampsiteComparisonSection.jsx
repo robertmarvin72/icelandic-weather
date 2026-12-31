@@ -213,7 +213,7 @@ function HourlyComparisonBreakdown({ rawDataA, rawDataB, date, siteA, siteB, t }
             <span className="w-10 shrink-0 font-mono font-medium text-slate-400 dark:text-slate-500">
               {timeLabel}
             </span>
-            <span className="min-w-0 flex-1">
+            <span className="min-w-0 flex-1 break-words">
               {result.winner === "SIMILAR" ? (
                 <span className="text-slate-400 dark:text-slate-500">{t("comparisonHrSimilar")}</span>
               ) : (
@@ -244,55 +244,85 @@ function DailyComparisonRow({ result, rawDataA, rawDataB, siteA, siteB, t, lang,
 
   return (
     <div>
-      <div className="flex items-start gap-3 py-3">
-        <span className="w-[4.5rem] shrink-0 pt-0.5 text-xs text-slate-400 dark:text-slate-500">
-          {dateLabel}
-        </span>
-        <div className="min-w-0 flex-1">
-          <p
-            className={`text-sm ${
-              isSimilar
-                ? "text-slate-500 dark:text-slate-400"
-                : result.winner === "A_BETTER"
-                ? "font-medium text-emerald-700 dark:text-emerald-400"
-                : "font-medium text-sky-700 dark:text-sky-400"
-            }`}
-          >
-            {summaryLine}
-          </p>
-          {factorRows && (
-            <div className="mt-1.5 space-y-0.5">
-              {factorRows.map((row) => (
-                <div key={row.labelKey} className="flex flex-wrap items-baseline gap-x-2 text-xs">
-                  <span className="shrink-0 text-slate-400 dark:text-slate-500">
-                    {t(row.labelKey)}
-                  </span>
-                  <span className="text-slate-500 dark:text-slate-400">
-                    {row.valA != null ? formatNumber(row.valA, 1) : "—"}
-                    {" vs "}
-                    {row.valB != null ? formatNumber(row.valB, 1) : "—"}
-                    {" "}
-                    {row.unit}
-                  </span>
-                  <span
-                    className={
-                      row.better === "A"
-                        ? "text-emerald-700 dark:text-emerald-400"
+      {/* Ticket #475 (R1 correction, round 2) — RED-confirmed at the
+          text-only-200% simulation: the date column (`w-[4.5rem]`, rem-
+          based, doubles to 144px) plus the `shrink-0` expand button
+          squeezed the `min-w-0 flex-1` result block to a genuine 0px
+          (`clientWidth: 0`), not merely a narrow column — exactly Jonesy's
+          predicted row-squeeze. Moving only the expand button to its own
+          line (first attempt) left the result block at 11px: the row's
+          own available width at this simulation size is itself only
+          ~179px (card padding, result-list padding and the row gap all
+          doubled too), so the still-fixed 144px date column alone still
+          consumed nearly all of it. Fixed with the same flex-col-below-sm
+          / flex-row-at-sm+ split already proven in the Weather Finder lot,
+          applied to BOTH the expand button and the date: below `sm` the
+          date renders as its own block line above the result content (no
+          fixed width/shrink-0), and the expand control drops to its own
+          indented line below both — neither shares a row with the result
+          block, so it gets the row's full width. At `sm`+ (real viewport
+          width — Tailwind's `sm:` media query is unaffected by a root-
+          font-size override, so desktop/640@dsf2 keep the exact prior
+          single-row layout, confirmed unchanged by the W3 regression
+          check) nothing visually changes. */}
+      <div className="flex flex-col gap-1.5 py-3 sm:flex-row sm:items-start sm:gap-3">
+        <div className="min-w-0 sm:flex sm:min-w-0 sm:flex-1 sm:items-start sm:gap-3">
+          <span className="block text-xs text-slate-400 dark:text-slate-500 sm:w-[4.5rem] sm:shrink-0 sm:pt-0.5">
+            {dateLabel}
+          </span>
+          <div className="min-w-0 flex-1">
+            {/* Ticket #475 (W1/W2) — RED-confirmed at 375px IS: the winner's
+                name is interpolated directly into this sentence (no
+                separate name element exists), and a long compound Icelandic
+                name (no natural break point) overflowed this narrow result
+                column horizontally instead of wrapping. break-words lets
+                even such a word break across lines; the sentence/summary
+                text itself is unchanged. */}
+            <p
+              className={`text-sm break-words ${
+                isSimilar
+                  ? "text-slate-500 dark:text-slate-400"
+                  : result.winner === "A_BETTER"
+                  ? "font-medium text-emerald-700 dark:text-emerald-400"
+                  : "font-medium text-sky-700 dark:text-sky-400"
+              }`}
+            >
+              {summaryLine}
+            </p>
+            {factorRows && (
+              <div className="mt-1.5 space-y-0.5">
+                {factorRows.map((row) => (
+                  <div key={row.labelKey} className="flex flex-wrap items-baseline gap-x-2 text-xs">
+                    <span className="shrink-0 text-slate-400 dark:text-slate-500">
+                      {t(row.labelKey)}
+                    </span>
+                    <span className="text-slate-500 dark:text-slate-400">
+                      {row.valA != null ? formatNumber(row.valA, 1) : "—"}
+                      {" vs "}
+                      {row.valB != null ? formatNumber(row.valB, 1) : "—"}
+                      {" "}
+                      {row.unit}
+                    </span>
+                    <span
+                      className={
+                        row.better === "A"
+                          ? "text-emerald-700 dark:text-emerald-400"
+                          : row.better === "B"
+                          ? "text-sky-700 dark:text-sky-400"
+                          : "text-slate-400 dark:text-slate-500"
+                      }
+                    >
+                      {row.better === "A"
+                        ? siteA.name
                         : row.better === "B"
-                        ? "text-sky-700 dark:text-sky-400"
-                        : "text-slate-400 dark:text-slate-500"
-                    }
-                  >
-                    {row.better === "A"
-                      ? siteA.name
-                      : row.better === "B"
-                      ? siteB.name
-                      : t("comparisonHrSimilar")}
-                  </span>
-                </div>
-              ))}
-            </div>
-          )}
+                        ? siteB.name
+                        : t("comparisonHrSimilar")}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
         </div>
         <button
           type="button"
@@ -302,14 +332,20 @@ function DailyComparisonRow({ result, rawDataA, rawDataB, siteA, siteB, t, lang,
             if (next && typeof onExpand === "function") onExpand(result.date, result.winner);
           }}
           aria-expanded={expanded}
-          className="shrink-0 rounded px-2 py-0.5 text-xs text-sky-600 hover:bg-sky-50 dark:text-sky-400 dark:hover:bg-sky-900/30"
+          className="shrink-0 self-start rounded px-2 py-0.5 text-xs text-sky-600 hover:bg-sky-50 dark:text-sky-400 dark:hover:bg-sky-900/30"
         >
           {expanded ? t("comparisonHideHourly") : t("comparisonShowHourly")}
         </button>
       </div>
 
       {expanded && (
-        <div className="pb-3 pl-[5.25rem]">
+        // The indent used to be a fixed 5.25rem (date column + gap) at
+        // every size — at the text-only simulation that alone (10.5rem /
+        // 168px) left almost nothing for the hourly text. Below `sm` it
+        // now matches a fixed, non-doubling 0.75rem instead (still visibly
+        // indented under the row above); at `sm`+ it keeps the exact
+        // original 5.25rem alignment under the result column.
+        <div className="pb-3 pl-3 sm:pl-[5.25rem]">
           <HourlyComparisonBreakdown
             rawDataA={rawDataA}
             rawDataB={rawDataB}
@@ -551,13 +587,20 @@ export default function CampsiteComparisonSection({ siteList, t, lang, currentSi
       {bothSelected && !loading && !error && results && results.length > 0 && (
         <div className="mt-4 overflow-hidden rounded-xl border border-slate-200/70 dark:border-slate-700/70">
           <div className="flex flex-wrap gap-x-4 gap-y-1 border-b border-slate-100 bg-slate-50/80 px-3 py-2 text-xs font-medium text-slate-500 dark:border-slate-800 dark:bg-slate-800/40 dark:text-slate-400">
-            <span className="flex items-center gap-1.5">
-              <span className="inline-block h-2 w-2 rounded-full bg-emerald-500" aria-hidden="true" />
-              A: {siteA.name}
+            {/* Ticket #475 (W1/W2) — RED-confirmed at the text-only-200%
+                simulation: a long compound Icelandic name overflowed this
+                legend entry instead of wrapping (the bare text node after
+                the dot isn't itself a flex item, so it couldn't shrink).
+                min-w-0 on the entry lets it shrink within the flex-wrap
+                row; break-words on its own wrapped text span lets even an
+                unbreakable word break across lines. */}
+            <span className="flex min-w-0 items-center gap-1.5">
+              <span className="inline-block h-2 w-2 shrink-0 rounded-full bg-emerald-500" aria-hidden="true" />
+              <span className="min-w-0 break-words">A: {siteA.name}</span>
             </span>
-            <span className="flex items-center gap-1.5">
-              <span className="inline-block h-2 w-2 rounded-full bg-sky-500" aria-hidden="true" />
-              B: {siteB.name}
+            <span className="flex min-w-0 items-center gap-1.5">
+              <span className="inline-block h-2 w-2 shrink-0 rounded-full bg-sky-500" aria-hidden="true" />
+              <span className="min-w-0 break-words">B: {siteB.name}</span>
             </span>
           </div>
           <div className="divide-y divide-slate-100 bg-white px-3 dark:divide-slate-800/60 dark:bg-slate-900/60">
