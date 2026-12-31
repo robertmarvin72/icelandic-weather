@@ -20,7 +20,7 @@ docs/ai/tasks/ticket-475/home-decision/result-review.md
 
 ## Current handoff
 
-Ripley final PASS after Jonesy home-decision round2 PASS. Independently4 direct card/comparison suites/182 tests PASS; production diff summary HomeDecisionCard six class substitutions only, no hook change. CC browser14/14/#516/wider203/lint/build evidence attributed. Next owner phone ISEN/genuine200% table/full names/values/actions acceptance. Word-wrap/readability and simulation capture-height limits explicit. After acceptance NEXT is #475 scope/closure assessment, not another automatic implementation lot. Implementation CLOSED only; broader issue open, no new production/Git/live/config/issue actions. #505 separate.
+Owner reports last HomeDecisionCard lot committed/pushed, production/phone/ISEN accepted and requested whole #475 scope assessment. Ripley wrote docs/ai/tasks/ticket-475/scope-closure-assessment.md: PASS for six reviewed bounded homepage lots; PARTIAL for unbounded whole-site/original full200% text-resize interpretation. No specific real200% owner evidence inferred from generic "all works"; simulation/fixed-px exceptions, unresolved wider-page overflow/readability/floating-control and stale test debt explicit. No new implementation lot. Next owner decides closure with explicit scoped limitations vs retaining original broad criterion until actual resize verification; no issue mutation/follow-up creation performed. Stage remains CLOSED for completed implementation, not GitHub #475. Only docs changed, no tests/code/Git/live actions. #505 separate.
 
 ## Prior handoff history
 
