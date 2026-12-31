@@ -1039,8 +1039,8 @@ export default function RoutePlannerCard({
 
   return (
     <div className="relative rounded-2xl border border-slate-200 dark:border-slate-700 p-5 shadow-sm bg-white dark:bg-slate-900">
-      <div className="flex items-start justify-between gap-3 mb-3">
-        <div>
+      <div className="flex flex-wrap items-start justify-between gap-3 mb-3">
+        <div className="min-w-0">
           <div className="flex items-center gap-2 text-base font-bold">
             <span aria-hidden>🧭</span>
             <span>{t("travelAdvisorTitle")}</span>
@@ -1087,10 +1087,10 @@ export default function RoutePlannerCard({
             aria-expanded={advancedOpen}
             aria-controls="route-planner-advanced"
             onClick={() => setAdvancedOpen((v) => !v)}
-            className="w-full flex items-center justify-between gap-2 px-3 py-2 rounded-lg border border-slate-200 bg-slate-50/60 text-xs text-slate-600 cursor-pointer transition-colors hover:bg-slate-100 hover:border-slate-300 focus:outline-none focus:ring-2 focus:ring-slate-300/60 dark:border-slate-700/60 dark:bg-slate-800/30 dark:text-slate-300 dark:hover:bg-slate-700/40 dark:hover:border-slate-600 active:bg-slate-100 dark:active:bg-slate-700/50"
+            className="w-full flex flex-wrap items-center justify-between gap-x-2 gap-y-1 px-3 py-2 rounded-lg border border-slate-200 bg-slate-50/60 text-xs text-slate-600 cursor-pointer transition-colors hover:bg-slate-100 hover:border-slate-300 focus:outline-none focus:ring-2 focus:ring-slate-300/60 dark:border-slate-700/60 dark:bg-slate-800/30 dark:text-slate-300 dark:hover:bg-slate-700/40 dark:hover:border-slate-600 active:bg-slate-100 dark:active:bg-slate-700/50"
           >
-            <span className="inline-flex items-center gap-1.5">
-              <span aria-hidden className="text-slate-400 dark:text-slate-500">⚙</span>
+            <span className="inline-flex min-w-0 items-center gap-1.5">
+              <span aria-hidden className="shrink-0 text-slate-400 dark:text-slate-500">⚙</span>
               <span className="font-medium">{advancedOpen ? t("routePlannerHideAdvanced") : t("routePlannerShowAdvanced")}</span>
             </span>
             <span className="inline-flex items-center gap-2 text-slate-400 dark:text-slate-500">
@@ -1162,10 +1162,10 @@ export default function RoutePlannerCard({
       {error && <div className="text-xs text-red-600">{error}</div>}
 
       {!loading && !error && result && meta && (
-        <div className="grid gap-3">
+        <div className="grid grid-cols-1 gap-3">
           {/* Verdict (Decision Tool) */}
           <div className={`rounded-xl border p-4 ${verdictAccentClasses(displayDecisionLower)}`}>
-            <div className="text-xl font-black tracking-tight">
+            <div className="break-words text-xl font-black tracking-tight">
               {displayDecisionLower === "move"
                 ? t("routeStateMove")
                 : displayDecisionLower === "consider"
@@ -1267,7 +1267,7 @@ export default function RoutePlannerCard({
                 <div className="text-xs text-emerald-700 dark:text-emerald-300 mt-0.5">
                   {bestEscapeSuggestion.body}
                 </div>
-                <div className="text-sm font-semibold text-emerald-900 dark:text-emerald-100 mt-1">
+                <div className="break-words text-sm font-semibold text-emerald-900 dark:text-emerald-100 mt-1">
                   {bestEscapeSuggestion.destinationLine}
                 </div>
               </div>
@@ -1317,7 +1317,7 @@ export default function RoutePlannerCard({
               <div className="mt-2 rounded-lg border border-slate-200/70 bg-white/60 px-3 py-2 dark:border-slate-700 dark:bg-slate-900/30">
                 <div className="space-y-1">
                   {routeNarrativeLines.map((line, idx) => (
-                    <div key={idx} className="text-xs text-slate-700 dark:text-slate-300">
+                    <div key={idx} className="break-words text-xs text-slate-700 dark:text-slate-300">
                       {line}
                     </div>
                   ))}

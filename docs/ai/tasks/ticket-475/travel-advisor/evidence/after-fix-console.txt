@@ -1,0 +1,22 @@
+
+Running 18 tests using 16 workers
+
+[1A[2K[1/18] [chromium] › tests\e2e\route-planner-width-ticket-475.spec.js:334:3 › Travel advisor width/enlarged-text — Ticket #475 › invariance: rendered verdict/alternatives/numbers match the saved pre-edit baseline (Pro, EN, 1280)
+[1A[2K[2/18] [chromium] › tests\e2e\route-planner-width-ticket-475.spec.js:360:5 › Travel advisor width/enlarged-text — Ticket #475 › collapsed teaser (default state), IS, 375: title/subtitle/button contained, no overlap
+[1A[2K[3/18] [chromium] › tests\e2e\route-planner-width-ticket-475.spec.js:389:5 › Travel advisor width/enlarged-text — Ticket #475 › disclaimer overlay (unacknowledged), EN, 375: title/paragraphs/confirm contained in the overlay box, reachable
+[1A[2K[4/18] [chromium] › tests\e2e\route-planner-width-ticket-475.spec.js:455:3 › Travel advisor width/enlarged-text — Ticket #475 › disclaimer overlay (unacknowledged), 375 text-only 200% simulation: title/paragraphs/confirm contained, computed sizes doubled, confirm reachable
+[1A[2K[5/18] [chromium] › tests\e2e\route-planner-width-ticket-475.spec.js:389:5 › Travel advisor width/enlarged-text — Ticket #475 › disclaimer overlay (unacknowledged), IS, 375: title/paragraphs/confirm contained in the overlay box, reachable
+[1A[2K[6/18] [chromium] › tests\e2e\route-planner-width-ticket-475.spec.js:360:5 › Travel advisor width/enlarged-text — Ticket #475 › collapsed teaser (default state), EN, 375: title/subtitle/button contained, no overlap
+[1A[2K[7/18] [chromium] › tests\e2e\route-planner-width-ticket-475.spec.js:426:3 › Travel advisor width/enlarged-text — Ticket #475 › disclaimer overlay (unacknowledged), EN, 640@dsf2: contained, confirm reachable
+[1A[2K[8/18] [chromium] › tests\e2e\route-planner-width-ticket-475.spec.js:601:5 › Travel advisor width/enlarged-text — Ticket #475 › Pro expanded card, IS, 640@dsf2 (emulated 200% browser-zoom layout): FULL descendant containment
+[1A[2K[9/18] [chromium] › tests\e2e\route-planner-width-ticket-475.spec.js:583:3 › Travel advisor width/enlarged-text — Ticket #475 › Pro expanded card, EN, 1280 desktop: no regression, all descendants contained
+[1A[2K[10/18] [chromium] › tests\e2e\route-planner-width-ticket-475.spec.js:558:5 › Travel advisor width/enlarged-text — Ticket #475 › Pro expanded card, IS, 375: FULL descendant containment (header, advanced toggle/sliders, verdict, alternatives, explanation)
+[1A[2K[11/18] [chromium] › tests\e2e\route-planner-width-ticket-475.spec.js:558:5 › Travel advisor width/enlarged-text — Ticket #475 › Pro expanded card, EN, 375: FULL descendant containment (header, advanced toggle/sliders, verdict, alternatives, explanation)
+[1A[2K[12/18] [chromium] › tests\e2e\route-planner-width-ticket-475.spec.js:601:5 › Travel advisor width/enlarged-text — Ticket #475 › Pro expanded card, EN, 640@dsf2 (emulated 200% browser-zoom layout): FULL descendant containment
+[1A[2K[13/18] [chromium] › tests\e2e\route-planner-width-ticket-475.spec.js:668:5 › Travel advisor width/enlarged-text — Ticket #475 › Free live-preview card, IS, 375: header/single-alternative/upgrade-CTA contained
+[1A[2K[14/18] [chromium] › tests\e2e\route-planner-width-ticket-475.spec.js:621:3 › Travel advisor width/enlarged-text — Ticket #475 › Pro expanded card, EN, 375 text-only 200% simulation: representative sizes double; FULL descendant containment against the fixed 375 design width; page-overflow attribution
+[1A[2K[15/18] [chromium] › tests\e2e\route-planner-width-ticket-475.spec.js:668:5 › Travel advisor width/enlarged-text — Ticket #475 › Free live-preview card, EN, 375: header/single-alternative/upgrade-CTA contained
+[1A[2K[16/18] [chromium] › tests\e2e\route-planner-width-ticket-475.spec.js:716:3 › Travel advisor width/enlarged-text — Ticket #475 › FreeUsedLock, EN, 375: title/body/upgrade button contained
+[1A[2K[17/18] [chromium] › tests\e2e\route-planner-width-ticket-475.spec.js:746:3 › Travel advisor width/enlarged-text — Ticket #475 › Details modal smoke, EN, 375: header/Close/overall-result/reasons contained, scroll region reachable
+[1A[2K[18/18] [chromium] › tests\e2e\route-planner-width-ticket-475.spec.js:811:3 › Travel advisor width/enlarged-text — Ticket #475 › Details modal smoke, 375 text-only 200% simulation: header/Close still contained against the fixed design width
+[1A[2K  18 passed (17.7s)

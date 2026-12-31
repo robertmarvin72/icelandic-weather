@@ -1,22 +1,52 @@
 # Current AI Task
 
-Task: ticket-475-shared-campsite-picker-bounds
+Task: ticket-475-travel-advisor-width-text-resize
 Stage: CLOSED
 
 Task directory:
-docs/ai/tasks/ticket-475/campsite-picker/
+docs/ai/tasks/ticket-475/travel-advisor/
 
 Prompt review:
-docs/ai/tasks/ticket-475/campsite-picker/prompt-review.md
+docs/ai/tasks/ticket-475/travel-advisor/prompt-review.md
 
 Approved prompt:
-docs/ai/tasks/ticket-475/campsite-picker/approved-prompt-v2.md
+docs/ai/tasks/ticket-475/travel-advisor/approved-prompt-v2.md
 
 CC report:
-docs/ai/tasks/ticket-475/campsite-picker/cc-report.md
+docs/ai/tasks/ticket-475/travel-advisor/cc-report.md
 
 Result review:
-docs/ai/tasks/ticket-475/campsite-picker/result-review.md
+docs/ai/tasks/ticket-475/travel-advisor/result-review.md
+
+## Current handoff
+
+Ripley final PASS after Jonesy advisor round2 PASS. Actual layout-only RoutePlannerCard diff inspected; independently8 suites/160 tests PASS. CC browser19/19/invariance/lint/build evidence attributed. No new production edits. Next owner phone ISEN/actual200% zoom advanced sliders/verdict/cautions/long destination/narrative/alternatives/modal acceptance. Simulation fixed-modal boundary/click exception and annotation-only page-overflow attribution retained explicitly; #475 wider issue open. Implementation lot CLOSED only, no Git/live/config/issue mutations. #505 separate.
+
+## Prior handoff history
+
+## Current handoff
+
+2026-12-31: CC set CC_COMPLETE for the R1-R2 correction to ticket-475-travel-advisor-width-text-resize (travel-advisor/approved-prompt-v2.md). Extended checkAllDescendants with a new generic checkVerdictBlockTexts(page,label,opts): scans every element inside the verdict block (.rounded-xl.border.p-4) carrying a direct non-whitespace text node (discovered at run time, not a hand-picked list) and asserts self-clip (scrollWidth<=clientWidth, skipped only for computed-inline elements where clientWidth is 0 by spec) plus containment vs the block/card/viewport; presence recorded via annotation every run. Wired into checkAllDescendants (covers the whole Pro matrix) and called separately in the Free live-preview tests per R1's own "check the same elements in the Free live-preview card" instruction. Ran first against the round-1-fixed source: RED, exactly reproducing Jonesy's finding -- the escape-suggestion destination div self-clipped (scrollWidth 231 vs clientWidth 113, "3 km -> Tjaldsvaedid vid Jokulsarlon og Breidamerkursand"), saved to evidence/r1-before-fix-console.txt. Fixed with one break-words class on that div only; rerun surfaced the SECOND predicted defect (each assertion throws on first failure, masking later ones) -- the narrative box's own line re-embedding the same destination text, scrollWidth 197 vs clientWidth 113. Fixed identically, one break-words class, text/values unchanged both times. Reran: 19/19 green (evidence/r1-after-fix-console.txt; one transient unrelated "page closed" infra flake at full worker count did not reproduce at reduced workers, consistent with this session's prior parallel-worker flake history). Re-saved and viewed en-375-sim-expanded.png at full resolution: both lines now wrap cleanly inside their boxes. R2: fixed the swallowed `.catch(() => {})` on the adaptive-distance-line check into a normal assertion with explicit presence recording (not present in this fixture, recorded not silently skipped). Added one real-keyboard test (1280 desktop, never the combined isMobile+simulation artifact): Hide button focused as a known PRECEDING (non-target) anchor, real Tab->advanced toggle, Enter toggles once (aria-expanded), Tab->native radius slider, ArrowRight moves it by its existing step then ArrowLeft restores the baseline value, a few more real Tabs reach the first alternative's details action, Enter opens the modal, Escape closes it and returns focus to the exact triggering button. Moved every screenshot (main matrix, Free-preview, both modal smokes) to before any assertion that could throw, per R2. Combined production diff this entire travel-advisor lot has made: six one-line Tailwind class additions in RoutePlannerCard.jsx only (four from round 1, two break-words classes this round) -- no change to RoutePlannerDetailsModal.jsx, hooks, summary/narrative/scoring/engine/access/analytics code or any shared component. Regression: same 8 focused suites/160 jsdom tests green; lint clean; build succeeds. Invariance snapshot unchanged. Appended an "R1-R2 correction" section to travel-advisor/cc-report.md withdrawing round 1's implied "verdict block content fully checked" claim and documenting the above. No Git/live/config/issue mutations. Stopping for Jonesy's second travel-advisor/result-review.md, then Ripley -- no third round without an owner checkpoint. #475 broader issue remains open.
+
+## Prior handoff history
+
+## Current handoff
+
+Ripley REVISE after Jonesy result round1 R1–R2: nested escape destination/narrative text clips at simulation, full verdict text unmeasured; adaptive-distance assertion swallowed. Issued travel-advisor/approved-prompt-v2.md, READY_FOR_CC; next CC: "Prompt approved". RED full verdict nested-text checks Pro/Free, minimal RoutePlannerCard-only wrap fixes, GREEN; normal keyboard/slider/modal smoke already required by original scope, screenshots before assertions and explicit overflow attribution. Keep decision/data/access invariance and shared read-only STOP. No code/tests/Git/live actions by Ripley. Second result review follows; #475 broader issue open.
+
+## Prior handoff history
+
+## Current handoff
+
+2026-12-31: CC set CC_COMPLETE for ticket-475-travel-advisor-width-text-resize (travel-advisor/approved-prompt-v1.md, W1-W3). Read RoutePlannerCard.jsx (full), RoutePlannerDetailsModal.jsx (full, its own pre-existing documented overflow-x-auto/min-w-[980px] advanced-table exception confirmed matching the prompt's own allowance, not touched), useRoutePlanner.js/useFreeRecommendation.js/features.js read-only. State inventory (W2): confirmed ProLock is UNREACHABLE under current flags (bestRoutePlanner's own preview:true makes isPreview always true whenever isPro is false) -- documented, no flag change, no test for it. Built an 18-test Chromium spec covering collapsed teaser, disclaimer overlay unacknowledged (W1, 4 sizes), FreeUsedLock (W3, primed via campcastFreeRecommendationDate before navigation), Free live-preview card, the Pro expanded card's full descendant list at 375 IS/EN/1280/640@dsf2/text-only-200%-simulation, and a details-modal smoke test. Fixture (W3): base site cold/windy vs two long-named calm candidates (one with a genuine high-wind day for the caution badge), verdict determined empirically (real app renders "Move", not assumed) and saved to evidence/rendered-facts-snapshot.json before any edit; an invariance test reruns the same fixture after every change and matched exactly throughout. RED-first on the genuinely reverted source (confirmed byte-identical via git diff before rerunning): 4 real defects at the text-only-simulation only -- header's 3-item row (title/Hide/count-badge, no wrap) sticking out past the card; the advanced-toggle button self-clipping its own concatenated icon+label+closed-row text; the verdict heading overflowing the card (traced via full ancestor-chain measurement to the verdict block's own `grid gap-3` wrapper having no explicit column template, letting its single auto-sized track grow past the card's available width); and the verdict heading word itself needing break-words once that container was correctly capped. Fixed with four one-line class additions in RoutePlannerCard.jsx only (flex-wrap+min-w-0 on the header row; flex-wrap+min-w-0+shrink-0 on the advanced toggle; grid-cols-1 on the verdict grid; break-words on the verdict heading) -- reran GREEN (18/18), reverted and reconfirmed the exact same single defect RED on the genuinely unmodified source, then reapplied the identical diff and reconfirmed GREEN again. A fifth finding (the details modal's outer position:fixed sizing/click-interception diverging from measured coordinates at the combined isMobile-emulation+text-simulation state) was traced, confirmed to match the same category of "expanded virtual viewport" artifact already documented in the shared-picker lot, and documented as a test-environment limitation (not a production defect, not fixed) -- the modal's own internal containment (title/Close vs itself) remains verified correct. Regression: RoutePlannerCard's own 3 suites, RoutePlannerDetailsModal x2, useRoutePlanner x2, routePlannerSummary -- 8 files/160 jsdom tests green (one transient "no tests" vitest flake did not reproduce on immediate rerun); lint clean; build succeeds. No change to RoutePlannerDetailsModal.jsx, hooks, summary/narrative/scoring/engine/access/analytics code, or shared components. No Git/live/config/issue mutations. Stopping for Jonesy's travel-advisor/result-review.md, then Ripley -- first result round of this deliverable, no third round without an owner checkpoint.
+
+## Prior handoff history
+
+## Current handoff
+
+Jonesy prompt v1 APPROVED with W1–W3. Ripley issued travel-advisor/approved-prompt-v1.md with full disclaimer/teaser/ProLock/FreeUsedLock/live-preview state inventory, deterministic fresh Free contexts and UTC quota setup, before/after actual rendered verdict/caution/alternative/number snapshots (no seasonal verdict literal). READY_FOR_CC; next CC: "Prompt approved". Main matrix acknowledges disclaimer; own first-visit overlay measured separately. Local card/only-demonstrated-modal/wrapper layout scope; shared pill/note and engine/access read-only STOP. No app edits/tests/Git/live actions by Ripley. Prior lots accepted; #475 broader issue open; #505 separate.
+
+## Previous task history
 
 ## Current handoff
 
