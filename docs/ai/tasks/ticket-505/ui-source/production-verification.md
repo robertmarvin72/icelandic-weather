@@ -50,3 +50,8 @@ Payload verification is **PASS**. The acquisition comparison remains **pending**
 ## Follow-up on 2026-12-30
 
 Seven-day acquisition check recorded in acquisition-comparison-2026-12-30.md: 44 sessions, decision_recommendation / (not set) 4, homepage / (not set) 1, standalone (not set) 14. Internal labels persist; acquisition resolution is not established. #505 remains open. This supersedes only the earlier statement that collection-period results do not yet exist; historical payload evidence remains unchanged. Preferred processing-buffer recheck remains December 31.
+
+
+## Follow-up on 2026-12-31
+
+Identical-window GA4 recheck recorded in acquisition-comparison-2026-12-31.md: all8 source rows/counts unchanged vs Dec30, total44, decision_recommendation4, homepage1, standalone(not set)14. UI still mostly complete. #505 remains open; preferred next step is bounded read-only tracing, not another parameter rename or automatic settings change. No code/settings/Git/GitHub mutations.
