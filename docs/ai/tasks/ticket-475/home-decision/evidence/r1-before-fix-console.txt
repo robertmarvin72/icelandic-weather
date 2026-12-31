@@ -1,0 +1,46 @@
+
+Running 14 tests using 14 workers
+
+[1A[2K[1/14] [chromium] › tests\e2e\home-decision-width-ticket-475.spec.js:496:3 › Home decision card width/enlarged-text — Ticket #475 › invariance: rendered title/body/candidate/table numbers match the saved pre-edit baseline (Pro, EN, 1280)
+[1A[2K[2/14] [chromium] › tests\e2e\home-decision-width-ticket-475.spec.js:522:5 › Home decision card width/enlarged-text — Ticket #475 › (a) Pro candidate-visible full table, IS, 375: per-cell containment, no sibling text overlap
+[1A[2K[3/14] [chromium] › tests\e2e\home-decision-width-ticket-475.spec.js:562:5 › Home decision card width/enlarged-text — Ticket #475 › (a) Pro candidate-visible full table, EN, 640@dsf2 (emulated 200% browser-zoom layout): per-cell containment
+[1A[2K[4/14] [chromium] › tests\e2e\home-decision-width-ticket-475.spec.js:583:3 › Home decision card width/enlarged-text — Ticket #475 › (a) Pro candidate-visible full table, EN, 375 text-only 200% simulation: representative sizes double; per-cell containment against the fixed design width
+[1A[2K[5/14] [chromium] › tests\e2e\home-decision-width-ticket-475.spec.js:522:5 › Home decision card width/enlarged-text — Ticket #475 › (a) Pro candidate-visible full table, EN, 375: per-cell containment, no sibling text overlap
+[1A[2K[6/14] [chromium] › tests\e2e\home-decision-width-ticket-475.spec.js:625:3 › Home decision card width/enlarged-text — Ticket #475 › (b) candidate raw wind missing one day: dash cell with sr-only text, temp/precipitation cells still render real numbers, no sibling overlap
+[1A[2K[7/14] [chromium] › tests\e2e\home-decision-width-ticket-475.spec.js:545:3 › Home decision card width/enlarged-text — Ticket #475 › (a) Pro candidate-visible full table, EN, 1280 desktop: no regression
+[1A[2K[8/14] [chromium] › tests\e2e\home-decision-width-ticket-475.spec.js:655:5 › Home decision card width/enlarged-text — Ticket #475 › (c) Free locked move/consider, IS, 375: no table, no candidate identity, CTA contained
+[1A[2K[9/14] [chromium] › tests\e2e\home-decision-width-ticket-475.spec.js:562:5 › Home decision card width/enlarged-text — Ticket #475 › (a) Pro candidate-visible full table, IS, 640@dsf2 (emulated 200% browser-zoom layout): per-cell containment
+[1A[2K[10/14] [chromium] › tests\e2e\home-decision-width-ticket-475.spec.js:655:5 › Home decision card width/enlarged-text — Ticket #475 › (c) Free locked move/consider, EN, 375: no table, no candidate identity, CTA contained
+[1A[2K[11/14] [chromium] › tests\e2e\home-decision-width-ticket-475.spec.js:683:3 › Home decision card width/enlarged-text — Ticket #475 › (d) stay / no-candidate state: no table, canonical stay title, no crash
+[1A[2K[12/14] [chromium] › tests\e2e\home-decision-width-ticket-475.spec.js:704:3 › Home decision card width/enlarged-text — Ticket #475 › (e) stale pairing: switching site with a delayed forecast response shows the updating text and dash current-side cells
+[1A[2K[13/14] [chromium] › tests\e2e\home-decision-width-ticket-475.spec.js:780:3 › Home decision card width/enlarged-text — Ticket #475 › Touch: tapping the candidate CTA on a touch viewport invokes its callback
+[1A[2K[14/14] [chromium] › tests\e2e\home-decision-width-ticket-475.spec.js:745:3 › Home decision card width/enlarged-text — Ticket #475 › Keyboard: real Tab reaches the candidate CTA; Enter invokes its callback once (EN, 1280 desktop)
+[1A[2K  1) [chromium] › tests\e2e\home-decision-width-ticket-475.spec.js:583:3 › Home decision card width/enlarged-text — Ticket #475 › (a) Pro candidate-visible full table, EN, 375 text-only 200% simulation: representative sizes double; per-cell containment against the fixed design width 
+
+    Error: en-sim: "Better weather is likely at Tjaldsvæðið við Jökulsárlón og Breiðamerkursand over the next " (DIV.mt-1.5 text-sm opacity-90) self-clips — scrollWidth 224 > clientWidth 201
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBe[2m([22m[32mexpected[39m[2m) // Object.is equality[22m
+
+    Expected: [32mtrue[39m
+    Received: [31mfalse[39m
+
+      450 |         rec.scrollWidth <= rec.clientWidth + tol,
+      451 |         `${label}: "${rec.text}" (${rec.tag}.${rec.cls}) self-clips — scrollWidth ${rec.scrollWidth} > clientWidth ${rec.clientWidth}`
+    > 452 |       ).toBe(true);
+          |         ^
+      453 |     }
+      454 |     const inColumn = rec.textRect.left >= data.columnRect.left - tol && rec.textRect.right <= data.columnRect.right + tol;
+      455 |     const inCard = rec.textRect.left >= data.cardRect.left - tol && rec.textRect.right <= data.cardRect.right + tol;
+        at checkOutsideTableTexts (C:\Users\Notandi\forritun\icelandic-weather\tests\e2e\home-decision-width-ticket-475.spec.js:452:9)
+        at C:\Users\Notandi\forritun\icelandic-weather\tests\e2e\home-decision-width-ticket-475.spec.js:617:5
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\home-decision-width-ticket-5f647-inst-the-fixed-design-width-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\home-decision-width-ticket-5f647-inst-the-fixed-design-width-chromium\error-context.md
+
+
+[1A[2K  1 failed
+    [chromium] › tests\e2e\home-decision-width-ticket-475.spec.js:583:3 › Home decision card width/enlarged-text — Ticket #475 › (a) Pro candidate-visible full table, EN, 375 text-only 200% simulation: representative sizes double; per-cell containment against the fixed design width 
+  13 passed (7.6s)

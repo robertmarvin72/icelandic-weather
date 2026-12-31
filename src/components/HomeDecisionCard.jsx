@@ -448,7 +448,7 @@ export default function HomeDecisionCard({
           <div className={model.tone === "move" ? "text-base font-bold" : "text-sm font-semibold"}>
             {model.title}
           </div>
-          <div className="mt-1.5 text-sm opacity-90">{model.body}</div>
+          <div className="mt-1.5 break-words text-sm opacity-90">{model.body}</div>
           {model.painLine && (
             <div className="mt-1 text-xs opacity-75">{model.painLine}</div>
           )}
@@ -482,12 +482,12 @@ export default function HomeDecisionCard({
                     <th scope="col" className="sr-only py-1 pr-2 font-medium">
                       {t("comparisonTableFactorHeader")}
                     </th>
-                    <th scope="col" className="truncate py-1 pr-2 font-medium">
+                    <th scope="col" className="break-words py-1 pr-2 font-medium">
                       {currentValuesVisible
                         ? currentSiteName || t("comparisonTableCurrentSiteFallback")
                         : t("comparisonTablePairingUpdating")}
                     </th>
-                    <th scope="col" className="truncate py-1 font-medium">
+                    <th scope="col" className="break-words py-1 font-medium">
                       {best.site?.name}
                     </th>
                   </tr>
@@ -495,10 +495,10 @@ export default function HomeDecisionCard({
                 <tbody>
                   {comparisonRows.map((row) => (
                     <tr key={row.key} className="border-b border-current/5 last:border-0">
-                      <th scope="row" className="py-1 pr-2 font-normal opacity-80">
+                      <th scope="row" className="break-words py-1 pr-2 font-normal opacity-80">
                         {row.label}
                       </th>
-                      <td className="py-1 pr-2">
+                      <td className="break-words py-1 pr-2">
                         {currentValuesVisible ? (
                           formatComparisonCell(row.current, row.convert, row.unit) ?? (
                             <span>
@@ -513,7 +513,7 @@ export default function HomeDecisionCard({
                           </span>
                         )}
                       </td>
-                      <td className="py-1">
+                      <td className="break-words py-1">
                         {formatComparisonCell(row.candidate, row.convert, row.unit) ?? (
                           <span>
                             {"— "}

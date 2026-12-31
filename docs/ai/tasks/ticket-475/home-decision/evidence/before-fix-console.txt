@@ -1,0 +1,154 @@
+
+Running 14 tests using 4 workers
+
+[1A[2K[1/14] [chromium] › tests\e2e\home-decision-width-ticket-475.spec.js:412:5 › Home decision card width/enlarged-text — Ticket #475 › (a) Pro candidate-visible full table, EN, 375: per-cell containment, no sibling text overlap
+[1A[2K[2/14] [chromium] › tests\e2e\home-decision-width-ticket-475.spec.js:386:3 › Home decision card width/enlarged-text — Ticket #475 › invariance: rendered title/body/candidate/table numbers match the saved pre-edit baseline (Pro, EN, 1280)
+[1A[2K[3/14] [chromium] › tests\e2e\home-decision-width-ticket-475.spec.js:412:5 › Home decision card width/enlarged-text — Ticket #475 › (a) Pro candidate-visible full table, IS, 375: per-cell containment, no sibling text overlap
+[1A[2K[4/14] [chromium] › tests\e2e\home-decision-width-ticket-475.spec.js:432:3 › Home decision card width/enlarged-text — Ticket #475 › (a) Pro candidate-visible full table, EN, 1280 desktop: no regression
+[1A[2K[5/14] [chromium] › tests\e2e\home-decision-width-ticket-475.spec.js:449:5 › Home decision card width/enlarged-text — Ticket #475 › (a) Pro candidate-visible full table, IS, 640@dsf2 (emulated 200% browser-zoom layout): per-cell containment
+[1A[2K[6/14] [chromium] › tests\e2e\home-decision-width-ticket-475.spec.js:449:5 › Home decision card width/enlarged-text — Ticket #475 › (a) Pro candidate-visible full table, EN, 640@dsf2 (emulated 200% browser-zoom layout): per-cell containment
+[1A[2K  1) [chromium] › tests\e2e\home-decision-width-ticket-475.spec.js:449:5 › Home decision card width/enlarged-text — Ticket #475 › (a) Pro candidate-visible full table, IS, 640@dsf2 (emulated 200% browser-zoom layout): per-cell containment 
+
+    Error: is-640dsf2: current-site header name is ellipsized with no other visible identity — {"scrollWidth":228,"clientWidth":184,"content":"Hraunbrúnartjaldsvæðisheiðardalsstaður","truncated":true}
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBe[2m([22m[32mexpected[39m[2m) // Object.is equality[22m
+
+    Expected: [32mfalse[39m
+    Received: [31mtrue[39m
+
+      364 |   // the table. A truncated current-site header is therefore a real loss of
+      365 |   // the only visible identity for that site.
+    > 366 |   expect(currentIdentity.truncated, `${label}: current-site header name is ellipsized with no other visible identity — ${JSON.stringify(currentIdentity)}`).toBe(false);
+          |                                                                                                                                                             ^
+      367 |   void candidateIdentity; // recorded via annotation only — candidate's own full name is also visible elsewhere (the candidate line above the table), so its header truncation alone is not asserted as this lot's defect.
+      368 |
+      369 |   const rows = table.locator("tbody tr");
+        at checkTableCells (c:\Users\Notandi\forritun\icelandic-weather\tests\e2e\home-decision-width-ticket-475.spec.js:366:157)
+        at c:\Users\Notandi\forritun\icelandic-weather\tests\e2e\home-decision-width-ticket-475.spec.js:462:7
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\home-decision-width-ticket-3c585-layout-per-cell-containment-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\home-decision-width-ticket-3c585-layout-per-cell-containment-chromium\error-context.md
+
+
+[1A[2K  2) [chromium] › tests\e2e\home-decision-width-ticket-475.spec.js:449:5 › Home decision card width/enlarged-text — Ticket #475 › (a) Pro candidate-visible full table, EN, 640@dsf2 (emulated 200% browser-zoom layout): per-cell containment 
+
+    Error: en-640dsf2: current-site header name is ellipsized with no other visible identity — {"scrollWidth":228,"clientWidth":184,"content":"Hraunbrúnartjaldsvæðisheiðardalsstaður","truncated":true}
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBe[2m([22m[32mexpected[39m[2m) // Object.is equality[22m
+
+    Expected: [32mfalse[39m
+    Received: [31mtrue[39m
+
+      364 |   // the table. A truncated current-site header is therefore a real loss of
+      365 |   // the only visible identity for that site.
+    > 366 |   expect(currentIdentity.truncated, `${label}: current-site header name is ellipsized with no other visible identity — ${JSON.stringify(currentIdentity)}`).toBe(false);
+          |                                                                                                                                                             ^
+      367 |   void candidateIdentity; // recorded via annotation only — candidate's own full name is also visible elsewhere (the candidate line above the table), so its header truncation alone is not asserted as this lot's defect.
+      368 |
+      369 |   const rows = table.locator("tbody tr");
+        at checkTableCells (c:\Users\Notandi\forritun\icelandic-weather\tests\e2e\home-decision-width-ticket-475.spec.js:366:157)
+        at c:\Users\Notandi\forritun\icelandic-weather\tests\e2e\home-decision-width-ticket-475.spec.js:462:7
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\home-decision-width-ticket-08e64-layout-per-cell-containment-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\home-decision-width-ticket-08e64-layout-per-cell-containment-chromium\error-context.md
+
+
+[1A[2K[7/14] [chromium] › tests\e2e\home-decision-width-ticket-475.spec.js:468:3 › Home decision card width/enlarged-text — Ticket #475 › (a) Pro candidate-visible full table, EN, 375 text-only 200% simulation: representative sizes double; per-cell containment against the fixed design width
+[1A[2K[8/14] [chromium] › tests\e2e\home-decision-width-ticket-475.spec.js:502:3 › Home decision card width/enlarged-text — Ticket #475 › (b) candidate raw wind missing one day: dash cell with sr-only text, temp/precipitation cells still render real numbers, no sibling overlap
+[1A[2K  3) [chromium] › tests\e2e\home-decision-width-ticket-475.spec.js:412:5 › Home decision card width/enlarged-text — Ticket #475 › (a) Pro candidate-visible full table, EN, 375: per-cell containment, no sibling text overlap 
+
+    Error: en-375: current-site header name is ellipsized with no other visible identity — {"scrollWidth":228,"clientWidth":96,"content":"Hraunbrúnartjaldsvæðisheiðardalsstaður","truncated":true}
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBe[2m([22m[32mexpected[39m[2m) // Object.is equality[22m
+
+    Expected: [32mfalse[39m
+    Received: [31mtrue[39m
+
+      364 |   // the table. A truncated current-site header is therefore a real loss of
+      365 |   // the only visible identity for that site.
+    > 366 |   expect(currentIdentity.truncated, `${label}: current-site header name is ellipsized with no other visible identity — ${JSON.stringify(currentIdentity)}`).toBe(false);
+          |                                                                                                                                                             ^
+      367 |   void candidateIdentity; // recorded via annotation only — candidate's own full name is also visible elsewhere (the candidate line above the table), so its header truncation alone is not asserted as this lot's defect.
+      368 |
+      369 |   const rows = table.locator("tbody tr");
+        at checkTableCells (c:\Users\Notandi\forritun\icelandic-weather\tests\e2e\home-decision-width-ticket-475.spec.js:366:157)
+        at c:\Users\Notandi\forritun\icelandic-weather\tests\e2e\home-decision-width-ticket-475.spec.js:425:7
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\home-decision-width-ticket-ff950-ent-no-sibling-text-overlap-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\home-decision-width-ticket-ff950-ent-no-sibling-text-overlap-chromium\error-context.md
+
+
+[1A[2K  4) [chromium] › tests\e2e\home-decision-width-ticket-475.spec.js:412:5 › Home decision card width/enlarged-text — Ticket #475 › (a) Pro candidate-visible full table, IS, 375: per-cell containment, no sibling text overlap 
+
+    Error: is-375: current-site header name is ellipsized with no other visible identity — {"scrollWidth":228,"clientWidth":96,"content":"Hraunbrúnartjaldsvæðisheiðardalsstaður","truncated":true}
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBe[2m([22m[32mexpected[39m[2m) // Object.is equality[22m
+
+    Expected: [32mfalse[39m
+    Received: [31mtrue[39m
+
+      364 |   // the table. A truncated current-site header is therefore a real loss of
+      365 |   // the only visible identity for that site.
+    > 366 |   expect(currentIdentity.truncated, `${label}: current-site header name is ellipsized with no other visible identity — ${JSON.stringify(currentIdentity)}`).toBe(false);
+          |                                                                                                                                                             ^
+      367 |   void candidateIdentity; // recorded via annotation only — candidate's own full name is also visible elsewhere (the candidate line above the table), so its header truncation alone is not asserted as this lot's defect.
+      368 |
+      369 |   const rows = table.locator("tbody tr");
+        at checkTableCells (c:\Users\Notandi\forritun\icelandic-weather\tests\e2e\home-decision-width-ticket-475.spec.js:366:157)
+        at c:\Users\Notandi\forritun\icelandic-weather\tests\e2e\home-decision-width-ticket-475.spec.js:425:7
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\home-decision-width-ticket-e354f-ent-no-sibling-text-overlap-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\home-decision-width-ticket-e354f-ent-no-sibling-text-overlap-chromium\error-context.md
+
+
+[1A[2K[9/14] [chromium] › tests\e2e\home-decision-width-ticket-475.spec.js:532:5 › Home decision card width/enlarged-text — Ticket #475 › (c) Free locked move/consider, IS, 375: no table, no candidate identity, CTA contained
+[1A[2K[10/14] [chromium] › tests\e2e\home-decision-width-ticket-475.spec.js:532:5 › Home decision card width/enlarged-text — Ticket #475 › (c) Free locked move/consider, EN, 375: no table, no candidate identity, CTA contained
+[1A[2K[11/14] [chromium] › tests\e2e\home-decision-width-ticket-475.spec.js:559:3 › Home decision card width/enlarged-text — Ticket #475 › (d) stay / no-candidate state: no table, canonical stay title, no crash
+[1A[2K  5) [chromium] › tests\e2e\home-decision-width-ticket-475.spec.js:468:3 › Home decision card width/enlarged-text — Ticket #475 › (a) Pro candidate-visible full table, EN, 375 text-only 200% simulation: representative sizes double; per-cell containment against the fixed design width 
+
+    Error: en-sim: current-site header name is ellipsized with no other visible identity — {"scrollWidth":457,"clientWidth":67,"content":"Hraunbrúnartjaldsvæðisheiðardalsstaður","truncated":true}
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBe[2m([22m[32mexpected[39m[2m) // Object.is equality[22m
+
+    Expected: [32mfalse[39m
+    Received: [31mtrue[39m
+
+      364 |   // the table. A truncated current-site header is therefore a real loss of
+      365 |   // the only visible identity for that site.
+    > 366 |   expect(currentIdentity.truncated, `${label}: current-site header name is ellipsized with no other visible identity — ${JSON.stringify(currentIdentity)}`).toBe(false);
+          |                                                                                                                                                             ^
+      367 |   void candidateIdentity; // recorded via annotation only — candidate's own full name is also visible elsewhere (the candidate line above the table), so its header truncation alone is not asserted as this lot's defect.
+      368 |
+      369 |   const rows = table.locator("tbody tr");
+        at checkTableCells (c:\Users\Notandi\forritun\icelandic-weather\tests\e2e\home-decision-width-ticket-475.spec.js:366:157)
+        at c:\Users\Notandi\forritun\icelandic-weather\tests\e2e\home-decision-width-ticket-475.spec.js:494:5
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\home-decision-width-ticket-5f647-inst-the-fixed-design-width-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\home-decision-width-ticket-5f647-inst-the-fixed-design-width-chromium\error-context.md
+
+
+[1A[2K[12/14] [chromium] › tests\e2e\home-decision-width-ticket-475.spec.js:580:3 › Home decision card width/enlarged-text — Ticket #475 › (e) stale pairing: switching site with a delayed forecast response shows the updating text and dash current-side cells
+[1A[2K[13/14] [chromium] › tests\e2e\home-decision-width-ticket-475.spec.js:620:3 › Home decision card width/enlarged-text — Ticket #475 › Keyboard: real Tab reaches the candidate CTA; Enter invokes its callback once (EN, 1280 desktop)
+[1A[2K[14/14] [chromium] › tests\e2e\home-decision-width-ticket-475.spec.js:655:3 › Home decision card width/enlarged-text — Ticket #475 › Touch: tapping the candidate CTA on a touch viewport invokes its callback
+[1A[2K  5 failed
+    [chromium] › tests\e2e\home-decision-width-ticket-475.spec.js:412:5 › Home decision card width/enlarged-text — Ticket #475 › (a) Pro candidate-visible full table, IS, 375: per-cell containment, no sibling text overlap 
+    [chromium] › tests\e2e\home-decision-width-ticket-475.spec.js:412:5 › Home decision card width/enlarged-text — Ticket #475 › (a) Pro candidate-visible full table, EN, 375: per-cell containment, no sibling text overlap 
+    [chromium] › tests\e2e\home-decision-width-ticket-475.spec.js:449:5 › Home decision card width/enlarged-text — Ticket #475 › (a) Pro candidate-visible full table, IS, 640@dsf2 (emulated 200% browser-zoom layout): per-cell containment 
+    [chromium] › tests\e2e\home-decision-width-ticket-475.spec.js:449:5 › Home decision card width/enlarged-text — Ticket #475 › (a) Pro candidate-visible full table, EN, 640@dsf2 (emulated 200% browser-zoom layout): per-cell containment 
+    [chromium] › tests\e2e\home-decision-width-ticket-475.spec.js:468:3 › Home decision card width/enlarged-text — Ticket #475 › (a) Pro candidate-visible full table, EN, 375 text-only 200% simulation: representative sizes double; per-cell containment against the fixed design width 
+  9 passed (33.7s)

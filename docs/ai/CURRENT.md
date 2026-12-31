@@ -1,22 +1,46 @@
 # Current AI Task
 
-Task: ticket-475-travel-advisor-width-text-resize
+Task: ticket-475-home-decision-width-text-resize
 Stage: CLOSED
 
 Task directory:
-docs/ai/tasks/ticket-475/travel-advisor/
+docs/ai/tasks/ticket-475/home-decision/
 
 Prompt review:
-docs/ai/tasks/ticket-475/travel-advisor/prompt-review.md
+docs/ai/tasks/ticket-475/home-decision/prompt-review.md
 
 Approved prompt:
-docs/ai/tasks/ticket-475/travel-advisor/approved-prompt-v2.md
+docs/ai/tasks/ticket-475/home-decision/approved-prompt-v2.md
 
 CC report:
-docs/ai/tasks/ticket-475/travel-advisor/cc-report.md
+docs/ai/tasks/ticket-475/home-decision/cc-report.md
 
 Result review:
-docs/ai/tasks/ticket-475/travel-advisor/result-review.md
+docs/ai/tasks/ticket-475/home-decision/result-review.md
+
+## Current handoff
+
+Ripley final PASS after Jonesy home-decision round2 PASS. Independently4 direct card/comparison suites/182 tests PASS; production diff summary HomeDecisionCard six class substitutions only, no hook change. CC browser14/14/#516/wider203/lint/build evidence attributed. Next owner phone ISEN/genuine200% table/full names/values/actions acceptance. Word-wrap/readability and simulation capture-height limits explicit. After acceptance NEXT is #475 scope/closure assessment, not another automatic implementation lot. Implementation CLOSED only; broader issue open, no new production/Git/live/config/issue actions. #505 separate.
+
+## Prior handoff history
+
+## Current handoff
+
+2026-12-31: CC set CC_COMPLETE for the R1-R2 correction to ticket-475-home-decision-width-text-resize (home-decision/approved-prompt-v2.md). R1: extended tests/e2e/home-decision-width-ticket-475.spec.js with a generic runtime scan (checkOutsideTableTexts, same technique as the travel-advisor lot's checkVerdictBlockTexts) of every element in the card's content column carrying a direct text node -- naturally covers badge/title/body/painLine/candidate name/distance/comfort pills/caption/qualifier/each CTA, not a hand-picked list -- checking self-clip (scrollWidth<=clientWidth, skipped only for computed-inline elements where clientWidth is always 0) plus painted-text-range containment (Range.getBoundingClientRect()) against the content column and card; wired into 375 IS/EN, 640@dsf2 IS/EN, the simulation, Free-locked IS/EN and the stale-pairing state. Ran first against the current (round-1-fixed) source: exactly 1 genuine failure, precisely Jonesy's own quoted finding -- the body div (no break-words) self-clips at the simulation only (scrollWidth 224 vs clientWidth 201); every other combination including all of states (a)-(e) already clean. Fixed with one class, break-words on the body div only, text unchanged. Reran GREEN 14/14, twice. Re-viewed en-375-sim-full.png at full resolution: the long candidate name now wraps cleanly inside the card.
+
+R2: traced why two "full card" screenshots were short even after waiting for candidate-name visibility -- via temporary debug instrumentation (added then removed), confirmed cardLocator always resolved correctly, but the page was never actually scrolled so the WHOLE card (not just its top) sat inside the viewport; a prior scroll helper only corrected header-overlap at the card's top, doing nothing when the card's own bottom (table rows/qualifier/CTA) simply extended past the viewport's bottom edge. Fixed scrollBelowStickyHeader to always realign (not only when overlapped), and for the text-only-200% simulation (far taller than any phone viewport) resized the viewport to the card's measured height before capturing so one screenshot covers the whole thing; waitForFullCardReady now unconditionally waits for the last table row and the CTA rather than skipping on a momentary zero count. Re-captured and DIRECTLY VIEWED every full-card image: is-375-full.png/en-375-full.png/en-375-sim-full.png now show title through CTA in one image; table-only-sim.png no longer has its top rows hidden behind the sticky header. is-640-dsf2-full.png/en-640-dsf2-full.png were already correct, confirmed unaffected.
+
+Combined production diff this entire lot (both rounds): 6 one-line Tailwind class changes in HomeDecisionCard.jsx only (5 from round 1 -- both site headers truncate->break-words, row-label th + both value tds gained break-words -- plus this round's body-div break-words). No markup/text/translation/data-flow change. Regression: HomeDecisionCard.test.jsx + 5 sibling suites (6 files/203 tests) green; comparison-wind-display-ticket-516.spec.js (production build, untouched) 5/5 green; lint clean; build succeeds. No change to App.jsx, hooks, comparisonUtils/comparisonWindDisplay, scoring/engine/access/analytics code, or the #516 spec itself. No Git/live/config/issue mutations. Appended an "R1-R2 correction" section to home-decision/cc-report.md withdrawing the prior "already met"/"full card" claims where they were unmeasured or cropped, documenting the above in full. Stopping for Jonesy's second home-decision/result-review.md, then Ripley -- second result round of this distinct deliverable, no third round without an owner checkpoint. After owner acceptance, next remains the #475 scope/closure assessment, not a new automatic implementation lot.
+
+Ripley REVISE after Jonesy result round1 R1–R2. Table fixes valid but body long word overflows content column in simulation; outside-table text/CTAs unmeasured and full-card screenshots cropped. Issued home-decision/approved-prompt-v2.md, READY_FOR_CC; next CC: "Prompt approved". RED current-source full content text-range checks, minimal local wrapping fixes, unchanged rendered facts; honest full/segmented inspected images before assertions. No code/tests/Git/live actions by Ripley. Second result review follows; after owner acceptance next is #475 scope/closure assessment, no new automatic implementation lot.
+
+## Prior handoff history
+
+## Current handoff
+
+2026-12-31: CC set CC_COMPLETE for ticket-475-home-decision-width-text-resize (home-decision/approved-prompt-v1.md, W1-W2). Read HomeDecisionCard.jsx in full, App.jsx's call site, useComparisonState.js/comparisonUtils.js/comparisonWindDisplay.js (read-only), HomeDecisionCard.test.jsx's own #442 fixture conventions, and comparison-wind-display-ticket-516.spec.js in full (untouched; its own production-build config rerun at the end to confirm no regression). State inventory (W2): all 5 named states -- (a) Pro full table, (b) candidate raw wind missing one day, (c) Free locked, (d) stay/no-candidate (identical calm weather everywhere, a real engine "stay"), (e) stale pairing -- were genuinely REACHED via real wiring, none faked/injected; (e) specifically by switching the selected site via the real picker while delaying that site's own /api/forecast response, exploiting the real requestedFor-vs-site staleness window (confirmed via annotation state-e-reached:"true" and a viewed screenshot showing the "Updating..." header + dash current-side cells). Wrote tests/e2e/home-decision-width-ticket-475.spec.js with a per-cell (not table-rect) containment matrix per W1: both site headers checked for identity-loss via truncation (scrollWidth>clientWidth -- the correct signal for a clipped/ellipsized `truncate` cell), row labels/value cells checked via Range.getBoundingClientRect() self-containment + pairwise overlap (the correct signal for an unclipped table-fixed cell, which paints ink past its own never-growing box instead of clipping). Ran RED first on the unmodified source (after fixing 3 of CC's own test-authoring bugs: wrong assumed stay-title literal, a 3rd fixture site accidentally sharing the candidate's good weather and stealing comparisonState.best, and a fixed-px caption used for the representative-font-size check instead of a rem-based one): 5 genuine failures, all the SAME W1-predicted root cause -- the current-site header (the ONLY place that name is ever shown; heading/body only ever interpolate the candidate's name) truncated/ellipsized at 375 IS/EN, 640@dsf2 IS/EN and the simulation. Fixed both headers (truncate->break-words, applied identically to both headers since they're structurally symmetric). Rerun surfaced a SECOND masked defect once headers were fixed: row labels/value cells (no clip rule at all by table-cell default) genuinely painting past their own fixed-width cell at the simulation -- fixed with break-words added to the row-label th and all 6 value tds. 5 one-line class changes total in HomeDecisionCard.jsx only, caption/scope/column/text semantics untouched. Reran GREEN 14/14 (stable across 2 runs), viewed the simulation table-only screenshot directly: headers/labels/values all wrap cleanly, no data loss, no sibling overlap even at the extreme doubled-text size. Regression: HomeDecisionCard.test.jsx + useComparisonState/comparisonUtils/comparisonWindDisplay/researchQuiz-scenarios/DecisionQuizResearch (6 files/203 tests) green; the already-accepted comparison-wind-display-ticket-516.spec.js (production build, untouched) rerun 5/5 green, confirming no regression to that already-accepted surface; one unrelated jsdom flake (App.affiliateHolder.test.jsx, which mocks HomeDecisionCard out entirely) confirmed non-reproducing in isolation; lint clean; build succeeds. Invariance snapshot (title/body/candidate/caption/9 cell texts) unchanged throughout. No change to App.jsx, hooks, comparisonUtils/comparisonWindDisplay, the #516 spec, scoring/engine/access/analytics code. No Git/live/config/issue mutations. Wrote home-decision/cc-report.md recommending an owner #475 scope/closure assessment as the next step (this was the last currently-proposed bounded #475 implementation lot per the approved prompt) -- not proposing further implementation lots itself. Stopping for Jonesy's home-decision/result-review.md, then Ripley -- first result round of this distinct deliverable, no third round without an owner checkpoint.
+
+## Previous task history
 
 ## Current handoff
 
