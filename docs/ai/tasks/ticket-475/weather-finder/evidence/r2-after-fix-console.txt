@@ -1,0 +1,19 @@
+
+Running 10 tests using 4 workers
+
+[1A[2K[1/10] [chromium] › tests\e2e\weather-finder-width-ticket-475.spec.js:389:3 › Weather Finder width/enlarged-text — Ticket #475 (second bounded lot) › Driest's single-row layout (no flex-col split): long name not truncated and metric stays reachable at 375
+[1A[2K[2/10] [chromium] › tests\e2e\weather-finder-width-ticket-475.spec.js:354:3 › Weather Finder width/enlarged-text — Ticket #475 (second bounded lot) › 375 EN, 320 spot check (narrow viewport, NOT zoom), and Pro radius/day rows contained with no overlap
+[1A[2K[3/10] [chromium] › tests\e2e\weather-finder-width-ticket-475.spec.js:308:3 › Weather Finder width/enlarged-text — Ticket #475 (second bounded lot) › 375 IS: card/page fit, no overlap, long name not truncated — all three modes, Free
+[1A[2K[4/10] [chromium] › tests\e2e\weather-finder-width-ticket-475.spec.js:414:3 › Weather Finder width/enlarged-text — Ticket #475 (second bounded lot) › Desktop 1280 (W3 — no regression): name+metric stay one line, metric right-aligned to row end, row order unchanged, in every mode
+[1A[2K[5/10] [chromium] › tests\e2e\weather-finder-width-ticket-475.spec.js:447:5 › Weather Finder width/enlarged-text — Ticket #475 (second bounded lot) › 640 CSS-px @ deviceScaleFactor 2 (emulated 200% browser-zoom layout, labeled simulation — Playwright cannot set real page zoom), EN, Pro: card/page fit, no overlap, title/Hide/metric/period/reason/radius/day all contained
+[1A[2K[6/10] [chromium] › tests\e2e\weather-finder-width-ticket-475.spec.js:447:5 › Weather Finder width/enlarged-text — Ticket #475 (second bounded lot) › 640 CSS-px @ deviceScaleFactor 2 (emulated 200% browser-zoom layout, labeled simulation — Playwright cannot set real page zoom), IS, Pro: card/page fit, no overlap, title/Hide/metric/period/reason/radius/day all contained
+[1A[2K[7/10] [chromium] › tests\e2e\weather-finder-width-ticket-475.spec.js:473:3 › Weather Finder width/enlarged-text — Ticket #475 (second bounded lot) › 375 text-only 200% simulation (root font-size doubled, labeled simulation — not real browser/text zoom), EN, Pro: representative text doubles, listed fixed-px exception does not; card-bound containment (not live innerWidth) proves fit; Finder's own page-overflow contribution isolated by hiding it
+[1A[2K[8/10] [chromium] › tests\e2e\weather-finder-width-ticket-475.spec.js:542:3 › Weather Finder width/enlarged-text — Ticket #475 (second bounded lot) › Real Tab from a known start reaches a mode button, a result name/action and a Pro radius control; Enter/Space act once; touch can change mode/select/show-hide
+[1A[2K[9/10] [chromium] › tests\e2e\weather-finder-width-ticket-475.spec.js:610:3 › Weather Finder width/enlarged-text — Ticket #475 (second bounded lot) › Touch (IS phone): tap a mode button, tap a result name to select, tap Hide/Show — each performs its own action once
+[1A[2K[chromium] › tests\e2e\weather-finder-width-ticket-475.spec.js:473:3 › Weather Finder width/enlarged-text — Ticket #475 (second bounded lot) › 375 text-only 200% simulation (root font-size doubled, labeled simulation — not real browser/text zoom), EN, Pro: representative text doubles, listed fixed-px exception does not; card-bound containment (not live innerWidth) proves fit; Finder's own page-overflow contribution isolated by hiding it
+[#475 finder enlargement — SIMULATION, not real zoom] {"title":{"before":16,"after":32},"fixedPxException_period11px":{"before":11,"after":11}}
+
+[1A[2K[#475 finder overflow attribution] {"withFinder":601,"withFinderHidden":601,"designWidth":375}
+
+[1A[2K[10/10] [chromium] › tests\e2e\weather-finder-width-ticket-475.spec.js:642:3 › Weather Finder width/enlarged-text — Ticket #475 (second bounded lot) › Free: upgrade button present/contained; unranked reason row shown; Pro: radius/day rows present/contained instead
+[1A[2K  10 passed (27.7s)

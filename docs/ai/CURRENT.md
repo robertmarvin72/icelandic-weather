@@ -1,22 +1,40 @@
 # Current AI Task
 
-Task: ticket-475-best-sites-width-text-resize
+Task: ticket-475-weather-finder-width-text-resize
 Stage: CLOSED
 
 Task directory:
-docs/ai/tasks/ticket-475/
+docs/ai/tasks/ticket-475/weather-finder/
 
 Prompt review:
-docs/ai/tasks/ticket-475/prompt-review.md
+docs/ai/tasks/ticket-475/weather-finder/prompt-review.md
 
 Approved prompt:
-docs/ai/tasks/ticket-475/approved-prompt-v2.md
+docs/ai/tasks/ticket-475/weather-finder/approved-prompt-v2.md
 
 CC report:
-docs/ai/tasks/ticket-475/cc-report.md
+docs/ai/tasks/ticket-475/weather-finder/cc-report.md
 
 Result review:
-docs/ai/tasks/ticket-475/result-review.md
+docs/ai/tasks/ticket-475/weather-finder/result-review.md
+
+## Current handoff
+
+Ripley final PASS for #475 Weather Finder lot after Jonesy round-2 PASS. Actual production diff inspected; independently 11 focused component/App/ranking/display suites, 271 tests PASS. Browser/lint/build evidence attributed to CC; no new production edits. Next owner ISEN phone modes/names/metrics/Pro controls and real 200% zoom acceptance before Git/production completion. Intended extra-line wrapping; outside-Finder simulated-200% page overflow and stale #461 e2e debt retained explicitly. This lot CLOSED, not the whole #475 issue. No Git/live/config/issue mutations; #505 separate.
+
+## Prior handoff history
+
+## Current handoff
+
+2026-12-31: CC set CC_COMPLETE for the R1-R3 correction to ticket-475-weather-finder-width-text-resize (weather-finder/approved-prompt-v2.md). Round-1 enlargement checks only measured mode buttons + name truncation, missing W1(a)'s full list (title/Hide, metric/period, unranked reason, Pro radius/day) -- CC's own round-1 screenshot already showed "Hide ranking" sticking ~50px out of the card at the text-only-200% simulation, uncaught. Extended the spec with a shared checkEnlargementContainment() helper covering everything W1(a) listed (fixed two of its own test bugs found via hangs: a reason-text regex that only matched Calmest's wording not Warmest/Driest's generic one; a Driest-metric locator hardcoded to English text, hanging on the IS Pro run), added EN+IS 640@dsf2 Pro variants and switched the text-only-sim test to Pro (round 1 ran it Free, never rendering radius/day). W2 order: backed up round-1's WeatherFinder.jsx to a scratch copy (no git stash/checkout), ran the new checks against that unedited source -- RED exactly once (Hide button, text-only-sim only; both 640@dsf2 Pro variants already clean, nothing manufactured there). R1 fix: header row flex->flex-wrap (title+Hide), inert at baseline/desktop/640@dsf2. Reran: a SECOND, previously-masked defect surfaced -- the Pro radius options row also overflowed at text-only-sim (Jonesy's own note had anticipated this); fixed identically (flex-wrap on the radius row only; Days row tested the same way, never failed, left untouched). Reran GREEN 3/3, then full spec 10/10 stable across two runs. R3: corrected cc-report.md's two overclaims -- withdrew the "card/page still fit" claim at text-only-sim (that scenario's isMobile context can expand window.innerWidth itself to match overflowing content, making the old scrollWidth<=innerWidth check vacuous; replaced with a Finder-hidden-vs-shown page-overflow attribution measurement, confirming the Finder adds zero page overflow there and the 601px width is caused by something else outside this lot) and withdrew the unsupported "mode-tab wrap unchanged at baseline/375" claim (en-375-fit.png actually shows Driest wrapped to a second line at 375 EN Pro; restated as intended wrap behavior, no false "unchanged" claim). Existing WeatherFinder/WeatherFinderCard/App.weatherFinderSelection suites (130 tests) and #518 e2e specs (4/4) reconfirmed green; lint clean, build succeeds. No scoring/ranking/eligibility/metric/analytics/network/backend change, no Git/live/external actions, no subagents. Stopping for Jonesy's second result review.
+
+## Prior handoff history
+
+## Current handoff
+
+2026-12-31: CC set CC_COMPLETE for ticket-475-weather-finder-width-text-resize (weather-finder/approved-prompt-v1.md, W1-W3). Wrote tests/e2e/weather-finder-width-ticket-475.spec.js first and ran it against the unmodified source per W2: 5/9 RED (self-truncation, W1b -- NameControl's .truncate ellipsis-clipped a long realistic Icelandic fixture name at 375 IS/EN/320/640@dsf2/text-only-200%-sim, in all three modes including Driest's single-row layout), 4/9 already clean (desktop 1280 W3 alignment, keyboard, touch, Free/Pro presentation -- none touched, no manufactured fix). Saved before-fix-console.txt. Fix, entirely inside the approved surface: NameControl's name span truncate->break-words (both ranked and no-onSelect-fallback branches, aria-label/title/onClick/arrow/focus-ring byte-identical); Driest's single flex row changed to the same flex-col-below-sm/flex-row-at-sm+ split Calmest/Warmest already use (rank/nameControl/metricString unchanged) -- owner's prompt explicitly authorized overriding the historical #444/#461 "byte-for-byte unchanged" comment once a defect was demonstrated. A SECOND defect was only exposed once truncation was fixed (it had masked the test before reaching this check): WeatherFinder.jsx's mode-tabs row (flex gap-2) didn't wrap, pushing a button past the card edge at the text-only-200% simulation exactly as Jonesy's own note anticipated -- fixed with flex-wrap, inert at baseline/desktop widths. Reran GREEN 9/9 (one transient contention timeout on a full run confirmed non-reproducing in isolation), saved after-fix-console.txt. Existing WeatherFinder/WeatherFinderCard/App.weatherFinderSelection suites (9 files/130 tests) and the #518 production-build e2e specs (4/4) all rerun green; lint clean, build succeeds. Found but did NOT fix (outside this lot's scope, confirmed via git log as pre-existing and unrelated): weather-finder-ticket-461.spec.js's own dedicated production-preview config, 2/2 failing -- expects an ineligible site to show as a ranked card with "Insufficient data" text, but #518's later commits (postdating #461's own commit, confirmed by git log, never back-updated in that spec) correctly generalized it to render as an unranked row with a more specific reason instead; neither failure touches layout/width or either file this lot changed. No scoring/ranking/eligibility/metric/analytics/network/backend change, no Git/live/external actions, no subagents. Second bounded lot only -- does not close #475. Stopping for Jonesy/Ripley review.
+
+## Previous task history
 
 ## Current handoff
 

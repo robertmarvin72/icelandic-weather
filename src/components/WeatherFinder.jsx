@@ -222,7 +222,14 @@ export default function WeatherFinder({ siteList, scoresById, userLoc, entitleme
 
   return (
     <div className="rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-5 shadow-sm">
-      <div className="mb-3 flex items-center justify-between gap-3">
+      {/* Ticket #475 (R1 correction, round 2) — RED-confirmed: at the
+          text-only-200% simulation only (not 640@dsf2, not baseline/
+          desktop), the doubled title text left no room beside it for
+          "Hide ranking", which stuck out past the card's own right border
+          by ~50px. flex-wrap lets Hide drop to its own line only when
+          needed; inert everywhere else. No change to the button's
+          behaviour, label or accessible name. */}
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
         <div className="text-base font-bold">{t("weatherFinderTitle")}</div>
         <button
           type="button"
@@ -244,8 +251,13 @@ export default function WeatherFinder({ siteList, scoresById, userLoc, entitleme
         </span>
       </div>
 
-      {/* Mode tabs */}
-      <div className="mb-4 flex gap-2">
+      {/* Mode tabs. Ticket #475 (W1/W2): RED-confirmed at the text-only
+          200% simulation — a non-wrapping row pushed the "Warmest" button
+          past the card's own right edge once rem-based padding also
+          doubled. flex-wrap lets the three buttons drop to a second line
+          instead; unchanged at baseline/desktop widths where they already
+          fit on one line. */}
+      <div className="mb-4 flex flex-wrap gap-2">
         {MODES.map((m) => (
           <button
             key={m}
@@ -268,7 +280,13 @@ export default function WeatherFinder({ siteList, scoresById, userLoc, entitleme
         <div className="mb-4 flex flex-wrap gap-x-6 gap-y-3">
           <div>
             <div className="mb-1 text-xs text-slate-500 dark:text-slate-400">{t("weatherFinderRadius")}</div>
-            <div className="flex gap-1.5">
+            {/* Ticket #475 (R2 correction, round 2) — RED-confirmed: at the
+                text-only-200% simulation, the four radius options plus
+                "Unlimited" didn't fit this row's own width and the last
+                one stuck out past the card's right border. flex-wrap
+                lets them drop to a second line only when needed; inert
+                at baseline/desktop/640@dsf2, where they already fit. */}
+            <div className="flex flex-wrap gap-1.5">
               {RADIUS_OPTIONS.map((r) => (
                 <button
                   key={r ?? "unlimited"}

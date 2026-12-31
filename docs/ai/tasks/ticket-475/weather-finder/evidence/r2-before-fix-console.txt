@@ -1,0 +1,41 @@
+
+Running 3 tests using 3 workers
+
+[1A[2K[1/3] [chromium] › tests\e2e\weather-finder-width-ticket-475.spec.js:447:5 › Weather Finder width/enlarged-text — Ticket #475 (second bounded lot) › 640 CSS-px @ deviceScaleFactor 2 (emulated 200% browser-zoom layout, labeled simulation — Playwright cannot set real page zoom), IS, Pro: card/page fit, no overlap, title/Hide/metric/period/reason/radius/day all contained
+[1A[2K[2/3] [chromium] › tests\e2e\weather-finder-width-ticket-475.spec.js:447:5 › Weather Finder width/enlarged-text — Ticket #475 (second bounded lot) › 640 CSS-px @ deviceScaleFactor 2 (emulated 200% browser-zoom layout, labeled simulation — Playwright cannot set real page zoom), EN, Pro: card/page fit, no overlap, title/Hide/metric/period/reason/radius/day all contained
+[1A[2K[3/3] [chromium] › tests\e2e\weather-finder-width-ticket-475.spec.js:473:3 › Weather Finder width/enlarged-text — Ticket #475 (second bounded lot) › 375 text-only 200% simulation (root font-size doubled, labeled simulation — not real browser/text zoom), EN, Pro: representative text doubles, listed fixed-px exception does not; card-bound containment (not live innerWidth) proves fit; Finder's own page-overflow contribution isolated by hiding it
+[1A[2K[chromium] › tests\e2e\weather-finder-width-ticket-475.spec.js:473:3 › Weather Finder width/enlarged-text — Ticket #475 (second bounded lot) › 375 text-only 200% simulation (root font-size doubled, labeled simulation — not real browser/text zoom), EN, Pro: representative text doubles, listed fixed-px exception does not; card-bound containment (not live innerWidth) proves fit; Finder's own page-overflow contribution isolated by hiding it
+[#475 finder enlargement — SIMULATION, not real zoom] {"title":{"before":16,"after":32},"fixedPxException_period11px":{"before":11,"after":11}}
+
+[1A[2K[#475 finder overflow attribution] {"withFinder":601,"withFinderHidden":601,"designWidth":375}
+
+[1A[2K  1) [chromium] › tests\e2e\weather-finder-width-ticket-475.spec.js:473:3 › Weather Finder width/enlarged-text — Ticket #475 (second bounded lot) › 375 text-only 200% simulation (root font-size doubled, labeled simulation — not real browser/text zoom), EN, Pro: representative text doubles, listed fixed-px exception does not; card-bound containment (not live innerWidth) proves fit; Finder's own page-overflow contribution isolated by hiding it 
+
+    Error: text-only-sim-hide: sticks out of the Finder card — {"result":{"top":3727.125,"left":254.734375,"right":395.21875,"bottom":3759.125,"width":140.484375,"height":32},"card":{"top":3605.5625,"left":32,"right":343,"bottom":6082.0625,"width":311,"height":2476.5}}
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBe[2m([22m[32mexpected[39m[2m) // Object.is equality[22m
+
+    Expected: [32mtrue[39m
+    Received: [31mfalse[39m
+
+      198 |   const insideViewportH = result.left >= -1 && result.right <= viewportWidth + 1;
+      199 |   test.info().annotations.push({ type: `card-fit-${label}`, description: JSON.stringify({ result, card, insideCard, insideViewportH, viewportWidth }) });
+    > 200 |   expect(insideCard, `${label}: sticks out of the Finder card — ${JSON.stringify({ result, card })}`).toBe(true);
+          |                                                                                                       ^
+      201 |   expect(insideViewportH, `${label}: extends horizontally outside the viewport — ${JSON.stringify(result)}`).toBe(true);
+      202 | }
+      203 |
+        at assertInsideCardAndViewport (C:\Users\Notandi\forritun\icelandic-weather\tests\e2e\weather-finder-width-ticket-475.spec.js:200:103)
+        at checkEnlargementContainment (C:\Users\Notandi\forritun\icelandic-weather\tests\e2e\weather-finder-width-ticket-475.spec.js:256:3)
+        at C:\Users\Notandi\forritun\icelandic-weather\tests\e2e\weather-finder-width-ticket-475.spec.js:527:5
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\weather-finder-width-ticke-ddcd5-ution-isolated-by-hiding-it-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\weather-finder-width-ticke-ddcd5-ution-isolated-by-hiding-it-chromium\error-context.md
+
+
+[1A[2K  1 failed
+    [chromium] › tests\e2e\weather-finder-width-ticket-475.spec.js:473:3 › Weather Finder width/enlarged-text — Ticket #475 (second bounded lot) › 375 text-only 200% simulation (root font-size doubled, labeled simulation — not real browser/text zoom), EN, Pro: representative text doubles, listed fixed-px exception does not; card-bound containment (not live innerWidth) proves fit; Finder's own page-overflow contribution isolated by hiding it 
+  2 passed (9.1s)

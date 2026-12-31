@@ -1,0 +1,152 @@
+
+Running 9 tests using 4 workers
+
+[1A[2K[1/9] [chromium] › tests\e2e\weather-finder-width-ticket-475.spec.js:286:3 › Weather Finder width/enlarged-text — Ticket #475 (second bounded lot) › Driest's single-row layout (no flex-col split): long name not truncated and metric stays reachable at 375
+[1A[2K[2/9] [chromium] › tests\e2e\weather-finder-width-ticket-475.spec.js:310:3 › Weather Finder width/enlarged-text — Ticket #475 (second bounded lot) › Desktop 1280 (W3 — no regression): name+metric stay one line, metric right-aligned to row end, row order unchanged, in every mode
+[1A[2K[3/9] [chromium] › tests\e2e\weather-finder-width-ticket-475.spec.js:205:3 › Weather Finder width/enlarged-text — Ticket #475 (second bounded lot) › 375 IS: card/page fit, no overlap, long name not truncated — all three modes, Free
+[1A[2K[4/9] [chromium] › tests\e2e\weather-finder-width-ticket-475.spec.js:251:3 › Weather Finder width/enlarged-text — Ticket #475 (second bounded lot) › 375 EN, 320 spot check (narrow viewport, NOT zoom), and Pro radius/day rows contained with no overlap
+[1A[2K  1) [chromium] › tests\e2e\weather-finder-width-ticket-475.spec.js:251:3 › Weather Finder width/enlarged-text — Ticket #475 (second bounded lot) › 375 EN, 320 spot check (narrow viewport, NOT zoom), and Pro radius/day rows contained with no overlap 
+
+    Error: en-375-row0-name: name is ellipsis-clipped — {"scrollWidth":314,"clientWidth":229,"text":"Tjaldsvæðið við Jökulsárlón og Breiðamerkursand"}
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBeLessThanOrEqual[2m([22m[32mexpected[39m[2m)[22m
+
+    Expected: <= [32m230[39m
+    Received:    [31m314[39m
+
+      191 |   const info = await nameSpan.evaluate((el) => ({ scrollWidth: el.scrollWidth, clientWidth: el.clientWidth, text: el.textContent }));
+      192 |   test.info().annotations.push({ type: `name-truncation-${label}`, description: JSON.stringify(info) });
+    > 193 |   expect(info.scrollWidth, `${label}: name is ellipsis-clipped — ${JSON.stringify(info)}`).toBeLessThanOrEqual(info.clientWidth + 1);
+          |                                                                                            ^
+      194 | }
+      195 |
+      196 | function modeButton(page, mode, lang) {
+        at assertNameNotTruncated (C:\Users\Notandi\forritun\icelandic-weather\tests\e2e\weather-finder-width-ticket-475.spec.js:193:92)
+        at C:\Users\Notandi\forritun\icelandic-weather\tests\e2e\weather-finder-width-ticket-475.spec.js:278:7
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\weather-finder-width-ticke-741d2-s-contained-with-no-overlap-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\weather-finder-width-ticke-741d2-s-contained-with-no-overlap-chromium\error-context.md
+
+
+[1A[2K[5/9] [chromium] › tests\e2e\weather-finder-width-ticket-475.spec.js:371:3 › Weather Finder width/enlarged-text — Ticket #475 (second bounded lot) › 375 text-only 200% simulation (root font-size doubled, labeled simulation — not real browser/text zoom): representative text doubles, listed fixed-px exception does not, card/page still fit, mode buttons may wrap
+[1A[2K  2) [chromium] › tests\e2e\weather-finder-width-ticket-475.spec.js:286:3 › Weather Finder width/enlarged-text — Ticket #475 (second bounded lot) › Driest's single-row layout (no flex-col split): long name not truncated and metric stays reachable at 375 
+
+    Error: en-375-driest-row0-name: name is ellipsis-clipped — {"scrollWidth":314,"clientWidth":130,"text":"Tjaldsvæðið við Jökulsárlón og Breiðamerkursand"}
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBeLessThanOrEqual[2m([22m[32mexpected[39m[2m)[22m
+
+    Expected: <= [32m131[39m
+    Received:    [31m314[39m
+
+      191 |   const info = await nameSpan.evaluate((el) => ({ scrollWidth: el.scrollWidth, clientWidth: el.clientWidth, text: el.textContent }));
+      192 |   test.info().annotations.push({ type: `name-truncation-${label}`, description: JSON.stringify(info) });
+    > 193 |   expect(info.scrollWidth, `${label}: name is ellipsis-clipped — ${JSON.stringify(info)}`).toBeLessThanOrEqual(info.clientWidth + 1);
+          |                                                                                            ^
+      194 | }
+      195 |
+      196 | function modeButton(page, mode, lang) {
+        at assertNameNotTruncated (C:\Users\Notandi\forritun\icelandic-weather\tests\e2e\weather-finder-width-ticket-475.spec.js:193:92)
+        at C:\Users\Notandi\forritun\icelandic-weather\tests\e2e\weather-finder-width-ticket-475.spec.js:300:5
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\weather-finder-width-ticke-62c25-tric-stays-reachable-at-375-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\weather-finder-width-ticke-62c25-tric-stays-reachable-at-375-chromium\error-context.md
+
+
+[1A[2K[6/9] [chromium] › tests\e2e\weather-finder-width-ticket-475.spec.js:342:3 › Weather Finder width/enlarged-text — Ticket #475 (second bounded lot) › 640 CSS-px @ deviceScaleFactor 2 (emulated 200% browser-zoom layout, labeled simulation — Playwright cannot set real page zoom): card/page fit, no overlap
+[1A[2K[7/9] [chromium] › tests\e2e\weather-finder-width-ticket-475.spec.js:432:3 › Weather Finder width/enlarged-text — Ticket #475 (second bounded lot) › Real Tab from a known start reaches a mode button, a result name/action and a Pro radius control; Enter/Space act once; touch can change mode/select/show-hide
+[1A[2K  3) [chromium] › tests\e2e\weather-finder-width-ticket-475.spec.js:205:3 › Weather Finder width/enlarged-text — Ticket #475 (second bounded lot) › 375 IS: card/page fit, no overlap, long name not truncated — all three modes, Free 
+
+    Error: is-375-calmest-row0-name: name is ellipsis-clipped — {"scrollWidth":314,"clientWidth":229,"text":"Tjaldsvæðið við Jökulsárlón og Breiðamerkursand"}
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBeLessThanOrEqual[2m([22m[32mexpected[39m[2m)[22m
+
+    Expected: <= [32m230[39m
+    Received:    [31m314[39m
+
+      191 |   const info = await nameSpan.evaluate((el) => ({ scrollWidth: el.scrollWidth, clientWidth: el.clientWidth, text: el.textContent }));
+      192 |   test.info().annotations.push({ type: `name-truncation-${label}`, description: JSON.stringify(info) });
+    > 193 |   expect(info.scrollWidth, `${label}: name is ellipsis-clipped — ${JSON.stringify(info)}`).toBeLessThanOrEqual(info.clientWidth + 1);
+          |                                                                                            ^
+      194 | }
+      195 |
+      196 | function modeButton(page, mode, lang) {
+        at assertNameNotTruncated (C:\Users\Notandi\forritun\icelandic-weather\tests\e2e\weather-finder-width-ticket-475.spec.js:193:92)
+        at C:\Users\Notandi\forritun\icelandic-weather\tests\e2e\weather-finder-width-ticket-475.spec.js:232:7
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\weather-finder-width-ticke-47708-ated-—-all-three-modes-Free-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\weather-finder-width-ticke-47708-ated-—-all-three-modes-Free-chromium\error-context.md
+
+
+[1A[2K[8/9] [chromium] › tests\e2e\weather-finder-width-ticket-475.spec.js:500:3 › Weather Finder width/enlarged-text — Ticket #475 (second bounded lot) › Touch (IS phone): tap a mode button, tap a result name to select, tap Hide/Show — each performs its own action once
+[1A[2K[chromium] › tests\e2e\weather-finder-width-ticket-475.spec.js:371:3 › Weather Finder width/enlarged-text — Ticket #475 (second bounded lot) › 375 text-only 200% simulation (root font-size doubled, labeled simulation — not real browser/text zoom): representative text doubles, listed fixed-px exception does not, card/page still fit, mode buttons may wrap
+[#475 finder enlargement — SIMULATION, not real zoom] {"title":{"before":16,"after":32},"fixedPxException_period11px":{"before":11,"after":11}}
+
+[1A[2K  4) [chromium] › tests\e2e\weather-finder-width-ticket-475.spec.js:342:3 › Weather Finder width/enlarged-text — Ticket #475 (second bounded lot) › 640 CSS-px @ deviceScaleFactor 2 (emulated 200% browser-zoom layout, labeled simulation — Playwright cannot set real page zoom): card/page fit, no overlap 
+
+    Error: 640dsf2-calmest-row0-name: name is ellipsis-clipped — {"scrollWidth":314,"clientWidth":248,"text":"Tjaldsvæðið við Jökulsárlón og Breiðamerkursand"}
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBeLessThanOrEqual[2m([22m[32mexpected[39m[2m)[22m
+
+    Expected: <= [32m249[39m
+    Received:    [31m314[39m
+
+      191 |   const info = await nameSpan.evaluate((el) => ({ scrollWidth: el.scrollWidth, clientWidth: el.clientWidth, text: el.textContent }));
+      192 |   test.info().annotations.push({ type: `name-truncation-${label}`, description: JSON.stringify(info) });
+    > 193 |   expect(info.scrollWidth, `${label}: name is ellipsis-clipped — ${JSON.stringify(info)}`).toBeLessThanOrEqual(info.clientWidth + 1);
+          |                                                                                            ^
+      194 | }
+      195 |
+      196 | function modeButton(page, mode, lang) {
+        at assertNameNotTruncated (C:\Users\Notandi\forritun\icelandic-weather\tests\e2e\weather-finder-width-ticket-475.spec.js:193:92)
+        at C:\Users\Notandi\forritun\icelandic-weather\tests\e2e\weather-finder-width-ticket-475.spec.js:361:7
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\weather-finder-width-ticke-a2f76-om-card-page-fit-no-overlap-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\weather-finder-width-ticke-a2f76-om-card-page-fit-no-overlap-chromium\error-context.md
+
+
+[1A[2K  5) [chromium] › tests\e2e\weather-finder-width-ticket-475.spec.js:371:3 › Weather Finder width/enlarged-text — Ticket #475 (second bounded lot) › 375 text-only 200% simulation (root font-size doubled, labeled simulation — not real browser/text zoom): representative text doubles, listed fixed-px exception does not, card/page still fit, mode buttons may wrap 
+
+    Error: text-only-sim-calmest-row0-name: name is ellipsis-clipped — {"scrollWidth":627,"clientWidth":85,"text":"Tjaldsvæðið við Jökulsárlón og Breiðamerkursand"}
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBeLessThanOrEqual[2m([22m[32mexpected[39m[2m)[22m
+
+    Expected: <= [32m86[39m
+    Received:    [31m627[39m
+
+      191 |   const info = await nameSpan.evaluate((el) => ({ scrollWidth: el.scrollWidth, clientWidth: el.clientWidth, text: el.textContent }));
+      192 |   test.info().annotations.push({ type: `name-truncation-${label}`, description: JSON.stringify(info) });
+    > 193 |   expect(info.scrollWidth, `${label}: name is ellipsis-clipped — ${JSON.stringify(info)}`).toBeLessThanOrEqual(info.clientWidth + 1);
+          |                                                                                            ^
+      194 | }
+      195 |
+      196 | function modeButton(page, mode, lang) {
+        at assertNameNotTruncated (C:\Users\Notandi\forritun\icelandic-weather\tests\e2e\weather-finder-width-ticket-475.spec.js:193:92)
+        at C:\Users\Notandi\forritun\icelandic-weather\tests\e2e\weather-finder-width-ticket-475.spec.js:416:7
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\weather-finder-width-ticke-e7b4b-l-fit-mode-buttons-may-wrap-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\weather-finder-width-ticke-e7b4b-l-fit-mode-buttons-may-wrap-chromium\error-context.md
+
+
+[1A[2K[9/9] [chromium] › tests\e2e\weather-finder-width-ticket-475.spec.js:532:3 › Weather Finder width/enlarged-text — Ticket #475 (second bounded lot) › Free: upgrade button present/contained; unranked reason row shown; Pro: radius/day rows present/contained instead
+[1A[2K  5 failed
+    [chromium] › tests\e2e\weather-finder-width-ticket-475.spec.js:205:3 › Weather Finder width/enlarged-text — Ticket #475 (second bounded lot) › 375 IS: card/page fit, no overlap, long name not truncated — all three modes, Free 
+    [chromium] › tests\e2e\weather-finder-width-ticket-475.spec.js:251:3 › Weather Finder width/enlarged-text — Ticket #475 (second bounded lot) › 375 EN, 320 spot check (narrow viewport, NOT zoom), and Pro radius/day rows contained with no overlap 
+    [chromium] › tests\e2e\weather-finder-width-ticket-475.spec.js:286:3 › Weather Finder width/enlarged-text — Ticket #475 (second bounded lot) › Driest's single-row layout (no flex-col split): long name not truncated and metric stays reachable at 375 
+    [chromium] › tests\e2e\weather-finder-width-ticket-475.spec.js:342:3 › Weather Finder width/enlarged-text — Ticket #475 (second bounded lot) › 640 CSS-px @ deviceScaleFactor 2 (emulated 200% browser-zoom layout, labeled simulation — Playwright cannot set real page zoom): card/page fit, no overlap 
+    [chromium] › tests\e2e\weather-finder-width-ticket-475.spec.js:371:3 › Weather Finder width/enlarged-text — Ticket #475 (second bounded lot) › 375 text-only 200% simulation (root font-size doubled, labeled simulation — not real browser/text zoom): representative text doubles, listed fixed-px exception does not, card/page still fit, mode buttons may wrap 
+  4 passed (24.1s)
