@@ -1,0 +1,9 @@
+
+Running 5 tests using 5 workers
+
+[1A[2K[1/5] [chromium] › tests\e2e\weather-source-info-ticket-472.spec.js:198:3 › Weather source/limitations disclosure — Ticket #472 › EN desktop 1280, summer-pinned (year-round — no winter badge): real Tab from a known preceding control reaches the trigger; Enter toggles exactly once; focus ring visible and not clipped
+[1A[2K[2/5] [chromium] › tests\e2e\weather-source-info-ticket-472.spec.js:133:3 › Weather source/limitations disclosure — Ticket #472 › IS phone 375, winter-pinned: touch tap opens the panel with real copy, doesn't hide the winter badge or settings controls, tap again closes it
+[1A[2K[3/5] [chromium] › tests\e2e\weather-source-info-ticket-472.spec.js:287:3 › Weather source/limitations disclosure — Ticket #472 › IS phone 375, text-only 200% simulation (cheap #475-method regression): representative size doubles; panel text stays contained
+[1A[2K[4/5] [chromium] › tests\e2e\weather-source-info-ticket-472.spec.js:254:3 › Weather source/limitations disclosure — Ticket #472 › EN phone 375 text fit (cheap, same fixture): panel text stays inside its own box and the card, no sibling overlap
+[1A[2K[5/5] [chromium] › tests\e2e\weather-source-info-ticket-472.spec.js:332:3 › Weather source/limitations disclosure — Ticket #472 › Winter: the winterModeActive badge's own computed margin-top (space-y-1) is unchanged, and it renders directly below the now-year-round source row
+[1A[2K  5 passed (4.0s)

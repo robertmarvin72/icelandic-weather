@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from "react";
 import InstallPWA from "./InstallPWA";
 import CampsitePicker from "./CampsitePicker";
 import DevProToggle from "./DevProToggle";
+import WeatherSourceInfo from "./WeatherSourceInfo";
 import { LogOut } from "lucide-react";
 import { getSeasonForDate } from "../lib/scoring";
 import { trackEvent } from "../lib/analytics";
@@ -114,19 +115,21 @@ export default function Toolbar({
             {heroCtaLabel} →
           </button>
 
-          {season === "winter" && (
-            <div className="mt-3 space-y-1">
-              <div className="flex items-center gap-1 text-xs text-slate-500 dark:text-slate-400">
-                <span>{t("weatherNearbyHint")}</span>
-                <span className="cursor-pointer" title={t("weatherNearbyTooltip")}>ⓘ</span>
-              </div>
-              {/* Ticket #470 R1: this badge's own text color is distinct
-                  from the slate hint line above it — v1's report measured
-                  only the hint. Measured separately (real Chromium, pinned
-                  winter date): light text-sky-300 on the hero backdrop was
-                  ~1.59:1 (severe failure); dark text-sky-400 was ~9.24:1
-                  (already passing, left unchanged). text-sky-700 measures
-                  ~5.59:1 in light. No date/logic/copy change. */}
+          {/* Ticket #472 — weather-source/limitations disclosure is now
+              year-round presentation of the SAME source information (not a
+              new seasonal feature); only this control moved out of the
+              season==='winter' gate below. winterModeActive's own rule,
+              spacing and conditions are otherwise unchanged. */}
+          <div className="mt-3 space-y-1">
+            <WeatherSourceInfo t={t} />
+            {season === "winter" && (
+              // Ticket #470 R1: this badge's own text color is distinct
+              // from the slate hint line above it — v1's report measured
+              // only the hint. Measured separately (real Chromium, pinned
+              // winter date): light text-sky-300 on the hero backdrop was
+              // ~1.59:1 (severe failure); dark text-sky-400 was ~9.24:1
+              // (already passing, left unchanged). text-sky-700 measures
+              // ~5.59:1 in light. No date/logic/copy change.
               <div
                 title={t("winterModeTooltip")}
                 className="inline-flex items-center gap-1 text-xs font-medium text-sky-700 dark:text-sky-400"
@@ -134,8 +137,8 @@ export default function Toolbar({
                 <span>❄</span>
                 <span>{t("winterModeActive")}</span>
               </div>
-            </div>
-          )}
+            )}
+          </div>
         </div>
 
         {/* Primary selector + settings toggle — grouped in right column */}

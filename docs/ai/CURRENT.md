@@ -1,22 +1,48 @@
 # Current AI Task
 
-Task: ticket-475-home-decision-width-text-resize
+Task: ticket-472-accessible-weather-source-info
 Stage: CLOSED
 
 Task directory:
-docs/ai/tasks/ticket-475/home-decision/
+docs/ai/tasks/ticket-472/
 
 Prompt review:
-docs/ai/tasks/ticket-475/home-decision/prompt-review.md
+docs/ai/tasks/ticket-472/prompt-review.md
 
 Approved prompt:
-docs/ai/tasks/ticket-475/home-decision/approved-prompt-v2.md
+docs/ai/tasks/ticket-472/approved-prompt-v1.md
 
 CC report:
-docs/ai/tasks/ticket-475/home-decision/cc-report.md
+docs/ai/tasks/ticket-472/cc-report.md
 
 Result review:
-docs/ai/tasks/ticket-475/home-decision/result-review.md
+docs/ai/tasks/ticket-472/result-review.md
+
+## Current handoff
+
+#472 implementation lot CLOSED — Jonesy PASS round1 and Ripley PASS. Ripley independently read component/wiring/reports and reran 8 focused Toolbar/source/picker suites: 100/100 tests pass (including 28 new tests). CC owns full-app Chromium/lint/build evidence; Jonesy independently verified Space and Enter in isolated Chromium (Space was not exercised by the delivered full-app spec). Owner next: homepage nearby-forecast info button, open/close on IS/EN/phone and desktop Tab/Enter/Space; then owner Git/production acceptance. No GitHub issue closure or Git mutations. Real phone/production/browser zoom/screen-reader remain unverified by agents; no whole-site accessibility claim. #505 remains parked for Jan1–7 observation, proposed Jan10 read; no automation or ad/probe.
+
+## Previous task history
+
+## Current handoff
+
+Owner decision2026-12-31: #505 PAUSED/PENDING OBSERVATION, not closed as resolved. New fixed7-day window2027-01-01–07 UTC inclusive; proposed owner-triggered read2027-01-10 after processing buffer. See docs/ai/tasks/ticket-505/ui-source/new-seven-day-window.md. Supersedes immediate drilldown/wire-capture recommendations for now; no live probe/ad/post/settings action or automation authorized/performed. Completed research Stage stays CLOSED, so another task may be selected. Next recommended task #472 (existing weather-source/limitations info control), not started until owner scope instruction. #475 owner-closed with limits. Docs-only change, no code/tests/Git/live/GitHub actions.
+
+## Prior handoff history
+
+## Current handoff
+
+Ripley PASS for bounded #505 read-only trace after Jonesy PASS; current sender/funnel references checked independently, no new sender defect found. Added report precision notes: literal-history absence not external-UTM exclusion, stable counts not elimination of lag, duplicate pageviews not proven Sessions inflation, PWA code not client-version evidence. Research CLOSED only; #505 remains OPEN/PARTIAL. Next recommended bounded read: standard Traffic acquisition Landing page secondary dimension for4 decision_recommendation sessions Dec22–28 (no Exploration/settings). Separate owner decision required for one normal recommendation_viewed wire capture; existing live proof was another event. No code/tests/Git/live/GA4/settings/issue actions by Ripley. #475 closed, not revived.
+
+## Prior handoff history
+
+## Current handoff
+
+2026-12-31: CC set CC_COMPLETE for ticket-505-decision-recommendation-readonly-trace (decision-source-trace/approved-prompt-v1.md, W1-W2). Read every prior #505 artifact in full (research-report.md, ga4-readonly-check.md, live-request-check.md, ui-source/{approved-prompt-v1,cc-report,result-review,production-verification}.md, ui-source/acquisition-comparison-2026-12-{30,31}.md). Independently re-traced the current code path fresh (not trusting the prior reports' own file-cap caveat): HomeDecisionCard.jsx's recommendation_viewed (ui_source=decision_recommendation, line 312), analytics.js's single trackEvent->ReactGA->gtag path (unchanged, no consent/GTM anywhere), useCheckoutFlow.js's startCheckout (src-> ?src= query param, not a UTM field), checkoutSource.js, attribution.js, api/checkout.js's ALLOWED_UPGRADE_SOURCES (server-side Paddle metadata, confirmed still fully separate from GA). Fresh repo-wide grep confirmed the ui_source rename is complete and exclusive (22 occurrences / 12 files, zero leftover analytics "source:" key). Read-only git log/show/diff from rename commit c1977caa to HEAD across every analytics-relevant file: zero further changes to any ui_source/trackEvent/campaign-field line since Dec21 (two intervening commits -- #433, #475 -- touched useCheckoutFlow.js/HomeDecisionCard.jsx but only an entitlement-guard fallback and CSS classes, confirmed by line-level diff). New findings this round: (1) the Dec21 wire proof (pre- and post-fix) was only ever taken for northern_lights_night_selected (ui_source=homepage) -- recommendation_viewed itself (this ticket's own named event) has NEVER been wire-captured in any retained evidence, a concrete gap; (2) a third independent sender of the "homepage" value newly traced -- checkoutSource.js's ROUTE_FALLBACK="homepage", used by Pricing/Subscribe/Success whenever no ?src=/CTA-source/known route applies; (3) git log --all -S confirms no commit in this repo's entire history ever built a genuine utm_source=homepage or utm_source=decision_recommendation link, ruling out a "former app feature used real UTMs" variant of historical explanation; (4) vite.config.js/main.jsx's PWA registerType:autoUpdate + registerSW(immediate:true, onNeedRefresh->reload) confirmed, with no extra periodic update check beyond the plugin default -- a long-lived pre-Dec21 tab remains a genuine, not-ruled-out stale-client hypothesis (new H2), though it only narrows H1's "why old code might still run," not H1's own undocumented mechanism. No GA4/browser tool available to CC this session (confirmed via tool search) -- the one standard-report drilldown W1-W2 calls for (Traffic acquisition, Session source/medium, Dec22-28, + Landing page secondary dimension on the decision_recommendation row, Hostname only if offered and event-scoped) is left precisely specified for Ripley/owner, not performed by CC. Wrote decision-source-trace/cc-report.md: identifier map keeping ui_source/source/utm_source/upgrade_source/checkout_source strictly separate, full chronology table (what each piece of evidence proves vs doesn't), updated ranked hypotheses (H1 unresolved -- now also noting neither wire capture ever showed a cs/cm/cn field at all, not just "undocumented"; new H2 stale-client; externally-crafted-UTM variant effectively ruled out), and ONE recommended next check (a real wire capture of recommendation_viewed itself) proposed as a separate owner/Ripley decision, not performed. No rename/code/config/GA4 change, no new parameter rename recommended, no historical-recovery claim, no #505 closure claimed. No Git mutation (read-only log/show/diff only). Stopping for Jonesy's decision-source-trace/result-review.md, then Ripley -- first result round of this distinct read-only deliverable.
+
+Jonesy prompt v1 APPROVED with W1–W2. Ripley issued decision-source-trace/approved-prompt-v1.md: standard Traffic acquisition only, NO Exploration/Library/report customization; one preferred Landing page session-scoped drilldown, Hostname only if available and explicitly event-scoped. Aggregate4 sessions do not identify browser/version/start-host. READY_FOR_CC; next CC: "Prompt approved". Offline source/history trace and conditional authenticated GA4 read; no live production collector probe, code/config/settings/Git/external writes. Missing GA4/docs access valid report limit. No app edits/tests/live actions by Ripley. #475 closed with owner-agreed limits, don't revive.
+
+## Previous task history
 
 ## Current handoff
 

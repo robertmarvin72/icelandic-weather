@@ -382,6 +382,13 @@ export const commonTranslations = {
     weatherNearbyTooltip:
       "Forecast is based on the nearest available weather data and may vary slightly from exact campsite conditions.",
 
+    // Ticket #472 — accessible source/limitations disclosure (WeatherSourceInfo.jsx).
+    weatherSourceInfoLabel: "About the weather forecast source",
+    weatherSourceInfoHeading: "About this forecast",
+    weatherSourceInfoBody:
+      "Forecasts are supplied by Open-Meteo for the selected campsite's location — a modeled forecast, not an on-site measurement, and conditions there can differ because of terrain, elevation or local shelter. Forecasts can change and are briefly cached rather than always live. This is not an official weather warning — check official sources for decisions that involve safety.",
+    weatherSourceInfoLink: "Open-Meteo",
+
     precipLightRain: "Light rain",
     precipModerateRain: "Moderate rain",
     precipHeavyRain: "Heavy rain",
@@ -1078,6 +1085,13 @@ export const commonTranslations = {
     weatherNearbyHint: "Veður byggt á gögnum úr nágrenni",
     weatherNearbyTooltip:
       "Spáin byggir á næstu tiltæku veðurgögnum og getur verið örlítið frábrugðin aðstæðum á staðnum sjálfum.",
+
+    // Ticket #472 — accessible source/limitations disclosure (WeatherSourceInfo.jsx).
+    weatherSourceInfoLabel: "Um uppruna veðurspárinnar",
+    weatherSourceInfoHeading: "Um þessa spá",
+    weatherSourceInfoBody:
+      "Spáin kemur frá Open-Meteo fyrir staðsetningu valins tjaldsvæðis — líkanareiknuð spá, ekki mæling á staðnum sjálfum, og aðstæður þar geta verið frábrugðnar vegna landslags, hæðar eða skjóls í nágrenninu. Spáin getur breyst og er í skamman tíma í skyndiminni frekar en alltaf í rauntíma. Þetta er ekki opinber veðurviðvörun — skoðaðu opinberar heimildir fyrir ákvarðanir sem varða öryggi.",
+    weatherSourceInfoLink: "Open-Meteo",
     precipLightRain: "Lítil rigning",
     precipModerateRain: "Miðlungs rigning",
     precipHeavyRain: "Mikil rigning",
