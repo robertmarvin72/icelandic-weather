@@ -1,0 +1,123 @@
+
+Running 4 tests using 4 workers
+
+[1A[2K[1/4] [chromium] › tests\e2e\best-sites-width-ticket-475.spec.js:631:3 › Best sites width/enlarged-text — Ticket #475 (first bounded lot) › R2 containment at 640@dsf2: header cells, row cells, legend ends and Hide-list all stay inside their clipping ancestor and the viewport — no scroll needed
+[1A[2K[2/4] [chromium] › tests\e2e\best-sites-width-ticket-475.spec.js:657:3 › Best sites width/enlarged-text — Ticket #475 (first bounded lot) › R2 containment at 375 text-only 200% simulation: legend/Hide-list stay contained directly; table content is reachable via the narrowly-permitted keyboard-focusable inner scroll fallback
+[1A[2K[3/4] [chromium] › tests\e2e\best-sites-width-ticket-475.spec.js:568:3 › Best sites width/enlarged-text — Ticket #475 (first bounded lot) › R2 containment at 375 IS: header cells, row cells (name/distance/score/badge), legend ends and Hide-list all stay inside their clipping ancestor and the viewport — no scroll needed
+[1A[2K[4/4] [chromium] › tests\e2e\best-sites-width-ticket-475.spec.js:600:3 › Best sites width/enlarged-text — Ticket #475 (first bounded lot) › R2 containment at 375 EN: header cells, row cells (name/distance/score/badge), legend ends and Hide-list all stay inside their clipping ancestor and the viewport — no scroll needed
+[1A[2K  1) [chromium] › tests\e2e\best-sites-width-ticket-475.spec.js:568:3 › Best sites width/enlarged-text — Ticket #475 (first bounded lot) › R2 containment at 375 IS: header cells, row cells (name/distance/score/badge), legend ends and Hide-list all stay inside their clipping ancestor and the viewport — no scroll needed 
+
+    Error: 375-is-header-distance: clipped by its nearest overflow ancestor — {"selfRect":{"top":550,"left":266.34375,"right":345.28125,"bottom":600.28125,"width":78.9375,"height":50.28125},"ancestorRect":{"top":549,"left":33,"right":342,"bottom":891.6875,"width":309,"height":342.6875},"containedByAncestor":false,"containedByViewport":true}
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBe[2m([22m[32mexpected[39m[2m) // Object.is equality[22m
+
+    Expected: [32mtrue[39m
+    Received: [31mfalse[39m
+
+      201 |   });
+      202 |   test.info().annotations.push({ type: `contained-${label}`, description: JSON.stringify(result) });
+    > 203 |   expect(result.containedByAncestor, `${label}: clipped by its nearest overflow ancestor — ${JSON.stringify(result)}`).toBe(true);
+          |                                                                                                                        ^
+      204 |   expect(result.containedByViewport, `${label}: extends outside the viewport — ${JSON.stringify(result)}`).toBe(true);
+      205 | }
+      206 |
+        at assertContained (C:\Users\Notandi\forritun\icelandic-weather\tests\e2e\best-sites-width-ticket-475.spec.js:203:120)
+        at checkContainment (C:\Users\Notandi\forritun\icelandic-weather\tests\e2e\best-sites-width-ticket-475.spec.js:233:5)
+        at C:\Users\Notandi\forritun\icelandic-weather\tests\e2e\best-sites-width-ticket-475.spec.js:590:5
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\best-sites-width-ticket-47-19354-viewport-—-no-scroll-needed-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\best-sites-width-ticket-47-19354-viewport-—-no-scroll-needed-chromium\error-context.md
+
+
+[1A[2K  2) [chromium] › tests\e2e\best-sites-width-ticket-475.spec.js:631:3 › Best sites width/enlarged-text — Ticket #475 (first bounded lot) › R2 containment at 640@dsf2: header cells, row cells, legend ends and Hide-list all stay inside their clipping ancestor and the viewport — no scroll needed 
+
+    Error: 640dsf2-header-hash: extends outside the viewport — {"selfRect":{"top":915,"left":34,"right":74,"bottom":965.28125,"width":40,"height":50.28125},"ancestorRect":{"top":914,"left":33,"right":607,"bottom":1236.6875,"width":574,"height":322.6875},"containedByAncestor":true,"containedByViewport":false}
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBe[2m([22m[32mexpected[39m[2m) // Object.is equality[22m
+
+    Expected: [32mtrue[39m
+    Received: [31mfalse[39m
+
+      202 |   test.info().annotations.push({ type: `contained-${label}`, description: JSON.stringify(result) });
+      203 |   expect(result.containedByAncestor, `${label}: clipped by its nearest overflow ancestor — ${JSON.stringify(result)}`).toBe(true);
+    > 204 |   expect(result.containedByViewport, `${label}: extends outside the viewport — ${JSON.stringify(result)}`).toBe(true);
+          |                                                                                                            ^
+      205 | }
+      206 |
+      207 | // R2 — full containment sweep for the elements the correction names:
+        at assertContained (C:\Users\Notandi\forritun\icelandic-weather\tests\e2e\best-sites-width-ticket-475.spec.js:204:108)
+        at checkContainment (C:\Users\Notandi\forritun\icelandic-weather\tests\e2e\best-sites-width-ticket-475.spec.js:233:5)
+        at C:\Users\Notandi\forritun\icelandic-weather\tests\e2e\best-sites-width-ticket-475.spec.js:652:5
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\best-sites-width-ticket-47-055d0-viewport-—-no-scroll-needed-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\best-sites-width-ticket-47-055d0-viewport-—-no-scroll-needed-chromium\error-context.md
+
+
+[1A[2K  3) [chromium] › tests\e2e\best-sites-width-ticket-475.spec.js:600:3 › Best sites width/enlarged-text — Ticket #475 (first bounded lot) › R2 containment at 375 EN: header cells, row cells (name/distance/score/badge), legend ends and Hide-list all stay inside their clipping ancestor and the viewport — no scroll needed 
+
+    Error: 375-en-header-score: clipped by its nearest overflow ancestor — {"selfRect":{"top":506,"left":341.75,"right":400.8125,"bottom":556.28125,"width":59.0625,"height":50.28125},"ancestorRect":{"top":505,"left":33,"right":342,"bottom":847.6875,"width":309,"height":342.6875},"containedByAncestor":false,"containedByViewport":false}
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBe[2m([22m[32mexpected[39m[2m) // Object.is equality[22m
+
+    Expected: [32mtrue[39m
+    Received: [31mfalse[39m
+
+      201 |   });
+      202 |   test.info().annotations.push({ type: `contained-${label}`, description: JSON.stringify(result) });
+    > 203 |   expect(result.containedByAncestor, `${label}: clipped by its nearest overflow ancestor — ${JSON.stringify(result)}`).toBe(true);
+          |                                                                                                                        ^
+      204 |   expect(result.containedByViewport, `${label}: extends outside the viewport — ${JSON.stringify(result)}`).toBe(true);
+      205 | }
+      206 |
+        at assertContained (C:\Users\Notandi\forritun\icelandic-weather\tests\e2e\best-sites-width-ticket-475.spec.js:203:120)
+        at checkContainment (C:\Users\Notandi\forritun\icelandic-weather\tests\e2e\best-sites-width-ticket-475.spec.js:233:5)
+        at C:\Users\Notandi\forritun\icelandic-weather\tests\e2e\best-sites-width-ticket-475.spec.js:622:5
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\best-sites-width-ticket-47-c85cc-viewport-—-no-scroll-needed-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\best-sites-width-ticket-47-c85cc-viewport-—-no-scroll-needed-chromium\error-context.md
+
+
+[1A[2K  4) [chromium] › tests\e2e\best-sites-width-ticket-475.spec.js:657:3 › Best sites width/enlarged-text — Ticket #475 (first bounded lot) › R2 containment at 375 text-only 200% simulation: legend/Hide-list stay contained directly; table content is reachable via the narrowly-permitted keyboard-focusable inner scroll fallback 
+
+    Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoHaveAttribute[2m([22m[32mexpected[39m[2m)[22m failed
+
+    Locator: locator('#ranking-details-panel .overflow-x-auto').first()
+    Expected: [32m"0"[39m
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+    [2m  - Expect "toHaveAttribute" with timeout 5000ms[22m
+    [2m  - waiting for locator('#ranking-details-panel .overflow-x-auto').first()[22m
+
+
+      675 |     // exception below would be untested).
+      676 |     const scroller = page.locator("#ranking-details-panel .overflow-x-auto").first();
+    > 677 |     await expect(scroller).toHaveAttribute("tabindex", "0");
+          |                            ^
+      678 |     const fit = await scroller.evaluate((el) => ({ scrollWidth: el.scrollWidth, clientWidth: el.clientWidth }));
+      679 |     test.info().annotations.push({ type: "text-only-sim-table-scroll-state", description: JSON.stringify(fit) });
+      680 |
+        at C:\Users\Notandi\forritun\icelandic-weather\tests\e2e\best-sites-width-ticket-475.spec.js:677:28
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\best-sites-width-ticket-47-e9229-sable-inner-scroll-fallback-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\best-sites-width-ticket-47-e9229-sable-inner-scroll-fallback-chromium\error-context.md
+
+
+[1A[2K  4 failed
+    [chromium] › tests\e2e\best-sites-width-ticket-475.spec.js:568:3 › Best sites width/enlarged-text — Ticket #475 (first bounded lot) › R2 containment at 375 IS: header cells, row cells (name/distance/score/badge), legend ends and Hide-list all stay inside their clipping ancestor and the viewport — no scroll needed 
+    [chromium] › tests\e2e\best-sites-width-ticket-475.spec.js:600:3 › Best sites width/enlarged-text — Ticket #475 (first bounded lot) › R2 containment at 375 EN: header cells, row cells (name/distance/score/badge), legend ends and Hide-list all stay inside their clipping ancestor and the viewport — no scroll needed 
+    [chromium] › tests\e2e\best-sites-width-ticket-475.spec.js:631:3 › Best sites width/enlarged-text — Ticket #475 (first bounded lot) › R2 containment at 640@dsf2: header cells, row cells, legend ends and Hide-list all stay inside their clipping ancestor and the viewport — no scroll needed 
+    [chromium] › tests\e2e\best-sites-width-ticket-475.spec.js:657:3 › Best sites width/enlarged-text — Ticket #475 (first bounded lot) › R2 containment at 375 text-only 200% simulation: legend/Hide-list stay contained directly; table content is reachable via the narrowly-permitted keyboard-focusable inner scroll fallback 

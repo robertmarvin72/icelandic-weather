@@ -1,0 +1,39 @@
+
+Running 11 tests using 4 workers
+
+[1A[2K[1/11] [chromium] › tests\e2e\best-sites-width-ticket-475.spec.js:293:3 › Best sites width/enlarged-text — Ticket #475 (first bounded lot) › 640 CSS-px @ deviceScaleFactor 2 (emulated 200% browser-zoom layout, labeled simulation — Playwright cannot set real page zoom): card still fits, single-column path taken
+[1A[2K[2/11] [chromium] › tests\e2e\best-sites-width-ticket-475.spec.js:213:3 › Best sites width/enlarged-text — Ticket #475 (first bounded lot) › 375 IS phone: Top5 card fits the viewport (no page/card overflow); attribution — hiding the collapsed ForecastTable sibling does not change Top5's width
+[1A[2K[3/11] [chromium] › tests\e2e\best-sites-width-ticket-475.spec.js:263:3 › Best sites width/enlarged-text — Ticket #475 (first bounded lot) › 375 EN phone and 320 spot check (narrow viewport, NOT zoom): card fits both widths
+[1A[2K[4/11] [chromium] › tests\e2e\best-sites-width-ticket-475.spec.js:328:3 › Best sites width/enlarged-text — Ticket #475 (first bounded lot) › 375 text-only 200% simulation (root font-size doubled, labeled simulation — not real browser/text zoom): representative text doubles, listed fixed-px exceptions do not, card still fits and nothing required is lost
+[1A[2K[chromium] › tests\e2e\best-sites-width-ticket-475.spec.js:263:3 › Best sites width/enlarged-text — Ticket #475 (first bounded lot) › 375 EN phone and 320 spot check (narrow viewport, NOT zoom): card fits both widths
+[#475 geometry] EN 375 page overflow: {"scrollWidth":375,"innerWidth":375}
+
+[1A[2K[chromium] › tests\e2e\best-sites-width-ticket-475.spec.js:293:3 › Best sites width/enlarged-text — Ticket #475 (first bounded lot) › 640 CSS-px @ deviceScaleFactor 2 (emulated 200% browser-zoom layout, labeled simulation — Playwright cannot set real page zoom): card still fits, single-column path taken
+[#475 geometry] 640@dsf2 page overflow: {"scrollWidth":640,"innerWidth":640}
+
+[1A[2K[5/11] [chromium] › tests\e2e\best-sites-width-ticket-475.spec.js:411:3 › Best sites width/enlarged-text — Ticket #475 (first bounded lot) › Pairwise overlap (W4) at 375 IS: legend labels/ticks never overlap each other, header controls never overlap the title
+[1A[2K[chromium] › tests\e2e\best-sites-width-ticket-475.spec.js:328:3 › Best sites width/enlarged-text — Ticket #475 (first bounded lot) › 375 text-only 200% simulation (root font-size doubled, labeled simulation — not real browser/text zoom): representative text doubles, listed fixed-px exceptions do not, card still fits and nothing required is lost
+[#475 enlargement — SIMULATION, not real zoom] representative computed sizes: {"title":{"before":16,"after":32},"fixedPxException_slashSeventy":{"before":10,"after":10},"fixedPxException_badge":{"before":11,"after":11}}
+
+[1A[2K[6/11] [chromium] › tests\e2e\best-sites-width-ticket-475.spec.js:429:3 › Best sites width/enlarged-text — Ticket #475 (first bounded lot) › Pairwise overlap (W4) at 640@dsf2: legend labels/ticks never overlap each other, header controls never overlap the title
+[1A[2K[chromium] › tests\e2e\best-sites-width-ticket-475.spec.js:213:3 › Best sites width/enlarged-text — Ticket #475 (first bounded lot) › 375 IS phone: Top5 card fits the viewport (no page/card overflow); attribution — hiding the collapsed ForecastTable sibling does not change Top5's width
+[#475 geometry] IS 375 page overflow: {"scrollWidth":375,"innerWidth":375}
+
+[1A[2K[#475 geometry] IS 375 Top5 card rect: {"top":380.25,"left":16,"right":359,"bottom":1283.9375,"width":343,"height":903.6875}
+
+[1A[2K[#475 geometry] IS 375 Top5 card rect, sibling hidden: {"top":380.25,"left":16,"right":359,"bottom":1283.9375,"width":343,"height":903.6875}
+
+[1A[2K[7/11] [chromium] › tests\e2e\best-sites-width-ticket-475.spec.js:447:3 › Best sites width/enlarged-text — Ticket #475 (first bounded lot) › Pairwise overlap (W4) at 375 text-only 200% simulation: legend labels/ticks never overlap each other, header controls never overlap the title
+[1A[2K[chromium] › tests\e2e\best-sites-width-ticket-475.spec.js:263:3 › Best sites width/enlarged-text — Ticket #475 (first bounded lot) › 375 EN phone and 320 spot check (narrow viewport, NOT zoom): card fits both widths
+[#475 geometry] EN 320 page overflow: {"scrollWidth":320,"innerWidth":320}
+
+[1A[2K[8/11] [chromium] › tests\e2e\best-sites-width-ticket-475.spec.js:467:3 › Best sites width/enlarged-text — Ticket #475 (first bounded lot) › ForecastTable's own horizontal scroll still works inside its card when both are expanded; page does not gain horizontal scroll from it
+[1A[2K[9/11] [chromium] › tests\e2e\best-sites-width-ticket-475.spec.js:507:3 › Best sites width/enlarged-text — Ticket #475 (first bounded lot) › Real Tab from a known start reaches the site button then the shared summary; Enter/Space toggle; ring stays inside card/viewport; selection+event count unchanged; no selection on help toggle; opened explanation captured fully
+[1A[2K[10/11] [chromium] › tests\e2e\best-sites-width-ticket-475.spec.js:589:3 › Best sites width/enlarged-text — Ticket #475 (first bounded lot) › Free locked rows stay hidden, Pro genuine-zero pill unaffected by the layout fix
+[1A[2K[chromium] › tests\e2e\best-sites-width-ticket-475.spec.js:467:3 › Best sites width/enlarged-text — Ticket #475 (first bounded lot) › ForecastTable's own horizontal scroll still works inside its card when both are expanded; page does not gain horizontal scroll from it
+[#475 geometry] ForecastTable inner overflow-x-auto: {"scrollWidth":451,"clientWidth":307}
+
+[1A[2K[#475 geometry] both expanded, page overflow: {"scrollWidth":375,"innerWidth":375}
+
+[1A[2K[11/11] [chromium] › tests\e2e\best-sites-width-ticket-475.spec.js:611:3 › Best sites width/enlarged-text — Ticket #475 (first bounded lot) › Free: visible rows show real names, locked rows show no site name/score
+[1A[2K  11 passed (36.3s)

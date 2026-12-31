@@ -1,22 +1,40 @@
 # Current AI Task
 
-Task: ticket-471-touch-keyboard-score-explanations
+Task: ticket-475-best-sites-width-text-resize
 Stage: CLOSED
 
 Task directory:
-docs/ai/tasks/ticket-471/
+docs/ai/tasks/ticket-475/
 
 Prompt review:
-docs/ai/tasks/ticket-471/prompt-review.md
+docs/ai/tasks/ticket-475/prompt-review.md
 
 Approved prompt:
-docs/ai/tasks/ticket-471/approved-prompt-v1.md
+docs/ai/tasks/ticket-475/approved-prompt-v2.md
 
 CC report:
-docs/ai/tasks/ticket-471/cc-report.md
+docs/ai/tasks/ticket-475/cc-report.md
 
 Result review:
-docs/ai/tasks/ticket-471/result-review.md
+docs/ai/tasks/ticket-475/result-review.md
+
+## Current handoff
+
+Ripley final PASS for #475 first lot after Jonesy round-2 PASS. Independently seven component suites/96 tests PASS; actual production diff inspected; browser/lint/build evidence attributed to CC. Baseline 375px columns fit per reviewed geometry, enlarged-text table-only scroll fallback retained. Owner next: ISEN phone + real 200% zoom + desktop forecast-card height acceptance; #475 itself remains open for remaining surfaces. Limits recorded in result-review.md including 320px scrolling, wrapped legend alignment, scroller cue/name and unverified real resize. No additional code/Git/live mutations. #505 remains separate; reassess its date before next observation.
+
+## Prior handoff history
+
+## Current handoff
+
+2026-12-30: CC set CC_COMPLETE for the R1-R3 correction to ticket-475 (approved-prompt-v2.md). Confirmed Jonesy's finding exactly: round-1's min-w-0 grid fix made the outer card fit but left the table's Score column (and at enlarged text, Distance/names/legend-end/Hide-list too) clipped by the table's overflow-hidden wrapper, unreachable -- the round-1 spec only measured outer card/page bounds, never descendants against their own clipping ancestor. R1 fix, entirely inside the already-approved Top5Leaderboard.jsx surface (no other production file touched): trimmed cell padding below md, removed the # column's fixed width, name+badge row and the title/Hide-list header row both changed flex->flex-wrap, ScoreLegend.jsx itself left untouched but wrapped in a narrowly-scoped Top5-side arbitrary-selector override ([&_.flex.justify-between]:flex-wrap) so its own two rows can wrap at enlarged text without editing ScoreLegend.jsx or its values/order/colors, and the table wrapper changed to the same two-level overflow-hidden+overflow-x-auto nesting ForecastTable.jsx already uses (tabIndex=0 added), a narrow keyboard-reachable scroll FALLBACK that only engages at the text-only-200% simulation -- baseline 375 IS/EN and 640@dsf2 need no scroll at all (asserted directly). R2: new nearestClippingAncestor/containedBy/assertContained/checkContainment helpers in tests/e2e/best-sites-width-ticket-475.spec.js, checking header cells, first row's name/distance/score-pill/badge, legend first/last label+tick and Hide-list against their clipping ancestor and the viewport (horizontal-only -- vertical page scrolling stays allowed); text-only-sim table targets get scrollIntoView+reachability(overlap) instead of full containment, legend/Hide-list never exempted. Since nothing this session is committed to Git, RED capture (per W2 order) used a scratch-backup swap (not git stash/checkout) to temporarily restore the exact grid-fix-only state Jonesy reviewed, confirmed RED 4/4 (Score/Distance/# header cells clipped, matching Jonesy's finding exactly plus one new instance at 640@dsf2), restored the R1 fix from the backup, reran GREEN 4/4, saved both console outputs to evidence/. R3: corrected cc-report.md's two overclaims -- withdrew "nothing required became lost or unreachable" (the Score column WAS genuinely clipped) and withdrew the sibling-attribution conclusion that was drawn from a POST-fix-only sibling-shown/hidden comparison (cannot prove the PRE-fix cause; stated only the directly observed before/after facts and left the unresolved share of attribution explicitly unresolved, no invented measurement). Full spec final state 15/15, two clean reruns; existing Top5/ScoreLegend/ScoreExplanation suites (96 tests), #470 (15/15) and #471 (4/4) e2e specs reconfirmed green; #467's own spec reran 4x showing 0-2 failures per run, never the same test twice, always one of its two already-known pre-existing signatures (Sentry-telemetry leak; locked-row forced-tap race) -- reported as consistent with its documented history, not newly caused, per Ripley's own caution against overclaiming non-determinism. Lint clean, build succeeds. No scoring/rank/advice/access/network/backend change, no Git/live/external actions, no subagents. Stopping for Jonesy's second result review.
+
+## Prior implementation handoff history
+
+## Current handoff
+
+2026-12-30: CC set CC_COMPLETE for ticket-475-best-sites-width-text-resize (approved-prompt-v1.md, W1-W5). Wrote tests/e2e/best-sites-width-ticket-475.spec.js FIRST and ran it against the unmodified source per W2: confirmed RED (IS/EN 375 card rect ~417-419px vs required <=376; ForecastTable's own nested overflow-x-auto never engaging when both expanded, scrollWidth===clientWidth), saved to docs/ai/tasks/ticket-475/evidence/before-fix-console.txt. Attribution (W1, measured with the ForecastTable grid item display:none in the live browser, not source): confirmed the single implicit grid track's default min-width:auto on BOTH items (not ForecastTable's own collapsed-state content) as the #446/#471-screenshot cause, plus a second, previously-unexercised cause (ForecastTable's own wide table, only when BOTH cards are expanded simultaneously). Smallest fix: added min-w-0 to App.jsx's two grid item wrappers only (a new wrapper around ForecastTable; added to Top5's existing wrapper) -- grid container's own classes, Top5Leaderboard.jsx and ScoreLegend.jsx all left unmodified (empirically confirmed unnecessary: pairwise legend/header overlap already clean at 375 IS, 640@dsf2 and the 200% text-only simulation, both before and after the fix). Reran the same spec GREEN, 11/11, saved to evidence/after-fix-console.txt, stable across repeated reruns: page/card fit at 375 IS/EN, 320 spot check, 640@dsf2 (labeled emulation) and the text-only-200% simulation (labeled simulation; title 16->32px, documented fixed-px exceptions /70 and the rank-1 badge stay 10px/11px); ForecastTable's own inner horizontal scroll now genuinely engages (451>307) with no page-level overflow; real-Tab keyboard walk from a known start (never .focus() on the target) reaches the site button then the shared #471 summary, Enter/Space toggle correctly, ring stays in-bounds, selection/event counts unchanged, opened explanation captured fully via element screenshot (closing #471's N2). Existing Top5/ScoreLegend/ScoreExplanation suites (7 files/96 tests) and all App*/AppRoutes* suites (9 files/76 tests) rerun unmodified, all green; #470 focus-ring spec 11/11 and #471 score-explanation spec 4/4 both reconfirmed unaffected. #467's own spec has one already-known, non-deterministic flake (a locked-row forced-tap event count) reproduced identically to an occurrence recorded during #471's own work before this ticket existed -- confirmed non-deterministic via 5 isolated reruns (fail/pass/fail/pass/fail), not a regression from this CSS-only change, not fixed (outside scope, spec file unmodified). Lint clean, build succeeds. No scoring/rank/advice/access/network/backend change, no Git/live/external actions, no subagents. First lot only -- does not close #475 (remaining homepage surfaces, real device/browser zoom acceptance, scanner/reader pass all explicitly out of scope, listed in cc-report.md). Stopping for Jonesy/Ripley review.
+
+## Previous task history
 
 ## Current handoff
 

@@ -256,7 +256,11 @@ export default function Top5Leaderboard({
 
   return (
     <div className="card rounded-2xl shadow-sm border border-slate-200 bg-white dark:bg-slate-900 dark:border-slate-700 p-4">
-      <div className="flex items-start justify-between gap-3">
+      {/* Ticket #475 (R1 correction) — flex-wrap so "Hide list" drops to
+          its own line instead of extending past the card's right edge
+          when the title grows wide enough (enlarged text) that there is
+          no room left beside it on one row. */}
+      <div className="flex flex-wrap items-start justify-between gap-2">
         {titleHeading}
 
         <button
@@ -301,13 +305,25 @@ export default function Top5Leaderboard({
 
       {top5.length > 0 && (
         <div className="overflow-hidden rounded-xl border border-slate-200 dark:border-slate-700">
+          {/* Ticket #475 (R1 correction) — the four columns (#, Campsite,
+              Distance, Score) must all stay visible at 375px without
+              horizontal panning; this inner overflow-x-auto is a narrow,
+              keyboard-reachable (tabIndex) FALLBACK only for the enlarged-
+              text extreme case the reflow below can't fully absorb — the
+              outer overflow-hidden still owns the rounded corners, same
+              nesting pattern as ForecastTable.jsx. At normal sizes the
+              reflow (trimmed cell padding below md, no fixed '#' column
+              width, the name+badge row allowed to wrap instead of forcing
+              column width) keeps everything inside 343px with nothing
+              scrolled or clipped. */}
+          <div className="overflow-x-auto" tabIndex={0}>
           <table className="w-full text-sm text-left">
             <thead className="bg-slate-100/80 backdrop-blur-sm text-slate-700 dark:bg-slate-900/80 dark:text-slate-300 [&_th]:align-top">
               <tr>
-                <th className="px-3 py-2 font-semibold w-10 text-center">#</th>
-                <th className="px-3 py-2 font-semibold">{t("campsite")}</th>
-                <th className="px-3 py-2 font-semibold text-right">{t("distance")}</th>
-                <th className="px-3 py-2 font-semibold text-right">
+                <th className="px-1.5 py-2 md:px-3 font-semibold text-center">#</th>
+                <th className="px-1.5 py-2 md:px-3 font-semibold">{t("campsite")}</th>
+                <th className="px-1.5 py-2 md:px-3 font-semibold text-right">{t("distance")}</th>
+                <th className="px-1.5 py-2 md:px-3 font-semibold text-right">
                   <span>{t("score")}</span>
                   <span className="block text-[10px] font-normal text-slate-400 dark:text-slate-500">
                     / 70
@@ -333,11 +349,19 @@ export default function Top5Leaderboard({
                   }}
                   title={t?.("selectOnMap")}
                 >
-                  <td className="px-3 py-2 text-center font-semibold text-slate-700 dark:text-slate-200">
+                  <td className="px-1.5 py-2 md:px-3 text-center font-semibold text-slate-700 dark:text-slate-200">
                     {idx + 1}
                   </td>
-                  <td className="px-3 py-2 font-medium text-slate-800 dark:text-slate-100">
-                    <div className="flex items-center gap-2">
+                  <td className="px-1.5 py-2 md:px-3 font-medium text-slate-800 dark:text-slate-100 min-w-0">
+                    {/* flex-wrap (not just flex) — the first-row badge now
+                        drops to its own line below the name instead of
+                        squeezing into a few leftover pixels beside it
+                        (previously wrapping into an illegibly narrow
+                        multi-line circle, #475 N3). min-w-0 + break-words
+                        on the button lets even a single long compound
+                        Icelandic word wrap rather than setting the column's
+                        width floor. */}
+                    <div className="flex flex-wrap items-center gap-1 min-w-0">
                       {/* Ticket #467 — native, keyboard-focusable selection
                           control. No own onClick: a native button's click
                           (from mouse, tap, or a browser's own Enter/Space
@@ -353,7 +377,7 @@ export default function Top5Leaderboard({
                       <button
                         type="button"
                         title={t?.("selectOnMap")}
-                        className="rounded text-left font-medium text-slate-800 hover:underline focus-ring dark:text-slate-100"
+                        className="rounded text-left font-medium text-slate-800 hover:underline focus-ring dark:text-slate-100 break-words min-w-0"
                       >
                         {item.site.name}
                       </button>
@@ -365,14 +389,14 @@ export default function Top5Leaderboard({
                       )}
                     </div>
                   </td>
-                  <td className="px-3 py-2 text-right text-slate-600 dark:text-slate-300">
+                  <td className="px-1.5 py-2 md:px-3 text-right text-slate-600 dark:text-slate-300">
                     {item.dist == null
                       ? "—"
                       : `${formatNumber(convertDistanceKm(item.dist, units), 1)} ${
                           DIST_UNIT_LABEL[units]
                         }`}
                   </td>
-                  <td className="px-3 py-2 text-right">
+                  <td className="px-1.5 py-2 md:px-3 text-right">
                     <span
                       className={`pill-pop inline-flex items-center justify-center px-2 py-0.5 rounded-full text-xs font-semibold ${scorePillClass(
                         item.score
@@ -394,18 +418,18 @@ export default function Top5Leaderboard({
                     title={t?.("seePro") ?? "See Pro"}
                     onClick={(e) => e.preventDefault()}
                   >
-                    <td className="px-3 py-2 text-center font-semibold text-slate-700 dark:text-slate-200">
+                    <td className="px-1.5 py-2 md:px-3 text-center font-semibold text-slate-700 dark:text-slate-200">
                       {rank}
                     </td>
-                    <td className="px-3 py-2 font-medium text-slate-800 dark:text-slate-100">
+                    <td className="px-1.5 py-2 md:px-3 font-medium text-slate-800 dark:text-slate-100">
                       <span className="inline-flex items-center gap-2">
                         <span className="opacity-70">
                           🔒 {t?.("lockedPro") ?? "Available in Pro"}
                         </span>
                       </span>
                     </td>
-                    <td className="px-3 py-2 text-right text-slate-600 dark:text-slate-300">—</td>
-                    <td className="px-3 py-2 text-right">
+                    <td className="px-1.5 py-2 md:px-3 text-right text-slate-600 dark:text-slate-300">—</td>
+                    <td className="px-1.5 py-2 md:px-3 text-right">
                       <span className="inline-flex items-center justify-center px-2 py-0.5 rounded-full text-xs font-semibold opacity-60 border border-slate-300 dark:border-slate-600">
                         —
                       </span>
@@ -415,8 +439,21 @@ export default function Top5Leaderboard({
               })}
             </tbody>
           </table>
+          </div>
 
-          <ScoreLegend t={t} />
+          {/* Ticket #475 (R1 correction) — ScoreLegend.jsx itself is outside
+              this lot's allowed edit surface (do not edit it directly, per
+              the scope clarification). At the enlarged-text simulation,
+              doubled rem-based padding/margins leave the legend's own
+              five-item flex rows narrower than their un-wrapped content,
+              clipping the last label/tick against this card's outer
+              overflow-hidden. A narrowly scoped wrapper override (flex-wrap
+              on exactly its two `.flex.justify-between` rows) lets them
+              wrap onto a second line instead — legend VALUES/ORDER/COLORS
+              are untouched; only row wrapping changes, from here. */}
+          <div className="[&_.flex.justify-between]:flex-wrap [&_.flex.justify-between]:gap-x-2 [&_.flex.justify-between]:gap-y-0.5">
+            <ScoreLegend t={t} />
+          </div>
         </div>
       )}
 

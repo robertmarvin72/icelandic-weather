@@ -550,20 +550,38 @@ function IcelandCampingWeatherApp({ page = "home" }) {
                 onUpgrade={startCheckout}
               />
 
+              {/* Ticket #475 (first bounded lot) — below `md`, this grid has a
+                  single implicit `auto` track: by default each grid item's
+                  `min-width` is `auto` (its own min-content), so the
+                  widest item (ForecastTable's whitespace-nowrap 7-day
+                  table, inside its own overflow-x-auto — a nested scroll
+                  container does NOT zero that contribution; only the grid
+                  ITEM itself being a scroll container does) can force the
+                  whole track, and both cards, wider than the viewport,
+                  even though neither card's own CSS width is anything but
+                  auto/100%. `min-w-0` on each item wrapper lets it shrink
+                  below that intrinsic minimum, so ForecastTable's own
+                  overflow-x-auto engages (scrolls internally, same as
+                  before at desktop width) instead of blowing out the
+                  track. The modal below is intentionally left as its own
+                  unwrapped sibling, unchanged — not one of the two
+                  allowed item wrappers. */}
               <div className="grid gap-4 md:grid-cols-2">
-                <ForecastTable
-                  entitlements={entitlements}
-                  site={site}
-                  userLoc={userLoc}
-                  distanceToKm={distanceTo(site)}
-                  rows={rowsWithDay}
-                  loading={loading}
-                  error={error}
-                  units={units}
-                  lang={lang}
-                  t={t}
-                  onSelectDay={handleOpenHourlyForecast}
-                />
+                <div className="min-w-0">
+                  <ForecastTable
+                    entitlements={entitlements}
+                    site={site}
+                    userLoc={userLoc}
+                    distanceToKm={distanceTo(site)}
+                    rows={rowsWithDay}
+                    loading={loading}
+                    error={error}
+                    units={units}
+                    lang={lang}
+                    t={t}
+                    onSelectDay={handleOpenHourlyForecast}
+                  />
+                </div>
 
                 {hourlyModalOpen && selectedHourlyDay && (
                   <HourlyForecastModal
@@ -576,7 +594,7 @@ function IcelandCampingWeatherApp({ page = "home" }) {
                   />
                 )}
 
-                <div className="order-first md:order-last">
+                <div className="order-first md:order-last min-w-0">
                   <Top5Leaderboard
                     entitlements={entitlements}
                     top5={top5}

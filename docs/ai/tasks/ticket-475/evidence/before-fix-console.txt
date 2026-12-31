@@ -1,0 +1,105 @@
+
+Running 11 tests using 11 workers
+
+[1A[2K[1/11] [chromium] › tests\e2e\best-sites-width-ticket-475.spec.js:293:3 › Best sites width/enlarged-text — Ticket #475 (first bounded lot) › 640 CSS-px @ deviceScaleFactor 2 (emulated 200% browser-zoom layout, labeled simulation — Playwright cannot set real page zoom): card still fits, single-column path taken
+[1A[2K[2/11] [chromium] › tests\e2e\best-sites-width-ticket-475.spec.js:213:3 › Best sites width/enlarged-text — Ticket #475 (first bounded lot) › 375 IS phone: Top5 card fits the viewport (no page/card overflow); attribution — hiding the collapsed ForecastTable sibling does not change Top5's width
+[1A[2K[3/11] [chromium] › tests\e2e\best-sites-width-ticket-475.spec.js:328:3 › Best sites width/enlarged-text — Ticket #475 (first bounded lot) › 375 text-only 200% simulation (root font-size doubled, labeled simulation — not real browser/text zoom): representative text doubles, listed fixed-px exceptions do not, card still fits and nothing required is lost
+[1A[2K[4/11] [chromium] › tests\e2e\best-sites-width-ticket-475.spec.js:263:3 › Best sites width/enlarged-text — Ticket #475 (first bounded lot) › 375 EN phone and 320 spot check (narrow viewport, NOT zoom): card fits both widths
+[1A[2K[5/11] [chromium] › tests\e2e\best-sites-width-ticket-475.spec.js:411:3 › Best sites width/enlarged-text — Ticket #475 (first bounded lot) › Pairwise overlap (W4) at 375 IS: legend labels/ticks never overlap each other, header controls never overlap the title
+[1A[2K[6/11] [chromium] › tests\e2e\best-sites-width-ticket-475.spec.js:611:3 › Best sites width/enlarged-text — Ticket #475 (first bounded lot) › Free: visible rows show real names, locked rows show no site name/score
+[1A[2K[7/11] [chromium] › tests\e2e\best-sites-width-ticket-475.spec.js:447:3 › Best sites width/enlarged-text — Ticket #475 (first bounded lot) › Pairwise overlap (W4) at 375 text-only 200% simulation: legend labels/ticks never overlap each other, header controls never overlap the title
+[1A[2K[8/11] [chromium] › tests\e2e\best-sites-width-ticket-475.spec.js:429:3 › Best sites width/enlarged-text — Ticket #475 (first bounded lot) › Pairwise overlap (W4) at 640@dsf2: legend labels/ticks never overlap each other, header controls never overlap the title
+[1A[2K[9/11] [chromium] › tests\e2e\best-sites-width-ticket-475.spec.js:467:3 › Best sites width/enlarged-text — Ticket #475 (first bounded lot) › ForecastTable's own horizontal scroll still works inside its card when both are expanded; page does not gain horizontal scroll from it
+[1A[2K[10/11] [chromium] › tests\e2e\best-sites-width-ticket-475.spec.js:507:3 › Best sites width/enlarged-text — Ticket #475 (first bounded lot) › Real Tab from a known start reaches the site button then the shared summary; Enter/Space toggle; ring stays inside card/viewport; selection+event count unchanged; no selection on help toggle; opened explanation captured fully
+[1A[2K[11/11] [chromium] › tests\e2e\best-sites-width-ticket-475.spec.js:589:3 › Best sites width/enlarged-text — Ticket #475 (first bounded lot) › Free locked rows stay hidden, Pro genuine-zero pill unaffected by the layout fix
+[1A[2K[chromium] › tests\e2e\best-sites-width-ticket-475.spec.js:213:3 › Best sites width/enlarged-text — Ticket #475 (first bounded lot) › 375 IS phone: Top5 card fits the viewport (no page/card overflow); attribution — hiding the collapsed ForecastTable sibling does not change Top5's width
+[#475 geometry] IS 375 page overflow: {"scrollWidth":417,"innerWidth":417}
+
+[1A[2K[#475 geometry] IS 375 Top5 card rect: {"top":380,"left":16,"right":417.28125,"bottom":1223.6875,"width":401.28125,"height":843.6875}
+
+[1A[2K  1) [chromium] › tests\e2e\best-sites-width-ticket-475.spec.js:213:3 › Best sites width/enlarged-text — Ticket #475 (first bounded lot) › 375 IS phone: Top5 card fits the viewport (no page/card overflow); attribution — hiding the collapsed ForecastTable sibling does not change Top5's width 
+
+    Error: [2mexpect([22m[31mreceived[39m[2m).[22mtoBeLessThanOrEqual[2m([22m[32mexpected[39m[2m)[22m
+
+    Expected: <= [32m376[39m
+    Received:    [31m417.28125[39m
+
+      239 |     console.log("[#475 geometry] IS 375 Top5 card rect:", JSON.stringify(cardRectBefore));
+      240 |     expect(cardRectBefore.left).toBeGreaterThanOrEqual(-1);
+    > 241 |     expect(cardRectBefore.right).toBeLessThanOrEqual(375 + 1);
+          |                                  ^
+      242 |
+      243 |     // Attribution (W1): with the (collapsed, so already narrow) ForecastTable
+      244 |     // card hidden, Top5's own rect should be essentially unchanged — proving
+        at c:\Users\Notandi\forritun\icelandic-weather\tests\e2e\best-sites-width-ticket-475.spec.js:241:34
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\best-sites-width-ticket-47-64b9f-oes-not-change-Top5-s-width-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\best-sites-width-ticket-47-64b9f-oes-not-change-Top5-s-width-chromium\error-context.md
+
+
+[1A[2K[chromium] › tests\e2e\best-sites-width-ticket-475.spec.js:293:3 › Best sites width/enlarged-text — Ticket #475 (first bounded lot) › 640 CSS-px @ deviceScaleFactor 2 (emulated 200% browser-zoom layout, labeled simulation — Playwright cannot set real page zoom): card still fits, single-column path taken
+[#475 geometry] 640@dsf2 page overflow: {"scrollWidth":640,"innerWidth":640}
+
+[1A[2K[chromium] › tests\e2e\best-sites-width-ticket-475.spec.js:263:3 › Best sites width/enlarged-text — Ticket #475 (first bounded lot) › 375 EN phone and 320 spot check (narrow viewport, NOT zoom): card fits both widths
+[#475 geometry] EN 375 page overflow: {"scrollWidth":419,"innerWidth":419}
+
+[1A[2K  2) [chromium] › tests\e2e\best-sites-width-ticket-475.spec.js:263:3 › Best sites width/enlarged-text — Ticket #475 (first bounded lot) › 375 EN phone and 320 spot check (narrow viewport, NOT zoom): card fits both widths 
+
+    Error: [2mexpect([22m[31mreceived[39m[2m).[22mtoBeLessThanOrEqual[2m([22m[32mexpected[39m[2m)[22m
+
+    Expected: <= [32m376[39m
+    Received:    [31m418.8125[39m
+
+      283 |
+      284 |       const cardRect = await top5Card(page).evaluate((el) => window.__geom.rectOf(el));
+    > 285 |       expect(cardRect.right).toBeLessThanOrEqual(width + 1);
+          |                              ^
+      286 |
+      287 |       await page.screenshot({ path: `docs/ai/tasks/ticket-475/evidence/en-${width}-fit.png` });
+      288 |       expect(unexpectedRequests).toEqual([]);
+        at c:\Users\Notandi\forritun\icelandic-weather\tests\e2e\best-sites-width-ticket-475.spec.js:285:30
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\best-sites-width-ticket-47-36a78--zoom-card-fits-both-widths-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\best-sites-width-ticket-47-36a78--zoom-card-fits-both-widths-chromium\error-context.md
+
+
+[1A[2K[chromium] › tests\e2e\best-sites-width-ticket-475.spec.js:328:3 › Best sites width/enlarged-text — Ticket #475 (first bounded lot) › 375 text-only 200% simulation (root font-size doubled, labeled simulation — not real browser/text zoom): representative text doubles, listed fixed-px exceptions do not, card still fits and nothing required is lost
+[#475 enlargement — SIMULATION, not real zoom] representative computed sizes: {"title":{"before":16,"after":32},"fixedPxException_slashSeventy":{"before":10,"after":10},"fixedPxException_badge":{"before":11,"after":11}}
+
+[1A[2K[chromium] › tests\e2e\best-sites-width-ticket-475.spec.js:467:3 › Best sites width/enlarged-text — Ticket #475 (first bounded lot) › ForecastTable's own horizontal scroll still works inside its card when both are expanded; page does not gain horizontal scroll from it
+[#475 geometry] ForecastTable inner overflow-x-auto: {"scrollWidth":451,"clientWidth":451}
+
+[1A[2K  3) [chromium] › tests\e2e\best-sites-width-ticket-475.spec.js:467:3 › Best sites width/enlarged-text — Ticket #475 (first bounded lot) › ForecastTable's own horizontal scroll still works inside its card when both are expanded; page does not gain horizontal scroll from it 
+
+    Error: [2mexpect([22m[31mreceived[39m[2m).[22mtoBeGreaterThan[2m([22m[32mexpected[39m[2m)[22m
+
+    Expected: > [32m451[39m
+    Received:   [31m451[39m
+
+      488 |     // The 7-day table is still wider than the (now-narrow) card — it must
+      489 |     // keep its OWN internal horizontal scroll, not be force-fit/clipped.
+    > 490 |     expect(inner.scrollWidth).toBeGreaterThan(inner.clientWidth);
+          |                               ^
+      491 |
+      492 |     const pageOverflow = await page.evaluate(() => ({ scrollWidth: document.documentElement.scrollWidth, innerWidth: window.innerWidth }));
+      493 |     test.info().annotations.push({ type: "both-expanded-page-overflow", description: JSON.stringify(pageOverflow) });
+        at c:\Users\Notandi\forritun\icelandic-weather\tests\e2e\best-sites-width-ticket-475.spec.js:490:31
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\best-sites-width-ticket-47-51028-n-horizontal-scroll-from-it-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\best-sites-width-ticket-47-51028-n-horizontal-scroll-from-it-chromium\error-context.md
+
+
+[1A[2K  3 failed
+    [chromium] › tests\e2e\best-sites-width-ticket-475.spec.js:213:3 › Best sites width/enlarged-text — Ticket #475 (first bounded lot) › 375 IS phone: Top5 card fits the viewport (no page/card overflow); attribution — hiding the collapsed ForecastTable sibling does not change Top5's width 
+    [chromium] › tests\e2e\best-sites-width-ticket-475.spec.js:263:3 › Best sites width/enlarged-text — Ticket #475 (first bounded lot) › 375 EN phone and 320 spot check (narrow viewport, NOT zoom): card fits both widths 
+    [chromium] › tests\e2e\best-sites-width-ticket-475.spec.js:467:3 › Best sites width/enlarged-text — Ticket #475 (first bounded lot) › ForecastTable's own horizontal scroll still works inside its card when both are expanded; page does not gain horizontal scroll from it 
+  8 passed (19.9s)
